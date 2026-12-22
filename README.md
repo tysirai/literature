@@ -32,6 +32,9 @@ A value does not mean the same thing in every paper, so each paper file states i
 | `comparative` | runs several existing methods under one protocol | one value per evaluated method, each with `method` and, when the original paper is listed, `method_paper` |
 | `review` | surveys the literature | none: a review copies its values from other papers, and each value belongs to the file of the paper that reports it |
 | `dataset` | introduces a dataset | the baselines that it reports, if any |
+| `thesis` | is a doctoral or master's thesis | the values that it reports and that no listed paper of the same author reports, each with `method` |
+
+A work that is only partly about the topic of its folder, for example a thesis on face analysis with one chapter on age estimation, is marked `coverage: partial`, and its notes name the part.
 
 A method can therefore have several values on one dataset: the value of its own paper, and the values of the comparative studies that ran it again.
 
@@ -41,7 +44,25 @@ A method can therefore have several values on one dataset: the value of its own 
 2. `dataset` is a dataset card of the catalog when one exists.
 3. `protocol_id` is a protocol of the catalog only when the paper uses the same protocol; `protocol_stated` always keeps the words of the paper.
 
-From these three fields, the build adds to each reported value our value on the same dataset, the protocol match (`same`, `different`, `unknown`) and a status (`reproduced`, `differs`, `not_covered`, `cannot_run`).
+From these three fields, the build (`tools/build.py`) adds to each reported value our value on the same dataset and metric, read from the published leaderboard of the topic, the protocol match and a status:
+
+| Status | Meaning |
+|---|---|
+| `reproduced` | our model, the same protocol, and our value is within 5 % of the reported one |
+| `differs` | our model, the same protocol, and our value is farther than 5 % |
+| `other_protocol` | our model and the same dataset, but under another protocol: both values are shown and not compared |
+| `not_on_board` | our model, but the leaderboard has no value on this dataset |
+| `not_covered` | no model of ours for this paper |
+
+The values of a comparative study are never joined with our value of the method: a second run by other authors is another model.
+
+## Build
+
+```bash
+uv run --no-project --with pyyaml python tools/build.py --out build
+```
+
+It writes `build/<topic>.json` (the papers, the values and the join, schema `literature-table/1`), `build/index.json` and `build/index.html`, a static page that reads the two. The JSON files are the interface for other tools. The leaderboards read by the build are listed in [`tools/boards.json`](tools/boards.json): one base URL per topic that serves `board.json` and `results.jsonl`.
 
 ## Rules
 
@@ -52,7 +73,7 @@ From these three fields, the build adds to each reported value our value on the 
 
 ## Status
 
-The repository contains the schema, the template and the checks. The build of the tables (one JSON file per topic and a static page), the `literature` tool of the TysirAI MCP server and the scheduled search for new papers do not exist yet. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
+The repository contains the schema, the template, the checks, the first topic and the build of the tables. The tables are not published on a page yet, and the build has no value for models that we cannot run. The `literature` tool of the TysirAI MCP server and the scheduled search for new papers do not exist yet. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
 
 ## Contributing
 

@@ -1,0 +1,56 @@
+"""Self-check of tools/build.py on a small topic and a small board. Usage: python tools/test_build.py"""
+
+import json
+import pathlib
+import tempfile
+
+import yaml
+
+import build
+
+
+def paper(model, results, kind="method"):
+    return {"schema": "literature/1", "paper": {"type": kind, "title": "T", "authors": ["A B"], "year": 2020, "venue": None, "doi": None, "arxiv": None},
+            "method": "M" if kind == "method" else None, "taxonomy": {"task": "t"}, "code": None, "weights": None, "tysirai_model": model, "results": results, "notes": None}
+
+
+def result(dataset, value, protocol_id=None, **more):
+    return {"dataset": dataset, "protocol_stated": "p", "protocol_id": protocol_id, "metric": "mae", "value": value, "source": "Table 1", "checked": False, **more}
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = pathlib.Path(tmp)
+    (tmp / "board").mkdir()
+    (tmp / "board" / "board.json").write_text(json.dumps({"datasets": [
+        {"name": "split0", "card": "tysirai/U-Age@v1", "protocol": "age/u@v1"},
+        {"name": "split1", "card": "tysirai/U-Age@v1", "protocol": "age/u@v1"},
+        {"name": "C", "card": "tysirai/C-Age@v1", "protocol": "age/c@v1"}]}), "utf-8")
+    (tmp / "board" / "results.jsonl").write_text(json.dumps({"model": "tysirai/Ours", "datasets": {
+        "split0": {"mae": 3.0, "n": 10}, "split1": {"mae": 5.0}, "C": {"mae": 2.0, "mae_by_group": {}}}}) + "\n", "utf-8")
+    (tmp / "repo" / "age").mkdir(parents=True)
+    (tmp / "repo" / "_hidden").mkdir()
+    files = {
+        "2020-a-m": paper("tysirai/Ours@v1", [result("U-Age", 4.1, "age/u@v1"), result("U-Age", 9.0, "age/u@v1"), result("C-Age", 2.0), result("X-Age", 1.0)]),
+        "2021-b-m": paper(None, [result("C-Age", 2.0)]),
+        "2022-c-study": paper(None, [result("C-Age", 2.5, method="M", method_paper="age/2020-a-m")], kind="comparative"),
+        "2023-d-survey": paper(None, [], kind="review"),
+    }
+    for name, content in files.items():
+        (tmp / "repo" / "age" / f"{name}.yaml").write_text(yaml.safe_dump(content), "utf-8")
+    build.build(tmp / "repo", tmp / "out", {"age": (tmp / "board").as_uri()})
+    table = json.loads((tmp / "out" / "age.json").read_text("utf-8"))
+    got = [(r["paper"].split("/")[1], r["dataset"], r["status"], r["protocol_match"], r["ours"] and r["ours"]["value"]) for r in table["results"]]
+    assert got == [
+        ("2020-a-m", "U-Age", "reproduced", "same", 4.0),      # mean of the two splits, within 5 % of 4.1
+        ("2020-a-m", "U-Age", "differs", "same", 4.0),
+        ("2020-a-m", "C-Age", "other_protocol", "different", 2.0),  # equal values, but the paper states no protocol of ours
+        ("2020-a-m", "X-Age", "not_on_board", None, None),
+        ("2021-b-m", "C-Age", "not_covered", None, None),
+        ("2022-c-study", "C-Age", "not_covered", None, None),   # a second run of a method is not our model
+    ], got
+    assert table["results"][5]["method"] == "M" and table["results"][0]["method"] == "M"
+    assert table["coverage"] == {"papers": 4, "by_type": {"comparative": 1, "method": 2, "review": 1}, "papers_with_our_model": 1,
+                                 "papers_with_our_value": 1, "values": 6, "values_checked": 0}, table["coverage"]
+    assert [t["topic"] for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"]] == ["age"]
+    assert (tmp / "out" / "index.html").is_file()
+print("build: ok")

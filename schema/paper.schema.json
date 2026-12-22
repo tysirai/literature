@@ -36,7 +36,8 @@
             "method",
             "comparative",
             "review",
-            "dataset"
+            "dataset",
+            "thesis"
           ]
         },
         "title": {
@@ -83,6 +84,12 @@
             "null"
           ],
           "pattern": "^https?://"
+        },
+        "coverage": {
+          "enum": [
+            "full",
+            "partial"
+          ]
         }
       }
     },
@@ -273,6 +280,33 @@
             "properties": {
               "type": {
                 "const": "dataset"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "method": {
+            "type": "null"
+          },
+          "results": {
+            "items": {
+              "required": [
+                "method"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "paper": {
+            "properties": {
+              "type": {
+                "const": "thesis"
               }
             }
           }

@@ -9,6 +9,10 @@ A contribution is a new paper, a new result of a listed paper, or a correction. 
 3. `review`: the paper surveys the literature. `method` is `null` and `results` is empty. The notes state its scope.
 4. `dataset`: the paper introduces a dataset. `method` is `null`, and `results` holds the baselines that it reports, with `method` in each result.
 
+5. `thesis`: a doctoral or master's thesis. `venue` is the institution and `url` the page of the thesis when it has no DOI. `method` is `null`, and each result names its method. Record only the values that no listed paper of the same author reports; the notes name the chapters on the topic and the papers that the thesis includes.
+
+When only a part of a work is about the topic of the folder, add `coverage: partial` to the `paper` block and name the part in the notes.
+
 A paper that proposes a method and also compares it with values cited from other papers is a `method` paper: the cited values are not copied.
 
 ## Add a paper
