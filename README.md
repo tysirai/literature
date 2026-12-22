@@ -48,8 +48,8 @@ From these three fields, the build (`tools/build.py`) adds to each reported valu
 
 | Status | Meaning |
 |---|---|
-| `reproduced` | our model, the same protocol, and our value is within 5 % of the reported one |
-| `differs` | our model, the same protocol, and our value is farther than 5 % |
+| `reproduced` | our model, the same protocol, and our value is within 5 % of the reported one (for a cumulative score or an accuracy, within 1 percentage point) |
+| `differs` | our model, the same protocol, and our value is farther |
 | `not_comparable` | our model and the same dataset, but the protocol differs or is not stated as one of ours (`protocol_match` is `different` or `unknown`): both values are shown and not compared |
 | `not_on_board` | our model, but the leaderboard has no value on this dataset |
 | `no_board` | our model, but the topic has no leaderboard in `tools/boards.json` |

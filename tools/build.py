@@ -20,8 +20,14 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOT_TOPICS = {"schema", "tools", "build"}
-# shortcut: one relative tolerance for every metric, replace by a tolerance per metric when a second metric is recorded
-TOLERANCE = 0.05
+TOLERANCE = 0.05  # mae: relative to the reported value
+TOLERANCE_POINTS = 1.0  # cs@N and accuracy: percentage points (5 % of 90 would be 4.5 points)
+
+
+def close(metric, ours, reported):
+    if metric.startswith(("cs@", "accuracy")):
+        return abs(ours - reported) <= TOLERANCE_POINTS
+    return abs(ours - reported) <= TOLERANCE * abs(reported)
 
 
 def to_paper_unit(metric, value):
@@ -74,8 +80,8 @@ def join(result, model, ours):
         match = "unknown" if result["protocol_id"] is None else "different"
         return {"ours": {"value": found[protocol], "protocol": protocol}, "protocol_match": match, "status": "not_comparable"}
     value = found[result["protocol_id"]]
-    close = abs(value - result["value"]) <= TOLERANCE * abs(result["value"])
-    return {"ours": {"value": value, "protocol": result["protocol_id"]}, "protocol_match": "same", "status": "reproduced" if close else "differs"}
+    near = close(result["metric"], value, result["value"])
+    return {"ours": {"value": value, "protocol": result["protocol_id"]}, "protocol_match": "same", "status": "reproduced" if near else "differs"}
 
 
 def build_topic(folder, ours):
@@ -97,7 +103,7 @@ def build_topic(folder, ours):
         "values": len(results),
         "values_checked": sum(r["checked"] for r in results),
     }
-    return {"schema": "literature-table/1", "topic": folder.name, "tolerance": TOLERANCE, "coverage": coverage, "papers": papers, "results": results}
+    return {"schema": "literature-table/1", "topic": folder.name, "tolerance": TOLERANCE, "tolerance_points": TOLERANCE_POINTS, "coverage": coverage, "papers": papers, "results": results}
 
 
 def build(root, out, boards):

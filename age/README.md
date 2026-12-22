@@ -1,6 +1,6 @@
 # Age estimation
 
-Papers on age estimation from face images and the results they report: 36 works (27 method papers, 4 comparative studies, 3 reviews, 2 theses) and 356 values. The metrics are the mean absolute error (`mae`, in years), the cumulative score (`cs@5`, in percent) and the accuracy of age groups (`accuracy`, `accuracy_one_off`, in percent). The built table is at [tysirai.com/literature](https://tysirai.com/literature/). The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
+Papers on age estimation from face images and the results they report: 36 works (27 method papers, 4 comparative studies, 3 reviews, 2 theses) and 356 values. The metrics are the mean absolute error (`mae`, in years), the cumulative score (`cs@N` for an error of at most N years, mostly `cs@5`, in percent) and the accuracy of age groups (`accuracy`, `accuracy_one_off`, in percent). The built table is at [tysirai.com/literature](https://tysirai.com/literature/). The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
 
 | File | Type | Authors | Year | Method | Values | Datasets |
 |---|---|---|---|---|---|---|
