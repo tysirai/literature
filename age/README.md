@@ -1,6 +1,6 @@
 # Age estimation
 
-Papers on age estimation from face images and the results they report: 120 works (96 method papers, 13 comparative studies, 3 dataset papers, 6 reviews, 2 theses) and 1061 values. The metrics are the mean absolute error (`mae`, in years), the cumulative score (`cs@N` for an error of at most N years, mostly `cs@5`, in percent) the accuracy of age groups (`accuracy`, `accuracy_one_off`, in percent) and the error of the ChaLearn challenges (`epsilon_error`). The built table is at [tysirai.com/literature](https://tysirai.com/literature/). The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
+Papers on age estimation from face images and the results they report: 122 works (98 method papers, 13 comparative studies, 3 dataset papers, 6 reviews, 2 theses) and 1081 values. The metrics are the mean absolute error (`mae`, in years), the cumulative score (`cs@N` for an error of at most N years, mostly `cs@5`, in percent) the accuracy of age groups (`accuracy`, `accuracy_one_off`, in percent) and the error of the ChaLearn challenges (`epsilon_error`). The built table is at [tysirai.com/literature](https://tysirai.com/literature/). The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
 
 | File | Type | Authors | Year | Method | Values | Datasets |
 |---|---|---|---|---|---|---|
@@ -11,7 +11,7 @@ Papers on age estimation from face images and the results they report: 120 works
 | [`2015-bekhouche-ml-lbp`](2015-bekhouche-ml-lbp.yaml) | method | Bekhouche et al. | 2015 | ML-LBP | 2 | Images-of-Groups |
 | [`2015-bekhouche-ml-lpq`](2015-bekhouche-ml-lpq.yaml) | method | Bekhouche et al. | 2015 | ML-LPQ | 2 | Images-of-Groups |
 | [`2015-escalera-chalearn-looking`](2015-escalera-chalearn-looking.yaml) | dataset | Escalera et al. | 2015 |  | 19 | ChaLearn-LAP-2015 |
-| [`2015-levi-cnn-age-gender`](2015-levi-cnn-age-gender.yaml) | method | Levi and Hassncer | 2015 | Levi and Hassner | 4 | Adience |
+| [`2015-levi-cnn-age-gender`](2015-levi-cnn-age-gender.yaml) | method | Levi and Hassner | 2015 | Levi and Hassner | 4 | Adience |
 | [`2015-liu-agenet`](2015-liu-agenet.yaml) | method | Liu et al. | 2015 | AgeNet | 6 | ChaLearn-LAP-2015 |
 | [`2015-ranjan-unconstrained-cnn`](2015-ranjan-unconstrained-cnn.yaml) | method | Ranjan et al. | 2015 | DCNN-H-3NNR | 3 | ChaLearn-LAP-2015 |
 | [`2015-rothe-dex`](2015-rothe-dex.yaml) | method | Rothe et al. | 2015 | DEX (ICCVW 2015) | 3 | ChaLearn-LAP-2015 |
@@ -119,6 +119,8 @@ Papers on age estimation from face images and the results they report: 120 works
 | [`2025-wu-stagewise-adaptive`](2025-wu-stagewise-adaptive.yaml) | method | Wu et al. | 2025 | SA-LDL | 4 | CACD, FG-NET, MORPH-II, UTKFace |
 | [`2025-zhang-groupface`](2025-zhang-groupface.yaml) | method | Zhang et al. | 2025 | GroupFace | 8 | CACD, ChaLearn-LAP-2015, MORPH-II, UTKFace |
 | [`2025-zhang-lra-gnn`](2025-zhang-lra-gnn.yaml) | method | Zhang et al. | 2025 | LRA-GNN | 7 | FG-NET, MORPH-II, UTKFace |
+| [`2026-alonso-fernandez-identity-transfer`](2026-alonso-fernandez-identity-transfer.yaml) | method | Alonso-Fernandez et al. | 2026 | Identity-recognition transfer with an ordinal loss | 18 | Adience |
+| [`2026-choudhary-sage-net`](2026-choudhary-sage-net.yaml) | method | Choudhary et al. | 2026 | SAGE-Net | 2 | Adience |
 | [`2026-go-apparent-challenges`](2026-go-apparent-challenges.yaml) | comparative | Go et al. | 2026 |  | 4 | APPA-REAL |
 | [`2026-maroun-convnext-transformer-hybrid`](2026-maroun-convnext-transformer-hybrid.yaml) | method | Maroun et al. | 2026 | ConvNeXt-Transformer | 7 | AFAD, CACD, MORPH-II, UTKFace |
 | [`2026-maroun-gc-vit`](2026-maroun-gc-vit.yaml) | method | Maroun et al. | 2026 | GC-ViT | 11 | AFAD, IMDB-Clean, MORPH-II, UTKFace |

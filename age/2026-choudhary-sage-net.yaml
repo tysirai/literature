@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SAGE-Net: Surrounding Context Aware Gender and Age Estimation Network for Mobile Devices'
+  authors:
+  - Shwetank Choudhary
+  - Dhruvil Megha
+  - Dhairya Modi
+  - Abhay Shukralia
+  - Himanshu Arora
+  year: 2026
+  venue: 2026 IEEE International Conference on Electronics, Computing and Communication Technologies (CONECCT)
+  doi: 10.1109/CONECCT68978.2026.11700577
+  arxiv: '2612.15203'
+method: SAGE-Net
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Adience-Age
+  protocol_stated: Adience, 16,228 images of 2,079 subjects in 5 folds, 8 age groups; 5-fold cross-validation, each fold tested once with the other folds for training, accuracies averaged; setup similar to MiVOLO-D1; faces cropped with the provided boxes and a surrounding context of 1.7.
+  protocol_id: null
+  metric: accuracy
+  value: 65.83
+  source: Table I
+  checked: false
+- dataset: Adience-Age
+  protocol_stated: Adience, 16,228 images of 2,079 subjects in 5 folds, 8 age groups; 5-fold cross-validation, each fold tested once with the other folds for training, accuracies averaged; setup similar to MiVOLO-D1; faces cropped with the provided boxes and a surrounding context of 1.7.
+  protocol_id: null
+  metric: accuracy_one_off
+  value: 95.98
+  source: Table I
+  checked: false
+notes: 'Backbone: MobileViT-XS with a spatial attention block per task and cross-attention fusion of the age and gender features; age as age-group classification with the proposed Normalized Ordinal Log Loss; trained on raw and background-blurred images. Read arXiv 2612.15203v1 (HTML). Table I gives 2.2M parameters, the text of the on-device section 1.1 million for the quantised model. Not recorded: age-group accuracy on UTKFace (70.26, one-off 96.18; age ranges, not exact ages), FairFace (age 58.19, one-off 94.94), gender, and the ablations on UTKFace. The text says SAGE-Net surpasses VOLO-D1 on Adience by over 7%; Table I gives 65.83 against 61.06.'
