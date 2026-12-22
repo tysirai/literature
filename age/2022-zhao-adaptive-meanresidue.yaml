@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Mean-Residue Loss for Robust Facial Age Estimation
+  authors:
+  - Ziyuan Zhao
+  - Peisheng Qian
+  - Yubo Hou
+  - Zeng Zeng
+  year: 2022
+  venue: 2022 IEEE International Conference on Multimedia and Expo (ICME)
+  doi: 10.1109/icme52920.2022.9859703
+  arxiv: '2203.17156'
+method: Adaptive mean-residue loss
+taxonomy:
+  task: age-estimation
+code: https://github.com/jacobzhaoziyuan/AMR-Loss
+weights: null
+tysirai_model: null
+results:
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) protocol; faces cropped with the OpenCV cascaded classifier and resized to 256x256; VGG-16 initialized with ImageNet pre-trained weights, PyTorch, learning rate 0.001, batch size 64, 100 epochs.
+  protocol_id: null
+  metric: mae
+  value: 3.79
+  source: Table 1
+  checked: false
+  notes: Row Adaptive Mean-Residue Loss, backbone VGG-16.
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) protocol; faces cropped with the OpenCV cascaded classifier and resized to 256x256; ResNet-50 initialized with ImageNet pre-trained weights, PyTorch, learning rate 0.001, batch size 64, 100 epochs.
+  protocol_id: null
+  metric: mae
+  value: 3.61
+  source: Table 1
+  checked: false
+  notes: Row Adaptive Mean-Residue Loss, backbone ResNet-50. Same value as in Table 2 (single model).
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: 'CLAP2016: 4113 training, 1500 validation and 1979 test subjects; which set the value is computed on and whether the validation set was added to training are not stated; VGG-16 initialized with ImageNet weights; single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.4511
+  source: Table 1
+  checked: false
+  notes: Adaptive mean-residue loss with the VGG-16 backbone.
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: 'CLAP2016: 4113 training, 1500 validation and 1979 test subjects; which set the value is computed on and whether the validation set was added to training are not stated; ResNet-50 initialized with ImageNet weights; single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.3882
+  source: Table 1
+  checked: false
+  notes: Adaptive mean-residue loss with the ResNet-50 backbone. The same value is in the CLAP2016 comparison table (Table 2). Table 2 lists no set.
+notes: Read arXiv v1 (full text PDF), Table 1 checked on the rendered page. The paper proposes a loss, evaluated with two backbones; each backbone is one result. Ablation rows of Table 1 (mean loss, variance loss, residue loss alone) are not recorded.

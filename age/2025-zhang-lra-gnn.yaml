@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LRA-GNN: Latent Relation-Aware Graph Neural Network with initial and Dynamic Residual for facial age estimation'
+  authors:
+  - Yiping Zhang
+  - Yuntao Shou
+  - Wei Ai
+  - Tao Meng
+  - Keqin Li
+  year: 2025
+  venue: Expert Systems with Applications
+  doi: 10.1016/j.eswa.2025.126819
+  arxiv: '2502.05423'
+method: LRA-GNN
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Setting I (following Gao et al., 2018): MORPH-II (55,134 images) randomly partitioned, 80% training and 20% testing; MTCNN detection and alignment, crop 224x224, Adam, 120 epochs, batch size 32; without pre-training on an extra dataset'
+  protocol_id: null
+  metric: mae
+  value: 2.02
+  source: Table 1
+  checked: false
+  notes: Value without asterisk, row LRA-GNN(Ours), Setting I; the same value is in Table 6.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Setting I (following Gao et al., 2018): MORPH-II (55,134 images) randomly partitioned, 80% training and 20% testing; MTCNN detection and alignment, crop 224x224, Adam, 120 epochs, batch size 32; with pre-training on an extra dataset (dataset not named)'
+  protocol_id: null
+  metric: mae
+  value: 1.79
+  source: Table 1
+  checked: false
+  notes: Value with asterisk (extra datasets for pre-training), row LRA-GNN(Ours), Setting I.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Setting II (following Tan et al., 2017): subset of 5,493 Caucasian images split 80% training and 20% testing; MTCNN detection and alignment, crop 224x224, Adam, 120 epochs, batch size 32; without pre-training on an extra dataset'
+  protocol_id: null
+  metric: mae
+  value: 2.21
+  source: Table 1
+  checked: false
+  notes: Value without asterisk, row LRA-GNN(Ours), Setting II; the same value is in Table 6.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Setting II (following Tan et al., 2017): subset of 5,493 Caucasian images split 80% training and 20% testing; MTCNN detection and alignment, crop 224x224, Adam, 120 epochs, batch size 32; with pre-training on an extra dataset (dataset not named)'
+  protocol_id: null
+  metric: mae
+  value: 1.94
+  source: Table 1
+  checked: false
+  notes: Value with asterisk, row LRA-GNN(Ours), Setting II.
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) cross-validation, following Pan et al. (2018); MTCNN detection and alignment, crop 224x224, Adam, 120 epochs, batch size 32; with pre-training on an extra dataset (asterisk in Table 2)
+  protocol_id: null
+  metric: mae
+  value: 2.14
+  source: Table 2
+  checked: false
+  notes: Row LRA-GNN(Ours), marked with an asterisk.
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) cross-validation, following Pan et al. (2018); MTCNN detection and alignment, crop 224x224, Adam, 120 epochs, batch size 32; with pre-training on an extra dataset (asterisk in Table 2)
+  protocol_id: null
+  metric: cs@5
+  value: 91.6
+  source: Table 2
+  checked: false
+  notes: Row LRA-GNN(Ours); the text of Section 4.4.2 sets the CS threshold to 5.
+- dataset: UTKFace-Age
+  protocol_stated: 'UTK-Face (more than 20,000 images), stratified sampling: 80% of the dataset for training and the remaining 20% for testing; MTCNN detection and alignment, crop 224x224, Adam, 120 epochs, batch size 32; no asterisk in Table 4'
+  protocol_id: null
+  metric: mae
+  value: 4.22
+  source: Table 4
+  checked: false
+  notes: Row LRA-GNN(Ours).
+notes: 'Backbone: LRA-GNN, a graph neural network over image patches (12 layers, 8 attention heads, 13M parameters) with a progressive reinforcement-learning age estimation head. Read arXiv v1 (8 Feb 2025). Also reported and not recorded: ChaLearn LAP 2016 (MAE 3.11), ablation and efficiency tables. The extra pre-training data behind the asterisk values are not named. Table 1 is garbled in the extracted text; the Setting I and Setting II pairs were matched with Section 4.4.1 (1.79 for Setting I and 1.94 for Setting II with pre-training on an external dataset) and with Table 6 (2.02 and 2.21). The ablations are said to run without external pre-trained weights, yet their FG-NET value 2.14 equals the asterisk value of Table 2.'

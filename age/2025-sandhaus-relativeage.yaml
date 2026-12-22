@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Relative Age Estimation Using Face Images
+  authors:
+  - Ran Sandhaus
+  - Yosi Keller
+  year: 2025
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2502.04852'
+method: RelativeAge
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH II (55,134 images, 13,617 subjects), Subject-Exclusive (SE) protocol, 80% training and 20% testing split as in prior work [22]; the training set is split into 78% training and 2% for estimating the BAR error distribution; VGG-16 backbone initialized with ImageNet weights, fine-tuned for face recognition with ArcFace loss on the training set; 224x224 input
+  protocol_id: null
+  metric: mae
+  value: 2.47
+  source: Table II
+  checked: false
+  notes: Row Ours; R = 10 references from a nearest-neighbor pool of P = 30, two training refinement iterations.
+- dataset: CACD-Age
+  protocol_stated: CACD (163,446 images of 2,000 celebrities), Subject-Exclusive (SE) protocol, 80% training and 20% testing split as in prior work [22]; the training set is split into 78% training and 2% for estimating the BAR error distribution; VGG-16 backbone initialized with ImageNet weights, fine-tuned for face recognition with ArcFace loss on the training set; 224x224 input
+  protocol_id: null
+  metric: mae
+  value: 5.27
+  source: Table III
+  checked: false
+  notes: Row Ours.
+notes: 'Backbone: VGG-16 (ImageNet initialization, then face-recognition fine-tuning with ArcFace loss on the training set of each dataset). Method: a baseline age regressor plus a differential age regression network that compares the input with nearest-neighbor reference faces. Read arXiv v1 (7 Feb 2025). Only MAE is reported. Not recorded: the ablation tables on MORPH II (Tables IV to VIII) and the bias analysis (Table IX). The number of folds and the random seed are not stated.'

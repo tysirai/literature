@@ -1,0 +1,32 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'AgeDB: The First Manually Collected, In-the-Wild Age Database'
+  authors:
+  - Stylianos Moschoglou
+  - Athanasios Papaioannou
+  - Christos Sagonas
+  - Jiankang Deng
+  - Irene Kotsia
+  - Stefanos Zafeiriou
+  year: 2017
+  venue: 2017 IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2017.250
+  arxiv: null
+method: null
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- method: DEX
+  dataset: AgeDB-Age
+  protocol_stated: The publicly available DEX network pre-trained for age estimation, used without training on AgeDB, applied to the totality of pictures included in AgeDB; faces detected with the Mathias et al. detector plus 40% margin, images without a detected face discarded; age is the softmax expected value over 101 classes.
+  protocol_id: null
+  metric: mae
+  value: 13.1
+  source: Section 3.2, text
+  checked: false
+  notes: 'Baseline: pre-trained DEX [Rothe et al.]; the paper does not state the DEX training data in this section.'
+notes: 'Dataset paper: AgeDB has 16,488 images of 568 subjects, ages 1 to 101, manually collected and annotated to the year. The only age estimation number is the MAE of the pre-trained DEX network, written in the text of Section 3.2 and evaluated on all images (no split). The paper also reports age-invariant face verification (Tables 3 and 4) and face age progression, not recorded. Read the CVPRW 2017 open-access PDF.'

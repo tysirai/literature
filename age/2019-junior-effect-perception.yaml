@@ -1,0 +1,31 @@
+schema: literature/1
+paper:
+  type: method
+  title: On the effect of age perception biases for real age regression
+  authors:
+  - Julio C. S. Jacques Junior
+  - Cagri Ozcinar
+  - Marina Marjanovic
+  - Xavier Baro
+  - Gholamreza Anbarjafari
+  - Sergio Escalera
+  year: 2019
+  venue: 2019 14th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2019)
+  doi: 10.1109/fg.2019.8756595
+  arxiv: '1902.07653'
+method: Proposed model
+taxonomy:
+  task: age-estimation
+code: https://www.github.com/juliojj/app-real-age
+weights: null
+tysirai_model: null
+results:
+- dataset: APPA-REAL-Age
+  protocol_stated: Train, validation and test sets as provided with the APPA-REAL database (almost 8K images); faces re-cropped with a different detector/aligner than the dataset one; VGG16 pre-trained on ImageNet, trained in two stages with early stopping on the validation loss; MAE between ground truth and predicted real age on the test set. Trained with apparent age labels, real age labels and face attributes (gender, race, happiness, makeup) as input.
+  protocol_id: null
+  metric: mae
+  value: 7.356
+  source: Table II
+  checked: false
+  notes: Row Proposed, Input label App + Real + att, Predict Real (real age prediction by the complete proposed model, Case 3).
+notes: 'Read arXiv v1 (20 Feb 2019). Backbone: modified VGG16. The paper gives no name to its method (the label Proposed model is the one of its Table II). Face attributes (gender, race, happiness, makeup) are taken from the dataset annotations and used as network input, also at test time. Recorded: real age MAE of the complete proposed model (Table II). Not recorded: apparent age MAE of the same model (6.131) and the case studies 1, 2 and 2 prime of Table I (partial versions of the model). The paper does not state the unit of its MAE values.'

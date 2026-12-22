@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Structured Output SVM Prediction of Apparent Age, Gender and Smile from Deep Features
+  authors:
+  - Michal Uricar
+  - Radu Timofte
+  - Rasmus Rothe
+  - Jiri Matas
+  - Luc Van Gool
+  year: 2016
+  venue: 2016 IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2016.96
+  arxiv: null
+method: Uricar et al.
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age, final test phase, test set (1,978 images); ensemble of 10 multi-class SO-SVM classifiers on VGG-16 deep features (ImageNet, fine-tuned on IMDB-WIKI and ChaLearn LAP 2015), trained on 10 different splits of the joint training and validation data (5,613 images) of LAP 2016 only.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.3361
+  source: Table 2
+  checked: false
+  notes: Row CMP+ETH (bold, our entry), rank 3.
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age, development phase, validation set (1,500 images), trained on the training set only (4,113 images); VGG-16 deep features (ImageNet, fine-tuned on IMDB-WIKI and ChaLearn LAP 2015), multi-class structured output SVM with softmax expected value. Single SO-SVM classifier.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.240429
+  source: Table 1
+  checked: false
+  notes: Row uricamic (bold, our entry), rank 3 of the development leaderboard. The text states that the development-phase method used a single SO-SVM classifier.
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age, 10-fold cross-validation on the joint training and validation dataset (5,613 images); multi-class SO-SVM classifier on VGG-16 deep features with softmax expected value.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.209
+  source: Section 3.4.1
+  checked: false
+  notes: 'Text: reduced to 0.209 in 10 fold cross-validation. Not the challenge validation set.'
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age, 10-fold cross-validation on the joint training and validation dataset (5,613 images); multi-class SO-SVM classifier on VGG-16 deep features with softmax expected value.
+  protocol_id: null
+  metric: mae
+  value: 2.5
+  source: Section 3.4.1
+  checked: false
+  notes: 'Text: MAE to 2.5 in 10 fold cross-validation. Not the challenge validation set.'
+notes: 'Backbone: VGG-16 deep features with a structured output SVM. Read from the CVPR 2016 workshop PDF (openaccess.thecvf.com). Recorded for apparent age only. Gender and smile results of the paper are not age estimation and are not recorded. The development entry is the team uricamic in Table 1; the paper does not name the team in the text, the identification follows the bold row. Test set size is given as 1,978 in Section 3.1.1.'

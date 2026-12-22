@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: Teach CLIP to Develop a Number Sense for Ordinal Regression
+  authors:
+  - Yao Du
+  - Qiang Zhai
+  - Weihang Dai
+  - Xiaomeng Li
+  year: 2024
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-73013-9_1
+  arxiv: '2408.03574'
+  coverage: partial
+method: NumCLIP
+taxonomy:
+  task: age-estimation
+code: https://github.com/xmed-lab/NumCLIP
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH II (55,134 portraits of 13,618 individuals); "Following popular evaluation protocols [18, 34], only 5,492 images of Caucasian descent are used"; the train and test split is not stated. CLIP ViT-B/16, images resized to 256x256 and cropped to 224x224, batch size 32, 100 epochs, Adam, learning rate 1e-5.
+  protocol_id: null
+  metric: mae
+  value: 2.08
+  source: Table 1
+  checked: false
+  notes: Row NumCLIP (Ours), no standard deviation given. Table 4 gives 2.11 for the "all" (full data) column of the same method.
+notes: 'Ordinal regression paper (coverage partial); age estimation on MORPH II is one of three tasks, the others being historical image dating and image aesthetics assessment. Read arXiv v1 (7 Aug 2024). Backbone: CLIP ViT-B/16. Reported and not recorded: few-shot MORPH II results (Table 4), ablations (Tables 5 and 6). Inconsistency: NumCLIP MAE is 2.08 in Table 1 and 2.11 in the "all" column of Table 4; Table 5 (ablation, full data) gives 2.08 for the full model.'

@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Age Estimation by Learning from Label Distributions
+  authors:
+  - Xin Geng
+  - Kate Smith-Miles
+  - Zhi-Hua Zhou
+  year: 2010
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v24i1.7657
+  arxiv: null
+method: IIS-LLD
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FG-NET-Age
+  protocol_stated: 'Leave-One-Person-Out: in each fold the images of one person are the test set and those of the others the training set (82 folds); FG-NET, 1,002 images of 82 subjects; Appearance Model features (200 parameters); label distribution as stated in notes.'
+  protocol_id: null
+  metric: mae
+  value: 5.77
+  source: Table 1
+  checked: false
+  notes: Gaussian label distribution (standard deviation 1).
+- dataset: FG-NET-Age
+  protocol_stated: 'Leave-One-Person-Out: in each fold the images of one person are the test set and those of the others the training set (82 folds); FG-NET, 1,002 images of 82 subjects; Appearance Model features (200 parameters); label distribution as stated in notes.'
+  protocol_id: null
+  metric: mae
+  value: 5.9
+  source: Table 1
+  checked: false
+  notes: Triangle label distribution (bottom length 6).
+- dataset: FG-NET-Age
+  protocol_stated: 'Leave-One-Person-Out: in each fold the images of one person are the test set and those of the others the training set (82 folds); FG-NET, 1,002 images of 82 subjects; Appearance Model features (200 parameters); label distribution as stated in notes.'
+  protocol_id: null
+  metric: mae
+  value: 5.7
+  source: Results section, text after Table 1
+  checked: false
+  notes: Gaussian label distribution with a different standard deviation per age, fitted from the similarity of an image to the adjacent ages; reported in the text only.
+notes: 'The paper names the algorithm IIS-LLD (the batch metadata calls it IIS-LDL). Features: Appearance Model. Read the AAAI-10 PDF from cdn.aaai.org (ojs.aaai.org article 7657). Only FG-NET is used. Table 1 also gives a Single (one-hot) label distribution with 6.27, not recorded as it is the single-label special case used for comparison, and values for other methods and for human observers, not recorded. Table 2 gives MAE per age range, not recorded.'

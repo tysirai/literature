@@ -51,4 +51,12 @@ results:
   source: Table 7
   checked: false
   notes: PML (BSIF+LPQ) + SVM, column Age+ (the estimated age group counts as correct if it is the ground-truth group or its nearest neighbor group)
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: apparent age track of the 2016 ChaLearn Looking at People challenge (about 8000 images); column Test error of the table; same protocols as the contenders of the challenge; handcrafted pyramid multi-level features (BSIF and LPQ), no deep pre-training; single estimator
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2874
+  source: Table 10
+  checked: false
+  notes: Our approach, hierarchical estimator (ethnicity, gender, age); the paper does not say whether the validation set was added to the training data
 notes: 'Also reports gender and ethnicity accuracy, gender on LFW and FERET, and gender and smile on ChaLearn 2016. Cross-database age MAE (Table 13: train PAL test MORPH II 6.1, train MORPH II test PAL 5.5) not recorded. Hierarchical-estimator ablations (Table 16, MORPH II with ground-truth labels, MAE 3.4) not recorded.'

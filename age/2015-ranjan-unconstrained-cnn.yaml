@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unconstrained Age Estimation with Deep Convolutional Neural Networks
+  authors:
+  - Rajeev Ranjan
+  - Sabrina Zhou
+  - Jun Cheng Chen
+  - Amit Kumar
+  - Azadeh Alavi
+  - Vishal M. Patel
+  - Rama Chellappa
+  year: 2015
+  venue: 2015 IEEE International Conference on Computer Vision Workshop (ICCVW)
+  doi: 10.1109/iccvw.2015.54
+  arxiv: null
+method: DCNN-H-3NNR
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'ICCV 2015 ChaLearn LAP apparent age challenge dataset: 4699 images, 2476 training, 1136 validation and 1087 test images; features from the pool5 layer of a CNN trained for face identification on CASIA-WebFace (not fine-tuned for age), 3-layer neural network regression with the Gaussian loss; validation set; the main model trained only on the training samples of the challenge, without the young and old models (DCNN-3NNR); single model'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.377
+  source: Table 1
+  checked: false
+  notes: DCNN-3NNR, no hierarchical learning. The table prints the error rate as 37.7 (in %); recorded as a fraction.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'ICCV 2015 ChaLearn LAP apparent age challenge dataset: 4699 images, 2476 training, 1136 validation and 1087 test images; features from the pool5 layer of a CNN trained for face identification on CASIA-WebFace (not fine-tuned for age), 3-layer neural network regression with the Gaussian loss; validation set; hierarchical learning: the main model plus a young model (0 to 20) and an old model (50 and above) trained with 1000 Adience and 1000 MORPH images each (DCNN-H-3NNR); three models used as one pipeline'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.359
+  source: Table 1
+  checked: false
+  notes: DCNN-H-3NNR. The table prints the error rate as 35.9 (in %); recorded as a fraction.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'ICCV 2015 ChaLearn LAP apparent age challenge dataset: 4699 images, 2476 training, 1136 validation and 1087 test images; features from the pool5 layer of a CNN trained for face identification on CASIA-WebFace (not fine-tuned for age), 3-layer neural network regression with the Gaussian loss; test set; the validation set samples were added to the training of the regression models; hierarchical learning with young and old models trained with 1000 Adience and 1000 MORPH images each (DCNN-H-3NNR); three models used as one pipeline'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.373
+  source: Abstract, Table 3
+  checked: false
+  notes: DCNN-H-3NNR. The abstract prints 0.373, Table 3 prints the error rate as 37.3 (in %).
+notes: 'Read the ICCVW 2015 open-access PDF (a.pdf). The paper reports only the ChaLearn LAP 2015 apparent age challenge (epsilon-error), no MAE and no value on another dataset. Pipeline: deep pyramid deformable parts model for face detection, ensemble of regression trees for alignment, 320-dimensional pool5 features of a CNN trained for face identification, 3-layer neural network regression (320, 160, 32 units) with the Gaussian loss. Table 1 gives error rates in percent on the validation set (G-LR 62, DCNN-LR 50, G-3NNR 45, DCNN-3NNR 37.7, DCNN-H-3NNR 35.9); G-LR, DCNN-LR and G-3NNR are not recorded. The paper says the test result 0.37 is obtained with the validation samples included in training; the text also says test set annotations were not available for the validation analysis.'

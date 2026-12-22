@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Ordinal Regression with Label Diversity
+  authors:
+  - Axel Berg
+  - Magnus Oskarsson
+  - Mark O'Connor
+  year: 2021
+  venue: 2020 25th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr48806.2021.9412608
+  arxiv: '2006.15864'
+  coverage: partial
+method: Berg et al.
+taxonomy:
+  task: age-estimation
+code: https://github.com/axeber01/dold
+weights: null
+tysirai_model: null
+results:
+- dataset: UTKFace-Age
+  protocol_stated: 'UTKFace subset with ages in the integer set [21, 60]: 13,144 training images and 3,287 test images, same train-test split as [23] and [35]; faces cropped; pre-trained ResNet50 with a fully connected layer of size 2048 and ReLU, then M softmax heads of L units (equal-width overlapping bins, L = 8, M = 5); 30 epochs, Adam, batch size 32; mean over 10 trials with different random initializations of the last fully connected layers'
+  protocol_id: null
+  metric: mae
+  value: 4.58
+  source: Table I
+  checked: false
+  notes: Variant Equal Width; standard deviation 0.03.
+- dataset: UTKFace-Age
+  protocol_stated: 'UTKFace subset with ages in the integer set [21, 60]: 13,144 training images and 3,287 test images, same train-test split as [23] and [35]; faces cropped; pre-trained ResNet50 with a fully connected layer of size 2048 and ReLU, then M softmax heads of L units (randomized bins, L = 10, M = 30, new bins sampled for each run); 30 epochs, Adam, batch size 32; mean over 10 trials with different random initializations of the last fully connected layers'
+  protocol_id: null
+  metric: mae
+  value: 4.55
+  source: Table I
+  checked: false
+  notes: Variant Randomized Bins; standard deviation 0.04.
+notes: General ordinal regression paper (age estimation on UTKFace, head pose on BIWI, historical image dating on HCI); only the UTKFace part is recorded. Backbone ResNet50 (pre-trained; the pre-training data is not stated in the text read). Read arXiv 2006.15864v1 (PDF). The two recorded rows are the two label-diversity variants proposed by the authors; the Direct (4.60) and RvC (4.71) rows are the authors' baselines and the CORAL (5.47) and DCTD (4.65) rows are cited from other papers, none recorded. Cropped faces of the age range 21 to 60 only, not the full UTKFace age range.

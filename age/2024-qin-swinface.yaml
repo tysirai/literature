@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SwinFace: A Multi-Task Transformer for Face Recognition, Expression Recognition, Age Estimation and Attribute Estimation'
+  authors:
+  - Lixiong Qin
+  - Mei Wang
+  - Chao Deng
+  - Ke Wang
+  - Xi Chen
+  - Jiani Hu
+  - Weihong Deng
+  year: 2024
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2023.3304724
+  arxiv: '2308.11509'
+  coverage: partial
+method: SwinFace
+taxonomy:
+  task: age-estimation
+code: https://github.com/lxq1000/SwinFace
+weights: null
+tysirai_model: null
+results:
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: CLAP2015 validation set; age subnet finetuned on the CLAP2015 training set (4k steps); Swin Transformer backbone pre-trained on MS-Celeb-1M, multi-task training with age labels from IMDB+WIKI, Adience and MORPH; single model or ensemble not stated (no ensemble mentioned)
+  protocol_id: null
+  metric: mae
+  value: 2.5
+  source: Table VI
+  checked: false
+  notes: SwinFace, validation split.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: CLAP2015 validation set; age subnet finetuned on the CLAP2015 training set (4k steps); Swin Transformer backbone pre-trained on MS-Celeb-1M, multi-task training with age labels from IMDB+WIKI, Adience and MORPH; single model or ensemble not stated (no ensemble mentioned)
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2
+  source: Table VI
+  checked: false
+  notes: SwinFace, validation split.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: CLAP2015 test set; age subnet finetuned on the CLAP2015 training and validation sets (4k steps); Swin Transformer backbone pre-trained on MS-Celeb-1M, multi-task training with age labels from IMDB+WIKI, Adience and MORPH; single model or ensemble not stated (no ensemble mentioned)
+  protocol_id: null
+  metric: mae
+  value: 2.47
+  source: Table VI
+  checked: false
+  notes: SwinFace, test split.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: CLAP2015 test set; age subnet finetuned on the CLAP2015 training and validation sets (4k steps); Swin Transformer backbone pre-trained on MS-Celeb-1M, multi-task training with age labels from IMDB+WIKI, Adience and MORPH; single model or ensemble not stated (no ensemble mentioned)
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.22
+  source: Table VI
+  checked: false
+  notes: SwinFace, test split.
+notes: 'Multi-task face analysis paper (coverage partial). Age estimation is trained on IMDB+WIKI, Adience and MORPH (age regression with a Gaussian plus Euclidean loss, average age of each Adience group as label) and evaluated only on CLAP2015 (validation and test, MAE and epsilon-error; Table VI), which is not recorded here. Backbone: Swin Transformer, pretrained on MS-Celeb-1M. No value on a recorded dataset, so no value is listed. Read arXiv v1 (2308.11509).'
