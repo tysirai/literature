@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MetaAge: Meta-Learning Personalized Age Estimators'
+  authors:
+  - Wanhua Li
+  - Jiwen Lu
+  - Abudukelimu Wuerkaixi
+  - Jianjiang Feng
+  - Jie Zhou
+  year: 2022
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2022.3188061
+  arxiv: '2207.05288'
+method: MetaAge
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 5,492 images of Caucasian descent people from 2,193 individuals, 80 percent randomly selected for training and 20 percent for testing, five-fold cross-validation; VGG-16 age network pre-trained on IMDB-WIKI, ResNet-50 VGGFace2 identity network
+  protocol_id: null
+  metric: mae
+  value: 2.23
+  source: Table I
+  checked: false
+- dataset: MORPH-II-Age
+  protocol_stated: 5,492 images of Caucasian descent people from 2,193 individuals, 80 percent randomly selected for training and 20 percent for testing, five-fold cross-validation; ResNet-50 age network instead of VGG-16 (its pre-training is not stated), ResNet-50 VGGFace2 identity network
+  protocol_id: null
+  metric: mae
+  value: 2.17
+  source: Table VII
+  checked: false
+  notes: 'Ablation setting: ResNet-50 as age network backbone, full MetaAge (with residual strategy).'
+- dataset: MORPH-II-Age
+  protocol_stated: all images of MORPH II randomly split into training and testing by a ratio of four to one, five-fold cross-validation; VGG-16 age network pre-trained on IMDB-WIKI, ResNet-50 VGGFace2 identity network
+  protocol_id: null
+  metric: mae
+  value: 1.81
+  source: Table I
+  checked: false
+- dataset: FG-NET-Age
+  protocol_stated: 'cross-database: trained on the MORPH II training data (protocol II), tested on all 1,002 FG-NET images; VGG-16 pre-trained on IMDB-WIKI'
+  protocol_id: null
+  metric: mae
+  value: 5.25
+  source: Table IV
+  checked: false
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015 test set (1,087 images), standard split; training and validation sets (2,476 + 1,136 images) both used for training; VGG-16 pre-trained on IMDB-WIKI; single model, 10-crop testing averaged
+  protocol_id: null
+  metric: mae
+  value: 2.83
+  source: Table II
+  checked: false
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015 test set (1,087 images), standard split; training and validation sets (2,476 + 1,136 images) both used for training; VGG-16 pre-trained on IMDB-WIKI; single model, 10-crop testing averaged
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.250651
+  source: Table II
+  checked: false
+  notes: Listed without rank (ahead of rank 1, CVL_ETHZ, 0.264975).
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016, standard challenge comparison (set of the value not stated explicitly; compared against the challenge ranking); training and validation sets both used for training; VGG-16 pre-trained on IMDB-WIKI; single model, 10-crop testing averaged
+  protocol_id: null
+  metric: mae
+  value: 3.49
+  source: Table III
+  checked: false
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016, standard challenge comparison (set of the value not stated explicitly; compared against the challenge ranking); training and validation sets both used for training; VGG-16 pre-trained on IMDB-WIKI; single model, 10-crop testing averaged
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2651
+  source: Table III
+  checked: false
+  notes: Second to OrangeLabs (0.2411, ensemble of 14 networks, private data); as stated in the text.
+notes: 'Values read from arXiv v1 (2207.05288v1, the accepted TIP version). Backbone: VGG-16 age network (IMDB-WIKI pre-trained) with a ResNet-50 VGGFace2 identity network and a personalized estimator meta-learner; ResNet-50 age network in one ablation. CS is shown only as curves (Fig. 4), not recorded. Per-demographic-group MAE on MORPH II (Table VIII), ablations without the full method (Tables V to VII, X to XII) and ChaLearn comparisons against other teams are not recorded. The paper reports one MAE per cross-validation setting and no standard deviation.'

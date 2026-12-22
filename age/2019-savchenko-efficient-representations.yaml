@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficient facial representations for age, gender and identity recognition in organizing photo albums using multi-output ConvNet
+  authors:
+  - Andrey V. Savchenko
+  year: 2019
+  venue: PeerJ Computer Science
+  doi: 10.7717/peerj-cs.197
+  arxiv: '1807.07718'
+  coverage: partial
+method: Multi-output MobileNet
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UTKFace-Age
+  protocol_stated: '"In the Wild" set preprocessed with dlib alignment (margin 0.4), 23,060 images with a detected face, 224x224; no training or fine-tuning on UTKFace; MobileNet pre-trained on VGGFace2 identity recognition, age head trained on IMDB-Wiki (300K images) plus Adience (15K images, interval put to its middle age); single model.'
+  protocol_id: null
+  metric: mae
+  value: 5.74
+  source: Table 5
+  checked: false
+  notes: Row 'Proposed MobileNet, pre-trained on VGGFace2' (base MobileNet frozen, head trained).
+- dataset: UTKFace-Age
+  protocol_stated: '"In the Wild" set preprocessed with dlib alignment (margin 0.4), 23,060 images with a detected face, 224x224; no training or fine-tuning on UTKFace; MobileNet pre-trained on VGGFace2, all layers then fine-tuned for age and gender on IMDB-Wiki plus Adience; single model.'
+  protocol_id: null
+  metric: mae
+  value: 5.44
+  source: Table 5
+  checked: false
+  notes: Row 'Proposed MobileNet, fine-tuned' (all layers fine-tuned).
+- dataset: UTKFace-Age
+  protocol_stated: 'All 23,708 images of the "Aligned & cropped faces" set provided by the UTKFace authors; no training on UTKFace; MobileNet pre-trained on VGGFace2, head trained on IMDB-Wiki plus Adience; single model.'
+  protocol_id: null
+  metric: mae
+  value: 6.00
+  source: Table 6
+  checked: false
+  notes: Row 'Proposed MobileNet, pre-trained on VGGFace2'.
+- dataset: UTKFace-Age
+  protocol_stated: 'All 23,708 images of the "Aligned & cropped faces" set provided by the UTKFace authors; no training on UTKFace; MobileNet pre-trained on VGGFace2, all layers fine-tuned on IMDB-Wiki plus Adience; single model.'
+  protocol_id: null
+  metric: mae
+  value: 5.96
+  source: Table 6
+  checked: false
+  notes: Row 'Proposed MobileNet, fine-tuned'.
+- dataset: UTKFace-Age
+  protocol_stated: 'Test set of the CORAL-CNN paper: 3,287 UTKFace photos of persons aged 21 to 60; the proposed model is not trained on UTKFace; pretraining and variant not stated for this value.'
+  protocol_id: null
+  metric: mae
+  value: 5.39
+  source: Section 3.2 (text after Table 6)
+  checked: false
+  notes: Text says 'the proposed model achieves 97.5% gender recognition accuracy and age prediction MAE 5.39'; which of the variants is not stated.
+notes: 'Read arXiv v3 (13 Jun 2019) PDF; tables read from page images. Backbone MobileNet v1. Age is a 100-class softmax head; MAE is computed from it. The paper is mainly about gender and identity recognition and photo-album clustering (coverage partial). Not recorded: age accuracy on UTKFace measured with the eight Adience ranges (a different protocol from Adience), gender results, video-based age accuracy on Eurecom Kinect, IMFDB and AFEW (Table 8), the single-head and ImageNet-initialised variants. Table 5 caption says "preprocessed UTKFace (In the Wild)"; the text gives 23,060 images; Table 6 uses 23,708 images.'
