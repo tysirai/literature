@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tysirai/literature/blob/main/schema/paper.schema.json",
+  "title": "Paper file (literature/1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "paper", "method", "taxonomy", "code", "weights", "tysirai_model", "results"],
+  "properties": {
+    "schema": {"const": "literature/1"},
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "year", "venue", "doi", "arxiv"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "year": {"type": "integer", "minimum": 1950, "maximum": 2100},
+        "venue": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"], "pattern": "^10\\.[0-9]{4,9}/\\S+$"},
+        "arxiv": {"type": ["string", "null"], "pattern": "^[0-9]{4}\\.[0-9]{4,5}$"},
+        "url": {"type": ["string", "null"], "pattern": "^https?://"}
+      }
+    },
+    "method": {"type": "string", "minLength": 1},
+    "taxonomy": {
+      "type": "object",
+      "required": ["task"],
+      "additionalProperties": {"type": "string"}
+    },
+    "code": {"type": ["string", "null"], "pattern": "^https?://"},
+    "weights": {"type": ["string", "null"], "pattern": "^https?://"},
+    "tysirai_model": {"type": ["string", "null"], "pattern": "^tysirai/[^\\s@]+(@\\S+)?$"},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dataset", "protocol_stated", "protocol_id", "metric", "value", "source", "checked"],
+        "properties": {
+          "dataset": {"type": "string", "minLength": 1},
+          "protocol_stated": {"type": "string", "minLength": 1},
+          "protocol_id": {"type": ["string", "null"]},
+          "metric": {"type": "string", "minLength": 1},
+          "value": {"type": "number"},
+          "source": {"type": "string", "minLength": 1},
+          "checked": {"type": "boolean"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "notes": {"type": ["string", "null"]}
+  }
+}

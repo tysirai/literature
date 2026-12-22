@@ -1,0 +1,34 @@
+# Contributing
+
+A contribution is a new paper, a new result of a listed paper, or a correction. All of them are pull requests. The general rules are in the [organization guide](https://github.com/tysirai/.github/blob/main/CONTRIBUTING.md); every commit is signed off (`git commit -s`).
+
+## Add a paper
+
+1. Copy [`template.yaml`](template.yaml) to `<topic>/<year>-<first-author>-<method>.yaml`, in lowercase with hyphens, for example `age/2020-doe-somenet.yaml`.
+2. Fill in the `paper` block. Give the DOI or the arXiv id when one exists.
+3. Add one item to `results` for each reported value that you take from the paper:
+   1. `dataset`: the name of the dataset card in [tysirai/catalog](https://github.com/tysirai/catalog/tree/main/datasets) (for example `AgeDB-Age`). When the dataset has no card, add its name to [`datasets.yaml`](datasets.yaml) in the same pull request and use that name.
+   2. `protocol_stated`: the split and the setup, in the words of the paper. Write `not stated` when the paper does not say.
+   3. `protocol_id`: leave `null` unless the paper uses exactly a protocol of the catalog.
+   4. `source`: the table or the page of the value.
+   5. `checked`: `true` only if you compared the value with the paper yourself.
+4. Leave `tysirai_model` as `null` unless the model is published under [huggingface.co/tysirai](https://huggingface.co/tysirai).
+5. Run the checks, then open the pull request.
+
+## Run the checks
+
+```bash
+uvx pre-commit run --all-files
+git clone --depth 1 https://github.com/tysirai/catalog _catalog
+uv run --no-project --with pyyaml python tools/check_datasets.py _catalog/datasets
+```
+
+## What is not accepted
+
+1. A value without a source, or a value that the paper does not report (for example a value read from a plot, or a value from another paper that cites it). A result reproduced by a third paper is added in the file of that third paper, with a note.
+2. Copied text, figures or tables of a paper. Notes are written in your own words.
+3. Judgements on a paper. Notes state facts that a reader needs to compare the value, for example the pretraining data or a different test subset.
+
+## Correct a value
+
+Open a pull request that changes the value and names the table or the page in its description. Set `checked: true` if you compared it with the paper.

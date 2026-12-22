@@ -1,0 +1,16 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.40.0
+    hooks:
+      - id: check-metaschema
+        files: ^schema/.*\.json$
+      - id: check-jsonschema
+        name: Validate the paper files
+        files: ^(template\.yaml|[a-z0-9][a-z0-9-]*/[^/]+\.yaml)$
+        args: ["--schemafile", "schema/paper.schema.json"]
