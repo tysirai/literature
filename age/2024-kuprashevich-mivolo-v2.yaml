@@ -33,4 +33,28 @@ results:
   source: Table 4
   checked: false
   notes: MiVOLO384, face + body.
+- dataset: IMDB-Clean-Age
+  protocol_stated: IMDB-clean test images (56,086); MiVOLO384 trained on LAGENDA_ext (extended train set, 807,694 samples); age performance in face + body mode.
+  protocol_id: null
+  metric: cs@5
+  value: 71.16
+  source: Table 1
+  checked: false
+  notes: MiVOLO384, face + body. The same value appears in Table 9. Body-only mode is 52.11 (Table 2).
+- dataset: CACD-Age
+  protocol_stated: CACD2000 test split; MiVOLO models evaluated in face + body mode. Training set for this row not stated in the table.
+  protocol_id: null
+  metric: cs@5
+  value: 73.26
+  source: Table 4
+  checked: false
+  notes: MiVOLO384, face + body.
+- dataset: Adience-Age
+  protocol_stated: Adience, 26,580 facial images, eight age group classes; regression predictions mapped to the nearest intervals (classes), following the MiVOLO paper; MiVOLO384 in body and face mode.
+  protocol_id: null
+  metric: accuracy
+  value: 69.43
+  source: Table 7
+  checked: false
+  notes: MiVOLO384, Input Body & face, not trained on Adience. Fold protocol not stated in the paper.
 notes: Preprint. The paper mainly compares multimodal LLMs with the specialized model MiVOLO384; only the MiVOLO384 rows are recorded. Values read from arXiv v4. The weights released for this model (MiVOLO V2) are the ones that tysirai/MiVOLO-v2-Age loads, with a face input only, while the values here use face and body.

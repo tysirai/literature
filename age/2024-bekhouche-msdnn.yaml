@@ -43,4 +43,44 @@ results:
   source: Table 1
   checked: false
   notes: EfficientNet backbone
-notes: Also reports MAE 3.25 on AFAD (Table 1), not recorded, and cross-dataset MAE (Table 3). The sentence ending the first paragraph of Section 4.4 swaps the CACD and AFAD values; Table 1 gives CACD 4.90 and AFAD 3.25.
+- dataset: AFAD-Age
+  protocol_stated: Training, validation and test sets following the same split proposed by CORAL [46]
+  protocol_id: null
+  metric: mae
+  value: 3.25
+  source: Table 1
+  checked: false
+  notes: EfficientNet backbone with multi-stage features. The text of Section 4.4 swaps the CACD and AFAD values; Table 1 is followed
+- dataset: AFAD-Age
+  protocol_stated: Training, validation and test sets following the same split proposed by CORAL [46]
+  protocol_id: null
+  metric: cs@5
+  value: 80.17
+  source: Section 4.4 text (read from Figure 2)
+  checked: false
+  notes: EfficientNet backbone with multi-stage features; percentage of correct age estimates within 5 years of absolute error, given in the text, no table
+- dataset: MORPH-II-Age
+  protocol_stated: Training, validation and test sets following the same split proposed by CORAL [46]
+  protocol_id: null
+  metric: cs@5
+  value: 86.66
+  source: Section 4.4 text (read from Figure 2)
+  checked: false
+  notes: EfficientNet backbone with multi-stage features; percentage of correct age estimates within 5 years of absolute error, given in the text, no table
+- dataset: CACD-Age
+  protocol_stated: Training, validation and test sets following the same split proposed by CORAL [46]
+  protocol_id: null
+  metric: cs@5
+  value: 65.31
+  source: Section 4.4 text (read from Figure 2)
+  checked: false
+  notes: EfficientNet backbone with multi-stage features; percentage of correct age estimates within 5 years of absolute error, given in the text, no table
+- dataset: CACD-Age
+  protocol_stated: Training, validation and test sets following the same split proposed by CORAL [46]
+  protocol_id: null
+  metric: cs@10
+  value: 88.86
+  source: Section 4.4 text (read from Figure 2)
+  checked: false
+  notes: EfficientNet backbone with multi-stage features; percentage of correct age estimates within 10 years of absolute error, given in the text, no table
+notes: Also reports cross-dataset MAE and CS (Table 3), not recorded. The sentence ending the first paragraph of Section 4.4 swaps the CACD and AFAD values; Table 1 gives CACD 4.90 and AFAD 3.25.

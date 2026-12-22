@@ -56,4 +56,44 @@ results:
   source: Table 4
   checked: false
   notes: MiVOLO-D1 Face; the AgeDB split was not found in the paper.
+- dataset: IMDB-Clean-Age
+  protocol_stated: IMDB-clean original split (183,886 train, 45,971 validation, 56,086 test images); tested with face and body input; trained on the proprietary LAGENDA train set.
+  protocol_id: null
+  metric: cs@5
+  value: 69.72
+  source: Table 3
+  checked: false
+  notes: MiVOLO-D1, Train Set Lagenda, Face&Body.
+- dataset: IMDB-Clean-Age
+  protocol_stated: IMDB-clean original split; trained on IMDB-clean train; tested with face and body input.
+  protocol_id: null
+  metric: cs@5
+  value: 68.32
+  source: Table 3
+  checked: false
+  notes: MiVOLO-D1†, Train Set IMDB (the released open-data model), Face&Body.
+- dataset: UTKFace-Age
+  protocol_stated: 'UTKFace: no official splits; the same split as Berg et al. [4] is used, ages in [21, 60]. Tested with face and body input; trained on the proprietary LAGENDA train set (no fine-tuning on UTKFace).'
+  protocol_id: null
+  metric: cs@5
+  value: 74.16
+  source: Table 3
+  checked: false
+  notes: MiVOLO-D1, Train Set Lagenda, Face&Body.
+- dataset: UTKFace-Age
+  protocol_stated: UTKFace, same split as Berg et al. [4], ages in [21, 60]; model trained on IMDB-clean only; face and body input.
+  protocol_id: null
+  metric: cs@5
+  value: 59.46
+  source: Table 3
+  checked: false
+  notes: MiVOLO-D1†, Train Set IMDB, Face&Body. In this row of the arXiv source, the CS and gender columns of the last group are swapped (cells 97.72 and 59.46); 59.46 is taken as the CS.
+- dataset: Adience-Age
+  protocol_stated: Adience, 26,580 images, eight age group classes; coarse aligned images, faces localized with the paper's own detector model; classification accuracy computed over all five-fold sets; MiVOLO-D1 trained on the LAGENDA train set, regression output mapped to the classification ranges, no other changes.
+  protocol_id: null
+  metric: accuracy
+  value: 68.69
+  source: Table 4
+  checked: false
+  notes: MiVOLO-D1 Face (face input only), not trained on Adience.
 notes: Values read from arXiv v2. Published in the proceedings of AIST 2023 (Lecture Notes in Computer Science), which appeared in 2024. No MORPH II result. The LAGENDA training set is proprietary.
