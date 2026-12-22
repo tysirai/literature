@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MiVOLO: Multi-input Transformer for Age and Gender Estimation'
+  authors:
+  - Maksim Kuprashevich
+  - Irina Tolstykh
+  year: 2023
+  venue: AIST
+  doi: 10.1007/978-3-031-54534-4_15
+  arxiv: '2307.04616'
+method: MiVOLO
+taxonomy:
+  task: age-estimation
+code: https://github.com/WildChlamydia/MiVOLO
+weights: null
+tysirai_model: null
+results:
+- dataset: IMDB-Clean-Age
+  protocol_stated: IMDB-clean original split (183,886 train, 45,971 validation, 56,086 test images); tested with face and body input; trained on the proprietary LAGENDA train set.
+  protocol_id: null
+  metric: mae
+  value: 4.09
+  source: Table 3
+  checked: false
+  notes: MiVOLO-D1, Train Set Lagenda, Face&Body. Face-only 4.15, body-only 6.66 in the same row.
+- dataset: IMDB-Clean-Age
+  protocol_stated: IMDB-clean original split; trained on IMDB-clean train; tested with face and body input.
+  protocol_id: null
+  metric: mae
+  value: 4.24
+  source: Table 3
+  checked: false
+  notes: MiVOLO-D1†, Train Set IMDB (the released open-data model), Face&Body.
+- dataset: UTKFace-Age
+  protocol_stated: 'UTKFace: no official splits; the same split as Berg et al. [4] is used, ages in [21, 60]. Tested with face and body input; trained on the proprietary LAGENDA train set (no fine-tuning on UTKFace).'
+  protocol_id: null
+  metric: mae
+  value: 3.7
+  source: Table 3
+  checked: false
+  notes: MiVOLO-D1, Train Set Lagenda, Face&Body.
+- dataset: UTKFace-Age
+  protocol_stated: UTKFace, same split as Berg et al. [4], ages in [21, 60]; model trained on IMDB-clean only; face and body input.
+  protocol_id: null
+  metric: mae
+  value: 5.1
+  source: Table 3
+  checked: false
+  notes: MiVOLO-D1†, Train Set IMDB, Face&Body. In this row of the arXiv source, the CS and gender columns of the last group are swapped; 5.10 is the MAE.
+- dataset: AgeDB-Age
+  protocol_stated: AgeDB regression benchmark; MiVOLO-D1 (face input) trained on the LAGENDA train set, applied without modification.
+  protocol_id: null
+  metric: mae
+  value: 5.55
+  source: Table 4
+  checked: false
+  notes: MiVOLO-D1 Face; the AgeDB split was not found in the paper.
+notes: Values read from arXiv v2. Published in the proceedings of AIST 2023 (Lecture Notes in Computer Science), which appeared in 2024. No MORPH II result. The LAGENDA training set is proprietary.

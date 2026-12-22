@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Mean-Variance Loss for Deep Age Estimation from a Face
+  authors:
+  - Hongyu Pan
+  - Hu Han
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2018
+  venue: CVPR
+  doi: 10.1109/cvpr.2018.00554
+  arxiv: null
+method: Mean-Variance Loss
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH Album II (55,134 images, 13,617 subjects, ages 16 to 77); five-fold random split (RS) protocol over all images. VGG-16 pre-trained on ImageNet 2012 only.
+  protocol_id: null
+  metric: mae
+  value: 2.41
+  source: Table 3
+  checked: false
+  notes: Proposed, RS
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH Album II; five-fold subject-exclusive (SE) protocol (images of one subject appear in only one fold). VGG-16 pre-trained on ImageNet 2012 only.
+  protocol_id: null
+  metric: mae
+  value: 2.8
+  source: Table 3
+  checked: false
+  notes: Proposed, SE
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH Album II; five-fold random split (RS). VGG-16 also pre-trained on IMDB-WIKI.
+  protocol_id: null
+  metric: mae
+  value: 2.16
+  source: Table 3
+  checked: false
+  notes: Proposed (IMDB-WIKI), RS
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH Album II; five-fold subject-exclusive (SE). VGG-16 also pre-trained on IMDB-WIKI.
+  protocol_id: null
+  metric: mae
+  value: 2.79
+  source: Table 3
+  checked: false
+  notes: Proposed (IMDB-WIKI), SE
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) protocol. Table 4; text says AlexNet is used for FG-NET. Not pre-trained on IMDB-WIKI.
+  protocol_id: null
+  metric: mae
+  value: 4.1
+  source: Table 4
+  checked: false
+  notes: Proposed
+- dataset: FG-NET-Age
+  protocol_stated: 'Leave-one-person-out (LOPO) protocol. Table 4 footnote: IMDB-WIKI dataset was used to pre-train the model.'
+  protocol_id: null
+  metric: mae
+  value: 2.68
+  source: Table 4
+  checked: false
+  notes: Proposed (IMDB-WIKI)
+notes: Table 3 gives the random-split (RS) and subject-exclusive (SE) values in one cell. Also reports the epsilon-error on CLAP2016.
