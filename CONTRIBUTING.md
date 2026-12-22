@@ -7,7 +7,7 @@ A contribution is a new paper, a new result of a listed paper, or a correction. 
 1. `method`: the paper proposes a method. `method` is its name, and `results` holds the values of this method only.
 2. `comparative`: the paper runs several existing methods itself under one protocol. `method` is `null`. Each result names the evaluated method in its own `method` field; when the paper that proposed this method is listed, `method_paper` points to its file (for example `age/2018-doe-somenet`).
 3. `review`: the paper surveys the literature. `method` is `null` and `results` is empty. The notes state its scope.
-4. `dataset`: the paper introduces a dataset. `results` holds the baselines that it reports, with `method` in each result.
+4. `dataset`: the paper introduces a dataset. `method` is `null`, and `results` holds the baselines that it reports, with `method` in each result.
 
 A paper that proposes a method and also compares it with values cited from other papers is a `method` paper: the cited values are not copied.
 
