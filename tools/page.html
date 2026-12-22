@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TysirAI literature tables</title>
+<style>
+  :root { color-scheme: light dark; --accent: #2b59c3; --line: #8884; --warn: #a15c00; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #8fb0ff; --warn: #f0b860; } }
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0 auto; padding: 1rem; max-width: 1400px; }
+  h1 { font-size: 1.4rem; margin: 0 0 .3rem; }
+  a { color: var(--accent); }
+  form { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: 1rem 0; align-items: end; }
+  label { display: grid; gap: .15rem; font-size: .85rem; }
+  select, input { font: inherit; padding: .25rem .4rem; }
+  .note { border-left: 3px solid var(--accent); padding: .2rem .7rem; margin: .6rem 0; }
+  .warn { border-color: var(--warn); color: var(--warn); }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  caption { text-align: left; padding: .4rem 0; font-weight: 600; }
+  th, td { border-bottom: 1px solid var(--line); padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th button { font: inherit; font-weight: 600; background: none; border: 0; color: inherit; cursor: pointer; padding: 0; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.group th { background: #8882; font-weight: 600; }
+  .tag { border: 1px solid var(--line); border-radius: .6rem; padding: 0 .4rem; font-size: .78rem; white-space: nowrap; }
+  .small { font-size: .8rem; opacity: .8; }
+</style>
+</head>
+<body>
+<h1>TysirAI literature tables</h1>
+<p>The results that papers report, per topic. This is not a leaderboard: the values are copied from the papers, which use different protocols.
+The column <b>Ours</b> gives the value of the <a href="https://huggingface.co/tysirai">TysirAI leaderboard</a> when we tested the model of the paper.
+Source and contributions: <a href="https://github.com/tysirai/literature">github.com/tysirai/literature</a>.</p>
+
+<form id="filters" onsubmit="return false">
+  <label>Topic <select id="topic"></select></label>
+  <label>Dataset <select id="dataset"></select></label>
+  <label>Type of paper <select id="type"></select></label>
+  <label>Status <select id="status"></select></label>
+  <label>Search <input id="search" type="search" placeholder="method, author, title"></label>
+  <label><span>Order</span> <select id="order">
+    <option value="protocol">grouped by stated protocol</option>
+    <option value="year">by year</option>
+    <option value="value">by value</option>
+  </select></label>
+</form>
+
+<p id="coverage" class="note" aria-live="polite"></p>
+<p id="warning" class="note warn" hidden>Sorted by value within each dataset, across protocols: values under different protocols are not comparable.</p>
+
+<div class="wrap">
+<table>
+  <caption id="caption"></caption>
+  <thead><tr>
+    <th scope="col">Method</th><th scope="col">Paper</th><th scope="col">Type</th><th scope="col">Dataset</th>
+    <th scope="col">Metric</th><th scope="col">Reported</th><th scope="col">Checked</th><th scope="col">Ours</th>
+    <th scope="col">Status</th><th scope="col">Source and notes</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</div>
+
+<h2 id="others-title" hidden>Papers without recorded values</h2>
+<ul id="others"></ul>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, attrs) => { const e = document.createElement(tag); if (text != null) e.textContent = text; Object.assign(e, attrs || {}); return e; };
+const STATUS = {
+  reproduced: "reproduced (same protocol)", differs: "differs (same protocol)", not_comparable: "tested, protocol differs or is unknown",
+  not_on_board: "our model, dataset not on the board", no_board: "our model, no board read", not_covered: "not covered",
+};
+let table = null;
+let request = 0;  // the latest topic asked for, so a slow earlier answer is dropped
+
+function options(select, values, all) {
+  const keep = select.value;
+  select.replaceChildren(...(all ? [el("option", all, { value: "" })] : []), ...values.map((v) => el("option", STATUS[v] || v, { value: v })));
+  if ([...select.options].some((o) => o.value === keep)) select.value = keep;
+}
+
+function shortAuthors(p) {
+  const last = (name) => name.split(" ").slice(-1)[0];
+  const a = p.authors;
+  return a.length > 2 ? `${last(a[0])} et al.` : a.map(last).join(" and ");
+}
+
+function paperCell(p) {
+  const td = el("td");
+  const url = p.doi ? `https://doi.org/${p.doi}` : p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : p.url;
+  td.append(url ? el("a", `${shortAuthors(p)} ${p.year}`, { href: url, title: p.title }) : el("span", `${shortAuthors(p)} ${p.year}`, { title: p.title }));
+  if (p.venue) td.append(el("div", p.venue, { className: "small" }));
+  if (p.coverage === "partial") td.append(el("span", "partly on this topic", { className: "tag" }));
+  if (p.notes) td.title = p.notes;
+  return td;
+}
+
+function draw() {
+  const papers = Object.fromEntries(table.papers.map((p) => [p.id, p]));
+  const q = $("search").value.trim().toLowerCase();
+  const rows = table.results.filter((r) => {
+    const p = papers[r.paper];
+    return (!$("dataset").value || r.dataset === $("dataset").value) && (!$("type").value || p.type === $("type").value)
+      && (!$("status").value || r.status === $("status").value)
+      && (!q || [r.method, p.title, p.authors.join(" "), r.notes, r.protocol_stated].join(" ").toLowerCase().includes(q));
+  });
+  const order = $("order").value;
+  const year = (r) => papers[r.paper].year;
+  rows.sort(order === "value" ? (a, b) => a.dataset.localeCompare(b.dataset) || a.metric.localeCompare(b.metric) || a.value - b.value
+    : order === "year" ? (a, b) => year(a) - year(b) || a.paper.localeCompare(b.paper)
+    : (a, b) => a.dataset.localeCompare(b.dataset) || a.protocol_stated.localeCompare(b.protocol_stated) || a.value - b.value);
+  $("warning").hidden = order !== "value";
+  const body = $("rows");
+  body.replaceChildren();
+  let group = null;
+  for (const r of rows) {
+    const p = papers[r.paper];
+    if (order === "protocol" && group !== r.dataset + "|" + r.protocol_stated) {
+      group = r.dataset + "|" + r.protocol_stated;
+      const tr = el("tr", null, { className: "group" });
+      tr.append(el("th", `${r.dataset}: ${r.protocol_stated}`, { colSpan: 10, scope: "colgroup" }));
+      body.append(tr);
+    }
+    const tr = el("tr");
+    const notes = el("td", r.source);
+    if (order !== "protocol") notes.append(el("div", r.protocol_stated, { className: "small" }));
+    if (r.notes) notes.append(el("div", r.notes, { className: "small" }));
+    const ours = el("td", r.ours ? r.ours.value.toFixed(2) : "", { className: "num" });
+    if (r.ours) ours.title = `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model})`;
+    tr.append(el("td", r.method), paperCell(p), el("td", p.type), el("td", r.dataset), el("td", r.metric),
+      el("td", r.value.toFixed(Math.max(2, (String(r.value).split(".")[1] || "").length)), { className: "num" }), el("td", r.checked ? "yes" : "no"), ours,
+      el("td", STATUS[r.status] || r.status), notes);
+    body.append(tr);
+  }
+  $("caption").textContent = `${rows.length} of ${table.results.length} reported values`;
+  const without = table.papers.filter((p) => !table.results.some((r) => r.paper === p.id) && (!$("type").value || p.type === $("type").value)
+    && (!q || [p.title, p.authors.join(" "), p.notes].join(" ").toLowerCase().includes(q)));
+  $("others-title").hidden = without.length === 0;
+  $("others").replaceChildren(...without.map((p) => {
+    const li = el("li");
+    const cell = paperCell(p);
+    li.append(...cell.childNodes, el("span", ` ${p.type}: ${p.title}. ${p.notes || ""}`));
+    return li;
+  }));
+}
+
+async function load(file) {
+  const mine = ++request;
+  let fetched;
+  try {
+    const response = await fetch(file);
+    if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+    fetched = await response.json();
+  } catch (error) {
+    if (mine !== request) return;
+    table = { papers: [], results: [] };
+    draw();
+    $("coverage").textContent = `The table could not be loaded: ${error.message}`;
+    return;
+  }
+  if (mine !== request) return;
+  table = fetched;
+  const c = table.coverage;
+  $("coverage").textContent = `${c.papers} papers (${Object.entries(c.by_type).map(([t, n]) => `${n} ${t}`).join(", ")}), ${c.values} values, `
+    + `${c.values_checked} checked by a person. TysirAI has a value for ${c.papers_with_our_value} of the ${c.by_type.method || 0} method papers.`;
+  options($("dataset"), [...new Set(table.results.map((r) => r.dataset))].sort(), "all");
+  options($("type"), [...new Set(table.papers.map((p) => p.type))].sort(), "all");
+  options($("status"), [...new Set(table.results.map((r) => r.status))].sort(), "all");
+  draw();
+}
+
+(async () => {
+  const index = await (await fetch("index.json")).json();
+  options($("topic"), index.topics.map((t) => t.topic));
+  $("topic").addEventListener("change", () => load(index.topics.find((t) => t.topic === $("topic").value).file));
+  for (const id of ["dataset", "type", "status", "order"]) $(id).addEventListener("change", draw);
+  $("search").addEventListener("input", draw);
+  if (index.topics.length) await load(index.topics[0].file);
+})().catch((error) => { $("coverage").textContent = `The tables could not be loaded: ${error.message}`; });
+</script>
+</body>
+</html>
