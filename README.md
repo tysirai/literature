@@ -22,6 +22,19 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 
 Other topics are added one at a time, when a pack or a paper of TysirAI needs them.
 
+## Types of papers
+
+A value does not mean the same thing in every paper, so each paper file states its type (`paper.type`), and the tables keep the types apart.
+
+| Type | The paper | Its results |
+|---|---|---|
+| `method` | proposes a method | the values of its own method, as the authors report them |
+| `comparative` | runs several existing methods under one protocol | one value per evaluated method, each with `method` and, when the original paper is listed, `method_paper` |
+| `review` | surveys the literature | none: a review copies its values from other papers, and each value belongs to the file of the paper that reports it |
+| `dataset` | introduces a dataset | the baselines that it reports, if any |
+
+A method can therefore have several values on one dataset: the value of its own paper, and the values of the comparative studies that ran it again.
+
 ## How a paper is linked to what TysirAI tested
 
 1. `tysirai_model` names the model of the TysirAI catalog that corresponds to the paper, or is `null`.

@@ -2,9 +2,18 @@
 
 A contribution is a new paper, a new result of a listed paper, or a correction. All of them are pull requests. The general rules are in the [organization guide](https://github.com/tysirai/.github/blob/main/CONTRIBUTING.md); every commit is signed off (`git commit -s`).
 
+## Choose the type
+
+1. `method`: the paper proposes a method. `method` is its name, and `results` holds the values of this method only.
+2. `comparative`: the paper runs several existing methods itself under one protocol. `method` is `null`. Each result names the evaluated method in its own `method` field; when the paper that proposed this method is listed, `method_paper` points to its file (for example `age/2018-doe-somenet`).
+3. `review`: the paper surveys the literature. `method` is `null` and `results` is empty. The notes state its scope.
+4. `dataset`: the paper introduces a dataset. `results` holds the baselines that it reports, with `method` in each result.
+
+A paper that proposes a method and also compares it with values cited from other papers is a `method` paper: the cited values are not copied.
+
 ## Add a paper
 
-1. Copy [`template.yaml`](template.yaml) to `<topic>/<year>-<first-author>-<method>.yaml`, in lowercase with hyphens, for example `age/2020-doe-somenet.yaml`.
+1. Copy [`template.yaml`](template.yaml) to `<topic>/<year>-<first-author>-<method>.yaml`, in lowercase with hyphens, for example `age/2020-doe-somenet.yaml`. A comparative study or a review takes a short name in place of the method, for example `age/2021-doe-survey.yaml`.
 2. Fill in the `paper` block. Give the DOI or the arXiv id when one exists (`2001.01234`, `2001.01234v2` or the old form `cs/0112017`).
 3. Add one item to `results` for each reported value that you take from the paper:
    1. `dataset`: the name of the dataset card in [tysirai/catalog](https://github.com/tysirai/catalog/tree/main/datasets) (for example `AgeDB-Age`). When the dataset has no card, add its name to [`datasets.yaml`](datasets.yaml) in the same pull request and use that name.
