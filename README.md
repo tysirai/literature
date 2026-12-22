@@ -18,7 +18,7 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 
 | Topic | Papers |
 |---|---|
-| [`age/`](age/) | Age estimation from face images: 36 works (27 method papers, 4 comparative studies, 3 reviews, 2 theses), 272 values, none checked by a person yet. |
+| [`age/`](age/) | Age estimation from face images: 36 works (27 method papers, 4 comparative studies, 3 reviews, 2 theses), 356 values, none checked by a person yet. |
 
 Other topics are added one at a time, when a pack or a paper of TysirAI needs them.
 
@@ -48,8 +48,8 @@ From these three fields, the build (`tools/build.py`) adds to each reported valu
 
 | Status | Meaning |
 |---|---|
-| `reproduced` | our model, the same protocol, and our value is within 5 % of the reported one |
-| `differs` | our model, the same protocol, and our value is farther than 5 % |
+| `reproduced` | our model, the same protocol, and our value is within 5 % of the reported one (for a cumulative score or an accuracy, within 1 percentage point) |
+| `differs` | our model, the same protocol, and our value is farther |
 | `not_comparable` | our model and the same dataset, but the protocol differs or is not stated as one of ours (`protocol_match` is `different` or `unknown`): both values are shown and not compared |
 | `not_on_board` | our model, but the leaderboard has no value on this dataset |
 | `no_board` | our model, but the topic has no leaderboard in `tools/boards.json` |

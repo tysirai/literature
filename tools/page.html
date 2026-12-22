@@ -35,6 +35,7 @@ Source and contributions: <a href="https://github.com/tysirai/literature">github
 <form id="filters" onsubmit="return false">
   <label>Topic <select id="topic"></select></label>
   <label>Dataset <select id="dataset"></select></label>
+  <label>Metric <select id="metric"></select></label>
   <label>Type of paper <select id="type"></select></label>
   <label>Status <select id="status"></select></label>
   <label>Search <input id="search" type="search" placeholder="method, author, title"></label>
@@ -53,7 +54,7 @@ Source and contributions: <a href="https://github.com/tysirai/literature">github
   <caption id="caption"></caption>
   <thead><tr>
     <th scope="col">Method</th><th scope="col">Paper</th><th scope="col">Type</th><th scope="col">Dataset</th>
-    <th scope="col">Metric</th><th scope="col">Reported</th><th scope="col">Checked</th><th scope="col">Ours</th>
+    <th scope="col">Metric</th><th scope="col" title="mae in years; cs and accuracy in percent">Reported</th><th scope="col">Checked</th><th scope="col">Ours</th>
     <th scope="col">Status</th><th scope="col">Source and notes</th>
   </tr></thead>
   <tbody id="rows"></tbody>
@@ -67,6 +68,7 @@ Source and contributions: <a href="https://github.com/tysirai/literature">github
 "use strict";
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, attrs) => { const e = document.createElement(tag); if (text != null) e.textContent = text; Object.assign(e, attrs || {}); return e; };
+const percent = (metric) => metric.startsWith("cs@") || metric.startsWith("accuracy");
 const STATUS = {
   reproduced: "reproduced (same protocol)", differs: "differs (same protocol)", not_comparable: "tested, protocol differs or is unknown",
   not_on_board: "our model, dataset not on the board", no_board: "our model, no board read", not_covered: "not covered",
@@ -102,6 +104,7 @@ function draw() {
   const rows = table.results.filter((r) => {
     const p = papers[r.paper];
     return (!$("dataset").value || r.dataset === $("dataset").value) && (!$("type").value || p.type === $("type").value)
+      && (!$("metric").value || r.metric === $("metric").value)
       && (!$("status").value || r.status === $("status").value)
       && (!q || [r.method, p.title, p.authors.join(" "), r.notes, r.protocol_stated].join(" ").toLowerCase().includes(q));
   });
@@ -109,7 +112,7 @@ function draw() {
   const year = (r) => papers[r.paper].year;
   rows.sort(order === "value" ? (a, b) => a.dataset.localeCompare(b.dataset) || a.metric.localeCompare(b.metric) || a.value - b.value
     : order === "year" ? (a, b) => year(a) - year(b) || a.paper.localeCompare(b.paper)
-    : (a, b) => a.dataset.localeCompare(b.dataset) || a.protocol_stated.localeCompare(b.protocol_stated) || a.value - b.value);
+    : (a, b) => a.dataset.localeCompare(b.dataset) || a.protocol_stated.localeCompare(b.protocol_stated) || a.metric.localeCompare(b.metric) || a.value - b.value);
   $("warning").hidden = order !== "value";
   const body = $("rows");
   body.replaceChildren();
@@ -126,10 +129,10 @@ function draw() {
     const notes = el("td", r.source);
     if (order !== "protocol") notes.append(el("div", r.protocol_stated, { className: "small" }));
     if (r.notes) notes.append(el("div", r.notes, { className: "small" }));
-    const ours = el("td", r.ours ? r.ours.value.toFixed(2) : "", { className: "num" });
+    const ours = el("td", r.ours ? r.ours.value.toFixed(2) + (percent(r.metric) ? " %" : "") : "", { className: "num" });
     if (r.ours) ours.title = `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model})`;
-    tr.append(el("td", r.method), paperCell(p), el("td", p.type), el("td", r.dataset), el("td", r.metric),
-      el("td", r.value.toFixed(Math.max(2, (String(r.value).split(".")[1] || "").length)), { className: "num" }), el("td", r.checked ? "yes" : "no"), ours,
+    tr.append(el("td", r.method), paperCell(p), el("td", p.type), el("td", r.dataset), el("td", r.metric.replace("_", " ")),
+      el("td", r.value.toFixed(Math.max(percent(r.metric) ? 1 : 2, (String(r.value).split(".")[1] || "").length)) + (percent(r.metric) ? " %" : ""), { className: "num" }), el("td", r.checked ? "yes" : "no"), ours,
       el("td", STATUS[r.status] || r.status), notes);
     body.append(tr);
   }
@@ -165,6 +168,7 @@ async function load(file) {
   $("coverage").textContent = `${c.papers} papers (${Object.entries(c.by_type).map(([t, n]) => `${n} ${t}`).join(", ")}), ${c.values} values, `
     + `${c.values_checked} checked by a person. TysirAI has a value for ${c.papers_with_our_value} of the ${c.by_type.method || 0} method papers.`;
   options($("dataset"), [...new Set(table.results.map((r) => r.dataset))].sort(), "all");
+  options($("metric"), [...new Set(table.results.map((r) => r.metric))].sort(), "all");
   options($("type"), [...new Set(table.papers.map((p) => p.type))].sort(), "all");
   options($("status"), [...new Set(table.results.map((r) => r.status))].sort(), "all");
   draw();
@@ -174,7 +178,7 @@ async function load(file) {
   const index = await (await fetch("index.json")).json();
   options($("topic"), index.topics.map((t) => t.topic));
   $("topic").addEventListener("change", () => load(index.topics.find((t) => t.topic === $("topic").value).file));
-  for (const id of ["dataset", "type", "status", "order"]) $(id).addEventListener("change", draw);
+  for (const id of ["dataset", "metric", "type", "status", "order"]) $(id).addEventListener("change", draw);
   $("search").addEventListener("input", draw);
   if (index.topics.length) await load(index.topics[0].file);
 })().catch((error) => { $("coverage").textContent = `The tables could not be loaded: ${error.message}`; });

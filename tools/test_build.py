@@ -18,6 +18,9 @@ def result(dataset, value, protocol_id=None, **more):
     return {"dataset": dataset, "protocol_stated": "p", "protocol_id": protocol_id, "metric": "mae", "value": value, "source": "Table 1", "checked": False, **more}
 
 
+assert build.close("mae", 4.0, 4.1) and not build.close("mae", 4.0, 4.3)
+assert build.close("cs@5", 89.5, 90.0) and not build.close("cs@5", 87.0, 90.0)  # 3 points is within 5 %
+
 with tempfile.TemporaryDirectory() as tmp:
     tmp = pathlib.Path(tmp)
     (tmp / "board").mkdir()
@@ -26,7 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
         {"name": "split1", "card": "tysirai/U-Age@v1", "protocol": "age/u@v1"},
         {"name": "C", "card": "tysirai/C-Age@v1", "protocol": "age/c@v1"}]}), "utf-8")
     (tmp / "board" / "results.jsonl").write_text(json.dumps({"model": "tysirai/Ours", "datasets": {
-        "split0": {"mae": 3.0, "n": 10}, "split1": {"mae": 5.0}, "C": {"mae": 2.0, "mae_by_group": {}}}}) + "\n", "utf-8")
+        "split0": {"mae": 3.0, "n": 10}, "split1": {"mae": 5.0}, "C": {"mae": 2.0, "cs@5": 0.75, "mae_by_group": {}}}}) + "\n", "utf-8")
     (tmp / "repo" / "age").mkdir(parents=True)
     (tmp / "repo" / "_hidden").mkdir()
     files = {
@@ -50,6 +53,7 @@ with tempfile.TemporaryDirectory() as tmp:
         ("2022-c-study", "C-Age", "not_covered", None, None),   # a second run of a method is not our model
     ], got
     assert table["results"][6]["method"] == "M" and table["results"][0]["method"] == "M"
+    assert build.load_board((tmp / "board").as_uri())[("tysirai/Ours", "C-Age", "cs@5")] == {"age/c@v1": 75.0}  # share to percent
     build.build(tmp / "repo", tmp / "out2", {})
     statuses = {r["status"] for r in json.loads((tmp / "out2" / "age.json").read_text("utf-8"))["results"]}
     assert statuses == {"no_board", "not_covered"}, statuses  # no board configured is not the same as not on the board

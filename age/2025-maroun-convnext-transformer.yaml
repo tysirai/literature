@@ -42,4 +42,36 @@ results:
   source: Table 9
   checked: false
   notes: hybrid ConvNeXt-Transformer; ConvNeXt alone 4.23, ViT alone 5.1
-notes: Also reports MAE on AFAD (3.09 for the hybrid, Table 8), not recorded. One sentence in Section 5 says subject-independent splitting is used, while Section 4.3 states random splitting without subject exclusivity. Also reports CS@5 (Tables 10 to 12).
+- dataset: AFAD-Age
+  protocol_stated: CORAL partitions; random splitting, no subject exclusivity; ImageNet pretraining followed by fine-tuning
+  protocol_id: null
+  metric: mae
+  value: 3.09
+  source: Table 8
+  checked: false
+  notes: ConvNeXt-Transformer hybrid
+- dataset: MORPH-II-Age
+  protocol_stated: CORAL partitions; random splitting of album datasets, images of a person at different ages may appear in both train and test (no subject exclusivity); ImageNet pretraining followed by fine-tuning
+  protocol_id: null
+  metric: cs@5
+  value: 78.65
+  source: Table 10
+  checked: false
+  notes: ConvNeXt-Transformer hybrid; cumulative score for age errors within a 5-year range. The ConvNeXt-only row of the same table is 90.1 and the ViT-only row 86.33
+- dataset: CACD-Age
+  protocol_stated: CORAL partitions; random splitting, no subject exclusivity; ImageNet pretraining followed by fine-tuning
+  protocol_id: null
+  metric: cs@5
+  value: 72.0
+  source: Table 11
+  checked: false
+  notes: ConvNeXt-Transformer hybrid; cumulative score for age errors within a 5-year range
+- dataset: IMDB-Clean-Age
+  protocol_stated: Original IMDB-Clean split, MiVOLO face-cropping protocol; ImageNet pretraining followed by fine-tuning
+  protocol_id: null
+  metric: cs@5
+  value: 67.71
+  source: Table 12
+  checked: false
+  notes: ConvNeXt-Transformer hybrid; cumulative score for age errors within a 5-year range
+notes: One sentence in Section 5 says subject-independent splitting is used, while Section 4.3 states random splitting without subject exclusivity.
