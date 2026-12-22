@@ -30,9 +30,9 @@ with tempfile.TemporaryDirectory() as tmp:
     (tmp / "repo" / "age").mkdir(parents=True)
     (tmp / "repo" / "_hidden").mkdir()
     files = {
-        "2020-a-m": paper("tysirai/Ours@v1", [result("U-Age", 4.1, "age/u@v1"), result("U-Age", 9.0, "age/u@v1"), result("C-Age", 2.0), result("X-Age", 1.0)]),
+        "2020-a-m": paper("tysirai/Ours@v1", [result("U-Age", 4.1, "age/u@v1"), result("U-Age", 9.0, "age/u@v1"), result("C-Age", 2.0), result("C-Age", 2.0, "age/other@v1"), result("X-Age", 1.0)]),
         "2021-b-m": paper(None, [result("C-Age", 2.0)]),
-        "2022-c-study": paper(None, [result("C-Age", 2.5, method="M", method_paper="age/2020-a-m")], kind="comparative"),
+        "2022-c-study": paper("tysirai/Ours", [result("C-Age", 2.5, method="M", method_paper="age/2020-a-m")], kind="comparative"),
         "2023-d-survey": paper(None, [], kind="review"),
     }
     for name, content in files.items():
@@ -43,14 +43,18 @@ with tempfile.TemporaryDirectory() as tmp:
     assert got == [
         ("2020-a-m", "U-Age", "reproduced", "same", 4.0),      # mean of the two splits, within 5 % of 4.1
         ("2020-a-m", "U-Age", "differs", "same", 4.0),
-        ("2020-a-m", "C-Age", "other_protocol", "different", 2.0),  # equal values, but the paper states no protocol of ours
+        ("2020-a-m", "C-Age", "not_comparable", "unknown", 2.0),  # equal values, but the paper states no protocol of ours
+        ("2020-a-m", "C-Age", "not_comparable", "different", 2.0),
         ("2020-a-m", "X-Age", "not_on_board", None, None),
         ("2021-b-m", "C-Age", "not_covered", None, None),
         ("2022-c-study", "C-Age", "not_covered", None, None),   # a second run of a method is not our model
     ], got
-    assert table["results"][5]["method"] == "M" and table["results"][0]["method"] == "M"
-    assert table["coverage"] == {"papers": 4, "by_type": {"comparative": 1, "method": 2, "review": 1}, "papers_with_our_model": 1,
-                                 "papers_with_our_value": 1, "values": 6, "values_checked": 0}, table["coverage"]
+    assert table["results"][6]["method"] == "M" and table["results"][0]["method"] == "M"
+    build.build(tmp / "repo", tmp / "out2", {})
+    statuses = {r["status"] for r in json.loads((tmp / "out2" / "age.json").read_text("utf-8"))["results"]}
+    assert statuses == {"no_board", "not_covered"}, statuses  # no board configured is not the same as not on the board
+    assert table["coverage"] == {"papers": 4, "by_type": {"comparative": 1, "method": 2, "review": 1}, "papers_with_our_model": 2,
+                                 "papers_with_our_value": 1, "values": 7, "values_checked": 0}, table["coverage"]
     assert [t["topic"] for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"]] == ["age"]
     assert (tmp / "out" / "index.html").is_file()
 print("build: ok")

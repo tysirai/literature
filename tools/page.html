@@ -46,7 +46,7 @@ Source and contributions: <a href="https://github.com/tysirai/literature">github
 </form>
 
 <p id="coverage" class="note" aria-live="polite"></p>
-<p id="warning" class="note warn" hidden>Sorted by value across protocols: values under different protocols are not comparable.</p>
+<p id="warning" class="note warn" hidden>Sorted by value within each dataset, across protocols: values under different protocols are not comparable.</p>
 
 <div class="wrap">
 <table>
@@ -68,10 +68,11 @@ Source and contributions: <a href="https://github.com/tysirai/literature">github
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, attrs) => { const e = document.createElement(tag); if (text != null) e.textContent = text; Object.assign(e, attrs || {}); return e; };
 const STATUS = {
-  reproduced: "reproduced (same protocol)", differs: "differs (same protocol)", other_protocol: "tested, other protocol",
-  not_on_board: "our model, dataset not on the board", not_covered: "not covered",
+  reproduced: "reproduced (same protocol)", differs: "differs (same protocol)", not_comparable: "tested, protocol differs or is unknown",
+  not_on_board: "our model, dataset not on the board", no_board: "our model, no board read", not_covered: "not covered",
 };
 let table = null;
+let request = 0;  // the latest topic asked for, so a slow earlier answer is dropped
 
 function options(select, values, all) {
   const keep = select.value;
@@ -90,6 +91,8 @@ function paperCell(p) {
   const url = p.doi ? `https://doi.org/${p.doi}` : p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : p.url;
   td.append(url ? el("a", `${shortAuthors(p)} ${p.year}`, { href: url, title: p.title }) : el("span", `${shortAuthors(p)} ${p.year}`, { title: p.title }));
   if (p.venue) td.append(el("div", p.venue, { className: "small" }));
+  if (p.coverage === "partial") td.append(el("span", "partly on this topic", { className: "tag" }));
+  if (p.notes) td.title = p.notes;
   return td;
 }
 
@@ -104,7 +107,7 @@ function draw() {
   });
   const order = $("order").value;
   const year = (r) => papers[r.paper].year;
-  rows.sort(order === "value" ? (a, b) => a.value - b.value
+  rows.sort(order === "value" ? (a, b) => a.dataset.localeCompare(b.dataset) || a.metric.localeCompare(b.metric) || a.value - b.value
     : order === "year" ? (a, b) => year(a) - year(b) || a.paper.localeCompare(b.paper)
     : (a, b) => a.dataset.localeCompare(b.dataset) || a.protocol_stated.localeCompare(b.protocol_stated) || a.value - b.value);
   $("warning").hidden = order !== "value";
@@ -131,7 +134,8 @@ function draw() {
     body.append(tr);
   }
   $("caption").textContent = `${rows.length} of ${table.results.length} reported values`;
-  const without = table.papers.filter((p) => !table.results.some((r) => r.paper === p.id) && (!$("type").value || p.type === $("type").value));
+  const without = table.papers.filter((p) => !table.results.some((r) => r.paper === p.id) && (!$("type").value || p.type === $("type").value)
+    && (!q || [p.title, p.authors.join(" "), p.notes].join(" ").toLowerCase().includes(q)));
   $("others-title").hidden = without.length === 0;
   $("others").replaceChildren(...without.map((p) => {
     const li = el("li");
@@ -142,7 +146,21 @@ function draw() {
 }
 
 async function load(file) {
-  table = await (await fetch(file)).json();
+  const mine = ++request;
+  let fetched;
+  try {
+    const response = await fetch(file);
+    if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+    fetched = await response.json();
+  } catch (error) {
+    if (mine !== request) return;
+    table = { papers: [], results: [] };
+    draw();
+    $("coverage").textContent = `The table could not be loaded: ${error.message}`;
+    return;
+  }
+  if (mine !== request) return;
+  table = fetched;
   const c = table.coverage;
   $("coverage").textContent = `${c.papers} papers (${Object.entries(c.by_type).map(([t, n]) => `${n} ${t}`).join(", ")}), ${c.values} values, `
     + `${c.values_checked} checked by a person. TysirAI has a value for ${c.papers_with_our_value} of the ${c.by_type.method || 0} method papers.`;

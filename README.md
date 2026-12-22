@@ -50,11 +50,12 @@ From these three fields, the build (`tools/build.py`) adds to each reported valu
 |---|---|
 | `reproduced` | our model, the same protocol, and our value is within 5 % of the reported one |
 | `differs` | our model, the same protocol, and our value is farther than 5 % |
-| `other_protocol` | our model and the same dataset, but under another protocol: both values are shown and not compared |
+| `not_comparable` | our model and the same dataset, but the protocol differs or is not stated as one of ours (`protocol_match` is `different` or `unknown`): both values are shown and not compared |
 | `not_on_board` | our model, but the leaderboard has no value on this dataset |
+| `no_board` | our model, but the topic has no leaderboard in `tools/boards.json` |
 | `not_covered` | no model of ours for this paper |
 
-The values of a comparative study are never joined with our value of the method: a second run by other authors is another model.
+Only the values of a method paper are joined. The values of a comparative study or of a thesis are never joined with our value of the method: a second run by other authors is another model.
 
 ## Build
 
