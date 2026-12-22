@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Flatter Loss for Bias Mitigation in Cross-dataset Facial Age Estimation
+  authors:
+  - Ali Akbari
+  - Muhammad Awais
+  - Zhenhua Feng
+  - Ammarah Farooq
+  - Josef Kittler
+  year: 2021
+  venue: 2020 25th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr48806.2021.9413134
+  arxiv: '2010.10368'
+method: SGD
+taxonomy:
+  task: age-estimation
+code: https://github.com/Alien84/Cross-Database-Age-Estimation/
+weights: null
+tysirai_model: null
+results:
+- dataset: FG-NET-Age
+  protocol_stated: 'Subject-exclusive cross-dataset (SC) protocol: the test set comes from another dataset than the training data and no subject is shared; VGG backbone (pre-trained on face datasets), MatConvNet; training data not stated explicitly, the paper builds a BAG dataset from 23,876 crawled Google images combined with AgeDB (16,488 images) and UTKFace (21,374 images); test set FG-NET (1,002 images)'
+  protocol_id: null
+  metric: mae
+  value: 3.26
+  source: Table 1
+  checked: false
+  notes: Row Proposed (SGD loss).
+- dataset: FG-NET-Age
+  protocol_stated: 'Subject-exclusive cross-dataset (SC) protocol: the test set comes from another dataset than the training data and no subject is shared; VGG backbone (pre-trained on face datasets), MatConvNet; training data not stated explicitly, the paper builds a BAG dataset from 23,876 crawled Google images combined with AgeDB (16,488 images) and UTKFace (21,374 images); test set FG-NET (1,002 images)'
+  protocol_id: null
+  metric: cs@5
+  value: 81.57
+  source: Table 1
+  checked: false
+  notes: Row Proposed; CS defined with error < 5 years (I = 5).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Subject-exclusive cross-dataset (SC) protocol: the test set comes from another dataset than the training data and no subject is shared; VGG backbone (pre-trained on face datasets), MatConvNet; training data not stated explicitly, the paper builds a BAG dataset from 23,876 crawled Google images combined with AgeDB (16,488 images) and UTKFace (21,374 images); test set MORPH (55,134 images)'
+  protocol_id: null
+  metric: mae
+  value: 5.69
+  source: Table 1
+  checked: false
+  notes: Row Proposed (SGD loss).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Subject-exclusive cross-dataset (SC) protocol: the test set comes from another dataset than the training data and no subject is shared; VGG backbone (pre-trained on face datasets), MatConvNet; training data not stated explicitly, the paper builds a BAG dataset from 23,876 crawled Google images combined with AgeDB (16,488 images) and UTKFace (21,374 images); test set MORPH (55,134 images)'
+  protocol_id: null
+  metric: cs@5
+  value: 58.83
+  source: Table 1
+  checked: false
+  notes: Row Proposed; CS defined with error < 5 years (I = 5).
+- dataset: FACES-Age
+  protocol_stated: 'Subject-exclusive cross-dataset (SC) protocol: the test set comes from another dataset than the training data and no subject is shared; VGG backbone (pre-trained on face datasets), MatConvNet; training data not stated explicitly, the paper builds a BAG dataset from 23,876 crawled Google images combined with AgeDB (16,488 images) and UTKFace (21,374 images); test set FACES (2,052 images)'
+  protocol_id: null
+  metric: mae
+  value: 5.92
+  source: Table 1
+  checked: false
+  notes: Row Proposed (SGD loss).
+- dataset: FACES-Age
+  protocol_stated: 'Subject-exclusive cross-dataset (SC) protocol: the test set comes from another dataset than the training data and no subject is shared; VGG backbone (pre-trained on face datasets), MatConvNet; training data not stated explicitly, the paper builds a BAG dataset from 23,876 crawled Google images combined with AgeDB (16,488 images) and UTKFace (21,374 images); test set FACES (2,052 images)'
+  protocol_id: null
+  metric: cs@5
+  value: 57.45
+  source: Table 1
+  checked: false
+  notes: Row Proposed; CS defined with error < 5 years (I = 5).
+notes: Backbone VGG. Read arXiv 2010.10368v2 (PDF). The paper proposes the SC protocol and a loss that does not use a regularisation parameter; Table 1 also lists SC-FACE (MAE 5.41, CS 67.90) and an average, which are not recorded (SC-FACE is not a recorded dataset). Rows of other methods in Table 1 were run by the authors and are not recorded here. Cross-dataset results, not comparable with intra-dataset random-split values.

@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fusion Network for Face-Based Age Estimation
+  authors:
+  - Haoyi Wang
+  - Xingjie Wei
+  - Victor Sanchez
+  - Chang-Tsun Li
+  year: 2018
+  venue: 2018 25th IEEE International Conference on Image Processing (ICIP)
+  doi: 10.1109/icip.2018.8451606
+  arxiv: '1807.10421'
+method: FusionNet
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 20 random partitions of MORPH II (same ratio, different distribution), about 80% of the images for training and 20% for testing, no overlap between training and testing sets; mean over the 20 partitions. Images cropped to 96x96 and converted to gray-scale; pretraining not stated.
+  protocol_id: null
+  metric: mae
+  value: 2.82
+  source: Table 2
+  checked: false
+  notes: Row FusionNet + AdaP + Reg (age-specific patches, regression output).
+- dataset: MORPH-II-Age
+  protocol_stated: 20 random partitions of MORPH II (same ratio, different distribution), about 80% of the images for training and 20% for testing, no overlap between training and testing sets; mean over the 20 partitions. Images cropped to 96x96 and converted to gray-scale; pretraining not stated.
+  protocol_id: null
+  metric: cs@1
+  value: 30.96
+  source: Table 1
+  checked: false
+  notes: Row FusionNet + AdaP + Reg; CS(n=1).
+- dataset: MORPH-II-Age
+  protocol_stated: 20 random partitions of MORPH II (same ratio, different distribution), about 80% of the images for training and 20% for testing, no overlap between training and testing sets; mean over the 20 partitions. Images cropped to 96x96 and converted to gray-scale; pretraining not stated.
+  protocol_id: null
+  metric: cs@2
+  value: 53.07
+  source: Table 1
+  checked: false
+  notes: Row FusionNet + AdaP + Reg; CS(n=2).
+- dataset: MORPH-II-Age
+  protocol_stated: 20 random partitions of MORPH II (same ratio, different distribution), about 80% of the images for training and 20% for testing, no overlap between training and testing sets; mean over the 20 partitions. Images cropped to 96x96 and converted to gray-scale; pretraining not stated.
+  protocol_id: null
+  metric: cs@3
+  value: 68.35
+  source: Table 1
+  checked: false
+  notes: Row FusionNet + AdaP + Reg; CS(n=3).
+- dataset: MORPH-II-Age
+  protocol_stated: 20 random partitions of MORPH II (same ratio, different distribution), about 80% of the images for training and 20% for testing, no overlap between training and testing sets; mean over the 20 partitions. Images cropped to 96x96 and converted to gray-scale; pretraining not stated.
+  protocol_id: null
+  metric: cs@4
+  value: 79.59
+  source: Table 1
+  checked: false
+  notes: Row FusionNet + AdaP + Reg; CS(n=4).
+- dataset: MORPH-II-Age
+  protocol_stated: 20 random partitions of MORPH II (same ratio, different distribution), about 80% of the images for training and 20% for testing, no overlap between training and testing sets; mean over the 20 partitions. Images cropped to 96x96 and converted to gray-scale; pretraining not stated.
+  protocol_id: null
+  metric: cs@5
+  value: 86.16
+  source: Table 1
+  checked: false
+  notes: Row FusionNet + AdaP + Reg; CS(n=5).
+- dataset: MORPH-II-Age
+  protocol_stated: 20 random partitions of MORPH II (same ratio, different distribution), about 80% of the images for training and 20% for testing, no overlap between training and testing sets; mean over the 20 partitions. Images cropped to 96x96 and converted to gray-scale; pretraining not stated.
+  protocol_id: null
+  metric: cs@6
+  value: 91.0
+  source: Table 1
+  checked: false
+  notes: Row FusionNet + AdaP + Reg; CS(n=6).
+- dataset: MORPH-II-Age
+  protocol_stated: 20 random partitions of MORPH II (same ratio, different distribution), about 80% of the images for training and 20% for testing, no overlap between training and testing sets; mean over the 20 partitions. Images cropped to 96x96 and converted to gray-scale; pretraining not stated.
+  protocol_id: null
+  metric: cs@7
+  value: 93.97
+  source: Table 1
+  checked: false
+  notes: Row FusionNet + AdaP + Reg; CS(n=7).
+- dataset: MORPH-II-Age
+  protocol_stated: 20 random partitions of MORPH II (same ratio, different distribution), about 80% of the images for training and 20% for testing, no overlap between training and testing sets; mean over the 20 partitions. Images cropped to 96x96 and converted to gray-scale; pretraining not stated.
+  protocol_id: null
+  metric: cs@8
+  value: 96.37
+  source: Table 1
+  checked: false
+  notes: Row FusionNet + AdaP + Reg; CS(n=8).
+notes: 'Read arXiv v1 (27 Jul 2018, marked as to appear in ICIP 2018). Backbone: residual blocks with bottleneck layers and concatenation of 5 age-specific patches selected with BIF and AdaBoost. Recorded: the full method (FusionNet + AdaP + Reg); the paper also lists the variants FusionNet + AdaP + Cls (MAE 2.95) and FusionNet + FAttrs + Cls (MAE 3.18) and a baseline without patches (MAE 3.05), not recorded. Only MORPH II is evaluated. Table 2 cites values of OR-CNN, DEX and Ranking-CNN from other papers (not recorded); for DEX the value without fine-tuning on IMDB-WIKI is used in that comparison.'

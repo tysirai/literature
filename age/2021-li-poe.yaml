@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Probabilistic Ordinal Embeddings for Uncertainty-Aware Regression
+  authors:
+  - Wanhua Li
+  - Xiaoke Huang
+  - Jiwen Lu
+  - Jianjiang Feng
+  - Jie Zhou
+  year: 2021
+  venue: 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01368
+  arxiv: '2103.13629'
+  coverage: partial
+method: POE
+taxonomy:
+  task: age-estimation
+code: https://github.com/Li-Wanhua/POEs
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 5,492 images of Caucasian descent selected from MORPH II, divided into 80% for training and 20% for testing. VGG-16 pre-trained on IMDB-WIKI, 50 epochs, batch size 32, Adam, learning rate 0.0001. Number of random splits not stated.
+  protocol_id: null
+  metric: mae
+  value: 2.5
+  source: Table 4
+  checked: false
+  notes: Row 'D-Regression + POE' (probabilistic ordinal embeddings added to direct regression).
+- dataset: MORPH-II-Age
+  protocol_stated: 5,492 images of Caucasian descent selected from MORPH II, divided into 80% for training and 20% for testing. VGG-16 pre-trained on IMDB-WIKI, 50 epochs, batch size 32, Adam, learning rate 0.0001. Number of random splits not stated.
+  protocol_id: null
+  metric: mae
+  value: 2.35
+  source: Table 4
+  checked: false
+  notes: Row 'Classification + POE' (probabilistic ordinal embeddings added to the classification-based method). Also the last column of Table 3.
+- dataset: MORPH-II-Age
+  protocol_stated: 5,492 images of Caucasian descent selected from MORPH II, divided into 80% for training and 20% for testing. VGG-16 pre-trained on IMDB-WIKI, 50 epochs, batch size 32, Adam, learning rate 0.0001. Number of random splits not stated.
+  protocol_id: null
+  metric: mae
+  value: 2.43
+  source: Table 4
+  checked: false
+  notes: Row 'Ranking + POE' (probabilistic ordinal embeddings added to the ranking-based method). Also the last column of Table 3.
+- dataset: Adience-Age
+  protocol_stated: Standard five-fold, subject-exclusive cross-validation protocol (as in Niu et al.), 8 age groups. ImageNet pre-trained VGG-16, 50 epochs, batch size 32, Adam, learning rate 0.0001.
+  protocol_id: null
+  metric: accuracy
+  value: 57.6
+  source: Table 5
+  checked: false
+  notes: Row 'D-Regression + POE'; the predicted class is the closest class of the regression output. Reported as 57.6 +/- 4.2 (std over folds).
+- dataset: Adience-Age
+  protocol_stated: Standard five-fold, subject-exclusive cross-validation protocol (as in Niu et al.), 8 age groups. ImageNet pre-trained VGG-16, 50 epochs, batch size 32, Adam, learning rate 0.0001.
+  protocol_id: null
+  metric: accuracy
+  value: 60.5
+  source: Table 5
+  checked: false
+  notes: Row 'Classification + POE'. Reported as 60.5 +/- 4.4 (std over folds).
+- dataset: Adience-Age
+  protocol_stated: Standard five-fold, subject-exclusive cross-validation protocol (as in Niu et al.), 8 age groups. ImageNet pre-trained VGG-16, 50 epochs, batch size 32, Adam, learning rate 0.0001.
+  protocol_id: null
+  metric: accuracy
+  value: 60.3
+  source: Table 5
+  checked: false
+  notes: Row 'Ranking + POE'; the predicted class is the closest class of the regression output. Reported as 60.3 +/- 4.4 (std over folds).
+notes: 'Read arXiv v1 (full text PDF). Backbone: VGG-16. POE is a general embedding method for regression and is applied to three base methods (direct regression, classification, ranking); each is recorded as a separate result. The paper also reports an image aesthetics dataset and a historical image benchmark, not recorded. Adience MAE over the age-group index is reported in Table 5 and not recorded. The paper reports no standard deviation for MORPH II MAE in the main text.'

@@ -1,0 +1,168 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fine-Grained Age Estimation in the Wild With Attention LSTM Networks
+  authors:
+  - Ke Zhang
+  - Na Liu
+  - Xingfang Yuan
+  - Xinyao Guo
+  - Ce Gao
+  - Zhenbing Zhao
+  - Zhanyu Ma
+  year: 2020
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2019.2936410
+  arxiv: '1805.10445'
+method: AL-ResNets and AL-RoR
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'MORPH Album 2: 5,475 face images of Caucasians randomly selected from the 55,134 images and randomly divided into 80% for training and 20% for testing; AL-RoR-34 (RoR-34 backbone with attention LSTM, global and local features); ResNets or RoR pretrained on ImageNet, then fine-tuned on IMDB-WIKI-101, then on the target dataset'
+  protocol_id: null
+  metric: mae
+  value: 2.36
+  source: Table VI
+  checked: false
+  notes: Row AL-RoR-34. The paper does not state the number of random splits.
+- dataset: FG-NET-Age
+  protocol_stated: 'FG-NET (1,002 images of 82 individuals): standard leave-one-person-out protocol (LOOP), average over the 82 splits; AL-RoR-34 (RoR-34 backbone with attention LSTM, global and local features); ResNets or RoR pretrained on ImageNet, then fine-tuned on IMDB-WIKI-101, then on the target dataset'
+  protocol_id: null
+  metric: mae
+  value: 2.39
+  source: Table VI
+  checked: false
+  notes: Row AL-RoR-34.
+- dataset: Adience-Age
+  protocol_stated: 'Adience: standard five-fold, subject-exclusive cross-validation protocol defined in [20], accuracy of the five folds averaged; ten-crop over-sampling at test time; AL-ResNets-34 (ResNets-34 backbone with attention LSTM); ResNets or RoR pretrained on ImageNet, then fine-tuned on IMDB-WIKI-101, then on the target dataset'
+  protocol_id: null
+  metric: accuracy
+  value: 67.47
+  source: Table III
+  checked: false
+  notes: Row AL-ResNets-34; standard deviation 2.83. Same value in Table II (10-crop).
+- dataset: Adience-Age
+  protocol_stated: 'Adience: standard five-fold, subject-exclusive cross-validation protocol defined in [20], accuracy of the five folds averaged; ten-crop over-sampling at test time; AL-ResNets-34 (ResNets-34 backbone with attention LSTM); ResNets or RoR pretrained on ImageNet, then fine-tuned on IMDB-WIKI-101, then on the target dataset'
+  protocol_id: null
+  metric: accuracy_one_off
+  value: 97.33
+  source: Table III
+  checked: false
+  notes: Row AL-ResNets-34; standard deviation 0.65.
+- dataset: Adience-Age
+  protocol_stated: 'Adience: standard five-fold, subject-exclusive cross-validation protocol defined in [20], accuracy of the five folds averaged; ten-crop over-sampling at test time; AL-ResNets-152 (ResNets-152 backbone with attention LSTM); ResNets or RoR pretrained on ImageNet, then fine-tuned on IMDB-WIKI-101, then on the target dataset'
+  protocol_id: null
+  metric: accuracy
+  value: 67.83
+  source: Table III
+  checked: false
+  notes: Row AL-ResNets-152; standard deviation 2.98.
+- dataset: Adience-Age
+  protocol_stated: 'Adience: standard five-fold, subject-exclusive cross-validation protocol defined in [20], accuracy of the five folds averaged; ten-crop over-sampling at test time; AL-ResNets-152 (ResNets-152 backbone with attention LSTM); ResNets or RoR pretrained on ImageNet, then fine-tuned on IMDB-WIKI-101, then on the target dataset'
+  protocol_id: null
+  metric: accuracy_one_off
+  value: 97.53
+  source: Table III
+  checked: false
+  notes: Row AL-ResNets-152; standard deviation 0.59.
+- dataset: Adience-Age
+  protocol_stated: 'Adience: standard five-fold, subject-exclusive cross-validation protocol defined in [20], accuracy of the five folds averaged; ten-crop over-sampling at test time; AL-RoR-34 (RoR-34 backbone with attention LSTM); ResNets or RoR pretrained on ImageNet, then fine-tuned on IMDB-WIKI-101, then on the target dataset'
+  protocol_id: null
+  metric: accuracy
+  value: 66.82
+  source: Table II
+  checked: false
+  notes: Row AL-RoR-34; standard deviation 2.79.
+- dataset: Adience-Age
+  protocol_stated: 'Adience: standard five-fold, subject-exclusive cross-validation protocol defined in [20], accuracy of the five folds averaged; ten-crop over-sampling at test time; AL-RoR-34 (RoR-34 backbone with attention LSTM); ResNets or RoR pretrained on ImageNet, then fine-tuned on IMDB-WIKI-101, then on the target dataset'
+  protocol_id: null
+  metric: accuracy_one_off
+  value: 97.36
+  source: Table II
+  checked: false
+  notes: Row AL-RoR-34; standard deviation 0.70.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: '15LAP (ChaLearn LAP 2015): 4,691 images, 2,476 for training, 1,136 for validation and 1,079 for testing; value on the validation set; ResNets/RoR pretrained on ImageNet and fine-tuned on IMDB-WIKI-101 (101 age classes, deep expectation) before the target data; whether the validation set was added to training for the test value is not stated; single model or ensemble not stated'
+  protocol_id: null
+  metric: mae
+  value: 3.357
+  source: Table IV
+  checked: false
+  notes: AL-ResNets-34, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: '15LAP (ChaLearn LAP 2015): 4,691 images, 2,476 for training, 1,136 for validation and 1,079 for testing; value on the validation set; ResNets/RoR pretrained on ImageNet and fine-tuned on IMDB-WIKI-101 (101 age classes, deep expectation) before the target data; whether the validation set was added to training for the test value is not stated; single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.281
+  source: Table IV
+  checked: false
+  notes: AL-ResNets-34, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: '15LAP (ChaLearn LAP 2015): 4,691 images, 2,476 for training, 1,136 for validation and 1,079 for testing; value on the test set; ResNets/RoR pretrained on ImageNet and fine-tuned on IMDB-WIKI-101 (101 age classes, deep expectation) before the target data; whether the validation set was added to training for the test value is not stated; single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2772
+  source: Table IV
+  checked: false
+  notes: AL-ResNets-34, test set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: '15LAP (ChaLearn LAP 2015): 4,691 images, 2,476 for training, 1,136 for validation and 1,079 for testing; value on the validation set; ResNets/RoR pretrained on ImageNet and fine-tuned on IMDB-WIKI-101 (101 age classes, deep expectation) before the target data; whether the validation set was added to training for the test value is not stated; single model or ensemble not stated'
+  protocol_id: null
+  metric: mae
+  value: 3.243
+  source: Table IV
+  checked: false
+  notes: AL-ResNets-152, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: '15LAP (ChaLearn LAP 2015): 4,691 images, 2,476 for training, 1,136 for validation and 1,079 for testing; value on the validation set; ResNets/RoR pretrained on ImageNet and fine-tuned on IMDB-WIKI-101 (101 age classes, deep expectation) before the target data; whether the validation set was added to training for the test value is not stated; single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2778
+  source: Table IV
+  checked: false
+  notes: AL-ResNets-152, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: '15LAP (ChaLearn LAP 2015): 4,691 images, 2,476 for training, 1,136 for validation and 1,079 for testing; value on the test set; ResNets/RoR pretrained on ImageNet and fine-tuned on IMDB-WIKI-101 (101 age classes, deep expectation) before the target data; whether the validation set was added to training for the test value is not stated; single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2668
+  source: Table IV
+  checked: false
+  notes: AL-ResNets-152, test set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: '15LAP (ChaLearn LAP 2015): 4,691 images, 2,476 for training, 1,136 for validation and 1,079 for testing; value on the validation set; ResNets/RoR pretrained on ImageNet and fine-tuned on IMDB-WIKI-101 (101 age classes, deep expectation) before the target data; whether the validation set was added to training for the test value is not stated; single AL-RoR-34 model'
+  protocol_id: null
+  metric: mae
+  value: 3.137
+  source: Table IV
+  checked: false
+  notes: AL-RoR-34, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: '15LAP (ChaLearn LAP 2015): 4,691 images, 2,476 for training, 1,136 for validation and 1,079 for testing; value on the validation set; ResNets/RoR pretrained on ImageNet and fine-tuned on IMDB-WIKI-101 (101 age classes, deep expectation) before the target data; whether the validation set was added to training for the test value is not stated; single AL-RoR-34 model'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2683
+  source: Table IV
+  checked: false
+  notes: AL-RoR-34, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: '15LAP (ChaLearn LAP 2015): 4,691 images, 2,476 for training, 1,136 for validation and 1,079 for testing; value on the test set; ResNets/RoR pretrained on ImageNet and fine-tuned on IMDB-WIKI-101 (101 age classes, deep expectation) before the target data; whether the validation set was added to training for the test value is not stated; single AL-RoR-34 model'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2548
+  source: Table IV
+  checked: false
+  notes: AL-RoR-34, test set.
+- dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: 16LAP (ChaLearn LAP 2016, expanded version of 15LAP, nearly 3,000 more images); value on the test set of the challenge (Table V, epsilon-score on test); label values rounded for classification; pretraining and use of the validation set for this experiment not stated; single model (single model? = Yes)
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2859
+  source: Table V
+  checked: false
+  notes: AL-RoR-34. The paper reports second place in the challenge ranking.
+notes: 'The method is an attention LSTM added to ResNets or RoR (AL-ResNets-34, AL-ResNets-152, AL-RoR-34); each recorded row names its backbone. Read the arXiv PDF of 1805.10445 (TCSVT layout, Tables I to VI). Not recorded: Adience single-fold ablation (Table I, fold 4 only). The text does not give MORPH or FG-NET results for AL-ResNets variants, only for AL-RoR-34.'

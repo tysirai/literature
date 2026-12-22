@@ -1,0 +1,90 @@
+schema: literature/1
+paper:
+  type: method
+  title: Convolutional Ordinal Regression Forest for Image Ordinal Estimation
+  authors:
+  - Haiping Zhu
+  - Hongming Shan
+  - Yuheng Zhang
+  - Lingfu Che
+  - Xiaoyang Xu
+  - Junping Zhang
+  - Jianbo Shi
+  - Fei-Yue Wang
+  year: 2022
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2021.3055816
+  arxiv: '2008.03077'
+  coverage: partial
+method: CORF
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) protocol, following Mean-Variance. Faces aligned by five MTCNN landmarks. VGG-16 pre-trained on ImageNet, 40 epochs, learning rate 0.001, mini-batch size 64.
+  protocol_id: null
+  metric: mae
+  value: 2.68
+  source: Table I
+  checked: false
+  notes: Row CORF (Ours). Same value in Table II.
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) protocol, following Mean-Variance. Faces aligned by five MTCNN landmarks. VGG-16 pre-trained on ImageNet, 40 epochs, learning rate 0.001, mini-batch size 64.
+  protocol_id: null
+  metric: cs@5
+  value: 86.8
+  source: Table I
+  checked: false
+  notes: Row CORF (Ours); CS(L = 5). Printed 86.80%.
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH (55,134 images of 13,617 subjects), five-fold random split (RS) protocol. Faces aligned by five MTCNN landmarks. VGG-16 pre-trained on ImageNet, 40 epochs, learning rate 0.001, mini-batch size 64.
+  protocol_id: null
+  metric: mae
+  value: 2.19
+  source: Table II
+  checked: false
+  notes: Row CORF (Ours), Random Split (RS). Table I gives 2.19 for MORPH without naming the protocol.
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH (55,134 images of 13,617 subjects), five-fold random split (RS) protocol. Faces aligned by five MTCNN landmarks. VGG-16 pre-trained on ImageNet, 40 epochs, learning rate 0.001, mini-batch size 64.
+  protocol_id: null
+  metric: cs@5
+  value: 93.0
+  source: Table II
+  checked: false
+  notes: Row CORF (Ours), Random Split (RS); CS(L = 5). Printed 93.00%.
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH (55,134 images of 13,617 subjects), five-fold subject-exclusive (SE) protocol. Faces aligned by five MTCNN landmarks. VGG-16 pre-trained on ImageNet, 40 epochs, learning rate 0.001, mini-batch size 64.
+  protocol_id: null
+  metric: mae
+  value: 2.69
+  source: Table II
+  checked: false
+  notes: Row CORF (Ours), Subject Exclusive (SE).
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH (55,134 images of 13,617 subjects), five-fold subject-exclusive (SE) protocol. Faces aligned by five MTCNN landmarks. VGG-16 pre-trained on ImageNet, 40 epochs, learning rate 0.001, mini-batch size 64.
+  protocol_id: null
+  metric: cs@5
+  value: 89.0
+  source: Table II
+  checked: false
+  notes: Row CORF (Ours), Subject Exclusive (SE); CS(L = 5). Printed 89.00%.
+- dataset: CACD-Age
+  protocol_stated: 'CACD divided as in DRFs: training set 1,800 celebrities, testing set 120 celebrities, validation set 80 celebrities; model trained on the training set and evaluated on the testing set. Faces aligned by five MTCNN landmarks. VGG-16 pre-trained on ImageNet, 40 epochs, learning rate 0.001, mini-batch size 64.'
+  protocol_id: null
+  metric: mae
+  value: 4.67
+  source: Table I
+  checked: false
+  notes: Row CORF (Ours), MAE (train).
+- dataset: CACD-Age
+  protocol_stated: 'CACD divided as in DRFs: training set 1,800 celebrities, testing set 120 celebrities, validation set 80 celebrities; model trained on the validation set and evaluated on the testing set. Faces aligned by five MTCNN landmarks. VGG-16 pre-trained on ImageNet, 40 epochs, learning rate 0.001, mini-batch size 64.'
+  protocol_id: null
+  metric: mae
+  value: 6.1
+  source: Table I
+  checked: false
+  notes: Row CORF (Ours), MAE (val).
+notes: 'Read arXiv v2 (27 Jan 2021, full text PDF), tables checked on the rendered page 8. Convolutional Ordinal Regression Forest: differentiable decision trees on a CNN that learn an ordinal distribution (5 trees, depth 6). Backbone VGG-16. The paper also evaluates image aesthetic assessment on AVA and AADB, not recorded. Table II also reports the COR baseline (the binary-classifier variant), not recorded. In Sec. IV-H the MORPH set is described with 43,965 training images and 11,100 testing images for the timing run.'

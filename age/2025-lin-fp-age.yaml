@@ -1,0 +1,147 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FP-Age: Leveraging Face Parsing Attention for Facial Age Estimation in the Wild'
+  authors:
+  - Yiming Lin
+  - Jie Shen
+  - Yujiang Wang
+  - Maja Pantic
+  year: 2025
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2022.3155944
+  arxiv: '2106.11145'
+method: FP-Age
+taxonomy:
+  task: age-estimation
+code: https://github.com/ibug-group/fpage
+weights: null
+tysirai_model: null
+results:
+- dataset: IMDB-Clean-Age
+  protocol_stated: Subject-independent IMDB-Clean split into training, validation and testing sets (IMDB-Clean has 287,683 images of 7,046 subjects); all models trained from scratch on the same training set; face parsing network features (RTNet) with the face parsing attention module, images warped by RoI Tanh-polar transform to 512x512
+  protocol_id: null
+  metric: mae
+  value: 4.68
+  source: Table VIII
+  checked: false
+- dataset: IMDB-Clean-Age
+  protocol_stated: Subject-independent IMDB-Clean split into training, validation and testing sets (IMDB-Clean has 287,683 images of 7,046 subjects); all models trained from scratch on the same training set; face parsing network features (RTNet) with the face parsing attention module, images warped by RoI Tanh-polar transform to 512x512
+  protocol_id: null
+  metric: cs@5
+  value: 63.78
+  source: Table VIII
+  checked: false
+- dataset: MORPH-II-Age
+  protocol_stated: 'Intra-dataset, MORPH: the dataset is randomly divided into two non-overlapping sets, training 80% and testing 20%; trained directly on MORPH'
+  protocol_id: null
+  metric: mae
+  value: 2.04
+  source: Table IX
+  checked: false
+  notes: Row FP-Age (ours), trained directly on Morph.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Intra-dataset, MORPH: the dataset is randomly divided into two non-overlapping sets, training 80% and testing 20%; trained directly on MORPH'
+  protocol_id: null
+  metric: cs@5
+  value: 92.8
+  source: Table IX
+  checked: false
+  notes: Row FP-Age (ours), trained directly on Morph.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Intra-dataset, MORPH: the dataset is randomly divided into two non-overlapping sets, training 80% and testing 20%; pre-trained on IMDB-Clean and fine-tuned on MORPH'
+  protocol_id: null
+  metric: mae
+  value: 1.9
+  source: Table IX
+  checked: false
+  notes: Row FP-Age (ours), pre-trained on IMDB-Clean.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Intra-dataset, MORPH: the dataset is randomly divided into two non-overlapping sets, training 80% and testing 20%; pre-trained on IMDB-Clean and fine-tuned on MORPH'
+  protocol_id: null
+  metric: cs@5
+  value: 93.7
+  source: Table IX
+  checked: false
+  notes: Row FP-Age (ours), pre-trained on IMDB-Clean.
+- dataset: CACD-Age
+  protocol_stated: 'Following the training protocol of CACD [23]: models trained with the CACD training set (1,800 people), tested on the testing set; no IMDB-Clean pre-training'
+  protocol_id: null
+  metric: mae
+  value: 4.5
+  source: Table X
+  checked: false
+  notes: Column CACD-train.
+- dataset: CACD-Age
+  protocol_stated: 'Following the training protocol of CACD [23]: models trained with the CACD validation set, tested on the testing set; no IMDB-Clean pre-training'
+  protocol_id: null
+  metric: mae
+  value: 5.62
+  source: Table X
+  checked: false
+  notes: Column CACD-val.
+- dataset: CACD-Age
+  protocol_stated: 'Following the training protocol of CACD [23]: models pre-trained on IMDB-Clean, then trained with the CACD training set, tested on the testing set'
+  protocol_id: null
+  metric: mae
+  value: 4.33
+  source: Table X
+  checked: false
+  notes: Column CACD-train, pre-trained on IMDB-Clean.
+- dataset: CACD-Age
+  protocol_stated: 'Following the training protocol of CACD [23]: models pre-trained on IMDB-Clean, then trained with the CACD validation set, tested on the testing set'
+  protocol_id: null
+  metric: mae
+  value: 4.95
+  source: Table X
+  checked: false
+  notes: Column CACD-val, pre-trained on IMDB-Clean.
+- dataset: FG-NET-Age
+  protocol_stated: 'Cross-dataset: trained on the IMDB-Clean training set and tested without fine-tuning; tested on FG-Net'
+  protocol_id: null
+  metric: mae
+  value: 5.6
+  source: Table XI
+  checked: false
+  notes: Row Ours.
+- dataset: FG-NET-Age
+  protocol_stated: 'Cross-dataset: trained on the IMDB-Clean training set and tested without fine-tuning; tested on FG-Net'
+  protocol_id: null
+  metric: cs@5
+  value: 48.8
+  source: Table XI
+  checked: false
+  notes: Row Ours.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-dataset: trained on the IMDB-Clean training set and tested without fine-tuning; all 55,134 Morph images used for testing'
+  protocol_id: null
+  metric: mae
+  value: 4.67
+  source: Table XI
+  checked: false
+  notes: Row Ours.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-dataset: trained on the IMDB-Clean training set and tested without fine-tuning; all 55,134 Morph images used for testing'
+  protocol_id: null
+  metric: cs@5
+  value: 60.54
+  source: Table XI
+  checked: false
+  notes: Row Ours.
+- dataset: CACD-Age
+  protocol_stated: 'Cross-dataset: trained on the IMDB-Clean training set and tested without fine-tuning; tested on CACD-test'
+  protocol_id: null
+  metric: mae
+  value: 5.6
+  source: Table XI
+  checked: false
+  notes: Row Ours.
+- dataset: CACD-Age
+  protocol_stated: 'Cross-dataset: trained on the IMDB-Clean training set and tested without fine-tuning; tested on CACD-test'
+  protocol_id: null
+  metric: cs@5
+  value: 60.91
+  source: Table XI
+  checked: false
+  notes: Row Ours.
+notes: 'Backbone: pre-trained face parsing network (RTNet) with a face parsing attention module and four residual blocks; for the IMDB-Clean comparison the paper re-implements Dex, OR-CNN, DLDL, DLDL-V2 and MV-Loss with ResNet-18. Read arXiv v2 (4 Mar 2022), the text of the TIP paper. The paper introduces IMDB-Clean (cleaned IMDB-WIKI). Reported and not recorded: KANFace results (Tables VII and XI), ablations (Tables II to VI), values of other methods. The Ours row of Table XI and the footnote markers of Tables IX and X are garbled in the extracted text; the values were matched with the sentences of Section V-H and with Table VII. Published online in March 2022 and assigned to volume 34 (2025); the year is the one of the volume, as Crossref gives it.'

@@ -31,6 +31,7 @@ A paper that proposes a method and also compares it with values cited from other
       | `cs@5` | cumulative score: the share of test images with an absolute error of at most 5 years (any threshold, `cs@3`, `cs@10`) | percent |
       | `accuracy` | accuracy of a classification into age groups, exact group | percent |
       | `accuracy_one_off` | the same, where an error of one adjacent group counts as correct | percent |
+      | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 
       A cumulative score is recorded only when the paper gives it as a number, not when it is only a curve. A paper that writes 0.83 is recorded as 83. A new metric is added to this table and to the schema in the same pull request.
    5. `source`: the table or the page of the value.

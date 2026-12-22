@@ -169,7 +169,7 @@
           },
           "metric": {
             "type": "string",
-            "pattern": "^(mae|cs@[0-9]+|accuracy|accuracy_one_off)$"
+            "pattern": "^(mae|cs@[0-9]+|accuracy|accuracy_one_off|epsilon_error)$"
           },
           "value": {
             "type": "number"
@@ -183,6 +183,24 @@
           },
           "notes": {
             "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "metric": {
+              "const": "epsilon_error"
+            }
+          },
+          "required": [
+            "metric"
+          ]
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "minimum": 0,
+              "maximum": 1
+            }
           }
         }
       }

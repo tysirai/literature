@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Paced Deep Regression Forests for Facial Age Estimation
+  authors:
+  - Shijie Ai
+  - Lili Pan
+  - Yazhou Ren
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1910.03244'
+method: SP-DRFs
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II (55,134 images): randomly divided into 80% of the images for training and the rest 20% for testing, random splitting repeated 5 times and the performance averaged over the 5 splits. VGG-16 backbone, VGG-Face as pre-trained model.'
+  protocol_id: null
+  metric: mae
+  value: 1.99
+  source: Table I
+  checked: false
+  notes: Row SP-DRFs.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II (55,134 images): randomly divided into 80% of the images for training and the rest 20% for testing, random splitting repeated 5 times and the performance averaged over the 5 splits. VGG-16 backbone, VGG-Face as pre-trained model.'
+  protocol_id: null
+  metric: cs@5
+  value: 92.78
+  source: Table I
+  checked: false
+  notes: Row SP-DRFs; the CS column has no threshold in the table, the text gives 92.78% at error level L = 5.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II (55,134 images): randomly divided into 80% of the images for training and the rest 20% for testing, random splitting repeated 5 times and the performance averaged over the 5 splits. VGG-16 backbone, VGG-Face as pre-trained model.'
+  protocol_id: null
+  metric: mae
+  value: 1.98
+  source: Table I
+  checked: false
+  notes: 'Row SP-DRFs (capped): SP-DRFs with the capped-likelihood function.'
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II (55,134 images): randomly divided into 80% of the images for training and the rest 20% for testing, random splitting repeated 5 times and the performance averaged over the 5 splits. VGG-16 backbone, VGG-Face as pre-trained model.'
+  protocol_id: null
+  metric: cs@5
+  value: 92.79
+  source: Table I
+  checked: false
+  notes: Row SP-DRFs (capped); the text states L = 5 for the Morph II CS of SP-DRFs and does not repeat it for this row.
+- dataset: FG-NET-Age
+  protocol_stated: 'FG-NET (1,002 images of 82 people): leave-one-person-out, the images of one person for testing and the remaining ones for training. VGG-16 backbone, VGG-Face as pre-trained model.'
+  protocol_id: null
+  metric: mae
+  value: 3.46
+  source: Table II
+  checked: false
+  notes: Row SP-DRFs.
+- dataset: FG-NET-Age
+  protocol_stated: 'FG-NET (1,002 images of 82 people): leave-one-person-out, the images of one person for testing and the remaining ones for training. VGG-16 backbone, VGG-Face as pre-trained model.'
+  protocol_id: null
+  metric: mae
+  value: 3.44
+  source: Table II
+  checked: false
+  notes: Row SP-DRFs (capped).
+- dataset: FG-NET-Age
+  protocol_stated: 'FG-NET (1,002 images of 82 people): leave-one-person-out, the images of one person for testing and the remaining ones for training. VGG-16 backbone, VGG-Face as pre-trained model.'
+  protocol_id: null
+  metric: cs@5
+  value: 81.44
+  source: Table II
+  checked: false
+  notes: Row SP-DRFs; the text states that capped likelihood improves both MAE and CS (error level L = 5).
+- dataset: FG-NET-Age
+  protocol_stated: 'FG-NET (1,002 images of 82 people): leave-one-person-out, the images of one person for testing and the remaining ones for training. VGG-16 backbone, VGG-Face as pre-trained model.'
+  protocol_id: null
+  metric: cs@5
+  value: 81.84
+  source: Table II
+  checked: false
+  notes: Row SP-DRFs (capped).
+notes: 'Read arXiv v5 (17 Apr 2020). Backbone: VGG-16 with deep regression forests (5 trees, depth 6). Two settings of the method are reported: SP-DRFs and SP-DRFs (capped), the latter with the capped-likelihood function. Recorded values are the paper own; rows of other methods in Tables I and II are cited from other papers and not recorded. The Table I and II CS columns have no stated threshold in the tables; the text gives L = 5 for the Morph II CS of SP-DRFs (92.78%) and for the FG-NET comparison.'
