@@ -1,0 +1,170 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Age estimation from faces using deep learning: A comparative analysis'
+  authors:
+  - Alice Othmani
+  - Abdul Rahman Taleb
+  - Hazem Abdelkawy
+  - Abdenour Hadid
+  year: 2020
+  venue: Computer Vision and Image Understanding
+  doi: 10.1016/j.cviu.2020.102961
+  arxiv: null
+method: null
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- method: Xception
+  dataset: MORPH-II-Age
+  protocol_stated: 'MORPH II (Album 2, 55,134 images) randomly divided into 80% training and 20% testing, stratified so that both parts have the same age distribution; 10% of the training part used for validation; ImageNet-initialised network fine-tuned with Adam (lr 0.001, batch 32, early stopping after 10 epochs without improvement); subject-exclusivity not stated; single split. Pretraining: ImageNet; all layers trainable (100% unfrozen).'
+  protocol_id: null
+  metric: mae
+  value: 2.35
+  source: Table 6
+  checked: false
+  notes: Table 6 row Proposed (Xception); same value in Section 5.3.1 and 5.6.
+- method: Xception
+  dataset: MORPH-II-Age
+  protocol_stated: 'MORPH II (Album 2, 55,134 images) randomly divided into 80% training and 20% testing, stratified so that both parts have the same age distribution; 10% of the training part used for validation; network fine-tuned with Adam (lr 0.001, batch 32, early stopping after 10 epochs without improvement); subject-exclusivity not stated; single split. Pretraining: CASIA-WebFace pretraining of the Xception model before the MORPH fine-tuning in place of ImageNet.'
+  protocol_id: null
+  metric: mae
+  value: 2.01
+  source: Table 6
+  checked: false
+  notes: Table 6 row Proposed ** (Xception + TL, CASIA-WEB Face).
+- method: Xception
+  dataset: MORPH-II-Age
+  protocol_stated: 'MORPH II (Album 2, 55,134 images) randomly divided into 80% training and 20% testing, stratified so that both parts have the same age distribution; 10% of the training part used for validation; network fine-tuned with Adam (lr 0.001, batch 32, early stopping after 10 epochs without improvement); subject-exclusivity not stated; single split. Pretraining: PubFig pretraining of the Xception model before the MORPH fine-tuning in place of ImageNet.'
+  protocol_id: null
+  metric: mae
+  value: 4.07
+  source: Table 6
+  checked: false
+  notes: Table 6 row Proposed with dagger mark (Xception + TL, PubFig).
+- method: InceptionV3
+  dataset: MORPH-II-Age
+  protocol_stated: 'MORPH II (Album 2, 55,134 images) randomly divided into 80% training and 20% testing, stratified so that both parts have the same age distribution; 10% of the training part used for validation; ImageNet-initialised network fine-tuned with Adam (lr 0.001, batch 32, early stopping after 10 epochs without improvement); subject-exclusivity not stated; single split. Pretraining: ImageNet; all layers trainable (100% unfrozen).'
+  protocol_id: null
+  metric: mae
+  value: 2.47
+  source: Table 6
+  checked: false
+- method: ResNet50
+  dataset: MORPH-II-Age
+  protocol_stated: 'MORPH II (Album 2, 55,134 images) randomly divided into 80% training and 20% testing, stratified so that both parts have the same age distribution; 10% of the training part used for validation; ImageNet-initialised network fine-tuned with Adam (lr 0.001, batch 32, early stopping after 10 epochs without improvement); subject-exclusivity not stated; single split. Pretraining: ImageNet; all layers trainable (100% unfrozen).'
+  protocol_id: null
+  metric: mae
+  value: 2.53
+  source: Table 6
+  checked: false
+- method: VGG19
+  dataset: MORPH-II-Age
+  protocol_stated: 'MORPH II (Album 2, 55,134 images) randomly divided into 80% training and 20% testing, stratified so that both parts have the same age distribution; 10% of the training part used for validation; ImageNet-initialised network fine-tuned with Adam (lr 0.001, batch 32, early stopping after 10 epochs without improvement); subject-exclusivity not stated; single split. Pretraining: ImageNet; best configuration with 75% of the hidden layers unfrozen.'
+  protocol_id: null
+  metric: mae
+  value: 3.14
+  source: Table 6
+  checked: false
+- method: VGG16
+  dataset: MORPH-II-Age
+  protocol_stated: 'MORPH II (Album 2, 55,134 images) randomly divided into 80% training and 20% testing, stratified so that both parts have the same age distribution; 10% of the training part used for validation; ImageNet-initialised network fine-tuned with Adam (lr 0.001, batch 32, early stopping after 10 epochs without improvement); subject-exclusivity not stated; single split. Pretraining: ImageNet; best configuration with 0% of the hidden layers unfrozen (only the last fully connected layer trained).'
+  protocol_id: null
+  metric: mae
+  value: 4.43
+  source: Table 6
+  checked: false
+- method: Xception
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (100% unfrozen layers) without fine-tuning on FG-NET (cross-dataset test); the FG-NET images used for testing are not stated.
+  protocol_id: null
+  metric: mae
+  value: 12.03
+  source: Table 7
+  checked: false
+- method: Xception
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (100% unfrozen layers), then fine-tuned on FG-NET with a 90% training / 10% testing split of the images; subject-exclusivity not stated; ImageNet initialisation of the MORPH model.
+  protocol_id: null
+  metric: mae
+  value: 3.67
+  source: Table 7
+  checked: false
+- method: ResNet50
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (100% unfrozen layers) without fine-tuning on FG-NET (cross-dataset test); the FG-NET images used for testing are not stated.
+  protocol_id: null
+  metric: mae
+  value: 11.64
+  source: Table 7
+  checked: false
+- method: ResNet50
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (100% unfrozen layers), then fine-tuned on FG-NET with a 90% training / 10% testing split of the images; subject-exclusivity not stated; ImageNet initialisation of the MORPH model.
+  protocol_id: null
+  metric: mae
+  value: 3.77
+  source: Table 7
+  checked: false
+- method: InceptionV3
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (100% unfrozen layers) without fine-tuning on FG-NET (cross-dataset test); the FG-NET images used for testing are not stated.
+  protocol_id: null
+  metric: mae
+  value: 13.26
+  source: Table 7
+  checked: false
+- method: InceptionV3
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (100% unfrozen layers), then fine-tuned on FG-NET with a 90% training / 10% testing split of the images; subject-exclusivity not stated; ImageNet initialisation of the MORPH model.
+  protocol_id: null
+  metric: mae
+  value: 4.08
+  source: Table 7
+  checked: false
+- method: VGG19
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (75% unfrozen layers) without fine-tuning on FG-NET (cross-dataset test); the FG-NET images used for testing are not stated.
+  protocol_id: null
+  metric: mae
+  value: 14.35
+  source: Table 7
+  checked: false
+- method: VGG19
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (75% unfrozen layers), then fine-tuned on FG-NET with a 90% training / 10% testing split of the images; subject-exclusivity not stated; ImageNet initialisation of the MORPH model.
+  protocol_id: null
+  metric: mae
+  value: 4.98
+  source: Table 7
+  checked: false
+- method: VGG16
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (0% unfrozen layers) without fine-tuning on FG-NET (cross-dataset test); the FG-NET images used for testing are not stated.
+  protocol_id: null
+  metric: mae
+  value: 10.82
+  source: Table 7
+  checked: false
+- method: VGG16
+  dataset: FG-NET-Age
+  protocol_stated: Networks trained on MORPH II (80/20 random split as above, unfreezing percentage of the table), then tested on FG-NET (0% unfrozen layers), then fine-tuned on FG-NET with a 90% training / 10% testing split of the images; subject-exclusivity not stated; ImageNet initialisation of the MORPH model.
+  protocol_id: null
+  metric: mae
+  value: 6.02
+  source: Table 7
+  checked: false
+- method: Xception
+  dataset: FACES-Age
+  protocol_stated: Xception fine-tuned on the neutral faces of MORPH II and tested on the six facial expressions of FACES (171 subjects, 2,052 images); ImageNet initialisation; cross-dataset, no fine-tuning on FACES.
+  protocol_id: null
+  metric: mae
+  value: 10.98
+  source: Table 5
+  checked: false
+  notes: Row Facial Expressions, Neutral to With Expressions.
+notes: 'Backbones: Xception, InceptionV3, ResNet50, VGG16, VGG19 (ImageNet initialisation, regression head with MSE loss). Read from the accepted manuscript on the Oulu repository (oulurepo.oulu.fi); the layout of Table 6 is garbled in the PDF text, and the row assignment follows the text of Sections 5.3 and 5.6 (Xception 2.35 with ImageNet, 2.01 with CASIA-WebFace, 4.07 with PubFig). The Xception row printed as 2.99/2.35 in that table belongs to the Antipov et al. row (not recorded). Values of Fig. 3 (MAE against percentage of unfrozen layers) are only in a figure and are not recorded except where the text or Table 6 gives them. Table 5 also gives cross-gender and cross-ethnicity MAEs on MORPH (2.62 to 4.73) and the reverse expression case (15.89 in the table, 15.8 in the text, trained on FACES in the table and on FG-NET in the text), not recorded. Text on Table 7 says the MAE without fine-tuning ranges from 10.8 to 13.2 and that Xception reaches 3.6 after fine-tuning; the table shows 10.82
+  to 14.35 and 3.67. Top-level comparison of methods in Table 6 from other papers is not recorded.'
