@@ -39,7 +39,7 @@ Papers on age estimation from face images and the results they report: 105 works
 | [`2018-han-dmtl`](2018-han-dmtl.yaml) | method | Han et al. | 2018 | DMTL | 5 | ChaLearn-LAP-2015, MORPH-II |
 | [`2018-li-costsensitive-orderpreserving`](2018-li-costsensitive-orderpreserving.yaml) | method | Li et al. | 2018 | DCP | 4 | MORPH-II |
 | [`2018-li-coupled-evolutionary`](2018-li-coupled-evolutionary.yaml) | method | Li et al. | 2018 | CEN | 6 | ChaLearn-LAP-2015, MORPH-II |
-| [`2018-liu-cnnpor`](2018-liu-cnnpor.yaml) | method | Goh et al. | 2018 | CNNPOR | 1 | Adience |
+| [`2018-liu-cnnpor`](2018-liu-cnnpor.yaml) | method | Liu et al. | 2018 | CNNPOR | 1 | Adience |
 | [`2018-pan-mean-variance-loss`](2018-pan-mean-variance-loss.yaml) | method | Pan et al. | 2018 | Mean-Variance Loss | 9 | ChaLearn-LAP-2016, FG-NET, MORPH-II |
 | [`2018-rothe-dex`](2018-rothe-dex.yaml) | method | Rothe et al. | 2018 | DEX | 23 | Adience, ChaLearn-LAP-2015, FG-NET, MORPH-II |
 | [`2018-shen-drf`](2018-shen-drf.yaml) | method | Shen et al. | 2018 | DRFs | 9 | CACD, FG-NET, MORPH-II |
