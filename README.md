@@ -2,7 +2,7 @@
 
 # TysirAI literature
 
-The papers of each topic and the results they report, for [TysirAI](https://github.com/tysirai/tysirai). One YAML file describes one paper: its method, its links to code and weights, and each reported value with the dataset, the protocol stated in the paper and the table it comes from.
+The papers of each topic and the results they report, for [TysirAI](https://github.com/tysirai/tysirai). The tables are published at [tysirai.com/literature](https://tysirai.com/literature/). One YAML file describes one paper: its method, its links to code and weights, and each reported value with the dataset, the protocol stated in the paper and the table it comes from.
 
 A literature table is not a leaderboard. The [TysirAI leaderboards](https://huggingface.co/tysirai) contain only models that are run by the framework under one protocol. The values here are copied from papers, which use different splits and setups. The two are joined, never merged: when TysirAI has tested the model of a paper, the table shows our value next to the reported one.
 
@@ -63,7 +63,7 @@ Only the values of a method paper are joined. The values of a comparative study 
 uv run --no-project --with pyyaml python tools/build.py --out build
 ```
 
-It writes `build/<topic>.json` (the papers, the values and the join, schema `literature-table/1`), `build/index.json` and `build/index.html`, a static page that reads the two. The JSON files are the interface for other tools. The leaderboards read by the build are listed in [`tools/boards.json`](tools/boards.json): one base URL per topic that serves `board.json` and `results.jsonl`.
+It writes `build/<topic>.json` (the papers, the values and the join, schema `literature-table/1`), `build/index.json` and `build/index.html`, a static page that reads the two. The JSON files are the interface for other tools. Each push to `main`, and a weekly run, publishes the build with GitHub Pages: the page at `https://tysirai.com/literature/`, the index at `https://tysirai.com/literature/index.json` and one table per topic, for example `https://tysirai.com/literature/age.json`. The leaderboards read by the build are listed in [`tools/boards.json`](tools/boards.json): one base URL per topic that serves `board.json` and `results.jsonl`.
 
 ## Rules
 
@@ -74,7 +74,7 @@ It writes `build/<topic>.json` (the papers, the values and the join, schema `lit
 
 ## Status
 
-The repository contains the schema, the template, the checks, the first topic and the build of the tables. The tables are not published on a page yet, and the build has no value for models that we cannot run. The `literature` tool of the TysirAI MCP server and the scheduled search for new papers do not exist yet. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
+The repository contains the schema, the template, the checks, the first topic and the build of the tables. The tables have no mirror on the Hub yet, and the build has no status for models that we cannot run. The `literature` tool of the TysirAI MCP server and the scheduled search for new papers do not exist yet. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
 
 ## Contributing
 
