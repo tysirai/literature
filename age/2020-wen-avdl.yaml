@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Variance Based Label Distribution Learning For Facial Age Estimation
+  authors:
+  - Xin Wen
+  - Biying Li
+  - Haiyun Guo
+  - Zhiwei Liu
+  - Guosheng Hu
+  - Ming Tang
+  - Jinqiao Wang
+  year: 2020
+  venue: ECCV
+  doi: 10.1007/978-3-030-58592-1_23
+  arxiv: null
+method: AVDL
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Setting I: 80-20 protocol. We randomly divide this dataset into two non-overlapped parts, i.e., 80% for training and 20% for testing. ResNet-18 pretrained on IMDB-WIKI.'
+  protocol_id: null
+  metric: mae
+  value: 1.94
+  source: Table 1
+  checked: false
+  notes: Setting I of the paper (all MORPH II images).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Setting II: Partial 80-20 protocol. A subset of 5,493 facial images from Caucasian descent is split, 80% training and 20% testing. ResNet-18 pretrained on IMDB-WIKI.'
+  protocol_id: null
+  metric: mae
+  value: 2.37
+  source: Table 2
+  checked: false
+  notes: Setting II of the paper.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Setting III: S1-S2-S3 protocol. MORPH II is split into three non-overlapped subsets S1, S2, S3; train on S1 and test on S2+S3, then train on S2 and test on S1+S3; the average MAE is reported. ResNet-18 pretrained on IMDB-WIKI.'
+  protocol_id: null
+  metric: mae
+  value: 2.53
+  source: Table 3
+  checked: false
+  notes: 'Setting III of the paper; value is the Avg of the two experiments (text: ''we achieve MAE of 2.53 under Setting III''). The per-experiment cells of Table 3 are garbled in the text extraction and were not used.'
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) protocol; the average performance over 82 splits is reported. ResNet-18 pretrained on IMDB-WIKI.
+  protocol_id: null
+  metric: mae
+  value: 2.32
+  source: Table 2
+  checked: false
+notes: 'Backbone: ResNet-18. Read from the text layer of the PDF, where Tables 1 and 3 are partly garbled; the recorded values are the ones that the text also states.'

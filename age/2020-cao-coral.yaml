@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rank consistent ordinal regression for neural networks with application to age estimation
+  authors:
+  - Wenzhi Cao
+  - Vahid Mirjalili
+  - Sebastian Raschka
+  year: 2020
+  venue: Pattern Recognition Letters
+  doi: 10.1016/j.patrec.2020.11.008
+  arxiv: '1901.07884'
+method: CORAL
+taxonomy:
+  task: age-estimation
+code: https://github.com/Raschka-research-group/coral-cnn
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH-2, 55,608 images, ages 16-70. Following Niu et al. (2016), each image database was randomly divided into 80% training data and 20% test data; images resized to 128x128 and randomly cropped to 120x120; ResNet-34; three runs with random seeds 0, 1, 2.
+  protocol_id: null
+  metric: mae
+  value: 2.64
+  source: Table 1
+  checked: false
+  notes: CORAL-CNN, AVG over 3 seeds (2.64 +- 0.02; per seed 2.66, 2.64, 2.62). Random (not subject-exclusive as far as stated) split. Pretraining not stated.
+- dataset: CACD-Age
+  protocol_stated: 'CACD, 159,449 images, ages 14-62. Same procedure: randomly divided into 80% training data and 20% test data; ResNet-34; three seeds.'
+  protocol_id: null
+  metric: mae
+  value: 5.25
+  source: Table 1
+  checked: false
+  notes: CORAL-CNN, AVG over 3 seeds (5.25 +- 0.01). Random 80/20 split of CACD, not the official CACD train/val/test split.
+notes: 'Values read from arXiv v7, which has the header of the journal. Backbone: ResNet-34. Table 1 also reports AFAD (3.47).'

@@ -2,6 +2,8 @@
 
 1. Every `dataset` is a dataset card of the catalog or a name of datasets.yaml.
 2. Every `protocol_id` that is not null is a protocol of the catalog, written `<name>@<version>`.
+3. Every `method_paper` is a method paper of this repository, written `<topic>/<file name without .yaml>`.
+   That it is the paper of the named method is checked by the reviewer, since papers name a method differently.
 
 Usage: python tools/check_catalog.py <path to a checkout of tysirai/catalog>
 """
@@ -37,6 +39,11 @@ for path in papers:
     for result in load(path)["results"]:
         if result["dataset"] not in cards | extra:
             errors.append(f"{path.relative_to(root)}: unknown dataset {result['dataset']}")
+        ref = result.get("method_paper")
+        if ref is not None and not (root / f"{ref}.yaml").is_file():
+            errors.append(f"{path.relative_to(root)}: method_paper {ref} is not a paper file")
+        elif ref is not None and load(root / f"{ref}.yaml")["paper"]["type"] != "method":
+            errors.append(f"{path.relative_to(root)}: method_paper {ref} is not a method paper")
         if result["protocol_id"] is not None and result["protocol_id"] not in protocols:
             errors.append(f"{path.relative_to(root)}: unknown protocol {result['protocol_id']}")
 print("\n".join(errors) or f"ok: {len(papers)} files, {len(cards)} cards, {len(protocols)} protocols")

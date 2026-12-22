@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep expectation of real and apparent age from a single image without facial landmarks
+  authors:
+  - Rasmus Rothe
+  - Radu Timofte
+  - Luc Van Gool
+  year: 2018
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-016-0940-3
+  arxiv: null
+method: DEX
+taxonomy:
+  task: age-estimation
+code: null
+weights: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'MORPH: subset of 5,475 photos, ages 16 to 77; randomly divided into 80% for training and 20% for testing. Fine-tuned on the MORPH training data only (no IMDB-WIKI fine-tuning).'
+  protocol_id: null
+  metric: mae
+  value: 3.25
+  source: Table 4 (text Section 4.2.3)
+  checked: false
+  notes: DEX without IMDB-WIKI
+- dataset: MORPH-II-Age
+  protocol_stated: 'MORPH: subset of 5,475 photos, ages 16 to 77; randomly divided into 80% for training and 20% for testing. Additional fine-tuning on IMDB-WIKI before fine-tuning on MORPH.'
+  protocol_id: null
+  metric: mae
+  value: 2.68
+  source: Table 4
+  checked: false
+  notes: DEX (IMDB-WIKI)
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) cross validation, average over the 82 splits. Without IMDB-WIKI fine-tuning.
+  protocol_id: null
+  metric: mae
+  value: 4.63
+  source: Table 4
+  checked: false
+  notes: DEX without IMDB-WIKI
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out (LOPO) cross validation, average over the 82 splits. Fine-tuned on IMDB-WIKI first.
+  protocol_id: null
+  metric: mae
+  value: 3.09
+  source: Table 4
+  checked: false
+  notes: DEX (IMDB-WIKI)
+notes: Published online in 2016 and in print in 2018 (volume 126). Values read from the authors' preprint of the accepted version. The CACD values of Table 5 are not recorded, since the test set is not stated clearly.
