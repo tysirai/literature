@@ -14,7 +14,7 @@ A paper that proposes a method and also compares it with values cited from other
 ## Add a paper
 
 1. Copy [`template.yaml`](template.yaml) to `<topic>/<year>-<first-author>-<method>.yaml`, in lowercase with hyphens, for example `age/2020-doe-somenet.yaml`. A comparative study or a review takes a short name in place of the method, for example `age/2021-doe-survey.yaml`.
-2. Fill in the `paper` block. Give the DOI or the arXiv id when one exists (`2001.01234`, `2001.01234v2` or the old form `cs/0112017`).
+2. Fill in the `paper` block. Write the authors with their full names, in the order of the paper. Give the DOI or the arXiv id when one exists (`2001.01234`, `2001.01234v2` or the old form `cs/0112017`).
 3. Add one item to `results` for each reported value that you take from the paper:
    1. `dataset`: the name of the dataset card in [tysirai/catalog](https://github.com/tysirai/catalog/tree/main/datasets) (for example `AgeDB-Age`). When the dataset has no card, add its name to [`datasets.yaml`](datasets.yaml) in the same pull request and use that name.
    2. `protocol_stated`: the split and the setup, in the words of the paper. Write `not stated` when the paper does not say.
