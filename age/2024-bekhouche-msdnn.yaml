@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Age Estimation Using Multi-Stage Deep Neural Networks
+  authors:
+  - Salah Eddine Bekhouche
+  - Azeddine Benlamoudi
+  - Fadi Dornaika
+  - Hichem Telli
+  - Yazid Bounab
+  year: 2024
+  venue: Electronics
+  doi: 10.3390/electronics13163259
+  arxiv: null
+method: MSDNN
+taxonomy:
+  task: age-estimation
+code: https://github.com/Bekhouche/MSDNN
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: Training, validation and test sets following the same split proposed by CORAL [46]
+  protocol_id: null
+  metric: mae
+  value: 2.59
+  source: Table 1
+  checked: false
+  notes: EfficientNet backbone with multi-stage features; same value in Table 2
+- dataset: MORPH-II-Age
+  protocol_stated: Training, validation and test sets following the same split proposed by CORAL [46]
+  protocol_id: null
+  metric: mae
+  value: 2.72
+  source: Table 2
+  checked: false
+  notes: MobileNetV3 backbone (ImageNet-1K pretrained) with MSDNN, ablation table
+- dataset: CACD-Age
+  protocol_stated: Training, validation and test sets following the same split proposed by CORAL [46]
+  protocol_id: null
+  metric: mae
+  value: 4.9
+  source: Table 1
+  checked: false
+  notes: EfficientNet backbone
+notes: Also reports MAE 3.25 on AFAD (Table 1), not recorded, and cross-dataset MAE (Table 3). The sentence ending the first paragraph of Section 4.4 swaps the CACD and AFAD values; Table 1 gives CACD 4.90 and AFAD 3.25.

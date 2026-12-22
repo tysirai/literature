@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ConvNeXt Meets Vision Transformers: A Powerful Hybrid Framework for Facial Age Estimation'
+  authors:
+  - Gaby Maroun
+  - Salah Eddine Bekhouche
+  - Fadi Dornaika
+  year: 2026
+  venue: Applied Sciences
+  doi: 10.3390/app16073281
+  arxiv: null
+method: ConvNeXt-Transformer
+taxonomy:
+  task: age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: CORAL partitions; random split with possible identity overlap between subsets (no subject exclusivity); ImageNet-pretrained ConvNeXt-Tiny and ViT branches, fine-tuned on the target dataset
+  protocol_id: null
+  metric: mae
+  value: 2.26
+  source: Table 7
+  checked: false
+  notes: hybrid ConvNeXt-Transformer; ConvNeXt alone 2.29, ViT alone 2.47
+- dataset: CACD-Age
+  protocol_stated: CORAL partitions; random split with possible identity overlap between subsets (no subject exclusivity); ImageNet-pretrained, fine-tuned on the target dataset
+  protocol_id: null
+  metric: mae
+  value: 4.35
+  source: Table 8
+  checked: false
+  notes: hybrid ConvNeXt-Transformer; ConvNeXt alone 4.40, ViT alone 4.71
+- dataset: UTKFace-Age
+  protocol_stated: 'CORAL partition of UTKFace: 13,144 training and 3287 test samples, ages 21-60; ImageNet-pretrained, fine-tuned on the target dataset'
+  protocol_id: null
+  metric: mae
+  value: 4.47
+  source: Table 10
+  checked: false
+  notes: hybrid ConvNeXt-Transformer; ConvNeXt alone 4.65, Transformer alone 4.96
+notes: Also reports MAE on AFAD (3.09 for the hybrid, Table 9), not recorded. Comparison values of other methods are copied from their publications, and the paper warns that splits, subject exclusivity and pretraining differ between them. Also reports CS@5 (Tables 12 to 14) and efficiency (Table 6).
