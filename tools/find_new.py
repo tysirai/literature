@@ -1,9 +1,10 @@
 """List the arXiv papers of the last days that the tables do not have yet.
 
-    python tools/find_new.py [--days 8] [--root .]
+    python tools/find_new.py [--days 15] [--root .] [--listed FILE]
 
 For each topic of tools/searches.json: the arXiv search `query`, kept when the title or the
-abstract contains one of `words`, and dropped when a paper file has the same arXiv id or title.
+abstract contains one of `words`, and dropped when a paper file has the same arXiv id or title,
+or when its arXiv id is in the text of FILE (the earlier issues of the search).
 Prints a Markdown list (nothing when no paper is found). A person decides what is added.
 """
 
@@ -52,9 +53,10 @@ def known(folder):
     return ids, titles
 
 
-def new_papers(entries, words, ids, titles, since):
+def new_papers(entries, words, ids, titles, since, listed=""):
     return [e for e in entries
             if e["date"] >= since and e["arxiv"] not in ids and plain(e["title"]) not in titles
+            and f"arxiv.org/abs/{e['arxiv']})" not in listed
             and any(w in (e["title"] + " " + e["abstract"]).lower() for w in words)]
 
 
@@ -73,18 +75,21 @@ def fetch(query):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--days", type=int, default=8)
+    parser.add_argument("--days", type=int, default=15)  # two weeks: a missed weekly run loses nothing
+    parser.add_argument("--listed", type=pathlib.Path, help="text of the earlier issues; their papers are not listed again")
     parser.add_argument("--root", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parent.parent)
     args = parser.parse_args()
     since = datetime.date.today() - datetime.timedelta(days=args.days)
+    listed = args.listed.read_text("utf-8") if args.listed else ""
     searches = json.loads((args.root / "tools" / "searches.json").read_text("utf-8"))
     for topic, search in searches.items():
-        found = new_papers(parse(fetch(search["query"])), search["words"], *known(args.root / topic), since)
+        found = new_papers(parse(fetch(search["query"])), search["words"], *known(args.root / topic), since, listed)
         if found:
             print(f"## {topic}\n")
             for e in found:
                 authors = ", ".join(e["authors"][:3]) + (" et al." if len(e["authors"]) > 3 else "")
-                print(f"- [ ] [{e['title']}](https://arxiv.org/abs/{e['arxiv']}) ({authors}, {e['date']})")
+                title = e["title"].replace("[", "(").replace("]", ")")  # a bracket would end the link text
+                print(f"- [ ] [{title}](https://arxiv.org/abs/{e['arxiv']}) ({authors}, {e['date']})")
             print()
 
 

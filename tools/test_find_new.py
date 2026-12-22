@@ -18,4 +18,6 @@ assert entries[0] == {"arxiv": "2601.00001", "title": "Facial Age Estimation wit
                       "date": datetime.date(2026, 1, 10), "authors": ["A B"]}
 found = find_new.new_papers(entries, ["face", "facial"], {"2601.00003"}, {find_new.plain("Same title here")}, datetime.date(2026, 1, 5))
 assert [e["arxiv"] for e in found] == ["2601.00001"], found  # not: another topic, known id, known title, too old
+again = find_new.new_papers(entries, ["face", "facial"], set(), set(), datetime.date(2026, 1, 5), "- [ ] [T](https://arxiv.org/abs/2601.00001) (A B)")
+assert [e["arxiv"] for e in again] == ["2601.00003", "2601.00004"], again  # a paper of an earlier issue is not listed again
 print("find_new: ok")

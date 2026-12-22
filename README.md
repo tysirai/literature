@@ -67,7 +67,7 @@ It writes `build/<topic>.json` (the papers, the values and the join, schema `lit
 
 ## Search for new papers
 
-Every Monday, [`tools/find_new.py`](tools/find_new.py) searches arXiv for the papers of the last 8 days on each topic, with the query of [`tools/searches.json`](tools/searches.json), and drops those that already have a paper file (same arXiv identifier or same title). When papers remain, the workflow opens an issue with the label `new papers` that lists them. The search is by words, so the list is a proposal: a person reads it, adds the papers that belong to the topic and dismisses the rest. Papers that are not on arXiv are not found by this search.
+Every Monday, [`tools/find_new.py`](tools/find_new.py) searches arXiv for the papers of the last 15 days on each topic, with the query of [`tools/searches.json`](tools/searches.json), and drops those that already have a paper file (same arXiv identifier or same title) or that an earlier issue of the search already lists. When papers remain, the workflow opens an issue with the label `new papers` that lists them. The search is by words, so the list is a proposal: a person reads it, adds the papers that belong to the topic and dismisses the rest. Papers that are not on arXiv are not found by this search.
 
 ```bash
 uv run --no-project --with pyyaml python tools/find_new.py --days 30
