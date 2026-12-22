@@ -65,6 +65,14 @@ uv run --no-project --with pyyaml python tools/build.py --out build
 
 It writes `build/<topic>.json` (the papers, the values and the join, schema `literature-table/1`), `build/index.json` and `build/index.html`, a static page that reads the two. The JSON files are the interface for other tools. Each push to `main`, and a weekly run, publishes the build with GitHub Pages: the page at `https://tysirai.com/literature/`, the index at `https://tysirai.com/literature/index.json` and one table per topic, for example `https://tysirai.com/literature/age.json`. The leaderboards read by the build are listed in [`tools/boards.json`](tools/boards.json): one base URL per topic that serves `board.json` and `results.jsonl`.
 
+## Search for new papers
+
+Every Monday, [`tools/find_new.py`](tools/find_new.py) searches arXiv for the papers of the last 15 days on each topic, with the query of [`tools/searches.json`](tools/searches.json), and drops those that already have a paper file (same arXiv identifier or same title) or that an earlier issue of the search already lists. When papers remain, the workflow opens an issue with the label `new papers` that lists them. The search is by words, so the list is a proposal: a person reads it, adds the papers that belong to the topic and dismisses the rest. Papers that are not on arXiv are not found by this search.
+
+```bash
+uv run --no-project --with pyyaml python tools/find_new.py --days 30
+```
+
 ## Rules
 
 1. Every value has its source (a table or a page) and a `checked` flag. `checked: true` means that a person compared the value with the paper. A value extracted by an LLM or an agent stays `checked: false` until then.

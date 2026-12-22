@@ -1,0 +1,44 @@
+name: Search for new papers
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"  # every Monday, after the build
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Days to look back
+        default: "15"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  search:
+    name: New papers on arXiv
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      # the window is two weeks, so a missed run loses nothing; papers of earlier issues are dropped
+      - run: |
+          gh issue list --label "new papers" --state all --limit 200 --json body --jq '.[].body' > listed.md
+          uv run --no-project --with pyyaml==6.0.5 python tools/find_new.py --days "$DAYS" --listed listed.md > found.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DAYS: ${{ inputs.days || '15' }}
+      # one issue per run with candidates; a person ticks, adds or dismisses them
+      - name: Open an issue when papers are found
+        if: hashFiles('found.md') != ''
+        run: |
+          if [ -s found.md ]; then
+            { echo "Papers found on arXiv in the last $DAYS days that have no paper file. The search is by words, so some are off topic: tick a paper when its file is added, and close the issue when the rest is dismissed. How to add one: CONTRIBUTING.md."; echo; cat found.md; } > body.md
+            gh issue create --title "New papers found on $(date -u +%F)" --body-file body.md --label "new papers"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DAYS: ${{ inputs.days || '15' }}
