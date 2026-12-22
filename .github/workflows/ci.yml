@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "0 5 * * 1"  # every Monday: catches a card or a protocol renamed in the catalog
   workflow_dispatch:
 
 permissions:
@@ -21,7 +23,7 @@ jobs:
       - run: uvx pre-commit run --all-files --show-diff-on-failure
 
   datasets:
-    name: Dataset names
+    name: Dataset and protocol names
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +35,7 @@ jobs:
           path: _catalog
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
-      - run: uv run --no-project --with pyyaml python tools/check_datasets.py _catalog/datasets
+      - run: uv run --no-project --with pyyaml python tools/check_catalog.py _catalog
 
   dco:
     name: DCO sign-off
@@ -52,7 +54,8 @@ jobs:
           set -euo pipefail
           missing=0
           for c in $(git rev-list "$BASE..$HEAD"); do
-            if ! git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$c" | grep -q '@'; then
+            signers=$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly,separator=%x0A)' "$c")
+            if ! grep -Eq '^[^<>[:space:]][^<>]* <[^<>@[:space:]]+@[^<>@[:space:]]+>$' <<< "$signers"; then
               echo "::error::$c has no Signed-off-by line (git commit -s)"
               missing=1
             fi

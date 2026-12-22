@@ -8,11 +8,11 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 
 | Path | Content |
 |---|---|
-| `<topic>/` | One file per paper, `<year>-<first-author>-<method>.yaml` |
+| `<topic>/` | One file per paper, `<year>-<first-author>-<method>.yaml`. Every other YAML file below the root is also read as a paper file. |
 | [`template.yaml`](template.yaml) | A paper file to copy |
 | [`schema/paper.schema.json`](schema/paper.schema.json) | The schema of a paper file (`literature/1`) |
 | [`datasets.yaml`](datasets.yaml) | Names of datasets that have no card in [tysirai/catalog](https://github.com/tysirai/catalog) |
-| [`tools/check_datasets.py`](tools/check_datasets.py) | The check of the dataset names |
+| [`tools/check_catalog.py`](tools/check_catalog.py) | The check of the dataset and protocol names against the catalog |
 
 ## Topics
 
@@ -35,7 +35,7 @@ From these three fields, the build adds to each reported value our value on the 
 1. Every value has its source (a table or a page) and a `checked` flag. `checked: true` means that a person compared the value with the paper. A value extracted by an LLM or an agent stays `checked: false` until then.
 2. The protocol is written as the paper states it. Values under different protocols are not comparable, and the tables group them by protocol.
 3. Only facts are stored: numbers, links and our own notes. No abstracts, figures or tables are copied.
-4. CI validates every paper file against the schema and checks every dataset name.
+4. CI validates every paper file against the schema and checks every dataset and protocol name against the catalog, at each pull request and every week.
 
 ## Status
 

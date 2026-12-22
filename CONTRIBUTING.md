@@ -5,11 +5,11 @@ A contribution is a new paper, a new result of a listed paper, or a correction. 
 ## Add a paper
 
 1. Copy [`template.yaml`](template.yaml) to `<topic>/<year>-<first-author>-<method>.yaml`, in lowercase with hyphens, for example `age/2020-doe-somenet.yaml`.
-2. Fill in the `paper` block. Give the DOI or the arXiv id when one exists.
+2. Fill in the `paper` block. Give the DOI or the arXiv id when one exists (`2001.01234`, `2001.01234v2` or the old form `cs/0112017`).
 3. Add one item to `results` for each reported value that you take from the paper:
    1. `dataset`: the name of the dataset card in [tysirai/catalog](https://github.com/tysirai/catalog/tree/main/datasets) (for example `AgeDB-Age`). When the dataset has no card, add its name to [`datasets.yaml`](datasets.yaml) in the same pull request and use that name.
    2. `protocol_stated`: the split and the setup, in the words of the paper. Write `not stated` when the paper does not say.
-   3. `protocol_id`: leave `null` unless the paper uses exactly a protocol of the catalog.
+   3. `protocol_id`: leave `null` unless the paper uses exactly a protocol of the catalog, written `<name>@<version>` (for example `age/agedb@v1`).
    4. `source`: the table or the page of the value.
    5. `checked`: `true` only if you compared the value with the paper yourself.
 4. Leave `tysirai_model` as `null` unless the model is published under [huggingface.co/tysirai](https://huggingface.co/tysirai).
@@ -18,9 +18,11 @@ A contribution is a new paper, a new result of a listed paper, or a correction. 
 ## Run the checks
 
 ```bash
+git add .                      # pre-commit reads only the files that git tracks
 uvx pre-commit run --all-files
-git clone --depth 1 https://github.com/tysirai/catalog _catalog
-uv run --no-project --with pyyaml python tools/check_datasets.py _catalog/datasets
+git clone --depth 1 https://github.com/tysirai/catalog _catalog    # the first time
+git -C _catalog pull           # the next times, to check against the current catalog
+uv run --no-project --with pyyaml python tools/check_catalog.py _catalog
 ```
 
 ## What is not accepted

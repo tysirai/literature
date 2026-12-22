@@ -12,5 +12,7 @@ repos:
         files: ^schema/.*\.json$
       - id: check-jsonschema
         name: Validate the paper files
-        files: ^(template\.yaml|[a-z0-9][a-z0-9-]*/[^/]+\.yaml)$
+        # every YAML file is a paper file, except the ones excluded here
+        files: \.yaml$
+        exclude: ^(datasets\.yaml$|\.|_)
         args: ["--schemafile", "schema/paper.schema.json"]
