@@ -964,4 +964,241 @@ results:
   source: Table 6
   checked: false
   notes: FaRL backbone with MLP head, the authors' proposed baseline; no initialization variants in the table
-notes: 'Runs eight methods (cross-entropy, regression, OR-CNN, DLDL, DLDL-v2, SORD, Mean-Variance, Unimodal) with a ResNet-50 backbone under one protocol, plus FaRL + MLP. Recorded: the intra-dataset values of Table 6 (train and test on the same dataset) for MORPH II, AgeDB, UTKFace and CACD2000, with the three initializations. Not recorded: the cross-dataset values, FG-NET (evaluation only), CLAP2016 and AFAD. The table number is the one of the arXiv version.'
+- method: Cross-Entropy
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.14
+  source: Table 6
+  checked: false
+  notes: 'Initialization: IMDB-WIKI (ImageNet weights, then trained on IMDB-WIKI with cross-entropy, then fine-tuned)'
+- method: Cross-Entropy
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.17
+  source: Table 6
+  checked: false
+  notes: 'Initialization: ImageNet (ImageNet weights, then fine-tuned)'
+- method: Cross-Entropy
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.32
+  source: Table 6
+  checked: false
+  notes: 'Initialization: random (random initialization)'
+- method: Regression
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.17
+  source: Table 6
+  checked: false
+  notes: 'Initialization: IMDB-WIKI (ImageNet weights, then trained on IMDB-WIKI with cross-entropy, then fine-tuned)'
+- method: Regression
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.16
+  source: Table 6
+  checked: false
+  notes: 'Initialization: ImageNet (ImageNet weights, then fine-tuned)'
+- method: Regression
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.3
+  source: Table 6
+  checked: false
+  notes: 'Initialization: random (random initialization)'
+- method: OR-CNN
+  method_paper: age/2016-niu-or-cnn
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.16
+  source: Table 6
+  checked: false
+  notes: 'Initialization: IMDB-WIKI (ImageNet weights, then trained on IMDB-WIKI with cross-entropy, then fine-tuned)'
+- method: OR-CNN
+  method_paper: age/2016-niu-or-cnn
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.17
+  source: Table 6
+  checked: false
+  notes: 'Initialization: ImageNet (ImageNet weights, then fine-tuned)'
+- method: OR-CNN
+  method_paper: age/2016-niu-or-cnn
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.28
+  source: Table 6
+  checked: false
+  notes: 'Initialization: random (random initialization)'
+- method: DLDL
+  method_paper: age/2017-gao-dldl
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.14
+  source: Table 6
+  checked: false
+  notes: 'Initialization: IMDB-WIKI (ImageNet weights, then trained on IMDB-WIKI with cross-entropy, then fine-tuned)'
+- method: DLDL
+  method_paper: age/2017-gao-dldl
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.16
+  source: Table 6
+  checked: false
+  notes: 'Initialization: ImageNet (ImageNet weights, then fine-tuned)'
+- method: DLDL
+  method_paper: age/2017-gao-dldl
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.25
+  source: Table 6
+  checked: false
+  notes: 'Initialization: random (random initialization)'
+- method: DLDL-v2
+  method_paper: age/2018-gao-dldl-v2
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.15
+  source: Table 6
+  checked: false
+  notes: 'Initialization: IMDB-WIKI (ImageNet weights, then trained on IMDB-WIKI with cross-entropy, then fine-tuned)'
+- method: DLDL-v2
+  method_paper: age/2018-gao-dldl-v2
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.17
+  source: Table 6
+  checked: false
+  notes: 'Initialization: ImageNet (ImageNet weights, then fine-tuned)'
+- method: DLDL-v2
+  method_paper: age/2018-gao-dldl-v2
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.28
+  source: Table 6
+  checked: false
+  notes: 'Initialization: random (random initialization)'
+- method: SORD
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.14
+  source: Table 6
+  checked: false
+  notes: 'Initialization: IMDB-WIKI (ImageNet weights, then trained on IMDB-WIKI with cross-entropy, then fine-tuned)'
+- method: SORD
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.15
+  source: Table 6
+  checked: false
+  notes: 'Initialization: ImageNet (ImageNet weights, then fine-tuned)'
+- method: SORD
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.24
+  source: Table 6
+  checked: false
+  notes: 'Initialization: random (random initialization)'
+- method: Mean-Var.
+  method_paper: age/2018-pan-mean-variance-loss
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.16
+  source: Table 6
+  checked: false
+  notes: 'Initialization: IMDB-WIKI (ImageNet weights, then trained on IMDB-WIKI with cross-entropy, then fine-tuned)'
+- method: Mean-Var.
+  method_paper: age/2018-pan-mean-variance-loss
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.16
+  source: Table 6
+  checked: false
+  notes: 'Initialization: ImageNet (ImageNet weights, then fine-tuned)'
+- method: Mean-Var.
+  method_paper: age/2018-pan-mean-variance-loss
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.26
+  source: Table 6
+  checked: false
+  notes: 'Initialization: random (random initialization)'
+- method: Unimodal
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.2
+  source: Table 6
+  checked: false
+  notes: 'Initialization: IMDB-WIKI (ImageNet weights, then trained on IMDB-WIKI with cross-entropy, then fine-tuned)'
+- method: Unimodal
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.24
+  source: Table 6
+  checked: false
+  notes: 'Initialization: ImageNet (ImageNet weights, then fine-tuned)'
+- method: Unimodal
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 9.3
+  source: Table 6
+  checked: false
+  notes: 'Initialization: random (random initialization)'
+- method: FaRL + MLP
+  dataset: AFAD-Age
+  protocol_stated: five subject-exclusive data splits (60% train, 20% validation, 20% test, same age distribution per partition); ResNet-50; RetinaFace detection, complete facial coverage, 256x256; Adam, 50 epochs fine-tuning; intra-dataset (train and test on the same dataset)
+  protocol_id: null
+  metric: mae
+  value: 3.12
+  source: Table 6
+  checked: false
+  notes: FaRL backbone with MLP head, the authors' proposed baseline; no initialization variants in the table
+notes: 'Runs eight methods (cross-entropy, regression, OR-CNN, DLDL, DLDL-v2, SORD, Mean-Variance, Unimodal) with a ResNet-50 backbone under one protocol, plus FaRL + MLP. Recorded: the intra-dataset values of Table 6 (train and test on the same dataset) for MORPH II, AgeDB, UTKFace, CACD2000 and AFAD, with the three initializations. Not recorded: the cross-dataset values, FG-NET (evaluation only) and CLAP2016. The table number is the one of the arXiv version.'

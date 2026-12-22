@@ -23,8 +23,18 @@ A paper that proposes a method and also compares it with values cited from other
    1. `dataset`: the name of the dataset card in [tysirai/catalog](https://github.com/tysirai/catalog/tree/main/datasets) (for example `AgeDB-Age`). When the dataset has no card, add its name to [`datasets.yaml`](datasets.yaml) in the same pull request and use that name.
    2. `protocol_stated`: the split and the setup, in the words of the paper. Write `not stated` when the paper does not say.
    3. `protocol_id`: leave `null` unless the paper uses exactly a protocol of the catalog, written `<name>@<version>` (for example `age/agedb@v1`).
-   4. `source`: the table or the page of the value.
-   5. `checked`: `true` only if you compared the value with the paper yourself.
+   4. `metric` and `value`: one of the metrics below, with the value in its unit.
+
+      | Metric | Meaning | Unit |
+      |---|---|---|
+      | `mae` | mean absolute error of the age | years |
+      | `cs@5` | cumulative score: the share of test images with an absolute error of at most 5 years (any threshold, `cs@3`, `cs@10`) | percent |
+      | `accuracy` | accuracy of a classification into age groups, exact group | percent |
+      | `accuracy_one_off` | the same, where an error of one adjacent group counts as correct | percent |
+
+      A cumulative score is recorded only when the paper gives it as a number, not when it is only a curve. A paper that writes 0.83 is recorded as 83. A new metric is added to this table and to the schema in the same pull request.
+   5. `source`: the table or the page of the value.
+   6. `checked`: `true` only if you compared the value with the paper yourself.
 4. Leave `tysirai_model` as `null` unless the model is published under [huggingface.co/tysirai](https://huggingface.co/tysirai).
 5. Run the checks, then open the pull request.
 

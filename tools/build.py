@@ -24,6 +24,11 @@ NOT_TOPICS = {"schema", "tools", "build"}
 TOLERANCE = 0.05
 
 
+def to_paper_unit(metric, value):
+    """The boards store shares in [0, 1]; the paper files store percent (CONTRIBUTING.md)."""
+    return value * 100 if metric.startswith(("cs@", "accuracy")) else value
+
+
 def read_url(url, tries=3):
     for attempt in range(tries):
         try:
@@ -50,7 +55,7 @@ def load_board(base):
                     cells.setdefault((card, metric, entry["protocol"]), []).append(value)
         for (card, metric, protocol), values in cells.items():
             # a protocol with several test sets of one card (the 5 splits of UTKFace) gives their mean
-            ours.setdefault((row["model"], card, metric), {})[protocol] = statistics.fmean(values)
+            ours.setdefault((row["model"], card, metric), {})[protocol] = to_paper_unit(metric, statistics.fmean(values))
     return ours
 
 
