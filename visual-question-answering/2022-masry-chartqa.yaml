@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning'
+  authors:
+  - Ahmed Masry
+  - Do Xuan Long
+  - Jia Qing Tan
+  - Shafiq Joty
+  - Enamul Hoque
+  year: 2022
+  venue: 'Findings of the Association for Computational Linguistics: ACL 2022'
+  doi: 10.18653/v1/2022.findings-acl.177
+  arxiv: '2203.10244'
+method: null
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/vis-nlp/ChartQA
+weights: null
+tysirai_model: null
+results:
+- dataset: ChartQA
+  method: TaPas
+  protocol_stated: Test. Gold data table provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 51.8
+  source: Table 5
+  checked: false
+- dataset: ChartQA
+  method: VisionTaPas
+  protocol_stated: Test. Gold data table provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 61.84
+  source: Table 5
+  checked: false
+- dataset: ChartQA
+  method: T5
+  protocol_stated: Test. Gold data table provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 59.8
+  source: Table 5
+  checked: false
+- dataset: ChartQA
+  method: VL-T5
+  protocol_stated: Test. Gold data table provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 59.12
+  source: Table 5
+  checked: false
+- dataset: ChartQA
+  method: TaPas
+  protocol_stated: Test. Gold data table not provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 41.28
+  source: Table 5
+  checked: false
+- dataset: ChartQA
+  method: VisionTaPas
+  protocol_stated: Test. Gold data table not provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 45.52
+  source: Table 5
+  checked: false
+- dataset: ChartQA
+  method: T5
+  protocol_stated: Test. Gold data table not provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 41.04
+  source: Table 5
+  checked: false
+- dataset: ChartQA
+  method: VL-T5
+  protocol_stated: Test. Gold data table not provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 41.56
+  source: Table 5
+  checked: false
+- dataset: ChartQA
+  method: PReFIL
+  protocol_stated: Test. Gold data table not provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 4.8
+  source: Table 5
+  checked: false
+- dataset: ChartQA
+  method: PlotQA*
+  protocol_stated: Test. Gold data table not provided. Column "ChartQA Test" of Table 5; relaxed accuracy for numeric answers (correct within 5% of the gold answer), exact match for other answers.
+  protocol_id: null
+  metric: accuracy
+  value: 38.0
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Models: TaPas, VisionTaPas, T5 and VL-T5 in both settings (gold data table provided or not), and PReFIL and PlotQA* (the authors'' reimplementation of PlotQA) without the gold table; STL-CQA has no ChartQA value. Table 5 also gives the ChartQA validation column and results on FigureQA, DVQA and PlotQA, not recorded. Table 6 (human and augmented halves, ablation of the difference and ratio operations, training on PlotQA only and PlotQA pretraining) and the appendix tables are not recorded; its Overall values for the models without the gold table equal the Test values of Table 5.'
