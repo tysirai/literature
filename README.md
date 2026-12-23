@@ -84,7 +84,7 @@ uv run --no-project --with pyyaml python tools/find_new.py --days 30
 
 ## Status
 
-The repository contains the schema, the template, the checks, the first topic and the build of the tables. The tables have no mirror on the Hub yet, and the build has no status for models that we cannot run. The `literature` tool of the TysirAI MCP server and the scheduled search for new papers do not exist yet. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
+The repository contains the schema, the template, the checks, the topics `age` and `vlm`, and the build of the tables. The tables are mirrored on the Hub as the dataset [tysirai/literature](https://huggingface.co/datasets/tysirai/literature) (the paper files and the built JSON; this repository stays the source). The `literature` tool of the TysirAI MCP server reads the tables, and a weekly search opens an issue with new candidate papers. Still open: the values are not yet checked by a person, and the age papers without an open full text have no values. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
 
 ## Contributing
 
