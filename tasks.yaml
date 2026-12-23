@@ -320,10 +320,19 @@ tasks:
     name: Face editing
     domain: face
     input_modality: [image]
-    aliases: [face attribute editing, face aging, makeup transfer, expression editing]
-    excludes: [face-inpainting, face-relighting, face-frontalization]
+    aliases: [face attribute editing, makeup transfer, expression editing]
+    excludes: [face-inpainting, face-relighting, face-frontalization, face-aging]
     definition: >-
-      A change of chosen attributes of an existing face (age, hairstyle, makeup, expression) that keeps the identity.
+      A change of chosen attributes of an existing face (hairstyle, makeup, expression) that keeps the identity.
+      A change of the age belongs to face-aging.
+  - id: face-aging
+    name: Face aging
+    domain: face
+    input_modality: [image]
+    aliases: [age progression, age regression, face rejuvenation, de-aging]
+    excludes: [facial-age-estimation]
+    definition: >-
+      The face of a person at another age, older or younger, from a face image, where the identity is kept.
   - id: face-inpainting
     name: Face inpainting
     domain: face
