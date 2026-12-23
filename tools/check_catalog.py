@@ -32,7 +32,7 @@ papers = [
     p
     for p in sorted(root.rglob("*.yaml"))
     if p != root / "datasets.yaml"
-    and catalog not in p.parents
+    and not (root in catalog.parents and catalog in p.parents)  # a checkout inside this repository
     and not any(part.startswith((".", "_")) for part in p.relative_to(root).parts)
 ]
 for path in papers:
