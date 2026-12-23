@@ -22,6 +22,12 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOT_TOPICS = {"schema", "tools", "build"}
 # shortcut: the tables are also written under the folder names used until 2026-12-23, for the addresses that TysirAI v0.1.5 documents; remove when v0.1.5 is no longer supported
+# The values of `input_modality` in tasks.yaml: the type names of the TysirAI taxonomy, and `none` for a generation from noise.
+MODALITIES = {
+    "none", "image", "text", "video", "volume", "slide", "audio", "spectrogram", "pointcloud", "voxels", "hsi", "msi", "sar", "series",
+    "graph", "molecule", "protein", "table", "mesh", "radiance_field", "cameras", "motion", "action", "observation", "latent",
+    "range_image", "bev_grid", "radar_tensor", "events", "kspace", "sinogram", "field", "trajectory", "string",
+}
 OLD_NAMES = {"facial-age-estimation": "age", "visual-question-answering": "vlm"}
 TOLERANCE = 0.05  # mae: relative to the reported value
 TOLERANCE_POINTS = 1.0  # cs@N, accuracy and f1: percentage points (5 % of 90 would be 4.5 points)
@@ -119,13 +125,19 @@ def build_topic(folder, ours):
 
 
 def load_tasks(root):
-    """The tasks of tasks.yaml by id, each with a count of papers that build() fills."""
+    """The tasks of tasks.yaml by id, each with a count of papers that build() fills and with `excludes` on both tasks of a pair."""
     tasks = yaml.safe_load((root / "tasks.yaml").read_text("utf-8"))["tasks"]
     ids = [t["id"] for t in tasks]
     bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
     if bad or not all(t.get("name") and t.get("domain") and t.get("definition") for t in tasks):
         raise SystemExit(f"tasks.yaml: every task needs a name, a domain, a definition and its own id in lowercase with hyphens {bad}")
-    return {t["id"]: {**t, "papers": 0} for t in tasks}
+    bad = [t["id"] for t in tasks if not t.get("input_modality") or set(t["input_modality"]) - MODALITIES]
+    bad += [f"{t['id']} excludes {e}" for t in tasks for e in t.get("excludes", []) if e not in ids or e == t["id"]]
+    if bad:
+        raise SystemExit(f"tasks.yaml: input_modality takes names of MODALITIES (tools/build.py), and excludes takes ids of other listed tasks: {bad}")
+    pairs = {(t["id"], e) for t in tasks for e in t.get("excludes", [])}
+    pairs |= {(b, a) for a, b in pairs}  # written on one task, true for both
+    return {t["id"]: {**t, "excludes": sorted(e for a, e in pairs if a == t["id"]), "papers": 0} for t in tasks}
 
 
 def build(root, out, boards):
