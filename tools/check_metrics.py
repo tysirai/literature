@@ -5,6 +5,8 @@
    of a metric that is named differently here.
 2. A metric is recorded in percent here exactly when its card has the unit `share`
    (`to_paper_unit` of tools/build.py).
+3. A metric in NO_CARD of tools/build.py is recorded without a card. The check fails when a card with its name
+   appears, so that the name leaves the list.
 
 Usage: python tools/check_metrics.py <path to a checkout of tysirai/tysirai>
 """
@@ -16,7 +18,7 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build import CARD_OF, to_paper_unit  # noqa: E402
+from build import CARD_OF, NO_CARD, to_paper_unit  # noqa: E402
 
 root = pathlib.Path(__file__).resolve().parent.parent
 framework = pathlib.Path(sys.argv[1]).resolve()
@@ -52,7 +54,10 @@ assert used, "no metric found in the paper files"
 errors = []
 for (topic, metric), path in sorted(used.items()):
     card = card_of(topic, metric)
-    if card is None:
+    if metric in NO_CARD:
+        if card is not None:
+            errors.append(f"{metric}: the card {card['name']} exists now, remove the metric from NO_CARD of tools/build.py")
+    elif card is None:
         errors.append(f"{path.relative_to(root)}: the metric {metric} has no metric card (or more than one)")
     elif (to_paper_unit(metric, 1) == 100) != (card["unit"] == "share"):
         errors.append(f"{metric}: the card {card['name']} has the unit {card['unit']}, and tools/build.py converts it otherwise")

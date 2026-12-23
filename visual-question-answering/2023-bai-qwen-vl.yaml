@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond'
+  authors:
+  - Jinze Bai
+  - Shuai Bai
+  - Shusheng Yang
+  - Shijie Wang
+  - Sinan Tan
+  - Peng Wang
+  - Junyang Lin
+  - Chang Zhou
+  - Jingren Zhou
+  year: 2023
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2308.12966'
+method: Qwen-VL
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/QwenLM/Qwen-VL
+weights: null
+tysirai_model: null
+results:
+- dataset: MME
+  method: Qwen-VL-Chat
+  protocol_stated: Perception. Column 'MME Perception' of the instruction-following benchmarks table; the paper says MME measures perception and cognition on 14 subtasks.
+  protocol_id: null
+  metric: mme_score
+  value: 1487.58
+  source: Table 7
+  checked: false
+- dataset: MME
+  method: Qwen-VL-Chat
+  protocol_stated: Cognition. Column 'MME Cognition' of the instruction-following benchmarks table; the paper says MME measures perception and cognition on 14 subtasks.
+  protocol_id: null
+  metric: mme_score
+  value: 360.71
+  source: Table 7
+  checked: false
+notes: Read arXiv v3. MME is reported only for Qwen-VL-Chat (perception and cognition); the row of the pre-trained Qwen-VL has no MME value ('-'). The scores of the compared models in Table 7 are not recorded. The text extraction of Table 7 shifts the rows of the other models; the row of Qwen-VL-Chat is intact.

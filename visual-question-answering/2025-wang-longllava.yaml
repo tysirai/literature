@@ -72,4 +72,38 @@ results:
   source: Table 11
   checked: false
   notes: 'Row marked * in Table 11: uses the Mitigating Token Compression Strategy of Section 5.2.'
-notes: 'Read arXiv v3. Models: LongLLaVA-9B and LongLLaVA-A13B (hybrid Mamba-Transformer). Video-MME is reported only without subtitles, in Table 3, as short, medium, long and average; only the average is recorded. Figure 5 plots Video-MME accuracy against the number of frames (up to 256) for LongLLaVA; the values are only in the figure and are not recorded. The paper states in the text that "LongLLaVA" refers to the A13B model. MMBench: MMBench is reported as MMB in Table 11 of the appendix; language, split and evaluation protocol are not stated. Each model has a default row and a row marked * with the token compression mitigation.'
+- dataset: MME
+  method: LongLLaVA-9B
+  protocol_stated: Perception. Column MMEP of the single-image evaluation; Appendix D.1 says "the perception-focused subset was employed in this study"; default inference settings.
+  protocol_id: null
+  metric: mme_score
+  value: 1504.6
+  source: Table 11
+  checked: false
+- dataset: MME
+  method: LongLLaVA-A13B
+  protocol_stated: Perception. Column MMEP of the single-image evaluation; Appendix D.1 says "the perception-focused subset was employed in this study"; default inference settings. The model has 53B parameters in the table.
+  protocol_id: null
+  metric: mme_score
+  value: 1523.9
+  source: Table 11
+  checked: false
+- dataset: MME
+  method: LongLLaVA-9B*
+  protocol_stated: Perception. Column MMEP of the single-image evaluation; Appendix D.1 says "the perception-focused subset was employed in this study"; * means using the Mitigating Token Compression Strategy of Section 5.2.
+  protocol_id: null
+  metric: mme_score
+  value: 1693.6
+  source: Table 11
+  checked: false
+  notes: 'Starred row of Table 11: with the Mitigating Token Compression Strategy.'
+- dataset: MME
+  method: LongLLaVA-A13B*
+  protocol_stated: Perception. Column MMEP of the single-image evaluation; Appendix D.1 says "the perception-focused subset was employed in this study"; * means using the Mitigating Token Compression Strategy of Section 5.2. The model has 53B parameters in the table.
+  protocol_id: null
+  metric: mme_score
+  value: 1823.9
+  source: Table 11
+  checked: false
+  notes: 'Starred row of Table 11: with the Mitigating Token Compression Strategy.'
+notes: 'Read arXiv v3. Models: LongLLaVA-9B and LongLLaVA-A13B (hybrid Mamba-Transformer). Video-MME is reported only without subtitles, in Table 3, as short, medium, long and average; only the average is recorded. Figure 5 plots Video-MME accuracy against the number of frames (up to 256) for LongLLaVA; the values are only in the figure and are not recorded. The paper states in the text that "LongLLaVA" refers to the A13B model. MMBench: MMBench is reported as MMB in Table 11 of the appendix; language, split and evaluation protocol are not stated. Each model has a default row and a row marked * with the token compression mitigation. MME: Table 11 (appendix) reports the MME perception score (column MMEP) of LongLLaVA-9B and LongLLaVA-A13B, each with default inference and with the token compression mitigation strategy (starred rows); the cognition score is not reported. The row order of the layout text is garbled; the values were read from the raw text and checked against the other columns.'

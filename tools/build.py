@@ -29,6 +29,9 @@ PERCENT = ("cs@", "accuracy", "f1")  # the metrics that the paper files store in
 # Per topic, the metric card of a metric that is named differently here. In `facial-age-estimation`, papers call the accuracy
 # over age groups accuracy, and the metric cards and the boards name the computation. In another topic,
 # `accuracy` is the card `accuracy`.
+# The metrics recorded here that have no metric card in TysirAI yet: a score that papers report and that
+# no scorer of the framework computes. tools/check_metrics.py skips them, and no board value is joined with them.
+NO_CARD = {"mme_score"}
 CARD_OF = {"facial-age-estimation": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}}
 
 

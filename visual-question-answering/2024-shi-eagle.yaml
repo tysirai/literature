@@ -183,4 +183,62 @@ results:
   value: 81.0
   source: Table 8
   checked: false
-notes: 'Read arXiv v2. Models: Eagle-X5 with Vicuna-7B (the Table 6 block is labelled Vicuna-7B & Qwen-7B, so the LLM of the 7B rows is not stated per row), Vicuna-13B, Llama3-8B and Yi-34B backbones; Table 6 (base training data) also has a +Pre-Align variant, Table 8 uses the Cambrian-1 training data. The design-space tables have no MMMU column. Rows of other models in Tables 6 and 8 are not recorded. POPE: Table 6 gives POPE as F1-score for Eagle-X5 with and without Pre-Align at two LLM sizes, without the random, popular or adversarial setting. Table 8 (Cambrian-1 data) has no POPE column; POPE columns in the ablation Tables 9 to 13 are not recorded. MMBench: The evaluation paragraph states the en_dev split for MMBench; it is applied to Table 6 and to Table 8 (Cambrian-1 training data), which does not restate it. The group header of the 7B block in Table 6 reads "Vicuna-7B & Qwen-7B" and the paper does not say which backbone each Eagle row uses.'
+- dataset: MME
+  method: Eagle-X5 (Vicuna-7B & Qwen-7B)
+  protocol_stated: Perception. Column "MME" of Table 6 (main results with base training data, Eagle1.8M); the paper states "We report the perception score for MME". The row sits in the block labelled "Vicuna-7B & Qwen-7B".
+  protocol_id: null
+  metric: mme_score
+  value: 1528
+  source: Table 6
+  checked: false
+- dataset: MME
+  method: Eagle-X5 (+Pre-Align) (Vicuna-7B & Qwen-7B)
+  protocol_stated: Perception. Column "MME" of Table 6 (main results with base training data, Eagle1.8M); the paper states "We report the perception score for MME". The row sits in the block labelled "Vicuna-7B & Qwen-7B".
+  protocol_id: null
+  metric: mme_score
+  value: 1582
+  source: Table 6
+  checked: false
+- dataset: MME
+  method: Eagle-X5 (Vicuna-13B)
+  protocol_stated: Perception. Column "MME" of Table 6 (main results with base training data, Eagle1.8M), block "Vicuna-13B"; the paper states "We report the perception score for MME".
+  protocol_id: null
+  metric: mme_score
+  value: 1609
+  source: Table 6
+  checked: false
+  notes: Differs from the Table 8 value of the same model name (1651) because the training data differ (Eagle1.8M in Table 6, the Cambrian-1 data in Table 8).
+- dataset: MME
+  method: Eagle-X5 (+Pre-Align) (Vicuna-13B)
+  protocol_stated: Perception. Column "MME" of Table 6 (main results with base training data, Eagle1.8M), block "Vicuna-13B"; the paper states "We report the perception score for MME".
+  protocol_id: null
+  metric: mme_score
+  value: 1605
+  source: Table 6
+  checked: false
+- dataset: MME
+  method: Eagle-X5 (Llama3-8B, Cambrian-1 data)
+  protocol_stated: Perception. Column "MME" of Table 8 (results using the same training data as Cambrian-1), block "Llama3-8B"; the paper states "We report the perception score for MME".
+  protocol_id: null
+  metric: mme_score
+  value: 1587
+  source: Table 8
+  checked: false
+- dataset: MME
+  method: Eagle-X5 (Vicuna-13B, Cambrian-1 data)
+  protocol_stated: Perception. Column "MME" of Table 8 (results using the same training data as Cambrian-1), block "Vicuna-13B"; the paper states "We report the perception score for MME".
+  protocol_id: null
+  metric: mme_score
+  value: 1651
+  source: Table 8
+  checked: false
+  notes: Differs from the Table 6 value (1609) because the training data differ.
+- dataset: MME
+  method: Eagle-X5 (Yi-34B, Cambrian-1 data)
+  protocol_stated: Perception. Column "MME" of Table 8 (results using the same training data as Cambrian-1), block "Yi-34B"; the paper states "We report the perception score for MME".
+  protocol_id: null
+  metric: mme_score
+  value: 1677
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v2. Models: Eagle-X5 with Vicuna-7B (the Table 6 block is labelled Vicuna-7B & Qwen-7B, so the LLM of the 7B rows is not stated per row), Vicuna-13B, Llama3-8B and Yi-34B backbones; Table 6 (base training data) also has a +Pre-Align variant, Table 8 uses the Cambrian-1 training data. The design-space tables have no MMMU column. Rows of other models in Tables 6 and 8 are not recorded. POPE: Table 6 gives POPE as F1-score for Eagle-X5 with and without Pre-Align at two LLM sizes, without the random, popular or adversarial setting. Table 8 (Cambrian-1 data) has no POPE column; POPE columns in the ablation Tables 9 to 13 are not recorded. MMBench: The evaluation paragraph states the en_dev split for MMBench; it is applied to Table 6 and to Table 8 (Cambrian-1 training data), which does not restate it. The group header of the 7B block in Table 6 reads "Vicuna-7B & Qwen-7B" and the paper does not say which backbone each Eagle row uses. MME: Tables 6 and 8 report the MME perception score of Eagle-X5 (with and without Pre-Align in Table 6). In Table 6 the 7B block carries the label "Vicuna-7B & Qwen-7B" and does not say which of the two LLMs the Eagle rows use, so the name keeps the label. The cognition score and the ablation values (Tables 10, 12, 13, Fig. 1) are not recorded.'
