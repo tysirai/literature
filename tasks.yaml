@@ -2,89 +2,115 @@
 # A task is listed before it has papers: the list says what exists, the folders say what is covered.
 # The id names the modality when the same task exists on another one (age from a face, a voice or a palm).
 # A variant of a task (apparent age, age groups) is an alias, not a task of its own.
+# The definition says what goes in, what comes out and what is excluded, so that two tasks do not overlap.
+# A folder of paper files is named by the id of its task.
 tasks:
   # face
   - id: face-detection
+    definition: The location of every face in an image, as boxes. Excludes landmark localization and tracking over the frames of a video.
     name: Face detection
     domain: face
   - id: facial-landmark-localization
+    definition: The positions of a fixed set of points on one face (eye corners, nose tip, mouth, contour). Excludes face detection and face parsing.
     name: Facial landmark localization
     domain: face
     aliases: [face alignment]
   - id: face-parsing
+    definition: A label for each pixel of a face image (skin, hair, eyes, nose, lips). Excludes landmark points.
     name: Face parsing
     domain: face
   - id: face-recognition
+    definition: The identity of a person from the face, as verification (are two faces the same person) or identification (who in a gallery). Excludes kinship verification and the estimation of attributes.
     name: Face recognition
     domain: face
     aliases: [face verification, face identification]
   - id: facial-age-estimation
+    definition: The age in years, or the age group, of one person from a face image. Excludes age from voice, body, palm or DNA.
     name: Facial age estimation
     domain: face
     aliases: [real age estimation, apparent age estimation, age group classification]
   - id: facial-gender-classification
+    definition: The perceived gender of one person from a face image. Excludes gender from voice, body or gait.
     name: Facial gender classification
     domain: face
   - id: facial-expression-recognition
+    definition: The expression category (basic or compound emotions) of a face image or clip. Excludes action units, valence and arousal, and micro-expressions.
     name: Facial expression recognition
     domain: face
     aliases: [basic expression recognition, compound expression recognition]
   - id: facial-action-unit-detection
+    definition: The action units of the Facial Action Coding System that are active on a face, or their intensity. Excludes expression categories.
     name: Facial action unit detection
     domain: face
   - id: facial-valence-arousal-estimation
+    definition: Continuous values of valence and arousal from a face image or clip. Excludes expression categories.
     name: Valence and arousal estimation from the face
     domain: face
     aliases: [continuous affect estimation]
   - id: facial-micro-expression-recognition
+    definition: The emotion category of a short clip that contains one micro-expression. Excludes finding the expression in a long video (facial-micro-expression-spotting) and ordinary expressions (facial-expression-recognition).
     name: Facial micro-expression recognition
     domain: face
   - id: facial-micro-expression-spotting
+    definition: The time intervals of micro-expressions and macro-expressions in a long face video. Excludes their classification.
     name: Facial micro-expression spotting
     domain: face
     aliases: [macro-expression spotting]
   - id: facial-attribute-recognition
+    definition: Several attributes of a face at once (glasses, beard, hair color and others), as in the multi-attribute benchmarks. A paper on one attribute only that has its own task (age, gender, expression, eye color) belongs to that task.
     name: Facial attribute recognition
     domain: face
   - id: head-pose-estimation
+    definition: The yaw, pitch and roll of the head from a face image. Excludes gaze direction and body pose.
     name: Head pose estimation
     domain: face
   - id: gaze-estimation
+    definition: The direction of the gaze, or the point looked at, from a face or eye image. Excludes head pose.
     name: Gaze estimation
     domain: face
   - id: eye-color-classification
+    definition: The iris color class of a person from a face or eye image. Excludes iris recognition.
     name: Eye color classification
     domain: face
   - id: face-anti-spoofing
+    definition: Whether a face presented to a camera is a live person or a presentation attack (print, replay, mask). Excludes faces that are manipulated or generated digitally (face-deepfake-detection).
     name: Face anti-spoofing
     domain: face
     aliases: [face presentation attack detection]
   - id: face-deepfake-detection
+    definition: Whether a face image or video is manipulated or generated digitally (face swap, reenactment, synthesis). Excludes presentation attacks in front of a camera (face-anti-spoofing) and voice deepfakes.
     name: Deepfake detection on faces
     domain: face
     aliases: [manipulated face detection]
   - id: facial-kinship-verification
+    definition: Whether two people are biologically related, from their face images. Excludes identity verification (face-recognition) and kinship from voice.
     name: Kinship verification from faces
     domain: face
   - id: facial-beauty-prediction
+    definition: The attractiveness score of a face image, as rated by people. Excludes the quality of the image (face-image-quality-assessment).
     name: Facial beauty prediction
     domain: face
   - id: face-image-quality-assessment
+    definition: A score of how useful a face image is for face recognition. Excludes general image quality and aesthetics.
     name: Face image quality assessment
     domain: face
   - id: face-restoration
+    definition: A clean face image from a degraded one (blur, noise, compression, low resolution). Excludes the restoration of general images and the generation of new faces.
     name: Face restoration
     domain: face
     aliases: [blind face restoration, face super-resolution]
   - id: facial-heart-rate-estimation
+    definition: The heart rate, or the pulse signal, of a person from a video of the face, without contact. Excludes contact sensors.
     name: Heart rate estimation from face video
     domain: face
     aliases: [remote photoplethysmography, rPPG]
   - id: face-tracking
+    definition: The tracks of one or several faces over the frames of a video, each with an identity inside the video. Excludes detection in single images and recognition against a gallery.
     name: Face tracking
     domain: face
     aliases: [multi-face tracking]
   # multimodal
   - id: visual-question-answering
+    definition: An answer in text, free or chosen among options, to a question in text about one or several images or a video. Excludes questions on text alone.
     name: Visual question answering
     domain: multimodal

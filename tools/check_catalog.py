@@ -2,7 +2,7 @@
 
 1. Every `dataset` is a dataset card of the catalog or a name of datasets.yaml.
 2. Every `protocol_id` that is not null is a protocol of the catalog, written `<name>@<version>`.
-3. Every `method_paper` is a method paper of this repository, written `<topic>/<file name without .yaml>`.
+3. Every `method_paper` is a method paper of this repository, written `<task>/<file name without .yaml>`.
    That it is the paper of the named method is checked by the reviewer, since papers name a method differently.
 
 Usage: python tools/check_catalog.py <path to a checkout of tysirai/catalog>
