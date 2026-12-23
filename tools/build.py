@@ -22,12 +22,6 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOT_TOPICS = {"schema", "tools", "build"}
 # shortcut: the tables are also written under the folder names used until 2026-12-23, for the addresses that TysirAI v0.1.5 documents; remove when v0.1.5 is no longer supported
-# The values of `input_modality` in tasks.yaml: the type names of the TysirAI taxonomy, and `none` for a generation from noise.
-MODALITIES = {
-    "none", "image", "text", "video", "volume", "slide", "audio", "spectrogram", "pointcloud", "voxels", "hsi", "msi", "sar", "series",
-    "graph", "molecule", "protein", "table", "mesh", "radiance_field", "cameras", "motion", "action", "observation", "latent",
-    "range_image", "bev_grid", "radar_tensor", "events", "kspace", "sinogram", "field", "trajectory", "string",
-}
 OLD_NAMES = {"facial-age-estimation": "age", "visual-question-answering": "vlm"}
 TOLERANCE = 0.05  # mae: relative to the reported value
 TOLERANCE_POINTS = 1.0  # cs@N, accuracy and f1: percentage points (5 % of 90 would be 4.5 points)
@@ -124,17 +118,27 @@ def build_topic(folder, ours):
     return {"schema": "literature-table/1", "topic": folder.name, "tolerance": TOLERANCE, "tolerance_points": TOLERANCE_POINTS, "coverage": coverage, "papers": papers, "results": results}
 
 
-def load_tasks(root):
+def load_modalities(root):
+    """The modalities of modalities.yaml, in the order of the file."""
+    modalities = yaml.safe_load((root / "modalities.yaml").read_text("utf-8"))["modalities"]
+    ids = [m["id"] for m in modalities]
+    bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
+    if bad or not all(m.get("name") and m.get("definition") and isinstance(m.get("axes"), list) for m in modalities):
+        raise SystemExit(f"modalities.yaml: every modality needs a name, a definition, a list of axes and its own id in lowercase with hyphens {bad}")
+    return modalities
+
+
+def load_tasks(root, modalities):
     """The tasks of tasks.yaml by id, each with a count of papers that build() fills and with `excludes` on both tasks of a pair."""
     tasks = yaml.safe_load((root / "tasks.yaml").read_text("utf-8"))["tasks"]
     ids = [t["id"] for t in tasks]
     bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
     if bad or not all(t.get("name") and t.get("domain") and t.get("definition") for t in tasks):
         raise SystemExit(f"tasks.yaml: every task needs a name, a domain, a definition and its own id in lowercase with hyphens {bad}")
-    bad = [t["id"] for t in tasks if not t.get("input_modality") or set(t["input_modality"]) - MODALITIES]
+    bad = [t["id"] for t in tasks if not t.get("input_modality") or set(t["input_modality"]) - {m["id"] for m in modalities}]
     bad += [f"{t['id']} excludes {e}" for t in tasks for e in t.get("excludes", []) if e not in ids or e == t["id"]]
     if bad:
-        raise SystemExit(f"tasks.yaml: input_modality takes names of MODALITIES (tools/build.py), and excludes takes ids of other listed tasks: {bad}")
+        raise SystemExit(f"tasks.yaml: input_modality takes ids of modalities.yaml, and excludes takes ids of other listed tasks: {bad}")
     pairs = {(t["id"], e) for t in tasks for e in t.get("excludes", [])}
     pairs |= {(b, a) for a, b in pairs}  # written on one task, true for both
     return {t["id"]: {**t, "excludes": sorted(e for a, e in pairs if a == t["id"]), "papers": 0} for t in tasks}
@@ -142,7 +146,8 @@ def load_tasks(root):
 
 def build(root, out, boards):
     out.mkdir(parents=True, exist_ok=True)
-    tasks = load_tasks(root)
+    modalities = load_modalities(root)
+    tasks = load_tasks(root, modalities)
     topics = []
     for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in NOT_TOPICS and p.name[0] not in "._"):
         ours = load_board(boards[folder.name], folder.name) if folder.name in boards else None
@@ -157,7 +162,7 @@ def build(root, out, boards):
         if folder.name in OLD_NAMES:
             shutil.copy(out / f"{folder.name}.json", out / f"{OLD_NAMES[folder.name]}.json")
         topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"]})
-    (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values())}, indent=1, ensure_ascii=False) + "\n", "utf-8")
+    (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values()), "modalities": modalities}, indent=1, ensure_ascii=False) + "\n", "utf-8")
     shutil.copy(ROOT / "tools" / "page.html", out / "index.html")
     return topics
 

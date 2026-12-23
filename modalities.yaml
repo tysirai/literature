@@ -1,0 +1,196 @@
+# The modalities. A task names its inputs in `input_modality` with ids of this file.
+# A modality is the form of the signal, not its content and not its sensor: a voice is the content of `audio`,
+# a face is the content of `image`, and a lidar is a sensor that gives a `point-cloud`. The everyday words are aliases.
+#
+# id:         unique, in lowercase with hyphens.
+# name:       the title for a reader.
+# axes:       the named axes of one sample, in order; empty when the sample is a record or a text and not an array.
+#             C channels, H height, W width, T time steps, D slices in depth, N elements of a set, P fields of one element,
+#             J joints. Other axes are written in full (band, coil, angle).
+# metadata:   optional. What must be stated to read the data (sample rate, frames per second, spacing).
+# aliases:    optional. Other names, the content and the sensors that readers use for it.
+# definition: what the signal is, and what separates it from a modality with the same axes.
+modalities:
+  - id: none
+    name: No input
+    axes: []
+    definition: >-
+      No input signal: a generation from noise or from a class label only.
+
+  # pictures
+  - id: image
+    name: Image
+    axes: [C, H, W]
+    metadata: [color space]
+    aliases: [photo, RGB image, grayscale image, sketch]
+    definition: >-
+      One still picture in visible light, or a drawing.
+  - id: near-infrared-image
+    name: Near-infrared image
+    axes: [C, H, W]
+    metadata: [wavelength]
+    aliases: [NIR image]
+    definition: >-
+      One still picture taken in near-infrared light, with the axes of an image and another signal.
+  - id: thermal-image
+    name: Thermal image
+    axes: [C, H, W]
+    metadata: [spectral band]
+    aliases: [infrared thermography, long-wave infrared image]
+    definition: >-
+      One still picture of the heat that a scene emits, with the axes of an image and another signal.
+  - id: depth-map
+    name: Depth map
+    axes: [H, W]
+    metadata: [unit of the depth]
+    aliases: [depth image]
+    definition: >-
+      The distance to the camera at each pixel.
+  - id: video
+    name: Video
+    axes: [T, C, H, W]
+    metadata: [frames per second]
+    aliases: [clip, image sequence]
+    definition: >-
+      A sequence of images over time.
+  - id: event-stream
+    name: Event stream
+    axes: [N]
+    metadata: ["fields of an event (x, y, time, polarity)", sensor size]
+    aliases: [event camera data]
+    definition: >-
+      The brightness changes that an event camera reports, each at one pixel and one time.
+
+  # text and sound
+  - id: text
+    name: Text
+    axes: []
+    metadata: [language]
+    definition: >-
+      Written language, as a string.
+  - id: audio
+    name: Audio
+    axes: [C, T]
+    metadata: [sample rate]
+    aliases: [speech, voice, sound, music]
+    definition: >-
+      A sound signal over time.
+
+  # medical
+  - id: volume
+    name: Volume
+    axes: [C, D, H, W]
+    metadata: [spacing, affine]
+    aliases: [CT scan, MRI scan, 3D medical image]
+    definition: >-
+      A 3D image made of slices, as a tomograph gives it.
+  - id: slide
+    name: Whole-slide image
+    axes: [C, H, W]
+    metadata: [pyramid levels, microns per pixel]
+    aliases: [histopathology slide, WSI]
+    definition: >-
+      A very large microscope image stored as a pyramid of resolutions; the axes are those of one level.
+  - id: k-space
+    name: k-space
+    axes: [coil, ky, kx]
+    metadata: [sampling mask]
+    aliases: [raw MRI data]
+    definition: >-
+      The complex measurements of a magnetic resonance scanner before the reconstruction of the image.
+  - id: sinogram
+    name: Sinogram
+    axes: [angle, detector]
+    metadata: [geometry of the scanner]
+    aliases: [raw CT data, projection data]
+    definition: >-
+      The projections that a tomograph measures before the reconstruction of the image.
+
+  # 3D, range and motion
+  - id: point-cloud
+    name: Point cloud
+    axes: [N, P]
+    metadata: [fields of a point, coordinate frame, sensor]
+    aliases: [lidar scan]
+    definition: >-
+      A set of 3D points, each with its fields (coordinates, intensity, color).
+  - id: mesh
+    name: Mesh
+    axes: []
+    aliases: [3D model]
+    definition: >-
+      A surface in 3D, as a record of vertices and faces.
+  - id: radar-tensor
+    name: Radar tensor
+    axes: [range, doppler, azimuth]
+    metadata: [radar parameters]
+    aliases: [radar data]
+    definition: >-
+      The measurements of a radar over range, Doppler and azimuth, or over a subset of these axes.
+  - id: motion
+    name: Motion
+    axes: [T, J, 3]
+    metadata: [skeleton]
+    aliases: [skeleton sequence, motion capture]
+    definition: >-
+      The positions or rotations of the joints of a body over time.
+  - id: trajectory
+    name: Trajectory
+    axes: [T, P]
+    metadata: ["fields of a point (position, time, pressure)"]
+    aliases: [pen trajectory, online handwriting]
+    definition: >-
+      A path of points over time, as a pen or a moving agent draws it.
+
+  # remote sensing
+  - id: multispectral-image
+    name: Multispectral image
+    axes: [band, H, W]
+    metadata: [band names, ground sampling distance, coordinate reference system]
+    aliases: [satellite image]
+    definition: >-
+      An image with a few spectral bands, some outside visible light.
+  - id: hyperspectral-image
+    name: Hyperspectral image
+    axes: [band, H, W]
+    metadata: [wavelengths, sensor]
+    definition: >-
+      An image with many narrow spectral bands, a spectrum at each pixel.
+  - id: sar-image
+    name: SAR image
+    axes: [polarization, H, W]
+    metadata: [polarizations, look geometry]
+    aliases: [synthetic aperture radar image]
+    definition: >-
+      An image formed by a synthetic aperture radar.
+
+  # signals and records
+  - id: time-series
+    name: Time series
+    axes: [T, C]
+    metadata: [timestamps, sampling frequency]
+    aliases: [biosignal, sensor signal, ECG, EEG]
+    definition: >-
+      Measurements of one or several channels over time, other than sound.
+  - id: table
+    name: Table
+    axes: []
+    metadata: [columns with their types]
+    aliases: [tabular data]
+    definition: >-
+      Records with named columns.
+  - id: graph
+    name: Graph
+    axes: []
+    definition: >-
+      Nodes and edges, with features on them.
+  - id: molecule
+    name: Molecule
+    axes: []
+    definition: >-
+      Atoms and bonds, with 3D coordinates when they are known.
+  - id: protein
+    name: Protein
+    axes: []
+    definition: >-
+      A sequence of amino acids, with its structure when it is known.

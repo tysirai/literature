@@ -41,6 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "2023-d-survey": paper(None, [], kind="review"),
     }
     (tmp / "repo" / "tasks.yaml").write_text(yaml.safe_dump({"tasks": [{"id": "facial-age-estimation", "name": "T", "domain": "d", "definition": "D", "input_modality": ["image"], "excludes": ["u"]}, {"id": "u", "name": "U", "domain": "d", "definition": "D", "input_modality": ["audio"]}]}), "utf-8")
+    (tmp / "repo" / "modalities.yaml").write_text(yaml.safe_dump({"modalities": [{"id": "image", "name": "I", "axes": ["C", "H", "W"], "definition": "D"}, {"id": "audio", "name": "A", "axes": ["C", "T"], "definition": "D"}]}), "utf-8")
     for name, content in files.items():
         (tmp / "repo" / "facial-age-estimation" / f"{name}.yaml").write_text(yaml.safe_dump(content), "utf-8")
     build.build(tmp / "repo", tmp / "out", {"facial-age-estimation": (tmp / "board").as_uri()})
@@ -73,6 +74,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert (tmp / "out" / "age.json").read_bytes() == (tmp / "out" / "facial-age-estimation.json").read_bytes()  # the old address
     assert [(t["id"], t["papers"]) for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["tasks"]] == [("facial-age-estimation", 5), ("u", 0)]  # a task is listed before it has papers
     assert json.loads((tmp / "out" / "index.json").read_text("utf-8"))["tasks"][1]["excludes"] == ["facial-age-estimation"]  # the pair is on both tasks
+    assert [m["id"] for m in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["modalities"]] == ["image", "audio"]
     (tmp / "repo" / "facial-age-estimation" / "2025-f-m.yaml").write_text(yaml.safe_dump({**paper(None, []), "taxonomy": {"task": "u"}}), "utf-8")
     try:
         build.build(tmp / "repo", tmp / "out3", {})
@@ -82,8 +84,14 @@ with tempfile.TemporaryDirectory() as tmp:
     for wrong in ({"input_modality": ["picture"]}, {"excludes": ["unlisted"]}, {"excludes": ["x"]}):
         (tmp / "repo" / "tasks.yaml").write_text(yaml.safe_dump({"tasks": [{"id": "x", "name": "X", "domain": "d", "definition": "D", "input_modality": ["image"], **wrong}]}), "utf-8")
         try:
-            build.load_tasks(tmp / "repo")
+            build.load_tasks(tmp / "repo", build.load_modalities(tmp / "repo"))
             raise AssertionError(f"accepted: {wrong}")
         except SystemExit as error:
             assert "tasks.yaml" in str(error), error
+    (tmp / "repo" / "modalities.yaml").write_text(yaml.safe_dump({"modalities": [{"id": "image", "name": "I", "definition": "D"}]}), "utf-8")
+    try:
+        build.load_modalities(tmp / "repo")
+        raise AssertionError("a modality without axes was accepted")
+    except SystemExit as error:
+        assert "modalities.yaml" in str(error), error
 print("build: ok")

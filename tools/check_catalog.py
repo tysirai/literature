@@ -27,11 +27,11 @@ assert cards and protocols, f"no dataset card or no protocol found in {catalog}"
 extra = {d["name"] for d in load(root / "datasets.yaml")["datasets"]}
 errors = [f"datasets.yaml: {name} has a card in the catalog, remove it" for name in sorted(cards & extra)]
 
-# Every YAML file is a paper file, except datasets.yaml, tasks.yaml, hidden folders and the catalog checkout.
+# Every YAML file is a paper file, except datasets.yaml, tasks.yaml, modalities.yaml, hidden folders and the catalog checkout.
 papers = [
     p
     for p in sorted(root.rglob("*.yaml"))
-    if p not in (root / "datasets.yaml", root / "tasks.yaml")
+    if p not in (root / "datasets.yaml", root / "tasks.yaml", root / "modalities.yaml")
     and not (root in catalog.parents and catalog in p.parents)  # a checkout inside this repository
     and not any(part.startswith((".", "_")) for part in p.relative_to(root).parts)
 ]

@@ -5,7 +5,7 @@
 #                 (age from a face, a voice or a palm).
 # name:           the title for a reader.
 # domain:         the only grouping (face, multimodal).
-# input_modality: what goes in, from the list MODALITIES of tools/build.py (`none` for a generation from noise).
+# input_modality: what goes in, as ids of modalities.yaml (`none` for a generation from noise).
 # aliases:        optional. Other names and variants of THIS task (apparent age, age groups); a variant is not a task of its own.
 # excludes:       optional. Ids of listed tasks that are easily confused with this one. Written on one of the two tasks;
 #                 the build checks the ids and gives the pair to both tasks in the index.
@@ -103,7 +103,7 @@ tasks:
   - id: heterogeneous-face-recognition
     name: Heterogeneous face recognition
     domain: face
-    input_modality: [image]
+    input_modality: [image, near-infrared-image, thermal-image]
     aliases: [cross-spectral face recognition, sketch-to-photo face recognition]
     definition: >-
       The matching of faces across sensing modalities: visible to near-infrared, thermal to visible, or sketch to photo.
