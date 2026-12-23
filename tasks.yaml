@@ -5,7 +5,7 @@
 # name:           the identifier: unique, in lowercase with hyphens. It names the modality when the same task exists on another one
 #                 (age from a face, a voice or a palm).
 # title:          the title for a reader.
-# domain:         the only grouping (face, multimodal).
+# domain:         the only grouping (face, text, speech, medical, multimodal).
 # input_modality: what goes in, as names of modalities.yaml (`none` for a generation from noise).
 # aliases:        optional. Other names and variants of THIS task (apparent age, age groups); a variant is not a task of its own.
 # excludes:       optional. Names of listed tasks that are easily confused with this one. Written on one of the two tasks;
@@ -119,7 +119,7 @@ tasks:
     domain: face
     input_modality: [image, video]
     definition: >-
-      Whether two people are biologically related, from their face images. Kinship from voice is another task.
+      Whether two people are biologically related, from their face images.
   - name: face-image-quality-assessment
     title: Face image quality assessment
     domain: face
@@ -362,6 +362,36 @@ tasks:
     definition: >-
       A face image, or a 3D face, under another lighting, where the identity and the geometry are kept.
 
+  # text
+  - name: scene-text-recognition
+    title: Scene text recognition
+    domain: text
+    input_modality: [image]
+    aliases: [STR, text recognition in the wild]
+    definition: >-
+      The text of an image cropped to one word or one line in a natural scene. Finding the text in the full
+      image, and reading documents or handwriting, are other tasks.
+
+  # speech
+  - name: voice-kinship-verification
+    title: Kinship verification from voices
+    domain: speech
+    input_modality: [audio]
+    excludes: [facial-kinship-verification]
+    definition: >-
+      Whether two people are biologically related, from recordings of their voices.
+
+  # medical
+  - name: medical-visual-question-answering
+    title: Medical visual question answering
+    domain: medical
+    input_modality: [image, text]
+    aliases: [medical VQA, Med-VQA]
+    excludes: [visual-question-answering]
+    definition: >-
+      An answer in text, free or chosen among options, to a question in text about a medical image
+      (radiograph, CT or MRI slice, pathology image).
+
   # multimodal
   - name: visual-question-answering
     title: Visual question answering
@@ -370,4 +400,4 @@ tasks:
     aliases: [VQA, video question answering, open-ended VQA, multiple-choice VQA]
     definition: >-
       An answer in text, free or chosen among options, to a question in text about one or several images or a
-      video. Questions on text alone, and captioning without a question, are other tasks.
+      video, in a general domain. Questions on text alone, and captioning without a question, are other tasks.
