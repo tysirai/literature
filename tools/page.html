@@ -68,6 +68,10 @@ Source and contributions: <a href="https://github.com/tysirai/literature">github
 <p class="small">Every task that a paper file can name. A task without papers is listed and not covered yet.</p>
 <ul id="tasks"></ul>
 
+<h2>Modalities</h2>
+<p class="small">The inputs that a task can name, each with the axes of one sample.</p>
+<ul id="modalities"></ul>
+
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
@@ -183,6 +187,7 @@ async function load(file) {
   options($("topic"), index.topics.map((t) => t.topic));
   $("tasks").replaceChildren(...(index.tasks || []).map((t) => el("li", `${t.name} (${t.domain}; from ${t.input_modality.join(", ")}): ${t.papers ? `${t.papers} papers` : "no papers yet"}`, { title: t.definition })));
   $("topic").addEventListener("change", () => load(index.topics.find((t) => t.topic === $("topic").value).file));
+  $("modalities").replaceChildren(...(index.modalities || []).map((m) => el("li", `${m.name} (${m.id}): ${m.axes.join(" x ") || "no fixed axes"}`, { title: m.definition })));
   for (const id of ["dataset", "metric", "type", "status", "order"]) $(id).addEventListener("change", draw);
   $("search").addEventListener("input", draw);
   if (index.topics.length) await load(index.topics[0].file);
