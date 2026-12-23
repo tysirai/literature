@@ -21,7 +21,7 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 |---|---|
 | [`age/`](age/) | Age estimation from face images: 122 works (98 method papers, 13 comparative studies, 3 dataset papers, 6 reviews, 2 theses), 1081 values, none checked by a person yet. |
 
-Other topics are added one at a time, when a pack or a paper of TysirAI needs them.
+Other topics are added one at a time.
 
 ## Types of papers
 

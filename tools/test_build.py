@@ -53,10 +53,11 @@ with tempfile.TemporaryDirectory() as tmp:
         ("2022-c-study", "C-Age", "not_covered", None, None),   # a second run of a method is not our model
     ], got
     assert table["results"][6]["method"] == "M" and table["results"][0]["method"] == "M"
-    assert build.load_board((tmp / "board").as_uri())[("tysirai/Ours", "C-Age", "cs@5")] == {"age/c@v1": 75.0}  # share to percent
-    board = build.load_board((tmp / "board").as_uri())  # the group accuracies of the board, under the names of the paper files
+    assert build.load_board((tmp / "board").as_uri(), "age")[("tysirai/Ours", "C-Age", "cs@5")] == {"age/c@v1": 75.0}  # share to percent
+    board = build.load_board((tmp / "board").as_uri(), "age")  # the group accuracies of the board, under the names of the paper files
     assert board[("tysirai/Ours", "C-Age", "accuracy")] == {"age/c@v1": 50.0} and board[("tysirai/Ours", "C-Age", "accuracy_one_off")] == {"age/c@v1": 90.0}
     assert ("tysirai/Ours", "C-Age", "class_accuracy") not in board
+    assert ("tysirai/Ours", "C-Age", "class_accuracy") in build.load_board((tmp / "board").as_uri(), "vlm")  # the map of age is not applied to another topic
     build.build(tmp / "repo", tmp / "out2", {})
     statuses = {r["status"] for r in json.loads((tmp / "out2" / "age.json").read_text("utf-8"))["results"]}
     assert statuses == {"no_board", "not_covered"}, statuses  # no board configured is not the same as not on the board
