@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Florence-VL: Enhancing Vision-Language Models with Generative Vision Encoder and Depth-Breadth Fusion'
+  authors:
+  - Jiuhai Chen
+  - Jianwei Yang
+  - Haiping Wu
+  - Dianqi Li
+  - Jianfeng Gao
+  - Tianyi Zhou
+  - Bin Xiao
+  year: 2025
+  venue: CVPR
+  doi: 10.1109/cvpr52734.2025.02321
+  arxiv: '2412.04424'
+method: Florence-VL
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/JiuhaiChen/Florence-VL
+weights: null
+tysirai_model: null
+results:
+- dataset: MMMU
+  method: Florence-VL 3B
+  protocol_stated: Split not stated. Setup not stated. Listed under the knowledge-based benchmarks; Phi-3.5-mini-Instruct language backbone.
+  protocol_id: null
+  metric: accuracy
+  value: 41.8
+  source: Table 2b
+  checked: false
+- dataset: MMMU
+  method: Florence-VL 8B
+  protocol_stated: Split not stated. Setup not stated. Listed under the knowledge-based benchmarks; Llama-3-8B-Instruct language backbone.
+  protocol_id: null
+  metric: accuracy
+  value: 43.7
+  source: Table 2b
+  checked: false
+notes: 'Read arXiv v1. Models: Florence-VL 3B (Phi-3.5-mini-Instruct) and 8B (Llama-3 8B Instruct in the text; a footnote links Meta-Llama-3.1-8B-Instruct). The paper does not say which MMMU split is used. Not recorded: the Table 3 rows of Florence-VL 3B, 7B and 8B trained on the LLaVA 1.5 data (MMMU 39.6, 35.6, 39.9), a comparison of vision encoders with the same training data.'

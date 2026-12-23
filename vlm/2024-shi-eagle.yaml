@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Eagle: Exploring The Design Space for Multimodal LLMs with Mixture of Encoders'
+  authors:
+  - Min Shi
+  - Fuxiao Liu
+  - Shihao Wang
+  - Shijia Liao
+  - Subhashree Radhakrishnan
+  - Yilin Zhao
+  - De-An Huang
+  - Hongxu Yin
+  - Karan Sapra
+  - Yaser Yacoob
+  - Humphrey Shi
+  - Bryan Catanzaro
+  - Andrew Tao
+  - Jan Kautz
+  - Zhiding Yu
+  - Guilin Liu
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2408.15998'
+method: Eagle
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/NVlabs/Eagle
+weights: null
+tysirai_model: null
+results:
+- dataset: MMMU
+  method: Eagle-X5 (7B LLM)
+  protocol_stated: Validation set. Overall accuracy on the MMMU val split, as stated in the text; the paper says its metrics adhere to the default settings of the benchmarks. Setup otherwise not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 36.3
+  source: Table 6
+  checked: false
+  notes: Row Eagle-X5 in the block labelled Vicuna-7B & Qwen-7B (the table does not say which of the two LLMs; Figure 1 names Vicuna-7B). Base training data.
+- dataset: MMMU
+  method: Eagle-X5 (+Pre-Align) (7B LLM)
+  protocol_stated: Validation set. Overall accuracy on the MMMU val split, as stated in the text; the paper says its metrics adhere to the default settings of the benchmarks. Setup otherwise not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 38.0
+  source: Table 6
+  checked: false
+  notes: Row Eagle-X5 (+Pre-Align) in the block labelled Vicuna-7B & Qwen-7B. Base training data.
+- dataset: MMMU
+  method: Eagle-X5 (Vicuna-13B)
+  protocol_stated: Validation set. Overall accuracy on the MMMU val split, as stated in the text; the paper says its metrics adhere to the default settings of the benchmarks. Setup otherwise not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 36.6
+  source: Table 6
+  checked: false
+  notes: Row Eagle-X5 in the block Vicuna-13B. Base training data.
+- dataset: MMMU
+  method: Eagle-X5 (+Pre-Align) (Vicuna-13B)
+  protocol_stated: Validation set. Overall accuracy on the MMMU val split, as stated in the text; the paper says its metrics adhere to the default settings of the benchmarks. Setup otherwise not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 38.5
+  source: Table 6
+  checked: false
+  notes: Row Eagle-X5 (+Pre-Align) in the block Vicuna-13B. Base training data.
+- dataset: MMMU
+  method: Eagle-X5 (Llama3-8B)
+  protocol_stated: Validation set. Overall accuracy on the MMMU val split, as stated in the text; the paper says its metrics adhere to the default settings of the benchmarks. Setup otherwise not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 43.5
+  source: Table 8
+  checked: false
+  notes: Trained on the same data as Cambrian-1; column MMMU under Knowledge.
+- dataset: MMMU
+  method: Eagle-X5 (Vicuna-13B)
+  protocol_stated: Validation set. Overall accuracy on the MMMU val split, as stated in the text; the paper says its metrics adhere to the default settings of the benchmarks. Setup otherwise not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 42.2
+  source: Table 8
+  checked: false
+  notes: Trained on the same data as Cambrian-1; column MMMU under Knowledge. Differs from the Table 6 value of the same model name because of the training data.
+- dataset: MMMU
+  method: Eagle-X5 (Yi-34B)
+  protocol_stated: Validation set. Overall accuracy on the MMMU val split, as stated in the text; the paper says its metrics adhere to the default settings of the benchmarks. Setup otherwise not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 53.2
+  source: Table 8
+  checked: false
+  notes: Trained on the same data as Cambrian-1; column MMMU under Knowledge.
+notes: 'Read arXiv v2. Models: Eagle-X5 with Vicuna-7B (the Table 6 block is labelled Vicuna-7B & Qwen-7B, so the LLM of the 7B rows is not stated per row), Vicuna-13B, Llama3-8B and Yi-34B backbones; Table 6 (base training data) also has a +Pre-Align variant, Table 8 uses the Cambrian-1 training data. The design-space tables have no MMMU column. Rows of other models in Tables 6 and 8 are not recorded.'

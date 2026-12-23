@@ -1,0 +1,82 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Cambrian-1: A Fully Open, Vision-Centric Exploration of Multimodal LLMs'
+  authors:
+  - Shengbang Tong
+  - Ellis Brown
+  - Penghao Wu
+  - Sanghyun Woo
+  - Manoj Middepogu
+  - Sai Charitha Akula
+  - Jihan Yang
+  - Shusheng Yang
+  - Adithya Iyer
+  - Xichen Pan
+  - Ziteng Wang
+  - Rob Fergus
+  - Yann LeCun
+  - Saining Xie
+  year: 2024
+  venue: NeurIPS
+  doi: 10.52202/079017-2771
+  arxiv: '2406.16860'
+method: Cambrian-1
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/cambrian-mllm/cambrian
+weights: https://huggingface.co/nyu-visionx/
+tysirai_model: null
+results:
+- dataset: MMMU
+  method: Cambrian-1-8B
+  protocol_stated: Validation set. Column MMMU^V of Table 9 (Table 21 lists 900 MMMU^V images). The MMMU evaluation prompt is "First show your reasoning process and then give the final answer." (Table 26). Fuzzy matching of answers unless stated otherwise; 576 visual tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 42.7
+  source: Table 9
+  checked: false
+- dataset: MMMU
+  method: Cambrian-1-13B
+  protocol_stated: Validation set. Column MMMU^V of Table 9 (Table 21 lists 900 MMMU^V images). The MMMU evaluation prompt is "First show your reasoning process and then give the final answer." (Table 26). Fuzzy matching of answers unless stated otherwise; 576 visual tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 40.0
+  source: Table 9
+  checked: false
+- dataset: MMMU
+  method: Cambrian-1-34B
+  protocol_stated: Validation set. Column MMMU^V of Table 9 (Table 21 lists 900 MMMU^V images). The MMMU evaluation prompt is "First show your reasoning process and then give the final answer." (Table 26). Fuzzy matching of answers unless stated otherwise; 576 visual tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 49.7
+  source: Table 9
+  checked: false
+- dataset: MMMU
+  method: Cambrian-1-8B
+  protocol_stated: Validation set. Column MMMU of Table 24 with GPT-3.5 grading instead of fuzzy matching. Split not named in the table; same benchmark as Table 9.
+  protocol_id: null
+  metric: accuracy
+  value: 38.9
+  source: Table 24
+  checked: false
+  notes: Answers judged by GPT-3.5 instead of fuzzy matching.
+- dataset: MMMU
+  method: Cambrian-1-13B
+  protocol_stated: Validation set. Column MMMU of Table 24 with fuzzy matching. Split not named in the table; same benchmark as Table 9.
+  protocol_id: null
+  metric: accuracy
+  value: 40.4
+  source: Table 24
+  checked: false
+  notes: Fuzzy matching. Table 9 gives 40.0 for the same model.
+- dataset: MMMU
+  method: Cambrian-1-13B
+  protocol_stated: Validation set. Column MMMU of Table 24 with GPT-3.5 grading instead of fuzzy matching. Split not named in the table; same benchmark as Table 9.
+  protocol_id: null
+  metric: accuracy
+  value: 37.2
+  source: Table 24
+  checked: false
+  notes: Answers judged by GPT-3.5 instead of fuzzy matching.
+notes: 'Read arXiv v2. Models of the paper: Cambrian-1 8B, 13B and 34B. The column of Table 9 is written MMMU^V; the paper lists 900 images for MMMU^V in Table 21, which matches the validation set. Table 24 repeats 8B fuzzy matching 42.7 (same as Table 9) and gives a different 13B fuzzy matching value (40.4 against 40.0 in Table 9); all other columns of the 13B fuzzy row in Table 24 are identical to the 8B row. The many ablation tables with MMMU for vision encoders and data mixes are not recorded. Rows of other models are not recorded.'

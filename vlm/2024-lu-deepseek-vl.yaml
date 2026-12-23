@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeepSeek-VL: Towards Real-World Vision-Language Understanding'
+  authors:
+  - Haoyu Lu
+  - Wen Liu
+  - Bo Zhang
+  - Bingxuan Wang
+  - Kai Dong
+  - Bo Liu
+  - Jingxiang Sun
+  - Tongzheng Ren
+  - Zhuoshu Li
+  - Hao Yang
+  - Yaofeng Sun
+  - Chengqi Deng
+  - Hanwei Xu
+  - Zhenda Xie
+  - Chong Ruan
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2403.05525'
+method: DeepSeek-VL
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/deepseek-ai/DeepSeek-VL
+weights: null
+tysirai_model: null
+results:
+- dataset: MMMU
+  method: DeepSeek-VL-7B
+  protocol_stated: 'Split not stated. Generation-based evaluation with greedy decoding: the model generates free text and the result is parsed from it. Setup otherwise not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 36.6
+  source: Table 5
+  checked: false
+  notes: Row DeepSeek-VL (ours), LLM 7B.
+- dataset: MMMU
+  method: DeepSeek-VL-1.3B
+  protocol_stated: 'Split not stated. Generation-based evaluation with greedy decoding: the model generates free text and the result is parsed from it. Setup otherwise not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 32.2
+  source: Table 6
+  checked: false
+  notes: Row DeepSeek-VL (ours), LLM 1.3B.
+notes: 'Read arXiv v2. Models: DeepSeek-VL-7B and DeepSeek-VL-1.3B. The paper does not say which MMMU split is used. Not recorded: CMMMU (37.9 and 27.4), and MMMU columns of the ablation tables.'
