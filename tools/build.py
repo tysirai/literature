@@ -10,6 +10,7 @@ The boards are read from the base URLs of tools/boards.json (board.json and resu
 import argparse
 import json
 import pathlib
+import re
 import shutil
 import statistics
 import time
@@ -115,16 +116,31 @@ def build_topic(folder, ours):
     return {"schema": "literature-table/1", "topic": folder.name, "tolerance": TOLERANCE, "tolerance_points": TOLERANCE_POINTS, "coverage": coverage, "papers": papers, "results": results}
 
 
+def load_tasks(root):
+    """The tasks of tasks.yaml by id, each with a count of papers that build() fills."""
+    tasks = yaml.safe_load((root / "tasks.yaml").read_text("utf-8"))["tasks"]
+    ids = [t["id"] for t in tasks]
+    bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
+    if bad or not all(t.get("name") and t.get("domain") for t in tasks):
+        raise SystemExit(f"tasks.yaml: every task needs a name, a domain and its own id in lowercase with hyphens {bad}")
+    return {t["id"]: {**t, "papers": 0} for t in tasks}
+
+
 def build(root, out, boards):
     out.mkdir(parents=True, exist_ok=True)
+    tasks = load_tasks(root)
     topics = []
     for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in NOT_TOPICS and p.name[0] not in "._"):
         ours = load_board(boards[folder.name], folder.name) if folder.name in boards else None
         table = build_topic(folder, ours)
+        for paper in table["papers"]:
+            if paper["taxonomy"]["task"] not in tasks:
+                raise SystemExit(f"{paper['id']}: the task {paper['taxonomy']['task']} is not in tasks.yaml")
+            tasks[paper["taxonomy"]["task"]]["papers"] += 1
         table["board"] = boards.get(folder.name)
         (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")
         topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"]})
-    (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics}, indent=1) + "\n", "utf-8")
+    (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values())}, indent=1, ensure_ascii=False) + "\n", "utf-8")
     shutil.copy(ROOT / "tools" / "page.html", out / "index.html")
     return topics
 

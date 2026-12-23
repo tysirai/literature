@@ -8,9 +8,10 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 
 | Path | Content |
 |---|---|
-| `<topic>/` | One file per paper, `<year>-<first-author>-<method>.yaml`. Every other YAML file below the root is also read as a paper file. |
+| `<topic>/` | One file per paper, `<year>-<first-author>-<method>.yaml`. Every other YAML file below the root is also read as a paper file, except `tasks.yaml` and `datasets.yaml`. |
 | [`template.yaml`](template.yaml) | A paper file to copy |
 | [`schema/paper.schema.json`](schema/paper.schema.json) | The schema of a paper file (`literature/1`) |
+| [`tasks.yaml`](tasks.yaml) | The tasks that a paper file can name, listed before they have papers. The first part is the face domain. |
 | [`datasets.yaml`](datasets.yaml) | Names of datasets that have no card in [tysirai/catalog](https://github.com/tysirai/catalog) |
 | [`tools/check_catalog.py`](tools/check_catalog.py) | The check of the dataset and protocol names against the catalog |
 | [`tools/check_metrics.py`](tools/check_metrics.py) | The check of the metric names against the metric cards of TysirAI |
