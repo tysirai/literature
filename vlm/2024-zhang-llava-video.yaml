@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LLaVA-Video: Video Instruction Tuning With Synthetic Data'
+  authors:
+  - Yuanhan Zhang
+  - Jinming Wu
+  - Wei Li
+  - Bo Li
+  - Zejun Ma
+  - Ziwei Liu
+  - Chunyuan Li
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2410.02713'
+method: LLaVA-Video
+taxonomy:
+  task: visual-question-answering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Video-MME
+  method: LLaVA-Video-7B
+  protocol_stated: Without subtitles. Table 2 column 'VideoMME wo/w-subs' (overall accuracy); video representation V = (64, 679, 1, 2) for the 7B model and V = (64, 679, 3, 2) for the 72B model, that is 64 frames (T = 64), as used for training and inference; 0-shot; evaluated with LMMs-Eval.
+  protocol_id: null
+  metric: accuracy
+  value: 63.3
+  source: Table 2
+  checked: false
+- dataset: Video-MME
+  method: LLaVA-Video-7B
+  protocol_stated: With subtitles. Table 2 column 'VideoMME wo/w-subs' (overall accuracy); video representation V = (64, 679, 1, 2) for the 7B model and V = (64, 679, 3, 2) for the 72B model, that is 64 frames (T = 64), as used for training and inference; 0-shot; evaluated with LMMs-Eval.
+  protocol_id: null
+  metric: accuracy
+  value: 69.7
+  source: Table 2
+  checked: false
+- dataset: Video-MME
+  method: LLaVA-Video-72B
+  protocol_stated: Without subtitles. Table 2 column 'VideoMME wo/w-subs' (overall accuracy); video representation V = (64, 679, 1, 2) for the 7B model and V = (64, 679, 3, 2) for the 72B model, that is 64 frames (T = 64), as used for training and inference; 0-shot; evaluated with LMMs-Eval.
+  protocol_id: null
+  metric: accuracy
+  value: 70.5
+  source: Table 2
+  checked: false
+- dataset: Video-MME
+  method: LLaVA-Video-72B
+  protocol_stated: With subtitles. Table 2 column 'VideoMME wo/w-subs' (overall accuracy); video representation V = (64, 679, 1, 2) for the 7B model and V = (64, 679, 3, 2) for the 72B model, that is 64 frames (T = 64), as used for training and inference; 0-shot; evaluated with LMMs-Eval.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Models: LLaVA-Video-7B and LLaVA-Video-72B. Table 2 gives one pair of values per model, without and with subtitles. Video-MME also appears as an out-of-domain column ''wo'' in the ablation Tables 3, 4, 8 and 9 (models trained for the ablation, without subtitles only); these are not recorded. The paper says it releases data, code and checkpoints but prints no link. Values of other models in Table 2 are not recorded.'

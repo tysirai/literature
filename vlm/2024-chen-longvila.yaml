@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LongVILA: Scaling Long-Context Visual Language Models for Long Videos'
+  authors:
+  - Yukang Chen
+  - Fuzhao Xue
+  - Dacheng Li
+  - Qinghao Hu
+  - Ligeng Zhu
+  - Xiuyu Li
+  - Yunhao Fang
+  - Haotian Tang
+  - Shang Yang
+  - Zhijian Liu
+  - Ethan He
+  - Hongxu Yin
+  - Pavlo Molchanov
+  - Jan Kautz
+  - Linxi Fan
+  - Yuke Zhu
+  - Yao Lu
+  - Song Han
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2408.10188'
+method: LongVILA
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/NVlabs/VILA/tree/main/longvila
+weights: https://github.com/NVlabs/VILA/tree/main/longvila
+tysirai_model: null
+results:
+- dataset: Video-MME
+  method: LongVILA-1.5B
+  protocol_stated: Without subtitles. Overall accuracy over all videos (Table 4, Overall column). 256 frames. Evaluation toolkit not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 53.6
+  source: Table 4
+  checked: false
+- dataset: Video-MME
+  method: LongVILA-1.5B
+  protocol_stated: With subtitles. Overall accuracy over all videos (Table 4, Overall column). 256 frames. Evaluation toolkit not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 57.5
+  source: Table 4
+  checked: false
+- dataset: Video-MME
+  method: LongVILA-7B
+  protocol_stated: Without subtitles. Overall accuracy over all videos (Table 4, Overall column). 256 frames. Evaluation toolkit not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 60.1
+  source: Table 4
+  checked: false
+- dataset: Video-MME
+  method: LongVILA-7B
+  protocol_stated: With subtitles. Overall accuracy over all videos (Table 4, Overall column). 256 frames. Evaluation toolkit not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 65.1
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v6. Models: LongVILA-1.5B (starting from Qwen2-1.5B) and LongVILA-7B, both with 256 frames in Table 4. Table 3 repeats the 7B values (60.1 and 65.1) and agrees with Table 4. The values per duration (short, medium, long) are not recorded. Table 1 (ablation of training stages, 7B, without subtitles, 57.5 for the stage order 1-2-3-4-5) and the frame-scaling plot in Figure 3 are ablations and are not recorded; the 57.5 of Table 1 differs from the 60.1 of Table 4 and the paper does not explain the difference. The paper does not state the evaluation toolkit.'

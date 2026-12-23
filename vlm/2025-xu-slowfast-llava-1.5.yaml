@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SlowFast-LLaVA-1.5: A Family of Token-Efficient Video Large Language Models for Long-Form Video Understanding'
+  authors:
+  - Mingze Xu
+  - Mingfei Gao
+  - Shiyu Li
+  - Jiasen Lu
+  - Zhe Gan
+  - Zhengfeng Lai
+  - Meng Cao
+  - Kai Kang
+  - Yinfei Yang
+  - Afshin Dehghan
+  year: 2025
+  venue: COLM
+  doi: 10.52202/087201-0369
+  arxiv: '2503.18943'
+method: SlowFast-LLaVA-1.5
+taxonomy:
+  task: visual-question-answering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Video-MME
+  method: SF-LLaVA-1.5-1B
+  protocol_stated: Without subtitles. Column VideoMME (w/o sub); 128 frames and about 9K input tokens per Table 2 (training samples at 1 fps with a maximum of 128 frames); all evaluations use the lmms-eval toolkit with the official metrics.
+  protocol_id: null
+  metric: accuracy
+  value: 56.6
+  source: Table 2
+  checked: false
+  notes: Table 10 repeats the same value.
+- dataset: Video-MME
+  method: SF-LLaVA-1.5-1B
+  protocol_stated: With subtitles. Column VideoMME (w/ sub); 128 frames and about 9K input tokens per Table 2; all evaluations use the lmms-eval toolkit with the official metrics. How subtitles are given is not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 58.1
+  source: Table 10
+  checked: false
+- dataset: Video-MME
+  method: SF-LLaVA-1.5-3B
+  protocol_stated: Without subtitles. Column VideoMME (w/o sub); 128 frames and about 9K input tokens per Table 2 (training samples at 1 fps with a maximum of 128 frames); all evaluations use the lmms-eval toolkit with the official metrics.
+  protocol_id: null
+  metric: accuracy
+  value: 60.8
+  source: Table 2
+  checked: false
+  notes: Table 10 repeats the same value.
+- dataset: Video-MME
+  method: SF-LLaVA-1.5-3B
+  protocol_stated: With subtitles. Column VideoMME (w/ sub); 128 frames and about 9K input tokens per Table 2; all evaluations use the lmms-eval toolkit with the official metrics. How subtitles are given is not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 63.1
+  source: Table 10
+  checked: false
+- dataset: Video-MME
+  method: SF-LLaVA-1.5-7B
+  protocol_stated: Without subtitles. Column VideoMME (w/o sub); 128 frames and about 9K input tokens per Table 2 (training samples at 1 fps with a maximum of 128 frames); all evaluations use the lmms-eval toolkit with the official metrics.
+  protocol_id: null
+  metric: accuracy
+  value: 63.9
+  source: Table 2
+  checked: false
+  notes: Table 10 repeats the same value.
+- dataset: Video-MME
+  method: SF-LLaVA-1.5-7B
+  protocol_stated: With subtitles. Column VideoMME (w/ sub); 128 frames and about 9K input tokens per Table 2; all evaluations use the lmms-eval toolkit with the official metrics. How subtitles are given is not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 65.4
+  source: Table 10
+  checked: false
+notes: 'Read arXiv v2. Models: SF-LLaVA-1.5 at 1B, 3B and 7B. Table 2 gives Video-MME without subtitles; Table 10 (appendix) adds the with-subtitles values and repeats the without-subtitles ones. Not recorded: the SF-LLaVA-1.5-E2E variants (Table 12, 54.1, 58.4 and 59.2 without subtitles), which fully train the visual encoder, and the ablation Tables 4 to 7. The paper prints no link to code or weights.'
