@@ -392,6 +392,44 @@ tasks:
       An answer in text, free or chosen among options, to a question in text about a medical image
       (radiograph, CT or MRI slice, pathology image).
 
+  - name: chest-x-ray-classification
+    title: Chest X-ray classification
+    domain: medical
+    input_modality: [image]
+    aliases: [chest radiograph classification, thoracic disease classification]
+    definition: >-
+      The findings or diseases visible on a chest radiograph, as one or several labels for the image. Their
+      location in the image and the writing of a report are other tasks.
+  - name: histopathology-image-classification
+    title: Histopathology image classification
+    domain: medical
+    input_modality: [image, slide]
+    aliases: [tissue classification, colorectal tissue classification, lymph node metastasis detection]
+    definition: >-
+      The class of a patch or of a slide of stained tissue (the type of tissue, tumor or no tumor).
+  - name: diabetic-retinopathy-grading
+    title: Diabetic retinopathy grading
+    domain: medical
+    input_modality: [image]
+    aliases: [diabetic macular edema grading]
+    excludes: [retinal-disease-classification]
+    definition: >-
+      The severity grade of diabetic retinopathy, or of diabetic macular edema, from a fundus photograph.
+  - name: retinal-disease-classification
+    title: Retinal disease classification
+    domain: medical
+    input_modality: [image]
+    aliases: [retinal disease screening]
+    definition: >-
+      The diseases visible on a fundus photograph, as one or several labels, or whether any disease is
+      present. The grade of one disease is another task.
+  - name: skin-lesion-segmentation
+    title: Skin lesion segmentation
+    domain: medical
+    input_modality: [image]
+    definition: >-
+      The mask of the lesion in a dermoscopy image. The diagnosis of the lesion is another task.
+
   # multimodal
   - name: visual-question-answering
     title: Visual question answering
