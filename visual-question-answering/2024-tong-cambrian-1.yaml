@@ -127,4 +127,28 @@ results:
   value: 1689.3
   source: Table 9
   checked: false
-notes: 'Read arXiv v2. Models of the paper: Cambrian-1 8B, 13B and 34B. The column of Table 9 is written MMMU^V; the paper lists 900 images for MMMU^V in Table 21, which matches the validation set. Table 24 repeats 8B fuzzy matching 42.7 (same as Table 9) and gives a different 13B fuzzy matching value (40.4 against 40.0 in Table 9); all other columns of the 13B fuzzy row in Table 24 are identical to the 8B row. The many ablation tables with MMMU for vision encoders and data mixes are not recorded. Rows of other models are not recorded. MMBench: Table 9 gives MMB for Cambrian-1-8B, 13B and 34B; the paper does not state the language or the split. MMB values of the ablation models in the ablation tables and of other models in Table 9 are not recorded. MME: Only the perception score (MMEP) is reported; the cognition score is not. Not recorded: the MMEP values of the ablation tables (Tables 2 to 8 and 12 to 20), which are not the final models, and the other models of Table 9.'
+- dataset: SEED-Bench
+  method: Cambrian-1-8B
+  protocol_stated: 'Image. Column SEEDI of Table 9 (8B group, base LLM Llama-3-Ins-8B, 576 visual tokens). The evaluation prompt for "SEED-I" asks to answer with the option letter (Table 26).'
+  protocol_id: null
+  metric: accuracy
+  value: 74.7
+  source: Table 9
+  checked: false
+- dataset: SEED-Bench
+  method: Cambrian-1-13B
+  protocol_stated: 'Image. Column SEEDI of Table 9 (13B group, base LLM Vicuna-1.5-13B, 576 visual tokens). The evaluation prompt for "SEED-I" asks to answer with the option letter (Table 26).'
+  protocol_id: null
+  metric: accuracy
+  value: 74.4
+  source: Table 9
+  checked: false
+- dataset: SEED-Bench
+  method: Cambrian-1-34B
+  protocol_stated: 'Image. Column SEEDI of Table 9 (34B group, base LLM Hermes2-Yi-34B, 576 visual tokens). The evaluation prompt for "SEED-I" asks to answer with the option letter (Table 26).'
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v2. Models of the paper: Cambrian-1 8B, 13B and 34B. The column of Table 9 is written MMMU^V; the paper lists 900 images for MMMU^V in Table 21, which matches the validation set. Table 24 repeats 8B fuzzy matching 42.7 (same as Table 9) and gives a different 13B fuzzy matching value (40.4 against 40.0 in Table 9); all other columns of the 13B fuzzy row in Table 24 are identical to the 8B row. The many ablation tables with MMMU for vision encoders and data mixes are not recorded. Rows of other models are not recorded. MMBench: Table 9 gives MMB for Cambrian-1-8B, 13B and 34B; the paper does not state the language or the split. MMB values of the ablation models in the ablation tables and of other models in Table 9 are not recorded. MME: Only the perception score (MMEP) is reported; the cognition score is not. Not recorded: the MMEP values of the ablation tables (Tables 2 to 8 and 12 to 20), which are not the final models, and the other models of Table 9. SEED-Bench: Reports the image part of SEED-Bench (SEEDI) for the three Cambrian-1 models in Table 9; the test set has 17,990 images (Table 21). No video value. Table 24 (fuzzy matching against GPT-3.5 grading) gives 74.7 and 78.4 for the 8B model and 74.7 and 77.3 for the 13B model; the 13B fuzzy-matching value of 74.7 differs from Table 9 (74.4) and is not recorded, nor are the GPT-3.5 graded values or the vision-backbone ablations (Table 12).'

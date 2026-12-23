@@ -236,4 +236,66 @@ results:
   source: Table 14(a)
   checked: false
   notes: Table 6 prints 1950.0 for this model.
-notes: 'Read arXiv v2. Models: Honeybee C-7B-144M, C-7B-256M, C-13B-256M and C-13B-576M. Table 16 (appendix G.4) gives a POPE value for each (83.2, 84.3, 85.5, 85.6) without saying whether it is the accuracy or the F1 score, without the setting, and with the numbers collected from each paper and the official leaderboard, so nothing is recorded. MMBench: MMBench is reported as MMB, the dev split, in Table 6 and Table 7; the language is not stated and there is no Chinese column. The per-ability scores of Table 14 and the ablation rows are not recorded. MME: Reports MME in Table 6 (MMEP and MME columns), Table 7 (more visual tokens) and Table 14(a) (per-subtask scores with the perception sum, the cognition sum and the total). The MME column of Tables 6 and 7 is not defined in the paper and is recorded as part not stated; its values equal the Total column of Table 14(a) except for the 13B D-Abstractor model (1950.0 against 1949.7). The perception value of the 13B D-Abstractor model also differs (1632.0 in Table 6, 1632.2 in Table 14(a)). The perception values of the other models in Table 14(a) equal those of Table 6 and are not repeated. The scores of the single subtasks and the ablation tables (MMEP only) are not recorded.'
+- dataset: SEED-Bench
+  method: Honeybee (M=144, C-Abstractor, Vicuna-7B)
+  protocol_stated: Image. Table 6, column 'SEEDI' ('SEED-Bench Image-only (SEEDI)', Section 5.1). Multiple-choice questions.
+  protocol_id: null
+  metric: accuracy
+  value: 64.5
+  source: Table 6
+  checked: false
+  notes: Table 14(b) gives the same value.
+- dataset: SEED-Bench
+  method: Honeybee (M=144, D-Abstractor, Vicuna-7B)
+  protocol_stated: Image. Table 6, column 'SEEDI' ('SEED-Bench Image-only (SEEDI)', Section 5.1). Multiple-choice questions.
+  protocol_id: null
+  metric: accuracy
+  value: 63.8
+  source: Table 6
+  checked: false
+  notes: Table 14(b) gives 63.5 for this model; see the next result.
+- dataset: SEED-Bench
+  method: Honeybee (M=144, D-Abstractor, Vicuna-7B)
+  protocol_stated: Image. Table 14(b), column 'SEEDI' ('SEED-Bench Image-only (SEEDI)', Section 5.1). Multiple-choice questions.
+  protocol_id: null
+  metric: accuracy
+  value: 63.5
+  source: Table 14(b)
+  checked: false
+  notes: Same model as the previous result; Table 6 gives 63.8 and Table 14(b) gives 63.5.
+- dataset: SEED-Bench
+  method: Honeybee (M=256, C-Abstractor, Vicuna-13B)
+  protocol_stated: Image. Table 6, column 'SEEDI' ('SEED-Bench Image-only (SEEDI)', Section 5.1). Multiple-choice questions.
+  protocol_id: null
+  metric: accuracy
+  value: 68.2
+  source: Table 6
+  checked: false
+  notes: Table 7 and Table 14(b) give the same value.
+- dataset: SEED-Bench
+  method: Honeybee (M=256, D-Abstractor, Vicuna-13B)
+  protocol_stated: Image. Table 6, column 'SEEDI' ('SEED-Bench Image-only (SEEDI)', Section 5.1). Multiple-choice questions.
+  protocol_id: null
+  metric: accuracy
+  value: 66.6
+  source: Table 6
+  checked: false
+  notes: Table 14(b) gives the same value.
+- dataset: SEED-Bench
+  method: Honeybee (M=256, C-Abstractor, Vicuna-7B)
+  protocol_stated: Image. Table 7, column 'SEEDI' ('SEED-Bench Image-only (SEEDI)', Section 5.1). Multiple-choice questions.
+  protocol_id: null
+  metric: accuracy
+  value: 65.5
+  source: Table 7
+  checked: false
+  notes: The text of Section 5.4 gives the same value.
+- dataset: SEED-Bench
+  method: Honeybee (M=576, C-Abstractor, Vicuna-13B)
+  protocol_stated: Image. Table 7, column 'SEEDI' ('SEED-Bench Image-only (SEEDI)', Section 5.1). Multiple-choice questions.
+  protocol_id: null
+  metric: accuracy
+  value: 68.6
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v2. Models: Honeybee C-7B-144M, C-7B-256M, C-13B-256M and C-13B-576M. Table 16 (appendix G.4) gives a POPE value for each (83.2, 84.3, 85.5, 85.6) without saying whether it is the accuracy or the F1 score, without the setting, and with the numbers collected from each paper and the official leaderboard, so nothing is recorded. MMBench: MMBench is reported as MMB, the dev split, in Table 6 and Table 7; the language is not stated and there is no Chinese column. The per-ability scores of Table 14 and the ablation rows are not recorded. MME: Reports MME in Table 6 (MMEP and MME columns), Table 7 (more visual tokens) and Table 14(a) (per-subtask scores with the perception sum, the cognition sum and the total). The MME column of Tables 6 and 7 is not defined in the paper and is recorded as part not stated; its values equal the Total column of Table 14(a) except for the 13B D-Abstractor model (1950.0 against 1949.7). The perception value of the 13B D-Abstractor model also differs (1632.0 in Table 6, 1632.2 in Table 14(a)). The perception values of the other models in Table 14(a) equal those of Table 6 and are not repeated. The scores of the single subtasks and the ablation tables (MMEP only) are not recorded. SEED-Bench: The paper reports SEED-Bench Image-only (SEEDI) only, in Tables 6, 7 and 14(b); the video part and the accuracy of the single dimensions are not recorded. The D-Abstractor 7B model has 63.8 in Table 6 and 63.5 in Table 14(b); both are recorded. Ablation tables are not recorded.'
