@@ -1,8 +1,8 @@
 """Check the metric names of the paper files against the metric cards of TysirAI.
 
 1. Every `metric` is a metric card of the framework: the name of a card, or a name that the
-   `pattern` of a card accepts (`cs@5` for the card `cs`). CARD_OF of tools/build.py gives the card of a metric
-   that is named differently here.
+   `pattern` of a card accepts (`cs@5` for the card `cs`). CARD_OF of tools/build.py gives, per topic, the card
+   of a metric that is named differently here.
 2. A metric is recorded in percent here exactly when its card has the unit `share`
    (`to_paper_unit` of tools/build.py).
 
@@ -31,8 +31,8 @@ cards = [c for c in map(load, sorted((framework / "src" / "tysirai").rglob("metr
 assert cards, f"no metric card found in {framework}"
 
 
-def card_of(metric):
-    name = CARD_OF.get(metric, metric)
+def card_of(topic, metric):
+    name = CARD_OF.get(topic, {}).get(metric, metric)
     found = [c for c in cards if c["name"] == name or (c.get("pattern") and re.fullmatch(c["pattern"], name))]
     return found[0] if len(found) == 1 else None
 
@@ -47,14 +47,14 @@ papers = [
 used = {}
 for path in papers:
     for result in load(path)["results"]:
-        used.setdefault(result["metric"], path)
+        used.setdefault((path.relative_to(root).parts[0], result["metric"]), path)
 assert used, "no metric found in the paper files"
 errors = []
-for metric, path in sorted(used.items()):
-    card = card_of(metric)
+for (topic, metric), path in sorted(used.items()):
+    card = card_of(topic, metric)
     if card is None:
         errors.append(f"{path.relative_to(root)}: the metric {metric} has no metric card (or more than one)")
     elif (to_paper_unit(metric, 1) == 100) != (card["unit"] == "share"):
         errors.append(f"{metric}: the card {card['name']} has the unit {card['unit']}, and tools/build.py converts it otherwise")
-print("\n".join(errors) or f"ok: {len(used)} metric names, {len(cards)} cards")
+print("\n".join(errors) or f"ok: {len(used)} metric names (per topic), {len(cards)} cards")
 sys.exit(bool(errors))

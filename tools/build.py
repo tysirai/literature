@@ -22,9 +22,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOT_TOPICS = {"schema", "tools", "build"}
 TOLERANCE = 0.05  # mae: relative to the reported value
 TOLERANCE_POINTS = 1.0  # cs@N and accuracy: percentage points (5 % of 90 would be 4.5 points)
-# The accuracy over age groups: papers call it accuracy, the metric cards and the boards name the computation.
-CARD_OF = {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}
-PAPER_NAME = {card: metric for metric, card in CARD_OF.items()}
+# Per topic, the metric card of a metric that is named differently here. In `age`, papers call the accuracy
+# over age groups accuracy, and the metric cards and the boards name the computation. In another topic,
+# `accuracy` is the card `accuracy`.
+CARD_OF = {"age": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}}
 
 
 def close(metric, ours, reported):
@@ -49,11 +50,12 @@ def read_url(url, tries=3):
             time.sleep(5 * (attempt + 1))
 
 
-def load_board(base):
+def load_board(base, topic):
     """Return {(model, dataset card name, metric): {protocol: mean value}} of one published board."""
     # shortcut: the two files are read one after the other, so a board published in between gives a mixed read; pin a revision in boards.json if this happens
     board = json.loads(read_url(f"{base}/board.json"))
     rows = [json.loads(line) for line in read_url(f"{base}/results.jsonl").splitlines() if line.strip()]
+    paper_name = {card: metric for metric, card in CARD_OF.get(topic, {}).items()}
     ours = {}
     for row in rows:
         cells = {}
@@ -62,7 +64,7 @@ def load_board(base):
             for metric, value in row["datasets"].get(entry["name"], {}).items():
                 if isinstance(value, (int, float)) and not isinstance(value, bool):
                     # under the name of the paper files, so that a reported value finds it
-                    cells.setdefault((card, PAPER_NAME.get(metric, metric), entry["protocol"]), []).append(value)
+                    cells.setdefault((card, paper_name.get(metric, metric), entry["protocol"]), []).append(value)
         for (card, metric, protocol), values in cells.items():
             # a protocol with several test sets of one card (the 5 splits of UTKFace) gives their mean
             ours.setdefault((row["model"], card, metric), {})[protocol] = to_paper_unit(metric, statistics.fmean(values))
@@ -97,7 +99,9 @@ def build_topic(folder, ours):
         model = paper["tysirai_model"].split("@")[0] if own else None
         papers.append({"id": f"{folder.name}/{path.stem}", **paper["paper"], **{k: paper[k] for k in ("method", "taxonomy", "code", "weights", "tysirai_model", "notes")}})
         for result in paper["results"]:
-            results.append({"paper": f"{folder.name}/{path.stem}", "method": result.get("method", paper["method"]), **{k: v for k, v in result.items() if k != "method"}, **join(result, model, ours)})
+            # tysirai_model is the model of the paper as a whole: a result that names its own model (one size of a family) is not joined through it
+            joined = join(result, None if "method" in result else model, ours)
+            results.append({"paper": f"{folder.name}/{path.stem}", "method": result.get("method", paper["method"]), **{k: v for k, v in result.items() if k != "method"}, **joined})
     tested = {r["paper"] for r in results if r["ours"]}
     coverage = {
         "papers": len(papers),
@@ -114,7 +118,7 @@ def build(root, out, boards):
     out.mkdir(parents=True, exist_ok=True)
     topics = []
     for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in NOT_TOPICS and p.name[0] not in "._"):
-        ours = load_board(boards[folder.name]) if folder.name in boards else None
+        ours = load_board(boards[folder.name], folder.name) if folder.name in boards else None
         table = build_topic(folder, ours)
         table["board"] = boards.get(folder.name)
         (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")

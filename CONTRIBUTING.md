@@ -4,7 +4,7 @@ A contribution is a new paper, a new result of a listed paper, or a correction. 
 
 ## Choose the type
 
-1. `method`: the paper proposes a method. `method` is its name, and `results` holds the values of this method only.
+1. `method`: the paper proposes a method. `method` is its name, and `results` holds the values of this method only. When the paper releases several models under this name (the sizes of a model family), each result names its model in its own `method` field, as the paper writes it (for example `InternVL3-8B`). Such a result is not compared with `tysirai_model`, which names one model for the paper as a whole.
 2. `comparative`: the paper runs several existing methods itself under one protocol. `method` is `null`. Each result names the evaluated method in its own `method` field; when the paper that proposed this method is listed, `method_paper` points to its file (for example `age/2018-doe-somenet`).
 3. `review`: the paper surveys the literature. `method` is `null` and `results` is empty. The notes state its scope.
 4. `dataset`: the paper introduces a dataset. `method` is `null`, and `results` holds the baselines that it reports, with `method` in each result.
@@ -29,11 +29,11 @@ A paper that proposes a method and also compares it with values cited from other
       |---|---|---|
       | `mae` | mean absolute error of the age | years |
       | `cs@5` | cumulative score: the share of test images with an absolute error of at most 5 years (any threshold, `cs@3`, `cs@10`) | percent |
-      | `accuracy` | accuracy of a classification into age groups, exact group | percent |
-      | `accuracy_one_off` | the same, where an error of one adjacent group counts as correct | percent |
+      | `accuracy` | in `age`: accuracy of a classification into age groups, exact group. In `vlm`: share of the questions of a benchmark answered correctly | percent |
+      | `accuracy_one_off` | in `age`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 
-      A cumulative score is recorded only when the paper gives it as a number, not when it is only a curve. A paper that writes 0.83 is recorded as 83. A new metric is added to this table and to the schema in the same pull request, and it needs a [metric card](https://github.com/tysirai/tysirai/blob/main/docs/reference/metrics.md) in TysirAI: `tools/check_metrics.py` refuses a name without one. `accuracy` and `accuracy_one_off` are the cards `class_accuracy` and `one_off`.
+      A cumulative score is recorded only when the paper gives it as a number, not when it is only a curve. A paper that writes 0.83 is recorded as 83. A new metric is added to this table and to the schema in the same pull request, and it needs a [metric card](https://github.com/tysirai/tysirai/blob/main/docs/reference/metrics.md) in TysirAI: `tools/check_metrics.py` refuses a name without one. In `age`, `accuracy` and `accuracy_one_off` are the cards `class_accuracy` and `one_off`; the map per topic is `CARD_OF` in `tools/build.py`.
    5. `source`: the table or the page of the value.
    6. `checked`: `true` only if you compared the value with the paper yourself.
 4. Leave `tysirai_model` as `null` unless the model is published under [huggingface.co/tysirai](https://huggingface.co/tysirai).
