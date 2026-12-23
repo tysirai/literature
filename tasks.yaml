@@ -1,116 +1,363 @@
-# The tasks that a paper file can name in `taxonomy.task`.
+# The tasks. A paper file names one of them in `taxonomy.task`, and a folder of paper files is named by the id of its task.
 # A task is listed before it has papers: the list says what exists, the folders say what is covered.
-# The id names the modality when the same task exists on another one (age from a face, a voice or a palm).
-# A variant of a task (apparent age, age groups) is an alias, not a task of its own.
-# The definition says what goes in, what comes out and what is excluded, so that two tasks do not overlap.
-# A folder of paper files is named by the id of its task.
+#
+# id:             unique, in lowercase with hyphens. It names the modality when the same task exists on another one
+#                 (age from a face, a voice or a palm).
+# name:           the title for a reader.
+# domain:         the only grouping (face, multimodal).
+# input_modality: what goes in, from the list MODALITIES of tools/build.py (`none` for a generation from noise).
+# aliases:        optional. Other names and variants of THIS task (apparent age, age groups); a variant is not a task of its own.
+# excludes:       optional. Ids of listed tasks that are easily confused with this one. Written on one of the two tasks;
+#                 the build checks the ids and gives the pair to both tasks in the index.
+# definition:     what goes in, what comes out and where the task ends, so that two tasks do not overlap.
 tasks:
-  # face
+  # face: detection, geometry and tracking
   - id: face-detection
-    definition: The location of every face in an image, as boxes. Excludes landmark localization and tracking over the frames of a video.
     name: Face detection
     domain: face
+    input_modality: [image]
+    definition: >-
+      The location of every face in an image, as boxes. Landmark points and tracks over the frames of a video
+      are other tasks.
   - id: facial-landmark-localization
-    definition: The positions of a fixed set of points on one face (eye corners, nose tip, mouth, contour). Excludes face detection and face parsing.
     name: Facial landmark localization
     domain: face
+    input_modality: [image, video]
     aliases: [face alignment]
+    excludes: [face-detection, face-parsing]
+    definition: >-
+      The positions of a fixed set of points on one face (eye corners, nose tip, mouth, contour).
   - id: face-parsing
-    definition: A label for each pixel of a face image (skin, hair, eyes, nose, lips). Excludes landmark points.
     name: Face parsing
     domain: face
-  - id: face-recognition
-    definition: The identity of a person from the face, as verification (are two faces the same person) or identification (who in a gallery). Excludes kinship verification and the estimation of attributes.
-    name: Face recognition
-    domain: face
-    aliases: [face verification, face identification]
-  - id: facial-age-estimation
-    definition: The age in years, or the age group, of one person from a face image. Excludes age from voice, body, palm or DNA.
-    name: Facial age estimation
-    domain: face
-    aliases: [real age estimation, apparent age estimation, age group classification]
-  - id: facial-gender-classification
-    definition: The perceived gender of one person from a face image. Excludes gender from voice, body or gait.
-    name: Facial gender classification
-    domain: face
-  - id: facial-expression-recognition
-    definition: The expression category (basic or compound emotions) of a face image or clip. Excludes action units, valence and arousal, and micro-expressions.
-    name: Facial expression recognition
-    domain: face
-    aliases: [basic expression recognition, compound expression recognition]
-  - id: facial-action-unit-detection
-    definition: The action units of the Facial Action Coding System that are active on a face, or their intensity. Excludes expression categories.
-    name: Facial action unit detection
-    domain: face
-  - id: facial-valence-arousal-estimation
-    definition: Continuous values of valence and arousal from a face image or clip. Excludes expression categories.
-    name: Valence and arousal estimation from the face
-    domain: face
-    aliases: [continuous affect estimation]
-  - id: facial-micro-expression-recognition
-    definition: The emotion category of a short clip that contains one micro-expression. Excludes finding the expression in a long video (facial-micro-expression-spotting) and ordinary expressions (facial-expression-recognition).
-    name: Facial micro-expression recognition
-    domain: face
-  - id: facial-micro-expression-spotting
-    definition: The time intervals of micro-expressions and macro-expressions in a long face video. Excludes their classification.
-    name: Facial micro-expression spotting
-    domain: face
-    aliases: [macro-expression spotting]
-  - id: facial-attribute-recognition
-    definition: Several attributes of a face at once (glasses, beard, hair color and others), as in the multi-attribute benchmarks. A paper on one attribute only that has its own task (age, gender, expression, eye color) belongs to that task.
-    name: Facial attribute recognition
-    domain: face
-  - id: head-pose-estimation
-    definition: The yaw, pitch and roll of the head from a face image. Excludes gaze direction and body pose.
-    name: Head pose estimation
-    domain: face
-  - id: gaze-estimation
-    definition: The direction of the gaze, or the point looked at, from a face or eye image. Excludes head pose.
-    name: Gaze estimation
-    domain: face
-  - id: eye-color-classification
-    definition: The iris color class of a person from a face or eye image. Excludes iris recognition.
-    name: Eye color classification
-    domain: face
-  - id: face-anti-spoofing
-    definition: Whether a face presented to a camera is a live person or a presentation attack (print, replay, mask). Excludes faces that are manipulated or generated digitally (face-deepfake-detection).
-    name: Face anti-spoofing
-    domain: face
-    aliases: [face presentation attack detection]
-  - id: face-deepfake-detection
-    definition: Whether a face image or video is manipulated or generated digitally (face swap, reenactment, synthesis). Excludes presentation attacks in front of a camera (face-anti-spoofing) and voice deepfakes.
-    name: Deepfake detection on faces
-    domain: face
-    aliases: [manipulated face detection]
-  - id: facial-kinship-verification
-    definition: Whether two people are biologically related, from their face images. Excludes identity verification (face-recognition) and kinship from voice.
-    name: Kinship verification from faces
-    domain: face
-  - id: facial-beauty-prediction
-    definition: The attractiveness score of a face image, as rated by people. Excludes the quality of the image (face-image-quality-assessment).
-    name: Facial beauty prediction
-    domain: face
-  - id: face-image-quality-assessment
-    definition: A score of how useful a face image is for face recognition. Excludes general image quality and aesthetics.
-    name: Face image quality assessment
-    domain: face
-  - id: face-restoration
-    definition: A clean face image from a degraded one (blur, noise, compression, low resolution). Excludes the restoration of general images and the generation of new faces.
-    name: Face restoration
-    domain: face
-    aliases: [blind face restoration, face super-resolution]
-  - id: facial-heart-rate-estimation
-    definition: The heart rate, or the pulse signal, of a person from a video of the face, without contact. Excludes contact sensors.
-    name: Heart rate estimation from face video
-    domain: face
-    aliases: [remote photoplethysmography, rPPG]
+    input_modality: [image]
+    definition: >-
+      A label for each pixel of a face image (skin, hair, eyes, nose, lips).
   - id: face-tracking
-    definition: The tracks of one or several faces over the frames of a video, each with an identity inside the video. Excludes detection in single images and recognition against a gallery.
     name: Face tracking
     domain: face
+    input_modality: [video]
     aliases: [multi-face tracking]
+    excludes: [face-detection, face-recognition, face-clustering]
+    definition: >-
+      The tracks of one or several faces over the frames of a video, each with an identity inside the video.
+      No gallery of known people is used.
+  - id: head-pose-estimation
+    name: Head pose estimation
+    domain: face
+    input_modality: [image]
+    excludes: [gaze-estimation]
+    definition: >-
+      The yaw, pitch and roll of the head from a face image. Body pose is not part of it.
+  - id: gaze-estimation
+    name: Gaze estimation
+    domain: face
+    input_modality: [image, video]
+    definition: >-
+      The direction of the gaze, or the point looked at, from a face or eye image.
+  - id: 3d-face-reconstruction
+    name: 3D face reconstruction
+    domain: face
+    input_modality: [image, video]
+    excludes: [face-depth-estimation, face-normal-estimation]
+    definition: >-
+      A 3D model of a face (mesh, texture, albedo or the parameters of a morphable model) from one or several
+      images or a video.
+  - id: face-depth-estimation
+    name: Face depth estimation
+    domain: face
+    input_modality: [image]
+    excludes: [face-normal-estimation]
+    definition: >-
+      A dense depth map of a face from one image or a stereo pair.
+  - id: face-normal-estimation
+    name: Face normal estimation
+    domain: face
+    input_modality: [image]
+    definition: >-
+      The surface normal at each pixel of a face image.
+  - id: face-occlusion-detection
+    name: Face occlusion detection
+    domain: face
+    input_modality: [image]
+    excludes: [face-mask-detection, face-parsing]
+    definition: >-
+      Whether a face is occluded (by glasses, hands, objects or a mask) and where.
+  - id: face-mask-detection
+    name: Face mask detection
+    domain: face
+    input_modality: [image]
+    definition: >-
+      Whether a person wears a face mask, and whether it is worn correctly.
+
+  # face: identity
+  - id: face-recognition
+    name: Face recognition
+    domain: face
+    input_modality: [image, video]
+    aliases: [face verification, face identification, "1:1 face matching", "1:N face matching"]
+    excludes: [facial-kinship-verification, heterogeneous-face-recognition, face-clustering]
+    definition: >-
+      The identity of a person from the face, by comparing two faces (verification) or by matching a probe face
+      against an enrolled gallery (identification), with images of one sensing modality.
+  - id: heterogeneous-face-recognition
+    name: Heterogeneous face recognition
+    domain: face
+    input_modality: [image]
+    aliases: [cross-spectral face recognition, sketch-to-photo face recognition]
+    definition: >-
+      The matching of faces across sensing modalities: visible to near-infrared, thermal to visible, or sketch to photo.
+  - id: face-clustering
+    name: Face clustering
+    domain: face
+    input_modality: [image, video]
+    definition: >-
+      The grouping of unlabeled faces into one cluster per person, without an enrolled gallery.
+  - id: facial-kinship-verification
+    name: Kinship verification from faces
+    domain: face
+    input_modality: [image, video]
+    definition: >-
+      Whether two people are biologically related, from their face images. Kinship from voice is another task.
+  - id: face-image-quality-assessment
+    name: Face image quality assessment
+    domain: face
+    input_modality: [image]
+    excludes: [facial-beauty-prediction]
+    definition: >-
+      A score of how useful a face image is for face recognition. General image quality and aesthetics are
+      not part of it.
+  - id: face-de-identification
+    name: Face de-identification
+    domain: face
+    input_modality: [image, video]
+    aliases: [face anonymization]
+    excludes: [face-swapping, face-editing]
+    definition: >-
+      A changed face that hides the identity of the person for privacy and keeps the other attributes useful.
+
+  # face: attributes of a person
+  - id: facial-age-estimation
+    name: Facial age estimation
+    domain: face
+    input_modality: [image, video]
+    aliases: [real age estimation, apparent age estimation, age group classification]
+    definition: >-
+      The age in years, or the age group, of one person from a face image or video. A number, a group or a
+      distribution over ages are formulations of this one task. Age from voice, body, palm or DNA is another task.
+  - id: facial-gender-classification
+    name: Facial gender classification
+    domain: face
+    input_modality: [image]
+    definition: >-
+      The perceived gender of one person from a face image. Gender from voice, body or gait is another task.
+  - id: facial-race-ethnicity-classification
+    name: Facial race and ethnicity classification
+    domain: face
+    input_modality: [image]
+    definition: >-
+      The perceived race or ethnicity of one person from a face image.
+  - id: facial-attribute-recognition
+    name: Facial attribute recognition
+    domain: face
+    input_modality: [image]
+    excludes: [facial-age-estimation, facial-gender-classification, facial-race-ethnicity-classification, eye-color-classification]
+    definition: >-
+      Several attributes of a face at once (glasses, beard, hair color and others), as in the multi-attribute
+      benchmarks. A paper on one attribute only that has its own task belongs to that task.
+  - id: eye-color-classification
+    name: Eye color classification
+    domain: face
+    input_modality: [image]
+    definition: >-
+      The iris color class of a person from a face or eye image. Iris recognition is another task.
+  - id: facial-beauty-prediction
+    name: Facial beauty prediction
+    domain: face
+    input_modality: [image]
+    definition: >-
+      The attractiveness score of a face image, as rated by people.
+  - id: facial-personality-estimation
+    name: Personality estimation from faces
+    domain: face
+    input_modality: [image, video]
+    definition: >-
+      The perceived personality traits of a person (for example the Big Five) from a face image or video.
+
+  # face: expression, behavior and physiology
+  - id: facial-expression-recognition
+    name: Facial expression recognition
+    domain: face
+    input_modality: [image, video]
+    aliases: [basic expression recognition, compound expression recognition]
+    excludes: [facial-action-unit-detection, facial-valence-arousal-estimation, facial-expression-intensity-estimation, facial-micro-expression-recognition, facial-pain-estimation]
+    definition: >-
+      The expression category (basic or compound emotions) of a face image or clip.
+  - id: facial-action-unit-detection
+    name: Facial action unit detection
+    domain: face
+    input_modality: [image, video]
+    definition: >-
+      The action units of the Facial Action Coding System that are active on a face, or their intensity.
+  - id: facial-valence-arousal-estimation
+    name: Valence and arousal estimation from the face
+    domain: face
+    input_modality: [image, video]
+    aliases: [continuous affect estimation]
+    excludes: [facial-expression-intensity-estimation]
+    definition: >-
+      Continuous values of valence and arousal from a face image or clip.
+  - id: facial-expression-intensity-estimation
+    name: Facial expression intensity estimation
+    domain: face
+    input_modality: [image, video]
+    excludes: [facial-action-unit-detection]
+    definition: >-
+      A continuous score of how strong one emotion is on a face. The intensity of an action unit belongs to
+      facial-action-unit-detection.
+  - id: facial-micro-expression-recognition
+    name: Facial micro-expression recognition
+    domain: face
+    input_modality: [video]
+    excludes: [facial-micro-expression-spotting]
+    definition: >-
+      The emotion category of a short clip that contains one micro-expression.
+  - id: facial-micro-expression-spotting
+    name: Facial micro-expression spotting
+    domain: face
+    input_modality: [video]
+    aliases: [macro-expression spotting]
+    definition: >-
+      The time intervals of micro-expressions and macro-expressions in a long face video, without their category.
+  - id: facial-pain-estimation
+    name: Pain estimation from faces
+    domain: face
+    input_modality: [image, video]
+    excludes: [facial-action-unit-detection]
+    definition: >-
+      Whether a person is in pain, or the intensity of the pain, from the face.
+  - id: facial-drowsiness-detection
+    name: Drowsiness detection from faces
+    domain: face
+    input_modality: [image, video]
+    aliases: [driver drowsiness detection, fatigue detection]
+    excludes: [eye-blink-detection]
+    definition: >-
+      Whether a person is drowsy or inattentive (fatigue, yawning, closed eyes), from face images or video.
+  - id: eye-blink-detection
+    name: Eye blink detection
+    domain: face
+    input_modality: [video]
+    aliases: [face blink detection]
+    definition: >-
+      The eye blinks of a person in a face video, or their rate over time.
+  - id: lip-reading
+    name: Lip reading
+    domain: face
+    input_modality: [video]
+    aliases: [visual speech recognition]
+    definition: >-
+      The spoken text or phonemes from a video of the lips or the face, without sound. Speech recognition from
+      audio and video together is another task.
+  - id: facial-heart-rate-estimation
+    name: Heart rate estimation from face video
+    domain: face
+    input_modality: [video]
+    aliases: [remote photoplethysmography, rPPG]
+    definition: >-
+      The heart rate, or the pulse signal, of a person from a video of the face, without contact.
+
+  # face: attacks and forensics
+  - id: face-anti-spoofing
+    name: Face anti-spoofing
+    domain: face
+    input_modality: [image, video]
+    aliases: [face presentation attack detection]
+    excludes: [face-deepfake-detection, face-morphing-attack-detection]
+    definition: >-
+      Whether a face presented to a camera is a live person or a presentation attack (print, replay, mask).
+  - id: face-deepfake-detection
+    name: Deepfake detection on faces
+    domain: face
+    input_modality: [image, video]
+    aliases: [manipulated face detection, synthetic face detection]
+    excludes: [face-morphing-attack-detection]
+    definition: >-
+      Whether a face image or video is manipulated or generated digitally (face swap, reenactment, synthesis).
+      Voice deepfakes are another task.
+  - id: face-morphing-attack-detection
+    name: Face morphing attack detection
+    domain: face
+    input_modality: [image]
+    definition: >-
+      Whether a face image is a morph that blends the faces of two people.
+
+  # face: generation and editing
+  - id: face-generation
+    name: Face generation
+    domain: face
+    input_modality: [none, text]
+    aliases: [face synthesis, text-to-face generation]
+    excludes: [face-editing, face-swapping, face-reenactment]
+    definition: >-
+      New face images or videos from noise, a class or a text prompt, with no existing face as input.
+  - id: face-swapping
+    name: Face swapping
+    domain: face
+    input_modality: [image, video]
+    excludes: [face-reenactment, face-editing]
+    definition: >-
+      The face of a target image or video with the identity of a source person, where the pose, the expression
+      and the background of the target are kept.
+  - id: face-reenactment
+    name: Face reenactment
+    domain: face
+    input_modality: [image, video, audio]
+    aliases: [talking-head generation, neural face animation]
+    definition: >-
+      A video of a source face that follows the motion (pose, expression, lips) of a driving video or audio signal.
+  - id: face-editing
+    name: Face editing
+    domain: face
+    input_modality: [image]
+    aliases: [face attribute editing, face aging, makeup transfer, expression editing]
+    excludes: [face-inpainting, face-relighting, face-frontalization]
+    definition: >-
+      A change of chosen attributes of an existing face (age, hairstyle, makeup, expression) that keeps the identity.
+  - id: face-inpainting
+    name: Face inpainting
+    domain: face
+    input_modality: [image]
+    excludes: [face-restoration]
+    definition: >-
+      Plausible content for the missing or occluded regions of a face image.
+  - id: face-restoration
+    name: Face restoration
+    domain: face
+    input_modality: [image, video]
+    aliases: [blind face restoration, face super-resolution]
+    definition: >-
+      A clean face image from a degraded one (blur, noise, compression, low resolution). The restoration of
+      general images is another task.
+  - id: face-frontalization
+    name: Face frontalization
+    domain: face
+    input_modality: [image]
+    definition: >-
+      A frontal view of a face from a profile or off-angle image.
+  - id: face-relighting
+    name: Face relighting
+    domain: face
+    input_modality: [image]
+    definition: >-
+      A face image, or a 3D face, under another lighting, where the identity and the geometry are kept.
+
   # multimodal
   - id: visual-question-answering
-    definition: An answer in text, free or chosen among options, to a question in text about one or several images or a video. Excludes questions on text alone.
     name: Visual question answering
     domain: multimodal
+    input_modality: [image, video, text]
+    aliases: [VQA, video question answering, open-ended VQA, multiple-choice VQA]
+    definition: >-
+      An answer in text, free or chosen among options, to a question in text about one or several images or a
+      video. Questions on text alone, and captioning without a question, are other tasks.
