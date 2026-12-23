@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'OPERA: Alleviating Hallucination in Multi-Modal Large Language Models via Over-Trust Penalty and Retrospection-Allocation'
+  authors:
+  - Qidong Huang
+  - Xiaoyi Dong
+  - Pan Zhang
+  - Bin Wang
+  - Conghui He
+  - Jiaqi Wang
+  - Dahua Lin
+  - Weiming Zhang
+  - Nenghai Yu
+  year: 2024
+  venue: CVPR
+  doi: 10.1109/cvpr52733.2024.01274
+  arxiv: '2311.17911'
+method: OPERA
+taxonomy:
+  task: visual-question-answering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: POPE
+  method: OPERA (InstructBLIP)
+  protocol_stated: Average of the three settings. Decoding with OPERA (beam search, N_beam = 5), four 7B models; the paper reports the average F1 computed on the random, popular and adversarial splits of POPE; the images are not stated.
+  protocol_id: null
+  metric: f1
+  value: 84.8
+  source: Table 4
+  checked: false
+- dataset: POPE
+  method: OPERA (MiniGPT-4)
+  protocol_stated: Average of the three settings. Decoding with OPERA (beam search, N_beam = 5), four 7B models; the paper reports the average F1 computed on the random, popular and adversarial splits of POPE; the images are not stated.
+  protocol_id: null
+  metric: f1
+  value: 73.3
+  source: Table 4
+  checked: false
+- dataset: POPE
+  method: OPERA (LLaVA-1.5)
+  protocol_stated: Average of the three settings. Decoding with OPERA (beam search, N_beam = 5), four 7B models; the paper reports the average F1 computed on the random, popular and adversarial splits of POPE; the images are not stated.
+  protocol_id: null
+  metric: f1
+  value: 85.4
+  source: Table 4
+  checked: false
+- dataset: POPE
+  method: OPERA (Shikra)
+  protocol_stated: Average of the three settings. Decoding with OPERA (beam search, N_beam = 5), four 7B models; the paper reports the average F1 computed on the random, popular and adversarial splits of POPE; the images are not stated.
+  protocol_id: null
+  metric: f1
+  value: 82.7
+  source: Table 4
+  checked: false
+notes: Read arXiv v3. OPERA is a decoding method for existing models; Table 4 gives, for four models, the average F1 over the random, popular and adversarial splits of POPE for greedy, nucleus, beam search, DoLa and OPERA decoding. Only the OPERA rows are recorded. Per-setting values and accuracy are not reported. The paper does not state which images POPE was run on (the CHAIR and GPT-4V evaluations use MSCOCO).

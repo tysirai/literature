@@ -20,6 +20,7 @@ def result(dataset, value, protocol_id=None, **more):
 
 assert build.close("mae", 4.0, 4.1) and not build.close("mae", 4.0, 4.3)
 assert build.close("cs@5", 89.5, 90.0) and not build.close("cs@5", 87.0, 90.0)  # 3 points is within 5 %
+assert build.close("f1", 85.5, 86.0) and not build.close("f1", 83.0, 86.0) and build.to_paper_unit("f1", 0.86) == 86.0
 
 with tempfile.TemporaryDirectory() as tmp:
     tmp = pathlib.Path(tmp)

@@ -21,7 +21,8 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOT_TOPICS = {"schema", "tools", "build"}
 TOLERANCE = 0.05  # mae: relative to the reported value
-TOLERANCE_POINTS = 1.0  # cs@N and accuracy: percentage points (5 % of 90 would be 4.5 points)
+TOLERANCE_POINTS = 1.0  # cs@N, accuracy and f1: percentage points (5 % of 90 would be 4.5 points)
+PERCENT = ("cs@", "accuracy", "f1")  # the metrics that the paper files store in percent and the boards as a share
 # Per topic, the metric card of a metric that is named differently here. In `age`, papers call the accuracy
 # over age groups accuracy, and the metric cards and the boards name the computation. In another topic,
 # `accuracy` is the card `accuracy`.
@@ -29,14 +30,14 @@ CARD_OF = {"age": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}}
 
 
 def close(metric, ours, reported):
-    if metric.startswith(("cs@", "accuracy")):
+    if metric.startswith(PERCENT):
         return abs(ours - reported) <= TOLERANCE_POINTS
     return abs(ours - reported) <= TOLERANCE * abs(reported)
 
 
 def to_paper_unit(metric, value):
     """The boards store shares in [0, 1]; the paper files store percent (CONTRIBUTING.md)."""
-    return value * 100 if metric.startswith(("cs@", "accuracy")) else value
+    return value * 100 if metric.startswith(PERCENT) else value
 
 
 def read_url(url, tries=3):

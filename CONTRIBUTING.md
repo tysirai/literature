@@ -30,6 +30,7 @@ A paper that proposes a method and also compares it with values cited from other
       | `mae` | mean absolute error of the age | years |
       | `cs@5` | cumulative score: the share of test images with an absolute error of at most 5 years (any threshold, `cs@3`, `cs@10`) | percent |
       | `accuracy` | in `age`: accuracy of a classification into age groups, exact group. In `vlm`: share of the questions of a benchmark answered correctly | percent |
+      | `f1` | in `vlm`: F1 score of the answer yes, for a benchmark of yes/no questions (POPE) | percent |
       | `accuracy_one_off` | in `age`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 

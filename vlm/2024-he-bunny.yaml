@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficient Multimodal Learning from Data-centric Perspective
+  authors:
+  - Muyang He
+  - Yexin Liu
+  - Boya Wu
+  - Jianhao Yuan
+  - Yueze Wang
+  - Tiejun Huang
+  - Bo Zhao
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2402.11530'
+method: Bunny
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/BAAI-DCAI/Bunny
+weights: https://github.com/BAAI-DCAI/Bunny
+tysirai_model: null
+results:
+- dataset: POPE
+  method: Bunny-4B
+  protocol_stated: Average of the three settings. Averaged F1-score of three categories (random, popular and adversarial) on the validation set of MSCOCO.
+  protocol_id: null
+  metric: f1
+  value: 87.2
+  source: Table 1
+  checked: false
+- dataset: POPE
+  method: Bunny-8B
+  protocol_stated: Average of the three settings. Averaged F1-score of three categories (random, popular and adversarial) on the validation set of MSCOCO.
+  protocol_id: null
+  metric: f1
+  value: 87.2
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. Models: Bunny-4B (SigLIP-SO + Phi-3-Mini) and Bunny-8B (SigLIP-SO + Llama-3-8B). POPE is the F1 score averaged over random, popular and adversarial on the MSCOCO validation set; the paper gives no per-setting values and no accuracy. The ablation Tables 2 to 11 and the backbone combinations of Table 12 (other language models and vision encoders, POPE 84.8 to 87.2) are not recorded. Values of other models in Table 1 are not recorded. The abstract says the code, models and data can be found at the repository link.'

@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improved Baselines with Visual Instruction Tuning
+  authors:
+  - Haotian Liu
+  - Chunyuan Li
+  - Yuheng Li
+  - Yong Jae Lee
+  year: 2024
+  venue: CVPR
+  doi: 10.1109/cvpr52733.2024.02484
+  arxiv: '2310.03744'
+method: LLaVA-1.5
+taxonomy:
+  task: visual-question-answering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: POPE
+  method: LLaVA-1.5-7B
+  protocol_stated: 'Random. Three sampled subsets of COCO; F1 score. Response prompt for POPE: Answer the question using a single word or phrase.'
+  protocol_id: null
+  metric: f1
+  value: 87.3
+  source: Table 4
+  checked: false
+- dataset: POPE
+  method: LLaVA-1.5-7B
+  protocol_stated: 'Popular. Three sampled subsets of COCO; F1 score. Response prompt for POPE: Answer the question using a single word or phrase.'
+  protocol_id: null
+  metric: f1
+  value: 86.1
+  source: Table 4
+  checked: false
+  notes: Column 'pop' of Table 4; the text calls this setting 'common'.
+- dataset: POPE
+  method: LLaVA-1.5-7B
+  protocol_stated: 'Adversarial. Three sampled subsets of COCO; F1 score. Response prompt for POPE: Answer the question using a single word or phrase.'
+  protocol_id: null
+  metric: f1
+  value: 84.2
+  source: Table 4
+  checked: false
+- dataset: POPE
+  method: LLaVA-1.5-13B
+  protocol_stated: 'Random. Three sampled subsets of COCO; F1 score. Response prompt for POPE: Answer the question using a single word or phrase.'
+  protocol_id: null
+  metric: f1
+  value: 87.1
+  source: Table 4
+  checked: false
+- dataset: POPE
+  method: LLaVA-1.5-13B
+  protocol_stated: 'Popular. Three sampled subsets of COCO; F1 score. Response prompt for POPE: Answer the question using a single word or phrase.'
+  protocol_id: null
+  metric: f1
+  value: 86.2
+  source: Table 4
+  checked: false
+  notes: Column 'pop' of Table 4; the text calls this setting 'common'.
+- dataset: POPE
+  method: LLaVA-1.5-13B
+  protocol_stated: 'Adversarial. Three sampled subsets of COCO; F1 score. Response prompt for POPE: Answer the question using a single word or phrase.'
+  protocol_id: null
+  metric: f1
+  value: 84.5
+  source: Table 4
+  checked: false
+- dataset: POPE
+  method: LLaVA-1.5-13B-HD
+  protocol_stated: 'Random. Three sampled subsets of COCO; F1 score. Response prompt for POPE: Answer the question using a single word or phrase.'
+  protocol_id: null
+  metric: f1
+  value: 87.5
+  source: Table 4
+  checked: false
+- dataset: POPE
+  method: LLaVA-1.5-13B-HD
+  protocol_stated: 'Popular. Three sampled subsets of COCO; F1 score. Response prompt for POPE: Answer the question using a single word or phrase.'
+  protocol_id: null
+  metric: f1
+  value: 86.4
+  source: Table 4
+  checked: false
+  notes: Column 'pop' of Table 4; the text calls this setting 'common'.
+- dataset: POPE
+  method: LLaVA-1.5-13B-HD
+  protocol_stated: 'Adversarial. Three sampled subsets of COCO; F1 score. Response prompt for POPE: Answer the question using a single word or phrase.'
+  protocol_id: null
+  metric: f1
+  value: 85.0
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Models: LLaVA-1.5-7B, LLaVA-1.5-13B, LLaVA-1.5-13B-HD. POPE is reported as the F1 score on the three splits (Table 4, columns rand, pop, adv); accuracy is not reported. Values of other models in Table 4 are not recorded. The text layout of Table 4 is garbled for the baseline rows; only the LLaVA-1.5 rows are recorded. The text says POPE is evaluated on three sampled subsets of COCO. The scaling experiment of Section 5 mentions that POPE does not decrease with half of the data, without values.'
