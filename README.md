@@ -13,6 +13,7 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 | [`schema/paper.schema.json`](schema/paper.schema.json) | The schema of a paper file (`literature/1`) |
 | [`datasets.yaml`](datasets.yaml) | Names of datasets that have no card in [tysirai/catalog](https://github.com/tysirai/catalog) |
 | [`tools/check_catalog.py`](tools/check_catalog.py) | The check of the dataset and protocol names against the catalog |
+| [`tools/check_metrics.py`](tools/check_metrics.py) | The check of the metric names against the metric cards of TysirAI |
 
 ## Topics
 
