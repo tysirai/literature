@@ -18,8 +18,9 @@ A paper that proposes a method and also compares it with values cited from other
 ## Add a paper
 
 1. Copy [`template.yaml`](template.yaml) to `<topic>/<year>-<first-author>-<method>.yaml`, in lowercase with hyphens, for example `age/2020-doe-somenet.yaml`. A comparative study or a review takes a short name in place of the method, for example `age/2021-doe-survey.yaml`.
-2. Fill in the `paper` block. Write the authors with their full names, in the order of the paper. Give the DOI or the arXiv id when one exists (`2001.01234`, `2001.01234v2` or the old form `cs/0112017`).
-3. Add one item to `results` for each reported value that you take from the paper:
+2. Set `taxonomy.task` to an id of [`tasks.yaml`](tasks.yaml), for example `facial-age-estimation`. A task that is not listed is added to `tasks.yaml` in the same pull request: the id names the modality when the task exists on another one (age from a face or from a voice), and a variant of a listed task is added as an alias.
+3. Fill in the `paper` block. Write the authors with their full names, in the order of the paper. Give the DOI or the arXiv id when one exists (`2001.01234`, `2001.01234v2` or the old form `cs/0112017`).
+4. Add one item to `results` for each reported value that you take from the paper:
    1. `dataset`: the name of the dataset card in [tysirai/catalog](https://github.com/tysirai/catalog/tree/main/datasets) (for example `AgeDB-Age`). When the dataset has no card, add its name to [`datasets.yaml`](datasets.yaml) in the same pull request and use that name.
    2. `protocol_stated`: the split and the setup, in the words of the paper. Write `not stated` when the paper does not say.
    3. `protocol_id`: leave `null` unless the paper uses exactly a protocol of the catalog, written `<name>@<version>` (for example `age/agedb@v1`).
@@ -37,8 +38,8 @@ A paper that proposes a method and also compares it with values cited from other
       A cumulative score is recorded only when the paper gives it as a number, not when it is only a curve. A paper that writes 0.83 is recorded as 83. A new metric is added to this table and to the schema in the same pull request, and it needs a [metric card](https://github.com/tysirai/tysirai/blob/main/docs/reference/metrics.md) in TysirAI: `tools/check_metrics.py` refuses a name without one. In `age`, `accuracy` and `accuracy_one_off` are the cards `class_accuracy` and `one_off`; the map per topic is `CARD_OF` in `tools/build.py`.
    5. `source`: the table or the page of the value.
    6. `checked`: `true` only if you compared the value with the paper yourself.
-4. Leave `tysirai_model` as `null` unless the model is published under [huggingface.co/tysirai](https://huggingface.co/tysirai).
-5. Run the checks, then open the pull request.
+5. Leave `tysirai_model` as `null` unless the model is published under [huggingface.co/tysirai](https://huggingface.co/tysirai).
+6. Run the checks, then open the pull request.
 
 ## Run the checks
 

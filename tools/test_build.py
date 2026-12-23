@@ -40,6 +40,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "2022-c-study": paper("tysirai/Ours", [result("C-Age", 2.5, method="M", method_paper="age/2020-a-m")], kind="comparative"),
         "2023-d-survey": paper(None, [], kind="review"),
     }
+    (tmp / "repo" / "tasks.yaml").write_text(yaml.safe_dump({"tasks": [{"id": "t", "name": "T", "domain": "d"}, {"id": "u", "name": "U", "domain": "d"}]}), "utf-8")
     for name, content in files.items():
         (tmp / "repo" / "age" / f"{name}.yaml").write_text(yaml.safe_dump(content), "utf-8")
     build.build(tmp / "repo", tmp / "out", {"age": (tmp / "board").as_uri()})
@@ -69,4 +70,11 @@ with tempfile.TemporaryDirectory() as tmp:
                                  "papers_with_our_value": 2, "values": 9, "values_checked": 0}, table["coverage"]
     assert [t["topic"] for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"]] == ["age"]
     assert (tmp / "out" / "index.html").is_file()
+    assert [(t["id"], t["papers"]) for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["tasks"]] == [("t", 5), ("u", 0)]  # a task is listed before it has papers
+    (tmp / "repo" / "age" / "2025-f-m.yaml").write_text(yaml.safe_dump({**paper(None, []), "taxonomy": {"task": "unlisted"}}), "utf-8")
+    try:
+        build.build(tmp / "repo", tmp / "out3", {})
+        raise AssertionError("a task that is not in tasks.yaml was accepted")
+    except SystemExit as error:
+        assert "unlisted" in str(error), error
 print("build: ok")
