@@ -99,7 +99,9 @@ def build_topic(folder, ours):
         model = paper["tysirai_model"].split("@")[0] if own else None
         papers.append({"id": f"{folder.name}/{path.stem}", **paper["paper"], **{k: paper[k] for k in ("method", "taxonomy", "code", "weights", "tysirai_model", "notes")}})
         for result in paper["results"]:
-            results.append({"paper": f"{folder.name}/{path.stem}", "method": result.get("method", paper["method"]), **{k: v for k, v in result.items() if k != "method"}, **join(result, model, ours)})
+            # tysirai_model is the model of the paper as a whole: a result that names its own model (one size of a family) is not joined through it
+            joined = join(result, None if "method" in result else model, ours)
+            results.append({"paper": f"{folder.name}/{path.stem}", "method": result.get("method", paper["method"]), **{k: v for k, v in result.items() if k != "method"}, **joined})
     tested = {r["paper"] for r in results if r["ours"]}
     coverage = {
         "papers": len(papers),
