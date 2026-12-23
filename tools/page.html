@@ -185,9 +185,9 @@ async function load(file) {
 (async () => {
   const index = await (await fetch("index.json")).json();
   options($("topic"), index.topics.map((t) => t.topic));
-  $("tasks").replaceChildren(...(index.tasks || []).map((t) => el("li", `${t.name} (${t.domain}; from ${t.input_modality.join(", ")}): ${t.papers ? `${t.papers} papers` : "no papers yet"}`, { title: t.definition })));
+  $("tasks").replaceChildren(...(index.tasks || []).map((t) => el("li", `${t.title} (${t.domain}; from ${t.input_modality.join(", ")}): ${t.papers ? `${t.papers} papers` : "no papers yet"}`, { title: t.definition })));
   $("topic").addEventListener("change", () => load(index.topics.find((t) => t.topic === $("topic").value).file));
-  $("modalities").replaceChildren(...(index.modalities || []).map((m) => el("li", `${m.name} (${m.id}): ${m.axes.join(" x ") || "no fixed axes"}`, { title: m.definition })));
+  $("modalities").replaceChildren(...(index.modalities || []).map((m) => el("li", `${m.title} (${m.name}${m.parent ? `, a kind of ${m.parent}` : ""}): ${m.axes.join(" x ") || "no fixed axes"}`, { title: m.definition })));
   for (const id of ["dataset", "metric", "type", "status", "order"]) $(id).addEventListener("change", draw);
   $("search").addEventListener("input", draw);
   if (index.topics.length) await load(index.topics[0].file);

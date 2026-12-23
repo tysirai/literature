@@ -121,27 +121,28 @@ def build_topic(folder, ours):
 def load_modalities(root):
     """The modalities of modalities.yaml, in the order of the file."""
     modalities = yaml.safe_load((root / "modalities.yaml").read_text("utf-8"))["modalities"]
-    ids = [m["id"] for m in modalities]
+    ids = [m["name"] for m in modalities]
     bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
-    if bad or not all(m.get("name") and m.get("definition") and isinstance(m.get("axes"), list) for m in modalities):
-        raise SystemExit(f"modalities.yaml: every modality needs a name, a definition, a list of axes and its own id in lowercase with hyphens {bad}")
+    bad += [m["name"] for m in modalities if "parent" in m and (m["parent"] not in ids or m["parent"] == m["name"])]
+    if bad or not all(m.get("title") and m.get("definition") and isinstance(m.get("axes"), list) for m in modalities):
+        raise SystemExit(f"modalities.yaml: every modality needs a title, a definition, a list of axes, its own name in lowercase with hyphens, and a listed parent if it has one {bad}")
     return modalities
 
 
 def load_tasks(root, modalities):
-    """The tasks of tasks.yaml by id, each with a count of papers that build() fills and with `excludes` on both tasks of a pair."""
+    """The tasks of tasks.yaml by name, each with a count of papers that build() fills and with `excludes` on both tasks of a pair."""
     tasks = yaml.safe_load((root / "tasks.yaml").read_text("utf-8"))["tasks"]
-    ids = [t["id"] for t in tasks]
+    ids = [t["name"] for t in tasks]
     bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
-    if bad or not all(t.get("name") and t.get("domain") and t.get("definition") for t in tasks):
-        raise SystemExit(f"tasks.yaml: every task needs a name, a domain, a definition and its own id in lowercase with hyphens {bad}")
-    bad = [t["id"] for t in tasks if not t.get("input_modality") or set(t["input_modality"]) - {m["id"] for m in modalities}]
-    bad += [f"{t['id']} excludes {e}" for t in tasks for e in t.get("excludes", []) if e not in ids or e == t["id"]]
+    if bad or not all(t.get("title") and t.get("domain") and t.get("definition") for t in tasks):
+        raise SystemExit(f"tasks.yaml: every task needs a title, a domain, a definition and its own name in lowercase with hyphens {bad}")
+    bad = [t["name"] for t in tasks if not t.get("input_modality") or set(t["input_modality"]) - {m["name"] for m in modalities}]
+    bad += [f"{t['name']} excludes {e}" for t in tasks for e in t.get("excludes", []) if e not in ids or e == t["name"]]
     if bad:
-        raise SystemExit(f"tasks.yaml: input_modality takes ids of modalities.yaml, and excludes takes ids of other listed tasks: {bad}")
-    pairs = {(t["id"], e) for t in tasks for e in t.get("excludes", [])}
+        raise SystemExit(f"tasks.yaml: input_modality takes names of modalities.yaml, and excludes takes names of other listed tasks: {bad}")
+    pairs = {(t["name"], e) for t in tasks for e in t.get("excludes", [])}
     pairs |= {(b, a) for a, b in pairs}  # written on one task, true for both
-    return {t["id"]: {**t, "excludes": sorted(e for a, e in pairs if a == t["id"]), "papers": 0} for t in tasks}
+    return {t["name"]: {**t, "excludes": sorted(e for a, e in pairs if a == t["name"]), "papers": 0} for t in tasks}
 
 
 def build(root, out, boards):
@@ -153,9 +154,9 @@ def build(root, out, boards):
         ours = load_board(boards[folder.name], folder.name) if folder.name in boards else None
         table = build_topic(folder, ours)
         for paper in table["papers"]:
-            # a topic is a task: the folder is named by the id of the task, and its files name this task
+            # a topic is a task: the folder has the name of the task, and its files name this task
             if folder.name not in tasks or paper["taxonomy"]["task"] != folder.name:
-                raise SystemExit(f"{paper['id']}: the folder and taxonomy.task must be the same id of tasks.yaml")
+                raise SystemExit(f"{paper['id']}: the folder and taxonomy.task must be the same name of tasks.yaml")
             tasks[folder.name]["papers"] += 1
         table["board"] = boards.get(folder.name)
         (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")
