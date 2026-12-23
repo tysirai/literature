@@ -4,73 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TysirAI literature tables</title>
+<meta name="description" content="The results that papers report, per task, with the stated protocol and the source of each value.">
+<link rel="icon" type="image/svg+xml" href="https://tysirai.com/logo.svg">
 <style>
-  :root { color-scheme: light dark; --accent: #2b59c3; --line: #8884; --warn: #a15c00; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #8fb0ff; --warn: #f0b860; } }
-  body { font: 15px/1.45 system-ui, sans-serif; margin: 0 auto; padding: 1rem; max-width: 1400px; }
-  h1 { font-size: 1.4rem; margin: 0 0 .3rem; }
+  /* the colors, the font and the header are those of tysirai.com */
+  :root {
+    --bg: #ffffff; --fg: #16181d; --muted: #5b6270; --line: #e3e6ec;
+    --card: #f6f7fa; --accent: #2b59c3; --accent-fg: #ffffff; --warn: #8a4b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --fg: #e8eaee; --muted: #9aa2b1; --line: #262a33;
+      --card: #161920; --accent: #7aa2ff; --accent-fg: #0f1115; --warn: #f0b860;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color: var(--accent); }
-  form { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: 1rem 0; align-items: end; }
-  label { display: grid; gap: .15rem; font-size: .85rem; }
-  select, input { font: inherit; padding: .25rem .4rem; }
-  .note { border-left: 3px solid var(--accent); padding: .2rem .7rem; margin: .6rem 0; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 22px; min-height: 64px; padding: 8px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+  .brand span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); text-decoration: none; }
+  nav ul a:hover, nav ul a[aria-current] { color: var(--fg); }
+  h1 { font-size: 26px; letter-spacing: -0.01em; margin: 28px 0 6px; }
+  h2 { font-size: 20px; margin: 40px 0 6px; }
+  .sub, .small { color: var(--muted); }
+  .small { font-size: 13px; }
+  form { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 18px 0 10px; align-items: end; }
+  label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+  select, input, button { font: inherit; color: var(--fg); }
+  select, input[type=search] { padding: 5px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; max-width: 100%; }
+  .btn { padding: 5px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .note { border-left: 3px solid var(--accent); padding: 2px 12px; margin: 10px 0; }
   .warn { border-color: var(--warn); color: var(--warn); }
-  .wrap { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
-  caption { text-align: left; padding: .4rem 0; font-weight: 600; }
-  th, td { border-bottom: 1px solid var(--line); padding: .3rem .5rem; text-align: left; vertical-align: top; }
-  th button { font: inherit; font-weight: 600; background: none; border: 0; color: inherit; cursor: pointer; padding: 0; }
-  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  tr.group th { background: #8882; font-weight: 600; }
-  .tag { border: 1px solid var(--line); border-radius: .6rem; padding: 0 .4rem; font-size: .78rem; white-space: nowrap; }
-  .small { font-size: .8rem; opacity: .8; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  caption { text-align: left; padding: 6px 0; font-weight: 600; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { white-space: nowrap; }
+  th button { font-weight: 600; background: none; border: 0; cursor: pointer; padding: 0; }
+  th[aria-sort=ascending] button::after { content: " \2191"; }
+  th[aria-sort=descending] button::after { content: " \2193"; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.protocol { max-width: 30rem; color: var(--muted); font-size: 13px; }
+  td button.link { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; text-align: left; }
+  tr[aria-selected=true] td { background: var(--card); }
+  .tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-size: 12px; white-space: nowrap; color: var(--muted); }
+  .tag.ours { border-color: var(--accent); color: var(--accent); }
+  details { border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; background: var(--card); }
+  details > summary { cursor: pointer; padding: 8px 14px; font-weight: 600; }
+  details > :not(summary) { margin: 0 14px 12px; }
+  details .count { font-weight: 400; color: var(--muted); }
+  dl { margin: 0 14px 12px; }
+  dt { margin-top: 10px; font-weight: 600; }
+  dt code { font-weight: 400; color: var(--muted); font-size: 13px; }
+  dd { margin: 2px 0 0; }
+  figure { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; position: relative; }
+  figcaption { font-weight: 600; margin-bottom: 4px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { fill: var(--muted); font-size: 12px; }
+  svg .grid { stroke: var(--line); }
+  svg .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; opacity: .8; }
+  svg g:hover .dot, svg g:focus .dot { opacity: 1; stroke: var(--fg); }
+  svg g:focus { outline: none; }
+  #tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; max-width: 320px; box-shadow: 0 2px 10px #0003; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
 </style>
 </head>
 <body>
-<h1>TysirAI literature tables</h1>
-<p>The results that papers report, per topic. This is not a leaderboard: the values are copied from the papers, which use different protocols.
-The column <b>Ours</b> gives the value of the <a href="https://huggingface.co/tysirai">TysirAI leaderboard</a> when we tested the model of the paper.
-Source and contributions: <a href="https://github.com/tysirai/literature">github.com/tysirai/literature</a>.</p>
+<header><div class="wrap"><nav>
+  <a class="brand" href="https://tysirai.com/"><img src="https://tysirai.com/logo.svg" alt="" width="28" height="28">Tysir<span>AI</span></a>
+  <ul>
+    <li><a href="https://tysirai.com/literature/" aria-current="page">Literature</a></li>
+    <li><a href="https://tysirai.com/#leaderboards">Leaderboards</a></li>
+    <li><a href="https://tysirai.com/docs/">Docs</a></li>
+    <li><a href="https://github.com/tysirai/literature">GitHub</a></li>
+  </ul>
+</nav></div></header>
+
+<main class="wrap">
+<h1>Literature tables</h1>
+<p class="sub">The results that papers report, per task. This is not a leaderboard: the values are copied from the papers, which use different protocols,
+so two values are comparable only when their stated protocols agree. A value marked <span class="tag ours">ours</span> is the one of the
+<a href="https://huggingface.co/tysirai">TysirAI leaderboard</a> for the model of the paper.</p>
 
 <form id="filters" onsubmit="return false">
-  <label>Topic <select id="topic"></select></label>
+  <label>Task <select id="topic"></select></label>
   <label>Dataset <select id="dataset"></select></label>
   <label>Metric <select id="metric"></select></label>
   <label>Type of paper <select id="type"></select></label>
-  <label>Status <select id="status"></select></label>
-  <label>Search <input id="search" type="search" placeholder="method, author, title"></label>
-  <label><span>Order</span> <select id="order">
-    <option value="protocol">grouped by stated protocol</option>
-    <option value="year">by year</option>
-    <option value="value">by value</option>
-  </select></label>
+  <label>Search <input id="search" type="search" placeholder="method, author, title, protocol"></label>
+  <button id="csv" class="btn" type="button">Download CSV</button>
 </form>
 
 <p id="coverage" class="note" aria-live="polite"></p>
-<p id="warning" class="note warn" hidden>Sorted by value within each dataset, across protocols: values under different protocols are not comparable.</p>
 
-<div class="wrap">
+<details id="datasets-box" open>
+  <summary>Datasets of this task <span id="datasets-count" class="count"></span></summary>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Dataset</th><th scope="col" class="num">Papers</th><th scope="col" class="num">Values</th>
+      <th scope="col">Years</th><th scope="col">Most reported metric</th><th scope="col" class="num">Lowest</th><th scope="col" class="num">Highest</th></tr></thead>
+    <tbody id="datasets"></tbody>
+  </table></div>
+</details>
+
+<figure id="chart-box" hidden>
+  <figcaption id="chart-title"></figcaption>
+  <div class="small">Each dot is one reported value, at the year of its paper. The protocols differ, so the dots show what was reported and not a ranking.
+    The table below has the same values.</div>
+  <svg id="chart" viewBox="0 0 960 300" role="img" aria-labelledby="chart-title"></svg>
+  <div id="tip" hidden></div>
+</figure>
+
+<p id="warning" class="note warn" hidden>Sorted by value across protocols: values under different protocols are not comparable.</p>
+
+<div class="scroll">
 <table>
   <caption id="caption"></caption>
-  <thead><tr>
-    <th scope="col">Method</th><th scope="col">Paper</th><th scope="col">Type</th><th scope="col">Dataset</th>
-    <th scope="col">Metric</th><th scope="col" title="mae in years; cs and accuracy in percent">Reported</th><th scope="col">Checked</th><th scope="col">Ours</th>
-    <th scope="col">Status</th><th scope="col">Source and notes</th>
-  </tr></thead>
+  <thead><tr id="head"></tr></thead>
   <tbody id="rows"></tbody>
 </table>
 </div>
 
-<h2 id="others-title" hidden>Papers without recorded values</h2>
-<ul id="others"></ul>
+<details id="others-box" hidden>
+  <summary>Papers without recorded values <span id="others-count" class="count"></span></summary>
+  <ul id="others"></ul>
+</details>
 
-<h2>Tasks</h2>
-<p class="small">Every task that a paper file can name. A task without papers is listed and not covered yet.</p>
-<ul id="tasks"></ul>
+<h2 id="tasks-title">Tasks</h2>
+<p class="sub">Every task that a paper file can name, from <a href="https://github.com/tysirai/catalog/blob/main/tasks.yaml"><code>tasks.yaml</code></a>
+of the catalog. A task without papers is listed and not covered yet.</p>
+<label>Search the tasks <input id="task-search" type="search" placeholder="name, other name, definition"></label>
+<div id="tasks"></div>
 
 <h2>Modalities</h2>
-<p class="small">The inputs that a task can name, each with the axes of one sample.</p>
-<ul id="modalities"></ul>
+<p class="sub">The inputs that a task can name, each with the axes of one sample, from
+<a href="https://github.com/tysirai/catalog/blob/main/modalities.yaml"><code>modalities.yaml</code></a>.</p>
+<div class="scroll"><table>
+  <thead><tr><th scope="col">Modality</th><th scope="col">Name</th><th scope="col">Axes</th><th scope="col">Definition</th></tr></thead>
+  <tbody id="modalities"></tbody>
+</table></div>
+</main>
+
+<footer><div class="wrap">Source and contributions: <a href="https://github.com/tysirai/literature">github.com/tysirai/literature</a>.
+Apache-2.0. The papers belong to their authors; cite the paper of a value, not this table.</div></footer>
 
 <script>
 "use strict";
@@ -81,13 +162,37 @@ const STATUS = {
   reproduced: "reproduced (same protocol)", differs: "differs (same protocol)", not_comparable: "tested, protocol differs or is unknown",
   not_on_board: "our model, dataset not on the board", no_board: "our model, no board read", not_covered: "not covered",
 };
+const COLUMNS = [  // key, title, value to sort by
+  ["method", "Method", (r) => r.method.toLowerCase()], ["year", "Paper", (r) => papers[r.paper].year], ["dataset", "Dataset", (r) => r.dataset],
+  ["metric", "Metric", (r) => r.metric], ["value", "Reported", (r) => r.value], ["protocol", "Protocol as stated", null],
+  ["source", "Source and notes", null], ["marks", "", null],
+];
+let index = null;
 let table = null;
-let request = 0;  // the latest topic asked for, so a slow earlier answer is dropped
+let papers = {};
+let shown = [];
+let sort = { key: "year", down: true };
+let request = 0;  // the latest task asked for, so a slow earlier answer is dropped
+let wanted = new URLSearchParams(location.hash.slice(1));  // the view named by the address, used once
 
-function options(select, values, all) {
+const unit = (metric) => (percent(metric) ? " %" : "");
+const number = (r) => r.value.toFixed(Math.max(percent(r.metric) ? 1 : 2, Math.min(4, (String(r.value).split(".")[1] || "").length))) + unit(r.metric);
+const titleOf = (name) => (index.tasks.find((t) => t.name === name) || { title: name }).title;
+
+function options(select, values, all, label) {
   const keep = select.value;
-  select.replaceChildren(...(all ? [el("option", all, { value: "" })] : []), ...values.map((v) => el("option", STATUS[v] || v, { value: v })));
+  select.replaceChildren(...(all ? [el("option", all, { value: "" })] : []), ...values.map((v) => el("option", label ? label(v) : v, { value: v })));
   if ([...select.options].some((o) => o.value === keep)) select.value = keep;
+}
+
+function pick(select, value) {
+  if ([...select.options].some((o) => o.value === value)) select.value = value;
+}
+
+function mostFrequent(values) {
+  const count = {};
+  for (const v of values) count[v] = (count[v] || 0) + 1;
+  return Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b))[0];
 }
 
 function shortAuthors(p) {
@@ -96,64 +201,168 @@ function shortAuthors(p) {
   return a.length > 2 ? `${last(a[0])} et al.` : a.map(last).join(" and ");
 }
 
+const paperUrl = (p) => (p.doi ? `https://doi.org/${p.doi}` : p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : p.url);
+
 function paperCell(p) {
   const td = el("td");
-  const url = p.doi ? `https://doi.org/${p.doi}` : p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : p.url;
+  const url = paperUrl(p);
   td.append(url ? el("a", `${shortAuthors(p)} ${p.year}`, { href: url, title: p.title }) : el("span", `${shortAuthors(p)} ${p.year}`, { title: p.title }));
   if (p.venue) td.append(el("div", p.venue, { className: "small" }));
-  if (p.coverage === "partial") td.append(el("span", "partly on this topic", { className: "tag" }));
-  if (p.notes) td.title = p.notes;
+  if (p.type !== "method") td.append(el("span", p.type, { className: "tag" }), " ");
+  if (p.coverage === "partial") td.append(el("span", "partly on this task", { className: "tag" }));
   return td;
 }
 
-function draw() {
-  const papers = Object.fromEntries(table.papers.map((p) => [p.id, p]));
-  const q = $("search").value.trim().toLowerCase();
-  const rows = table.results.filter((r) => {
-    const p = papers[r.paper];
-    return (!$("dataset").value || r.dataset === $("dataset").value) && (!$("type").value || p.type === $("type").value)
-      && (!$("metric").value || r.metric === $("metric").value)
-      && (!$("status").value || r.status === $("status").value)
-      && (!q || [r.method, p.title, p.authors.join(" "), r.notes, r.protocol_stated].join(" ").toLowerCase().includes(q));
-  });
-  const order = $("order").value;
-  const year = (r) => papers[r.paper].year;
-  rows.sort(order === "value" ? (a, b) => a.dataset.localeCompare(b.dataset) || a.metric.localeCompare(b.metric) || a.value - b.value
-    : order === "year" ? (a, b) => year(a) - year(b) || a.paper.localeCompare(b.paper)
-    : (a, b) => a.dataset.localeCompare(b.dataset) || a.protocol_stated.localeCompare(b.protocol_stated) || a.metric.localeCompare(b.metric) || a.value - b.value);
-  $("warning").hidden = order !== "value";
-  const body = $("rows");
-  body.replaceChildren();
-  let group = null;
+// The metric list follows the dataset: its most reported metric is chosen, so the chart has one scale.
+function metricsOfDataset(keep) {
+  const rows = table.results.filter((r) => !$("dataset").value || r.dataset === $("dataset").value);
+  options($("metric"), [...new Set(rows.map((r) => r.metric))].sort(), "all");
+  if (keep && [...$("metric").options].some((o) => o.value === keep)) $("metric").value = keep;
+  else $("metric").value = $("dataset").value ? mostFrequent(rows.map((r) => r.metric)) || "" : "";
+}
+
+function datasetSummary() {
+  const body = $("datasets");
+  const names = [...new Set(table.results.map((r) => r.dataset))];
+  const lines = names.map((name) => {
+    const rows = table.results.filter((r) => r.dataset === name);
+    const metric = mostFrequent(rows.map((r) => r.metric));
+    const values = rows.filter((r) => r.metric === metric);
+    const years = rows.map((r) => papers[r.paper].year);
+    return { name, rows, metric, low: values.reduce((a, b) => (a.value <= b.value ? a : b)), high: values.reduce((a, b) => (a.value >= b.value ? a : b)),
+      years: [Math.min(...years), Math.max(...years)], papers: new Set(rows.map((r) => r.paper)).size };
+  }).sort((a, b) => b.rows.length - a.rows.length);
+  body.replaceChildren(...lines.map((d) => {
+    const tr = el("tr");
+    tr.setAttribute("aria-selected", String($("dataset").value === d.name));
+    const name = el("td");
+    name.append(el("button", d.name, { className: "link", type: "button", onclick: () => { $("dataset").value = d.name; metricsOfDataset(); draw(); } }));
+    tr.append(name, el("td", d.papers, { className: "num" }), el("td", d.rows.length, { className: "num" }),
+      el("td", d.years[0] === d.years[1] ? d.years[0] : `${d.years[0]} to ${d.years[1]}`), el("td", d.metric.replace("_", " ")),
+      el("td", number(d.low), { className: "num" }), el("td", number(d.high), { className: "num" }));
+    return tr;
+  }));
+  $("datasets-count").textContent = `(${lines.length})`;
+}
+
+function chart(rows) {
+  const dataset = $("dataset").value;
+  const metric = $("metric").value;
+  $("chart-box").hidden = !(dataset && metric && rows.length > 1);
+  if ($("chart-box").hidden) return;
+  $("chart-title").textContent = `${metric.replace("_", " ")}${percent(metric) ? " in percent" : ""} reported on ${dataset}, by year of the paper`;
+  const W = 960, H = 300, L = 56, R = 16, T = 12, B = 34;
+  const years = rows.map((r) => papers[r.paper].year);
+  const y0 = Math.min(...years) - 0.6, y1 = Math.max(...years) + 0.6;
+  let lo = Math.min(...rows.map((r) => r.value)), hi = Math.max(...rows.map((r) => r.value));
+  const pad = (hi - lo || Math.abs(hi) || 1) * 0.08;
+  lo -= pad; hi += pad;
+  const x = (v) => L + ((v - y0) / (y1 - y0)) * (W - L - R);
+  const y = (v) => H - B - ((v - lo) / (hi - lo)) * (H - T - B);
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const svg = $("chart");
+  svg.replaceChildren();
+  const step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4)));
+  const tick = [1, 2, 5, 10].map((m) => m * step).find((t) => (hi - lo) / t <= 6);
+  for (let v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) {
+    svg.append(s("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) }), s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, +v.toFixed(6)));
+  }
+  const every = Math.ceil((y1 - y0) / 16);
+  for (let v = Math.ceil(y0); v <= y1; v++) if (v % every === 0) svg.append(s("text", { x: x(v), y: H - B + 18, "text-anchor": "middle" }, v));
+  svg.append(s("line", { class: "grid", x1: L, x2: W - R, y1: H - B, y2: H - B }));
+  const perYear = {};  // the papers of one year stand side by side, each with its values in one column
+  for (const r of rows) (perYear[papers[r.paper].year] = perYear[papers[r.paper].year] || new Set()).add(r.paper);
+  for (const year in perYear) perYear[year] = [...perYear[year]].sort();
   for (const r of rows) {
     const p = papers[r.paper];
-    if (order === "protocol" && group !== r.dataset + "|" + r.protocol_stated) {
-      group = r.dataset + "|" + r.protocol_stated;
-      const tr = el("tr", null, { className: "group" });
-      tr.append(el("th", `${r.dataset}: ${r.protocol_stated}`, { colSpan: 10, scope: "colgroup" }));
-      body.append(tr);
+    const column = perYear[p.year];
+    const cx = x(p.year + ((column.indexOf(r.paper) + 1) / (column.length + 1) - 0.5) * 0.8);
+    const g = s("g", { tabindex: 0 });
+    g.append(s("circle", { cx, cy: y(r.value), r: 10, fill: "transparent" }), s("circle", { class: "dot", cx, cy: y(r.value), r: 4.5 }),
+      s("title", {}, `${r.method}, ${shortAuthors(p)} ${p.year}: ${number(r)}`));
+    const show = () => {
+      const tip = $("tip");
+      tip.replaceChildren(el("b", r.method), el("div", `${shortAuthors(p)} ${p.year}: ${number(r)}`), el("div", r.protocol_stated.slice(0, 160), { className: "small" }));
+      tip.hidden = false;
+      const box = $("chart-box").getBoundingClientRect(), at = g.getBoundingClientRect();
+      tip.style.left = `${Math.min(Math.max(at.left - box.left + 16, 8), box.width - 336)}px`;
+      tip.style.top = `${at.top - box.top + 24}px`;
+    };
+    g.addEventListener("mouseenter", show); g.addEventListener("focus", show);
+    g.addEventListener("mouseleave", () => { $("tip").hidden = true; }); g.addEventListener("blur", () => { $("tip").hidden = true; });
+    svg.append(g);
+  }
+}
+
+function header() {
+  const all = !$("dataset").value;
+  $("head").replaceChildren(...COLUMNS.filter(([key]) => all || key !== "dataset").map(([key, title, by]) => {
+    const th = el("th", by ? null : title, { scope: "col", className: key === "value" ? "num" : "" });
+    if (by) {
+      th.append(el("button", title, { type: "button", onclick: () => { sort = { key, down: sort.key === key ? !sort.down : key === "year" }; draw(); } }));
+      if (sort.key === key) th.setAttribute("aria-sort", sort.down ? "descending" : "ascending");
     }
+    return th;
+  }));
+}
+
+function draw() {
+  const q = $("search").value.trim().toLowerCase();
+  const all = !$("dataset").value;
+  const rows = table.results.filter((r) => {
+    const p = papers[r.paper];
+    return (all || r.dataset === $("dataset").value) && (!$("type").value || p.type === $("type").value)
+      && (!$("metric").value || r.metric === $("metric").value)
+      && (!q || [r.method, p.title, p.authors.join(" "), r.notes, r.protocol_stated].join(" ").toLowerCase().includes(q));
+  });
+  const by = COLUMNS.find(([key]) => key === sort.key)[2];
+  rows.sort((a, b) => { const u = by(a), v = by(b); return (u < v ? -1 : u > v ? 1 : a.value - b.value) * (sort.down ? -1 : 1); });
+  shown = rows;
+  header();
+  $("warning").hidden = sort.key !== "value";
+  $("rows").replaceChildren(...rows.map((r) => {
+    const p = papers[r.paper];
     const tr = el("tr");
     const notes = el("td", r.source);
-    if (order !== "protocol") notes.append(el("div", r.protocol_stated, { className: "small" }));
     if (r.notes) notes.append(el("div", r.notes, { className: "small" }));
-    const ours = el("td", r.ours ? r.ours.value.toFixed(2) + (percent(r.metric) ? " %" : "") : "", { className: "num" });
-    if (r.ours) ours.title = `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model})`;
-    tr.append(el("td", r.method), paperCell(p), el("td", p.type), el("td", r.dataset), el("td", r.metric.replace("_", " ")),
-      el("td", r.value.toFixed(Math.max(percent(r.metric) ? 1 : 2, (String(r.value).split(".")[1] || "").length)) + (percent(r.metric) ? " %" : ""), { className: "num" }), el("td", r.checked ? "yes" : "no"), ours,
-      el("td", STATUS[r.status] || r.status), notes);
-    body.append(tr);
-  }
-  $("caption").textContent = `${rows.length} of ${table.results.length} reported values`;
+    const marks = el("td");
+    if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r.metric)}`, { className: "tag ours", title: `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
+    else if (r.status !== "not_covered") marks.append(el("span", STATUS[r.status] || r.status, { className: "tag" }));
+    if (r.checked) marks.append(" ", el("span", "checked", { className: "tag", title: "A person compared this value with the paper" }));
+    tr.append(el("td", r.method), paperCell(p), ...(all ? [el("td", r.dataset)] : []), el("td", r.metric.replace("_", " ")),
+      el("td", number(r), { className: "num" }), el("td", r.protocol_stated, { className: "protocol" }), notes, marks);
+    return tr;
+  }));
+  $("caption").textContent = `${rows.length} of ${table.results.length} reported values${all ? "" : ` on ${$("dataset").value}`}`;
+  for (const tr of $("datasets").children) tr.setAttribute("aria-selected", String(tr.firstChild.textContent === $("dataset").value));
+  chart(rows);
   const without = table.papers.filter((p) => !table.results.some((r) => r.paper === p.id) && (!$("type").value || p.type === $("type").value)
     && (!q || [p.title, p.authors.join(" "), p.notes].join(" ").toLowerCase().includes(q)));
-  $("others-title").hidden = without.length === 0;
+  $("others-box").hidden = without.length === 0;
+  $("others-count").textContent = `(${without.length})`;
   $("others").replaceChildren(...without.map((p) => {
     const li = el("li");
-    const cell = paperCell(p);
-    li.append(...cell.childNodes, el("span", ` ${p.type}: ${p.title}. ${p.notes || ""}`));
+    li.append(...paperCell(p).childNodes, el("span", ` ${p.title}. ${p.notes || ""}`));
     return li;
   }));
+  const view = { topic: $("topic").value, dataset: $("dataset").value, metric: $("metric").value, type: $("type").value, q: $("search").value.trim(),
+    sort: sort.key === "year" && sort.down ? "" : `${sort.key}${sort.down ? "-down" : ""}` };
+  history.replaceState(null, "", "#" + new URLSearchParams(Object.entries(view).filter(([, v]) => v)).toString());
+}
+
+function csv() {
+  const cell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  const head = ["task", "dataset", "metric", "value", "method", "authors", "year", "title", "venue", "link", "protocol_stated", "source", "notes", "checked", "ours"];
+  const lines = shown.map((r) => {
+    const p = papers[r.paper];
+    return [table.topic, r.dataset, r.metric, r.value, r.method, p.authors.join("; "), p.year, p.title, p.venue, paperUrl(p), r.protocol_stated, r.source, r.notes,
+      r.checked ? "yes" : "no", r.ours ? r.ours.value : ""].map(cell).join(",");
+  });
+  const a = el("a", null, { href: URL.createObjectURL(new Blob(["﻿" + [head.join(","), ...lines].join("\r\n")], { type: "text/csv" })),
+    download: [table.topic, $("dataset").value, $("metric").value].filter(Boolean).join("_") + ".csv" });
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 
 async function load(file) {
@@ -165,32 +374,83 @@ async function load(file) {
     fetched = await response.json();
   } catch (error) {
     if (mine !== request) return;
-    table = { papers: [], results: [] };
-    draw();
+    table = { papers: [], results: [] }; papers = {};
+    datasetSummary(); draw();
     $("coverage").textContent = `The table could not be loaded: ${error.message}`;
     return;
   }
   if (mine !== request) return;
   table = fetched;
+  papers = Object.fromEntries(table.papers.map((p) => [p.id, p]));
   const c = table.coverage;
   $("coverage").textContent = `${c.papers} papers (${Object.entries(c.by_type).map(([t, n]) => `${n} ${t}`).join(", ")}), ${c.values} values, `
     + `${c.values_checked} checked by a person. TysirAI has a value for ${c.papers_with_our_value} of the ${c.by_type.method || 0} method papers.`;
-  options($("dataset"), [...new Set(table.results.map((r) => r.dataset))].sort(), "all");
-  options($("metric"), [...new Set(table.results.map((r) => r.metric))].sort(), "all");
+  const datasets = [...new Set(table.results.map((r) => r.dataset))].sort();
+  options($("dataset"), datasets, "all datasets");
   options($("type"), [...new Set(table.papers.map((p) => p.type))].sort(), "all");
-  options($("status"), [...new Set(table.results.map((r) => r.status))].sort(), "all");
+  // one dataset at a time by default: the one with the most values
+  $("dataset").value = wanted.has("topic") && !wanted.has("dataset") ? "" : mostFrequent(table.results.map((r) => r.dataset)) || "";
+  if (wanted.has("dataset")) pick($("dataset"), wanted.get("dataset"));
+  metricsOfDataset(wanted.get("metric"));
+  $("type").value = "";
+  if (wanted.has("type")) pick($("type"), wanted.get("type"));
+  if (wanted.has("q")) $("search").value = wanted.get("q");
+  if (wanted.has("sort")) { const [key, down] = wanted.get("sort").split("-"); if (COLUMNS.some((col) => col[0] === key && col[2])) sort = { key, down: Boolean(down) }; }
+  wanted = new URLSearchParams();
+  datasetSummary();
   draw();
 }
 
+function tasks() {
+  const q = $("task-search").value.trim().toLowerCase();
+  const match = (t) => !q || [t.name, t.title, t.definition, (t.aliases || []).join(" ")].join(" ").toLowerCase().includes(q);
+  const domains = [...new Set(index.tasks.map((t) => t.domain))];
+  const withPapers = (d) => index.tasks.filter((t) => t.domain === d && t.papers).length;
+  domains.sort((a, b) => withPapers(b) - withPapers(a) || 0);
+  $("tasks").replaceChildren(...domains.map((domain) => {
+    const list = index.tasks.filter((t) => t.domain === domain && match(t)).sort((a, b) => (b.papers || 0) - (a.papers || 0));
+    if (!list.length) return "";
+    const box = el("details", null, { open: Boolean(q) || withPapers(domain) > 0 });
+    const summary = el("summary", domain.replace("_", " ") + " ");
+    summary.append(el("span", `(${list.length} tasks${withPapers(domain) ? `, ${withPapers(domain)} with papers` : ""})`, { className: "count" }));
+    const dl = el("dl");
+    for (const t of list) {
+      const dt = el("dt", t.title + " ");
+      dt.append(el("code", t.name), " ", el("span", `from ${t.input_modality.join(", ")}`, { className: "tag" }), " ");
+      if (t.papers) dt.append(el("a", `${t.papers} papers`, { href: `#topic=${t.name}`, onclick: () => { $("topic").value = t.name; $("topic").dispatchEvent(new Event("change")); scrollTo(0, 0); } }));
+      const dd = el("dd", t.definition);
+      if (t.aliases) dd.append(el("div", `Also called: ${t.aliases.join(", ")}.`, { className: "small" }));
+      if (t.excludes) dd.append(el("div", `Not the same as: ${t.excludes.map(titleOf).join(", ")}.`, { className: "small" }));
+      dl.append(dt, dd);
+    }
+    box.append(summary, dl);
+    return box;
+  }));
+  $("tasks-title").textContent = `Tasks (${index.tasks.length})`;
+}
+
 (async () => {
-  const index = await (await fetch("index.json")).json();
-  options($("topic"), index.topics.map((t) => t.topic));
-  $("tasks").replaceChildren(...(index.tasks || []).map((t) => el("li", `${t.title} (${t.domain}; from ${t.input_modality.join(", ")}): ${t.papers ? `${t.papers} papers` : "no papers yet"}`, { title: t.definition })));
-  $("topic").addEventListener("change", () => load(index.topics.find((t) => t.topic === $("topic").value).file));
-  $("modalities").replaceChildren(...(index.modalities || []).map((m) => el("li", `${m.title} (${m.name}${m.parent ? `, a kind of ${m.parent}` : ""}): ${m.axes.join(" x ") || "no fixed axes"}`, { title: m.definition })));
-  for (const id of ["dataset", "metric", "type", "status", "order"]) $(id).addEventListener("change", draw);
+  index = await (await fetch("index.json")).json();
+  index.tasks = index.tasks || [];
+  options($("topic"), index.topics.map((t) => t.topic), null, titleOf);
+  tasks();
+  $("modalities").replaceChildren(...(index.modalities || []).map((m) => {
+    const tr = el("tr");
+    const name = el("td");
+    name.append(el("code", m.name));
+    if (m.parent) name.append(el("div", `a kind of ${m.parent}`, { className: "small" }));
+    tr.append(el("td", m.title), name, el("td", m.axes.join(" x ") || "no fixed axes"), el("td", m.definition));
+    return tr;
+  }));
+  const file = (name) => index.topics.find((t) => t.topic === name).file;
+  $("topic").addEventListener("change", () => load(file($("topic").value)));
+  $("dataset").addEventListener("change", () => { metricsOfDataset(); draw(); });
+  for (const id of ["metric", "type"]) $(id).addEventListener("change", draw);
   $("search").addEventListener("input", draw);
-  if (index.topics.length) await load(index.topics[0].file);
+  $("task-search").addEventListener("input", tasks);
+  $("csv").addEventListener("click", csv);
+  if (wanted.has("topic")) pick($("topic"), wanted.get("topic"));
+  if (index.topics.length) await load(file($("topic").value));
 })().catch((error) => { $("coverage").textContent = `The tables could not be loaded: ${error.message}`; });
 </script>
 </body>
