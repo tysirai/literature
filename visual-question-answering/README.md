@@ -1,79 +1,86 @@
 # Vision-language models
 
-Papers on vision-language models and the results they report on fixed benchmarks: 65 works (61 method papers, 4 dataset papers) and 557 values, 201 on MMMU, 153 on POPE and 203 on Video-MME. A paper that releases several models gives one value per model, named in `method` of the result. The built table is at [tysirai.com/literature](https://tysirai.com/literature/). The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
+Papers on vision-language models and the results they report on fixed benchmarks: 71 works (66 method papers, 5 dataset papers) and 906 values, 201 on MMMU, 153 on POPE, 203 on Video-MME and 349 on MMBench. A paper that releases several models gives one value per model, named in `method` of the result. The built table is at [tysirai.com/literature](https://tysirai.com/literature/). The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
 
 1. MMMU (Massive Multi-discipline Multimodal Understanding). The metric is the overall accuracy (`accuracy`, in percent) on the validation set or on the test set; the split is the first words of `protocol_stated` (`Validation set.`, `Test set.` or `Split not stated.`). The scores per discipline and MMMU-Pro are not recorded.
 2. POPE (Polling-based Object Probing Evaluation), yes/no questions on objects in MSCOCO images. The metrics are the accuracy (`accuracy`) and the F1 score (`f1`), both in percent; the setting is the first words of `protocol_stated` (`Random.`, `Popular.`, `Adversarial.`, `Average of the three settings.` or `Setting not stated.`). Precision, recall, the yes ratio and the A-OKVQA and GQA variants are not recorded. A paper on a decoding or correction method gives one value per base model, with `method` written as `method (base model)`.
 3. Video-MME, multiple-choice questions on short, medium and long videos. The metric is the overall accuracy (`accuracy`, in percent) over all videos; the subtitle setting is the first words of `protocol_stated` (`Without subtitles.`, `With subtitles.` or `Subtitles not stated.`), followed by the number of frames when the paper states it. The values per duration and per task are not recorded. A model evaluated at several frame counts has one value per frame count.
+4. MMBench, multiple-choice questions on images. The metric is the overall score (`accuracy`, in percent); the scores per ability, MMBench-Video and the multilingual variants are not recorded. `protocol_stated` starts with the variant and the split, written `variant, split.`: the variant is `English`, `Chinese`, `English V1.1`, `Chinese V1.1`, `V1.1 language not stated` or `Variant not stated`, and the split is `test`, `dev` or `split not stated`. A plain MMBench column counts as English only when the paper says so or prints a Chinese column next to it.
 
 Many model papers print one POPE number without saying whether it is the accuracy or the F1 score. Such a number is not recorded, since the metric would be a guess; the notes of the file give the table where it is printed. For this reason 11 of the 23 papers read for POPE have no POPE value.
 
 Every value was read from the arXiv version named in the notes of its file, and none is checked by a person yet. The values of two papers on one model can differ, since the prompt, the answer format and the evaluation toolkit differ; `protocol_stated` gives what each paper says.
 
-| File | Type | Authors | Year | Method | Values | MMMU | POPE | Video-MME |
-|---|---|---|---|---|---|---|---|---|
-| [`2023-chen-shikra`](2023-chen-shikra.yaml) | method | Chen et al. | 2023 | Shikra | 6 | 0 | 6 | 0 |
-| [`2023-li-pope`](2023-li-pope.yaml) | dataset | Li et al. | 2023 |  | 30 | 0 | 30 | 0 |
-| [`2023-lin-sphinx`](2023-lin-sphinx.yaml) | method | Lin et al. | 2023 | SPHINX | 0 | 0 | 0 | 0 |
-| [`2023-ye-mplug-owl2`](2023-ye-mplug-owl2.yaml) | method | Ye et al. | 2023 | mPLUG-Owl2 | 6 | 0 | 6 | 0 |
-| [`2024-abdin-phi-3`](2024-abdin-phi-3.yaml) | method | Abdin et al. | 2024 | Phi-3 | 2 | 1 | 0 | 1 |
-| [`2024-agrawal-pixtral-12b`](2024-agrawal-pixtral-12b.yaml) | method | Agrawal et al. | 2024 | Pixtral 12B | 1 | 1 | 0 | 0 |
-| [`2024-cha-honeybee`](2024-cha-honeybee.yaml) | method | Cha et al. | 2024 | Honeybee | 0 | 0 | 0 | 0 |
-| [`2024-chen-internvl1.5`](2024-chen-internvl1.5.yaml) | method | Chen et al. | 2024 | InternVL 1.5 | 1 | 1 | 0 | 0 |
-| [`2024-chen-internvl2.5`](2024-chen-internvl2.5.yaml) | method | Chen et al. | 2024 | InternVL 2.5 | 35 | 14 | 7 | 14 |
-| [`2024-chen-longvila`](2024-chen-longvila.yaml) | method | Chen et al. | 2024 | LongVILA | 4 | 0 | 0 | 4 |
-| [`2024-chen-timemarker`](2024-chen-timemarker.yaml) | method | Chen et al. | 2024 | TimeMarker | 1 | 0 | 0 | 1 |
-| [`2024-cheng-videollama2`](2024-cheng-videollama2.yaml) | method | Cheng et al. | 2024 | VideoLLaMA 2 | 13 | 0 | 0 | 13 |
-| [`2024-chu-mobilevlm-v2`](2024-chu-mobilevlm-v2.yaml) | method | Chu et al. | 2024 | MobileVLM V2 | 0 | 0 | 0 | 0 |
-| [`2024-dai-nvlm`](2024-dai-nvlm.yaml) | method | Dai et al. | 2024 | NVLM | 12 | 12 | 0 | 0 |
-| [`2024-fei-video-ccam`](2024-fei-video-ccam.yaml) | method | Fei et al. | 2024 | Video-CCAM | 6 | 0 | 0 | 6 |
-| [`2024-he-bunny`](2024-he-bunny.yaml) | method | He et al. | 2024 | Bunny | 2 | 0 | 2 | 0 |
-| [`2024-hong-cogvlm2`](2024-hong-cogvlm2.yaml) | method | Hong et al. | 2024 | CogVLM2 | 3 | 3 | 0 | 0 |
-| [`2024-huang-opera`](2024-huang-opera.yaml) | method | Huang et al. | 2024 | OPERA | 4 | 0 | 4 | 0 |
-| [`2024-laurencon-idefics2`](2024-laurencon-idefics2.yaml) | method | Laurençon et al. | 2024 | Idefics2 | 4 | 4 | 0 | 0 |
-| [`2024-leng-vcd`](2024-leng-vcd.yaml) | method | Leng et al. | 2024 | Visual Contrastive Decoding (VCD) | 30 | 0 | 30 | 0 |
-| [`2024-li-aria`](2024-li-aria.yaml) | method | Li et al. | 2024 | Aria | 3 | 1 | 0 | 2 |
-| [`2024-li-llava-next-interleave`](2024-li-llava-next-interleave.yaml) | method | Li et al. | 2024 | LLaVA-NeXT-Interleave | 0 | 0 | 0 | 0 |
-| [`2024-li-llava-onevision`](2024-li-llava-onevision.yaml) | method | Li et al. | 2024 | LLaVA-OneVision | 12 | 6 | 0 | 6 |
-| [`2024-li-videochat-flash`](2024-li-videochat-flash.yaml) | method | Li et al. | 2024 | VideoChat-Flash | 6 | 0 | 0 | 6 |
-| [`2024-liu-llava-1.5`](2024-liu-llava-1.5.yaml) | method | Liu et al. | 2024 | LLaVA-1.5 | 9 | 0 | 9 | 0 |
-| [`2024-liu-oryx`](2024-liu-oryx.yaml) | method | Liu et al. | 2024 | Oryx | 8 | 0 | 0 | 8 |
-| [`2024-lu-deepseek-vl`](2024-lu-deepseek-vl.yaml) | method | Lu et al. | 2024 | DeepSeek-VL | 2 | 2 | 0 | 0 |
-| [`2024-lu-ovis`](2024-lu-ovis.yaml) | method | Lu et al. | 2024 | Ovis | 6 | 6 | 0 | 0 |
-| [`2024-mckinzie-mm1`](2024-mckinzie-mm1.yaml) | method | McKinzie et al. | 2024 | MM1 | 10 | 10 | 0 | 0 |
-| [`2024-shen-longvu`](2024-shen-longvu.yaml) | method | Shen et al. | 2024 | LongVU | 3 | 0 | 0 | 3 |
-| [`2024-shi-eagle`](2024-shi-eagle.yaml) | method | Shi et al. | 2024 | Eagle | 11 | 7 | 4 | 0 |
-| [`2024-tong-cambrian-1`](2024-tong-cambrian-1.yaml) | method | Tong et al. | 2024 | Cambrian-1 | 6 | 6 | 0 | 0 |
-| [`2024-wang-cogvlm`](2024-wang-cogvlm.yaml) | method | Wang et al. | 2024 | CogVLM | 1 | 0 | 1 | 0 |
-| [`2024-wang-qwen2-vl`](2024-wang-qwen2-vl.yaml) | method | Wang et al. | 2024 | Qwen2-VL | 9 | 3 | 0 | 6 |
-| [`2024-wu-deepseek-vl2`](2024-wu-deepseek-vl2.yaml) | method | Wu et al. | 2024 | DeepSeek-VL2 | 3 | 3 | 0 | 0 |
-| [`2024-yao-minicpm-v`](2024-yao-minicpm-v.yaml) | method | Yao et al. | 2024 | MiniCPM-V | 3 | 3 | 0 | 0 |
-| [`2024-ye-mplug-owl3`](2024-ye-mplug-owl3.yaml) | method | Ye et al. | 2024 | mPLUG-Owl3 | 1 | 0 | 0 | 1 |
-| [`2024-yin-woodpecker`](2024-yin-woodpecker.yaml) | method | Yin et al. | 2024 | Woodpecker | 24 | 0 | 24 | 0 |
-| [`2024-yue-mmmu`](2024-yue-mmmu.yaml) | dataset | Yue et al. | 2024 |  | 53 | 53 | 0 | 0 |
-| [`2024-zhang-llava-video`](2024-zhang-llava-video.yaml) | method | Zhang et al. | 2024 | LLaVA-Video | 4 | 0 | 0 | 4 |
-| [`2024-zhang-longva`](2024-zhang-longva.yaml) | method | Zhang et al. | 2024 | LongVA | 6 | 0 | 0 | 6 |
-| [`2024-zhou-tinyllava`](2024-zhou-tinyllava.yaml) | method | Zhou et al. | 2024 | TinyLLaVA | 0 | 0 | 0 | 0 |
-| [`2025-bai-qwen2.5-vl`](2025-bai-qwen2.5-vl.yaml) | method | Bai et al. | 2025 | Qwen2.5-VL | 9 | 3 | 0 | 6 |
-| [`2025-bai-qwen3-vl`](2025-bai-qwen3-vl.yaml) | method | Bai et al. | 2025 | Qwen3-VL | 12 | 0 | 0 | 12 |
-| [`2025-chen-florence-vl`](2025-chen-florence-vl.yaml) | method | Chen et al. | 2025 | Florence-VL | 2 | 2 | 0 | 0 |
-| [`2025-cho-perceptionlm`](2025-cho-perceptionlm.yaml) | method | Cho et al. | 2025 | PerceptionLM | 3 | 0 | 0 | 3 |
-| [`2025-deitke-molmo`](2025-deitke-molmo.yaml) | method | Deitke et al. | 2025 | Molmo | 4 | 4 | 0 | 0 |
-| [`2025-fu-video-mme`](2025-fu-video-mme.yaml) | dataset | Fu et al. | 2025 |  | 32 | 0 | 0 | 32 |
-| [`2025-gemma-team-gemma-3`](2025-gemma-team-gemma-3.yaml) | method | Gemma Team | 2025 | Gemma 3 | 6 | 6 | 0 | 0 |
-| [`2025-kimi-team-kimi-vl`](2025-kimi-team-kimi-vl.yaml) | method | Kimi Team | 2025 | Kimi-VL | 8 | 3 | 0 | 5 |
-| [`2025-liu-nvila`](2025-liu-nvila.yaml) | method | Liu et al. | 2025 | NVILA | 11 | 8 | 0 | 3 |
-| [`2025-marafioti-smolvlm`](2025-marafioti-smolvlm.yaml) | method | Marafioti et al. | 2025 | SmolVLM | 6 | 3 | 0 | 3 |
-| [`2025-shu-video-xl`](2025-shu-video-xl.yaml) | method | Shu et al. | 2025 | Video-XL | 2 | 0 | 0 | 2 |
-| [`2025-wang-internvideo2.5`](2025-wang-internvideo2.5.yaml) | method | Wang et al. | 2025 | InternVideo2.5 | 1 | 0 | 0 | 1 |
-| [`2025-wang-internvl3.5`](2025-wang-internvl3.5.yaml) | method | Wang et al. | 2025 | InternVL3.5 | 18 | 0 | 0 | 18 |
-| [`2025-wang-longllava`](2025-wang-longllava.yaml) | method | Wang et al. | 2025 | LongLLaVA | 2 | 0 | 0 | 2 |
-| [`2025-xu-slowfast-llava-1.5`](2025-xu-slowfast-llava-1.5.yaml) | method | Xu et al. | 2025 | SlowFast-LLaVA-1.5 | 6 | 0 | 0 | 6 |
-| [`2025-yu-minicpm-v-4.5`](2025-yu-minicpm-v-4.5.yaml) | method | Yu et al. | 2025 | MiniCPM-V 4.5 | 2 | 0 | 0 | 2 |
-| [`2025-yuan-tarsier2`](2025-yuan-tarsier2.yaml) | method | Yuan et al. | 2025 | Tarsier2 | 1 | 0 | 0 | 1 |
-| [`2025-yue-mmmu-pro`](2025-yue-mmmu-pro.yaml) | dataset | Yue et al. | 2025 |  | 22 | 22 | 0 | 0 |
-| [`2025-zhang-videollama3`](2025-zhang-videollama3.yaml) | method | Zhang et al. | 2025 | VideoLLaMA3 | 4 | 0 | 0 | 4 |
-| [`2025-zhu-internvl3`](2025-zhu-internvl3.yaml) | method | Zhu et al. | 2025 | InternVL3 | 28 | 14 | 0 | 14 |
-| [`2025-zohar-apollo`](2025-zohar-apollo.yaml) | method | Zohar et al. | 2025 | Apollo | 6 | 0 | 0 | 6 |
-| [`2026-lin-moe-llava`](2026-lin-moe-llava.yaml) | method | Lin et al. | 2026 | MoE-LLaVA | 30 | 0 | 30 | 0 |
-| [`2026-liu-kangaroo`](2026-liu-kangaroo.yaml) | method | Liu et al. | 2026 | Kangaroo | 2 | 0 | 0 | 2 |
+| File | Type | Authors | Year | Method | Values | MMMU | POPE | Video-MME | MMBench |
+|---|---|---|---|---|---|---|---|---|---|
+| [`2023-chen-shikra`](2023-chen-shikra.yaml) | method | Chen et al. | 2023 | Shikra | 6 | 0 | 6 | 0 | 0 |
+| [`2023-li-pope`](2023-li-pope.yaml) | dataset | Li et al. | 2023 |  | 30 | 0 | 30 | 0 | 0 |
+| [`2023-lin-sphinx`](2023-lin-sphinx.yaml) | method | Lin et al. | 2023 | SPHINX | 6 | 0 | 0 | 0 | 6 |
+| [`2023-ye-mplug-owl2`](2023-ye-mplug-owl2.yaml) | method | Ye et al. | 2023 | mPLUG-Owl2 | 8 | 0 | 6 | 0 | 2 |
+| [`2024-abdin-phi-3`](2024-abdin-phi-3.yaml) | method | Abdin et al. | 2024 | Phi-3 | 3 | 1 | 0 | 1 | 1 |
+| [`2024-agrawal-pixtral-12b`](2024-agrawal-pixtral-12b.yaml) | method | Agrawal et al. | 2024 | Pixtral 12B | 1 | 1 | 0 | 0 | 0 |
+| [`2024-cha-honeybee`](2024-cha-honeybee.yaml) | method | Cha et al. | 2024 | Honeybee | 6 | 0 | 0 | 0 | 6 |
+| [`2024-chen-internvl1.5`](2024-chen-internvl1.5.yaml) | method | Chen et al. | 2024 | InternVL 1.5 | 3 | 1 | 0 | 0 | 2 |
+| [`2024-chen-internvl2.5`](2024-chen-internvl2.5.yaml) | method | Chen et al. | 2024 | InternVL 2.5 | 56 | 14 | 7 | 14 | 21 |
+| [`2024-chen-longvila`](2024-chen-longvila.yaml) | method | Chen et al. | 2024 | LongVILA | 4 | 0 | 0 | 4 | 0 |
+| [`2024-chen-sharegpt4v`](2024-chen-sharegpt4v.yaml) | method | Chen et al. | 2024 | ShareGPT4V-7B | 2 | 0 | 0 | 0 | 2 |
+| [`2024-chen-timemarker`](2024-chen-timemarker.yaml) | method | Chen et al. | 2024 | TimeMarker | 1 | 0 | 0 | 1 | 0 |
+| [`2024-cheng-videollama2`](2024-cheng-videollama2.yaml) | method | Cheng et al. | 2024 | VideoLLaMA 2 | 13 | 0 | 0 | 13 | 0 |
+| [`2024-chu-mobilevlm-v2`](2024-chu-mobilevlm-v2.yaml) | method | Chu et al. | 2024 | MobileVLM V2 | 3 | 0 | 0 | 0 | 3 |
+| [`2024-dai-nvlm`](2024-dai-nvlm.yaml) | method | Dai et al. | 2024 | NVLM | 12 | 12 | 0 | 0 | 0 |
+| [`2024-dong-internlm-xcomposer2-4khd`](2024-dong-internlm-xcomposer2-4khd.yaml) | method | Dong et al. | 2024 | InternLM-XComposer2-4KHD | 2 | 0 | 0 | 0 | 2 |
+| [`2024-dong-internlm-xcomposer2`](2024-dong-internlm-xcomposer2.yaml) | method | Dong et al. | 2024 | InternLM-XComposer2 | 2 | 0 | 0 | 0 | 2 |
+| [`2024-fei-video-ccam`](2024-fei-video-ccam.yaml) | method | Fei et al. | 2024 | Video-CCAM | 6 | 0 | 0 | 6 | 0 |
+| [`2024-he-bunny`](2024-he-bunny.yaml) | method | He et al. | 2024 | Bunny | 6 | 0 | 2 | 0 | 4 |
+| [`2024-hong-cogvlm2`](2024-hong-cogvlm2.yaml) | method | Hong et al. | 2024 | CogVLM2 | 6 | 3 | 0 | 0 | 3 |
+| [`2024-huang-opera`](2024-huang-opera.yaml) | method | Huang et al. | 2024 | OPERA | 5 | 0 | 4 | 0 | 1 |
+| [`2024-laurencon-idefics2`](2024-laurencon-idefics2.yaml) | method | Laurençon et al. | 2024 | Idefics2 | 6 | 4 | 0 | 0 | 2 |
+| [`2024-leng-vcd`](2024-leng-vcd.yaml) | method | Leng et al. | 2024 | Visual Contrastive Decoding (VCD) | 30 | 0 | 30 | 0 | 0 |
+| [`2024-li-aria`](2024-li-aria.yaml) | method | Li et al. | 2024 | Aria | 3 | 1 | 0 | 2 | 0 |
+| [`2024-li-llava-next-interleave`](2024-li-llava-next-interleave.yaml) | method | Li et al. | 2024 | LLaVA-NeXT-Interleave | 0 | 0 | 0 | 0 | 0 |
+| [`2024-li-llava-onevision`](2024-li-llava-onevision.yaml) | method | Li et al. | 2024 | LLaVA-OneVision | 18 | 6 | 0 | 6 | 6 |
+| [`2024-li-videochat-flash`](2024-li-videochat-flash.yaml) | method | Li et al. | 2024 | VideoChat-Flash | 6 | 0 | 0 | 6 | 0 |
+| [`2024-lin-vila`](2024-lin-vila.yaml) | method | Lin et al. | 2024 | VILA | 4 | 0 | 0 | 0 | 4 |
+| [`2024-liu-llava-1.5`](2024-liu-llava-1.5.yaml) | method | Liu et al. | 2024 | LLaVA-1.5 | 15 | 0 | 9 | 0 | 6 |
+| [`2024-liu-mmbench`](2024-liu-mmbench.yaml) | dataset | Liu et al. | 2024 |  | 120 | 0 | 0 | 0 | 120 |
+| [`2024-liu-oryx`](2024-liu-oryx.yaml) | method | Liu et al. | 2024 | Oryx | 12 | 0 | 0 | 8 | 4 |
+| [`2024-lu-deepseek-vl`](2024-lu-deepseek-vl.yaml) | method | Lu et al. | 2024 | DeepSeek-VL | 6 | 2 | 0 | 0 | 4 |
+| [`2024-lu-ovis`](2024-lu-ovis.yaml) | method | Lu et al. | 2024 | Ovis | 12 | 6 | 0 | 0 | 6 |
+| [`2024-mckinzie-mm1`](2024-mckinzie-mm1.yaml) | method | McKinzie et al. | 2024 | MM1 | 15 | 10 | 0 | 0 | 5 |
+| [`2024-shen-longvu`](2024-shen-longvu.yaml) | method | Shen et al. | 2024 | LongVU | 3 | 0 | 0 | 3 | 0 |
+| [`2024-shi-eagle`](2024-shi-eagle.yaml) | method | Shi et al. | 2024 | Eagle | 18 | 7 | 4 | 0 | 7 |
+| [`2024-tong-cambrian-1`](2024-tong-cambrian-1.yaml) | method | Tong et al. | 2024 | Cambrian-1 | 9 | 6 | 0 | 0 | 3 |
+| [`2024-wang-cogvlm`](2024-wang-cogvlm.yaml) | method | Wang et al. | 2024 | CogVLM | 2 | 0 | 1 | 0 | 1 |
+| [`2024-wang-qwen2-vl`](2024-wang-qwen2-vl.yaml) | method | Wang et al. | 2024 | Qwen2-VL | 18 | 3 | 0 | 6 | 9 |
+| [`2024-wu-deepseek-vl2`](2024-wu-deepseek-vl2.yaml) | method | Wu et al. | 2024 | DeepSeek-VL2 | 12 | 3 | 0 | 0 | 9 |
+| [`2024-yao-minicpm-v`](2024-yao-minicpm-v.yaml) | method | Yao et al. | 2024 | MiniCPM-V | 9 | 3 | 0 | 0 | 6 |
+| [`2024-ye-mplug-owl3`](2024-ye-mplug-owl3.yaml) | method | Ye et al. | 2024 | mPLUG-Owl3 | 3 | 0 | 0 | 1 | 2 |
+| [`2024-yin-woodpecker`](2024-yin-woodpecker.yaml) | method | Yin et al. | 2024 | Woodpecker | 24 | 0 | 24 | 0 | 0 |
+| [`2024-yue-mmmu`](2024-yue-mmmu.yaml) | dataset | Yue et al. | 2024 |  | 53 | 53 | 0 | 0 | 0 |
+| [`2024-zhang-llava-video`](2024-zhang-llava-video.yaml) | method | Zhang et al. | 2024 | LLaVA-Video | 4 | 0 | 0 | 4 | 0 |
+| [`2024-zhang-longva`](2024-zhang-longva.yaml) | method | Zhang et al. | 2024 | LongVA | 6 | 0 | 0 | 6 | 0 |
+| [`2024-zhou-tinyllava`](2024-zhou-tinyllava.yaml) | method | Zhou et al. | 2024 | TinyLLaVA | 2 | 0 | 0 | 0 | 2 |
+| [`2025-bai-qwen2.5-vl`](2025-bai-qwen2.5-vl.yaml) | method | Bai et al. | 2025 | Qwen2.5-VL | 18 | 3 | 0 | 6 | 9 |
+| [`2025-bai-qwen3-vl`](2025-bai-qwen3-vl.yaml) | method | Bai et al. | 2025 | Qwen3-VL | 36 | 0 | 0 | 12 | 24 |
+| [`2025-chen-florence-vl`](2025-chen-florence-vl.yaml) | method | Chen et al. | 2025 | Florence-VL | 12 | 2 | 0 | 0 | 10 |
+| [`2025-cho-perceptionlm`](2025-cho-perceptionlm.yaml) | method | Cho et al. | 2025 | PerceptionLM | 3 | 0 | 0 | 3 | 0 |
+| [`2025-deitke-molmo`](2025-deitke-molmo.yaml) | method | Deitke et al. | 2025 | Molmo | 4 | 4 | 0 | 0 | 0 |
+| [`2025-fu-video-mme`](2025-fu-video-mme.yaml) | dataset | Fu et al. | 2025 |  | 32 | 0 | 0 | 32 | 0 |
+| [`2025-gemma-team-gemma-3`](2025-gemma-team-gemma-3.yaml) | method | Gemma Team | 2025 | Gemma 3 | 6 | 6 | 0 | 0 | 0 |
+| [`2025-kimi-team-kimi-vl`](2025-kimi-team-kimi-vl.yaml) | method | Kimi Team | 2025 | Kimi-VL | 12 | 3 | 0 | 5 | 4 |
+| [`2025-liu-nvila`](2025-liu-nvila.yaml) | method | Liu et al. | 2025 | NVILA | 11 | 8 | 0 | 3 | 0 |
+| [`2025-marafioti-smolvlm`](2025-marafioti-smolvlm.yaml) | method | Marafioti et al. | 2025 | SmolVLM | 6 | 3 | 0 | 3 | 0 |
+| [`2025-shu-video-xl`](2025-shu-video-xl.yaml) | method | Shu et al. | 2025 | Video-XL | 4 | 0 | 0 | 2 | 2 |
+| [`2025-wang-internvideo2.5`](2025-wang-internvideo2.5.yaml) | method | Wang et al. | 2025 | InternVideo2.5 | 1 | 0 | 0 | 1 | 0 |
+| [`2025-wang-internvl3.5`](2025-wang-internvl3.5.yaml) | method | Wang et al. | 2025 | InternVL3.5 | 27 | 0 | 0 | 18 | 9 |
+| [`2025-wang-longllava`](2025-wang-longllava.yaml) | method | Wang et al. | 2025 | LongLLaVA | 6 | 0 | 0 | 2 | 4 |
+| [`2025-xu-slowfast-llava-1.5`](2025-xu-slowfast-llava-1.5.yaml) | method | Xu et al. | 2025 | SlowFast-LLaVA-1.5 | 6 | 0 | 0 | 6 | 0 |
+| [`2025-yu-minicpm-v-4.5`](2025-yu-minicpm-v-4.5.yaml) | method | Yu et al. | 2025 | MiniCPM-V 4.5 | 3 | 0 | 0 | 2 | 1 |
+| [`2025-yuan-tarsier2`](2025-yuan-tarsier2.yaml) | method | Yuan et al. | 2025 | Tarsier2 | 1 | 0 | 0 | 1 | 0 |
+| [`2025-yue-mmmu-pro`](2025-yue-mmmu-pro.yaml) | dataset | Yue et al. | 2025 |  | 22 | 22 | 0 | 0 | 0 |
+| [`2025-zhang-videollama3`](2025-zhang-videollama3.yaml) | method | Zhang et al. | 2025 | VideoLLaMA3 | 4 | 0 | 0 | 4 | 0 |
+| [`2025-zhu-internvl3`](2025-zhu-internvl3.yaml) | method | Zhu et al. | 2025 | InternVL3 | 49 | 14 | 0 | 14 | 21 |
+| [`2025-zohar-apollo`](2025-zohar-apollo.yaml) | method | Zohar et al. | 2025 | Apollo | 6 | 0 | 0 | 6 | 0 |
+| [`2026-li-mini-gemini`](2026-li-mini-gemini.yaml) | method | Li et al. | 2026 | Mini-Gemini | 9 | 0 | 0 | 0 | 9 |
+| [`2026-lin-moe-llava`](2026-lin-moe-llava.yaml) | method | Lin et al. | 2026 | MoE-LLaVA | 35 | 0 | 30 | 0 | 5 |
+| [`2026-liu-kangaroo`](2026-liu-kangaroo.yaml) | method | Liu et al. | 2026 | Kangaroo | 2 | 0 | 0 | 2 | 0 |

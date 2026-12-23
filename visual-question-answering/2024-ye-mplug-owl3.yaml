@@ -31,4 +31,20 @@ results:
   value: 53.5
   source: Table 5
   checked: false
-notes: 'Read arXiv v2. Table 4 prints POPE 88.2 for mPLUG-Owl3 (8B) as an "overall score" without saying whether it is accuracy or F1 or which setting; nothing is recorded. The text says POPE evaluates multimodal hallucination. Video-MME: Table 5 reports VideoMME without subtitles for mPLUG-Owl3 (8B) only; the number of frames used for it is not stated (8 per video by default in Section 3.3). The VideoMME values in the ablation Tables 8 to 10 (38.1 to 40.1) come from a smaller training setup and are not recorded.'
+- dataset: MMBench
+  method: mPLUG-Owl3
+  protocol_stated: English, split not stated. Column MMB-EN of Table 4; the caption says "The overall scores are reported for evaluation"; the paper does not state the split.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 4
+  checked: false
+- dataset: MMBench
+  method: mPLUG-Owl3
+  protocol_stated: Chinese, split not stated. Column MMB-CN of Table 4; the caption says "The overall scores are reported for evaluation"; the paper does not state the split.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Table 4 prints POPE 88.2 for mPLUG-Owl3 (8B) as an "overall score" without saying whether it is accuracy or F1 or which setting; nothing is recorded. The text says POPE evaluates multimodal hallucination. Video-MME: Table 5 reports VideoMME without subtitles for mPLUG-Owl3 (8B) only; the number of frames used for it is not stated (8 per video by default in Section 3.3). The VideoMME values in the ablation Tables 8 to 10 (38.1 to 40.1) come from a smaller training setup and are not recorded. MMBench: Table 4 gives MMB-EN and MMB-CN for mPLUG-Owl3 (8B); the split is not stated. The distractor-resistance analysis of the long visual context uses samples from the MMBench dev set with CircularEval, but gives accuracy against the number of images and is not recorded.'
