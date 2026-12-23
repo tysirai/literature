@@ -21,13 +21,15 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOT_TOPICS = {"schema", "tools", "build"}
+# shortcut: the tables are also written under the folder names used until 2026-12-23, for the addresses that TysirAI v0.1.5 documents; remove when v0.1.5 is no longer supported
+OLD_NAMES = {"facial-age-estimation": "age", "visual-question-answering": "vlm"}
 TOLERANCE = 0.05  # mae: relative to the reported value
 TOLERANCE_POINTS = 1.0  # cs@N, accuracy and f1: percentage points (5 % of 90 would be 4.5 points)
 PERCENT = ("cs@", "accuracy", "f1")  # the metrics that the paper files store in percent and the boards as a share
-# Per topic, the metric card of a metric that is named differently here. In `age`, papers call the accuracy
+# Per topic, the metric card of a metric that is named differently here. In `facial-age-estimation`, papers call the accuracy
 # over age groups accuracy, and the metric cards and the boards name the computation. In another topic,
 # `accuracy` is the card `accuracy`.
-CARD_OF = {"age": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}}
+CARD_OF = {"facial-age-estimation": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}}
 
 
 def close(metric, ours, reported):
@@ -121,8 +123,8 @@ def load_tasks(root):
     tasks = yaml.safe_load((root / "tasks.yaml").read_text("utf-8"))["tasks"]
     ids = [t["id"] for t in tasks]
     bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
-    if bad or not all(t.get("name") and t.get("domain") for t in tasks):
-        raise SystemExit(f"tasks.yaml: every task needs a name, a domain and its own id in lowercase with hyphens {bad}")
+    if bad or not all(t.get("name") and t.get("domain") and t.get("definition") for t in tasks):
+        raise SystemExit(f"tasks.yaml: every task needs a name, a domain, a definition and its own id in lowercase with hyphens {bad}")
     return {t["id"]: {**t, "papers": 0} for t in tasks}
 
 
@@ -134,11 +136,14 @@ def build(root, out, boards):
         ours = load_board(boards[folder.name], folder.name) if folder.name in boards else None
         table = build_topic(folder, ours)
         for paper in table["papers"]:
-            if paper["taxonomy"]["task"] not in tasks:
-                raise SystemExit(f"{paper['id']}: the task {paper['taxonomy']['task']} is not in tasks.yaml")
-            tasks[paper["taxonomy"]["task"]]["papers"] += 1
+            # a topic is a task: the folder is named by the id of the task, and its files name this task
+            if folder.name not in tasks or paper["taxonomy"]["task"] != folder.name:
+                raise SystemExit(f"{paper['id']}: the folder and taxonomy.task must be the same id of tasks.yaml")
+            tasks[folder.name]["papers"] += 1
         table["board"] = boards.get(folder.name)
         (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")
+        if folder.name in OLD_NAMES:
+            shutil.copy(out / f"{folder.name}.json", out / f"{OLD_NAMES[folder.name]}.json")
         topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"]})
     (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values())}, indent=1, ensure_ascii=False) + "\n", "utf-8")
     shutil.copy(ROOT / "tools" / "page.html", out / "index.html")
