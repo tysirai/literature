@@ -8,8 +8,10 @@
 # axes:       the named axes of one sample, in order; empty when the sample is a record or a text and not an array.
 #             C channels, H height, W width, T time steps, D slices in depth, N elements of a set, P fields of one element,
 #             J joints. Other axes are written in full (band, coil, angle).
+#             The order is the same in every modality: time or elements first, then channels or fields, then space.
 # parent:     optional. The modality of which this one is a narrower kind (a sub-modality): it has the axes of its parent,
 #             and a narrower signal or content. A task can name a modality or a sub-modality.
+#             A sub-modality by content (`face`) is added only when TysirAI has a type for it, with a fixed alignment template.
 # metadata:   optional. What must be stated to read the data (sample rate, frames per second, spacing).
 # aliases:    optional. Other names, the content and the sensors that readers use for it.
 # definition: what the signal is, and what separates it from a modality with the same axes.
@@ -69,7 +71,7 @@ modalities:
       A sequence of images over time.
   - name: event-stream
     title: Event stream
-    axes: [N]
+    axes: [N, P]
     metadata: ["fields of an event (x, y, time, polarity)", sensor size]
     aliases: [event camera data]
     definition: >-
@@ -84,7 +86,7 @@ modalities:
       Written language, as a string.
   - name: audio
     title: Audio
-    axes: [C, T]
+    axes: [T, C]
     metadata: [sample rate]
     aliases: [speech, voice, sound, music]
     definition: >-
@@ -100,6 +102,7 @@ modalities:
       A 3D image made of slices, as a tomograph gives it.
   - name: slide
     title: Whole-slide image
+    parent: image
     axes: [C, H, W]
     metadata: [pyramid levels, microns per pixel]
     aliases: [histopathology slide, WSI]
@@ -143,8 +146,8 @@ modalities:
       The measurements of a radar over range, Doppler and azimuth, or over a subset of these axes.
   - name: motion
     title: Motion
-    axes: [T, J, 3]
-    metadata: [skeleton]
+    axes: [T, J, P]
+    metadata: [skeleton, representation (positions or rotations)]
     aliases: [skeleton sequence, motion capture]
     definition: >-
       The positions or rotations of the joints of a body over time.

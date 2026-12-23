@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "2023-d-survey": paper(None, [], kind="review"),
     }
     (tmp / "repo" / "tasks.yaml").write_text(yaml.safe_dump({"tasks": [{"name": "facial-age-estimation", "title": "T", "domain": "d", "definition": "D", "input_modality": ["image"], "excludes": ["u"]}, {"name": "u", "title": "U", "domain": "d", "definition": "D", "input_modality": ["audio"]}]}), "utf-8")
-    (tmp / "repo" / "modalities.yaml").write_text(yaml.safe_dump({"modalities": [{"name": "image", "title": "I", "axes": ["C", "H", "W"], "definition": "D"}, {"name": "audio", "title": "A", "parent": "image", "axes": ["C", "T"], "definition": "D"}]}), "utf-8")
+    (tmp / "repo" / "modalities.yaml").write_text(yaml.safe_dump({"modalities": [{"name": "image", "title": "I", "axes": ["C", "H", "W"], "definition": "D"}, {"name": "audio", "title": "A", "axes": ["T", "C"], "definition": "D"}]}), "utf-8")
     for name, content in files.items():
         (tmp / "repo" / "facial-age-estimation" / f"{name}.yaml").write_text(yaml.safe_dump(content), "utf-8")
     build.build(tmp / "repo", tmp / "out", {"facial-age-estimation": (tmp / "board").as_uri()})
@@ -94,10 +94,15 @@ with tempfile.TemporaryDirectory() as tmp:
         raise AssertionError("a modality without axes was accepted")
     except SystemExit as error:
         assert "modalities.yaml" in str(error), error
-    (tmp / "repo" / "modalities.yaml").write_text(yaml.safe_dump({"modalities": [{"name": "face", "title": "F", "axes": [], "definition": "D", "parent": "image"}]}), "utf-8")
-    try:
-        build.load_modalities(tmp / "repo")
-        raise AssertionError("a parent that is not listed was accepted")
-    except SystemExit as error:
-        assert "modalities.yaml" in str(error), error
+    image = {"name": "image", "title": "I", "axes": ["C", "H", "W"], "definition": "D"}
+    face = {"name": "face", "title": "F", "axes": ["C", "H", "W"], "definition": "D", "parent": "image"}
+    (tmp / "repo" / "modalities.yaml").write_text(yaml.safe_dump({"modalities": [image, face]}), "utf-8")
+    assert build.load_modalities(tmp / "repo")[1]["parent"] == "image"
+    for wrong in ([face], [image, {**face, "axes": ["H", "W"]}]):  # a parent that is not listed, other axes than the parent
+        (tmp / "repo" / "modalities.yaml").write_text(yaml.safe_dump({"modalities": wrong}), "utf-8")
+        try:
+            build.load_modalities(tmp / "repo")
+            raise AssertionError(f"accepted: {wrong}")
+        except SystemExit as error:
+            assert "modalities.yaml" in str(error), error
 print("build: ok")
