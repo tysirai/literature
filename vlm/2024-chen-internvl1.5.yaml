@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: How Far Are We to GPT-4V? Closing the Gap to Commercial Multimodal Models with Open-Source Suites
+  authors:
+  - Zhe Chen
+  - Weiyun Wang
+  - Hao Tian
+  - Shenglong Ye
+  - Zhangwei Gao
+  - Erfei Cui
+  - Wenwen Tong
+  - Kongzhi Hu
+  - Jiapeng Luo
+  - Zheng Ma
+  - Ji Ma
+  - Jiaqi Wang
+  - Xiaoyi Dong
+  - Hang Yan
+  - Hewei Guo
+  - Conghui He
+  - Botian Shi
+  - Zhenjiang Jin
+  - Chao Xu
+  - Bin Wang
+  - Xingjian Wei
+  - Wei Li
+  - Wenjian Zhang
+  - Bo Zhang
+  - Pinlong Cai
+  - Licheng Wen
+  - Xiangchao Yan
+  - Min Dou
+  - Lewei Lu
+  - Xizhou Zhu
+  - Tong Lu
+  - Dahua Lin
+  - Yu Qiao
+  - Jifeng Dai
+  - Wenhai Wang
+  year: 2024
+  venue: Science China Information Sciences
+  doi: 10.1007/s11432-024-4231-5
+  arxiv: '2404.16821'
+method: InternVL 1.5
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/OpenGVLab/InternVL
+weights: https://huggingface.co/OpenGVLab/InternVL-Chat-V1-5
+tysirai_model: null
+results:
+- dataset: MMMU
+  method: InternVL 1.5
+  protocol_stated: Validation set. Column "MMMU val" of Table 2. Evaluation was mainly supported by VLMEvalKit; same response formatting prompts as LLaVA 1.5; dynamic resolution with 1 to 40 tiles of 448x448 (MMMU tested up to 18 tiles in the tile study).
+  protocol_id: null
+  metric: accuracy
+  value: 45.2
+  source: Table 2
+  checked: false
+  notes: Row InternVL 1.5 (ours), 26B. The abstract also gives 45.2%.
+notes: 'Read arXiv v2. Model of the paper: InternVL 1.5 (26B). Table 2 also lists InternVL 1.2 (ours), 40B, with MMMU val 51.6; it is the predecessor model and is not recorded. The text says InternVL 1.5 shows a slight decline from InternVL 1.2 on MMMU. Figure 6 reports MMMU val of InternVL 1.5 for different numbers of tiles (45.2 shown at 6 tiles); not recorded. The abstract table compares with Grok-1.5V, GPT-4V, Claude-3 Opus and Gemini Pro 1.5 (not recorded).'

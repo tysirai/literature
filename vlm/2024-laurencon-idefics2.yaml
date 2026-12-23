@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: What matters when building vision-language models?
+  authors:
+  - Hugo Laurençon
+  - Léo Tronchon
+  - Matthieu Cord
+  - Victor Sanh
+  year: 2024
+  venue: NeurIPS
+  doi: 10.52202/079017-2789
+  arxiv: '2405.02246'
+method: Idefics2
+taxonomy:
+  task: visual-question-answering
+code: null
+weights: https://huggingface.co/collections/HuggingFaceM4/idefics2-661d1971b7c50831dd3ce0fe
+tysirai_model: null
+results:
+- dataset: MMMU
+  method: Idefics2 (64 tokens per image)
+  protocol_stated: Validation set. Zero-shot, greedy decoding, batch size 1; multiple-choice prompt with the choices listed and "Answer with the letter."; Idefics2 with 64 tokens per image (same weights, only the image splitting differs at inference).
+  protocol_id: null
+  metric: accuracy
+  value: 43.5
+  source: Table 9
+  checked: false
+- dataset: MMMU
+  method: Idefics2 (64 tokens per image)
+  protocol_stated: Test set. Zero-shot, greedy decoding, batch size 1; multiple-choice prompt with the choices listed and "Answer with the letter."; Idefics2 with 64 tokens per image (same weights, only the image splitting differs at inference).
+  protocol_id: null
+  metric: accuracy
+  value: 37.9
+  source: Table 9
+  checked: false
+- dataset: MMMU
+  method: Idefics2 (320 tokens per image)
+  protocol_stated: Validation set. Zero-shot, greedy decoding, batch size 1; multiple-choice prompt with the choices listed and "Answer with the letter."; Idefics2 with 320 tokens per image (same weights, only the image splitting differs at inference).
+  protocol_id: null
+  metric: accuracy
+  value: 43.0
+  source: Table 9
+  checked: false
+- dataset: MMMU
+  method: Idefics2 (320 tokens per image)
+  protocol_stated: Test set. Zero-shot, greedy decoding, batch size 1; multiple-choice prompt with the choices listed and "Answer with the letter."; Idefics2 with 320 tokens per image (same weights, only the image splitting differs at inference).
+  protocol_id: null
+  metric: accuracy
+  value: 37.7
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v1. Model of the paper: Idefics2 (8B), the instruction-tuned model; the table writes "Idefics2, 8B" with 64 or 320 tokens per image, so the token count was added to the method name here. The same values are in Table 15 (appendix). Table 9 gives MMMU as "val/test". The base and chatty checkpoints have no MMMU value. The scores of the compared models are not recorded. The weights link is the collection printed in the paper.'
