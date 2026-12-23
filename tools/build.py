@@ -22,6 +22,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOT_TOPICS = {"schema", "tools", "build"}
 TOLERANCE = 0.05  # mae: relative to the reported value
 TOLERANCE_POINTS = 1.0  # cs@N and accuracy: percentage points (5 % of 90 would be 4.5 points)
+# The accuracy over age groups: papers call it accuracy, the metric cards and the boards name the computation.
+CARD_OF = {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}
+PAPER_NAME = {card: metric for metric, card in CARD_OF.items()}
 
 
 def close(metric, ours, reported):
@@ -58,7 +61,8 @@ def load_board(base):
             card = entry["card"].split("/")[-1].split("@")[0]
             for metric, value in row["datasets"].get(entry["name"], {}).items():
                 if isinstance(value, (int, float)) and not isinstance(value, bool):
-                    cells.setdefault((card, metric, entry["protocol"]), []).append(value)
+                    # under the name of the paper files, so that a reported value finds it
+                    cells.setdefault((card, PAPER_NAME.get(metric, metric), entry["protocol"]), []).append(value)
         for (card, metric, protocol), values in cells.items():
             # a protocol with several test sets of one card (the 5 splits of UTKFace) gives their mean
             ours.setdefault((row["model"], card, metric), {})[protocol] = to_paper_unit(metric, statistics.fmean(values))
