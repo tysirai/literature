@@ -27,10 +27,16 @@ jobs:
           repository: tysirai/catalog
           path: _catalog
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: tysirai/tysirai
+          path: _tysirai
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v6
       # the same checks as CI, so a direct run cannot publish files that CI would refuse
       - run: uvx pre-commit run --all-files
       - run: uv run --no-project --with pyyaml==6.0.5 python tools/check_catalog.py _catalog
+      - run: uv run --no-project --with pyyaml==6.0.5 python tools/check_metrics.py _tysirai
       - run: uv run --no-project --with pyyaml==6.0.5 python tools/test_build.py
       - run: uv run --no-project --with pyyaml==6.0.5 python tools/build.py --out build
       - uses: actions/upload-pages-artifact@v3

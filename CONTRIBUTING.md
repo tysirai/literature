@@ -33,7 +33,7 @@ A paper that proposes a method and also compares it with values cited from other
       | `accuracy_one_off` | the same, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 
-      A cumulative score is recorded only when the paper gives it as a number, not when it is only a curve. A paper that writes 0.83 is recorded as 83. A new metric is added to this table and to the schema in the same pull request.
+      A cumulative score is recorded only when the paper gives it as a number, not when it is only a curve. A paper that writes 0.83 is recorded as 83. A new metric is added to this table and to the schema in the same pull request, and it needs a [metric card](https://github.com/tysirai/tysirai/blob/main/docs/reference/metrics.md) in TysirAI: `tools/check_metrics.py` refuses a name without one. `accuracy` and `accuracy_one_off` are the cards `class_accuracy` and `one_off`.
    5. `source`: the table or the page of the value.
    6. `checked`: `true` only if you compared the value with the paper yourself.
 4. Leave `tysirai_model` as `null` unless the model is published under [huggingface.co/tysirai](https://huggingface.co/tysirai).
@@ -47,6 +47,8 @@ uvx pre-commit run --all-files
 git clone --depth 1 https://github.com/tysirai/catalog _catalog    # the first time
 git -C _catalog pull           # the next times, to check against the current catalog
 uv run --no-project --with pyyaml python tools/check_catalog.py _catalog
+git clone --depth 1 https://github.com/tysirai/tysirai _tysirai    # the first time, for the metric cards
+uv run --no-project --with pyyaml python tools/check_metrics.py _tysirai
 ```
 
 ## What is not accepted
