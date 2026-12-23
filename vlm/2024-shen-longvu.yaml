@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LongVU: Spatiotemporal Adaptive Compression for Long Video-Language Understanding'
+  authors:
+  - Xiaoqian Shen
+  - Yunyang Xiong
+  - Changsheng Zhao
+  - Lemeng Wu
+  - Jun Chen
+  - Chenchen Zhu
+  - Zechun Liu
+  - Fanyi Xiao
+  - Balakrishnan Varadarajan
+  - Florian Bordes
+  - Zhuang Liu
+  - Hu Xu
+  - Hyunwoo J. Kim
+  - Bilge Soran
+  - Raghuraman Krishnamoorthi
+  - Mohamed Elhoseiny
+  - Vikas Chandra
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2410.17434'
+method: LongVU
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/Vision-CAIR/LongVU
+weights: null
+tysirai_model: null
+results:
+- dataset: Video-MME
+  method: LongVU-7B
+  protocol_stated: Subtitles not stated. Column VideoMME Overall; model sampled at 1 fps, context length 8k tokens, greedy decoding (num_beams=1) . Language model Qwen2-7B.
+  protocol_id: null
+  metric: accuracy
+  value: 60.6
+  source: Table 1
+  checked: false
+  notes: The same model has 60.9 in Table 7 (Short 64.7, Medium 58.2, Long 59.5, Overall 60.9) and in Table 5; the paper does not explain the difference.
+- dataset: Video-MME
+  method: LongVU-7B
+  protocol_stated: Subtitles not stated. Column Overall of the per-duration table; model sampled at 1 fps; greedy decoding (num_beams=1). Language model Qwen2-7B.
+  protocol_id: null
+  metric: accuracy
+  value: 60.9
+  source: Table 7
+  checked: false
+  notes: Table 1 gives 60.6 for the same model.
+- dataset: Video-MME
+  method: LongVU-3B
+  protocol_stated: Subtitles not stated. Column VideoMME Overall; language model Llama3.2-3B; frame rate and context length for this model not stated; greedy decoding (num_beams=1).
+  protocol_id: null
+  metric: accuracy
+  value: 51.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Models: LongVU with Qwen2-7B (7B) and with Llama3.2-3B (3B). The paper does not say whether subtitles are used. The long-video subset is also given (59.5 for 7B in Table 1, 47.2 for 3B in Table 2) and the short, medium and long values of the 7B model in Table 7, not recorded. The ablation Tables 3, 5 and 8 give Overall values of 57.56 to 61.25 for variants of the 7B setup, not recorded. Inconsistency: the 7B model has 60.6 in Table 1 and 60.9 in Tables 5 and 7; Table 3 gives 60.56 for the default configuration.'

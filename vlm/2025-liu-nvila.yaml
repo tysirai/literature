@@ -113,4 +113,29 @@ results:
   source: Table 9
   checked: false
   notes: Method as printed in Table 9, row "NVILA-Lite 15B".
-notes: 'Read arXiv v3. Models of the paper: NVILA and NVILA-Lite at 8B and 15B (the text says two variants are released). Table 9 gives MMMU under three sub-columns: val, test and pro (MMMU-Pro, not recorded). The text says MMMU is evaluated "with zero-shot CoT". MMMU (val) also appears in ablation tables (dataset pruning, FP8 training, quantization); not recorded. The scores of the compared models are not recorded. Links to code and models are printed as hyperlinks without a visible URL in the text.'
+- dataset: Video-MME
+  method: NVILA 8B
+  protocol_stated: Without subtitles. 256 frames (#F column), 8B. Column Video-MME w/o sub. of Table 10; the table does not say that it is the overall accuracy. Evaluation toolkit not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 64.2
+  source: Table 10
+  checked: false
+- dataset: Video-MME
+  method: NVILA 8B
+  protocol_stated: With subtitles. 256 frames (#F column), 8B. Column Video-MME w/ sub. of Table 10; the table does not say that it is the overall accuracy. Evaluation toolkit not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.0
+  source: Table 10
+  checked: false
+- dataset: Video-MME
+  method: NVILA 8B
+  protocol_stated: Without subtitles. 256 frames, temporal pooling 8x, 8192 tokens per video ("Scale + Compress" row). Overall column of Video-MME (w/o sub.) in Table 2, a design study of the temporal scale-then-compress step.
+  protocol_id: null
+  metric: accuracy
+  value: 64.0
+  source: Table 2
+  checked: false
+  notes: Table 10 gives 64.2 for NVILA 8B with 256 frames without subtitles; the paper does not explain the difference.
+notes: 'Read arXiv v3. Models of the paper: NVILA and NVILA-Lite at 8B and 15B (the text says two variants are released). Table 9 gives MMMU under three sub-columns: val, test and pro (MMMU-Pro, not recorded). The text says MMMU is evaluated "with zero-shot CoT". MMMU (val) also appears in ablation tables (dataset pruning, FP8 training, quantization); not recorded. The scores of the compared models are not recorded. Links to code and models are printed as hyperlinks without a visible URL in the text. Video-MME: Table 10 reports Video-MME for NVILA 8B with and without subtitles (256 frames). Table 2 gives the Overall value of the 256-frame model without subtitles (64.0, differs from Table 10). Not recorded: the 8 and 32 frame rows of Table 2 (design variants; the 32-frame values per duration and overall 61.0 and 60.1), the quantization table (Table 7: 63.9, 62.0, 62.1, subtitle setting not stated) and the FP8 table (Table 5: 8 frames with subtitles, 52.9 to 53.1), which are ablations. Values per duration are not recorded. Rows of other models are not recorded.'

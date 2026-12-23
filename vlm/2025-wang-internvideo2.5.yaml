@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'InternVideo2.5: Empowering Video MLLMs with Long and Rich Context Modeling'
+  authors:
+  - Yi Wang
+  - Xinhao Li
+  - Ziang Yan
+  - Yinan He
+  - Jiashuo Yu
+  - Xiangyu Zeng
+  - Chenting Wang
+  - Changlian Ma
+  - Haian Huang
+  - Jianfei Gao
+  - Min Dou
+  - Kai Chen
+  - Wenhai Wang
+  - Yu Qiao
+  - Yali Wang
+  - Limin Wang
+  year: 2025
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2501.12386'
+method: InternVideo2.5
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/OpenGVLab/InternVideo/tree/main/InternVideo2.5
+weights: null
+tysirai_model: null
+results:
+- dataset: Video-MME
+  method: InternVideo2.5
+  protocol_stated: Without subtitles. Column VideoMME of Table 2 (average duration 1010 s), 7B, 16 tokens per frame (#Tokens column). The table does not label the subtitle setting; Section 4.1 refers to "VideoMME (wo sub) (+0.9)" for the gain over InternVL2.5 (64.2 to 65.1). The number of frames at evaluation and the evaluation toolkit are not stated (Section 3.5 describes dynamic video sampling of 64 to 512 frames). The paper does not say that it is the overall accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 65.1
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Model: InternVideo2.5 (InternVL2.5+LRC, 7B). The Table 2 row is garbled in the text layers and was read on the page image: the Video-MME value is 65.1 (+0.9 over InternVL2.5, 64.2). Table 5 repeats 65.1 for the final model (HiCo and TPO) in an ablation; Tables 4 and 5 give values for InternVL2.5-HiCo variants (66.4, 64.9) that are not recorded. The subtitle setting is stated only in the text of Section 4.1 ("wo sub"). Rows of other models are not recorded.'

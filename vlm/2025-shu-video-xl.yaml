@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Video-XL: Extra-Long Vision Language Model for Hour-Scale Video Understanding'
+  authors:
+  - Yan Shu
+  - Zheng Liu
+  - Peitian Zhang
+  - Minghao Qin
+  - Junjie Zhou
+  - Zhengyang Liang
+  - Tiejun Huang
+  - Bo Zhao
+  year: 2025
+  venue: CVPR
+  doi: 10.1109/cvpr52734.2025.02436
+  arxiv: '2409.14485'
+method: Video-XL
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/VectorSpaceLab/Video-XL
+weights: null
+tysirai_model: null
+results:
+- dataset: Video-MME
+  method: Video-XL
+  protocol_stated: 'Without subtitles. 128 frames (Table 7: "Video-MME 128 frms"). Value of the column VideoMME "W/o sub" of Table 1; the table does not label it as overall, the text calls it the accuracy for the without-subtitle setting. 7B. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 55.5
+  source: Table 1
+  checked: false
+- dataset: Video-MME
+  method: Video-XL
+  protocol_stated: 'With subtitles. 128 frames (Table 7: "Video-MME 128 frms"). Value of the column VideoMME "W sub" of Table 1; the table does not label it as overall, the text calls it the accuracy for the with-subtitle setting. 7B. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 61.0
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v4. Model: Video-XL (7B). The ablation and scaling tables (Tables 2 to 5 of the main text, Tables 3 to 5 of the appendix) report Video-MME values of Video-XL variants (for example 41.6 and 61.8 with 20k VICO samples) without the subtitle setting; they are not recorded. The input is 128 frames for Video-MME according to the settings table of the appendix. Rows of other models are not recorded.'

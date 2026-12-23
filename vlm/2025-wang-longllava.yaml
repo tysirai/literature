@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LongLLaVA: Scaling Multi-modal LLMs to 1000 Images Efficiently via a Hybrid Architecture'
+  authors:
+  - Xidong Wang
+  - Dingjie Song
+  - Shunian Chen
+  - Junyin Chen
+  - Zhenyang Cai
+  - Chen Zhang
+  - Lichao Sun
+  - Benyou Wang
+  year: 2025
+  venue: Findings of EMNLP
+  doi: 10.18653/v1/2025.findings-emnlp.1168
+  arxiv: '2409.02889'
+method: LongLLaVA
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/FreedomIntelligence/LongLLaVA
+weights: null
+tysirai_model: null
+results:
+- dataset: Video-MME
+  method: LongLLaVA-9B
+  protocol_stated: Without subtitles. Column "Video-MME w/o subs, Avg." (average over short, medium and long videos). Appendix D describes the benchmark protocol as typically 128 frames uniformly sampled per video without subtitles; the paper does not state the frame count used for this table. Evaluated with Int8 quantization unless noted.
+  protocol_id: null
+  metric: accuracy
+  value: 50.9
+  source: Table 3
+  checked: false
+- dataset: Video-MME
+  method: LongLLaVA-A13B
+  protocol_stated: Without subtitles. Column "Video-MME w/o subs, Avg." (average over short, medium and long videos). Appendix D describes the benchmark protocol as typically 128 frames uniformly sampled per video without subtitles; the paper does not state the frame count used for this table. Evaluated with Int8 quantization unless noted.
+  protocol_id: null
+  metric: accuracy
+  value: 53.8
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. Models: LongLLaVA-9B and LongLLaVA-A13B (hybrid Mamba-Transformer). Video-MME is reported only without subtitles, in Table 3, as short, medium, long and average; only the average is recorded. Figure 5 plots Video-MME accuracy against the number of frames (up to 256) for LongLLaVA; the values are only in the figure and are not recorded. The paper states in the text that "LongLLaVA" refers to the A13B model.'

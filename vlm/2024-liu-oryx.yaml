@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Oryx MLLM: On-Demand Spatial-Temporal Understanding at Arbitrary Resolution'
+  authors:
+  - Zuyan Liu
+  - Yuhao Dong
+  - Ziwei Liu
+  - Winston Hu
+  - Jiwen Lu
+  - Yongming Rao
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2409.12961'
+method: Oryx
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/Oryx-mllm/Oryx
+weights: null
+tysirai_model: null
+results:
+- dataset: Video-MME
+  method: Oryx-7B
+  protocol_stated: 'Subtitles not stated. First value of the pair; Table 1 does not label the pair, the text states that the second value is with subtitles. Overall accuracy over all videos (Table 1, VideoMME column, printed as two values separated by a slash). Frames: the training details state 1 frame per second with at most 64 frames; the evaluation setting is not stated. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 58.3
+  source: Table 1
+  checked: false
+- dataset: Video-MME
+  method: Oryx-7B
+  protocol_stated: 'With subtitles. Second value of the pair; the text states that the Oryx-1.5 values 64.2 and 74.9 are with subtitles. Overall accuracy over all videos (Table 1, VideoMME column, printed as two values separated by a slash). Frames: the training details state 1 frame per second with at most 64 frames; the evaluation setting is not stated. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 62.6
+  source: Table 1
+  checked: false
+- dataset: Video-MME
+  method: Oryx-34B
+  protocol_stated: 'Subtitles not stated. First value of the pair; Table 1 does not label the pair, the text states that the second value is with subtitles. Overall accuracy over all videos (Table 1, VideoMME column, printed as two values separated by a slash). Frames: the training details state 1 frame per second with at most 64 frames; the evaluation setting is not stated. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 63.2
+  source: Table 1
+  checked: false
+- dataset: Video-MME
+  method: Oryx-34B
+  protocol_stated: 'With subtitles. Second value of the pair; the text states that the Oryx-1.5 values 64.2 and 74.9 are with subtitles. Overall accuracy over all videos (Table 1, VideoMME column, printed as two values separated by a slash). Frames: the training details state 1 frame per second with at most 64 frames; the evaluation setting is not stated. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 67.4
+  source: Table 1
+  checked: false
+- dataset: Video-MME
+  method: Oryx-1.5-7B
+  protocol_stated: 'Subtitles not stated. First value of the pair; Table 1 does not label the pair, the text states that the second value is with subtitles. Overall accuracy over all videos (Table 1, VideoMME column, printed as two values separated by a slash). Frames: the training details state 1 frame per second with at most 64 frames; the evaluation setting is not stated. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 58.8
+  source: Table 1
+  checked: false
+- dataset: Video-MME
+  method: Oryx-1.5-7B
+  protocol_stated: 'With subtitles. Second value of the pair; the text states that the Oryx-1.5 values 64.2 and 74.9 are with subtitles. Overall accuracy over all videos (Table 1, VideoMME column, printed as two values separated by a slash). Frames: the training details state 1 frame per second with at most 64 frames; the evaluation setting is not stated. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 64.2
+  source: Table 1
+  checked: false
+- dataset: Video-MME
+  method: Oryx-1.5-32B
+  protocol_stated: 'Subtitles not stated. First value of the pair; Table 1 does not label the pair, the text states that the second value is with subtitles. Overall accuracy over all videos (Table 1, VideoMME column, printed as two values separated by a slash). Frames: the training details state 1 frame per second with at most 64 frames; the evaluation setting is not stated. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 67.3
+  source: Table 1
+  checked: false
+- dataset: Video-MME
+  method: Oryx-1.5-32B
+  protocol_stated: 'With subtitles. Second value of the pair; the text states that the Oryx-1.5 values 64.2 and 74.9 are with subtitles. Overall accuracy over all videos (Table 1, VideoMME column, printed as two values separated by a slash). Frames: the training details state 1 frame per second with at most 64 frames; the evaluation setting is not stated. Evaluation toolkit not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v4. Models: Oryx 7B, Oryx 34B, Oryx-1.5 7B and Oryx-1.5 32B. Table 1 prints Video-MME as one column with two values per model separated by a slash and no label. The text names the second value as with subtitles (''with subtitles, the Oryx-1.5 models achieve mean accuracies of 64.2 and 74.9''), so the first value is probably without subtitles, but the paper does not say so; it is recorded as subtitles not stated. Table 2 gives the Video-MME long-video subset (without and with subtitles), Tables 5, 7, 8 and 9 give ablations; none of these is recorded. The training details state that videos are sampled at 1 frame per second with at most 64 frames; the paper does not say whether the same setting is used at evaluation.'
