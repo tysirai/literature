@@ -68,7 +68,7 @@ Source and contributions: <a href="https://github.com/tysirai/literature">github
 "use strict";
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, attrs) => { const e = document.createElement(tag); if (text != null) e.textContent = text; Object.assign(e, attrs || {}); return e; };
-const percent = (metric) => metric.startsWith("cs@") || metric.startsWith("accuracy");
+const percent = (metric) => ["cs@", "accuracy", "f1"].some((p) => metric.startsWith(p));  // same list as PERCENT in build.py
 const STATUS = {
   reproduced: "reproduced (same protocol)", differs: "differs (same protocol)", not_comparable: "tested, protocol differs or is unknown",
   not_on_board: "our model, dataset not on the board", no_board: "our model, no board read", not_covered: "not covered",
