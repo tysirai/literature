@@ -1,6 +1,6 @@
 # Vision-language models
 
-Papers on vision-language models and the results they report on fixed benchmarks: 71 works (66 method papers, 5 dataset papers) and 905 values, 201 on MMMU, 153 on POPE, 203 on Video-MME and 348 on MMBench. A paper that releases several models gives one value per model, named in `method` of the result. The built table is at [tysirai.com/literature](https://tysirai.com/literature/). The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
+Papers on vision-language models and the results they report on fixed benchmarks: 71 works (66 method papers, 5 dataset papers) and 906 values, 201 on MMMU, 153 on POPE, 203 on Video-MME and 349 on MMBench. A paper that releases several models gives one value per model, named in `method` of the result. The built table is at [tysirai.com/literature](https://tysirai.com/literature/). The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
 
 1. MMMU (Massive Multi-discipline Multimodal Understanding). The metric is the overall accuracy (`accuracy`, in percent) on the validation set or on the test set; the split is the first words of `protocol_stated` (`Validation set.`, `Test set.` or `Split not stated.`). The scores per discipline and MMMU-Pro are not recorded.
 2. POPE (Polling-based Object Probing Evaluation), yes/no questions on objects in MSCOCO images. The metrics are the accuracy (`accuracy`) and the F1 score (`f1`), both in percent; the setting is the first words of `protocol_stated` (`Random.`, `Popular.`, `Adversarial.`, `Average of the three settings.` or `Setting not stated.`). Precision, recall, the yes ratio and the A-OKVQA and GQA variants are not recorded. A paper on a decoding or correction method gives one value per base model, with `method` written as `method (base model)`.
@@ -32,7 +32,7 @@ Every value was read from the arXiv version named in the notes of its file, and 
 | [`2024-dong-internlm-xcomposer2`](2024-dong-internlm-xcomposer2.yaml) | method | Dong et al. | 2024 | InternLM-XComposer2 | 2 | 0 | 0 | 0 | 2 |
 | [`2024-fei-video-ccam`](2024-fei-video-ccam.yaml) | method | Fei et al. | 2024 | Video-CCAM | 6 | 0 | 0 | 6 | 0 |
 | [`2024-he-bunny`](2024-he-bunny.yaml) | method | He et al. | 2024 | Bunny | 6 | 0 | 2 | 0 | 4 |
-| [`2024-hong-cogvlm2`](2024-hong-cogvlm2.yaml) | method | Hong et al. | 2024 | CogVLM2 | 5 | 3 | 0 | 0 | 2 |
+| [`2024-hong-cogvlm2`](2024-hong-cogvlm2.yaml) | method | Hong et al. | 2024 | CogVLM2 | 6 | 3 | 0 | 0 | 3 |
 | [`2024-huang-opera`](2024-huang-opera.yaml) | method | Huang et al. | 2024 | OPERA | 5 | 0 | 4 | 0 | 1 |
 | [`2024-laurencon-idefics2`](2024-laurencon-idefics2.yaml) | method | Laurençon et al. | 2024 | Idefics2 | 6 | 4 | 0 | 0 | 2 |
 | [`2024-leng-vcd`](2024-leng-vcd.yaml) | method | Leng et al. | 2024 | Visual Contrastive Decoding (VCD) | 30 | 0 | 30 | 0 | 0 |

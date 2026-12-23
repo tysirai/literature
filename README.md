@@ -20,7 +20,7 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 | Topic | Papers |
 |---|---|
 | [`age/`](age/) | Age estimation from face images: 122 works (98 method papers, 13 comparative studies, 3 dataset papers, 6 reviews, 2 theses), 1081 values, none checked by a person yet. |
-| [`vlm/`](vlm/) | Vision-language models on the MMMU, POPE, Video-MME and MMBench benchmarks: 71 works (66 method papers, 5 dataset papers), 905 values (201 of the overall accuracy on MMMU, 153 of the accuracy or the F1 score on POPE, 203 of the overall accuracy on Video-MME, 348 of the overall score on MMBench), none checked by a person yet. |
+| [`vlm/`](vlm/) | Vision-language models on the MMMU, POPE, Video-MME and MMBench benchmarks: 71 works (66 method papers, 5 dataset papers), 906 values (201 of the overall accuracy on MMMU, 153 of the accuracy or the F1 score on POPE, 203 of the overall accuracy on Video-MME, 349 of the overall score on MMBench), none checked by a person yet. |
 
 Other topics are added one at a time.
 
