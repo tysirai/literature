@@ -6,57 +6,22 @@
 <title>TysirAI literature tables</title>
 <meta name="description" content="The results that papers report, per task, with the stated protocol and the source of each value.">
 <link rel="icon" type="image/svg+xml" href="https://tysirai.com/logo.svg">
+<link rel="stylesheet" href="https://tysirai.com/assets/tysirai.css">
 <style>
-  /* the colors, the font and the header are those of tysirai.com */
-  :root {
-    --bg: #ffffff; --fg: #16181d; --muted: #5b6270; --line: #e3e6ec;
-    --card: #f6f7fa; --accent: #2b59c3; --accent-fg: #ffffff; --warn: #8a4b00;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1115; --fg: #e8eaee; --muted: #9aa2b1; --line: #262a33;
-      --card: #161920; --accent: #7aa2ff; --accent-fg: #0f1115; --warn: #f0b860;
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-  header { border-bottom: 1px solid var(--line); }
-  nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 22px; min-height: 64px; padding: 8px 0; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
-  .brand span { color: var(--accent); }
-  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; }
-  nav ul a { color: var(--muted); text-decoration: none; }
-  nav ul a:hover, nav ul a[aria-current] { color: var(--fg); }
+  /* only the rules of this page; the colors, the header and the shared pieces are in tysirai.css */
+  :root { --width: 1240px; }
+  body { font-size: 15px; line-height: 1.5; }
   h1 { font-size: 26px; letter-spacing: -0.01em; margin: 28px 0 6px; }
   h2 { font-size: 20px; margin: 40px 0 6px; }
-  .sub, .small { color: var(--muted); }
-  .small { font-size: 13px; }
+  .sub { margin: 0 0 14px; }
   form { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 18px 0 10px; align-items: end; }
-  label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
-  select, input, button { font: inherit; color: var(--fg); }
-  select, input[type=search] { padding: 5px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; max-width: 100%; }
-  .btn { padding: 5px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
-  .note { border-left: 3px solid var(--accent); padding: 2px 12px; margin: 10px 0; }
-  .warn { border-color: var(--warn); color: var(--warn); }
-  .scroll { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  caption { text-align: left; padding: 6px 0; font-weight: 600; }
-  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
-  th { white-space: nowrap; }
+  form .btn { padding: 5px 12px; font-weight: 400; background: var(--card); }
   th button { font-weight: 600; background: none; border: 0; cursor: pointer; padding: 0; }
   th[aria-sort=ascending] button::after { content: " \2191"; }
   th[aria-sort=descending] button::after { content: " \2193"; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   td.protocol { max-width: 30rem; color: var(--muted); font-size: 13px; }
   td button.link { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; text-align: left; }
   tr[aria-selected=true] td { background: var(--card); }
-  .tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-size: 12px; white-space: nowrap; color: var(--muted); }
-  .tag.ours { border-color: var(--accent); color: var(--accent); }
-  details { border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; background: var(--card); }
-  details > summary { cursor: pointer; padding: 8px 14px; font-weight: 600; }
-  details > :not(summary) { margin: 0 14px 12px; }
   details .count { font-weight: 400; color: var(--muted); }
   dl { margin: 0 14px 12px; }
   dt { margin-top: 10px; font-weight: 600; }
@@ -71,8 +36,7 @@
   svg g:hover .dot, svg g:focus .dot { opacity: 1; stroke: var(--fg); }
   svg g:focus { outline: none; }
   #tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; max-width: 320px; box-shadow: 0 2px 10px #0003; }
-  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
-  footer a { color: var(--muted); }
+  footer { margin-top: 48px; }
 </style>
 </head>
 <body>
@@ -89,7 +53,7 @@
 <main class="wrap">
 <h1>Literature tables</h1>
 <p class="sub">The results that papers report, per task. This is not a leaderboard: the values are copied from the papers, which use different protocols,
-so two values are comparable only when their stated protocols agree. A value marked <span class="tag ours">ours</span> is the one of the
+so two values are comparable only when their stated protocols agree. A value marked <span class="tag accent">ours</span> is the one of the
 <a href="https://huggingface.co/tysirai">TysirAI leaderboard</a> for the model of the paper.</p>
 
 <form id="filters" onsubmit="return false">
@@ -101,7 +65,7 @@ so two values are comparable only when their stated protocols agree. A value mar
   <button id="csv" class="btn" type="button">Download CSV</button>
 </form>
 
-<p id="coverage" class="note" aria-live="polite"></p>
+<p id="coverage" class="callout" aria-live="polite"></p>
 
 <details id="datasets-box" open>
   <summary>Datasets of this task <span id="datasets-count" class="count"></span></summary>
@@ -120,7 +84,7 @@ so two values are comparable only when their stated protocols agree. A value mar
   <div id="tip" hidden></div>
 </figure>
 
-<p id="warning" class="note warn" hidden>Sorted by value across protocols: values under different protocols are not comparable.</p>
+<p id="warning" class="callout warn" hidden>Sorted by value across protocols: values under different protocols are not comparable.</p>
 
 <div class="scroll">
 <table>
@@ -327,7 +291,7 @@ function draw() {
     const notes = el("td", r.source);
     if (r.notes) notes.append(el("div", r.notes, { className: "small" }));
     const marks = el("td");
-    if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r.metric)}`, { className: "tag ours", title: `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
+    if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r.metric)}`, { className: "tag accent", title: `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
     else if (r.status !== "not_covered") marks.append(el("span", STATUS[r.status] || r.status, { className: "tag" }));
     if (r.checked) marks.append(" ", el("span", "checked", { className: "tag", title: "A person compared this value with the paper" }));
     tr.append(el("td", r.method), paperCell(p), ...(all ? [el("td", r.dataset)] : []), el("td", r.metric.replace("_", " ")),
