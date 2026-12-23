@@ -36,7 +36,7 @@ assert cards, f"no metric card found in {framework}"
 
 def card_of(metric):
     name = CARD_OF.get(metric, metric)
-    found = [c for c in cards if c["name"] == name or ("pattern" in c and re.fullmatch(c["pattern"], name))]
+    found = [c for c in cards if c["name"] == name or (c.get("pattern") and re.fullmatch(c["pattern"], name))]
     return found[0] if len(found) == 1 else None
 
 
@@ -44,13 +44,14 @@ papers = [
     p
     for p in sorted(root.rglob("*.yaml"))
     if p != root / "datasets.yaml"
-    and framework not in p.parents
+    and not (root in framework.parents and framework in p.parents)  # a checkout inside this repository
     and not any(part.startswith((".", "_")) for part in p.relative_to(root).parts)
 ]
 used = {}
 for path in papers:
     for result in load(path)["results"]:
         used.setdefault(result["metric"], path)
+assert used, "no metric found in the paper files"
 errors = []
 for metric, path in sorted(used.items()):
     card = card_of(metric)
