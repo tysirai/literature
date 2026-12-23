@@ -42,7 +42,7 @@ def card_of(topic, metric):
 papers = [
     p
     for p in sorted(root.rglob("*.yaml"))
-    if p not in (root / "datasets.yaml", root / "tasks.yaml", root / "modalities.yaml")
+    if p != root / "datasets.yaml"
     and not (root in framework.parents and framework in p.parents)  # a checkout inside this repository
     and not any(part.startswith((".", "_")) for part in p.relative_to(root).parts)
 ]

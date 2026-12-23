@@ -8,14 +8,16 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 
 | Path | Content |
 |---|---|
-| `<task>/` | One folder per task, with the name of the task in `tasks.yaml`. One file per paper, `<year>-<first-author>-<method>.yaml`. Every other YAML file below the root is also read as a paper file, except `tasks.yaml`, `modalities.yaml` and `datasets.yaml`. |
+| `<task>/` | One folder per task, with the name of the task in [`tasks.yaml`](https://github.com/tysirai/catalog/blob/main/tasks.yaml) of tysirai/catalog. One file per paper, `<year>-<first-author>-<method>.yaml`. Every other YAML file below the root is also read as a paper file, except `datasets.yaml`. |
 | [`template.yaml`](template.yaml) | A paper file to copy |
 | [`schema/paper.schema.json`](schema/paper.schema.json) | The schema of a paper file (`literature/1`) |
-| [`tasks.yaml`](tasks.yaml) | The tasks, listed before they have papers: 47 of the face domain, and the first of the text, speech, medical and multimodal domains. Each has its input modalities, a definition and the names of the tasks it is easily confused with (`excludes`). A folder has the name of its task. As in the cards of TysirAI, `name` is the identifier and `title` is the title for a reader. |
-| [`modalities.yaml`](modalities.yaml) | The modalities that a task can name as its input (image, video, audio, point cloud and others), each with the named axes of one sample, what must be stated to read it, and a definition. A sub-modality names its `parent` (`face` is a kind of `image`) |
 | [`datasets.yaml`](datasets.yaml) | Names of datasets that have no card in [tysirai/catalog](https://github.com/tysirai/catalog) |
 | [`tools/check_catalog.py`](tools/check_catalog.py) | The check of the dataset and protocol names against the catalog |
 | [`tools/check_metrics.py`](tools/check_metrics.py) | The check of the metric names against the metric cards of TysirAI |
+
+## Tasks and modalities
+
+The tasks and the modalities are lists of [tysirai/catalog](https://github.com/tysirai/catalog), which the framework reads too: [`tasks.yaml`](https://github.com/tysirai/catalog/blob/main/tasks.yaml) gives one name per task, with its input modalities, a definition and the tasks it is easily confused with, and [`modalities.yaml`](https://github.com/tysirai/catalog/blob/main/modalities.yaml) gives the modalities with the named axes of one sample. A task is listed before it has papers. The build reads the two files from a checkout of the catalog and puts them in `index.json`.
 
 ## Topics
 

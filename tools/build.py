@@ -3,14 +3,14 @@
 Each reported value is joined with the TysirAI leaderboard of the topic, when the paper names a
 model of ours (`tysirai_model`) and the board has this model on the same dataset card.
 
-Usage: python tools/build.py [--out build]
+Usage: python tools/build.py [--out build] [--catalog _catalog]
+The tasks and the modalities are read from a checkout of tysirai/catalog (tasks.yaml, modalities.yaml).
 The boards are read from the base URLs of tools/boards.json (board.json and results.jsonl).
 """
 
 import argparse
 import json
 import pathlib
-import re
 import shutil
 import statistics
 import time
@@ -121,38 +121,21 @@ def build_topic(folder, ours):
     return {"schema": "literature-table/1", "topic": folder.name, "tolerance": TOLERANCE, "tolerance_points": TOLERANCE_POINTS, "coverage": coverage, "papers": papers, "results": results}
 
 
-def load_modalities(root):
-    """The modalities of modalities.yaml, in the order of the file."""
-    modalities = yaml.safe_load((root / "modalities.yaml").read_text("utf-8"))["modalities"]
-    ids = [m["name"] for m in modalities]
-    bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
-    axes = {m["name"]: m.get("axes") for m in modalities}
-    bad += [m["name"] for m in modalities if "parent" in m and (m["parent"] == m["name"] or axes.get(m["parent"]) != m.get("axes"))]
-    if bad or not all(m.get("title") and m.get("definition") and isinstance(m.get("axes"), list) for m in modalities):
-        raise SystemExit(f"modalities.yaml: every modality needs a title, a definition, a list of axes, its own name in lowercase with hyphens, and the axes of its parent if it has one {bad}")
-    return modalities
-
-
-def load_tasks(root, modalities):
-    """The tasks of tasks.yaml by name, each with a count of papers that build() fills and with `excludes` on both tasks of a pair."""
-    tasks = yaml.safe_load((root / "tasks.yaml").read_text("utf-8"))["tasks"]
-    ids = [t["name"] for t in tasks]
-    bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
-    if bad or not all(t.get("title") and t.get("domain") and t.get("definition") for t in tasks):
-        raise SystemExit(f"tasks.yaml: every task needs a title, a domain, a definition and its own name in lowercase with hyphens {bad}")
-    bad = [t["name"] for t in tasks if not t.get("input_modality") or set(t["input_modality"]) - {m["name"] for m in modalities}]
-    bad += [f"{t['name']} excludes {e}" for t in tasks for e in t.get("excludes", []) if e not in ids or e == t["name"]]
-    if bad:
-        raise SystemExit(f"tasks.yaml: input_modality takes names of modalities.yaml, and excludes takes names of other listed tasks: {bad}")
+def load_lists(catalog):
+    """The modalities and the tasks of the catalog (modalities.yaml, tasks.yaml), which checks their form. Each task
+    gets a count of papers that build() fills, and `excludes` on both tasks of a pair."""
+    if not (catalog / "tasks.yaml").is_file():
+        raise SystemExit(f"no tasks.yaml in {catalog}: clone https://github.com/tysirai/catalog there, or name a checkout with --catalog")
+    modalities = yaml.safe_load((catalog / "modalities.yaml").read_text("utf-8"))["modalities"]
+    tasks = yaml.safe_load((catalog / "tasks.yaml").read_text("utf-8"))["tasks"]
     pairs = {(t["name"], e) for t in tasks for e in t.get("excludes", [])}
     pairs |= {(b, a) for a, b in pairs}  # written on one task, true for both
-    return {t["name"]: {**t, "excludes": sorted(e for a, e in pairs if a == t["name"]), "papers": 0} for t in tasks}
+    return modalities, {t["name"]: {**t, "excludes": sorted(e for a, e in pairs if a == t["name"]), "papers": 0} for t in tasks}
 
 
-def build(root, out, boards):
+def build(root, out, boards, catalog):
     out.mkdir(parents=True, exist_ok=True)
-    modalities = load_modalities(root)
-    tasks = load_tasks(root, modalities)
+    modalities, tasks = load_lists(catalog)
     topics = []
     for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in NOT_TOPICS and p.name[0] not in "._"):
         ours = load_board(boards[folder.name], folder.name) if folder.name in boards else None
@@ -160,7 +143,7 @@ def build(root, out, boards):
         for paper in table["papers"]:
             # a topic is a task: the folder has the name of the task, and its files name this task
             if folder.name not in tasks or paper["taxonomy"]["task"] != folder.name:
-                raise SystemExit(f"{paper['id']}: the folder and taxonomy.task must be the same name of tasks.yaml")
+                raise SystemExit(f"{paper['id']}: the folder and taxonomy.task must be the same name of tasks.yaml (tysirai/catalog)")
             tasks[folder.name]["papers"] += 1
         table["board"] = boards.get(folder.name)
         (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")
@@ -175,6 +158,7 @@ def build(root, out, boards):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", default="build", type=pathlib.Path)
+    parser.add_argument("--catalog", default=ROOT / "_catalog", type=pathlib.Path, help="a checkout of tysirai/catalog, for the tasks and the modalities")
     args = parser.parse_args()
-    for topic in build(ROOT, args.out, json.loads((ROOT / "tools" / "boards.json").read_text("utf-8"))):
+    for topic in build(ROOT, args.out, json.loads((ROOT / "tools" / "boards.json").read_text("utf-8")), args.catalog):
         print(topic)
