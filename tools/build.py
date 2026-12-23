@@ -126,9 +126,10 @@ def load_modalities(root):
     modalities = yaml.safe_load((root / "modalities.yaml").read_text("utf-8"))["modalities"]
     ids = [m["name"] for m in modalities]
     bad = sorted({i for i in ids if ids.count(i) > 1 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i)})
-    bad += [m["name"] for m in modalities if "parent" in m and (m["parent"] not in ids or m["parent"] == m["name"])]
+    axes = {m["name"]: m.get("axes") for m in modalities}
+    bad += [m["name"] for m in modalities if "parent" in m and (m["parent"] == m["name"] or axes.get(m["parent"]) != m.get("axes"))]
     if bad or not all(m.get("title") and m.get("definition") and isinstance(m.get("axes"), list) for m in modalities):
-        raise SystemExit(f"modalities.yaml: every modality needs a title, a definition, a list of axes, its own name in lowercase with hyphens, and a listed parent if it has one {bad}")
+        raise SystemExit(f"modalities.yaml: every modality needs a title, a definition, a list of axes, its own name in lowercase with hyphens, and the axes of its parent if it has one {bad}")
     return modalities
 
 
