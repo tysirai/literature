@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VILA: On Pre-training for Visual Language Models'
+  authors:
+  - Ji Lin
+  - Hongxu Yin
+  - Wei Ping
+  - Yao Lu
+  - Pavlo Molchanov
+  - Andrew Tao
+  - Huizi Mao
+  - Jan Kautz
+  - Mohammad Shoeybi
+  - Song Han
+  year: 2024
+  venue: CVPR
+  doi: 10.1109/cvpr52733.2024.02520
+  arxiv: '2312.07533'
+method: VILA
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/NVlabs/VILA
+weights: null
+tysirai_model: null
+results:
+- dataset: MMBench
+  method: VILA-7B
+  protocol_stated: 'English, split not stated. Column MMB of Table 5 (MMB: MMBench); no evaluation setup is stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 68.9
+  source: Table 5
+  checked: false
+- dataset: MMBench
+  method: VILA-7B
+  protocol_stated: 'Chinese, split not stated. Column MMBCN of Table 5 (MMBCN: MMBench-Chinese); no evaluation setup is stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 61.7
+  source: Table 5
+  checked: false
+- dataset: MMBench
+  method: VILA-13B
+  protocol_stated: 'English, split not stated. Column MMB of Table 5 (MMB: MMBench); no evaluation setup is stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 70.3
+  source: Table 5
+  checked: false
+- dataset: MMBench
+  method: VILA-13B
+  protocol_stated: 'Chinese, split not stated. Column MMBCN of Table 5 (MMBCN: MMBench-Chinese); no evaluation setup is stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 64.3
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v4. Models: VILA-7B and VILA-13B. Table 5 gives MMB and MMBCN for them; the paper does not state the split. The row VILA-13B with ShareGPT4V added to the SFT blend (MMB 70.8, MMBCN 65.4) and the ablation values in Table 9 (MMB 68.9, equal to the Table 5 value of VILA-7B) are not recorded.'

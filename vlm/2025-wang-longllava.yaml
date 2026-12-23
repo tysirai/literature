@@ -38,4 +38,38 @@ results:
   value: 53.8
   source: Table 3
   checked: false
-notes: 'Read arXiv v3. Models: LongLLaVA-9B and LongLLaVA-A13B (hybrid Mamba-Transformer). Video-MME is reported only without subtitles, in Table 3, as short, medium, long and average; only the average is recorded. Figure 5 plots Video-MME accuracy against the number of frames (up to 256) for LongLLaVA; the values are only in the figure and are not recorded. The paper states in the text that "LongLLaVA" refers to the A13B model.'
+- dataset: MMBench
+  method: LongLLaVA-9B
+  protocol_stated: Variant not stated, split not stated. Column MMB (MMBench) of Table 11 (single-image evaluation); temperature 0.
+  protocol_id: null
+  metric: accuracy
+  value: 65.6
+  source: Table 11
+  checked: false
+- dataset: MMBench
+  method: LongLLaVA-A13B
+  protocol_stated: Variant not stated, split not stated. Column MMB (MMBench) of Table 11 (single-image evaluation); temperature 0.
+  protocol_id: null
+  metric: accuracy
+  value: 63.7
+  source: Table 11
+  checked: false
+- dataset: MMBench
+  method: LongLLaVA-9B*
+  protocol_stated: Variant not stated, split not stated. Column MMB (MMBench) of Table 11 (single-image evaluation); temperature 0.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 11
+  checked: false
+  notes: 'Row marked * in Table 11: uses the Mitigating Token Compression Strategy of Section 5.2.'
+- dataset: MMBench
+  method: LongLLaVA-A13B*
+  protocol_stated: Variant not stated, split not stated. Column MMB (MMBench) of Table 11 (single-image evaluation); temperature 0.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 11
+  checked: false
+  notes: 'Row marked * in Table 11: uses the Mitigating Token Compression Strategy of Section 5.2.'
+notes: 'Read arXiv v3. Models: LongLLaVA-9B and LongLLaVA-A13B (hybrid Mamba-Transformer). Video-MME is reported only without subtitles, in Table 3, as short, medium, long and average; only the average is recorded. Figure 5 plots Video-MME accuracy against the number of frames (up to 256) for LongLLaVA; the values are only in the figure and are not recorded. The paper states in the text that "LongLLaVA" refers to the A13B model. MMBench: MMBench is reported as MMB in Table 11 of the appendix; language, split and evaluation protocol are not stated. Each model has a default row and a row marked * with the token compression mitigation.'

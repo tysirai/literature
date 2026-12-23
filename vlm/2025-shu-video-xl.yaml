@@ -38,4 +38,21 @@ results:
   value: 61.0
   source: Table 1
   checked: false
-notes: 'Read arXiv v4. Model: Video-XL (7B). The ablation and scaling tables (Tables 2 to 5 of the main text, Tables 3 to 5 of the appendix) report Video-MME values of Video-XL variants (for example 41.6 and 61.8 with 20k VICO samples) without the subtitle setting; they are not recorded. The input is 128 frames for Video-MME according to the settings table of the appendix. Rows of other models are not recorded.'
+- dataset: MMBench
+  method: Video-XL
+  protocol_stated: Variant not stated, split not stated. Column MMB of Table 8 (appendix), row Video-XL, mainstream image understanding benchmarks. The paper does not state the language, the split or the compression setting.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 8 (appendix F)
+  checked: false
+- dataset: MMBench
+  method: Video-XL
+  protocol_stated: Variant not stated, split not stated. Column MMB of Table 2 (comparison of compression techniques, all methods in the same setting with 16x compression), row Video-XL.
+  protocol_id: null
+  metric: accuracy
+  value: 70.9
+  source: Table 2; also appendix Table 1 (16x)
+  checked: false
+  notes: Differs from the 75.3 of Table 8; the paper does not explain the difference. The 16x value is the same in appendix Table 1, which compares with VoCo-LLaMA.
+notes: 'Read arXiv v4. Model: Video-XL (7B). The ablation and scaling tables (Tables 2 to 5 of the main text, Tables 3 to 5 of the appendix) report Video-MME values of Video-XL variants (for example 41.6 and 61.8 with 20k VICO samples) without the subtitle setting; they are not recorded. The input is 128 frames for Video-MME according to the settings table of the appendix. Rows of other models are not recorded. MMBench: MMB is reported for Video-XL in Table 8 (75.3) and, under compression, in Table 2 and appendix Table 1 (70.9 to 71.6); the language and the split are not stated. The MMB columns of the ablation tables (dynamic compression, curriculum learning, training methods, LLM backbone, fixed interval sizes) are not recorded. Table 8 also gives values for LLaMA-VID and VoCo-LLaMA, which are not recorded. The rows of appendix Table 1 at other compression ratios (71.4 and 71.6) are not recorded.'
