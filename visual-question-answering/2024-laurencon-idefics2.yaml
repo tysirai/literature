@@ -68,4 +68,20 @@ results:
   source: Table 9; Table 15
   checked: false
   notes: Same value in Table 9 and Table 15. Same weights as the 64-token row, different image splitting.
-notes: 'Read arXiv v1. Model of the paper: Idefics2 (8B), the instruction-tuned model; the table writes "Idefics2, 8B" with 64 or 320 tokens per image, so the token count was added to the method name here. The same values are in Table 15 (appendix). Table 9 gives MMMU as "val/test". The base and chatty checkpoints have no MMMU value. The scores of the compared models are not recorded. The weights link is the collection printed in the paper. MMBench: Tables 9 and 15 give one MMBench test accuracy for the 8B model at 64 and 320 visual tokens per image; the language version is not stated. The chat-optimized checkpoint (Idefics2-chatty) has no MMBench value.'
+- dataset: MathVista
+  protocol_stated: Testmini. Table 9, column MathVista; the table note gives (MathVista, testmini, MMMU score). Zero shot, greedy decoding, batch size 1, 64 tokens per image.
+  protocol_id: null
+  metric: accuracy
+  method: Idefics2 (64 tokens per image)
+  value: 51.6
+  source: Table 9
+  checked: false
+- dataset: MathVista
+  protocol_stated: Testmini. Table 9, column MathVista; the table note gives (MathVista, testmini, MMMU score). Zero shot, greedy decoding, batch size 1, 320 tokens per image.
+  protocol_id: null
+  metric: accuracy
+  method: Idefics2 (320 tokens per image)
+  value: 51.4
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v1. Model of the paper: Idefics2 (8B), the instruction-tuned model; the table writes "Idefics2, 8B" with 64 or 320 tokens per image, so the token count was added to the method name here. The same values are in Table 15 (appendix). Table 9 gives MMMU as "val/test". The base and chatty checkpoints have no MMMU value. The scores of the compared models are not recorded. The weights link is the collection printed in the paper. MMBench: Tables 9 and 15 give one MMBench test accuracy for the 8B model at 64 and 320 visual tokens per image; the language version is not stated. The chat-optimized checkpoint (Idefics2-chatty) has no MMBench value. MathVista: Table 9 reports the Idefics2 instruction-tuned model with 64 and 320 tokens per image (same weights). Table 15 repeats both values, but its note reads testmini/test; it is not recorded again.'
