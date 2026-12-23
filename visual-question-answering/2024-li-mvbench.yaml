@@ -1,0 +1,168 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'MVBench: A Comprehensive Multi-modal Video Understanding Benchmark'
+  authors:
+  - Kunchang Li
+  - Yali Wang
+  - Yinan He
+  - Yizhuo Li
+  - Yi Wang
+  - Yi Liu
+  - Zun Wang
+  - Jilan Xu
+  - Guo Chen
+  - Ping Luo
+  - Limin Wang
+  - Yu Qiao
+  year: 2024
+  venue: CVPR
+  doi: 10.1109/cvpr52733.2024.02095
+  arxiv: '2311.17005'
+method: null
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/OpenGVLab/Ask-Anything
+weights: null
+tysirai_model: null
+results:
+- dataset: MVBench
+  method: Random
+  protocol_stated: Column "Avg", average over the 20 tasks; "Random" refers to results from random guesses.
+  protocol_id: null
+  metric: accuracy
+  value: 27.3
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: mPLUG-Owl-I
+  protocol_stated: Column "Avg"; image MLLM, language model LLaMA-7B; all image models take 4 frames as input, with the output embeddings concatenated before feeding into the LLM.
+  protocol_id: null
+  metric: accuracy
+  value: 29.4
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: LLaMA-Adapter
+  protocol_stated: Column "Avg"; image MLLM, language model LLaMA-7B; all image models take 4 frames as input, with the output embeddings concatenated before feeding into the LLM.
+  protocol_id: null
+  metric: accuracy
+  value: 31.7
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: BLIP2
+  protocol_stated: Column "Avg"; image MLLM, language model FlanT5-XL; all image models take 4 frames as input, with the output embeddings concatenated before feeding into the LLM.
+  protocol_id: null
+  metric: accuracy
+  value: 31.4
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: Otter-I
+  protocol_stated: Column "Avg"; image MLLM, language model MPT-7B; all image models take 4 frames as input, with the output embeddings concatenated before feeding into the LLM.
+  protocol_id: null
+  metric: accuracy
+  value: 33.5
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: MiniGPT-4
+  protocol_stated: Column "Avg"; image MLLM, language model Vicuna-7B; all image models take 4 frames as input, with the output embeddings concatenated before feeding into the LLM.
+  protocol_id: null
+  metric: accuracy
+  value: 18.8
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: InstructBLIP
+  protocol_stated: Column "Avg"; image MLLM, language model Vicuna-7B; all image models take 4 frames as input, with the output embeddings concatenated before feeding into the LLM.
+  protocol_id: null
+  metric: accuracy
+  value: 32.5
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: LLaVA
+  protocol_stated: Column "Avg"; image MLLM, language model Vicuna-7B; all image models take 4 frames as input, with the output embeddings concatenated before feeding into the LLM.
+  protocol_id: null
+  metric: accuracy
+  value: 36.0
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: Otter-V
+  protocol_stated: Column "Avg"; video MLLM, language model LLaMA-7B; takes 16 frames as input.
+  protocol_id: null
+  metric: accuracy
+  value: 26.8
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: mPLUG-Owl-V
+  protocol_stated: Column "Avg"; video MLLM, language model LLaMA-7B; takes 16 frames as input.
+  protocol_id: null
+  metric: accuracy
+  value: 29.7
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: VideoChatGPT
+  protocol_stated: Column "Avg"; video MLLM, language model Vicuna-7B; takes 100 frames as input (all other video models take 16).
+  protocol_id: null
+  metric: accuracy
+  value: 32.7
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: VideoLLaMA
+  protocol_stated: Column "Avg"; video MLLM, language model Vicuna-7B; takes 16 frames as input.
+  protocol_id: null
+  metric: accuracy
+  value: 34.1
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: VideoChat
+  protocol_stated: Column "Avg"; video MLLM, language model Vicuna-7B; takes 16 frames as input.
+  protocol_id: null
+  metric: accuracy
+  value: 35.5
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: VideoChat2text
+  protocol_stated: Column "Avg"; video MLLM, language model Vicuna-7B; takes 16 frames as input.
+  protocol_id: null
+  metric: accuracy
+  value: 34.7
+  source: Table 2
+  checked: false
+  notes: Model receiving blank videos and excluding LoRA tuning, relying solely on the capacity of the LLM (caption of Table 2). The subscript "text" of the name is printed as a subscript.
+- dataset: MVBench
+  method: VideoChat2
+  protocol_stated: Column "Avg"; video MLLM, language model Vicuna-7B; takes 16 frames as input.
+  protocol_id: null
+  metric: accuracy
+  value: 51.1
+  source: Table 2
+  checked: false
+  notes: 'Model proposed by the paper, with Vicuna-7B. Evaluation input: 16-frame videos with elaborate prompts.'
+- dataset: MVBench
+  method: GPT-4V
+  protocol_stated: Column "Avg"; language model GPT-4; takes 16 frames as input at resolution 512x512, while other models use 224x224.
+  protocol_id: null
+  metric: accuracy
+  value: 43.5
+  source: Table 2
+  checked: false
+- dataset: MVBench
+  method: VideoChat2
+  protocol_stated: Column "Avg"; video MLLM, language model Mistral-7B; takes 16 frames as input.
+  protocol_id: null
+  metric: accuracy
+  value: 60.4
+  source: Table 2
+  checked: false
+  notes: 'Model proposed by the paper, built upon Mistral with SMiT. Evaluation input: 16-frame videos with elaborate prompts.'
+notes: 'Read arXiv v4. Dataset paper: Table 2 gives the average and the accuracy of each of the 20 tasks for 17 rows (random baseline, 7 image MLLMs, 7 video MLLMs, GPT-4V, VideoChat2 with Mistral-7B); only the average (column Avg) is recorded, the single tasks are not. The abstract says all models and data are available at the printed GitHub link, which is recorded as code only. Tables 3 and 4 (video conversation, zero-shot video QA) and Table 20 (leaderboard per task) are not MVBench averages of new models and are not recorded.'

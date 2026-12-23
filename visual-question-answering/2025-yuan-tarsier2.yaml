@@ -27,4 +27,12 @@ results:
   value: 64.5
   source: Table 4
   checked: false
-notes: 'Read arXiv v3. Model: Tarsier2-7B (7B). Table 4 gives 64.5 without subtitles with 128 frames; the same value appears in the DPO ablation (Table 16), where the other rows (64.7, 64.3, 64.4) are ablations and are not recorded, as are the earlier-stage values 65.3 and 64.0 in Tables 14 and 15. The paper gives no value with subtitles. The paper states that the official Video-MME setting uses 768 frames and that it samples 128 frames. The paper names its GitHub address the project site, so no code link is recorded.'
+- dataset: MVBench
+  method: Tarsier2-7B
+  protocol_stated: Column "MVBench test" of Table 3 (short video question answering); the number of frames for MVBench is not stated
+  protocol_id: null
+  metric: accuracy
+  value: 71.5
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. Model: Tarsier2-7B (7B). Table 4 gives 64.5 without subtitles with 128 frames; the same value appears in the DPO ablation (Table 16), where the other rows (64.7, 64.3, 64.4) are ablations and are not recorded, as are the earlier-stage values 65.3 and 64.0 in Tables 14 and 15. The paper gives no value with subtitles. The paper states that the official Video-MME setting uses 768 frames and that it samples 128 frames. The paper names its GitHub address the project site, so no code link is recorded. MVBench: MVBench: Table 3 gives 71.5 for Tarsier2-7B, the same value as in the DPO ablation Table 16 (not recorded as a separate result). The ablation tables 14 and 15 give other values for intermediate checkpoints (for example 72.8 after pre-training in Table 14), which are not recorded. Rows of other models are not recorded. The paper states 16 frames for training and 128 or 256 frames for long-video benchmarks, but no frame count for MVBench.'

@@ -75,4 +75,28 @@ results:
   value: 69.7
   source: Table 1
   checked: false
-notes: 'Read arXiv v4. Models: VideoChat-Flash 2B at resolution 448 and 7B at resolutions 224 and 448 (the 2B model has no 224 row). Table 1 gives Video-MME as without / with subtitles, an Overall value (average duration 1010s) and a Long value (average 2386s); only the Overall values are recorded. The paper does not state the number of frames at evaluation. The Video-MME values of the ablation Tables 2 to 5 and 7 are not recorded; Table 7 (appendix) repeats 64.0 without subtitles for the 7B model at 224 and Table 2 repeats 65.3 for the 7B model with high-resolution post-finetuning.'
+- dataset: MVBench
+  method: VideoChat-Flash-2B @448
+  protocol_stated: Column "MVBench Avg" of Table 1 ("Results on comprehensive video-linguistic benchmarks"); average video duration 16s. Model at resolution 448. Number of frames at evaluation not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.0
+  source: Table 1
+  checked: false
+- dataset: MVBench
+  method: VideoChat-Flash-7B @224
+  protocol_stated: Column "MVBench Avg" of Table 1 ("Results on comprehensive video-linguistic benchmarks"); average video duration 16s. Model at resolution 224. Number of frames at evaluation not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.2
+  source: Table 1
+  checked: false
+- dataset: MVBench
+  method: VideoChat-Flash-7B @448
+  protocol_stated: Column "MVBench Avg" of Table 1 ("Results on comprehensive video-linguistic benchmarks"); average video duration 16s. Model at resolution 448. Number of frames at evaluation not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.0
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v4. Models: VideoChat-Flash 2B at resolution 448 and 7B at resolutions 224 and 448 (the 2B model has no 224 row). Table 1 gives Video-MME as without / with subtitles, an Overall value (average duration 1010s) and a Long value (average 2386s); only the Overall values are recorded. The paper does not state the number of frames at evaluation. The Video-MME values of the ablation Tables 2 to 5 and 7 are not recorded; Table 7 (appendix) repeats 64.0 without subtitles for the 7B model at 224 and Table 2 repeats 65.3 for the 7B model with high-resolution post-finetuning. MVBench: MVBench: Table 1 gives the average accuracy of VideoChat-Flash 2B at resolution 448 and 7B at resolutions 224 and 448 (the 2B model has no 224 row). The paper does not state the number of frames at evaluation. Table 7 (appendix) repeats 73.2 for the 7B model at 224 with the UMT-L encoder; the ablation Tables 2 to 5 and the other values of Table 7 are not recorded. Rows of other models in Table 1 are not recorded.'
