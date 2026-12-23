@@ -1,7 +1,7 @@
 """Check the metric names of the paper files against the metric cards of TysirAI.
 
 1. Every `metric` is a metric card of the framework: the name of a card, or a name that the
-   `pattern` of a card accepts (`cs@5` for the card `cs`). CARD_OF gives the card of a metric
+   `pattern` of a card accepts (`cs@5` for the card `cs`). CARD_OF of tools/build.py gives the card of a metric
    that is named differently here.
 2. A metric is recorded in percent here exactly when its card has the unit `share`
    (`to_paper_unit` of tools/build.py).
@@ -16,13 +16,10 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build import to_paper_unit  # noqa: E402
+from build import CARD_OF, to_paper_unit  # noqa: E402
 
 root = pathlib.Path(__file__).resolve().parent.parent
 framework = pathlib.Path(sys.argv[1]).resolve()
-
-# The accuracy over age groups: papers call it accuracy, the cards name the computation.
-CARD_OF = {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}
 
 
 def load(path):
