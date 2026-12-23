@@ -327,4 +327,79 @@ results:
   value: 78.0
   source: Table 16
   checked: false
-notes: 'Read arXiv v1. Models of the paper: Gemma 3 1B, 4B, 12B and 27B, pre-trained (PT) and instruction fine-tuned (IT). Only the 4B, 12B and 27B models have MMMU values; the 1B model has none ("-" in Table 6). IT values are in Table 6 and again in Table 16 with the same numbers; PT values are in Table 11. The sizes are given as column headings (4B 12B 27B) and the method names combine them with PT or IT. Rows of Gemini and Gemma 2 in Table 6 are not recorded. The arXiv record lists four names twice (Alex Feng, Noveen Sachdeva, Kat Black, Nabila Babar); each is written once here. The arXiv record splits Dmitry (Dima) Lepikhin into two entries; the name is written as the paper prints it. ChartQA: ChartQA is reported for the 4B, 12B and 27B models: fine-tuned pre-trained checkpoints (Table 12) and instruction fine-tuned models (Table 16). Table 11 gives ChartQA for the pre-trained models on the val split without P&S (63.6, 74.7, 76.3); validation values are not recorded. The PaliGemma 2 columns of Table 12 are not recorded.'
+- dataset: DocVQA
+  method: Gemma 3 4B PT
+  protocol_stated: Val. ANLS stated. Row "DocVQA"; pre-trained checkpoint, "on the val split of each dataset without P&S"; 4-shot, sampling (Table 20).
+  protocol_id: null
+  metric: anls
+  value: 72.8
+  source: Table 11
+  checked: false
+- dataset: DocVQA
+  method: Gemma 3 12B PT
+  protocol_stated: Val. ANLS stated. Row "DocVQA"; pre-trained checkpoint, "on the val split of each dataset without P&S"; 4-shot, sampling (Table 20).
+  protocol_id: null
+  metric: anls
+  value: 82.3
+  source: Table 11
+  checked: false
+- dataset: DocVQA
+  method: Gemma 3 27B PT
+  protocol_stated: Val. ANLS stated. Row "DocVQA"; pre-trained checkpoint, "on the val split of each dataset without P&S"; 4-shot, sampling (Table 20).
+  protocol_id: null
+  metric: anls
+  value: 85.6
+  source: Table 11
+  checked: false
+- dataset: DocVQA
+  method: Gemma 3 4B PT
+  protocol_stated: Split not stated. ANLS stated. Row "DocVQA"; pre-trained checkpoint fine-tuned on the benchmark following the protocol of Steiner et al. (2024), without P&S.
+  protocol_id: null
+  metric: anls
+  value: 86.1
+  source: Table 12
+  checked: false
+  notes: Transfer (fine-tuned) setup, not the few-shot setup of Table 11.
+- dataset: DocVQA
+  method: Gemma 3 12B PT
+  protocol_stated: Split not stated. ANLS stated. Row "DocVQA"; pre-trained checkpoint fine-tuned on the benchmark following the protocol of Steiner et al. (2024), without P&S.
+  protocol_id: null
+  metric: anls
+  value: 89.0
+  source: Table 12
+  checked: false
+  notes: Transfer (fine-tuned) setup, not the few-shot setup of Table 11.
+- dataset: DocVQA
+  method: Gemma 3 27B PT
+  protocol_stated: Split not stated. ANLS stated. Row "DocVQA"; pre-trained checkpoint fine-tuned on the benchmark following the protocol of Steiner et al. (2024), without P&S.
+  protocol_id: null
+  metric: anls
+  value: 89.5
+  source: Table 12
+  checked: false
+  notes: Transfer (fine-tuned) setup, not the few-shot setup of Table 11.
+- dataset: DocVQA
+  method: Gemma 3 4B IT
+  protocol_stated: Test. ANLS stated. Row "DocVQA"; instruction fine-tuned model, evaluation protocol of Gemini 1.5, "on the final test set of each dataset with P&S applied".
+  protocol_id: null
+  metric: anls
+  value: 75.8
+  source: Table 16
+  checked: false
+- dataset: DocVQA
+  method: Gemma 3 12B IT
+  protocol_stated: Test. ANLS stated. Row "DocVQA"; instruction fine-tuned model, evaluation protocol of Gemini 1.5, "on the final test set of each dataset with P&S applied".
+  protocol_id: null
+  metric: anls
+  value: 87.1
+  source: Table 16
+  checked: false
+- dataset: DocVQA
+  method: Gemma 3 27B IT
+  protocol_stated: Test. ANLS stated. Row "DocVQA"; instruction fine-tuned model, evaluation protocol of Gemini 1.5, "on the final test set of each dataset with P&S applied".
+  protocol_id: null
+  metric: anls
+  value: 86.6
+  source: Table 16
+  checked: false
+notes: 'Read arXiv v1. Models of the paper: Gemma 3 1B, 4B, 12B and 27B, pre-trained (PT) and instruction fine-tuned (IT). Only the 4B, 12B and 27B models have MMMU values; the 1B model has none ("-" in Table 6). IT values are in Table 6 and again in Table 16 with the same numbers; PT values are in Table 11. The sizes are given as column headings (4B 12B 27B) and the method names combine them with PT or IT. Rows of Gemini and Gemma 2 in Table 6 are not recorded. The arXiv record lists four names twice (Alex Feng, Noveen Sachdeva, Kat Black, Nabila Babar); each is written once here. The arXiv record splits Dmitry (Dima) Lepikhin into two entries; the name is written as the paper prints it. ChartQA: ChartQA is reported for the 4B, 12B and 27B models: fine-tuned pre-trained checkpoints (Table 12) and instruction fine-tuned models (Table 16). Table 11 gives ChartQA for the pre-trained models on the val split without P&S (63.6, 74.7, 76.3); validation values are not recorded. The PaliGemma 2 columns of Table 12 are not recorded. DocVQA: DocVQA values are recorded for the pre-trained checkpoints (Table 11, val), after fine-tuning (Table 12, split not stated) and for the IT models (Table 16, test); the metric is named ANLS score in Table 20. The ablations of Table 7 (a 2B Gemma model, encoder resolution) and Table 8 (Pan and Scan on the valid set, which gives 81.0 for 4B and 90.4 for 27B with P&S) are not recorded.'
