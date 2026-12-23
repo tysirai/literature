@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: Label Distribution Learning Forests
+  authors:
+  - Wei Shen
+  - Kai Zhao
+  - Yilu Guo
+  - Alan Yuille
+  year: 2017
+  venue: arXiv preprint
+  doi: null
+  arxiv: '1702.06086'
+method: dLDLF
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH (more than 50,000 images, about 13,000 people); standard 10 ten-fold cross validation following DLDL; dLDLF built on VGG-Face; Gaussian label distribution around the chronological age.
+  protocol_id: null
+  metric: mae
+  value: 2.24
+  source: Table 2
+  checked: false
+  notes: Table 2 gives 2.24 plus or minus 0.02. Method row dLDLF+VGG-Face.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph_Sub, 20,160 selected facial images (balanced gender and ethnicity), following the setting of D2LDL: 10% training set ratio; dLDLF with AlexNet fc7 deep features (the features used by D2LDL).'
+  protocol_id: null
+  metric: mae
+  value: 3.8495
+  source: Table 3 (labeled Figure 3 in the caption)
+  checked: false
+  notes: Subset Morph_Sub of 20,160 images, not the full MORPH; training set ratio 10%; row dLDLF (ours).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph_Sub, 20,160 selected facial images (balanced gender and ethnicity), following the setting of D2LDL: 20% training set ratio; dLDLF with AlexNet fc7 deep features (the features used by D2LDL).'
+  protocol_id: null
+  metric: mae
+  value: 3.622
+  source: Table 3 (labeled Figure 3 in the caption)
+  checked: false
+  notes: Subset Morph_Sub of 20,160 images, not the full MORPH; training set ratio 20%; row dLDLF (ours).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph_Sub, 20,160 selected facial images (balanced gender and ethnicity), following the setting of D2LDL: 30% training set ratio; dLDLF with AlexNet fc7 deep features (the features used by D2LDL).'
+  protocol_id: null
+  metric: mae
+  value: 3.3991
+  source: Table 3 (labeled Figure 3 in the caption)
+  checked: false
+  notes: Subset Morph_Sub of 20,160 images, not the full MORPH; training set ratio 30%; row dLDLF (ours).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph_Sub, 20,160 selected facial images (balanced gender and ethnicity), following the setting of D2LDL: 40% training set ratio; dLDLF with AlexNet fc7 deep features (the features used by D2LDL).'
+  protocol_id: null
+  metric: mae
+  value: 3.2401
+  source: Table 3 (labeled Figure 3 in the caption)
+  checked: false
+  notes: Subset Morph_Sub of 20,160 images, not the full MORPH; training set ratio 40%; row dLDLF (ours).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph_Sub, 20,160 selected facial images (balanced gender and ethnicity), following the setting of D2LDL: 50% training set ratio; dLDLF with AlexNet fc7 deep features (the features used by D2LDL).'
+  protocol_id: null
+  metric: mae
+  value: 3.1917
+  source: Table 3 (labeled Figure 3 in the caption)
+  checked: false
+  notes: Subset Morph_Sub of 20,160 images, not the full MORPH; training set ratio 50%; row dLDLF (ours).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph_Sub, 20,160 selected facial images (balanced gender and ethnicity), following the setting of D2LDL: 60% training set ratio; dLDLF with AlexNet fc7 deep features (the features used by D2LDL).'
+  protocol_id: null
+  metric: mae
+  value: 3.1224
+  source: Table 3 (labeled Figure 3 in the caption)
+  checked: false
+  notes: Subset Morph_Sub of 20,160 images, not the full MORPH; training set ratio 60%; row dLDLF (ours).
+notes: 'Read arXiv v4 (PDF). Backbones: VGG-Face for Table 2, AlexNet fc7 features for Table 3. The paper also reports LDL results on three non-age datasets (Table 1), not recorded. The caption under Table 3 reads Figure 3 in the PDF. The text calls the dataset Morph and does not say MORPH II; it has more than 50,000 images, so it is taken to be MORPH Album 2. The subset Morph_Sub has 20,160 images; how the training and test images are drawn is not stated beyond the training set ratio.'

@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TAA-GCN: A temporally aware Adaptive Graph Convolutional Network for age estimation'
+  authors:
+  - Matthew Korban
+  - Peter Youngs
+  - Scott T. Acton
+  year: 2023
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2022.109066
+  arxiv: '2305.08779'
+method: TAA-GCN
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'About 55,000 samples of 13,000 subjects: 44,000 samples for training and 11,000 samples for testing; how the split was made (random or subject-exclusive) and the number of repetitions not stated. Facial graph only (TAA-GCN+F). Graph network on facial keypoints (68 initial, 19 selected) and 32x32 patches; Adam, learning rate 1e-5, 300 epochs; no pretraining reported (FG-NET table groups the method with methods not pre-trained).'
+  protocol_id: null
+  metric: mae
+  value: 1.69
+  source: Table 3
+  checked: false
+  notes: Row Ours, TAA-GCN+F (facial graph).
+- dataset: UTKFace-Age
+  protocol_stated: '24,000 images: 20,000 samples for training and 4,000 samples for testing; how the split was made not stated. Uncropped images used with facial graph plus skeletal-cosmetic (skeleton, posture, clothing) graph (TAA-GCN+F-SC). Graph network on facial keypoints (68 initial, 19 selected) and 32x32 patches; Adam, learning rate 1e-5, 300 epochs; no pretraining reported (FG-NET table groups the method with methods not pre-trained).'
+  protocol_id: null
+  metric: mae
+  value: 3.48
+  source: Table 4
+  checked: false
+  notes: Row Ours, TAA-GCN+F-SC. Uses body and clothing information in addition to the face. Table 9 gives 3.46 for the combination FK+FPP+SCK+SCIP.
+- dataset: CACD-Age
+  protocol_stated: 'About 160,000 images of 2,000 celebrities: training, testing and validation sizes 127,000, 31,000 and 12,000 samples; how the split was made not stated. Facial graph only (TAA-GCN+F). Graph network on facial keypoints (68 initial, 19 selected) and 32x32 patches; Adam, learning rate 1e-5, 300 epochs; no pretraining reported (FG-NET table groups the method with methods not pre-trained).'
+  protocol_id: null
+  metric: mae
+  value: 4.09
+  source: Table 5
+  checked: false
+  notes: Row Ours, TAA-GCN+F (facial graph).
+- dataset: FG-NET-Age
+  protocol_stated: 'About 1,000 samples of 82 individuals: 900 samples for training and 100 samples for testing; split method not stated (not leave-one-person-out). Facial graph only. Graph network on facial keypoints (68 initial, 19 selected) and 32x32 patches; Adam, learning rate 1e-5, 300 epochs; no pretraining reported (FG-NET table groups the method with methods not pre-trained).'
+  protocol_id: null
+  metric: mae
+  value: 3.58
+  source: Table 6
+  checked: false
+  notes: Row Ours, in the group of methods not pre-trained.
+- dataset: PAL-Age
+  protocol_stated: PAL dataset (3000 image samples with facial expressions) with synthetically added Gaussian blur, following earlier work; split and training setup not stated. Graph network on facial keypoints (68 initial, 19 selected) and 32x32 patches; Adam, learning rate 1e-5, 300 epochs; no pretraining reported (FG-NET table groups the method with methods not pre-trained).
+  protocol_id: null
+  metric: mae
+  value: 3.49
+  source: Table 16
+  checked: false
+  notes: Row Ours, column MAE (Gaussian Blur). Images are synthetically blurred, not the original PAL images.
+- dataset: PAL-Age
+  protocol_stated: PAL dataset (3000 image samples with facial expressions) with synthetically added motion blur, following earlier work; split and training setup not stated. Graph network on facial keypoints (68 initial, 19 selected) and 32x32 patches; Adam, learning rate 1e-5, 300 epochs; no pretraining reported (FG-NET table groups the method with methods not pre-trained).
+  protocol_id: null
+  metric: mae
+  value: 3.7
+  source: Table 16
+  checked: false
+  notes: Row Ours, column MAE (Motion Blur). Images are synthetically blurred, not the original PAL images.
+notes: 'Read arXiv v1 (15 May 2023, full text PDF). Temporally Aware Adaptive Graph Convolutional Network on a graph of facial keypoints, patches and (for UTKFace) skeleton and clothing keypoints. The MORPH II, CACD and FG-NET results use the face graph only; the UTKFace result also uses body information. Not recorded: Relative Human (age groups, top-1 score), the cross-dataset test of Table 13 (trained on MORPH II and tested on CACD 5.56, trained on CACD and tested on MORPH II 3.02), ablations (Tables 8 to 12; for example face-only FK+FPP on UTKFace 4.18 in Table 8). For FG-NET the paper describes a 900/100 split in Sec. 4.1, not leave-one-person-out. Table 9 gives 3.46 for the full UTKFace configuration and Table 4 and Table 10 give 3.48.'

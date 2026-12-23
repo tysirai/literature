@@ -1,0 +1,111 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'General vs. Long-Tailed Age Estimation: An Approach to Kill Two Birds With One Stone'
+  authors:
+  - Zenghao Bao
+  - Zichang Tan
+  - Jun Li
+  - Jun Wan
+  - Xibo Ma
+  - Zhen Lei
+  year: 2023
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2023.3327540
+  arxiv: '2307.10129'
+method: GLAE
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Partial 80-20 protocol: a subset of 5,493 face images of Caucasian descent selected from MORPH II, randomly split into 80% for training and 20% for testing; number of random splits not stated. Backbone ResNet-18, pre-trained on ImageNet, SGD with Nesterov momentum, Onecycle scheduler, batch size 32 per GPU. Without external dataset.'
+  protocol_id: null
+  metric: mae
+  value: 2.34
+  source: Table V
+  checked: false
+  notes: Row Ours (11M parameters, ResNet-18), left value of 2.34/2.29*.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Partial 80-20 protocol: a subset of 5,493 face images of Caucasian descent selected from MORPH II, randomly split into 80% for training and 20% for testing; number of random splits not stated. Backbone ResNet-18, pre-trained on ImageNet, SGD with Nesterov momentum, Onecycle scheduler, batch size 32 per GPU. Pre-trained on the external dataset MS-Celeb-1M (marked with an asterisk in the table).'
+  protocol_id: null
+  metric: mae
+  value: 2.29
+  source: Table V
+  checked: false
+  notes: Row Ours (11M parameters, ResNet-18), right value of 2.34/2.29*.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Partial 80-20 protocol: a subset of 5,493 face images of Caucasian descent selected from MORPH II, randomly split into 80% for training and 20% for testing; number of random splits not stated. Backbone ResNet-50, pre-trained on ImageNet, SGD with Nesterov momentum, Onecycle scheduler, batch size 32 per GPU. Pre-trained on the external dataset MS-Celeb-1M (marked with an asterisk in the table).'
+  protocol_id: null
+  metric: mae
+  value: 2.0
+  source: Table V
+  checked: false
+  notes: Row Ours (23M parameters, ResNet-50), printed 2.00*.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Random 80-20 protocol: the whole MORPH II dataset (55,134 images of 13,617 subjects) randomly divided into two parts, 80% for training and 20% for testing; number of random splits not stated. Backbone ResNet-18, pre-trained on ImageNet, SGD with Nesterov momentum, Onecycle scheduler, batch size 32 per GPU. Pre-trained on the external dataset MS-Celeb-1M (marked with an asterisk in the table).'
+  protocol_id: null
+  metric: mae
+  value: 1.38
+  source: Table V
+  checked: false
+  notes: Row Ours (11M parameters, ResNet-18), printed 1.38*.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Random 80-20 protocol: the whole MORPH II dataset (55,134 images of 13,617 subjects) randomly divided into two parts, 80% for training and 20% for testing; number of random splits not stated. Backbone ResNet-50, pre-trained on ImageNet, SGD with Nesterov momentum, Onecycle scheduler, batch size 32 per GPU. Pre-trained on the external dataset MS-Celeb-1M (marked with an asterisk in the table).'
+  protocol_id: null
+  metric: mae
+  value: 1.14
+  source: Table V
+  checked: false
+  notes: Row Ours (23M parameters, ResNet-50), printed 1.14*.
+- dataset: CACD-Age
+  protocol_stated: 'CACD: 1,800 celebrities for training and 120 cleaned celebrities for testing. Backbone ResNet-18, pre-trained on ImageNet, SGD with Nesterov momentum, Onecycle scheduler, batch size 32 per GPU. Without external dataset.'
+  protocol_id: null
+  metric: mae
+  value: 4.34
+  source: Table VI
+  checked: false
+  notes: Row Ours (11M parameters, ResNet-18), left value of 4.34/4.14*.
+- dataset: CACD-Age
+  protocol_stated: 'CACD: 1,800 celebrities for training and 120 cleaned celebrities for testing. Backbone ResNet-18, pre-trained on ImageNet, SGD with Nesterov momentum, Onecycle scheduler, batch size 32 per GPU. Pre-trained on the external dataset MS-Celeb-1M (marked with an asterisk in the table).'
+  protocol_id: null
+  metric: mae
+  value: 4.14
+  source: Table VI
+  checked: false
+  notes: Row Ours (11M parameters, ResNet-18), right value of 4.34/4.14*.
+- dataset: CACD-Age
+  protocol_stated: 'CACD: 1,800 celebrities for training and 120 cleaned celebrities for testing. Backbone ResNet-50, pre-trained on ImageNet, SGD with Nesterov momentum, Onecycle scheduler, batch size 32 per GPU. Pre-trained on the external dataset MS-Celeb-1M (marked with an asterisk in the table).'
+  protocol_id: null
+  metric: mae
+  value: 4.09
+  source: Table VI
+  checked: false
+  notes: Row Ours (23M parameters, ResNet-50), printed 4.09*.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'Chalearn LAP 2015: 4,691 images, standard protocol with 2,476 training, 1,136 validation and 1,079 testing images; value on the validation set with finetuning on the training set only, after pretraining on a large additional age dataset (IMDB-WIKI or MS-Celeb-1M; the asterisk of the table marks pretraining on MS-Celeb-1M); 11M parameters (ResNet-18 class); single model or ensemble not stated'
+  protocol_id: null
+  metric: mae
+  value: 2.852
+  source: Table VII
+  checked: false
+  notes: GLAE, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'Chalearn LAP 2015: 4,691 images, standard protocol with 2,476 training, 1,136 validation and 1,079 testing images; value on the validation set with finetuning on the training set only, after pretraining on a large additional age dataset (IMDB-WIKI or MS-Celeb-1M; the asterisk of the table marks pretraining on MS-Celeb-1M); 11M parameters (ResNet-18 class); single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.242
+  source: Table VII
+  checked: false
+  notes: GLAE, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'Chalearn LAP 2015: 4,691 images, standard protocol with 2,476 training, 1,136 validation and 1,079 testing images; value on the test set, with finetuning on both the training and validation sets after pretraining on a large additional age dataset (IMDB-WIKI or MS-Celeb-1M; the asterisk of the table marks pretraining on MS-Celeb-1M); 11M parameters (ResNet-18 class); single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.232
+  source: Table VII
+  checked: false
+  notes: GLAE, test set.
+notes: 'Read arXiv v1 (19 Jul 2023, full text PDF); Tables V and VI read on the rendered page 9. GLAE (General and Long-tailed Age Estimation): Feature Rearrangement, Pixel-level Auxiliary learning and Adaptive Routing, with a ResNet-18 or ResNet-50 backbone. In Tables V and VI a value with an asterisk is from a model pre-trained on an external dataset (MS-Celeb-1M); a cell of the form a/b* gives the value without and with the external dataset. Not recorded: MIVIA (Table VIII), the long-tailed benchmark CMAE (Table IX), ImageNet classification (Table X), ablations (Tables II to IV) and the baseline l_base rows. The text describes the pre-training of the Chalearn LAP model with IMDB-WIKI or MS-Celeb-1M.'

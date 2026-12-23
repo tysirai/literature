@@ -2,7 +2,7 @@
 
 1. Every `dataset` is a dataset card of the catalog or a name of datasets.yaml.
 2. Every `protocol_id` that is not null is a protocol of the catalog, written `<name>@<version>`.
-3. Every `method_paper` is a method paper of this repository, written `<topic>/<file name without .yaml>`.
+3. Every `method_paper` is a method paper of this repository, written `<task>/<file name without .yaml>`.
    That it is the paper of the named method is checked by the reviewer, since papers name a method differently.
 
 Usage: python tools/check_catalog.py <path to a checkout of tysirai/catalog>
@@ -27,11 +27,11 @@ assert cards and protocols, f"no dataset card or no protocol found in {catalog}"
 extra = {d["name"] for d in load(root / "datasets.yaml")["datasets"]}
 errors = [f"datasets.yaml: {name} has a card in the catalog, remove it" for name in sorted(cards & extra)]
 
-# Every YAML file is a paper file, except datasets.yaml, hidden folders and the catalog checkout.
+# Every YAML file is a paper file, except datasets.yaml, tasks.yaml, hidden folders and the catalog checkout.
 papers = [
     p
     for p in sorted(root.rglob("*.yaml"))
-    if p != root / "datasets.yaml"
+    if p not in (root / "datasets.yaml", root / "tasks.yaml")
     and not (root in catalog.parents and catalog in p.parents)  # a checkout inside this repository
     and not any(part.startswith((".", "_")) for part in p.relative_to(root).parts)
 ]

@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ConvNeXt Meets Vision Transformers: A Powerful Hybrid Framework for Facial Age Estimation'
+  authors:
+  - Gaby Maroun
+  - Salah Eddine Bekhouche
+  - Fadi Dornaika
+  year: 2026
+  venue: Applied Sciences
+  doi: 10.3390/app16073281
+  arxiv: null
+method: ConvNeXt-Transformer
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: CORAL partitions; random split with possible identity overlap between subsets (no subject exclusivity); ImageNet-pretrained ConvNeXt-Tiny and ViT branches, fine-tuned on the target dataset
+  protocol_id: null
+  metric: mae
+  value: 2.26
+  source: Table 7
+  checked: false
+  notes: hybrid ConvNeXt-Transformer; ConvNeXt alone 2.29, ViT alone 2.47
+- dataset: CACD-Age
+  protocol_stated: CORAL partitions; random split with possible identity overlap between subsets (no subject exclusivity); ImageNet-pretrained, fine-tuned on the target dataset
+  protocol_id: null
+  metric: mae
+  value: 4.35
+  source: Table 8
+  checked: false
+  notes: hybrid ConvNeXt-Transformer; ConvNeXt alone 4.40, ViT alone 4.71
+- dataset: UTKFace-Age
+  protocol_stated: 'CORAL partition of UTKFace: 13,144 training and 3287 test samples, ages 21-60; ImageNet-pretrained, fine-tuned on the target dataset'
+  protocol_id: null
+  metric: mae
+  value: 4.47
+  source: Table 10
+  checked: false
+  notes: hybrid ConvNeXt-Transformer; ConvNeXt alone 4.65, Transformer alone 4.96
+- dataset: AFAD-Age
+  protocol_stated: CORAL partitions; random split with possible identity overlap between subsets (no subject exclusivity); ImageNet-pretrained, fine-tuned on the target dataset
+  protocol_id: null
+  metric: mae
+  value: 3.09
+  source: Table 9
+  checked: false
+  notes: ConvNeXt-Transformer hybrid
+- dataset: MORPH-II-Age
+  protocol_stated: CORAL partitions; random split with possible identity overlap between subsets (no subject exclusivity); ImageNet-pretrained ConvNeXt-Tiny and ViT branches, fine-tuned on the target dataset
+  protocol_id: null
+  metric: cs@5
+  value: 78.65
+  source: Table 12
+  checked: false
+  notes: ConvNeXt-Transformer hybrid; cumulative score within a 5-year error margin. The ConvNeXt-only row of the same table is 90.1 and the ViT-only row 86.33
+- dataset: CACD-Age
+  protocol_stated: CORAL partitions; random split with possible identity overlap between subsets (no subject exclusivity); ImageNet-pretrained, fine-tuned on the target dataset
+  protocol_id: null
+  metric: cs@5
+  value: 72.0
+  source: Table 13
+  checked: false
+  notes: ConvNeXt-Transformer hybrid; cumulative score within a 5-year error margin
+- dataset: UTKFace-Age
+  protocol_stated: 'CORAL partition of UTKFace: 13,144 training and 3287 test samples, ages 21-60; ImageNet-pretrained, fine-tuned on the target dataset'
+  protocol_id: null
+  metric: cs@5
+  value: 86.77
+  source: Table 14
+  checked: false
+  notes: ConvNeXt-Transformer hybrid; cumulative score within a 5-year error margin. The same table gives 64.84 for ConvNeXt and 61.50 for the ViT
+notes: Comparison values of other methods are copied from their publications, and the paper warns that splits, subject exclusivity and pretraining differ between them. Also reports efficiency (Table 6).

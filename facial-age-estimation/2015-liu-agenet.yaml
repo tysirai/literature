@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AgeNet: Deeply Learned Regressor and Classifier for Robust Apparent Age Estimation'
+  authors:
+  - Xin Liu
+  - Shaoxin Li
+  - Meina Kan
+  - Jie Zhang
+  - Shuzhe Wu
+  - Wenxian Liu
+  - Hu Han
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2015
+  venue: 2015 IEEE International Conference on Computer Vision Workshop (ICCVW)
+  doi: 10.1109/iccvw.2015.42
+  arxiv: null
+method: AgeNet
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'ChaLearn LAP 2015 apparent age, final test phase: test set (1,087 images), training and validation sets (2,476 + 1,136 images) deployed for training; ensemble of eight GoogLeNet-based models (regressors and classifiers, two face templates, two crop sizes); pretrained on CASIA-WebFace (identity), fine-tuned on real age data (CACD, Morph-II, WebFaceAge), then on the apparent age data.'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.270685
+  source: Table 6
+  checked: false
+  notes: Row ICT-VIPL (rank 2), column Test. Ensemble of 8 models.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'ChaLearn LAP 2015 apparent age, development phase: trained on the training set (2,476 images), evaluated on the validation set (1,136 images); ensemble of eight GoogLeNet-based models; pretrained on CASIA-WebFace, fine-tuned on real age data (CACD, Morph-II, WebFaceAge), then on the apparent age training set.'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.292297
+  source: Table 6
+  checked: false
+  notes: Row ICT-VIPL, column Development. Ensemble of 8 models. Differs from the 0.2872 of Table 4 (see notes).
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'ChaLearn LAP 2015 apparent age, development phase: trained on the training set (2,476 images), evaluated on the validation set (1,136 images); ensemble of eight GoogLeNet-based models; pretrained on CASIA-WebFace, fine-tuned on real age data (CACD, Morph-II, WebFaceAge), then on the apparent age training set.'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2872
+  source: Table 4
+  checked: false
+  notes: Row All fusion (fusion of all eight models, 248 / 227 crop, Classifier / Regressor); validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'ChaLearn LAP 2015 apparent age, development phase: trained on the training set (2,476 images), evaluated on the validation set (1,136 images); ensemble of eight GoogLeNet-based models; pretrained on CASIA-WebFace, fine-tuned on real age data (CACD, Morph-II, WebFaceAge), then on the apparent age training set.'
+  protocol_id: null
+  metric: mae
+  value: 3.3345
+  source: Table 4
+  checked: false
+  notes: Row All fusion (all eight models); validation set. Text of Section 4.3 gives MAE 3.3345 for the best result.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015 apparent age, validation set (1,136 images), single model trained on the training set (2,476 images); Exterior face template, crop 248, deeply learned age regressor, general-to-specific transfer learning (CASIA-WebFace, real age data).
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.3339
+  source: Table 4
+  checked: false
+  notes: Best single model (Exterior, 248, Regressor).
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015 apparent age, validation set (1,136 images), single model trained on the training set (2,476 images); Exterior face template, crop 248, deeply learned age regressor, general-to-specific transfer learning (CASIA-WebFace, real age data).
+  protocol_id: null
+  metric: mae
+  value: 3.7711
+  source: Table 4
+  checked: false
+  notes: Best single model (Exterior, 248, Regressor).
+notes: 'Backbone: GoogLeNet (22 layers), eight models fused. Read from the ICCV 2015 workshop PDF (cv-foundation.org). Mean normalized error and MAE of ChaLearn LAP 2015 are recorded; the paper reports nothing on the other datasets of this collection (real age benchmarks Morph-II and FG-NET are named as future work). Table 5 (transfer learning stages, Exterior 248 classifier only) is not recorded. Inconsistency: the all-fusion validation error is 0.2872 in Table 4 and the development-phase value of the same team is 0.292297 in Table 6; the paper does not explain the difference. Method name AgeNet is in the title; the final test error of 0.270685 is read from the row ICT-VIPL of Table 6, the paper states that the team ranked 1st in the development and 2nd in the final test phase.'

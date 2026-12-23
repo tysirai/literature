@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Cost-Sensitive and Order-Preserving Feature Learning for Cross-Population Age Estimation
+  authors:
+  - Kai Li
+  - Junliang Xing
+  - Chi Su
+  - Weiming Hu
+  - Yundong Zhang
+  - Stephen Maybank
+  year: 2018
+  venue: 2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00049
+  arxiv: null
+method: DCP
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-population setting on an assembled subset of Morph II (21,060 images: 7,960 White Male, 7,960 Black Male, 2,570 White Female, 2,570 Black Female); source population BM (all images used for training), target population BF randomly split into two equal halves, one half added to training and the other half used for testing; images cropped to 256x256 and randomly cropped to 227x227; Caffe, MTNet with 3 convolutional, 3 max pooling and 2 fully-connected layers.'
+  protocol_id: null
+  metric: mae
+  value: 3.75
+  source: Table 1 and Table 2
+  checked: false
+  notes: Source BM to target BF, column DCP. Test data are the half of the target population not used for training.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-population setting on an assembled subset of Morph II (21,060 images: 7,960 White Male, 7,960 Black Male, 2,570 White Female, 2,570 Black Female); source population BM (all images used for training), target population WF randomly split into two equal halves, one half added to training and the other half used for testing; images cropped to 256x256 and randomly cropped to 227x227; Caffe, MTNet with 3 convolutional, 3 max pooling and 2 fully-connected layers.'
+  protocol_id: null
+  metric: mae
+  value: 3.18
+  source: Table 1 and Table 2
+  checked: false
+  notes: Source BM to target WF, column DCP. Test data are the half of the target population not used for training.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-population setting on an assembled subset of Morph II (21,060 images: 7,960 White Male, 7,960 Black Male, 2,570 White Female, 2,570 Black Female); source population WM (all images used for training), target population BF randomly split into two equal halves, one half added to training and the other half used for testing; images cropped to 256x256 and randomly cropped to 227x227; Caffe, MTNet with 3 convolutional, 3 max pooling and 2 fully-connected layers.'
+  protocol_id: null
+  metric: mae
+  value: 3.9
+  source: Table 1 and Table 2
+  checked: false
+  notes: Source WM to target BF, column DCP. Test data are the half of the target population not used for training.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-population setting on an assembled subset of Morph II (21,060 images: 7,960 White Male, 7,960 Black Male, 2,570 White Female, 2,570 Black Female); source population WM (all images used for training), target population WF randomly split into two equal halves, one half added to training and the other half used for testing; images cropped to 256x256 and randomly cropped to 227x227; Caffe, MTNet with 3 convolutional, 3 max pooling and 2 fully-connected layers.'
+  protocol_id: null
+  metric: mae
+  value: 3.13
+  source: Table 1 and Table 2
+  checked: false
+  notes: Source WM to target WF, column DCP. Test data are the half of the target population not used for training.
+notes: 'Read the CVPR 2018 open access PDF (openaccess.thecvf.com). Deep Cross-Population (DCP) age estimation: a cost-sensitive multi-task loss on the source population, then an order-preserving pairwise loss that aligns source and target features. Recorded: the four cross-population cases on Morph II. These are subsets by race and gender (BM, BF, WM, WF) and not the standard Morph II protocols, and the model sees a large source population plus half of the target population. Not recorded: WebFace (Tables 3 and 7), the deep baselines NA, DT, UP, FT and DJML, and the ablations DCP-, MTNet without cost-sensitive loss (Tables 4 to 7).'

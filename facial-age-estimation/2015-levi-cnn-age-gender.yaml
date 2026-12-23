@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Age and gender classification using convolutional neural networks
+  authors:
+  - Gil Levi
+  - Tal Hassner
+  year: 2015
+  venue: 2015 IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2015.7301352
+  arxiv: null
+method: Levi and Hassner
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Adience-Age
+  protocol_stated: Adience, standard five-fold subject-exclusive cross-validation protocol defined in the Adience paper; in-plane aligned faces; about 26K images of 2,284 subjects; 8 age groups; same network for all folds.
+  protocol_id: null
+  metric: accuracy
+  value: 49.5
+  source: Table 3
+  checked: false
+  notes: Single (center) crop at test time. Mean accuracy; standard error 4.4.
+- dataset: Adience-Age
+  protocol_stated: Adience, standard five-fold subject-exclusive cross-validation protocol defined in the Adience paper; in-plane aligned faces; about 26K images of 2,284 subjects; 8 age groups; same network for all folds.
+  protocol_id: null
+  metric: accuracy_one_off
+  value: 84.6
+  source: Table 3
+  checked: false
+  notes: Single (center) crop at test time. Mean accuracy; standard error 1.7.
+- dataset: Adience-Age
+  protocol_stated: Adience, standard five-fold subject-exclusive cross-validation protocol defined in the Adience paper; in-plane aligned faces; about 26K images of 2,284 subjects; 8 age groups; same network for all folds.
+  protocol_id: null
+  metric: accuracy
+  value: 50.7
+  source: Table 3
+  checked: false
+  notes: Over-sampling at test time (five crops and their reflections, averaged). Mean accuracy; standard error 5.1.
+- dataset: Adience-Age
+  protocol_stated: Adience, standard five-fold subject-exclusive cross-validation protocol defined in the Adience paper; in-plane aligned faces; about 26K images of 2,284 subjects; 8 age groups; same network for all folds.
+  protocol_id: null
+  metric: accuracy_one_off
+  value: 84.7
+  source: Table 3
+  checked: false
+  notes: Over-sampling at test time (five crops and their reflections, averaged). Mean accuracy; standard error 2.2.
+notes: 'Backbone: a small CNN with three convolutional layers and two fully connected layers, trained from scratch (Caffe), random 227x227 crops and mirroring for augmentation. Read the CVPR 2015 workshop open-access PDF. The caption of Table 3 says the values are mean accuracy plus or minus standard error. Gender results (Table 2) and the numbers of the original Adience paper listed in the same tables are not recorded. Crossref spells the second author Hassncer; the paper and its CVF page spell Hassner.'

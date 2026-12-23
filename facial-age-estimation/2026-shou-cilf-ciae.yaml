@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CILF-CIAE: CLIP-driven image-language fusion for correcting inverse age estimation'
+  authors:
+  - Yuntao Shou
+  - Tao Meng
+  - Wei Ai
+  - Nan Yin
+  - Keqin Li
+  year: 2026
+  venue: Neural Networks
+  doi: 10.1016/j.neunet.2025.108518
+  arxiv: '2312.01758'
+method: CILF-CIAE
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'MORPH-II S1: 5,492 white images, 80% training and 20% testing, 5-fold cross-validation; CLIP pre-trained image encoder as backbone with a Fourierformer decoder, AdamW'
+  protocol_id: null
+  metric: mae
+  value: 1.74
+  source: Section 5.1 and Table 1
+  checked: false
+  notes: Full model with the three modules (spatial interaction, channel evolution, error correction).
+- dataset: MORPH-II-Age
+  protocol_stated: 'MORPH-II S2: all images randomly split into training and test sets (80/20%), 5-fold cross-validation; CLIP pre-trained image encoder as backbone with a Fourierformer decoder, AdamW'
+  protocol_id: null
+  metric: mae
+  value: 1.68
+  source: Section 5.1 and Table 1
+  checked: false
+  notes: Full model.
+- dataset: MORPH-II-Age
+  protocol_stated: 'MORPH-II S3: 21,000 images randomly selected from MORPH with a black-white ratio of 1:1 and a female-male ratio of 1:3; split not stated; CLIP pre-trained image encoder as backbone with a Fourierformer decoder, AdamW'
+  protocol_id: null
+  metric: mae
+  value: 1.81
+  source: Section 5.1 and Table 1
+  checked: false
+  notes: Full model.
+- dataset: FG-NET-Age
+  protocol_stated: FG-NET; split or cross-validation scheme not stated; CLIP pre-trained image encoder as backbone with a Fourierformer decoder, AdamW
+  protocol_id: null
+  metric: mae
+  value: 1.78
+  source: Table 1
+  checked: false
+  notes: Last row, all three modules.
+- dataset: CACD-Age
+  protocol_stated: CACD; split not stated; CLIP pre-trained image encoder as backbone with a Fourierformer decoder, AdamW
+  protocol_id: null
+  metric: mae
+  value: 2.83
+  source: Table 1
+  checked: false
+  notes: Last row, all three modules.
+- dataset: FACES-Age
+  protocol_stated: FACES; split not stated; CLIP pre-trained image encoder as backbone with a Fourierformer decoder, AdamW
+  protocol_id: null
+  metric: mae
+  value: 2.13
+  source: Table 1
+  checked: false
+  notes: Last row, all three modules.
+notes: 'Backbone: CLIP image encoder with text prompts, a Fourier-transform based transformer (Fourierformer) and an error-correction module. Read arXiv v3 (Information Fusion preprint format, ''Information Fusion 00 (2024)''); the published version (Neural Networks 2026) was not read and may differ. The main comparison (Figure 6) is a bar chart; values are taken from the text (MORPH-II S1, S2, S3) and from the last row of the ablation Table 1 (all three modules) for the other datasets. The text also gives CS 95.1%, 95.7% and 94.3% on MORPH-II S1 to S3, but states no threshold for these values, so CS is not recorded. Table 1 also gives Adience (0.39, MAE over the age-group index) and SC-FACE (2.27), not recorded. The y-axis of the MAE bars in Figure 6 is labelled ''Mean Square Error'' with values from about 10 to 24, which do not match the MAE values of Table 1. Splits of FG-NET, CACD and FACES are not stated.'

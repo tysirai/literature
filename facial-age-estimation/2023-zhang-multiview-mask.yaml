@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Multi-view Mask Contrastive Learning Graph Convolutional Neural Network for Age Estimation
+  authors:
+  - Yiping Zhang
+  - Yuntao Shou
+  - Tao Meng
+  - Wei Ai
+  - Keqin Li
+  year: 2023
+  venue: arXiv preprint
+  doi: 10.21203/rs.3.rs-3326625/v1
+  arxiv: '2407.16234'
+method: MMCL-GCN
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH-II, 55,134 images of 13,000 people; "Referring to a widely used evaluation protocol [18], the dataset was randomly divided into two non-overlapping parts, the training dataset (80%) and the test dataset (20%)". ViG-S backbone, self-supervised pretraining on ImageNet-1K, supervised training on IMDB-WIKI, then fine-tuning on MORPH-II; ML-IELM regressor.
+  protocol_id: null
+  metric: mae
+  value: 2.13
+  source: Table 1
+  checked: false
+  notes: Row MMCL-GCN. Whether the split is subject-exclusive is not stated.
+- dataset: Adience-Age
+  protocol_stated: Adience Benchmark, 26,580 images of 2,284 people in eight age groups; the fold setup is not described in the paper ("Following the experiment settings in [19]"). ViG-S backbone, pretrained on ImageNet-1K and IMDB-WIKI.
+  protocol_id: null
+  metric: accuracy
+  value: 70.31
+  source: Table 3
+  checked: false
+  notes: Table 3 gives 0.7031 +- 0.0419 (average accuracy), recorded as percent; standard deviation 4.19.
+notes: 'Read arXiv v1 (23 Jul 2024); the DOI is that of the Research Square preprint. Backbone: Vision GNN (ViG-S) with graph masked autoencoding and contrastive pretraining, 2-layer GCN decoder, multi-layer ELM classifier and regressor for the final age. Reported and not recorded: LAP-2016 epsilon-error (Table 2, 0.2157), ablations (Tables 4 and 5), ImageNet-1K linear evaluation. The Table 1 MAE row has 10 values for the 10 methods listed, the last being MMCL-GCN; the text extraction of the table is two-column and the method names were matched by order.'

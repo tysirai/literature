@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Label Distribution Learning for Apparent Age Estimation
+  authors:
+  - Xu Yang
+  - Bin-Bin Gao
+  - Chao Xing
+  - Zeng-Wei Huo
+  - Xiu-Shen Wei
+  - Ying Zhou
+  - Jianxin Wu
+  - Xin Geng
+  year: 2015
+  venue: 2015 IEEE International Conference on Computer Vision Workshop (ICCVW)
+  doi: 10.1109/iccvw.2015.53
+  arxiv: null
+method: DLDL (ICCVW 2015)
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015 apparent age, final test phase; two streams (VGG-16 fine-tuned on MORPH, then on Google/Bing/Baidu/FG-NET/Adience data, then on 3,615 competition images; second CNN with six input types) fused; competition training and validation images (3,615) used for the last fine-tuning; Table 3 of the paper.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.305763
+  source: Table 3
+  checked: false
+  notes: Row SEU-NJU (Ours), rank 4. The Table 3 text value is 0.305763; the conclusion gives 0.3057.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015 apparent age, validation set (1,136 images); fusion of the first stream (VGG-16, KL-divergence loss) and the second stream (own CNN); additional 119,539 collected face images used for training; whether the validation images were used for training in this evaluation is not stated.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.3377
+  source: Table 2
+  checked: false
+  notes: Column After fusing.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015 apparent age, validation set (1,136 images); first stream only (VGG-16 fine-tuned on MORPH, then on collected data, then on the competition data with KL-divergence loss); whether the validation images were used for training in this evaluation is not stated.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.3534
+  source: Table 2
+  checked: false
+  notes: Column The 1st stream.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015 apparent age, validation set (1,136 images); second stream only (own CNN pretrained on the collected images, fine-tuned on the competition data); whether the validation images were used for training in this evaluation is not stated.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.361
+  source: Table 2
+  checked: false
+  notes: Column 2nd stream.
+notes: 'Backbone: VGG-16 (first stream) and an own CNN (second stream). Read from the ICCV 2015 workshop PDF (cv-foundation.org). Only ChaLearn LAP 2015 values are reported; no MAE. The competition set is described as 3,615 images (2,479 in training and 1,136 in validation) while the organizers and other papers give 2,476 training images; the number is copied as printed. Table 2 for the validation set does not say whether the validation images were part of the training data.'

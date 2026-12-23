@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Transfer Learning with Deep CNNs for Gender Recognition and Age Estimation
+  authors:
+  - Philip Smith
+  - Cuixian Chen
+  year: 2018
+  venue: 2018 IEEE International Conference on Big Data (Big Data)
+  doi: 10.1109/bigdata.2018.8621891
+  arxiv: '1811.07344'
+  coverage: partial
+method: Transfer learning with VGG19 and VGGFace
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH-II cleaned, trained on S1 (10,280 images), tested on S2+S3 (44,624 images); images scaled to 200x240, Adadelta; ImageNet-pretrained VGG19 with a new top (weights of the first 16 convolutional layers frozen); age encoded with dynamic label distribution encoding.
+  protocol_id: null
+  metric: mae
+  value: 4.75
+  source: Table VII
+  checked: false
+  notes: Row 'VGG19'. The text gives 4.753 at about 90 epochs (Section VI-B) and 4.778 for the dynamic encoding with sigma 1-4 in Table IV.
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH-II cleaned, trained on S1 (10,280 images), tested on S2+S3 (44,624 images); images scaled to 200x240, Adadelta; VGG16 pre-trained for face recognition (VGGFace) with a new top, age by expected value of a label distribution output.
+  protocol_id: null
+  metric: mae
+  value: 4.32
+  source: Table VII
+  checked: false
+  notes: Row 'VGGFace'. The text gives 4.322 after 25 epochs (Table V).
+- dataset: MORPH-II-Age
+  protocol_stated: MORPH-II cleaned; 80/20 train/test split with no subject in both parts; images scaled to 200x240; a gender classifier (98.60% accuracy) followed by separate male and female age models, each a VGGFace-based network.
+  protocol_id: null
+  metric: mae
+  value: 4.1
+  source: Table VII
+  checked: false
+  notes: Row 'GenderSpecified' (gender-specified hierarchy). The female model reaches 5.22 and the male model 3.79 (Section IX); this test set differs from the S2+S3 set of the other rows.
+notes: 'Read arXiv v1 (18 Nov 2018). Transfer learning from VGG19 (ImageNet) and VGGFace (VGG16) to gender recognition and age estimation on MORPH-II; the paper names no method, so the method field is a short description. Recorded: the three own rows of Table VII. The MORPH-II subsets S1, S2 and S3 follow the scheme of Guo and Mu on a cleaned version of MORPH-II. The rows BIF+OLPP and BIF+KPLS of Table VII are cited from other papers and not recorded. Not recorded: gender accuracy, the tuning results of Sections VI and VII (dense layer size, dropout, 12-crop augmentation, more data with S1+S2, label encodings). Table VII was read from a text extraction in which columns are separated; the three own rows match the values in the running text.'

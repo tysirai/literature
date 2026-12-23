@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Label Distribution Learning With Label Ambiguity
+  authors:
+  - Bin-Bin Gao
+  - Chao Xing
+  - Chen-Wei Xie
+  - Jianxin Wu
+  - Xin Geng
+  year: 2017
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2017.2689998
+  arxiv: '1611.01731'
+method: DLDL
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: Morph (55,134 face images, more than 13,000 subjects, ages 16 to 77); no train/test split provided so 10-fold cross-validation is used; sigma set to 2 for the label distribution. Trained from scratch, prediction by Max (Eq. 8).
+  protocol_id: null
+  metric: mae
+  value: 2.51
+  source: Table I
+  checked: false
+  notes: DLDL (KL, Max); std 0.03
+- dataset: MORPH-II-Age
+  protocol_stated: Morph (55,134 face images, more than 13,000 subjects, ages 16 to 77); no train/test split provided so 10-fold cross-validation is used; sigma set to 2 for the label distribution. Trained from scratch, prediction by expectation (Eq. 9).
+  protocol_id: null
+  metric: mae
+  value: 2.52
+  source: Table I
+  checked: false
+  notes: DLDL (KL, Exp); std 0.03
+- dataset: MORPH-II-Age
+  protocol_stated: Morph (55,134 face images, more than 13,000 subjects, ages 16 to 77); no train/test split provided so 10-fold cross-validation is used; sigma set to 2 for the label distribution. Fine-tuned from VGG-Face, Max.
+  protocol_id: null
+  metric: mae
+  value: 2.42
+  source: Table I
+  checked: false
+  notes: DLDL+VGG-Face (KL, Max); std 0.01
+- dataset: MORPH-II-Age
+  protocol_stated: Morph (55,134 face images, more than 13,000 subjects, ages 16 to 77); no train/test split provided so 10-fold cross-validation is used; sigma set to 2 for the label distribution. Fine-tuned from VGG-Face, Exp.
+  protocol_id: null
+  metric: mae
+  value: 2.43
+  source: Table I
+  checked: false
+  notes: DLDL+VGG-Face (KL, Exp); std 0.01
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: Validation set (VAL, 1,136 images) of ChaLearn LAP 2015; trained on the 2,476 training images only (TRAIN split), the test labels are not published; trained from scratch, prediction by Max; single model; data augmentation (gray-scale and left-right flips)
+  protocol_id: null
+  metric: mae
+  value: 5.49
+  source: Table I
+  checked: false
+  notes: DLDL (KL, Max)
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: Validation set (VAL, 1,136 images) of ChaLearn LAP 2015; trained on the 2,476 training images only (TRAIN split), the test labels are not published; trained from scratch, prediction by Max; single model; data augmentation (gray-scale and left-right flips)
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.44
+  source: Table I
+  checked: false
+  notes: DLDL (KL, Max)
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: Validation set (VAL, 1,136 images) of ChaLearn LAP 2015; trained on the 2,476 training images only (TRAIN split), the test labels are not published; trained from scratch, prediction by expectation; single model; data augmentation (gray-scale and left-right flips)
+  protocol_id: null
+  metric: mae
+  value: 5.34
+  source: Table I
+  checked: false
+  notes: DLDL (KL, Exp)
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: Validation set (VAL, 1,136 images) of ChaLearn LAP 2015; trained on the 2,476 training images only (TRAIN split), the test labels are not published; trained from scratch, prediction by expectation; single model; data augmentation (gray-scale and left-right flips)
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.44
+  source: Table I
+  checked: false
+  notes: DLDL (KL, Exp)
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: Validation set (VAL, 1,136 images) of ChaLearn LAP 2015; trained on the 2,476 training images only (TRAIN split), the test labels are not published; fine-tuned from VGG-Face, prediction by Max; single model; data augmentation (gray-scale and left-right flips)
+  protocol_id: null
+  metric: mae
+  value: 3.62
+  source: Table I
+  checked: false
+  notes: DLDL+VGG-Face (KL, Max)
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: Validation set (VAL, 1,136 images) of ChaLearn LAP 2015; trained on the 2,476 training images only (TRAIN split), the test labels are not published; fine-tuned from VGG-Face, prediction by Max; single model; data augmentation (gray-scale and left-right flips)
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.32
+  source: Table I
+  checked: false
+  notes: DLDL+VGG-Face (KL, Max)
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: Validation set (VAL, 1,136 images) of ChaLearn LAP 2015; trained on the 2,476 training images only (TRAIN split), the test labels are not published; fine-tuned from VGG-Face, prediction by expectation; single model; data augmentation (gray-scale and left-right flips)
+  protocol_id: null
+  metric: mae
+  value: 3.51
+  source: Table I
+  checked: false
+  notes: DLDL+VGG-Face (KL, Exp)
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: Validation set (VAL, 1,136 images) of ChaLearn LAP 2015; trained on the 2,476 training images only (TRAIN split), the test labels are not published; fine-tuned from VGG-Face, prediction by expectation; single model; data augmentation (gray-scale and left-right flips)
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.31
+  source: Table I
+  checked: false
+  notes: DLDL+VGG-Face (KL, Exp)
+notes: The paper names the dataset Morph (55,134 images). It also covers head pose estimation and multi-label classification.

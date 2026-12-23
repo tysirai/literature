@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Stage-wise Adaptive Label Distribution for Facial Age Estimation
+  authors:
+  - Bo Wu
+  - Zhiqi Ai
+  - Jun Jiang
+  - Congcong Zhu
+  - Shugong Xu
+  year: 2025
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2509.00450'
+method: SA-LDL
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'EfficientNetV2 backbone, SGD, input 224x224; MORPH-II (55,134 images from 13,617 subjects): training set 44,228 images, testing set 11,058 images; random or subject-exclusive split not stated'
+  protocol_id: null
+  metric: mae
+  value: 1.75
+  source: Table 1
+  checked: false
+  notes: Row SA-LDL (Ours). The abstract and Table 7 give 1.74 for the same method.
+- dataset: FG-NET-Age
+  protocol_stated: 'EfficientNetV2 backbone, SGD, input 224x224; FG-NET (1,002 images from 82 subjects): training set 799 images, test set 100 images (as stated); split rule not stated'
+  protocol_id: null
+  metric: mae
+  value: 2.15
+  source: Table 2
+  checked: false
+  notes: Row SA-LDL (Ours).
+- dataset: UTKFace-Age
+  protocol_stated: 'EfficientNetV2 backbone, SGD, input 224x224; UTK (23,707 images): training set 18,965 images, testing set 2,371 images (as stated); split rule not stated'
+  protocol_id: null
+  metric: mae
+  value: 4.45
+  source: Table 3
+  checked: false
+  notes: Row SA-LDL (Ours). Table 7 gives 4.43 for the full method.
+- dataset: CACD-Age
+  protocol_stated: 'EfficientNetV2 backbone, SGD, input 224x224; CACD (163,446 images of 2,000 celebrities): training set 145,275 images, test set 10,571 images (as stated); split rule not stated'
+  protocol_id: null
+  metric: mae
+  value: 4.21
+  source: Table 4
+  checked: false
+  notes: Row SA-LDL (Ours). Table 7 gives 4.20 for the full method.
+notes: 'Method: SA-LDL (stage-wise adaptive label distribution learning, with stage-wise adaptive variance SAV and stage-wise adaptive weighted loss SAW). Backbone EfficientNetV2. Read arXiv v1 (30 Aug 2025). Tables 1 and 2 give CS (%) for MORPH-II (92.2) and FG-NET (90.2), but the paper does not state the CS threshold, so CS is not recorded. Inconsistency inside the paper: the abstract and Table 7 (SAV and SAW together) give MORPH-II 1.74, FG-NET 2.15, UTK 4.43 and CACD 4.20, while Tables 1 to 4 give 1.75, 2.15, 4.45 and 4.21; Table 5 gives 2.01 for MORPH-II with SAV only. The values of Tables 1 to 4 are recorded. The stated training and test counts do not add up to the dataset sizes (FG-NET 799 + 100 of 1,002; UTK 18,965 + 2,371 of 23,707).'

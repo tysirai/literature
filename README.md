@@ -8,9 +8,10 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 
 | Path | Content |
 |---|---|
-| `<topic>/` | One file per paper, `<year>-<first-author>-<method>.yaml`. Every other YAML file below the root is also read as a paper file. |
+| `<task>/` | One folder per task, named by the id of the task in `tasks.yaml`. One file per paper, `<year>-<first-author>-<method>.yaml`. Every other YAML file below the root is also read as a paper file, except `tasks.yaml` and `datasets.yaml`. |
 | [`template.yaml`](template.yaml) | A paper file to copy |
 | [`schema/paper.schema.json`](schema/paper.schema.json) | The schema of a paper file (`literature/1`) |
+| [`tasks.yaml`](tasks.yaml) | The tasks, each with a definition, listed before they have papers. A folder is named by the id of its task. The first part is the face domain. |
 | [`datasets.yaml`](datasets.yaml) | Names of datasets that have no card in [tysirai/catalog](https://github.com/tysirai/catalog) |
 | [`tools/check_catalog.py`](tools/check_catalog.py) | The check of the dataset and protocol names against the catalog |
 | [`tools/check_metrics.py`](tools/check_metrics.py) | The check of the metric names against the metric cards of TysirAI |
@@ -19,8 +20,8 @@ A literature table is not a leaderboard. The [TysirAI leaderboards](https://hugg
 
 | Topic | Papers |
 |---|---|
-| [`age/`](age/) | Age estimation from face images: 122 works (98 method papers, 13 comparative studies, 3 dataset papers, 6 reviews, 2 theses), 1081 values, none checked by a person yet. |
-| [`vlm/`](vlm/) | Vision-language models on the MMMU, POPE, Video-MME and MMBench benchmarks: 71 works (66 method papers, 5 dataset papers), 906 values (201 of the overall accuracy on MMMU, 153 of the accuracy or the F1 score on POPE, 203 of the overall accuracy on Video-MME, 349 of the overall score on MMBench), none checked by a person yet. |
+| [`facial-age-estimation/`](facial-age-estimation/) | Age estimation from face images: 122 works (98 method papers, 13 comparative studies, 3 dataset papers, 6 reviews, 2 theses), 1081 values, none checked by a person yet. |
+| [`visual-question-answering/`](visual-question-answering/) | Vision-language models on the MMMU, POPE, Video-MME and MMBench benchmarks: 71 works (66 method papers, 5 dataset papers), 906 values (201 of the overall accuracy on MMMU, 153 of the accuracy or the F1 score on POPE, 203 of the overall accuracy on Video-MME, 349 of the overall score on MMBench), none checked by a person yet. |
 
 Other topics are added one at a time.
 
@@ -65,7 +66,7 @@ Only the values of a method paper are joined. The values of a comparative study 
 uv run --no-project --with pyyaml python tools/build.py --out build
 ```
 
-It writes `build/<topic>.json` (the papers, the values and the join, schema `literature-table/1`), `build/index.json` and `build/index.html`, a static page that reads the two. The JSON files are the interface for other tools. Each push to `main`, and a weekly run, publishes the build with GitHub Pages: the page at `https://tysirai.com/literature/`, the index at `https://tysirai.com/literature/index.json` and one table per topic, for example `https://tysirai.com/literature/age.json`. The leaderboards read by the build are listed in [`tools/boards.json`](tools/boards.json): one base URL per topic that serves `board.json` and `results.jsonl`.
+It writes `build/<topic>.json` (the papers, the values and the join, schema `literature-table/1`), `build/index.json` and `build/index.html`, a static page that reads the two. The JSON files are the interface for other tools. Each push to `main`, and a weekly run, publishes the build with GitHub Pages: the page at `https://tysirai.com/literature/`, the index at `https://tysirai.com/literature/index.json` and one table per topic, for example `https://tysirai.com/literature/facial-age-estimation.json` (the tables are also served under the earlier names `age.json` and `vlm.json`). The leaderboards read by the build are listed in [`tools/boards.json`](tools/boards.json): one base URL per topic that serves `board.json` and `results.jsonl`.
 
 ## Search for new papers
 
@@ -84,7 +85,7 @@ uv run --no-project --with pyyaml python tools/find_new.py --days 30
 
 ## Status
 
-The repository contains the schema, the template, the checks, the topics `age` and `vlm`, and the build of the tables. The tables are mirrored on the Hub as the dataset [tysirai/literature](https://huggingface.co/datasets/tysirai/literature) (the paper files and the built JSON; this repository stays the source). The `literature` tool of the TysirAI MCP server reads the tables, and a weekly search opens an issue with new candidate papers. Still open: the values are not yet checked by a person, and the age papers without an open full text have no values. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
+The repository contains the schema, the template, the checks, the topics `facial-age-estimation` and `visual-question-answering`, and the build of the tables. The tables are mirrored on the Hub as the dataset [tysirai/literature](https://huggingface.co/datasets/tysirai/literature) (the paper files and the built JSON; this repository stays the source). The `literature` tool of the TysirAI MCP server reads the tables, and a weekly search opens an issue with new candidate papers. Still open: the values are not yet checked by a person, and the age papers without an open full text have no values. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
 
 ## Contributing
 

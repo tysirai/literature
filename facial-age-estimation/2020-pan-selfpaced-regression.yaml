@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Paced Deep Regression Forests with Consideration on Underrepresented Examples
+  authors:
+  - Lili Pan
+  - Shijie Ai
+  - Yazhou Ren
+  - Zenglin Xu
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58577-8_17
+  arxiv: '2004.01459'
+  coverage: partial
+method: SPUDRFs
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II (55,134 images): divided into 80% for training and the rest 20% for testing, random division repeated 5 times and the performance averaged. VGG-16 backbone, VGG-Face networks as the pre-trained model.'
+  protocol_id: null
+  metric: mae
+  value: 1.91
+  source: Fig. 4(a) (table of MAE and CS)
+  checked: false
+  notes: Row SPUDRFs.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II (55,134 images): divided into 80% for training and the rest 20% for testing, random division repeated 5 times and the performance averaged. VGG-16 backbone, VGG-Face networks as the pre-trained model.'
+  protocol_id: null
+  metric: cs@5
+  value: 93.31
+  source: Fig. 4(a) (table of MAE and CS), Section 5.4
+  checked: false
+  notes: Row SPUDRFs; the text states 93.31% at error level L = 5.
+- dataset: FG-NET-Age
+  protocol_stated: 'FG-NET (1,002 images of 82 people): leave-one-person-out, the images of one person for testing and the remains for training. VGG-16 backbone pre-trained on IMDB-WIKI.'
+  protocol_id: null
+  metric: mae
+  value: 2.77
+  source: Fig. 5(a) (table of MAE and CS)
+  checked: false
+  notes: Row SPUDRFs.
+notes: 'Read arXiv v4 (6 Aug 2020). Backbone: VGG-16 with deep regression forests (5 trees, depth 6). The method is applied to facial age estimation (Morph II, FG-NET) and head pose estimation (BIWI, not recorded). The comparison tables are inside Fig. 4(a) and Fig. 5(a). The FG-NET CS value (85.53%) is not recorded because the paper does not state its error threshold for FG-NET. The row SP-DRFs of the tables (the earlier method of the same authors, re-run: Morph II MAE 2.02, FG-NET MAE 2.84) and the rows of other methods are not recorded. The DRFs rows of this paper (FG-NET MAE 3.06) differ from the values of the original DRFs paper (3.85).'

@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PML: Progressive Margin Loss for Long-tailed Age Classification'
+  authors:
+  - Zongyong Deng
+  - Hao Liu
+  - Yaoxing Wang
+  - Chenyang Wang
+  - Zekuan Yu
+  - Xuehong Sun
+  year: 2021
+  venue: 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01036
+  arxiv: '2103.02140'
+method: PML
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II (55,134 images of 13,617 subjects), Setting I: dataset randomly divided into training part (80%) and testing part (20%); ResNet-34 backbone pre-trained on ImageNet, no IMDB-WIKI pre-training for this dataset; Adam or SGD'
+  protocol_id: null
+  metric: mae
+  value: 2.15
+  source: Table 2
+  checked: false
+  notes: Row PML. The text of Sec. 4.3 gives 2.150.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II, Setting II: a subset of 5,493 face images from Caucasian descent following the work [54] (split details not stated); ResNet-34 backbone pre-trained on ImageNet, no IMDB-WIKI pre-training for this dataset; Adam or SGD'
+  protocol_id: null
+  metric: mae
+  value: 2.31
+  source: Table 3
+  checked: false
+  notes: Row PML. The text of Sec. 4.3 gives 2.307.
+- dataset: FG-NET-Age
+  protocol_stated: FG-NET (1,002 face images of 82 subjects), leave-one-person-out (LOPO) setting following [31, 43]; ResNet-34 backbone pre-trained on ImageNet; whether IMDB-WIKI pre-training was used is not stated for this dataset
+  protocol_id: null
+  metric: mae
+  value: 2.16
+  source: Table 4
+  checked: false
+  notes: Row PML. The text of Sec. 4.3 says PML achieves the lowest MAE of 2.17.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015, 4,691 images; the set the value is computed on (validation or test) is not stated; whether the validation set was added to training is not stated; ResNet-34 pretrained on ImageNet, no IMDB-WIKI pretraining (the row without asterisk); single model or ensemble not stated
+  protocol_id: null
+  metric: mae
+  value: 3.455
+  source: Table 5
+  checked: false
+  notes: PML without IMDB-WIKI pretraining (row PML).
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015, 4,691 images; the set the value is computed on (validation or test) is not stated; whether the validation set was added to training is not stated; ResNet-34 pretrained on ImageNet, no IMDB-WIKI pretraining (the row without asterisk); single model or ensemble not stated
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.293
+  source: Table 5
+  checked: false
+  notes: PML without IMDB-WIKI pretraining (row PML).
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015, 4,691 images; the set the value is computed on (validation or test) is not stated; whether the validation set was added to training is not stated; ResNet-34 pretrained on ImageNet, then pretrained on IMDB-WIKI (the paper uses only the additional IMDB-WIKI dataset for pre-training on ChaLearn LAP 2015); single model or ensemble not stated
+  protocol_id: null
+  metric: mae
+  value: 2.915
+  source: Table 5
+  checked: false
+  notes: PML* (pretrained on IMDB-WIKI; in Table 2 an asterisk marks IMDB-WIKI pretraining, Table 5 has no such caption). Also stated in the text.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: ChaLearn LAP 2015, 4,691 images; the set the value is computed on (validation or test) is not stated; whether the validation set was added to training is not stated; ResNet-34 pretrained on ImageNet, then pretrained on IMDB-WIKI (the paper uses only the additional IMDB-WIKI dataset for pre-training on ChaLearn LAP 2015); single model or ensemble not stated
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.243
+  source: Table 5
+  checked: false
+  notes: PML* (pretrained on IMDB-WIKI; asterisk meaning taken from the Table 2 caption).
+notes: 'Backbone ResNet-34. Read arXiv 2103.02140 (PDF; Tables 2 to 6 read from rendered pages 7 and 8). Not recorded: the curriculum study on Morph II (Table 6, D1 to D4 trained on 20 to 80 percent of the data). Inconsistencies: FG-NET MAE is 2.16 in Table 4 and 2.17 in the text; Morph II is 2.15 and 2.31 in Tables 2 and 3 and 2.150 and 2.307 in the text. The text says ''we did not use IMDB-WIKI for pretraining in this dataset'' for Morph II.'

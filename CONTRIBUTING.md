@@ -5,7 +5,7 @@ A contribution is a new paper, a new result of a listed paper, or a correction. 
 ## Choose the type
 
 1. `method`: the paper proposes a method. `method` is its name, and `results` holds the values of this method only. When the paper releases several models under this name (the sizes of a model family), each result names its model in its own `method` field, as the paper writes it (for example `InternVL3-8B`). Such a result is not compared with `tysirai_model`, which names one model for the paper as a whole.
-2. `comparative`: the paper runs several existing methods itself under one protocol. `method` is `null`. Each result names the evaluated method in its own `method` field; when the paper that proposed this method is listed, `method_paper` points to its file (for example `age/2018-doe-somenet`).
+2. `comparative`: the paper runs several existing methods itself under one protocol. `method` is `null`. Each result names the evaluated method in its own `method` field; when the paper that proposed this method is listed, `method_paper` points to its file (for example `facial-age-estimation/2018-doe-somenet`).
 3. `review`: the paper surveys the literature. `method` is `null` and `results` is empty. The notes state its scope.
 4. `dataset`: the paper introduces a dataset. `method` is `null`, and `results` holds the baselines that it reports, with `method` in each result.
 
@@ -17,9 +17,10 @@ A paper that proposes a method and also compares it with values cited from other
 
 ## Add a paper
 
-1. Copy [`template.yaml`](template.yaml) to `<topic>/<year>-<first-author>-<method>.yaml`, in lowercase with hyphens, for example `age/2020-doe-somenet.yaml`. A comparative study or a review takes a short name in place of the method, for example `age/2021-doe-survey.yaml`.
-2. Fill in the `paper` block. Write the authors with their full names, in the order of the paper. Give the DOI or the arXiv id when one exists (`2001.01234`, `2001.01234v2` or the old form `cs/0112017`).
-3. Add one item to `results` for each reported value that you take from the paper:
+1. Copy [`template.yaml`](template.yaml) to `<task>/<year>-<first-author>-<method>.yaml`, in lowercase with hyphens, for example `facial-age-estimation/2020-doe-somenet.yaml`. The folder is named by the id of the task in [`tasks.yaml`](tasks.yaml). A comparative study or a review takes a short name in place of the method, for example `facial-age-estimation/2021-doe-survey.yaml`.
+2. Set `taxonomy.task` to the name of the folder. Read the definition of the task in `tasks.yaml` first: a paper belongs to the task whose definition covers it. A task that is not listed is added to `tasks.yaml` in the same pull request, with a definition that says what goes in, what comes out and what is excluded. Its id names the modality when the task exists on another one (age from a face or from a voice), and a variant of a listed task is added as an alias.
+3. Fill in the `paper` block. Write the authors with their full names, in the order of the paper. Give the DOI or the arXiv id when one exists (`2001.01234`, `2001.01234v2` or the old form `cs/0112017`).
+4. Add one item to `results` for each reported value that you take from the paper:
    1. `dataset`: the name of the dataset card in [tysirai/catalog](https://github.com/tysirai/catalog/tree/main/datasets) (for example `AgeDB-Age`). When the dataset has no card, add its name to [`datasets.yaml`](datasets.yaml) in the same pull request and use that name.
    2. `protocol_stated`: the split and the setup, in the words of the paper. Write `not stated` when the paper does not say.
    3. `protocol_id`: leave `null` unless the paper uses exactly a protocol of the catalog, written `<name>@<version>` (for example `age/agedb@v1`).
@@ -29,16 +30,16 @@ A paper that proposes a method and also compares it with values cited from other
       |---|---|---|
       | `mae` | mean absolute error of the age | years |
       | `cs@5` | cumulative score: the share of test images with an absolute error of at most 5 years (any threshold, `cs@3`, `cs@10`) | percent |
-      | `accuracy` | in `age`: accuracy of a classification into age groups, exact group. In `vlm`: share of the questions of a benchmark answered correctly | percent |
-      | `f1` | in `vlm`: F1 score of the answer yes, for a benchmark of yes/no questions (POPE) | percent |
-      | `accuracy_one_off` | in `age`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
+      | `accuracy` | in `facial-age-estimation`: accuracy of a classification into age groups, exact group. In `visual-question-answering`: share of the questions of a benchmark answered correctly | percent |
+      | `f1` | in `visual-question-answering`: F1 score of the answer yes, for a benchmark of yes/no questions (POPE) | percent |
+      | `accuracy_one_off` | in `facial-age-estimation`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 
-      A cumulative score is recorded only when the paper gives it as a number, not when it is only a curve. A paper that writes 0.83 is recorded as 83. A new metric is added to this table and to the schema in the same pull request, and it needs a [metric card](https://github.com/tysirai/tysirai/blob/main/docs/reference/metrics.md) in TysirAI: `tools/check_metrics.py` refuses a name without one. In `age`, `accuracy` and `accuracy_one_off` are the cards `class_accuracy` and `one_off`; the map per topic is `CARD_OF` in `tools/build.py`.
+      A cumulative score is recorded only when the paper gives it as a number, not when it is only a curve. A paper that writes 0.83 is recorded as 83. A new metric is added to this table and to the schema in the same pull request, and it needs a [metric card](https://github.com/tysirai/tysirai/blob/main/docs/reference/metrics.md) in TysirAI: `tools/check_metrics.py` refuses a name without one. In `facial-age-estimation`, `accuracy` and `accuracy_one_off` are the cards `class_accuracy` and `one_off`; the map per topic is `CARD_OF` in `tools/build.py`.
    5. `source`: the table or the page of the value.
    6. `checked`: `true` only if you compared the value with the paper yourself.
-4. Leave `tysirai_model` as `null` unless the model is published under [huggingface.co/tysirai](https://huggingface.co/tysirai).
-5. Run the checks, then open the pull request.
+5. Leave `tysirai_model` as `null` unless the model is published under [huggingface.co/tysirai](https://huggingface.co/tysirai).
+6. Run the checks, then open the pull request.
 
 ## Run the checks
 

@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Unimodal-Concentrated Loss: Fully Adaptive Label Distribution Learning for Ordinal Regression'
+  authors:
+  - Qiang Li
+  - Jingjing Wang
+  - Zhaoliang Yao
+  - Yachun Li
+  - Pengju Yang
+  - Jingwei Yan
+  - Chunmao Wang
+  - Shiliang Pu
+  year: 2022
+  venue: 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01986
+  arxiv: '2204.00309'
+method: Unimodal-concentrated loss
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Five-fold random split (RS) protocol on MORPH Album II (55,134 images of 13,617 subjects): 80 percent of images randomly chosen as the training set and the remaining for testing. VGG-16 pre-trained on IMDB-WIKI, last layer of 101 outputs, 224x224 input, learning rate 0.01 halved every 10K iterations, 60K iterations, batch size 128.'
+  protocol_id: null
+  metric: mae
+  value: 1.86
+  source: Table 1
+  checked: false
+  notes: Row Ours (unimodal-concentrated loss, form ALDL). The same value appears as Ours in Table 3.
+notes: 'Read arXiv v1 (full text PDF). Backbone: VGG-16 for age estimation. The paper also reports head pose estimation on AFLW2000 and BIWI (ResNet-50, trained on 300W-LP), not recorded. Ablations of loss combinations and the hyper-parameter (Tables 4 to 6) are not recorded.'

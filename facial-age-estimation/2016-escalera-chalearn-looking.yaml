@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'ChaLearn Looking at People and Faces of the World: Face AnalysisWorkshop and Challenge 2016'
+  authors:
+  - Sergio Escalera
+  - Mohammad Ali Bagheri
+  - Michel Valstar
+  - Mercedes Torres Torres
+  - Brais Martinez
+  - Xavier Baro
+  - Hugo Jair Escalante
+  - Isabelle Guyon
+  - Georgios Tzimiropoulos
+  - Ciprian Corneanu
+  - Marc Oliu
+  year: 2016
+  venue: 2016 IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2016.93
+  arxiv: null
+method: null
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- method: OrangeLabs
+  dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age challenge, final test phase, test set; validation set use for training and the pretraining data are given per entry in Table 3 of the report (VGG-16 pretrained for face recognition, fine-tuned on IMDB-Wiki and children images from the web, ensemble of 11 + 3 CNNs).
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.2411
+  source: Table 4
+  checked: false
+  notes: Rank 1.
+- method: palm seu
+  dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age challenge, final test phase, test set; validation set use for training and the pretraining data are given per entry in Table 3 of the report (VGG-16 (vggface), three models fine-tuned on IMDB-WIKI parts then on the 2015 and 2016 competition data, plus one directly, ensemble of four).
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.3214
+  source: Table 4
+  checked: false
+  notes: Rank 2.
+- method: cmp+ETH
+  dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: 'ChaLearn LAP 2016 apparent age challenge, final test phase, test set; validation set use for training and the pretraining data are given per entry in Table 3 of the report (DEX model (VGG-16) pretrained on IMDB-WIKI, fine-tuned on the LAP 2015 data; ensemble of SO-SVM classifiers on its features (additional data: only the LAP training and validation sets)).'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.3361
+  source: Table 4
+  checked: false
+  notes: Rank 3.
+- method: WYU CVL
+  dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age challenge, final test phase, test set; validation set use for training and the pretraining data are given per entry in Table 3 of the report.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.3405
+  source: Table 4
+  checked: false
+  notes: Rank 4.
+- method: ITU SiMiT
+  dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age challenge, final test phase, test set; validation set use for training and the pretraining data are given per entry in Table 3 of the report.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.3668
+  source: Table 4
+  checked: false
+  notes: Rank 5.
+- method: Bogazici
+  dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age challenge, final test phase, test set; validation set use for training and the pretraining data are given per entry in Table 3 of the report.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.374
+  source: Table 4
+  checked: false
+  notes: Rank 6.
+- method: MIPAL SNU
+  dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age challenge, final test phase, test set; validation set use for training and the pretraining data are given per entry in Table 3 of the report.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.4569
+  source: Table 4
+  checked: false
+  notes: Rank 7.
+- method: DeepAge
+  dataset: ChaLearn-LAP-2016-Age
+  protocol_stated: ChaLearn LAP 2016 apparent age challenge, final test phase, test set; validation set use for training and the pretraining data are given per entry in Table 3 of the report.
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.4573
+  source: Table 4
+  checked: false
+  notes: Rank 8.
+notes: 'Challenge report. Read from the CVPR 2016 workshop PDF (openaccess.thecvf.com). The paper covers three tracks; only the apparent age track (Section 2, Tables 3 and 4) is recorded. Table 4 gives the test error of eight teams; Table 3 summarizes the methods, with columns that are misaligned in the PDF text extraction, so the per-team pretraining is stated only where Section 2.2 describes the entry. Number of images (Table 2): 4,691 as in 2015; the 2016 dataset size is not restated in this report (see the participant papers: 4,113 training, 1,500 validation, 1,978 test). Accessory, smile and gender tracks (Tables 5 to 8) are not age estimation and are not recorded.'

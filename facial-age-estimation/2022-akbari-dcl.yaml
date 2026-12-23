@@ -1,0 +1,278 @@
+schema: literature/1
+paper:
+  type: method
+  title: Distribution Cognisant Loss for Cross-Database Facial Age Estimation With Sensitivity Analysis
+  authors:
+  - Ali Akbari
+  - Muhammad Awais
+  - Zhen-Hua Feng
+  - Ammarah Farooq
+  - Josef Kittler
+  year: 2022
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2020.3029486
+  arxiv: null
+method: DC loss
+taxonomy:
+  task: facial-age-estimation
+code: https://github.com/Alien84/Cross-Database-Age-Estimation/
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Random splitting (RS) protocol: 5-fold cross validation on the whole MORPH database, 80% training and 20% test. VGG backbone, no ageing-database pretraining.'
+  protocol_id: null
+  metric: mae
+  value: 1.88
+  source: Table 1
+  checked: false
+  notes: Row Proposed.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Random splitting (RS) protocol: 5-fold cross validation on the whole MORPH database, 80% training and 20% test. VGG backbone, no ageing-database pretraining.'
+  protocol_id: null
+  metric: cs@5
+  value: 94.27
+  source: Table 1
+  checked: false
+  notes: Row Proposed; CS with threshold 5 years.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Random splitting (RS) protocol: 5-fold cross validation on the whole MORPH database, 80% training and 20% test. VGG backbone, pre-trained on the BAG database.'
+  protocol_id: null
+  metric: mae
+  value: 1.8
+  source: Table 1
+  checked: false
+  notes: Row Proposed* (external ageing database used for pre-training).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Random splitting (RS) protocol: 5-fold cross validation on the whole MORPH database, 80% training and 20% test. VGG backbone, pre-trained on the BAG database.'
+  protocol_id: null
+  metric: cs@5
+  value: 94.92
+  source: Table 1
+  checked: false
+  notes: Row Proposed*; CS with threshold 5 years.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); train on S1, test on S2+S3. VGG backbone, no ageing-database pretraining.'
+  protocol_id: null
+  metric: mae
+  value: 2.8
+  source: Table 2
+  checked: false
+  notes: Row Proposed, column S1/S2+S3.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); train on S1, test on S2+S3. VGG backbone, no ageing-database pretraining.'
+  protocol_id: null
+  metric: cs@5
+  value: 87.21
+  source: Table 2
+  checked: false
+  notes: Row Proposed, column S1/S2+S3; CS with threshold 5 years.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); train on S2, test on S1+S3. VGG backbone, no ageing-database pretraining.'
+  protocol_id: null
+  metric: mae
+  value: 2.81
+  source: Table 2
+  checked: false
+  notes: Row Proposed, column S2/S1+S3.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); train on S2, test on S1+S3. VGG backbone, no ageing-database pretraining.'
+  protocol_id: null
+  metric: cs@5
+  value: 85.15
+  source: Table 2
+  checked: false
+  notes: Row Proposed, column S2/S1+S3; CS with threshold 5 years.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); average of the two experiments. VGG backbone, no ageing-database pretraining.'
+  protocol_id: null
+  metric: mae
+  value: 2.8
+  source: Table 2
+  checked: false
+  notes: Row Proposed, column Average.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); average of the two experiments. VGG backbone, no ageing-database pretraining.'
+  protocol_id: null
+  metric: cs@5
+  value: 86.18
+  source: Table 2
+  checked: false
+  notes: Row Proposed, column Average; CS with threshold 5 years.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); train on S1, test on S2+S3. VGG backbone, pre-trained on the BAG database.'
+  protocol_id: null
+  metric: mae
+  value: 2.72
+  source: Table 2
+  checked: false
+  notes: Row Proposed*, column S1/S2+S3.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); train on S1, test on S2+S3. VGG backbone, pre-trained on the BAG database.'
+  protocol_id: null
+  metric: cs@5
+  value: 87.34
+  source: Table 2
+  checked: false
+  notes: Row Proposed*, column S1/S2+S3; CS with threshold 5 years.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); train on S2, test on S1+S3. VGG backbone, pre-trained on the BAG database.'
+  protocol_id: null
+  metric: mae
+  value: 2.74
+  source: Table 2
+  checked: false
+  notes: Row Proposed*, column S2/S1+S3.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); train on S2, test on S1+S3. VGG backbone, pre-trained on the BAG database.'
+  protocol_id: null
+  metric: cs@5
+  value: 85.51
+  source: Table 2
+  checked: false
+  notes: Row Proposed*, column S2/S1+S3; CS with threshold 5 years.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); average of the two experiments. VGG backbone, pre-trained on the BAG database.'
+  protocol_id: null
+  metric: mae
+  value: 2.73
+  source: Table 2
+  checked: false
+  notes: Row Proposed*, column Average.
+- dataset: MORPH-II-Age
+  protocol_stated: 'S1/S2+S3 protocol: MORPH divided into S1, S2, S3 (Male:Female about 3, White:Black 1; lists from Yi et al.); average of the two experiments. VGG backbone, pre-trained on the BAG database.'
+  protocol_id: null
+  metric: cs@5
+  value: 86.42
+  source: Table 2
+  checked: false
+  notes: Row Proposed*, column Average; CS with threshold 5 years.
+- dataset: FG-NET-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on the BAG database (212,584 images: cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images; full set), no image or subject of the target database used for training; target database FG-NET. 101 age classes, single model.'
+  protocol_id: null
+  metric: mae
+  value: 2.93
+  source: Table 3
+  checked: false
+  notes: Row Proposed (DC), column FG-NET.
+- dataset: FG-NET-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on the BAG database (212,584 images: cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images; full set), no image or subject of the target database used for training; target database FG-NET. 101 age classes, single model.'
+  protocol_id: null
+  metric: cs@5
+  value: 84.43
+  source: Table 3
+  checked: false
+  notes: Row Proposed (DC), column FG-NET; CS with threshold 5 years.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on the BAG database (212,584 images: cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images; full set), no image or subject of the target database used for training; target database MORPH. 101 age classes, single model.'
+  protocol_id: null
+  metric: mae
+  value: 4.63
+  source: Table 3
+  checked: false
+  notes: Row Proposed (DC), column MORPH.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on the BAG database (212,584 images: cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images; full set), no image or subject of the target database used for training; target database MORPH. 101 age classes, single model.'
+  protocol_id: null
+  metric: cs@5
+  value: 66.03
+  source: Table 3
+  checked: false
+  notes: Row Proposed (DC), column MORPH; CS with threshold 5 years.
+- dataset: FACES-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on the BAG database (212,584 images: cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images; full set), no image or subject of the target database used for training; target database FACES. 101 age classes, single model.'
+  protocol_id: null
+  metric: mae
+  value: 4.47
+  source: Table 3
+  checked: false
+  notes: Row Proposed (DC), column FACES.
+- dataset: FACES-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on the BAG database (212,584 images: cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images; full set), no image or subject of the target database used for training; target database FACES. 101 age classes, single model.'
+  protocol_id: null
+  metric: cs@5
+  value: 69.88
+  source: Table 3
+  checked: false
+  notes: Row Proposed (DC), column FACES; CS with threshold 5 years.
+- dataset: FG-NET-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on a subset of 50K images of the BAG database (cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images), no image or subject of the target database used for training; target database FG-NET. Single model.'
+  protocol_id: null
+  metric: mae
+  value: 3.21
+  source: Table 4
+  checked: false
+  notes: Row Proposed (DC), column FG-NET.
+- dataset: FG-NET-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on a subset of 50K images of the BAG database (cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images), no image or subject of the target database used for training; target database FG-NET. Single model.'
+  protocol_id: null
+  metric: cs@5
+  value: 81.59
+  source: Table 4
+  checked: false
+  notes: Row Proposed (DC), column FG-NET; CS with threshold 5 years.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on a subset of 50K images of the BAG database (cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images), no image or subject of the target database used for training; target database MORPH. Single model.'
+  protocol_id: null
+  metric: mae
+  value: 5.63
+  source: Table 4
+  checked: false
+  notes: Row Proposed (DC), column MORPH.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on a subset of 50K images of the BAG database (cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images), no image or subject of the target database used for training; target database MORPH. Single model.'
+  protocol_id: null
+  metric: cs@5
+  value: 59.13
+  source: Table 4
+  checked: false
+  notes: Row Proposed (DC), column MORPH; CS with threshold 5 years.
+- dataset: FACES-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on a subset of 50K images of the BAG database (cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images), no image or subject of the target database used for training; target database FACES. Single model.'
+  protocol_id: null
+  metric: mae
+  value: 5.9
+  source: Table 4
+  checked: false
+  notes: Row Proposed (DC), column FACES.
+- dataset: FACES-Age
+  protocol_stated: 'Cross-database, subject-exclusive: VGG trained on a subset of 50K images of the BAG database (cleaned IMDB-WIKI, AgeDB, UTKFace and crawled images), no image or subject of the target database used for training; target database FACES. Single model.'
+  protocol_id: null
+  metric: cs@5
+  value: 57.55
+  source: Table 4
+  checked: false
+  notes: Row Proposed (DC), column FACES; CS with threshold 5 years.
+- dataset: FG-NET-Age
+  protocol_stated: 'Cross-dataset: VGG first pre-trained on the BAG database, then trained on MORPH; target database FG-NET, no image or subject of the target used for training. Single model.'
+  protocol_id: null
+  metric: mae
+  value: 5.29
+  source: Table 5
+  checked: false
+  notes: Row Proposed (DC), column FG-NET.
+- dataset: FG-NET-Age
+  protocol_stated: 'Cross-dataset: VGG first pre-trained on the BAG database, then trained on MORPH; target database FG-NET, no image or subject of the target used for training. Single model.'
+  protocol_id: null
+  metric: cs@5
+  value: 63.7
+  source: Table 5
+  checked: false
+  notes: Row Proposed (DC), column FG-NET; CS with threshold 5 years.
+- dataset: FACES-Age
+  protocol_stated: 'Cross-dataset: VGG first pre-trained on the BAG database, then trained on MORPH; target database FACES, no image or subject of the target used for training. Single model.'
+  protocol_id: null
+  metric: mae
+  value: 8.73
+  source: Table 5
+  checked: false
+  notes: Row Proposed (DC), column FACES.
+- dataset: FACES-Age
+  protocol_stated: 'Cross-dataset: VGG first pre-trained on the BAG database, then trained on MORPH; target database FACES, no image or subject of the target used for training. Single model.'
+  protocol_id: null
+  metric: cs@5
+  value: 40.45
+  source: Table 5
+  checked: false
+  notes: Row Proposed (DC), column FACES; CS with threshold 5 years.
+notes: 'Read the author''s accepted manuscript from the Surrey Open Research repository (same title, TPAMI 44(4), 2022). Backbone VGG pre-trained (reference 48), trained with the proposed distribution cognisant (DC) loss, 101 age classes, prediction by the most probable age. CS is the percentage of images with absolute error below 5 years (I set to 5). Not recorded: SC-FACE-ROT, SC-FACE-SUR, T-BAG and MULTI-PIE results, and the sensitivity analysis on gender, ethnicity, expression, pose and camera (Tables 6 to 12). The training database BAG contains AgeDB and UTKFace images; the test subsets for MORPH, FG-NET and FACES are not stated more precisely than the target database. Rows marked with an asterisk in Tables 1 and 2 use an external ageing database for pre-training; the text says this is the BAG database.'

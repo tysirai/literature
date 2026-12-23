@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deeply-learned Hybrid Representations for Facial Age Estimation
+  authors:
+  - Zichang Tan
+  - Yang Yang
+  - Jun Wan
+  - Guodong Guo
+  - Stan Z. Li
+  year: 2019
+  venue: Proceedings of the Twenty-Eighth International Joint Conference on Artificial Intelligence
+  doi: 10.24963/ijcai.2019/492
+  arxiv: null
+method: DHAA
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II (55,134 images), 80-20 protocol: the dataset is randomly divided into two parts, 80% for training and 20% for test. ResNet-18 based network pre-trained on ImageNet; no additional face dataset for pretraining; 256x256 inputs, test image and its flipped copy averaged.'
+  protocol_id: null
+  metric: mae
+  value: 1.908
+  source: Table 3
+  checked: false
+  notes: Row DHAA(ours); the same value in Table 1 (all components).
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II, partial 80-20 protocol: a subset of 5493 face images of Caucasian descent, randomly split with 80% of the images for training and the rest for test. ResNet-18 based network pre-trained on ImageNet; no additional face dataset for pretraining; 256x256 inputs, test image and its flipped copy averaged.'
+  protocol_id: null
+  metric: mae
+  value: 2.487
+  source: Table 3
+  checked: false
+  notes: Row DHAA(ours); the text of Section 4.4 writes 2.448 for this protocol, Tables 1 and 3 give 2.487.
+- dataset: MORPH-II-Age
+  protocol_stated: 'Morph II, S1-S2-S3 protocol: the dataset is split into three non-overlapped subsets S1, S2 and S3; experiments repeated twice and averaged: training with S1 and test with S2+S3, training with S2 and test with S1+S3. ResNet-18 based network pre-trained on ImageNet; no additional face dataset for pretraining.'
+  protocol_id: null
+  metric: mae
+  value: 2.489
+  source: Table 3
+  checked: false
+  notes: Row DHAA(ours); mean over the two train/test runs.
+- dataset: FG-NET-Age
+  protocol_stated: FG-NET (1,002 images of 82 subjects), leave-one-person-out (LOPO). ResNet-18 based network, pre-trained on ImageNet only (no external age dataset for pretraining).
+  protocol_id: null
+  metric: mae
+  value: 3.721
+  source: Table 4
+  checked: false
+  notes: Row DHAA(ours), first value of the pair 3.721/2.595; the text states the pair as without and with a large external age dataset (IMDB-WIKI) for pretraining.
+- dataset: FG-NET-Age
+  protocol_stated: FG-NET (1,002 images of 82 subjects), leave-one-person-out (LOPO). ResNet-18 based network, pre-trained on ImageNet and on IMDB-WIKI.
+  protocol_id: null
+  metric: mae
+  value: 2.595
+  source: Table 4
+  checked: false
+  notes: Row DHAA(ours), second value of the pair 3.721/2.595.
+- dataset: CACD-Age
+  protocol_stated: 'CACD (more than 160 thousand images of 2,000 celebrities): the subset of 1,800 celebrities with less precise labeling for training, 80 celebrities cleaned for validation and 120 cleaned celebrities for test. ResNet-18 based network pre-trained on ImageNet; pretraining on IMDB-WIKI not stated for this dataset; only random horizontal flipping for augmentation.'
+  protocol_id: null
+  metric: mae
+  value: 4.347
+  source: Table 4
+  checked: false
+  notes: Row DHAA(ours).
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'Chalearn LAP 2015: 4691 images, training/validation/test subsets of 2476, 1136 and 1079 images, settings of Rothe et al. and Tan et al.; value on the validation set; ResNet-18 pretrained on ImageNet, then IMDB-WIKI used for pretraining (about 300 thousand images kept); whether the validation set was added to training for this column is not stated; single model or ensemble not stated'
+  protocol_id: null
+  metric: mae
+  value: 3.052
+  source: Table 5
+  checked: false
+  notes: DHAA, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'Chalearn LAP 2015: 4691 images, training/validation/test subsets of 2476, 1136 and 1079 images, settings of Rothe et al. and Tan et al.; value on the validation set; ResNet-18 pretrained on ImageNet, then IMDB-WIKI used for pretraining (about 300 thousand images kept); whether the validation set was added to training for this column is not stated; single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.265
+  source: Table 5
+  checked: false
+  notes: DHAA, validation set.
+- dataset: ChaLearn-LAP-2015-Age
+  protocol_stated: 'Chalearn LAP 2015: 4691 images, training/validation/test subsets of 2476, 1136 and 1079 images, settings of Rothe et al. and Tan et al.; value on the test set; ResNet-18 pretrained on ImageNet, then IMDB-WIKI used for pretraining (about 300 thousand images kept); whether the validation set was added to training for the test value is not stated; single model or ensemble not stated'
+  protocol_id: null
+  metric: epsilon_error
+  value: 0.252
+  source: Table 5
+  checked: false
+  notes: DHAA, test set.
+notes: 'Read the IJCAI 2019 paper (ijcai.org/proceedings/2019/0492.pdf). The method is called Deep Hybrid-Aligned Architecture (DHAA) in the paper. Backbone: ResNet-18 pre-trained on ImageNet. Not recorded: results on the private Web-FaceAge dataset (MAE 3.549), and the ablation rows of Table 1 and the baseline Res18+EX. The Table 3 and 4 rows of other methods are cited from other papers and not recorded. The FG-NET and CACD footnote of Table 4 says pretraining on IMDB-WIKI; the symbol marking the rows is lost in the extracted text, so the two FG-NET values are assigned by the text of Section 4.4.'

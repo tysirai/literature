@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial age estimation and gender classification using multi level local phase quantization
+  authors:
+  - Salah Eddine Bekhouche
+  - Abdelkrim Ouafi
+  - Azeddine Benlamoudi
+  - Abdelmalik Taleb-Ahmed
+  - Abdenour Hadid
+  year: 2015
+  venue: International Conference on Control, Engineering & Information Technology
+  doi: 10.1109/ceit.2015.7233141
+  arxiv: null
+method: ML-LPQ
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Images-of-Groups-Age
+  protocol_stated: 7 age groups (0-2, 3-7, 8-12, 13-19, 20-36, 37-65, 66+); following BeFIT recommendations, trained on a random selection of 3500 faces (500 per age category), tested on an independent uniformly distributed set of 1050 faces (150 per class)
+  protocol_id: null
+  metric: accuracy
+  value: 56
+  source: Table VI
+  checked: false
+  notes: accuracy of exact match (AEM), ML-LPQ level 4 (Table III); multi-class SVM based on one-class SVM
+- dataset: Images-of-Groups-Age
+  protocol_stated: 7 age groups (0-2, 3-7, 8-12, 13-19, 20-36, 37-65, 66+); following BeFIT recommendations, trained on a random selection of 3500 faces (500 per age category), tested on an independent uniformly distributed set of 1050 faces (150 per class)
+  protocol_id: null
+  metric: accuracy_one_off
+  value: 88.8
+  source: Table VI
+  checked: false
+  notes: accuracy allowing an error of one age category (AEO), ML-LPQ level 4 (Table III). The text says AEO = 88.19%, Tables III and VI say 88.8%; the table value is used
+notes: No MAE. Reports age-group classification (7 groups) AEM and AEO (Table VI), and gender accuracy 79.1%, on Images of Groups only (3500 train / 1050 test faces for age).

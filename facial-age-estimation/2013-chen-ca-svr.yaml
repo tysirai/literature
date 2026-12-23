@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cumulative Attribute Space for Age and Crowd Density Estimation
+  authors:
+  - Ke Chen
+  - Shaogang Gong
+  - Tao Xiang
+  - Chen Change Loy
+  year: 2013
+  venue: 2013 IEEE Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2013.319
+  arxiv: null
+method: CA-SVR
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out setting on FG-NET (1,002 images, ages 0-69); Active Appearance Model features; SVR with RBF kernel as second-layer regressor.
+  protocol_id: null
+  metric: mae
+  value: 4.67
+  source: Table 2
+  checked: false
+- dataset: FG-NET-Age
+  protocol_stated: Leave-one-person-out setting on FG-NET (1,002 images, ages 0-69); Active Appearance Model features; SVR with RBF kernel as second-layer regressor.
+  protocol_id: null
+  metric: cs@5
+  value: 74.5
+  source: Table 2
+  checked: false
+  notes: Error level 5.
+- dataset: MORPH-II-Age
+  protocol_stated: 'MORPH (5,475 images, Table 1): randomly split into 80% training and 20% testing, experiments repeated 30 times; Active Appearance Model features.'
+  protocol_id: null
+  metric: mae
+  value: 5.88
+  source: Table 2
+  checked: false
+  notes: Table 4 repeats the value.
+- dataset: MORPH-II-Age
+  protocol_stated: 'MORPH (5,475 images, Table 1): randomly split into 80% training and 20% testing, experiments repeated 30 times; Active Appearance Model features.'
+  protocol_id: null
+  metric: cs@5
+  value: 57.9
+  source: Table 2
+  checked: false
+  notes: Error level 5.
+notes: 'Features: Active Appearance Model; regressor: SVR with RBF kernel on the cumulative attribute vector. The paper also covers crowd counting (UCSD, Mall), not recorded. The MORPH subset has 5,475 images according to Table 1; the paper says it follows the setting of OHRank. Read the CVPR 2013 open-access PDF (openaccess.thecvf.com). The non-cumulative variant NCA-SVR (Table 4) is an ablation baseline and is not recorded.'

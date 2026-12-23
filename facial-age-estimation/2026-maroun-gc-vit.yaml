@@ -1,0 +1,108 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Global-Context Vision Transformer for Facial Age Estimation
+  authors:
+  - Gaby Maroun
+  - Salah Eddine Bekhouche
+  - Jinan Charafeddine
+  - Fadi Dornaika
+  year: 2026
+  venue: Cognitive Computation
+  doi: 10.1007/s12559-026-10605-7
+  arxiv: null
+method: GC-ViT
+taxonomy:
+  task: facial-age-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MORPH-II-Age
+  protocol_stated: Random 80% training / 20% test split following CORAL, 10% of the training split held out for validation (72/8/20); random split, images of the same subject may appear in train and test; GC-ViT-Small trained directly on the target dataset
+  protocol_id: null
+  metric: mae
+  value: 2.41
+  source: Table 1
+  checked: false
+  notes: best single run, no pretraining; mean +/- std over reruns is 2.42 +/- 0.0176 (Table 5)
+- dataset: IMDB-Clean-Age
+  protocol_stated: Original IMDB-Clean split, MiVOLO face-cropping protocol; GC-ViT-Small trained on the target dataset
+  protocol_id: null
+  metric: mae
+  value: 4.85
+  source: Table 3
+  checked: false
+  notes: test MAE of the best single run; validation MAE is 3.90
+- dataset: UTKFace-Age
+  protocol_stated: CORAL partition of UTKFace (13,144 training and 3,287 test images, ages 21-60), MiVOLO face-cropping; pretrained on IMDB-Clean then fine-tuned on UTKFace
+  protocol_id: null
+  metric: mae
+  value: 4.26
+  source: Table 4
+  checked: false
+  notes: IMDB-Clean pretraining, GC-ViT-Small, best single run
+- dataset: UTKFace-Age
+  protocol_stated: CORAL partition of UTKFace (13,144 training and 3,287 test images, ages 21-60), MiVOLO face-cropping; trained from scratch on UTKFace
+  protocol_id: null
+  metric: mae
+  value: 4.59
+  source: Table 10
+  checked: false
+  notes: no pretraining (from scratch)
+- dataset: AFAD-Age
+  protocol_stated: Random 80% training / 20% test split following CORAL, 10% of the training split held out for validation (72/8/20); random split, images of the same subject may appear in train and test; GC-ViT-Small pretrained on IMDB-Clean then fine-tuned on AFAD
+  protocol_id: null
+  metric: mae
+  value: 3.09
+  source: Table 2
+  checked: false
+  notes: Table 2 labels the row "GC-ViT (Ours, IMDB-pre)" and Table 5 gives 3.09 as the best single run (mean 3.10 +- 0.0095 over reruns); the text and Table 10 give 3.11 for IMDB-Clean pretraining and 3.16 from scratch
+- dataset: AFAD-Age
+  protocol_stated: Random 80% training / 20% test split following CORAL, 10% of the training split held out for validation (72/8/20); random split, images of the same subject may appear in train and test; GC-ViT-Small pretrained on IMDB-Clean then fine-tuned on AFAD
+  protocol_id: null
+  metric: cs@5
+  value: 81.5
+  source: Table 2
+  checked: false
+  notes: same run as the MAE of Table 2; the text says "about 81.5%"
+- dataset: MORPH-II-Age
+  protocol_stated: Random 80% training / 20% test split following CORAL, 10% of the training split held out for validation (72/8/20); random split, images of the same subject may appear in train and test; GC-ViT-Small trained directly on the target dataset
+  protocol_id: null
+  metric: cs@5
+  value: 88.78
+  source: Table 1
+  checked: false
+  notes: the demographic analysis section gives 88.77 for the same model
+- dataset: MORPH-II-Age
+  protocol_stated: Random 80% training / 20% test split following CORAL, 10% of the training split held out for validation (72/8/20); random split, images of the same subject may appear in train and test; GC-ViT-Small trained directly on the target dataset
+  protocol_id: null
+  metric: cs@10
+  value: 99.05
+  source: Demographic Error Analysis on MORPH II (text)
+  checked: false
+  notes: given in the text for the full test set, no table
+- dataset: IMDB-Clean-Age
+  protocol_stated: Original IMDB-Clean split, MiVOLO face-cropping protocol; GC-ViT-Small trained on the target dataset
+  protocol_id: null
+  metric: cs@5
+  value: 62.25
+  source: Table 3
+  checked: false
+  notes: test split; the validation split gives 72.20
+- dataset: IMDB-Clean-Age
+  protocol_stated: Original IMDB-Clean split, MiVOLO face-cropping protocol; GC-ViT-Small trained on the target dataset
+  protocol_id: null
+  metric: cs@10
+  value: 89
+  source: Comparison to the State of the Art (text)
+  checked: false
+  notes: test split; stated in the text as "the test CS@10 remains high at 89%", no table
+- dataset: UTKFace-Age
+  protocol_stated: CORAL partition of UTKFace (13,144 training and 3,287 test images, ages 21-60), MiVOLO face-cropping; pretrained on IMDB-Clean then fine-tuned on UTKFace
+  protocol_id: null
+  metric: cs@5
+  value: 67.69
+  source: Table 4
+  checked: false
+notes: Splits are random image-level, so identities can overlap between train and test; the paper says results are not subject-disjoint. Also reports Pearson correlation, repeated-run statistics, ablations and zero-shot cross-dataset MAE (Table 15, not recorded).
