@@ -65,6 +65,11 @@ with tempfile.TemporaryDirectory() as tmp:
     assert board[("tysirai/Ours", "C-Age", "accuracy")] == {"age/c@v1": 50.0} and board[("tysirai/Ours", "C-Age", "accuracy_one_off")] == {"age/c@v1": 90.0}
     assert ("tysirai/Ours", "C-Age", "class_accuracy") not in board
     assert ("tysirai/Ours", "C-Age", "class_accuracy") in build.load_board((tmp / "board").as_uri(), "visual-question-answering")  # the map of age is not applied to another topic
+    (tmp / "one").mkdir()  # a board of one protocol names it once, not per test set
+    (tmp / "one" / "board.json").write_text(json.dumps({"protocol": {"ref": "brain/f@v1"}, "datasets": [{"name": "F", "card": "tysirai/F-Cls@v1"}]}), "utf-8")
+    (tmp / "one" / "results.jsonl").write_text(json.dumps({"model": "tysirai/P", "datasets": {"F": {"accuracy": 0.93, "f1_macro": 0.92}}}) + "\n", "utf-8")
+    one = build.load_board((tmp / "one").as_uri(), "brain-tumor-classification")
+    assert one[("tysirai/P", "F-Cls", "accuracy")] == {"brain/f@v1": 93.0} and one[("tysirai/P", "F-Cls", "f1")] == {"brain/f@v1": 92.0}, one
     build.build(tmp / "repo", tmp / "out2", {}, tmp / "catalog")
     statuses = {r["status"] for r in json.loads((tmp / "out2" / "facial-age-estimation.json").read_text("utf-8"))["results"]}
     assert statuses == {"no_board", "not_covered"}, statuses  # no board configured is not the same as not on the board

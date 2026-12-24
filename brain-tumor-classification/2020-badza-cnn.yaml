@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Classification of Brain Tumors from MRI Images Using a Convolutional Neural Network
+  authors:
+  - Milica M. Badža
+  - Marko Č. Barjaktarović
+  year: 2020
+  venue: Applied Sciences
+  doi: 10.3390/app10061999
+  arxiv: null
+method: 22-layer CNN
+taxonomy:
+  task: brain-tumor-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Figshare-Brain-Tumor-Cls
+  protocol_stated: subject-wise 10-fold cross-validation (a subject's data is in only one set), augmented
+    dataset; 6/2/2 portions for train/validation/test
+  protocol_id: null
+  metric: accuracy
+  value: 88.48
+  source: Table 2
+  checked: false
+- dataset: Figshare-Brain-Tumor-Cls
+  protocol_stated: record-wise 10-fold cross-validation (random split of images), augmented dataset
+  protocol_id: null
+  metric: accuracy
+  value: 96.56
+  source: Table 2
+  checked: false
+notes: Trained from scratch (Glorot initialization). Own 10 folds, not cvind.mat. Without augmentation
+  Table 2 gives 84.45 subject-wise and 95.40 record-wise.

@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Mask-Aligned Class Activation Maps for Brain Tumor MRI: A Controlled Evaluation of Localization,
+    Annotation Cost, and Reliability'
+  authors:
+  - Ha Anh Vu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.16849'
+method: MA-CAM (MobileNetV3-Large)
+taxonomy:
+  task: brain-tumor-classification
+code: https://github.com/AnhVH-FPT/MA-CAM
+weights: null
+tysirai_model: null
+results:
+- dataset: Figshare-Brain-Tumor-Cls
+  protocol_stated: official patient-wise five-fold cross-validation (cvind.mat), inner patient-grouped
+    train/validation/calibration split, mean over 5 folds and 3 seeds, slice level
+  protocol_id: null
+  metric: f1
+  value: 94.1
+  source: Table 3
+  checked: false
+notes: Preprint. ImageNet-pretrained backbone, tumor masks used in training. Only slice macro-F1 and patient
+  accuracy (94.7) are reported; Table 3 baseline macro-F1 is 93.5.
