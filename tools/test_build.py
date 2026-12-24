@@ -69,9 +69,13 @@ with tempfile.TemporaryDirectory() as tmp:
     statuses = {r["status"] for r in json.loads((tmp / "out2" / "facial-age-estimation.json").read_text("utf-8"))["results"]}
     assert statuses == {"no_board", "not_covered"}, statuses  # no board configured is not the same as not on the board
     assert table["coverage"] == {"papers": 5, "by_type": {"comparative": 1, "method": 3, "review": 1}, "papers_with_our_model": 3,
-                                 "papers_with_our_value": 2, "values": 9, "values_checked": 0}, table["coverage"]
+                                 "papers_with_our_value": 2, "values": 9, "datasets": 3, "values_checked": 0}, table["coverage"]
     assert [t["topic"] for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"]] == ["facial-age-estimation"]
-    assert (tmp / "out" / "index.html").is_file()
+    pages = {name: (tmp / "out" / name / "index.html").read_text("utf-8") for name in ("", "tasks", "facial-age-estimation")}
+    assert ['data-page="home"' in pages[""], 'data-page="tasks"' in pages["tasks"], 'data-page="task" data-topic="facial-age-estimation"' in pages["facial-age-estimation"]] == [True] * 3
+    assert "<h1>T</h1>" in pages["facial-age-estimation"] and "9 values reported by 5 papers on 3 datasets" in pages["facial-age-estimation"]  # the title of the task, from tasks.yaml
+    assert not any("__" in text.split("<script>")[0] for text in pages.values())  # every field of the template is filled
+    assert not (tmp / "out" / "u").exists()  # a task without papers has no page
     assert (tmp / "out" / "age.json").read_bytes() == (tmp / "out" / "facial-age-estimation.json").read_bytes()  # the old address
     assert [(t["name"], t["papers"]) for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["tasks"]] == [("facial-age-estimation", 5), ("u", 0)]  # a task is listed before it has papers
     assert json.loads((tmp / "out" / "index.json").read_text("utf-8"))["tasks"][1]["excludes"] == ["facial-age-estimation"]  # the pair is on both tasks

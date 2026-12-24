@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TysirAI literature tables</title>
-<meta name="description" content="The results that papers report, per task, with the stated protocol and the source of each value.">
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
 <link rel="icon" type="image/svg+xml" href="https://tysirai.com/logo.svg">
 <link rel="stylesheet" href="https://tysirai.com/assets/tysirai.css">
 <style>
@@ -12,13 +12,18 @@
   :root { --width: 1240px; }
   body { font-size: 15px; line-height: 1.5; }
   h1 { font-size: 26px; letter-spacing: -0.01em; margin: 28px 0 6px; }
+  .crumbs { margin: 22px 0 0; }
+  .crumbs:not([hidden]) + h1 { margin-top: 2px; }
+  #topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
+  a.card { display: block; color: inherit; text-decoration: none; }
+  a.card:hover, a.card:focus-visible { border-color: var(--accent); }
+  a.card .tag { margin: 0 4px 8px 0; }
   h2 { font-size: 20px; margin: 40px 0 6px; }
   .sub { margin: 0 0 14px; }
   form { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 18px 0 10px; align-items: end; }
   form .btn { padding: 5px 12px; font-weight: 400; background: var(--card); }
   th button { font-weight: 600; background: none; border: 0; cursor: pointer; padding: 0; }
-  th[aria-sort=ascending] button::after { content: " \2191"; }
-  th[aria-sort=descending] button::after { content: " \2193"; }
+  th button .icon { margin-left: 4px; }
   td.protocol { max-width: 30rem; color: var(--muted); font-size: 13px; }
   td button.link { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; text-align: left; }
   tr[aria-selected=true] td { background: var(--card); }
@@ -39,7 +44,7 @@
   footer { margin-top: 48px; }
 </style>
 </head>
-<body>
+<body data-page="__PAGE__" data-topic="__TOPIC__">
 <header><div class="wrap"><nav>
   <a class="brand" href="https://tysirai.com/"><img src="https://tysirai.com/logo.svg" alt="" width="28" height="28">Tysir<span>AI</span></a>
   <ul>
@@ -51,18 +56,28 @@
 </nav></div></header>
 
 <main class="wrap">
-<h1>Literature tables</h1>
-<p class="sub">The results that papers report, per task. This is not a leaderboard: the values are copied from the papers, which use different protocols,
+<p id="crumbs" class="crumbs small" data-on="task tasks"></p>
+<h1>__H1__</h1>
+<p class="sub" data-on="home task">The results that papers report, per task. This is not a leaderboard: the values are copied from the papers, which use different protocols,
 so two values are comparable only when their stated protocols agree. A value marked <span class="tag accent">ours</span> is the one of the
 <a href="https://huggingface.co/tysirai">TysirAI leaderboard</a> for the model of the paper.</p>
 
+<div data-on="home">
+<div id="topics"></div>
+<p><a href="tasks/">All tasks and modalities</a>: every task that a paper file can name, with its definition. To add a paper or to correct a value, see
+<a href="https://github.com/tysirai/literature/blob/main/CONTRIBUTING.md">the contribution guide</a>.</p>
+</div>
+
+<div data-on="task">
+<p id="definition"></p>
 <form id="filters" onsubmit="return false">
   <label>Task <select id="topic"></select></label>
   <label>Dataset <select id="dataset"></select></label>
   <label>Metric <select id="metric"></select></label>
   <label>Type of paper <select id="type"></select></label>
   <label>Search <input id="search" type="search" placeholder="method, author, title, protocol"></label>
-  <button id="csv" class="btn" type="button">Download CSV</button>
+  <button id="csv" class="btn" type="button"><span class="icon icon-download" aria-hidden="true"></span> Download CSV</button>
+  <button id="copy" class="btn" type="button"><span class="icon icon-copy" aria-hidden="true"></span> <span id="copy-text">Copy link</span></button>
 </form>
 
 <p id="coverage" class="callout" aria-live="polite"></p>
@@ -98,7 +113,9 @@ so two values are comparable only when their stated protocols agree. A value mar
   <summary>Papers without recorded values <span id="others-count" class="count"></span></summary>
   <ul id="others"></ul>
 </details>
+</div>
 
+<div data-on="tasks">
 <h2 id="tasks-title">Tasks</h2>
 <p class="sub">Every task that a paper file can name, from <a href="https://github.com/tysirai/catalog/blob/main/tasks.yaml"><code>tasks.yaml</code></a>
 of the catalog. A task without papers is listed and not covered yet.</p>
@@ -112,6 +129,7 @@ of the catalog. A task without papers is listed and not covered yet.</p>
   <thead><tr><th scope="col">Modality</th><th scope="col">Name</th><th scope="col">Axes</th><th scope="col">Definition</th></tr></thead>
   <tbody id="modalities"></tbody>
 </table></div>
+</div>
 </main>
 
 <footer><div class="wrap">Source and contributions: <a href="https://github.com/tysirai/literature">github.com/tysirai/literature</a>.
@@ -120,7 +138,16 @@ Apache-2.0. The papers belong to their authors; cite the paper of a value, not t
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
+const page = document.body.dataset.page;  // home, task or tasks: written by tools/build.py
+const root = page === "home" ? "" : "../";  // the JSON files and the first page are one folder up from the other pages
 const el = (tag, text, attrs) => { const e = document.createElement(tag); if (text != null) e.textContent = text; Object.assign(e, attrs || {}); return e; };
+const icon = (name) => { const e = el("span", null, { className: `icon icon-${name}` }); e.setAttribute("aria-hidden", "true"); return e; };
+const MODALITY_ICON = { image: "image", text: "type", audio: "audio-lines", video: "video" };  // a modality without an icon shows its name only
+const modalityTags = (task) => (task.input_modality || []).map((m) => {
+  const tag = el("span", null, { className: "tag" });
+  tag.append(...(MODALITY_ICON[m] ? [icon(MODALITY_ICON[m]), " "] : []), m);
+  return tag;
+});
 const percent = (metric) => ["cs@", "accuracy", "f1", "anls"].some((p) => metric.startsWith(p));  // same list as PERCENT in build.py
 const STATUS = {
   reproduced: "reproduced (same protocol)", differs: "differs (same protocol)", not_comparable: "tested, protocol differs or is unknown",
@@ -141,7 +168,8 @@ let wanted = new URLSearchParams(location.hash.slice(1));  // the view named by 
 
 const unit = (metric) => (percent(metric) ? " %" : "");
 const number = (r) => r.value.toFixed(Math.max(percent(r.metric) ? 1 : 2, Math.min(4, (String(r.value).split(".")[1] || "").length))) + unit(r.metric);
-const titleOf = (name) => (index.tasks.find((t) => t.name === name) || { title: name }).title;
+const taskOf = (name) => index.tasks.find((t) => t.name === name) || { name, title: name };
+const titleOf = (name) => taskOf(name).title;
 
 function options(select, values, all, label) {
   const keep = select.value;
@@ -174,6 +202,11 @@ function paperCell(p) {
   if (p.venue) td.append(el("div", p.venue, { className: "small" }));
   if (p.type !== "method") td.append(el("span", p.type, { className: "tag" }), " ");
   if (p.coverage === "partial") td.append(el("span", "partly on this task", { className: "tag" }));
+  if (p.code) {
+    const code = el("a", null, { href: p.code, className: "small" });
+    code.append(icon("code"), " code");
+    td.append(el("div"), code);
+  }
   return td;
 }
 
@@ -264,8 +297,12 @@ function header() {
   $("head").replaceChildren(...COLUMNS.filter(([key]) => all || key !== "dataset").map(([key, title, by]) => {
     const th = el("th", by ? null : title, { scope: "col", className: key === "value" ? "num" : "" });
     if (by) {
-      th.append(el("button", title, { type: "button", onclick: () => { sort = { key, down: sort.key === key ? !sort.down : key === "year" }; draw(); } }));
-      if (sort.key === key) th.setAttribute("aria-sort", sort.down ? "descending" : "ascending");
+      const button = el("button", title, { type: "button", onclick: () => { sort = { key, down: sort.key === key ? !sort.down : key === "year" }; draw(); } });
+      if (sort.key === key) {
+        th.setAttribute("aria-sort", sort.down ? "descending" : "ascending");  // the state for a screen reader; the arrow is for the eye
+        button.append(icon(sort.down ? "arrow-down" : "arrow-up"));
+      }
+      th.append(button);
     }
     return th;
   }));
@@ -293,7 +330,11 @@ function draw() {
     const marks = el("td");
     if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r.metric)}`, { className: "tag accent", title: `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
     else if (r.status !== "not_covered") marks.append(el("span", STATUS[r.status] || r.status, { className: "tag" }));
-    if (r.checked) marks.append(" ", el("span", "checked", { className: "tag", title: "A person compared this value with the paper" }));
+    if (r.checked) {
+      const checked = el("span", null, { className: "tag", title: "A person compared this value with the paper" });
+      checked.append(icon("circle-check"), " checked");
+      marks.append(" ", checked);
+    }
     tr.append(el("td", r.method), paperCell(p), ...(all ? [el("td", r.dataset)] : []), el("td", r.metric.replace("_", " ")),
       el("td", number(r), { className: "num" }), el("td", r.protocol_stated, { className: "protocol" }), notes, marks);
     return tr;
@@ -310,7 +351,8 @@ function draw() {
     li.append(...paperCell(p).childNodes, el("span", ` ${p.title}. ${p.notes || ""}`));
     return li;
   }));
-  const view = { topic: $("topic").value, dataset: $("dataset").value, metric: $("metric").value, type: $("type").value, q: $("search").value.trim(),
+  // "all" is written, so that an address without a dataset means the default view and not every dataset
+  const view = { dataset: $("dataset").value || "all", metric: $("metric").value, type: $("type").value, q: $("search").value.trim(),
     sort: sort.key === "year" && sort.down ? "" : `${sort.key}${sort.down ? "-down" : ""}` };
   history.replaceState(null, "", "#" + new URLSearchParams(Object.entries(view).filter(([, v]) => v)).toString());
 }
@@ -333,7 +375,7 @@ async function load(file) {
   const mine = ++request;
   let fetched;
   try {
-    const response = await fetch(file);
+    const response = await fetch(root + file);
     if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
     fetched = await response.json();
   } catch (error) {
@@ -353,7 +395,7 @@ async function load(file) {
   options($("dataset"), datasets, "all datasets");
   options($("type"), [...new Set(table.papers.map((p) => p.type))].sort(), "all");
   // one dataset at a time by default: the one with the most values
-  $("dataset").value = wanted.has("topic") && !wanted.has("dataset") ? "" : mostFrequent(table.results.map((r) => r.dataset)) || "";
+  $("dataset").value = wanted.get("dataset") === "all" ? "" : mostFrequent(table.results.map((r) => r.dataset)) || "";
   if (wanted.has("dataset")) pick($("dataset"), wanted.get("dataset"));
   metricsOfDataset(wanted.get("metric"));
   $("type").value = "";
@@ -381,7 +423,7 @@ function tasks() {
     for (const t of list) {
       const dt = el("dt", t.title + " ");
       dt.append(el("code", t.name), " ", el("span", `from ${t.input_modality.join(", ")}`, { className: "tag" }), " ");
-      if (t.papers) dt.append(el("a", `${t.papers} papers`, { href: `#topic=${t.name}`, onclick: () => { $("topic").value = t.name; $("topic").dispatchEvent(new Event("change")); scrollTo(0, 0); } }));
+      if (t.papers) dt.append(el("a", `${t.papers} papers`, { href: `${root}${t.name}/` }));
       const dd = el("dd", t.definition);
       if (t.aliases) dd.append(el("div", `Also called: ${t.aliases.join(", ")}.`, { className: "small" }));
       if (t.excludes) dd.append(el("div", `Not the same as: ${t.excludes.map(titleOf).join(", ")}.`, { className: "small" }));
@@ -393,29 +435,65 @@ function tasks() {
   $("tasks-title").textContent = `Tasks (${index.tasks.length})`;
 }
 
-(async () => {
-  index = await (await fetch("index.json")).json();
-  index.tasks = index.tasks || [];
-  options($("topic"), index.topics.map((t) => t.topic), null, titleOf);
-  tasks();
-  $("modalities").replaceChildren(...(index.modalities || []).map((m) => {
-    const tr = el("tr");
-    const name = el("td");
-    name.append(el("code", m.name));
-    if (m.parent) name.append(el("div", `a kind of ${m.parent}`, { className: "small" }));
-    tr.append(el("td", m.title), name, el("td", m.axes.join(" x ") || "no fixed axes"), el("td", m.definition));
-    return tr;
+function home() {
+  // an address of the single page of before (#topic=...) goes to the page of its task, with the rest of its view
+  const old = wanted.get("topic");
+  if (old && index.topics.some((t) => t.topic === old)) {
+    wanted.delete("topic");
+    if (!wanted.has("dataset")) wanted.set("dataset", "all");  // such an address showed every dataset
+    location.replace(`${old}/#${wanted}`);
+    return;
+  }
+  $("topics").replaceChildren(...index.topics.map((t) => {
+    const card = el("a", null, { className: "card", href: `${t.topic}/` });
+    const tags = el("div");
+    tags.append(...modalityTags(taskOf(t.topic)));
+    card.append(el("h3", titleOf(t.topic)), tags, el("p", `${t.papers} papers, ${t.values} reported values on ${t.datasets} datasets, ${t.values_checked} checked by a person.`));
+    return card;
   }));
-  const file = (name) => index.topics.find((t) => t.topic === name).file;
-  $("topic").addEventListener("change", () => load(file($("topic").value)));
+}
+
+function crumbs(here) {
+  $("crumbs").replaceChildren(el("a", "Literature tables", { href: root || "./" }), " / ", here);
+}
+
+(async () => {
+  for (const e of document.querySelectorAll("[data-on]")) e.hidden = !e.dataset.on.split(" ").includes(page);
+  index = await (await fetch(root + "index.json")).json();
+  index.tasks = index.tasks || [];
+  if (page === "home") return home();
+  if (page === "tasks") {
+    crumbs("Tasks and modalities");
+    tasks();
+    $("modalities").replaceChildren(...(index.modalities || []).map((m) => {
+      const tr = el("tr");
+      const name = el("td");
+      name.append(el("code", m.name));
+      if (m.parent) name.append(el("div", `a kind of ${m.parent}`, { className: "small" }));
+      tr.append(el("td", m.title), name, el("td", m.axes.join(" x ") || "no fixed axes"), el("td", m.definition));
+      return tr;
+    }));
+    $("task-search").addEventListener("input", tasks);
+    return;
+  }
+  const topic = document.body.dataset.topic;
+  const task = taskOf(topic);
+  crumbs(task.title);
+  $("definition").append(...modalityTags(task), " ", task.definition || "");
+  options($("topic"), index.topics.map((t) => t.topic), null, titleOf);
+  $("topic").value = topic;
+  $("topic").addEventListener("change", () => { location.href = `../${$("topic").value}/`; });  // each task has its page
   $("dataset").addEventListener("change", () => { metricsOfDataset(); draw(); });
   for (const id of ["metric", "type"]) $(id).addEventListener("change", draw);
   $("search").addEventListener("input", draw);
-  $("task-search").addEventListener("input", tasks);
   $("csv").addEventListener("click", csv);
-  if (wanted.has("topic")) pick($("topic"), wanted.get("topic"));
-  if (index.topics.length) await load(file($("topic").value));
-})().catch((error) => { $("coverage").textContent = `The tables could not be loaded: ${error.message}`; });
+  $("copy").addEventListener("click", async () => {
+    await navigator.clipboard.writeText(location.href);
+    $("copy-text").textContent = "Copied";
+    setTimeout(() => { $("copy-text").textContent = "Copy link"; }, 2000);
+  });
+  await load(index.topics.find((t) => t.topic === topic).file);
+})().catch((error) => { document.querySelector("h1").after(el("p", `The tables could not be loaded: ${error.message}`, { className: "callout warn" })); });
 </script>
 </body>
 </html>
