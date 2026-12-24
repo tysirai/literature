@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MixFace: Improving face verification with a focus on fine‐grained conditions'
+  authors:
+  - Junuk Jung
+  - Sungbin Son
+  - Joochan Park
+  - Yongjun Park
+  - Seonhoon Lee
+  - Heung‐Seon Oh
+  year: 2024
+  venue: ETRI Journal
+  doi: 10.4218/etrij.2023-0167
+  arxiv: '2111.01717'
+method: MixFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/Jung-Jun-Uk/mixface.git
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: MixFace (MS1M-R)
+  protocol_stated: Trained on MS1M-R. ResNet-34, MixFace loss, features of the original and the flipped image concatenated, best threshold found on the test set, model selected as the best on LFW. Column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.68
+  source: Table 5
+  checked: false
+- dataset: CFP-FP
+  method: MixFace (MS1M-R)
+  protocol_stated: Trained on MS1M-R. ResNet-34, MixFace loss, features of the original and the flipped image concatenated, best threshold found on the test set, model selected as the best on LFW. Column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 97.74
+  source: Table 5
+  checked: false
+- dataset: AgeDB-30
+  method: MixFace (MS1M-R)
+  protocol_stated: Trained on MS1M-R. ResNet-34, MixFace loss, features of the original and the flipped image concatenated, best threshold found on the test set, model selected as the best on LFW. Column AgeDB. The paper writes AgeDB (the paper writes AgeDB30 in the introduction).
+  protocol_id: null
+  metric: accuracy
+  value: 97.25
+  source: Table 5
+  checked: false
+- dataset: LFW
+  method: MixFace (MS1M-R+T4)
+  protocol_stated: Trained on MS1M-R+T4 (MS1M-RetinaFace and the K-FACE training set T4). ResNet-34, MixFace loss, features of the original and the flipped image concatenated, best threshold found on the test set, model selected as the best on LFW. Column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.53
+  source: Table 5
+  checked: false
+- dataset: CFP-FP
+  method: MixFace (MS1M-R+T4)
+  protocol_stated: Trained on MS1M-R+T4 (MS1M-RetinaFace and the K-FACE training set T4). ResNet-34, MixFace loss, features of the original and the flipped image concatenated, best threshold found on the test set, model selected as the best on LFW. Column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 96.32
+  source: Table 5
+  checked: false
+- dataset: AgeDB-30
+  method: MixFace (MS1M-R+T4)
+  protocol_stated: Trained on MS1M-R+T4 (MS1M-RetinaFace and the K-FACE training set T4). ResNet-34, MixFace loss, features of the original and the flipped image concatenated, best threshold found on the test set, model selected as the best on LFW. Column AgeDB. The paper writes AgeDB (the paper writes AgeDB30 in the introduction).
+  protocol_id: null
+  metric: accuracy
+  value: 95.56
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v3. Not recorded: verification accuracy on the K-FACE test sets Q1 to Q4 (Tables 3 to 5).'

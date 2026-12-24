@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Web-scale training for face identification
+  authors:
+  - Yaniv Taigman
+  - Ming Yang
+  - Marc'Aurelio Ranzato
+  - Lior Wolf
+  year: 2015
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2015.7298891
+  arxiv: '1406.5266'
+method: Semantic bootstrapping
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: 1024+
+  protocol_stated: Trained on DB2, a private bootstrapped set of 55,000 identities (4.5M faces). Single network with 1024-dimensional representation and enlarged locally-connected layers; LFW unrestricted protocol with labeled outside data, kernel SVM on top of the distance vectors, cropped faces.
+  protocol_id: null
+  metric: accuracy
+  value: 98.0
+  source: Table 3
+  checked: false
+- dataset: LFW
+  method: Fusion
+  protocol_stated: Trained on DB1 (4M images of 4,030 identities), Random-108K, Random-250K and Bootstrap-55K, private sets. Concatenated features of four networks, all 1024-dimensional; LFW unrestricted protocol with labeled outside data, kernel SVM.
+  protocol_id: null
+  metric: accuracy
+  value: 98.37
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The paper gives the method no single name; 1024+ and Fusion are the column names of Table 3. Tables 1 and 2 (representation size and training set studies) are not recorded. Also not recorded: LFW closed-set and open-set identification and results on an internal dataset (Table 4).'

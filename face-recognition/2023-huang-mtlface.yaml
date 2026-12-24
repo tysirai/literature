@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'When Age-Invariant Face Recognition Meets Face Age Synthesis: A Multi-Task Learning Framework and a New Benchmark'
+  authors:
+  - Zhizhong Huang
+  - Junping Zhang
+  - Hongming Shan
+  year: 2023
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2022.3217882
+  arxiv: '2210.09835'
+  coverage: partial
+method: MTLFace
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on SCAF. MTLFace, ResNet-50 encoder, CosFace loss, fine-tuning with FT-Sel, LFW verification, column LFW of Table 9.
+  protocol_id: null
+  metric: accuracy
+  value: 99.55
+  source: Table 9
+  checked: false
+- dataset: AgeDB-30
+  protocol_stated: Trained on SCAF. MTLFace, ResNet-50 encoder, CosFace loss, fine-tuning with FT-Sel, AgeDB 30-year protocol, 10-fold cross-validation with 300 positive and 300 negative pairs per fold.
+  protocol_id: null
+  metric: accuracy
+  value: 96.45
+  source: Table 2
+  checked: false
+- dataset: CALFW
+  protocol_stated: Trained on LCAF. MTLFace, ResNet-50 encoder, CosFace loss, fine-tuning with FT-Sel, CALFW, same protocol as LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 95.98
+  source: Table 3
+  checked: false
+  notes: Table 8 (ablation, training set not named there) gives 94.97 for MTLFace w/ FT-Sel on CALFW; section 4.3.2 states that the Table 3 model is trained on LCAF.
+notes: 'Read arXiv v2. The part on face recognition is age-invariant face recognition; the paper also covers face age synthesis and introduces the LCAF training set and the ECAF benchmark. Not recorded: CACD-VS verification, FG-NET identification (leave-one-out and MegaFace challenge 1), ECAF verification, MF1-Facescrub identification. CALFW is 95.98 in Table 3 and 94.97 in the ablation Table 8. An extended version of the CVPR 2021 paper of the same authors.'

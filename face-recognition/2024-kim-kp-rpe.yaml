@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: KeyPoint Relative Position Encoding for Face Recognition
+  authors:
+  - Minchul Kim
+  - Yiyang Su
+  - Feng Liu
+  - Anil Jain
+  - Xiaoming Liu
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00031
+  arxiv: '2403.14852'
+method: KeyPoint Relative Position Encoding (KP-RPE)
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AgeDB-30
+  method: ViT+KP-RPE (MS1MV3)
+  protocol_stated: Trained on MS1MV3. ViT-Base with KP-RPE, AdaFace loss, keypoints from the authors' MobileNet RetinaFace. Column AgeDB, the paper writes AgeDB.
+  protocol_id: null
+  metric: accuracy
+  value: 97.98
+  source: Table 4
+  checked: false
+- dataset: CFP-FP
+  method: ViT+KP-RPE (MS1MV3)
+  protocol_stated: Trained on MS1MV3. ViT-Base with KP-RPE, AdaFace loss, keypoints from the authors' MobileNet RetinaFace. Column CFPFP.
+  protocol_id: null
+  metric: accuracy
+  value: 99.11
+  source: Table 4
+  checked: false
+- dataset: IJB-C
+  method: ViT+KP-RPE (MS1MV3)
+  protocol_stated: Trained on MS1MV3. ViT-Base with KP-RPE, AdaFace loss, keypoints from the authors' MobileNet RetinaFace. Column IJB-C, TAR@FAR=0.01%.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.16
+  source: Table 4
+  checked: false
+- dataset: AgeDB-30
+  method: ViT+KP-RPE (WebFace4M)
+  protocol_stated: Trained on WebFace4M. ViT-Base with KP-RPE, AdaFace loss, keypoints from the authors' MobileNet RetinaFace. Column AgeDB, the paper writes AgeDB.
+  protocol_id: null
+  metric: accuracy
+  value: 97.67
+  source: Table 4
+  checked: false
+- dataset: CFP-FP
+  method: ViT+KP-RPE (WebFace4M)
+  protocol_stated: Trained on WebFace4M. ViT-Base with KP-RPE, AdaFace loss, keypoints from the authors' MobileNet RetinaFace. Column CFPFP.
+  protocol_id: null
+  metric: accuracy
+  value: 99.01
+  source: Table 4
+  checked: false
+- dataset: IJB-C
+  method: ViT+KP-RPE (WebFace4M)
+  protocol_stated: Trained on WebFace4M. ViT-Base with KP-RPE, AdaFace loss, keypoints from the authors' MobileNet RetinaFace. Column IJB-C, TAR@FAR=0.01%.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.13
+  source: Table 4
+  checked: false
+- dataset: AgeDB-30
+  method: ViT+KP-RPE (WebFace12M)
+  protocol_stated: Trained on WebFace12M. ViT-Base with KP-RPE, AdaFace loss, keypoints from the authors' MobileNet RetinaFace. Column AgeDB, the paper writes AgeDB.
+  protocol_id: null
+  metric: accuracy
+  value: 98.07
+  source: Table 4
+  checked: false
+- dataset: CFP-FP
+  method: ViT+KP-RPE (WebFace12M)
+  protocol_stated: Trained on WebFace12M. ViT-Base with KP-RPE, AdaFace loss, keypoints from the authors' MobileNet RetinaFace. Column CFPFP.
+  protocol_id: null
+  metric: accuracy
+  value: 99.3
+  source: Table 4
+  checked: false
+- dataset: IJB-C
+  method: ViT+KP-RPE (WebFace12M)
+  protocol_stated: Trained on WebFace12M. ViT-Base with KP-RPE, AdaFace loss, keypoints from the authors' MobileNet RetinaFace. Column IJB-C, TAR@FAR=0.01%.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.82
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Not recorded: TinyFace and IJB-S identification, the gait results on Gait3D, the ablations (Tables 1 and 2, and the number of keypoints in the supplement), and the ArcFace and CosFace variants of ViT+KP-RPE on WebFace4M in Table 7 of the supplement. The column is headed AgeDB without the age gap. The paper says the ViT models of Table 4 are ViT-Base, while Table 6 of the supplement names ViT Large for the large scale experiments. The paper states that code and pre-trained models are available but prints no link to them.'

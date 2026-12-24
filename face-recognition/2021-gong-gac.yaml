@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: Mitigating Face Recognition Bias via Group Adaptive Classifier
+  authors:
+  - Sixue Gong
+  - Xiaoming Liu
+  - Anil K. Jain
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00342
+  arxiv: '2006.07576'
+method: GAC
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on Ms-Celeb-1M. GAC with demographic attributes estimated by a pre-trained classifier; 50-layer ArcFace architecture, additive cosine margin loss (s = 64, m = 0.5). Column LFW (%).
+  protocol_id: null
+  metric: accuracy
+  value: 99.78
+  source: Table 5
+  checked: false
+- dataset: IJB-C
+  protocol_stated: Trained on Ms-Celeb-1M. GAC with demographic attributes estimated by a pre-trained classifier; 50-layer ArcFace architecture, additive cosine margin loss (s = 64, m = 0.5). Column IJB-C @ FAR (%) 0.01%.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 89.2
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: RFW (the main results, including the BUPT-Balancedface models), cross-validation on 8 gender and race groups, IJB-A, and IJB-C at FAR 0.001% and 0.1%. The backbone and loss recorded for the Table 5 model are those of the implementation details, which are stated for the models trained on BUPT-Balancedface; Section 4.3 does not restate them.'

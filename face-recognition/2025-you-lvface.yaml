@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LVFace: Progressive Cluster Optimization for Large Vision Models in Face Recognition'
+  authors:
+  - Jinghan You
+  - Shanglin Li
+  - Yuanrui Sun
+  - Jiangchuan Wei
+  - Mingyu Guo
+  - Chao Feng
+  - Jiao Ran
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.01101
+  arxiv: '2501.13420'
+method: LVFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/bytedance/LVFace
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B
+  method: LVFace-S
+  protocol_stated: Trained on Glint360K. LVFace with ViT-S backbone, Progressive Cluster Optimization on a CosFace loss, 112x112 face crops. Column IJB-B (1e-4).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.14
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  method: LVFace-S
+  protocol_stated: Trained on Glint360K. LVFace with ViT-S backbone, Progressive Cluster Optimization on a CosFace loss, 112x112 face crops. Column IJB-C (1e-4).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.31
+  source: Table 2
+  checked: false
+- dataset: IJB-B
+  method: LVFace-B
+  protocol_stated: Trained on Glint360K. LVFace with ViT-B backbone, Progressive Cluster Optimization on a CosFace loss, 112x112 face crops. Column IJB-B (1e-4).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.51
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  method: LVFace-B
+  protocol_stated: Trained on Glint360K. LVFace with ViT-B backbone, Progressive Cluster Optimization on a CosFace loss, 112x112 face crops. Column IJB-C (1e-4).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.7
+  source: Table 2
+  checked: false
+- dataset: IJB-B
+  method: LVFace-L
+  protocol_stated: Trained on Glint360K. LVFace with ViT-L backbone, Progressive Cluster Optimization on a CosFace loss, 112x112 face crops. Column IJB-B (1e-4).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.51
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  method: LVFace-L
+  protocol_stated: Trained on Glint360K. LVFace with ViT-L backbone, Progressive Cluster Optimization on a CosFace loss, 112x112 face crops. Column IJB-C (1e-4).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.66
+  source: Table 2
+  checked: false
+- dataset: IJB-B
+  method: LVFace-L
+  protocol_stated: Trained on WebFace42M. LVFace with ViT-L backbone, Progressive Cluster Optimization on a CosFace loss, 112x112 face crops. Column IJB-B (1e-4).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.74
+  source: Table 3
+  checked: false
+  notes: Printed only in the table on network size and training set (Table 3).
+- dataset: IJB-C
+  method: LVFace-L
+  protocol_stated: Trained on WebFace42M. LVFace with ViT-L backbone, Progressive Cluster Optimization on a CosFace loss, 112x112 face crops. Column IJB-C 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 98.06
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. Not recorded: the MFR-Ongoing benchmark (Tables 1 and 5), IJB-C at FAR 1e-5 and 1e-6, the LVFace-T size (only in Table 3) and the ablation studies (Tables 4 and 5). Table 1 is captioned as verification accuracy; its IJB-C columns are TAR at FAR 1e-5 and 1e-4 according to the text.'

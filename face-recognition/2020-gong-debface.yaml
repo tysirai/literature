@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Jointly De-Biasing Face Recognition and Demographic Attribute Estimation
+  authors:
+  - Sixue Gong
+  - Xiaoming Liu
+  - Anil K. Jain
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58526-6_20
+  arxiv: '1911.08080'
+method: DebFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/gongsixue/DebFace.git
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: DebFace-ID
+  protocol_stated: Trained on MS-Celeb-1M (cleaned version). ArcFace architecture with 50 layers, AM-Softmax identity classifier, 512-dimension identity representation of DebFace. Row DebFace-ID. Column LFW (%).
+  protocol_id: null
+  metric: accuracy
+  value: 98.97
+  source: Table 4
+  checked: false
+- dataset: IJB-C
+  method: DebFace-ID
+  protocol_stated: Trained on MS-Celeb-1M (cleaned version). ArcFace architecture with 50 layers, AM-Softmax identity classifier, 512-dimension identity representation of DebFace. Row DebFace-ID. Column IJB-C @ FAR (%) 0.01%.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 88.1
+  source: Table 4
+  checked: false
+- dataset: LFW
+  method: DemoID
+  protocol_stated: Trained on MS-Celeb-1M (cleaned version). ArcFace architecture with 50 layers, AM-Softmax identity classifier, identity, gender and race features fused into a 512-dimension representation with a triplet loss. Row DemoID. Column LFW (%).
+  protocol_id: null
+  metric: accuracy
+  value: 99.5
+  source: Table 4
+  checked: false
+- dataset: IJB-C
+  method: DemoID
+  protocol_stated: Trained on MS-Celeb-1M (cleaned version). ArcFace architecture with 50 layers, AM-Softmax identity classifier, identity, gender and race features fused into a 512-dimension representation with a triplet loss. Row DemoID. Column IJB-C @ FAR (%) 0.01%.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 89.4
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v4. Recorded: the two representations of the proposed network, DebFace-ID and DemoID; the BaseFace baseline is not recorded. Not recorded: IJB-A and IJB-C at FAR 0.001% and 0.1% (Table 4), RFW with a model trained on BUPT-Balancedface (Table 3), verification AUC per demographic cohort and bias measures (Figures 3 and 4, Table 1), demographic estimation and classification accuracy (Figure 5, Table 2), FG-NET identification and CACD-VS (supplementary Table 5).'

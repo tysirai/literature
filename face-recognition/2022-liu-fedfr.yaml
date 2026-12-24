@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FedFR: Joint Optimization Federated Framework for Generic and Personalized Face Recognition'
+  authors:
+  - Chih-Ting Liu
+  - Chien-Yi Wang
+  - Shao-Yi Chien
+  - Shang-Hong Lai
+  year: 2022
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v36i2.20057
+  arxiv: '2112.12496'
+method: FedFR
+taxonomy:
+  task: face-recognition
+code: https://github.com/jackie840129/FedFR
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-C
+  protocol_stated: 'Trained on MS-Celeb-1M. A subset of 10k identities with 100 images each: 6000 identities for central pre-training, 4000 for federated learning with 40 clients of 100 identities. 64-layer CNN, CosFace loss, IJB-C 1:1 verification protocol, global model. Column 1:1 TAR @ FAR 1e-4.'
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 85.21
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. The recorded value is the last federated row of Table 1 (all modules), which the text calls the final proposed FedFR. Not recorded: TAR at FAR 1e-5 and 1:N identification on IJB-C, the personalized evaluation on MS-Celeb-1M (Tables 1 to 3), the ablation rows and the centrally trained models. The comparison with FedFace on IJB-C (Figure 4) is a plot.'

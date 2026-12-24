@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Evaluation-oriented Knowledge Distillation for Deep Face Recognition
+  authors:
+  - Yuge Huang
+  - Jiaxiang Wu
+  - Xingkun Xu
+  - Shouhong Ding
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01818
+  arxiv: '2206.02325'
+method: EKD
+taxonomy:
+  task: face-recognition
+code: https://github.com/Tencent/TFace/tree/master/recognition/tasks/ekd
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on MS1MV2. EKD with a MobileFaceNet student, ResNet50 teacher, ArcFace loss plus the EKD loss. Column LFW of the comparison on the small verification sets.
+  protocol_id: null
+  metric: accuracy
+  value: 99.6
+  source: Table 2
+  checked: false
+- dataset: CFP-FP
+  protocol_stated: Trained on MS1MV2. EKD with a MobileFaceNet student, ResNet50 teacher, ArcFace loss plus the EKD loss. Column CFP-FP of the comparison on the small verification sets.
+  protocol_id: null
+  metric: accuracy
+  value: 94.33
+  source: Table 2
+  checked: false
+- dataset: AgeDB-30
+  protocol_stated: Trained on MS1MV2. EKD with a MobileFaceNet student, ResNet50 teacher, ArcFace loss plus the EKD loss. Column AgeDB (the paper writes AgeDB) of the comparison on the small verification sets.
+  protocol_id: null
+  metric: accuracy
+  value: 96.48
+  source: Table 2
+  checked: false
+- dataset: CPLFW
+  protocol_stated: Trained on MS1MV2. EKD with a MobileFaceNet student, ResNet50 teacher, ArcFace loss plus the EKD loss. Column CPLFW of the comparison on the small verification sets.
+  protocol_id: null
+  metric: accuracy
+  value: 89.35
+  source: Table 2
+  checked: false
+- dataset: CALFW
+  protocol_stated: Trained on MS1MV2. EKD with a MobileFaceNet student, ResNet50 teacher, ArcFace loss plus the EKD loss. Column CALFW of the comparison on the small verification sets.
+  protocol_id: null
+  metric: accuracy
+  value: 95.37
+  source: Table 2
+  checked: false
+- dataset: IJB-B
+  protocol_stated: Trained on MS1MV2. EKD with a MobileFaceNet student, ResNet50 teacher, ArcFace loss plus the EKD loss. 1:1 verification, column IJB-B (FPR) 1e-4, image features averaged per template.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 88.35
+  source: Table 3
+  checked: false
+- dataset: IJB-C
+  protocol_stated: Trained on MS1MV2. EKD with a MobileFaceNet student, ResNet50 teacher, ArcFace loss plus the EKD loss. 1:1 verification, column IJB-C (FPR) 1e-4, image features averaged per template.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 90.48
+  source: Table 3
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-24. The recorded values are the MobileFaceNet student of the comparisons with the state of the art (Tables 2 and 3). Not recorded: the IResNet18 student (IR18, only in the ablation Table 1), the other ablation rows, TPR at FPR 1e-5 on IJB-B and IJB-C, MegaFace (Table 4), the ResNet50 teacher and the compared methods.'

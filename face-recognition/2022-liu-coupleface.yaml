@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CoupleFace: Relation Matters for Face Recognition Distillation'
+  authors:
+  - Jiaheng Liu
+  - Haoyu Qin
+  - Yichao Wu
+  - Jinyang Guo
+  - Ding Liang
+  - Ke Xu
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-19775-8_40
+  arxiv: '2204.05502'
+method: CoupleFace
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B
+  method: CoupleFace
+  protocol_stated: Trained on Glint-Mini. MobileNetV2 (MBNet) student, ResNet-50 teacher trained with ArcFace loss, feature dimension 512. Column IJB-B 1e-4 of TAR@FAR.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 91.18
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: CoupleFace
+  protocol_stated: Trained on Glint-Mini. MobileNetV2 (MBNet) student, ResNet-50 teacher trained with ArcFace loss, feature dimension 512. Column IJB-C 1e-4 of TAR@FAR.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 93.18
+  source: Table 1
+  checked: false
+- dataset: IJB-B
+  method: CoupleFace+
+  protocol_stated: 'Trained on Glint-Mini. MobileNetV2 (MBNet) student, ResNet-50 teacher trained with ArcFace loss, feature dimension 512. Column IJB-B 1e-4 of TAR@FAR. CoupleFace+: student pretrained by CoupleFace, then trained by CoupleFace with ArcFace loss (weight 0.01) for another 100k iterations.'
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 91.48
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: CoupleFace+
+  protocol_stated: 'Trained on Glint-Mini. MobileNetV2 (MBNet) student, ResNet-50 teacher trained with ArcFace loss, feature dimension 512. Column IJB-C 1e-4 of TAR@FAR. CoupleFace+: student pretrained by CoupleFace, then trained by CoupleFace with ArcFace loss (weight 0.01) for another 100k iterations.'
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 93.37
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Also printed and not recorded: TAR at FAR 1e-5 on IJB-B and IJB-C, and MegaFace rank-1 accuracy (Table 2). The ablation variants of Tables 3 and 4 are not recorded. The abstract states a first place in the ICCV21 Masked Face Recognition Challenge (MS1M track), with no value. The Datasets paragraph announces four test datasets and lists IJB-B, IJB-C and MegaFace.'

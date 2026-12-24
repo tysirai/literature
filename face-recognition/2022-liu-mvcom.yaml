@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning to Learn across Diverse Data Biases in Deep Face Recognition
+  authors:
+  - Chang Liu
+  - Xiang Yu
+  - Yi-Hsuan Tsai
+  - Masoud Faraki
+  - Ramin Moslemi
+  - Manmohan Chandraker
+  - Yun Fu
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.00404
+  arxiv: null
+method: MvCoM
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: MvCoM-CosFace
+  protocol_stated: Trained on MS-Celeb-1M. Clean list from ArcFace, VGGFace2 (duplicate identities excluded) as meta-training set; modified 100-layer ResNet backbone; fine-tuned for 18 epochs from a CosFace-loss baseline. Column LFW; LFW variant not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 99.8
+  source: Table 4
+  checked: false
+- dataset: CPLFW
+  method: MvCoM-CosFace
+  protocol_stated: Trained on MS-Celeb-1M. Clean list from ArcFace, VGGFace2 (duplicate identities excluded) as meta-training set; modified 100-layer ResNet backbone; fine-tuned for 18 epochs from a CosFace-loss baseline. Column CP-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 92.75
+  source: Table 3
+  checked: false
+- dataset: CFP-FP
+  method: MvCoM-CosFace
+  protocol_stated: Trained on MS-Celeb-1M. Clean list from ArcFace, VGGFace2 (duplicate identities excluded) as meta-training set; modified 100-layer ResNet backbone; fine-tuned for 18 epochs from a CosFace-loss baseline. Column CFP-FP, frontal-profile protocol, LFW verification protocol.
+  protocol_id: null
+  metric: accuracy
+  value: 98.37
+  source: Table 3
+  checked: false
+  notes: Table 1 gives 98.41 for the model with all variations (Ours (all), CosFace baseline).
+- dataset: LFW
+  method: MvCoM-URFace
+  protocol_stated: Trained on MS-Celeb-1M. Clean list from ArcFace, VGGFace2 (duplicate identities excluded) as meta-training set; modified 100-layer ResNet backbone; fine-tuned for 18 epochs from a CosFace-loss baseline. Column LFW; LFW variant not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 99.78
+  source: Table 4
+  checked: false
+- dataset: CPLFW
+  method: MvCoM-URFace
+  protocol_stated: Trained on MS-Celeb-1M. Clean list from ArcFace, VGGFace2 (duplicate identities excluded) as meta-training set; modified 100-layer ResNet backbone; fine-tuned for 18 epochs from a CosFace-loss baseline. Column CP-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 92.86
+  source: Table 3
+  checked: false
+- dataset: CFP-FP
+  method: MvCoM-URFace
+  protocol_stated: Trained on MS-Celeb-1M. Clean list from ArcFace, VGGFace2 (duplicate identities excluded) as meta-training set; modified 100-layer ResNet backbone; fine-tuned for 18 epochs from a CosFace-loss baseline. Column CFP-FP, frontal-profile protocol, LFW verification protocol.
+  protocol_id: null
+  metric: accuracy
+  value: 98.47
+  source: Table 3
+  checked: false
+notes: Read the open-access copy of the publisher. Also reports OC-LFW (occluded LFW), RFW, IJB-A verification and MegaFace challenge 1, not recorded. CFP-FP of MvCoM-CosFace is 98.37 in Table 3 and 98.41 in Table 1 (Ours (all)). The ablation Table 1 prints 98.41 on CFP-FP for MvCoM-CosFace, where Table 3 prints 98.37; only Table 3 is recorded.

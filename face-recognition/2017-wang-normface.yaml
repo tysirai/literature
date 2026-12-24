@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NormFace: L2 Hypersphere Embedding for Face Verification'
+  authors:
+  - Feng Wang
+  - Xiang Xiang
+  - Jian Cheng
+  - Alan Loddon Yuille
+  year: 2017
+  venue: Proceedings of the 25th ACM international conference on Multimedia
+  doi: 10.1145/3123266.3123359
+  arxiv: '1704.06369'
+method: NormFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/happynear/NormFace
+weights: https://github.com/happynear/NormFace
+tysirai_model: null
+results:
+- dataset: LFW
+  method: NormFace (Wen's model, softmax)
+  protocol_stated: Trained on CASIA-WebFace. Wen's model (28-layer ResNet), fine-tuned with the loss softmax and feature and weight normalization, standard unrestricted with labeled outside data protocol on 6,000 pairs, features of the face and its mirror image summed, PCA, cosine similarity. Column Accuracy, row softmax.
+  protocol_id: null
+  metric: accuracy
+  value: 99.16
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: NormFace (Wen's model, softmax + center)
+  protocol_stated: Trained on CASIA-WebFace. Wen's model (28-layer ResNet), fine-tuned with the loss softmax + center and feature and weight normalization, standard unrestricted with labeled outside data protocol on 6,000 pairs, features of the face and its mirror image summed, PCA, cosine similarity. Column Accuracy, row softmax + center.
+  protocol_id: null
+  metric: accuracy
+  value: 99.17
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: NormFace (Wen's model, C-contrasitve)
+  protocol_stated: Trained on CASIA-WebFace. Wen's model (28-layer ResNet), fine-tuned with the loss C-contrasitve and feature and weight normalization, standard unrestricted with labeled outside data protocol on 6,000 pairs, features of the face and its mirror image summed, PCA, cosine similarity. Column Accuracy, row C-contrasitve.
+  protocol_id: null
+  metric: accuracy
+  value: 99.15
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: NormFace (Wen's model, C-triplet)
+  protocol_stated: Trained on CASIA-WebFace. Wen's model (28-layer ResNet), fine-tuned with the loss C-triplet and feature and weight normalization, standard unrestricted with labeled outside data protocol on 6,000 pairs, features of the face and its mirror image summed, PCA, cosine similarity. Column Accuracy, row C-triplet.
+  protocol_id: null
+  metric: accuracy
+  value: 99.11
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: NormFace (Wen's model, C-triplet + center)
+  protocol_stated: Trained on CASIA-WebFace. Wen's model (28-layer ResNet), fine-tuned with the loss C-triplet + center and feature and weight normalization, standard unrestricted with labeled outside data protocol on 6,000 pairs, features of the face and its mirror image summed, PCA, cosine similarity. Column Accuracy, row C-triplet + center.
+  protocol_id: null
+  metric: accuracy
+  value: 99.13
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: NormFace (Wen's model, softmax + C-contrastive)
+  protocol_stated: Trained on CASIA-WebFace. Wen's model (28-layer ResNet), fine-tuned with the loss softmax + C-contrastive and feature and weight normalization, standard unrestricted with labeled outside data protocol on 6,000 pairs, features of the face and its mirror image summed, PCA, cosine similarity. Column Accuracy, row softmax + C-contrastive.
+  protocol_id: null
+  metric: accuracy
+  value: 99.19
+  source: Table 2
+  checked: false
+  notes: The running text gives 99.2167% for softmax + 0.01 x C-contrastive; the table prints 99.19%.
+- dataset: LFW
+  method: NormFace (Wu's model, softmax)
+  protocol_stated: Trained on CASIA-WebFace. Wu's model (10-layer CNN with Maxout), fine-tuned with the loss softmax and feature and weight normalization, standard unrestricted with labeled outside data protocol on 6,000 pairs, features of the face and its mirror image summed, PCA, cosine similarity. Column Accuracy, row softmax.
+  protocol_id: null
+  metric: accuracy
+  value: 98.75
+  source: Table 4
+  checked: false
+- dataset: LFW
+  method: NormFace (Wu's model, C-contrastive)
+  protocol_stated: Trained on CASIA-WebFace. Wu's model (10-layer CNN with Maxout), fine-tuned with the loss C-contrastive and feature and weight normalization, standard unrestricted with labeled outside data protocol on 6,000 pairs, features of the face and its mirror image summed, PCA, cosine similarity. Column Accuracy, row C-contrastive.
+  protocol_id: null
+  metric: accuracy
+  value: 98.78
+  source: Table 4
+  checked: false
+- dataset: LFW
+  method: NormFace (Wu's model, softmax + C-contrastive)
+  protocol_stated: Trained on CASIA-WebFace. Wu's model (10-layer CNN with Maxout), fine-tuned with the loss softmax + C-contrastive and feature and weight normalization, standard unrestricted with labeled outside data protocol on 6,000 pairs, features of the face and its mirror image summed, PCA, cosine similarity. Column Accuracy, row softmax + C-contrastive.
+  protocol_id: null
+  metric: accuracy
+  value: 98.71
+  source: Table 4
+  checked: false
+notes: Read arXiv v4. The paper presents several losses with normalization on two baseline models; all rows with feature and weight normalization are recorded. Rows without normalization (baselines) and the ablations that normalize only features or only weights are not recorded. Values are averages over five saved snapshots. Also reports the LFW BLUFR protocol and YTF, which are not recorded. Table 2 prints the loss name as C-contrasitve. The Crossref record has only the first word of the title; the title is as printed in the paper.

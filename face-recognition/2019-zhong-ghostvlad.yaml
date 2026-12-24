@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: GhostVLAD for Set-Based Face Recognition
+  authors:
+  - Yujie Zhong
+  - Relja Arandjelović
+  - Andrew Zisserman
+  year: 2019
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-20890-5_3
+  arxiv: '1810.09951'
+method: GhostVLAD
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B
+  method: SE-GV-3
+  protocol_stated: Trained on VGGFace2. SENet-50 with GhostVLAD, image sets of size 3, no ghost cluster. 128-D template descriptor, 1:1 verification of the standard IJB-B protocol, column FAR=1E-4, printed as 0.853.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 85.3
+  source: Table 3
+  checked: false
+- dataset: IJB-B
+  method: SE-GV-4-g1
+  protocol_stated: Trained on VGGFace2. SENet-50 with GhostVLAD, image sets of size 4, one ghost cluster. 128-D template descriptor, 1:1 verification of the standard IJB-B protocol, column FAR=1E-4, printed as 0.863.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 86.3
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IJB-B verification at FAR 1e-5, 1e-3 and 1e-2, IJB-B 1:N identification, and IJB-A verification and identification. Table 1 (ablation) repeats the values of the two networks (rows 12 and 15) and gives other variants.'

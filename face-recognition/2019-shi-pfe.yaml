@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Probabilistic Face Embeddings
+  authors:
+  - Yichun Shi
+  - Anil Jain
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00700
+  arxiv: '1904.09658'
+method: PFE
+taxonomy:
+  task: face-recognition
+code: https://github.com/seasonSH/Probabilistic-Face-Embeddings
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: PFEfuse+match
+  protocol_stated: Trained on MS-Celeb-1M. A cleaned version, subjects of the test sets removed, 4.4M images in the Training Data column; 64-layer residual network trained with AM-Softmax, then an uncertainty module trained on the same data; PFEfuse+match (uncertainty fusion and mutual likelihood score matching), column LFW
+  protocol_id: null
+  metric: accuracy
+  value: 99.82
+  source: Table 2
+  checked: false
+- dataset: CFP-FP
+  method: PFEfuse+match
+  protocol_stated: Trained on MS-Celeb-1M. A cleaned version, subjects of the test sets removed, 4.4M images in the Training Data column; 64-layer residual network trained with AM-Softmax, then an uncertainty module trained on the same data; PFEfuse+match (uncertainty fusion and mutual likelihood score matching), column CFP-FP, frontal-profile protocol
+  protocol_id: null
+  metric: accuracy
+  value: 93.34
+  source: Table 3
+  checked: false
+- dataset: IJB-C
+  method: PFEfuse
+  protocol_stated: Trained on MS-Celeb-1M. A cleaned version, subjects of the test sets removed, 4.4M images in the Training Data column; 64-layer residual network trained with AM-Softmax, then an uncertainty module trained on the same data; PFEfuse (uncertainty fusion of template features, cosine similarity), TAR@FAR column 0.01%
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 92.38
+  source: Table 4
+  checked: false
+- dataset: IJB-C
+  method: PFEfuse+match
+  protocol_stated: Trained on MS-Celeb-1M. A cleaned version, subjects of the test sets removed, 4.4M images in the Training Data column; 64-layer residual network trained with AM-Softmax, then an uncertainty module trained on the same data; PFEfuse+match (uncertainty fusion and mutual likelihood score matching), TAR@FAR column 0.01%
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 93.25
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v4. The recorded rows are the comparison with the state of the art (Tables 2 to 4); the Baseline rows are the deterministic model without the proposed method and are not recorded. Table 1 (Original and PFE with four losses, trained on CASIA-WebFace) and the appendix Tables 6 and 7 (other architectures) also report LFW and CFP-FP for converted base models and are not recorded. Not recorded: YTF, MegaFace, IJB-A, IJB-S, and IJB-C at FAR 0.001%, 0.1% and 1%.'

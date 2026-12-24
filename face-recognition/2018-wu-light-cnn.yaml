@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Light CNN for Deep Face Representation With Noisy Labels
+  authors:
+  - Xiang Wu
+  - Ran He
+  - Zhenan Sun
+  - Tieniu Tan
+  year: 2018
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2018.2833032
+  arxiv: '1511.02683'
+method: Light CNN
+taxonomy:
+  task: face-recognition
+code: https://github.com/AlfredXiangWu/LightCNN
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: Light CNN-4
+  protocol_stated: Trained on cleaned MS-Celeb-1M (79,077 identities, 5,049,824 images). Light CNN-4, gray-scale 128×128 input, cosine similarity, not fine-tuned on the test set. Standard verification protocol, column Acc on LFW, protocol column unsupervised (not trained or fine-tuned on LFW in a supervised way).
+  protocol_id: null
+  metric: accuracy
+  value: 97.97
+  source: Table IV
+  checked: false
+- dataset: LFW
+  method: Light CNN-9
+  protocol_stated: Trained on cleaned MS-Celeb-1M (79,077 identities, 5,049,824 images). Light CNN-9, gray-scale 128×128 input, cosine similarity, not fine-tuned on the test set. Standard verification protocol, column Acc on LFW, protocol column unsupervised (not trained or fine-tuned on LFW in a supervised way).
+  protocol_id: null
+  metric: accuracy
+  value: 98.8
+  source: Table IV
+  checked: false
+- dataset: LFW
+  method: Light CNN-29
+  protocol_stated: Trained on cleaned MS-Celeb-1M (79,077 identities, 5,049,824 images). Light CNN-29, gray-scale 128×128 input, cosine similarity, not fine-tuned on the test set. Standard verification protocol, column Acc on LFW, protocol column unsupervised (not trained or fine-tuned on LFW in a supervised way).
+  protocol_id: null
+  metric: accuracy
+  value: 99.33
+  source: Table IV
+  checked: false
+- dataset: IJB-B
+  method: Light CNN-4
+  protocol_stated: Trained on cleaned MS-Celeb-1M (79,077 identities, 5,049,824 images). Light CNN-4, gray-scale 128×128 input, cosine similarity, not fine-tuned on the test set. IJB-B 1:1 verification, column FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 30.5
+  source: Table VII(d)
+  checked: false
+- dataset: IJB-B
+  method: Light CNN-9
+  protocol_stated: Trained on cleaned MS-Celeb-1M (79,077 identities, 5,049,824 images). Light CNN-9, gray-scale 128×128 input, cosine similarity, not fine-tuned on the test set. IJB-B 1:1 verification, column FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 31.7
+  source: Table VII(d)
+  checked: false
+- dataset: IJB-B
+  method: Light CNN-29
+  protocol_stated: Trained on cleaned MS-Celeb-1M (79,077 identities, 5,049,824 images). Light CNN-29, gray-scale 128×128 input, cosine similarity, not fine-tuned on the test set. IJB-B 1:1 verification, column FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 87.7
+  source: Table VII(d)
+  checked: false
+notes: Read arXiv v4. IJB-B is also printed at FAR 1e-3 and 1e-2 and for 1:N identification (not recorded). Also reports LFW BLUFR and identification protocols, LFW VR@FAR=0, YTF, YTC, Celebrity-1000, MegaFace, IJB-A, CACD-VS, Multi-PIE and CASIA NIR-VIS 2.0 (not recorded). Tables IX and XI (activation functions and training sets for Light CNN-9) are ablations and are not recorded.

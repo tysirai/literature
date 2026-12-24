@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Controllable and Guided Face Synthesis for Unconstrained Face Recognition
+  authors:
+  - Feng Liu
+  - Minchul Kim
+  - Anil Jain
+  - Xiaoming Liu
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-19775-8_41
+  arxiv: '2207.10180'
+method: CFSM
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B
+  method: ArcFace+Ours
+  protocol_stated: Trained on cleaned MS1MV2. ResNet-50 (as modified in ArcFace), ArcFace loss, with CFSM guided face synthesis as augmentation (unlabeled target data 70K WiderFace images); 1:1 verification, column 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.61
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: ArcFace+Ours
+  protocol_stated: Trained on cleaned MS1MV2. ResNet-50 (as modified in ArcFace), ArcFace loss, with CFSM guided face synthesis as augmentation (unlabeled target data 70K WiderFace images); 1:1 verification, column 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. CFSM (controllable face synthesis model) is used as augmentation during training of a face recognition model. Also reported and not recorded: IJB-B TAR at FAR 1e-5 and 1e-3, IJB-C TAR at FAR 1e-6 and 1e-5, IJB-B and IJB-C rank-1 and rank-5 identification, IJB-S and TinyFace (including AdaFace+Ours with IResNet-100 trained on WebFace12M, which has no IJB-B or IJB-C value). LFW, AgeDB-30 and CFP-FP are used only as target data for the style analysis. The paper prints only a project page as the location of the code.'

@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fairer Analysis and Demographically Balanced Face Generation for Fairer Face Verification
+  authors:
+  - Alexandre Fournier-Montgieux
+  - Michaël Soumm
+  - Adrian Popescu
+  - Bertrand Luvison
+  - Hervé Le Borgne
+  year: 2025
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv61041.2025.00276
+  arxiv: '2412.03349'
+method: Controlled generation with DCFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/afm215/FaVGen
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: DCFace + Cge
+  protocol_stated: Trained on DCFace + Cge (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 98.24
+  source: Table 3
+  checked: false
+- dataset: CFP-FP
+  method: DCFace + Cge
+  protocol_stated: Trained on DCFace + Cge (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 80.03
+  source: Table 3
+  checked: false
+- dataset: CPLFW
+  method: DCFace + Cge
+  protocol_stated: Trained on DCFace + Cge (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 79.32
+  source: Table 3
+  checked: false
+- dataset: AgeDB-30
+  method: DCFace + Cge
+  protocol_stated: Trained on DCFace + Cge (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy. The paper writes AgeDB.
+  protocol_id: null
+  metric: accuracy
+  value: 86.77
+  source: Table 3
+  checked: false
+- dataset: CALFW
+  method: DCFace + Cge
+  protocol_stated: Trained on DCFace + Cge (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 90.6
+  source: Table 3
+  checked: false
+- dataset: LFW
+  method: DCFace + Call
+  protocol_stated: Trained on DCFace + Call (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 98.25
+  source: Table 3
+  checked: false
+- dataset: CFP-FP
+  method: DCFace + Call
+  protocol_stated: Trained on DCFace + Call (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 81.28
+  source: Table 3
+  checked: false
+- dataset: CPLFW
+  method: DCFace + Call
+  protocol_stated: Trained on DCFace + Call (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 80.17
+  source: Table 3
+  checked: false
+- dataset: AgeDB-30
+  method: DCFace + Call
+  protocol_stated: Trained on DCFace + Call (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy. The paper writes AgeDB.
+  protocol_id: null
+  metric: accuracy
+  value: 86.53
+  source: Table 3
+  checked: false
+- dataset: CALFW
+  method: DCFace + Call
+  protocol_stated: Trained on DCFace + Call (synthetic set of the paper, 10,000 identities with 50 images each). ResNet50 with the AdaFace loss, raw accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 90.03
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: micro-average accuracy and fairness measures on RFW, FAVCI2D and BFW, and their raw accuracy in Table 3. The rows of models trained on CASIA, BUPT, SynFace, DigiFace and DCFace, with or without re-sampling or loss weighting, are baselines and are not recorded. The code of the statistical analysis is at https://github.com/MSoumm/FaVFA.'

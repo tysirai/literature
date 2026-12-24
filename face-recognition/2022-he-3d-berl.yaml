@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Enhancing Face Recognition with Self-Supervised 3D Reconstruction
+  authors:
+  - Mingjie He
+  - Jie Zhang
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.00403
+  arxiv: null
+  coverage: partial
+method: 3D-BERL
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B
+  protocol_stated: Trained on MS1MV2. ResNet-100 backbone, CurricularFace loss with a self-supervised 3D reconstruction bypass, images 112x112; template feature is the average of the image features. 1:1 verification, column 1e-4 of TAR@FAR.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.98
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  protocol_stated: Trained on MS1MV2. ResNet-100 backbone, CurricularFace loss with a self-supervised 3D reconstruction bypass, images 112x112; template feature is the average of the image features. 1:1 verification, column 1e-4 of TAR@FAR.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.2
+  source: Table 3
+  checked: false
+notes: 'Read the open-access copy of the publisher. Also reported and not recorded: TAR at FAR=1e-6 and 1e-5 on IJB-B and IJB-C, an IJB-C occlusion subset (Table 4), MegaFace rank-1. Only a part of the paper is on face recognition; Tables 1, 6 and 7 are on facial attribute recognition (CelebA, LFWA). The LFW value in the introduction is cited from ArcFace.'

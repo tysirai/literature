@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DaliID: Distortion-Adaptive Learned Invariance for Identification: A Robust Technique for Face Recognition and Person Re-Identification'
+  authors:
+  - Wes Robbins
+  - Gabriel Bertocco
+  - Terrance E. Boult
+  year: 2024
+  venue: IEEE Access
+  doi: 10.1109/access.2024.3385782
+  arxiv: '2302.05753'
+method: DaliID
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: DaliFace
+  protocol_stated: 'Trained on WebFace4M. DaliFace: ResNet100, 512-d embedding, AdaFace margins, distortion-adaptive and clean backbones fused by feature magnitude. 1:1 verification accuracy, column LFW.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.83
+  source: Table 2
+  checked: false
+- dataset: CFP-FP
+  method: DaliFace
+  protocol_stated: 'Trained on WebFace4M. DaliFace: ResNet100, 512-d embedding, AdaFace margins, distortion-adaptive and clean backbones fused by feature magnitude. 1:1 verification accuracy, column CFP-FP.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.27
+  source: Table 2
+  checked: false
+- dataset: AgeDB-30
+  method: DaliFace
+  protocol_stated: 'Trained on WebFace4M. DaliFace: ResNet100, 512-d embedding, AdaFace margins, distortion-adaptive and clean backbones fused by feature magnitude. 1:1 verification accuracy, column AgeDB; the paper writes AgeDB.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.85
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  method: DaliFace
+  protocol_stated: 'Trained on WebFace4M. DaliFace: ResNet100, 512-d embedding, AdaFace margins, distortion-adaptive and clean backbones fused by feature magnitude. TAR@FAR=1e-4, column IJB-C.'
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1, whose title is "Distortion-Adaptive Learned Invariance for Identification Models"; the values may differ from the IEEE Access version. The text of Section 5.3 gives 97.27 for CFP-FP, while Table 2 gives 99.27. Not recorded: TinyFace, IJB-S, LFW-LD, CFP-LD, a non-public long-distance set, person re-identification, and the ablations (Table 6 and supplement). The WebFace12M models are reported only on the low quality benchmarks of Table 1.'

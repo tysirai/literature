@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SphereFace2: Binary Classification is All You Need for Deep Face Recognition'
+  authors:
+  - Yandong Wen
+  - Weiyang Liu
+  - Adrian Weller
+  - Bhiksha Raj
+  - Rita Singh
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2108.01513'
+method: SphereFace2
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: SphereFace2 (20-layer CNN)
+  protocol_stated: Trained on VGGFace2. 20-layer CNN (SFNet-20), SphereFace2 binary classification loss. 1:1 verification accuracy on 6,000 pairs. LFW, AgeDB-30, CA-LFW and CP-LFW serve as validation sets in the paper. Column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.5
+  source: Table 5
+  checked: false
+- dataset: AgeDB-30
+  method: SphereFace2 (20-layer CNN)
+  protocol_stated: Trained on VGGFace2. 20-layer CNN (SFNet-20), SphereFace2 binary classification loss. 1:1 verification accuracy on 6,000 pairs. LFW, AgeDB-30, CA-LFW and CP-LFW serve as validation sets in the paper. Column AgeDB-30.
+  protocol_id: null
+  metric: accuracy
+  value: 93.68
+  source: Table 5
+  checked: false
+- dataset: CALFW
+  method: SphereFace2 (20-layer CNN)
+  protocol_stated: Trained on VGGFace2. 20-layer CNN (SFNet-20), SphereFace2 binary classification loss. 1:1 verification accuracy on 6,000 pairs. LFW, AgeDB-30, CA-LFW and CP-LFW serve as validation sets in the paper. Column CA-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 93.47
+  source: Table 5
+  checked: false
+- dataset: CPLFW
+  method: SphereFace2 (20-layer CNN)
+  protocol_stated: Trained on VGGFace2. 20-layer CNN (SFNet-20), SphereFace2 binary classification loss. 1:1 verification accuracy on 6,000 pairs. LFW, AgeDB-30, CA-LFW and CP-LFW serve as validation sets in the paper. Column CP-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 91.07
+  source: Table 5
+  checked: false
+- dataset: IJB-B
+  method: SphereFace2 (64-layer CNN)
+  protocol_stated: Trained on VGGFace2. 64-layer CNN, SphereFace2 (lambda = 0.7, r = 40, m = 0.4, t = 3). 1:1 verification TAR at FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 91.31
+  source: Table 6
+  checked: false
+- dataset: IJB-C
+  method: SphereFace2 (64-layer CNN)
+  protocol_stated: Trained on VGGFace2. 64-layer CNN, SphereFace2 (lambda = 0.7, r = 40, m = 0.4, t = 3). 1:1 verification TAR at FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 93.25
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v3, whose header says it was published as a conference paper at ICLR 2022. The paper says the code is available at OpenSphere and prints no URL in its text. Also reported and not recorded: the combined set of the four validation sets, IJB-B and IJB-C at FAR 1e-5 and 1e-3 and 1:N identification, MegaFace, and noisy label training. The 20-layer IJB-B and IJB-C values of the appendix (Tables 12, 15 and 16) are ablations and are not recorded; SphereFace2 in Table 12 (89.05, 91.32 at FAR 1e-4) and SphereFace2-C in Tables 15 and 16 (89.54, 91.78) differ. That Table 5 uses the 20-layer network follows from Appendix F and from the statement that 64-layer networks are used for the comparison on large-scale benchmarks.'
