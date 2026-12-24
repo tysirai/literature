@@ -126,4 +126,20 @@ results:
   value: 18.41
   source: Table 2
   checked: false
-notes: 'Read arXiv v2. Models: the trained baselines and ablations of Table 2 (right), named by the row and the vocabulary (LA large, SA short); the rows written +O, +O+C and +LoRRA are attached to Pythia or BAN. O is OCR tokens'' features and C the copy mechanism. Not recorded: the heuristics, the upper bounds and the human performance of Table 2 (left), and the VQA 2.0 and VizWiz values of Table 1. Splits: 34,602 train, 5,000 validation and 5,734 test questions. Inside the paper, the text says majority answer gets 4.48% on the test set, while Table 2 prints 4.48 for validation and 2.63 for test.'
+- dataset: VQAv2
+  method: Pythia v0.3
+  protocol_stated: Test-dev. Column "test-dev" of "VQA 2.0 Accuracy", single model; further setup for this table not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 68.71
+  source: Table 1
+  checked: false
+- dataset: VQAv2
+  method: Pythia v0.3 + LoRRA
+  protocol_stated: Test-dev. Column "test-dev" of "VQA 2.0 Accuracy", single model; further setup for this table not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 69.21
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Models: the trained baselines and ablations of Table 2 (right), named by the row and the vocabulary (LA large, SA short); the rows written +O, +O+C and +LoRRA are attached to Pythia or BAN. O is OCR tokens'' features and C the copy mechanism. Not recorded: the heuristics, the upper bounds and the human performance of Table 2 (left), and the VQA 2.0 and VizWiz values of Table 1. Splits: 34,602 train, 5,000 validation and 5,734 test questions. Inside the paper, the text says majority answer gets 4.48% on the test set, while Table 2 prints 4.48 for validation and 2.63 for test. VQAv2: Table 1 gives VQA 2.0 test-dev accuracy for the authors'' Pythia v0.3 and Pythia v0.3 + LoRRA (marked "Ours" in the table). The rows of other models (BUTD, Counter, BAN, Pythia v0.1) are not recorded.'
