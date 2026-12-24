@@ -298,4 +298,40 @@ results:
   value: 68.6
   source: Table 7
   checked: false
-notes: 'Read arXiv v2. Models: Honeybee C-7B-144M, C-7B-256M, C-13B-256M and C-13B-576M. Table 16 (appendix G.4) gives a POPE value for each (83.2, 84.3, 85.5, 85.6) without saying whether it is the accuracy or the F1 score, without the setting, and with the numbers collected from each paper and the official leaderboard, so nothing is recorded. MMBench: MMBench is reported as MMB, the dev split, in Table 6 and Table 7; the language is not stated and there is no Chinese column. The per-ability scores of Table 14 and the ablation rows are not recorded. MME: Reports MME in Table 6 (MMEP and MME columns), Table 7 (more visual tokens) and Table 14(a) (per-subtask scores with the perception sum, the cognition sum and the total). The MME column of Tables 6 and 7 is not defined in the paper and is recorded as part not stated; its values equal the Total column of Table 14(a) except for the 13B D-Abstractor model (1950.0 against 1949.7). The perception value of the 13B D-Abstractor model also differs (1632.0 in Table 6, 1632.2 in Table 14(a)). The perception values of the other models in Table 14(a) equal those of Table 6 and are not repeated. The scores of the single subtasks and the ablation tables (MMEP only) are not recorded. SEED-Bench: The paper reports SEED-Bench Image-only (SEEDI) only, in Tables 6, 7 and 14(b); the video part and the accuracy of the single dimensions are not recorded. The D-Abstractor 7B model has 63.8 in Table 6 and 63.5 in Table 14(b); both are recorded. Ablation tables are not recorded.'
+- dataset: ScienceQA
+  method: Honeybee (M=256, C-Abstractor, Vicuna-13B)
+  protocol_stated: Image subset. Test split. Table 15 column 'IMG'; generalist model, not fine-tuned solely on ScienceQA (ScienceQA is one of its instruction tuning datasets).
+  protocol_id: null
+  metric: accuracy
+  value: 91.77
+  source: Table 15
+  checked: false
+  notes: Table 15 prints the model as 'Honeybee (M=256)'; C-Abstractor and Vicuna-13B are taken from the text of Appendix G.3.
+- dataset: ScienceQA
+  method: Honeybee (M=256, C-Abstractor, Vicuna-13B)
+  protocol_stated: All questions. Test split. Table 15 column 'Average'; generalist model, not fine-tuned solely on ScienceQA (ScienceQA is one of its instruction tuning datasets).
+  protocol_id: null
+  metric: accuracy
+  value: 93.19
+  source: Table 15
+  checked: false
+  notes: Table 15 prints the model as 'Honeybee (M=256)'; C-Abstractor and Vicuna-13B are taken from the text of Appendix G.3.
+- dataset: ScienceQA
+  method: Honeybee (M=576, C-Abstractor, Vicuna-13B)
+  protocol_stated: Image subset. Test split. Table 15 column 'IMG'; generalist model, not fine-tuned solely on ScienceQA (ScienceQA is one of its instruction tuning datasets).
+  protocol_id: null
+  metric: accuracy
+  value: 93.75
+  source: Table 15
+  checked: false
+  notes: Table 15 prints the model as 'Honeybee (M=576)'; C-Abstractor and Vicuna-13B are taken from the text of Appendix G.3.
+- dataset: ScienceQA
+  method: Honeybee (M=576, C-Abstractor, Vicuna-13B)
+  protocol_stated: All questions. Test split. Table 15 column 'Average'; generalist model, not fine-tuned solely on ScienceQA (ScienceQA is one of its instruction tuning datasets).
+  protocol_id: null
+  metric: accuracy
+  value: 94.39
+  source: Table 15
+  checked: false
+  notes: Table 15 prints the model as 'Honeybee (M=576)'; C-Abstractor and Vicuna-13B are taken from the text of Appendix G.3.
+notes: 'Read arXiv v2. Models: Honeybee C-7B-144M, C-7B-256M, C-13B-256M and C-13B-576M. Table 16 (appendix G.4) gives a POPE value for each (83.2, 84.3, 85.5, 85.6) without saying whether it is the accuracy or the F1 score, without the setting, and with the numbers collected from each paper and the official leaderboard, so nothing is recorded. MMBench: MMBench is reported as MMB, the dev split, in Table 6 and Table 7; the language is not stated and there is no Chinese column. The per-ability scores of Table 14 and the ablation rows are not recorded. MME: Reports MME in Table 6 (MMEP and MME columns), Table 7 (more visual tokens) and Table 14(a) (per-subtask scores with the perception sum, the cognition sum and the total). The MME column of Tables 6 and 7 is not defined in the paper and is recorded as part not stated; its values equal the Total column of Table 14(a) except for the 13B D-Abstractor model (1950.0 against 1949.7). The perception value of the 13B D-Abstractor model also differs (1632.0 in Table 6, 1632.2 in Table 14(a)). The perception values of the other models in Table 14(a) equal those of Table 6 and are not repeated. The scores of the single subtasks and the ablation tables (MMEP only) are not recorded. SEED-Bench: The paper reports SEED-Bench Image-only (SEEDI) only, in Tables 6, 7 and 14(b); the video part and the accuracy of the single dimensions are not recorded. The D-Abstractor 7B model has 63.8 in Table 6 and 63.5 in Table 14(b); both are recorded. Ablation tables are not recorded. ScienceQA: Table 15 (appendix G.3) gives the test split results of Honeybee with M=256 and M=576; the IMG and Average columns are recorded, the other question classes and the rows of other models are not.'
