@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: Robust Face Alignment by Multi-Order High-Precision Hourglass Network
+  authors:
+  - Jun Wan
+  - Zhihui Lai
+  - Jun Liu
+  - Jie Zhou
+  - Can Gao
+  year: 2021
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2020.3032029
+  arxiv: '2010.08722'
+method: MHHN
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization. Standard deviation 0.61.
+  protocol_id: null
+  metric: nme
+  value: 3.18
+  source: Table I
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization. Standard deviation 0.87.
+  protocol_id: null
+  metric: nme
+  value: 6.01
+  source: Table I
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization. Standard deviation 0.74.
+  protocol_id: null
+  metric: nme
+  value: 3.74
+  source: Table I
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Normalized by face size. Standard deviation 1.17.
+  protocol_id: null
+  metric: nme
+  value: 1.38
+  source: Table III
+  checked: false
+- dataset: AFLW
+  protocol_stated: Frontal. Box normalization. Normalized by face size. Standard deviation 0.81.
+  protocol_id: null
+  metric: nme
+  value: 1.19
+  source: Table III
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Standard deviation 3.11.
+  protocol_id: null
+  metric: nme
+  value: 4.77
+  source: Table IV
+  checked: false
+notes: 'Read arXiv v1. Inconsistencies: section IV.A gives COFW 68 landmarks, while the 1345/507 split and the compared values are those usually reported for the 29 point COFW; it gives 1165 images for AFLW-Frontal. Section IV.C reports 5.98 on the 300W challenging subset with a 15 x 15 search patch, a value in the text only. Not recorded: the six WFLW subsets (Table IV) and ablations (Tables I, II, III, IV rows without the full model, Tables V to VII). The COFW values of Table II (NME 4.95, failure rate 1.78) are not recorded, because the paper describes COFW with 68 landmarks.'

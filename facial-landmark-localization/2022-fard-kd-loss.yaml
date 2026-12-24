@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial landmark points detection using knowledge distillation-based neural networks
+  authors:
+  - Ali Pourramezan Fard
+  - Mohammad H. Mahoor
+  year: 2022
+  venue: Computer Vision and Image Understanding
+  doi: 10.1016/j.cviu.2021.103316
+  arxiv: '2111.07047'
+method: KD-Loss
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/aliprf/KD-Loss
+weights: null
+tysirai_model: null
+results:
+- dataset: COFW
+  protocol_stated: 'Test set. Inter-ocular normalization. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: nme
+  value: 4.11
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: 'Test set. Inter-ocular normalization. Threshold 10%. Column FR. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: failure_rate
+  value: 2.36
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: 'Common subset. Inter-ocular normalization. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: nme
+  value: 3.56
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: 'Common subset. Inter-pupil normalization. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: nme
+  value: 4.97
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: 'Challenging subset. Inter-ocular normalization. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: nme
+  value: 6.13
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: 'Challenging subset. Inter-pupil normalization. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: nme
+  value: 8.9
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: 'Full set. Inter-ocular normalization. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: nme
+  value: 4.06
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: 'Full set. Inter-pupil normalization. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: nme
+  value: 5.66
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  protocol_stated: 'Full test set. Inter-ocular normalization. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: nme
+  value: 8.57
+  source: Table 4
+  checked: false
+- dataset: WFLW
+  protocol_stated: 'Full test set. Inter-ocular normalization. Threshold 10%. mnv2KD: MobileNetV2 student.'
+  protocol_id: null
+  metric: failure_rate
+  value: 24.08
+  source: Table 4
+  checked: false
+- dataset: WFLW
+  protocol_stated: 'Full test set. Inter-ocular normalization. Threshold 10%. mnv2KD: MobileNetV2 student. printed as 0.4134'
+  protocol_id: null
+  metric: ced_auc
+  value: 41.34
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. The recorded model is the student mnv2KD. The code link is the hyperlink on the word GitHub. The paper states inter-ocular normalization for NME in Section 4.2; Table 3 has a separate inter-pupil block. Not recorded: the teacher network efn, the baseline mnv2, the six WFLW subsets, the AUC values printed inside Fig. 10 (0.7990 on COFW) and the ablations (Tables 7 and 8).'

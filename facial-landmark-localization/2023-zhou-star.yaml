@@ -1,0 +1,114 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'STAR Loss: Reducing Semantic Ambiguity in Facial Landmark Detection'
+  authors:
+  - Zhenglin Zhou
+  - Huaxia Li
+  - Hong Liu
+  - Nanyang Wang
+  - Gang Yu
+  - Rongrong Ji
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.01485
+  arxiv: '2306.02763'
+method: STAR loss
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/ZhenglinZhou/STAR
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.02
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 2.32
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column AUC10%, printed as 0.605.
+  protocol_id: null
+  metric: ced_auc
+  value: 60.5
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 2.87
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 2.52
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.32
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.03
+  source: Table 10
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.5
+  source: Table 10
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 6.22
+  source: Table 10
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.62
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.79
+  source: Table 9
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.21
+  source: Table 9
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.0
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v1. The recorded model is the four-stacked hourglass with STAR loss and smooth-l1 distance. Table 12 repeats the WFLW values of Table 1. Not recorded: WFLW subsets, the cross-dataset test on 300VW (Table 2) and ablations (Tables 3 to 6).'

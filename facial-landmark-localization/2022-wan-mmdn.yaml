@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: Robust Facial Landmark Detection by Multiorder Multiconstraint Deep Networks
+  authors:
+  - Jun Wan
+  - Zhihui Lai
+  - Jing Li
+  - Jie Zhou
+  - Can Gao
+  year: 2022
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2020.3044078
+  arxiv: '2012.04927'
+method: MMDN
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/junwan2014/MMDN-master
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.17
+  source: Table II
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 6.08
+  source: Table II
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.74
+  source: Table II
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 5.01
+  source: Table III
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%. Column Failure.
+  protocol_id: null
+  metric: failure_rate
+  value: 1.78
+  source: Table III
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.87
+  source: Table IV
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Normalized by face size.
+  protocol_id: null
+  metric: nme
+  value: 1.41
+  source: Table V
+  checked: false
+- dataset: AFLW
+  protocol_stated: Frontal. Box normalization. Normalized by face size.
+  protocol_id: null
+  metric: nme
+  value: 1.21
+  source: Table V
+  checked: false
+notes: 'Read arXiv v2. MMDN is the row SHN+IMCG+EPBR. Not recorded: the six WFLW subsets and the ablation rows and tables.'

@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Highly Accurate and Stable Face Alignment for High-Resolution Videos
+  authors:
+  - Ying Tai
+  - Yicong Liang
+  - Xiaoming Liu
+  - Lei Duan
+  - Jilin Li
+  - Chengjie Wang
+  - Feiyue Huang
+  - Yu Chen
+  year: 2019
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v33i01.33018893
+  arxiv: '1811.00342'
+method: Fractional Heatmap Regression
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/tyshiwo/FHR_alignment
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. 600 images of the 300W private set, column FHR. Row NRMSE.
+  protocol_id: null
+  metric: nme
+  value: 3.8
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 8%. 600 images of the 300W private set, column FHR. Row AUC.
+  protocol_id: null
+  metric: ced_auc
+  value: 55.9
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 8%. 600 images of the 300W private set, column FHR. Row Failure.
+  protocol_id: null
+  metric: failure_rate
+  value: 1.33
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The stabilized version FHR+STA is evaluated on video only. Also reported and not recorded: RMSE without normalization at five face scales (Table 2), 300-VW with 68 and 7 landmarks (Tables 3, 4 and 6) and the Talking Face dataset (Table 5).'

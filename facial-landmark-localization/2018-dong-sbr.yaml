@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Supervision-by-Registration: An Unsupervised Approach to Improve the Precision of Facial Landmark Detectors'
+  authors:
+  - Xuanyi Dong
+  - Shoou-I Yu
+  - Xinshuo Weng
+  - Shih-En Wei
+  - Yi Yang
+  - Yaser Sheikh
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00045
+  arxiv: '1807.00966'
+method: SBR
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  method: CPM+SBR
+  protocol_stated: Common subset. Inter-ocular normalization. Column Common. ImageNet pre-trained VGG-16, unlabeled videos from YouTube-Face.
+  protocol_id: null
+  metric: nme
+  value: 3.28
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: CPM+SBR
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Challenging. ImageNet pre-trained VGG-16, unlabeled videos from YouTube-Face.
+  protocol_id: null
+  metric: nme
+  value: 7.58
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: CPM+SBR
+  protocol_stated: Full set. Inter-ocular normalization. Column Full Set. ImageNet pre-trained VGG-16, unlabeled videos from YouTube-Face.
+  protocol_id: null
+  metric: nme
+  value: 4.1
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: Reg+SBR
+  protocol_stated: Common subset. Inter-ocular normalization. Column Common. ImageNet pre-trained VGG-16, unlabeled videos from YouTube-Face.
+  protocol_id: null
+  metric: nme
+  value: 7.93
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: Reg+SBR
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Challenging. ImageNet pre-trained VGG-16, unlabeled videos from YouTube-Face.
+  protocol_id: null
+  metric: nme
+  value: 15.98
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: Reg+SBR
+  protocol_stated: Full set. Inter-ocular normalization. Column Full Set. ImageNet pre-trained VGG-16, unlabeled videos from YouTube-Face.
+  protocol_id: null
+  metric: nme
+  value: 9.46
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. SBR (supervision-by-registration) is applied to two detectors, CPM (heatmap) and Reg (regression). Table 1 also gives AFLW NME with face size normalization and 19 points (CPM+SBR 2.14, Reg+SBR 4.77); these are not recorded because the paper does not name the AFLW split (Full or Frontal). Also reported and not recorded: the CPM and Reg baselines, 300-VW category C and category A, YouTube Celebrities, synthetic face experiments.'

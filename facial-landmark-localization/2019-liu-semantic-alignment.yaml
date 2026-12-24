@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Semantic Alignment: Finding Semantically Consistent Ground-Truth for Facial Landmark Detection'
+  authors:
+  - Zhiwei Liu
+  - Xiangyu Zhu
+  - Guosheng Hu
+  - Haiyun Guo
+  - Ming Tang
+  - Zhen Lei
+  - Neil M. Robertson
+  - Jinqiao Wang
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00358
+  arxiv: '1903.10661'
+method: Semantic Alignment
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization. Row HGs + SA + Norm + GHCU.
+  protocol_id: null
+  metric: nme
+  value: 3.45
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization. Row HGs + SA + Norm + GHCU.
+  protocol_id: null
+  metric: nme
+  value: 6.38
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization. Row HGs + SA + Norm + GHCU.
+  protocol_id: null
+  metric: nme
+  value: 4.02
+  source: Table 2
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Row HGs + SA + GHCU, face bounding box size, 19 landmarks.
+  protocol_id: null
+  metric: nme
+  value: 1.6
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The final model is a stacked hourglass (HGs) with Semantic Alignment (SA) and the global heatmap correction unit (GHCU); on 300W it also normalizes in-plane rotation (Norm). The rows without one of these parts are ablations. Also reported and not recorded: 300-VW (Tables 4, 8 and 9) and ablations (Tables 5, 6 and 7).'

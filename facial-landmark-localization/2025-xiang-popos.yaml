@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'POPoS: Improving Efficient and Robust Facial Landmark Detection with Parallel Optimal Position Search'
+  authors:
+  - Chong-Yang Xiang
+  - Jun-Yan He
+  - Zhi-Qi Cheng
+  - Xiao Wu
+  - Xian-Sheng Hua
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i8.32929
+  arxiv: '2410.09583'
+method: POPoS
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/teslatasy/POPoS
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  method: POPoS (32x32 heatmap)
+  protocol_stated: Full test set. Normalization not stated. The paper writes that d is the normalization factor, typically the interpupillary distance. Row POPoS (ours, 32x32 heatmap). Lightweight HRNet pre-trained on ImageNet.
+  protocol_id: null
+  metric: nme
+  value: 4.28
+  source: Table 1
+  checked: false
+- dataset: COFW
+  method: POPoS (32x32 heatmap)
+  protocol_stated: Test set. Normalization not stated. The paper writes that d is the normalization factor, typically the interpupillary distance. Row POPoS (ours, 32x32 heatmap). Lightweight HRNet pre-trained on ImageNet.
+  protocol_id: null
+  metric: nme
+  value: 3.8
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  method: POPoS (64x64 heatmap)
+  protocol_stated: Full test set. Normalization not stated. The paper writes that d is the normalization factor, typically the interpupillary distance. Row POPoS (ours, 64x64 heatmap), printed as 3.95*, where the asterisk marks the result of the IGNO solution. Lightweight HRNet pre-trained on ImageNet.
+  protocol_id: null
+  metric: nme
+  value: 3.95
+  source: Table 1
+  checked: false
+- dataset: COFW
+  method: POPoS (64x64 heatmap)
+  protocol_stated: Test set. Normalization not stated. The paper writes that d is the normalization factor, typically the interpupillary distance. Row POPoS (ours, 64x64 heatmap). Lightweight HRNet pre-trained on ImageNet.
+  protocol_id: null
+  metric: nme
+  value: 3.44
+  source: Table 1
+  checked: false
+notes: Read arXiv v5. Table 1 also gives NME on 300W (3.38 and 3.28*) without naming the subset, and on AFLW (1.43 and 1.34) without naming the number of points or the split (the dataset description says up to 21 landmarks); neither is recorded. The paper also uses COCO-WholeBody, only in a figure, and reports decoding speed and ablations as figures.

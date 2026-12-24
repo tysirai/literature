@@ -1,0 +1,142 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ADNet: Leveraging Error-Bias Towards Normal Direction in Face Alignment'
+  authors:
+  - Yangyu Huang
+  - Hao Yang
+  - Chong Li
+  - Jongyoo Kim
+  - Fangyun Wei
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00307
+  arxiv: '2109.05721'
+method: ADNet
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  method: ADNet
+  protocol_stated: Common subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.51
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: ADNet
+  protocol_stated: Challenging subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 6.47
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: ADNet
+  protocol_stated: Full set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.08
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: ADNet
+  protocol_stated: Common subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 2.53
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: ADNet
+  protocol_stated: Challenging subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.58
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: ADNet
+  protocol_stated: Full set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 2.93
+  source: Table 2
+  checked: false
+- dataset: COFW
+  method: ADNet
+  protocol_stated: Test set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.68
+  source: Table 1
+  checked: false
+- dataset: COFW
+  method: ADNet
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.59
+  source: Table 1
+  checked: false
+- dataset: COFW
+  method: ADNet
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%. Printed as 0.5317.
+  protocol_id: null
+  metric: ced_auc
+  value: 53.17
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  method: ADNet
+  protocol_stated: Full test set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.14
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  method: ADNet
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 2.72
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  method: ADNet
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Printed as 0.6022.
+  protocol_id: null
+  metric: ced_auc
+  value: 60.22
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  method: ADNet*
+  protocol_stated: Full test set. Inter-ocular normalization. With focal wing loss using the WFLW attribute labels.
+  protocol_id: null
+  metric: nme
+  value: 3.98
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  method: ADNet*
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. With focal wing loss using the WFLW attribute labels.
+  protocol_id: null
+  metric: failure_rate
+  value: 2.0
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  method: ADNet*
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. With focal wing loss using the WFLW attribute labels. Printed as 0.6250.
+  protocol_id: null
+  metric: ced_auc
+  value: 62.5
+  source: Table 3
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. ADNet* is the variant with focal wing loss on the WFLW attribute labels. Also reported and not recorded: the six WFLW subsets (Table 3), and ablations on 300W and WFLW (Tables 4 to 8 and 14, 15). The COFW normalization is taken from section 4.2, which lists inter-ocular for 300W and WFLW and inter-pupils for 300W and COFW; the caption of Table 1 names none.'

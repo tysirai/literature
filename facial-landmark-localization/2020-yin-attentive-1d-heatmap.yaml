@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: Attentive One-Dimensional Heatmap Regression for Facial Landmark Detection and Tracking
+  authors:
+  - Shi Yin
+  - Shangfei Wang
+  - Xiaoping Chen
+  - Enhong Chen
+  - Cong Liang
+  year: 2020
+  venue: Proceedings of the 28th ACM International Conference on Multimedia
+  doi: 10.1145/3394171.3413509
+  arxiv: '2004.02108'
+method: Attentive 1D heatmap regression
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  method: Attentive 1D heatmap regression
+  protocol_stated: Full set. Inter-ocular normalization. Column Ours. Stacked hourglass backbone, input 256x256, 1D heatmap resolution three times the face size.
+  protocol_id: null
+  metric: nme
+  value: 3.38
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: Attentive 1D heatmap regression
+  protocol_stated: Common subset. Inter-ocular normalization. Column Ours. Stacked hourglass backbone, input 256x256, 1D heatmap resolution three times the face size.
+  protocol_id: null
+  metric: nme
+  value: 2.91
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: Attentive 1D heatmap regression
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Ours. Stacked hourglass backbone, input 256x256, 1D heatmap resolution three times the face size.
+  protocol_id: null
+  metric: nme
+  value: 5.31
+  source: Table 3
+  checked: false
+- dataset: AFLW
+  method: Attentive 1D heatmap regression
+  protocol_stated: Full. Box normalization. Column Ours. The paper says normalized by the face size; 19 landmarks, 20000 training and 4386 test images.
+  protocol_id: null
+  metric: nme
+  value: 1.32
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: Attentive 1D heatmap regression + DARK
+  protocol_stated: Full set. Inter-ocular normalization. Column Ours+DARK. Stacked hourglass backbone, input 256x256, 1D heatmap resolution three times the face size.
+  protocol_id: null
+  metric: nme
+  value: 3.12
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: Attentive 1D heatmap regression + DARK
+  protocol_stated: Common subset. Inter-ocular normalization. Column Ours+DARK. Stacked hourglass backbone, input 256x256, 1D heatmap resolution three times the face size.
+  protocol_id: null
+  metric: nme
+  value: 2.68
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: Attentive 1D heatmap regression + DARK
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Ours+DARK. Stacked hourglass backbone, input 256x256, 1D heatmap resolution three times the face size.
+  protocol_id: null
+  metric: nme
+  value: 4.92
+  source: Table 3
+  checked: false
+- dataset: AFLW
+  method: Attentive 1D heatmap regression + DARK
+  protocol_stated: Full. Box normalization. Column Ours+DARK. The paper says normalized by the face size; 19 landmarks, 20000 training and 4386 test images.
+  protocol_id: null
+  metric: nme
+  value: 1.17
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v7. The paper gives the method no name. Ours+DARK is the proposed detector with the DARK coordinate decoding adapted to 1D heatmaps; it appears in the comparison table beside Ours. Table 3 writes the metric as NRSME and the text as NRMSE (normalized root mean squared error). Not recorded: facial landmark tracking on 300VW (three scenarios) and Talking Face, ablations on heatmap resolution, co-attention and temporal refinement.'

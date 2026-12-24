@@ -1,0 +1,98 @@
+schema: literature/1
+paper:
+  type: method
+  title: '3FabRec: Fast Few-Shot Face Alignment by Reconstruction'
+  authors:
+  - Bjorn Browatzki
+  - Christian Wallraven
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00615
+  arxiv: '1911.10448'
+method: 3FabRec
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/browatbn2/3FabRec
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Width of the square bounding box. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: nme
+  value: 1.84
+  source: Table 1
+  checked: false
+  notes: Tables 1 and 8 give 1.84, Table 5 (100% of the training set) gives 1.87.
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Width of the square bounding box. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning. Column 100%.
+  protocol_id: null
+  metric: nme
+  value: 1.87
+  source: Table 5
+  checked: false
+  notes: Table 5 (100% of the training set) gives 1.87, Tables 1 and 8 give 1.84.
+- dataset: AFLW
+  protocol_stated: Frontal. Box normalization. Width of the square bounding box. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: nme
+  value: 1.59
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: nme
+  value: 3.36
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: nme
+  value: 5.74
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: nme
+  value: 3.82
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold not stated. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: ced_auc
+  value: 54.61
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.17
+  source: Table 2
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: nme
+  value: 5.62
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: failure_rate
+  value: 8.28
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Printed as 0.484. Unsupervised autoencoder pre-training on unlabeled faces (VGGFace2 and AffectNet), full labelled training set, with finetuning.
+  protocol_id: null
+  metric: ced_auc
+  value: 48.4
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: settings with part of the labelled training set (Tables 4 to 6), the six WFLW subsets (Table 3), results before finetuning (Table 8) and ablations (Tables 7 and 9 to 11). The text on Table 2 says that FR 0.17 is one image of the full set, while the caption of Table 2 names the 300-W testset.'

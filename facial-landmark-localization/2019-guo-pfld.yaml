@@ -1,0 +1,185 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PFLD: A Practical Facial Landmark Detector'
+  authors:
+  - Xiaojie Guo
+  - Siyuan Li
+  - Jinke Yu
+  - Jiawan Zhang
+  - Jiayi Ma
+  - Lin Ma
+  - Wei Liu
+  - Haibin Ling
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1902.10859'
+method: PFLD
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  method: PFLD 0.25X
+  protocol_stated: Common subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.38
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 0.25X
+  protocol_stated: Challenging subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 6.83
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 0.25X
+  protocol_stated: Full set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.02
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 0.25X
+  protocol_stated: Common subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.03
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 0.25X
+  protocol_stated: Challenging subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 5.15
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 0.25X
+  protocol_stated: Full set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.45
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X
+  protocol_stated: Common subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.32
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X
+  protocol_stated: Challenging subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 6.56
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X
+  protocol_stated: Full set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.95
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X
+  protocol_stated: Common subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.01
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X
+  protocol_stated: Challenging subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 5.08
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X
+  protocol_stated: Full set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.4
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X+
+  protocol_stated: Common subset. Inter-pupil normalization. Additionally pre-trained on the WFLW dataset.
+  protocol_id: null
+  metric: nme
+  value: 3.17
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X+
+  protocol_stated: Challenging subset. Inter-pupil normalization. Additionally pre-trained on the WFLW dataset.
+  protocol_id: null
+  metric: nme
+  value: 6.33
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X+
+  protocol_stated: Full set. Inter-pupil normalization. Additionally pre-trained on the WFLW dataset.
+  protocol_id: null
+  metric: nme
+  value: 3.76
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X+
+  protocol_stated: Common subset. Inter-ocular normalization. Additionally pre-trained on the WFLW dataset.
+  protocol_id: null
+  metric: nme
+  value: 2.96
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X+
+  protocol_stated: Challenging subset. Inter-ocular normalization. Additionally pre-trained on the WFLW dataset.
+  protocol_id: null
+  metric: nme
+  value: 4.98
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: PFLD 1X+
+  protocol_stated: Full set. Inter-ocular normalization. Additionally pre-trained on the WFLW dataset.
+  protocol_id: null
+  metric: nme
+  value: 3.37
+  source: Table 4
+  checked: false
+- dataset: AFLW
+  method: PFLD 0.25X
+  protocol_stated: Full. Box normalization. Ground-truth bounding box size over all visible landmarks. 20,000 training and 4,386 testing images.
+  protocol_id: null
+  metric: nme
+  value: 2.07
+  source: Table 5
+  checked: false
+- dataset: AFLW
+  method: PFLD 1X
+  protocol_stated: Full. Box normalization. Ground-truth bounding box size over all visible landmarks. 20,000 training and 4,386 testing images.
+  protocol_id: null
+  metric: nme
+  value: 1.88
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v2. PFLD 1X is the full model, PFLD 0.25X the model with the MobileNet width set to 0.25, PFLD 1X+ the full model also pre-trained on WFLW. The paper does not say how many points it evaluates on AFLW; it states that AFLW offers at most 21 landmarks and names the set AFLW-full, with 4,386 test images. The paper links a released system based on PFLD 0.25X at http://sites.google.com/view/xjguo/fld, a project page. Also reported and not recorded: CED curves on 300W with detected face boxes, model size and speed, and a loss ablation.'

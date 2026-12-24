@@ -1,0 +1,148 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LUVLi Face Alignment: Estimating Landmarks’ Location, Uncertainty, and Visibility Likelihood'
+  authors:
+  - Abhinav Kumar
+  - Tim K. Marks
+  - Wenxuan Mou
+  - Ye Wang
+  - Michael Jones
+  - Anoop Cherian
+  - Toshiaki Koike-Akino
+  - Xiaoming Liu
+  - Chen Feng
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00826
+  arxiv: '2004.02980'
+method: LUVLi
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  method: LUVLi
+  protocol_stated: Common subset. Inter-ocular normalization. Split 1, 3,148 training images. Initialized from the pre-trained DU-Net model.
+  protocol_id: null
+  metric: nme
+  value: 2.76
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: LUVLi
+  protocol_stated: Challenging subset. Inter-ocular normalization. Split 1, 3,148 training images. Initialized from the pre-trained DU-Net model.
+  protocol_id: null
+  metric: nme
+  value: 5.16
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: LUVLi
+  protocol_stated: Full set. Inter-ocular normalization. Split 1, 3,148 training images. Initialized from the pre-trained DU-Net model.
+  protocol_id: null
+  metric: nme
+  value: 3.23
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: LUVLi
+  protocol_stated: Test set. Box normalization. Split 2, 3,837 training images. Box size is the geometric mean of width and height. Column NMEbox 300-W.
+  protocol_id: null
+  metric: nme
+  value: 2.24
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: LUVLi
+  protocol_stated: Test set. Box normalization. Threshold 7%. Split 2, 3,837 training images. Box size is the geometric mean of width and height. Column AUC7box 300-W.
+  protocol_id: null
+  metric: ced_auc
+  value: 68.3
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: LUVLi*
+  protocol_stated: Test set. Box normalization. Split 2, 3,837 training images. Box size is the geometric mean of width and height. Column NMEbox 300-W. Pre-trained on 300W-LP-2D.
+  protocol_id: null
+  metric: nme
+  value: 2.1
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: LUVLi*
+  protocol_stated: Test set. Box normalization. Threshold 7%. Split 2, 3,837 training images. Box size is the geometric mean of width and height. Column AUC7box 300-W. Pre-trained on 300W-LP-2D.
+  protocol_id: null
+  metric: ced_auc
+  value: 70.2
+  source: Table 4
+  checked: false
+  notes: Tables 4 and 10 give 70.2, Table 11 gives 70.1.
+- dataset: 300W
+  method: LUVLi*
+  protocol_stated: Test set. Box normalization. Threshold 7%. Split 2, 3,837 training images. Box size is the geometric mean of width and height. Column AUC7box, row Laplacian. Pre-trained on 300W-LP-2D.
+  protocol_id: null
+  metric: ced_auc
+  value: 70.1
+  source: Table 11
+  checked: false
+  notes: Table 11 compares Laplacian and Gaussian likelihoods; its Laplacian row gives 70.1 where Tables 4 and 10 give 70.2.
+- dataset: AFLW
+  method: LUVLi
+  protocol_stated: Full. Diagonal normalization. Column NMEdiag Full.
+  protocol_id: null
+  metric: nme
+  value: 1.39
+  source: Table 6
+  checked: false
+- dataset: AFLW
+  method: LUVLi
+  protocol_stated: Frontal. Diagonal normalization. Column NMEdiag Frontal.
+  protocol_id: null
+  metric: nme
+  value: 1.19
+  source: Table 6
+  checked: false
+- dataset: AFLW
+  method: LUVLi
+  protocol_stated: Full. Box normalization. Column NMEbox Full. Box size is the geometric mean of width and height.
+  protocol_id: null
+  metric: nme
+  value: 2.28
+  source: Table 6
+  checked: false
+- dataset: AFLW
+  method: LUVLi
+  protocol_stated: Full. Box normalization. Threshold 7%. Column AUC7box Full.
+  protocol_id: null
+  metric: ced_auc
+  value: 68.0
+  source: Table 6
+  checked: false
+- dataset: WFLW
+  method: LUVLi
+  protocol_stated: Full test set. Inter-ocular normalization. Column NME.
+  protocol_id: null
+  metric: nme
+  value: 4.37
+  source: Table 7
+  checked: false
+- dataset: WFLW
+  method: LUVLi
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column AUC10, printed as 0.577.
+  protocol_id: null
+  metric: ced_auc
+  value: 57.7
+  source: Table 7
+  checked: false
+- dataset: WFLW
+  method: LUVLi
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column FR10.
+  protocol_id: null
+  metric: failure_rate
+  value: 3.12
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v1. LUVLi* is the model pre-trained on 300W-LP-2D. Also reported and not recorded: Menpo 2D and COFW-68 with models trained on 300W (Tables 4 and 5), MERL-RAV (Tables 8, 9 and 12), the six WFLW subsets (Table 13) and ablations (Table 10).'

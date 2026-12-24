@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: Style Aggregated Network for Facial Landmark Detection
+  authors:
+  - Xuanyi Dong
+  - Yan Yan
+  - Wanli Ouyang
+  - Yi Yang
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00047
+  arxiv: '1803.04108'
+method: SAN
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/D-X-Y/SAN
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  method: SAN OD
+  protocol_stated: Common subset. Inter-ocular normalization. Column Common. Face box from the official detector.
+  protocol_id: null
+  metric: nme
+  value: 3.41
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: SAN OD
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Challenging. Face box from the official detector.
+  protocol_id: null
+  metric: nme
+  value: 7.55
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: SAN OD
+  protocol_stated: Full set. Inter-ocular normalization. Column Full Set. Face box from the official detector.
+  protocol_id: null
+  metric: nme
+  value: 4.24
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: SAN GT
+  protocol_stated: Common subset. Inter-ocular normalization. Column Common. Face box from the ground truth bounding box.
+  protocol_id: null
+  metric: nme
+  value: 3.34
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: SAN GT
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Challenging. Face box from the ground truth bounding box.
+  protocol_id: null
+  metric: nme
+  value: 6.6
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: SAN GT
+  protocol_stated: Full set. Inter-ocular normalization. Column Full Set. Face box from the ground truth bounding box.
+  protocol_id: null
+  metric: nme
+  value: 3.98
+  source: Table 1
+  checked: false
+- dataset: AFLW
+  method: SAN
+  protocol_stated: Full. Box normalization. Face size. 19 points. Row AFLW-Full.
+  protocol_id: null
+  metric: nme
+  value: 1.91
+  source: Table 2
+  checked: false
+- dataset: AFLW
+  method: SAN
+  protocol_stated: Frontal. Box normalization. Face size. 19 points. Row AFLW-Front.
+  protocol_id: null
+  metric: nme
+  value: 1.85
+  source: Table 2
+  checked: false
+- dataset: AFLW
+  method: SAN
+  protocol_stated: Full. Box normalization. Threshold 8%. AUC@0.08, trained on the original AFLW training set only.
+  protocol_id: null
+  metric: ced_auc
+  value: 79.82
+  source: Section 4.5
+  checked: false
+  notes: Given only in the text, in the self-evaluation paragraph.
+notes: 'Read arXiv v4. SAN OD and SAN GT are the two face box settings of Table 1 (official detector and ground truth box); the face box setting of the AFLW values is not named. Also reported and not recorded: 300W-Styles cross-style training and testing (Tables 3 to 5), CED curves (Figure 5), ablations.'

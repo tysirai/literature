@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: Subpixel Heatmap Regression for Facial Landmark Localization
+  authors:
+  - Adrian Bulat
+  - Enrique Sanchez
+  - Georgios Tzimiropoulos
+  year: 2021
+  venue: Proceedings of the British Machine Vision Conference 2021
+  doi: 10.5244/c.35.386
+  arxiv: '2111.02360'
+method: Subpixel heatmap regression
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Split II.
+  protocol_id: null
+  metric: nme
+  value: 2.61
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Split II.
+  protocol_id: null
+  metric: nme
+  value: 4.13
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Split II.
+  protocol_id: null
+  metric: nme
+  value: 2.94
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Box normalization. Split I. Pretrained on 300W-LP. NME normalized by the geometric mean of the box width and height.
+  protocol_id: null
+  metric: nme
+  value: 2.04
+  source: Table 7
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Box normalization. Threshold 7%. Split I. Pretrained on 300W-LP. NME normalized by the geometric mean of the box width and height.
+  protocol_id: null
+  metric: ced_auc
+  value: 71.1
+  source: Table 7
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.72
+  source: Table 4
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 1.55
+  source: Table 4
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Printed as 0.631.
+  protocol_id: null
+  metric: ced_auc
+  value: 63.1
+  source: Table 4
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.02
+  source: Table 5
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.0
+  source: Table 5
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Diagonal normalization. Column NMEdiag.
+  protocol_id: null
+  metric: nme
+  value: 1.31
+  source: Table 6
+  checked: false
+- dataset: AFLW
+  protocol_stated: Frontal. Diagonal normalization. Column NMEdiag.
+  protocol_id: null
+  metric: nme
+  value: 1.12
+  source: Table 6
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Column NMEbox. Normalized by the geometric mean of the box width and height.
+  protocol_id: null
+  metric: nme
+  value: 2.14
+  source: Table 6
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Threshold 7%. Column AUC7box. Normalized by the geometric mean of the box width and height.
+  protocol_id: null
+  metric: ced_auc
+  value: 70.0
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. For 300W the paper trains separate models for Split I and Split II. The sentence on 300W-LP pretraining says "the model evaluated on the test set" and is read here as the Split I model on the 600 image test set. Section 6 says inter-ocular for Split I and box for Split II, while Tables 4(b) and 7 show inter-ocular for Split II and box for Split I; the tables are followed. The abstract announces code and models with a link whose URL is not printed. Tables 10 to 13 of the appendix repeat the values of Tables 4 to 6. Not recorded: COFW-68, Menpo, 300VW and ablations (Tables 1 to 3).'

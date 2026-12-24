@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: How Far are We from Solving the 2D & 3D Face Alignment Problem? (and a Dataset of 230,000 3D Facial Landmarks)
+  authors:
+  - Adrian Bulat
+  - Georgios Tzimiropoulos
+  year: 2017
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2017.116
+  arxiv: '1703.07332'
+method: null
+taxonomy:
+  task: facial-landmark-localization
+code: https://www.adrianbulat.com/face-alignment/
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  method: 2D-FAN
+  protocol_stated: Test set. Box normalization. Threshold 7%. Row 300W of Table 2, 68 2D points, ground truth bounding box, d is the square root of box width times height. Trained on 300-W-LP-2D and fine-tuned on the original 300-W training set.
+  protocol_id: null
+  metric: ced_auc
+  value: 66.9
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: MDM
+  protocol_stated: Test set. Box normalization. Threshold 7%. Row 300W of Table 2, 68 2D points, ground truth bounding box, d is the square root of box width times height. Run with the openly available code.
+  protocol_id: null
+  metric: ced_auc
+  value: 58.1
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: TCDCN
+  protocol_stated: Test set. Box normalization. Threshold 7%. Row 300W of Table 2, 68 2D points, ground truth bounding box, d is the square root of box width times height. Run with the openly available code.
+  protocol_id: null
+  metric: ced_auc
+  value: 41.7
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: CFSS
+  protocol_stated: Test set. Box normalization. Threshold 7%. Row 300W of Table 2, 68 2D points, ground truth bounding box, d is the square root of box width times height. Run with the openly available code.
+  protocol_id: null
+  metric: ced_auc
+  value: 55.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The paper introduces the LS3D-W dataset and the FAN networks. It does not state the training data of the MDM, TCDCN and CFSS models that it ran. The text says the 2D experiments are on the 300-W test set (600 images, indoor and outdoor). Not recorded: AUC on 300-VW categories A, B, C and on Menpo (Table 2), 3D results on LS3D-W Balanced (Tables 3 to 5), AFLW2000-3D and NME results given only as curves.'

@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cascaded Dual Vision Transformer for Accurate Facial Landmark Detection
+  authors:
+  - Ziqiang Dang
+  - Jianfang Li
+  - Lin Liu
+  year: 2025
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv61041.2025.00574
+  arxiv: '2411.07167'
+method: D-ViT
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Column Full. Uses the pre-cropped WFLW dataset of Lan et al. Eight prediction blocks, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 3.75
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column FR10. Uses the pre-cropped WFLW dataset of Lan et al. Eight prediction blocks, input 256x256.
+  protocol_id: null
+  metric: failure_rate
+  value: 1.76
+  source: Table 2
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column AUC10. Uses the pre-cropped WFLW dataset of Lan et al. Eight prediction blocks, input 256x256.
+  protocol_id: null
+  metric: ced_auc
+  value: 63.7
+  source: Table 2
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Eight prediction blocks, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 4.13
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column Full. Eight prediction blocks, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 2.85
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column Comm. Eight prediction blocks, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 2.43
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Chal. Eight prediction blocks, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 4.56
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Also reports the six subsets of WFLW, ablation studies, a variant with four prediction blocks on WFLW (Table S2, NME 3.84, FR10 2.44, AUC10 63.3), and cross-dataset tests on WFLW-V, which are not recorded. The paper states that the code will be released and prints no link.

@@ -1,0 +1,108 @@
+schema: literature/1
+paper:
+  type: method
+  title: Precise facial landmark detection by Dynamic Semantic Aggregation Transformer
+  authors:
+  - Jun Wan
+  - He Liu
+  - Yujia Wu
+  - Zhihui Lai
+  - Wenwen Min
+  - Jun Liu
+  year: 2024
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2024.110827
+  arxiv: '2412.00740'
+method: DSAT
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/GERMINO-LiuHe/DSAT
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column Common Subset, block NMEio comparisions.
+  protocol_id: null
+  metric: nme
+  value: 2.41
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization. Column Common Subset, block NMEip comparisions.
+  protocol_id: null
+  metric: nme
+  value: 3.35
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Challenging Subset, block NMEio comparisions.
+  protocol_id: null
+  metric: nme
+  value: 4.25
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization. Column Challenging Subset, block NMEip comparisions.
+  protocol_id: null
+  metric: nme
+  value: 6.27
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column Fullset, block NMEio comparisions.
+  protocol_id: null
+  metric: nme
+  value: 2.86
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization. Column Fullset, block NMEip comparisions.
+  protocol_id: null
+  metric: nme
+  value: 4.01
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Column Testset.
+  protocol_id: null
+  metric: nme
+  value: 4.12
+  source: Table 2
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization. Column NMEio.
+  protocol_id: null
+  metric: nme
+  value: 2.57
+  source: Table 3
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Column NMEip.
+  protocol_id: null
+  metric: nme
+  value: 4.74
+  source: Table 3
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%. Column FR10ip.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.0
+  source: Table 3
+  checked: false
+  notes: The FR10ip column is printed with the value 0.00 in both blocks of Table 3, the NMEip block and the NMEio block; recorded once.
+- dataset: AFLW
+  protocol_stated: Full. Diagonal normalization. Column NMEdiag Full.
+  protocol_id: null
+  metric: nme
+  value: 1.35
+  source: Table 4
+  checked: false
+- dataset: AFLW
+  protocol_stated: Frontal. Diagonal normalization. Column NMEdiag Frontal.
+  protocol_id: null
+  metric: nme
+  value: 1.17
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: the six WFLW subsets and ablations (SHN with the DSA or DSS model, Table 5). Table 5 compares DSA and DSS settings on 300W by NMEip without naming the subset; its best value is 6.24, while Table 1 gives 6.27 for DSAT on the challenging subset with NMEip. The caption of Table 4 names AUC, but the table holds no AUC column.'
