@@ -151,7 +151,8 @@ def build(root, out, boards, catalog):
         (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")
         if folder.name in OLD_NAMES:
             shutil.copy(out / f"{folder.name}.json", out / f"{OLD_NAMES[folder.name]}.json")
-        topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"]})
+        # the names let a reader of the index find the topic of a dataset without reading every table
+        topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"], "dataset_names": sorted({r["dataset"] for r in table["results"]})})
     (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values()), "modalities": modalities}, indent=1, ensure_ascii=False) + "\n", "utf-8")
     # One file is the three kinds of page: the first page, the page of a task and the lists. The JSON files stay beside the
     # first page, where the other tools read them.
