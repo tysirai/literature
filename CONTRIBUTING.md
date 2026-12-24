@@ -34,6 +34,7 @@ A paper that proposes a method and also compares it with values cited from other
       | `f1` | in `visual-question-answering`: F1 score of the answer yes, for a benchmark of yes/no questions (POPE) | percent |
       | `mme_score` | in `visual-question-answering`: the score of the MME benchmark, the accuracy plus the accuracy+ summed over the subtasks (perception at most 2000, cognition at most 800, their sum at most 2800) | points, as printed |
       | `anls` | in `visual-question-answering`: the average normalized Levenshtein similarity between the answer and the reference, the metric of DocVQA | percent |
+      | `judge_score` | in `visual-question-answering`: a score that a language model gives to an open answer as judge, for a benchmark that defines its result this way (MM-Vet, 0 to 100); the scale and the judge are in `protocol_stated` and in `datasets.yaml` | points on the scale of the benchmark, as printed |
       | `accuracy_one_off` | in `facial-age-estimation`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 
