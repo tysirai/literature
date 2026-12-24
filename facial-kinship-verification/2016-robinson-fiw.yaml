@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: Families in the Wild (FIW)
+  authors:
+  - Joseph P. Robinson
+  - Ming Shao
+  - Yue Wu
+  - Yun Fu
+  year: 2016
+  venue: Proceedings of the 24th ACM international conference on Multimedia
+  doi: 10.1145/2964284.2967219
+  arxiv: '1604.02182'
+method: null
+taxonomy:
+  task: facial-kinship-verification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FIW
+  method: SIFT
+  protocol_stated: Average. Edition not stated. 5-fold cross-validation with no family overlap between folds, cosine similarity. Column Avg. over the 11 relationship types, row SIFT of Table 3. Standard deviation 4.0.
+  protocol_id: null
+  metric: accuracy
+  value: 57.7
+  source: Table 3
+  checked: false
+- dataset: FIW
+  method: LBP
+  protocol_stated: Average. Edition not stated. 5-fold cross-validation with no family overlap between folds, cosine similarity. Column Avg. over the 11 relationship types, row LBP of Table 3. Standard deviation 1.7.
+  protocol_id: null
+  metric: accuracy
+  value: 56.8
+  source: Table 3
+  checked: false
+- dataset: FIW
+  method: VGG-Face
+  protocol_stated: Average. Edition not stated. 5-fold cross-validation with no family overlap between folds, cosine similarity. Column Avg. over the 11 relationship types, row VGG-Face of Table 3. Standard deviation 3.5. Pretrained face model (VGG-Face) as feature extractor.
+  protocol_id: null
+  metric: accuracy
+  value: 66.9
+  source: Table 3
+  checked: false
+- dataset: FIW
+  method: Fine-Tuned CNN
+  protocol_stated: Average. Edition not stated. 5-fold cross-validation with no family overlap between folds, cosine similarity. Column Avg. over the 11 relationship types, row Fine-Tuned CNN of Table 3. Standard deviation 2.3. VGG-Face fine-tuned on FIW with a triplet loss.
+  protocol_id: null
+  metric: accuracy
+  value: 71.0
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Introduces the FIW dataset. Not recorded: accuracy per relationship type (Table 3), NRML and ITML (ROC curves only, Figure 3), and family recognition (Table 4). The number of family photos is printed as 11,163 and as 11,193 in different places.'

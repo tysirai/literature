@@ -1,0 +1,140 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Collaborative Multi-Modal Learning for Unsupervised Kinship Estimation
+  authors:
+  - Guan-Nan Dong
+  - Chi-Man Pun
+  - Zheng Zhang
+  year: 2021
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2021.3098165
+  arxiv: '2109.02804'
+method: DCML
+taxonomy:
+  task: facial-kinship-verification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: TSKinFace
+  protocol_stated: F-S. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML. Mean over the four parent-child pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.2
+  source: Table V
+  checked: false
+- dataset: TSKinFace
+  protocol_stated: F-D. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML. Mean over the four parent-child pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table V
+  checked: false
+- dataset: TSKinFace
+  protocol_stated: M-S. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML. Mean over the four parent-child pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table V
+  checked: false
+- dataset: TSKinFace
+  protocol_stated: M-D. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML. Mean over the four parent-child pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.1
+  source: Table V
+  checked: false
+- dataset: TSKinFace
+  protocol_stated: Mean. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML. Mean over the four parent-child pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.6
+  source: Table V
+  checked: false
+- dataset: KinFaceW-I
+  protocol_stated: F-S. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 92.2
+  source: Table V
+  checked: false
+- dataset: KinFaceW-I
+  protocol_stated: F-D. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 93.2
+  source: Table V
+  checked: false
+- dataset: KinFaceW-I
+  protocol_stated: M-S. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 93.5
+  source: Table V
+  checked: false
+- dataset: KinFaceW-I
+  protocol_stated: M-D. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 93.0
+  source: Table V
+  checked: false
+- dataset: KinFaceW-I
+  protocol_stated: Mean. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 93.0
+  source: Table V
+  checked: false
+- dataset: KinFaceW-II
+  protocol_stated: F-S. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 92.8
+  source: Table V
+  checked: false
+- dataset: KinFaceW-II
+  protocol_stated: F-D. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 93.0
+  source: Table V
+  checked: false
+- dataset: KinFaceW-II
+  protocol_stated: M-S. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 94.3
+  source: Table V
+  checked: false
+- dataset: KinFaceW-II
+  protocol_stated: M-D. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 93.8
+  source: Table V
+  checked: false
+- dataset: KinFaceW-II
+  protocol_stated: Mean. Setting not stated. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML.
+  protocol_id: null
+  metric: accuracy
+  value: 93.5
+  source: Table V
+  checked: false
+- dataset: UB-KinFace
+  protocol_stated: Mean. Five-fold cross-validation, 80%-20% protocol. Supervised DCML, pre-trained on FIW. Row Supervised Learning DCML. Column Avg.
+  protocol_id: null
+  metric: accuracy
+  value: 89.9
+  source: Table V
+  checked: false
+  notes: Table V gives the UB KinFace columns as F-S, F-D, M-S and M-D (88.4, 89.3, 90.7, 91.2), not as the young-parent and old-parent sets; only the average is recorded.
+- dataset: FIW
+  protocol_stated: Average. Edition not stated. Five-fold cross-validation with no family overlap between folds. Row DCML(Supervised), column Avg.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table X
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-24. The paper presents DCML as an unsupervised method and also reports TOP-1 and TOP-5 accuracies of the unsupervised model (Tables IV, V and X). They are top-k accuracies over the candidates of a batch and not the accuracy of a kin or non-kin decision, so they are not recorded; only the supervised variant is. The pre-training on FIW is stated for all supervised experiments; face images are also used with a de-aging module trained on CACD and a race module pre-trained on ImageNet and CACD. FIW per-relation accuracies, the reduction ratio, modality and fusion ablations (Tables VI to IX) are not recorded.

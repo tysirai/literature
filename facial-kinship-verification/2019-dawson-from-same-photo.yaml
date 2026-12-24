@@ -1,0 +1,108 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'From Same Photo: Cheating on Visual Kinship Challenges'
+  authors:
+  - Mitchell Dawson
+  - Andrew Zisserman
+  - Christoffer Nellåker
+  year: 2019
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-20893-6_41
+  arxiv: '1809.06200'
+method: null
+taxonomy:
+  task: facial-kinship-verification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: TSKinFace
+  method: FSP classifier
+  protocol_stated: FM-D. Column FMD of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data; threshold set by five-fold cross-validation on the test set. Maximum of the father-child and mother-child scores.
+  protocol_id: null
+  metric: accuracy
+  value: 88.6
+  source: Table 2
+  checked: false
+- dataset: TSKinFace
+  method: FSP classifier
+  protocol_stated: FM-S. Column FMS of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data; threshold set by five-fold cross-validation on the test set. Maximum of the father-child and mother-child scores.
+  protocol_id: null
+  metric: accuracy
+  value: 89.4
+  source: Table 2
+  checked: false
+- dataset: KinFaceW-I
+  method: FSP classifier
+  protocol_stated: M-D. Setting not stated. Five splits of the pairs of all five folds, threshold set on 80% and accuracy computed on 20%. Column MD of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 2
+  checked: false
+- dataset: KinFaceW-I
+  method: FSP classifier
+  protocol_stated: M-S. Setting not stated. Five splits of the pairs of all five folds, threshold set on 80% and accuracy computed on 20%. Column MS of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 2
+  checked: false
+- dataset: KinFaceW-I
+  method: FSP classifier
+  protocol_stated: F-D. Setting not stated. Five splits of the pairs of all five folds, threshold set on 80% and accuracy computed on 20%. Column FD of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 2
+  checked: false
+- dataset: KinFaceW-I
+  method: FSP classifier
+  protocol_stated: F-S. Setting not stated. Five splits of the pairs of all five folds, threshold set on 80% and accuracy computed on 20%. Column FS of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 2
+  checked: false
+- dataset: KinFaceW-II
+  method: FSP classifier
+  protocol_stated: M-D. Setting not stated. Five splits of the pairs of all five folds, threshold set on 80% and accuracy computed on 20%. Column MD of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data.
+  protocol_id: null
+  metric: accuracy
+  value: 94.8
+  source: Table 2
+  checked: false
+- dataset: KinFaceW-II
+  method: FSP classifier
+  protocol_stated: M-S. Setting not stated. Five splits of the pairs of all five folds, threshold set on 80% and accuracy computed on 20%. Column MS of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data.
+  protocol_id: null
+  metric: accuracy
+  value: 90.3
+  source: Table 2
+  checked: false
+- dataset: KinFaceW-II
+  method: FSP classifier
+  protocol_stated: F-D. Setting not stated. Five splits of the pairs of all five folds, threshold set on 80% and accuracy computed on 20%. Column FD of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 2
+  checked: false
+- dataset: KinFaceW-II
+  method: FSP classifier
+  protocol_stated: F-S. Setting not stated. Five splits of the pairs of all five folds, threshold set on 80% and accuracy computed on 20%. Column FS of Table 2. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data.
+  protocol_id: null
+  metric: accuracy
+  value: 92.3
+  source: Table 2
+  checked: false
+- dataset: Cornell-KinFace
+  method: FSP classifier
+  protocol_stated: All pairs. Column All of Table 2. Average over five random negative sets; threshold set by five-fold cross-validation on the test set. From-same-photo classifier trained on non-family group photos, pretrained VGG-M-Face, not trained on the kinship data.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Study of how far a classifier that only detects whether two face crops come from the same photograph solves kinship verification. Table 2 prints a column All, the accuracy over the entire test set, which is not a mean over the relations and is not recorded for KinFaceW-I (76.8), KinFaceW-II (90.2), TSKinFace (88.6) and FIW (58.6). On FIW (RFIW 2018 evaluation set) no average over relation types is printed; the values per relation are not recorded. Also not recorded: the classifier on its own same-photo test set (ROC AUC) and the summary of previously published results (Table 3).'
