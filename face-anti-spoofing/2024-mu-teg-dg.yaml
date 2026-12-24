@@ -1,0 +1,127 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Teg-Dg: Textually Guided Domain Generalization for Face Anti-Spoofing'
+  authors:
+  - Lianrui Mu
+  - Jianhong Bai
+  - Xiaoxuan He
+  - Jiangnan Ye
+  - Xiaoyu Liang
+  - Yuchen Yang
+  - Jiedong Zhuang
+  - Haoji Hu
+  year: 2024
+  venue: null
+  doi: 10.2139/ssrn.4965202
+  arxiv: '2311.18420'
+method: TeG-DG
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O.
+  protocol_id: null
+  metric: hter
+  value: 5.68
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O.
+  protocol_id: null
+  metric: auroc
+  value: 97.92
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I.
+  protocol_id: null
+  metric: hter
+  value: 3.21
+  source: Table 1
+  checked: false
+  notes: Table 4 prints 7.65 HTER and 98.67 AUC for the full method in this setting; Table 1 and Table 6 print 3.21 and 99.63.
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I.
+  protocol_id: null
+  metric: auroc
+  value: 99.63
+  source: Table 1
+  checked: false
+  notes: Table 4 prints 7.65 HTER and 98.67 AUC for the full method in this setting; Table 1 and Table 6 print 3.21 and 99.63.
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M.
+  protocol_id: null
+  metric: hter
+  value: 1.88
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M.
+  protocol_id: null
+  metric: auroc
+  value: 99.72
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C.
+  protocol_id: null
+  metric: hter
+  value: 3.17
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C.
+  protocol_id: null
+  metric: auroc
+  value: 99.79
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I.
+  protocol_id: null
+  metric: hter
+  value: 7.65
+  source: Table 4
+  checked: false
+  notes: Row TeG-DG (ours) of the component table; Table 1 and Table 6 print 3.21 HTER and 99.63 AUC for the same setting.
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I.
+  protocol_id: null
+  metric: auroc
+  value: 98.67
+  source: Table 4
+  checked: false
+  notes: Row TeG-DG (ours) of the component table; Table 1 and Table 6 print 3.21 HTER and 99.63 AUC for the same setting.
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C.
+  protocol_id: null
+  metric: hter
+  value: 6.19
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C.
+  protocol_id: null
+  metric: auroc
+  value: 98.64
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O.
+  protocol_id: null
+  metric: hter
+  value: 6.89
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O.
+  protocol_id: null
+  metric: auroc
+  value: 97.49
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. The variant TeG-DG* adds CelebA-Spoof as a training set and is not recorded, nor are the zero-shot and few-shot results of Table 3. The text says the code will be publicly available.

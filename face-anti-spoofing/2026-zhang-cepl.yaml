@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: Harnessing Chain-of-Thought Reasoning in Multimodal Large Language Models for Face Anti-Spoofing
+  authors:
+  - Honglu Zhang
+  - Zhiqin Fang
+  - Ningning Zhao
+  - Saihui Hou
+  - Long Ma
+  - Renwang Pei
+  - Zhaofeng He
+  year: 2026
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr54509.2026.03131
+  arxiv: '2506.01783'
+method: CEPL
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, leave-one-out protocol, training splits annotated with chain-of-thought text by the FAS caption model of the paper.
+  protocol_id: null
+  metric: hter
+  value: 0.42
+  source: Table 7
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, leave-one-out protocol, training splits annotated with chain-of-thought text by the FAS caption model of the paper.
+  protocol_id: null
+  metric: auroc
+  value: 99.92
+  source: Table 7
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, leave-one-out protocol, training splits annotated with chain-of-thought text by the FAS caption model of the paper.
+  protocol_id: null
+  metric: hter
+  value: 0.0
+  source: Table 7
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, leave-one-out protocol, training splits annotated with chain-of-thought text by the FAS caption model of the paper.
+  protocol_id: null
+  metric: auroc
+  value: 100.0
+  source: Table 7
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, leave-one-out protocol, training splits annotated with chain-of-thought text by the FAS caption model of the paper.
+  protocol_id: null
+  metric: hter
+  value: 1.0
+  source: Table 7
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, leave-one-out protocol, training splits annotated with chain-of-thought text by the FAS caption model of the paper.
+  protocol_id: null
+  metric: auroc
+  value: 99.83
+  source: Table 7
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, leave-one-out protocol, training splits annotated with chain-of-thought text by the FAS caption model of the paper.
+  protocol_id: null
+  metric: hter
+  value: 2.81
+  source: Table 7
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, leave-one-out protocol, training splits annotated with chain-of-thought text by the FAS caption model of the paper.
+  protocol_id: null
+  metric: auroc
+  value: 99.63
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v3. CEPL (CoT-Enhanced Progressive Learning) is the training strategy of the paper; Table 7 labels the row Ours. Not recorded: the one-to-eleven protocol trained on CelebA-Spoof or FaceCoT and tested on CASIA-MFSD, MSU-MFSD, OULU-NPU, Replay-Attack and seven other datasets (Table 1), because the training sets are outside the four datasets; Rose-Youtu per attack type; zero-shot and ablation results.'

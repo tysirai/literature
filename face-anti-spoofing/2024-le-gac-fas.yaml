@@ -1,0 +1,175 @@
+schema: literature/1
+paper:
+  type: method
+  title: Gradient Alignment for Cross-Domain Face Anti-Spoofing
+  authors:
+  - Binh M. Le
+  - Simon S. Woo
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00026
+  arxiv: '2402.18817'
+method: GAC-FAS
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/leminhbinh0209/CVPR24-FAS
+weights: null
+tysirai_model: null
+results:
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM → O (leave-one-out), ResNet-18, average of three runs, standard deviation 0.28.
+  protocol_id: null
+  metric: hter
+  value: 8.6
+  source: Table 1
+  checked: false
+  notes: Table 1 benchmarks the best performance with the evaluation procedure of SSDG; Table 4 reports the same setting at convergence.
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM → O (leave-one-out), ResNet-18, average of three runs, standard deviation 0.40.
+  protocol_id: null
+  metric: auroc
+  value: 97.16
+  source: Table 1
+  checked: false
+  notes: Table 1 benchmarks the best performance with the evaluation procedure of SSDG; Table 4 reports the same setting at convergence.
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM → I (leave-one-out), ResNet-18, average of three runs, standard deviation 0.83.
+  protocol_id: null
+  metric: hter
+  value: 4.29
+  source: Table 1
+  checked: false
+  notes: Table 1 benchmarks the best performance with the evaluation procedure of SSDG; Table 4 reports the same setting at convergence.
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM → I (leave-one-out), ResNet-18, average of three runs, standard deviation 0.60.
+  protocol_id: null
+  metric: auroc
+  value: 98.87
+  source: Table 1
+  checked: false
+  notes: Table 1 benchmarks the best performance with the evaluation procedure of SSDG; Table 4 reports the same setting at convergence.
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI → M (leave-one-out), ResNet-18, average of three runs, standard deviation 0.00.
+  protocol_id: null
+  metric: hter
+  value: 5.0
+  source: Table 1
+  checked: false
+  notes: Table 1 benchmarks the best performance with the evaluation procedure of SSDG; Table 4 reports the same setting at convergence.
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI → M (leave-one-out), ResNet-18, average of three runs, standard deviation 0.06.
+  protocol_id: null
+  metric: auroc
+  value: 97.56
+  source: Table 1
+  checked: false
+  notes: Table 1 benchmarks the best performance with the evaluation procedure of SSDG; Table 4 reports the same setting at convergence.
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI → C (leave-one-out), ResNet-18, average of three runs, standard deviation 0.43.
+  protocol_id: null
+  metric: hter
+  value: 8.2
+  source: Table 1
+  checked: false
+  notes: Table 1 benchmarks the best performance with the evaluation procedure of SSDG; Table 4 reports the same setting at convergence.
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI → C (leave-one-out), ResNet-18, average of three runs, standard deviation 0.09.
+  protocol_id: null
+  metric: auroc
+  value: 95.16
+  source: Table 1
+  checked: false
+  notes: Table 1 benchmarks the best performance with the evaluation procedure of SSDG; Table 4 reports the same setting at convergence.
+- dataset: OULU-NPU
+  protocol_stated: 'Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM → O, at convergence: mean over the final 10 evaluations, standard deviation 0.47.'
+  protocol_id: null
+  metric: hter
+  value: 9.89
+  source: Table 4
+  checked: false
+  notes: Evaluation at convergence; Table 1 gives other values for the same source and target datasets.
+- dataset: OULU-NPU
+  protocol_stated: 'Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM → O, at convergence: mean over the final 10 evaluations, standard deviation 0.18.'
+  protocol_id: null
+  metric: auroc
+  value: 96.44
+  source: Table 4
+  checked: false
+  notes: Evaluation at convergence; Table 1 gives other values for the same source and target datasets.
+- dataset: Replay-Attack
+  protocol_stated: 'Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM → I, at convergence: mean over the final 10 evaluations, standard deviation 3.03.'
+  protocol_id: null
+  metric: hter
+  value: 12.51
+  source: Table 4
+  checked: false
+  notes: Evaluation at convergence; Table 1 gives other values for the same source and target datasets.
+- dataset: Replay-Attack
+  protocol_stated: 'Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM → I, at convergence: mean over the final 10 evaluations, standard deviation 2.24.'
+  protocol_id: null
+  metric: auroc
+  value: 93.03
+  source: Table 4
+  checked: false
+  notes: Evaluation at convergence; Table 1 gives other values for the same source and target datasets.
+- dataset: MSU-MFSD
+  protocol_stated: 'Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI → M, at convergence: mean over the final 10 evaluations, standard deviation 1.29.'
+  protocol_id: null
+  metric: hter
+  value: 12.29
+  source: Table 4
+  checked: false
+  notes: Evaluation at convergence; Table 1 gives other values for the same source and target datasets.
+- dataset: MSU-MFSD
+  protocol_stated: 'Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI → M, at convergence: mean over the final 10 evaluations, standard deviation 0.57.'
+  protocol_id: null
+  metric: auroc
+  value: 95.35
+  source: Table 4
+  checked: false
+  notes: Evaluation at convergence; Table 1 gives other values for the same source and target datasets.
+- dataset: CASIA-FASD
+  protocol_stated: 'Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI → C, at convergence: mean over the final 10 evaluations, standard deviation 1.52.'
+  protocol_id: null
+  metric: hter
+  value: 15.37
+  source: Table 4
+  checked: false
+  notes: Evaluation at convergence; Table 1 gives other values for the same source and target datasets.
+- dataset: CASIA-FASD
+  protocol_stated: 'Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI → C, at convergence: mean over the final 10 evaluations, standard deviation 1.67.'
+  protocol_id: null
+  metric: auroc
+  value: 91.67
+  source: Table 4
+  checked: false
+  notes: Evaluation at convergence; Table 1 gives other values for the same source and target datasets.
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column MI → C (limited source domains), standard deviation 1.17.
+  protocol_id: null
+  metric: hter
+  value: 16.91
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column MI → C (limited source domains), standard deviation 0.58.
+  protocol_id: null
+  metric: auroc
+  value: 88.12
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column MI → O (limited source domains), standard deviation 0.15.
+  protocol_id: null
+  metric: hter
+  value: 17.88
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column MI → O (limited source domains), standard deviation 0.39.
+  protocol_id: null
+  metric: auroc
+  value: 89.67
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: TPR at FPR of 5% (Table 4), unseen 2D attacks on a leave-one-attack-type-out protocol and unseen 3D attacks tested on a subset of CelebA-Spoof (Table 3, AUC only), and ablations (Table 5, Figure 4). Table 1 and Table 4 give different values for the same leave-one-out settings (best performance against performance at convergence).'

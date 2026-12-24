@@ -1,0 +1,110 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dual Teacher Knowledge Distillation With Domain Alignment for Face Anti-Spoofing
+  authors:
+  - Zhe Kong
+  - Wentian Zhang
+  - Tao Wang
+  - Kaihao Zhang
+  - Yuexiang Li
+  - Xiaoying Tang
+  - Wenhan Luo
+  year: 2024
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2024.3451294
+  arxiv: '2401.01102'
+method: DTDA
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M.
+  protocol_id: null
+  metric: hter
+  value: 5.71
+  source: Table III
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M.
+  protocol_id: null
+  metric: auroc
+  value: 98.03
+  source: Table III
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C.
+  protocol_id: null
+  metric: hter
+  value: 6.67
+  source: Table III
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C.
+  protocol_id: null
+  metric: auroc
+  value: 97.27
+  source: Table III
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I.
+  protocol_id: null
+  metric: hter
+  value: 13.12
+  source: Table III
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I.
+  protocol_id: null
+  metric: auroc
+  value: 92.24
+  source: Table III
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O.
+  protocol_id: null
+  metric: hter
+  value: 13.13
+  source: Table III
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O.
+  protocol_id: null
+  metric: auroc
+  value: 94.24
+  source: Table III
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Protocol-II, column printed as O&I to C.
+  protocol_id: null
+  metric: hter
+  value: 22.67
+  source: Table IV
+  checked: false
+  notes: Table IV prints the column header as O&I to C; the protocol text names the two Protocol-II tasks M&I to C and M&I to O, so the training sets are taken from the text.
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Protocol-II, column printed as O&I to C.
+  protocol_id: null
+  metric: auroc
+  value: 82.43
+  source: Table IV
+  checked: false
+  notes: Table IV prints the column header as O&I to C; the protocol text names the two Protocol-II tasks M&I to C and M&I to O, so the training sets are taken from the text.
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O.
+  protocol_id: null
+  metric: hter
+  value: 28.22
+  source: Table IV
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O.
+  protocol_id: null
+  metric: auroc
+  value: 79.44
+  source: Table IV
+  checked: false
+notes: Read arXiv v1. ResNet-18 student, one randomly selected frame per video in training. Intra-dataset results are on CelebA-Spoof only and are not recorded. Table VII prints an average HTER of 9.79 and AUC of 95.83 for the method, while the mean columns of Table III are 9.66 and 95.45.

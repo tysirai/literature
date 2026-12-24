@@ -1,0 +1,160 @@
+schema: literature/1
+paper:
+  type: method
+  title: Are Foundation Models All You Need for Zero-shot Face Presentation Attack Detection?
+  authors:
+  - Lazaro Janier Gonzalez-Soler
+  - Juan E. Tapia
+  - Christoph Busch
+  year: 2025
+  venue: IEEE 19th International Conference on Automatic Face and Gesture Recognition (FG)
+  doi: 10.1109/fg61629.2025.11099448
+  arxiv: '2507.16393'
+method: AVG[DINO(ViT-L-14), CLIP(ViT-L-14)]
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/ljsoler/zero-shot-FoundationPAD
+weights: null
+tysirai_model: null
+results:
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: apcer
+  value: 4.31
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: bpcer
+  value: 5.0
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video. The paper prints this value in the column HTER.
+  protocol_id: null
+  metric: acer
+  value: 4.65
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: apcer
+  value: 3.15
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: bpcer
+  value: 3.33
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video. The paper prints this value in the column HTER.
+  protocol_id: null
+  metric: acer
+  value: 3.24
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the six folds, standard deviation 0.35. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: apcer
+  value: 2.06
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the six folds, standard deviation 0.36. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: bpcer
+  value: 2.07
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the six folds, standard deviation 0.35. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video. The paper prints this value in the column HTER.
+  protocol_id: null
+  metric: acer
+  value: 2.06
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the six folds, standard deviation 1.88. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: apcer
+  value: 5.17
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the six folds, standard deviation 1.56. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: bpcer
+  value: 5.11
+  source: Table V
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the six folds, standard deviation 1.71. Average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video. The paper prints this value in the column HTER.
+  protocol_id: null
+  metric: acer
+  value: 5.14
+  source: Table V
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: hter
+  value: 17.27
+  source: Table IV
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: auroc
+  value: 90.63
+  source: Table IV
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: hter
+  value: 5.93
+  source: Table IV
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: auroc
+  value: 97.6
+  source: Table IV
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: hter
+  value: 14.04
+  source: Table IV
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: auroc
+  value: 91.89
+  source: Table IV
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: hter
+  value: 15.34
+  source: Table IV
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, average score fusion of DINO (ViT-L-14) and CLIP (ViT-L-14) with frozen weights and a trained classification header, 25 frames per video, mean score per video.
+  protocol_id: null
+  metric: auroc
+  value: 92.35
+  source: Table IV
+  checked: false
+notes: Read arXiv v1. The method recorded is the average fusion of the two foundation models, which the paper compares with the state of the art; its SUM fusion has the same values in Tables IV and V. The MIN and MAX fusions and the single backbones are not recorded. The OULU-NPU table has a column HTER and no column ACER; the value is recorded as acer and equals the mean of the printed APCER and BPCER. The known-attack test on CASIA-FASD (Table II) reports D-EER and BPCER for single backbones only, not for the fusion. SiW-Mv2 leave-one-out results (Table III) are not recorded.

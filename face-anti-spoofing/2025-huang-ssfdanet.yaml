@@ -1,0 +1,152 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-supervised Feature Disentanglement and Augmentation Network for One-class Face Anti-spoofing
+  authors:
+  - Pei-Kai Huang
+  - Jun-Xiong Chong
+  - Ming-Tsung Hsu
+  - Fang-Yu Hsu
+  - Yi-Ting Lin
+  - Jun-Ren Chen
+  - Kai-Heng Chien
+  - Hao-Chiang Shao
+  - Chiou-Ting Hsu
+  year: 2025
+  venue: null
+  doi: 10.2139/ssrn.5652983
+  arxiv: '2503.22929'
+method: ssFDANet
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/jxchong77/ssFDANet
+weights: null
+tysirai_model: null
+results:
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: apcer
+  value: 16.38
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: bpcer
+  value: 29.17
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: acer
+  value: 22.77
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: apcer
+  value: 24.72
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: bpcer
+  value: 26.06
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: acer
+  value: 25.39
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the six folds, standard deviation 8.94. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: apcer
+  value: 19.04
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the six folds, standard deviation 7.09. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: bpcer
+  value: 21.33
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the six folds, standard deviation 3.47. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: acer
+  value: 20.19
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the six folds, standard deviation 3.29. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: apcer
+  value: 4.08
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the six folds, standard deviation 9.06. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: bpcer
+  value: 6.83
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the six folds, standard deviation 5.30. One-class training on live faces only, image-level input.
+  protocol_id: null
+  metric: acer
+  value: 5.46
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column [M,I] to C, one-class training on live faces only, 95% confidence interval [19.7791, 24.1409] over five runs.
+  protocol_id: null
+  metric: hter
+  value: 21.66
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column [M,I] to C, one-class training on live faces only, 95% confidence interval [78.47, 84.23] over five runs.
+  protocol_id: null
+  metric: auroc
+  value: 82.42
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column [M,I] to O, one-class training on live faces only, 95% confidence interval [20.0080, 24.1520] over five runs.
+  protocol_id: null
+  metric: hter
+  value: 21.92
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column [M,I] to O, one-class training on live faces only, 95% confidence interval [79.32, 84.78] over five runs.
+  protocol_id: null
+  metric: auroc
+  value: 82.84
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column C to I, one-class training on live faces only, 95% confidence interval [4.86, 5.76] over five runs.
+  protocol_id: null
+  metric: hter
+  value: 5.29
+  source: Table 5
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column I to C, one-class training on live faces only, 95% confidence interval [16.14, 20.60] over five runs.
+  protocol_id: null
+  metric: hter
+  value: 17.43
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v3. One-class method: training uses live faces only. Not recorded: the cross-domain test with OULU-NPU and SiW as source and 3DMAD, HKBU-MARs and CASIA-SURF as targets (Tables 6 and 7) and the ablation on C to I (Table 2, which also gives an AUC of 98.80 for that setting). The text of Section 4.8 says ssFDANet outperforms all methods on [O,S] to U, while Table 6 gives a lower HTER on U for OC-SCMNet (10.61 against 13.76).'

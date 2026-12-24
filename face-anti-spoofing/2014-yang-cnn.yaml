@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learn Convolutional Neural Network for Face Anti-Spoofing
+  authors:
+  - Jianwei Yang
+  - Zhen Lei
+  - Stan Z. Li
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1408.5601'
+method: CNN
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-FASD
+  protocol_stated: Intra-dataset. Test set of CASIA-FASD, two input frames with face crop scale 2, average of five folds in which one fifth of the training set serves as development set for the threshold.
+  protocol_id: null
+  metric: hter
+  value: 4.95
+  source: Table I
+  checked: false
+  notes: Table I gives the same test HTER for two frames with scale 3.
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Test set of Replay-Attack, one input frame with face crop scale 1, threshold at the EER of the development set.
+  protocol_id: null
+  metric: hter
+  value: 2.14
+  source: Table II
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Development set. One input frame with face crop scale 1.
+  protocol_id: null
+  metric: eer
+  value: 6.1
+  source: Table II
+  checked: false
+notes: Read arXiv v2. The paper trains CNN features with an SVM for five face crop scales and one to three input frames and names no single final configuration; the recorded values are those that the running text gives as the best test results. Cross-dataset tests between CASIA-FASD and Replay-Attack (Table IV) are not recorded because the development set of the test dataset is used there (best test HTER 23.78 from CASIA-FASD to Replay-Attack and 38.11 in the other direction). The combined training of Table VI includes data of the test dataset and is not recorded. The other configurations of Tables I and II and the values cited from another paper (Tables III, V and VII) are not recorded. The discussion names scale 5 as best for Replay-Attack, while the lowest test HTER in Table II is at scale 1.

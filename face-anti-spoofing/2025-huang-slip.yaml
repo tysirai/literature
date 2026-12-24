@@ -1,0 +1,163 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SLIP: Spoof-Aware One-Class Face Anti-Spoofing with Language Image Pretraining'
+  authors:
+  - Pei-Kai Huang
+  - Jun-Xiong Chong
+  - Cheng-Hsuan Chiang
+  - Tzu-Hsien Chen
+  - Tyng-Luh Liu
+  - Chiou-Ting Hsu
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i4.32385
+  arxiv: '2503.19982'
+method: SLIP
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/Pei-KaiHuang/AAAI25-SLIP
+weights: null
+tysirai_model: null
+results:
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. One-class training (live faces only).
+  protocol_id: null
+  metric: apcer
+  value: 12.36
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. One-class training (live faces only).
+  protocol_id: null
+  metric: bpcer
+  value: 16.8
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. One-class training (live faces only).
+  protocol_id: null
+  metric: acer
+  value: 14.58
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. One-class training (live faces only).
+  protocol_id: null
+  metric: apcer
+  value: 22.16
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. One-class training (live faces only).
+  protocol_id: null
+  metric: bpcer
+  value: 23.18
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. One-class training (live faces only).
+  protocol_id: null
+  metric: acer
+  value: 22.67
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the folds, standard deviation 9.76. One-class training (live faces only).
+  protocol_id: null
+  metric: apcer
+  value: 26.35
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the folds, standard deviation 5.87. One-class training (live faces only).
+  protocol_id: null
+  metric: bpcer
+  value: 20.03
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the folds, standard deviation 2.86. One-class training (live faces only).
+  protocol_id: null
+  metric: acer
+  value: 23.19
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the folds, standard deviation 3.84. One-class training (live faces only).
+  protocol_id: null
+  metric: apcer
+  value: 15.02
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the folds, standard deviation 4.66. One-class training (live faces only).
+  protocol_id: null
+  metric: bpcer
+  value: 10.9
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the folds, standard deviation 5.72. One-class training (live faces only).
+  protocol_id: null
+  metric: acer
+  value: 12.96
+  source: Table 2
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCIM, one-class training (live faces only).
+  protocol_id: null
+  metric: hter
+  value: 18.81
+  source: Table 3
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCIM, one-class training (live faces only).
+  protocol_id: null
+  metric: auroc
+  value: 85.55
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMIC, one-class training (live faces only).
+  protocol_id: null
+  metric: hter
+  value: 23.89
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMIC, one-class training (live faces only).
+  protocol_id: null
+  metric: auroc
+  value: 82.73
+  source: Table 3
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCMI, one-class training (live faces only).
+  protocol_id: null
+  metric: hter
+  value: 15.71
+  source: Table 3
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCMI, one-class training (live faces only).
+  protocol_id: null
+  metric: auroc
+  value: 89.38
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICMO, one-class training (live faces only).
+  protocol_id: null
+  metric: hter
+  value: 29.15
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICMO, one-class training (live faces only).
+  protocol_id: null
+  metric: auroc
+  value: 77.14
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. One-class method on a CLIP backbone; the paper takes the decision threshold with the Youden index and does not say on which data. In Table 3 the last letter of a column is the test dataset (Table 6 names the OCMI column as the cross-domain protocol OCM to I). Not recorded: unseen attack protocols over several datasets (Table 4), the physical adversarial attacks of PADISI-Face (Table 5) and the ablations (Tables 6 and 8).'

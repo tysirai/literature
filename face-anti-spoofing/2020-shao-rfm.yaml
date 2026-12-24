@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Regularized Fine-Grained Meta Face Anti-Spoofing
+  authors:
+  - Rui Shao
+  - Xiangyuan Lan
+  - Pong C. Yuen
+  year: 2020
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v34i07.6873
+  arxiv: '1911.10771'
+method: Regularized Fine-grained Meta-learning
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/rshaojimmy/AAAI2020-RFMetaFAS
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Domain generalization, column O&C&I to M, row Ours.
+  protocol_id: null
+  metric: hter
+  value: 13.89
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Domain generalization, column O&C&I to M, row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 93.98
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Domain generalization, column O&M&I to C, row Ours.
+  protocol_id: null
+  metric: hter
+  value: 20.27
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Domain generalization, column O&M&I to C, row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 88.16
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Domain generalization, column O&C&M to I, row Ours.
+  protocol_id: null
+  metric: hter
+  value: 17.3
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Domain generalization, column O&C&M to I, row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 90.48
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Domain generalization, column I&C&M to O, row Ours.
+  protocol_id: null
+  metric: hter
+  value: 16.45
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Domain generalization, column I&C&M to O, row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 91.16
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Table 2 and Table 3 repeat the same values of the method next to meta-learning baselines and ablations. Only the four leave-one-dataset-out settings are reported.

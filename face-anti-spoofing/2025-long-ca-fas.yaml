@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Confidence Aware Learning for Reliable Face Anti-Spoofing
+  authors:
+  - Xingming Long
+  - Jie Zhang
+  - Shiguang Shan
+  year: 2025
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2025.3564878
+  arxiv: '2411.01263'
+method: CA-FAS
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. Row CA-FAS (p=0.0), the whole test set, no low-confidence sample rejected; ResNet-18 backbone.
+  protocol_id: null
+  metric: hter
+  value: 7.14
+  source: Table IV
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. Row CA-FAS (p=0.0), the whole test set, no low-confidence sample rejected; ResNet-18 backbone.
+  protocol_id: null
+  metric: auroc
+  value: 97.42
+  source: Table IV
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. Row CA-FAS (p=0.0), the whole test set, no low-confidence sample rejected; ResNet-18 backbone.
+  protocol_id: null
+  metric: hter
+  value: 11.68
+  source: Table IV
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. Row CA-FAS (p=0.0), the whole test set, no low-confidence sample rejected; ResNet-18 backbone.
+  protocol_id: null
+  metric: auroc
+  value: 94.55
+  source: Table IV
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. Row CA-FAS (p=0.0), the whole test set, no low-confidence sample rejected; ResNet-18 backbone.
+  protocol_id: null
+  metric: hter
+  value: 13.86
+  source: Table IV
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. Row CA-FAS (p=0.0), the whole test set, no low-confidence sample rejected; ResNet-18 backbone.
+  protocol_id: null
+  metric: auroc
+  value: 93.67
+  source: Table IV
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. Row CA-FAS (p=0.0), the whole test set, no low-confidence sample rejected; ResNet-18 backbone.
+  protocol_id: null
+  metric: hter
+  value: 11.67
+  source: Table IV
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. Row CA-FAS (p=0.0), the whole test set, no low-confidence sample rejected; ResNet-18 backbone.
+  protocol_id: null
+  metric: auroc
+  value: 94.53
+  source: Table IV
+  checked: false
+notes: Read arXiv v2. Table IV rows CA-FAS with p=0.3, 0.5 and 0.7 reject that quantile of the test samples by prediction confidence before the metric is computed, so they cover only part of the test set and are not recorded. Tables I to III train on MSU-MFSD, CASIA-FASD, Replay-Attack and OULU-NPU together and test on HKBU-MARs, ROSE-Youtu, SiW and WMCA, which are not recorded. The paper does not say how the HTER threshold is chosen.

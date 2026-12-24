@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: Feature Generation and Hypothesis Verification for Reliable Face Anti-spoofing
+  authors:
+  - Shice Liu
+  - Shitao Lu
+  - Hongyi Xu
+  - Jing Yang
+  - Shouhong Ding
+  - Lizhuang Ma
+  year: 2022
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v36i2.20071
+  arxiv: '2112.14894'
+method: FGHV
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/lustoo/FGHV
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. Method FGHV, RGB 256x256, DepthNet feature extractor.
+  protocol_id: null
+  metric: hter
+  value: 16.29
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. Method FGHV, RGB 256x256, DepthNet feature extractor.
+  protocol_id: null
+  metric: auroc
+  value: 90.11
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. Method FGHV, RGB 256x256, DepthNet feature extractor.
+  protocol_id: null
+  metric: hter
+  value: 9.17
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. Method FGHV, RGB 256x256, DepthNet feature extractor.
+  protocol_id: null
+  metric: auroc
+  value: 96.92
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. Method FGHV, RGB 256x256, DepthNet feature extractor.
+  protocol_id: null
+  metric: hter
+  value: 12.47
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. Method FGHV, RGB 256x256, DepthNet feature extractor.
+  protocol_id: null
+  metric: auroc
+  value: 93.47
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. Method FGHV, RGB 256x256, DepthNet feature extractor.
+  protocol_id: null
+  metric: hter
+  value: 13.58
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. Method FGHV, RGB 256x256, DepthNet feature extractor.
+  protocol_id: null
+  metric: auroc
+  value: 93.55
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Also reports cross-type testing on SiW-M (Table 2), not recorded. Ablation and uncertainty-method comparison rows (Tables 3 to 5) are not recorded.

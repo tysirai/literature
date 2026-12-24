@@ -1,0 +1,108 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'G 2 V 2 former: Graph Guided Video Vision Transformer for Face Anti-Spoofing'
+  authors:
+  - Jingyi Yang
+  - Zitong Yu
+  - Jia He
+  - Xiuming Ni
+  - Liepiao Zhang
+  - Hui Li
+  - Xiaochun Cao
+  year: 2025
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2025.3586506
+  arxiv: '2408.07675'
+method: G2V2former
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: hter
+  value: 3.72
+  source: Table IV
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: auroc
+  value: 99.24
+  source: Table IV
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: hter
+  value: 5.59
+  source: Table IV
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: auroc
+  value: 97.64
+  source: Table IV
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: hter
+  value: 5.42
+  source: Table IV
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: auroc
+  value: 98.95
+  source: Table IV
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: hter
+  value: 8.21
+  source: Table IV
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: auroc
+  value: 97.04
+  source: Table IV
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, limited source domains, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: hter
+  value: 18.43
+  source: Table VI
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, limited source domains, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: auroc
+  value: 87.64
+  source: Table VI
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, limited source domains, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: hter
+  value: 17.47
+  source: Table VI
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, limited source domains, G2V2former, video input with facial landmarks, 8-frame segments.
+  protocol_id: null
+  metric: auroc
+  value: 88.97
+  source: Table VI
+  checked: false
+notes: 'Read arXiv v2. Not recorded: tests among CASIA-SURF, CASIA-CeFA and WMCA (Table V), 3D mask tests on 3DMAD and HKBU-MARsV1 (Table VII) and the ablations. Table X trains with variable frame length and gives HTER 4.01 and AUC 99.12 for 8 frames on O&C&I to M, a different training setup from Table IV. The paper says the code will be released soon.'

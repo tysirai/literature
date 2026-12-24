@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive-Avg-Pooling Based Attention Vision Transformer for Face Anti-Spoofing
+  authors:
+  - Jichen Yang
+  - Fangfan Chen
+  - Rohan Kumar Das
+  - Zhengyu Zhu
+  - Shunsi Zhang
+  year: 2024
+  venue: IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/icassp48485.2024.10446940
+  arxiv: '2401.04953'
+method: AAViT
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Test set, raw RGB input, face images of all video frames at 25 frames per second.
+  protocol_id: null
+  metric: eer
+  value: 1.71
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Development set. Raw RGB input.
+  protocol_id: null
+  metric: eer
+  value: 1.87
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Test set, raw RGB input, column HTER.
+  protocol_id: null
+  metric: hter
+  value: 1.71
+  source: Table 5
+  checked: false
+  notes: The paper states that HTER equals EER at the EER threshold and prints this value in its HTER comparison table.
+notes: Read arXiv v1. Only Replay-Attack is used.

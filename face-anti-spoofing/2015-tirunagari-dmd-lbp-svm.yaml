@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Detection of Face Spoofing Using Visual Dynamics
+  authors:
+  - Santosh Tirunagari
+  - Norman Poh
+  - David Windridge
+  - Aamo Iorliam
+  - Nik Suki
+  - Anthony T. S. Ho
+  year: 2015
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2015.2406533
+  arxiv: null
+method: DMD+LBP+SVM
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  method: DMD+LBP+SVM (entire video)
+  protocol_stated: Intra-dataset. Test set, grandtest, DMD+LBP+SVM E (on entire video), threshold from the development set.
+  protocol_id: null
+  metric: hter
+  value: 0.0
+  source: Table V
+  checked: false
+- dataset: Replay-Attack
+  method: DMD+LBP+SVM (face region)
+  protocol_stated: Intra-dataset. Test set, grandtest, DMD+LBP+SVM F (on face regions, 64x64), threshold from the development set.
+  protocol_id: null
+  metric: hter
+  value: 3.75
+  source: Table V
+  checked: false
+- dataset: CASIA-FASD
+  method: DMD+LBP+SVM (face region)
+  protocol_stated: Intra-dataset. Test set, DMD+LBP+SVM F (on face regions).
+  protocol_id: null
+  metric: hter
+  value: 21.75
+  source: Table IV
+  checked: false
+notes: Read the open-access copy in the University of Surrey repository. Also reports the Print-Attack dataset (not recorded) and HTER on the Replay-Attack development set (0.50 entire video, 5.33 face region; Table III), not recorded. The text rounds the face-region values to 5.3 and 3.7. Table V gives 17.11 for PCA+LBP+SVM on face regions of Replay-Attack where Table III gives 17.50 (a baseline, not recorded).

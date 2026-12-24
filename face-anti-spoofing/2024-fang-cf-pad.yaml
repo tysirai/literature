@@ -1,0 +1,187 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face Presentation Attack Detection by Excavating Causal Clues and Adapting Embedding Statistics
+  authors:
+  - Meiling Fang
+  - Naser Damer
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv57701.2024.00615
+  arxiv: '2308.14551'
+method: CF-PAD
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/meilfang/CF-PAD
+weights: https://github.com/meilfang/CF-PAD
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 8.11
+  source: Table 4
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: auroc
+  value: 96.43
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 11.78
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: auroc
+  value: 95.64
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 16.5
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: auroc
+  value: 91.5
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 9.87
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: auroc
+  value: 95.13
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 22.11
+  source: Table 6
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: auroc
+  value: 85.06
+  source: Table 6
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 19.71
+  source: Table 6
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: auroc
+  value: 89.01
+  source: Table 6
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column C to I (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 24.8
+  source: Table 7
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column C to M (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 17.14
+  source: Table 7
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column C to O (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 19.43
+  source: Table 7
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column I to C (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 34.0
+  source: Table 7
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column I to M (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 24.76
+  source: Table 7
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column I to O (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 31.7
+  source: Table 7
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on MSU-MFSD. Column M to C (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 14.44
+  source: Table 7
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on MSU-MFSD. Column M to I (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 15.9
+  source: Table 7
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on MSU-MFSD. Column M to O (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 25.34
+  source: Table 7
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU. Column O to I (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 21.5
+  source: Table 7
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU. Column O to M (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 15.0
+  source: Table 7
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU. Column O to C (single source), row CF-PAD (ours). RGB face frames (25 sampled per video), video score is the mean over frames.
+  protocol_id: null
+  metric: hter
+  value: 20.33
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the O&C&M to CelebA-Spoof test (Table 5; CelebA-Spoof is not among the recorded datasets), the ablation rows (Tables 1 to 3) and the averages. The paper prints one link for the implementation and the trained weights.'

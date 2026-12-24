@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Advancing Cross-Domain Generalizability in Face Anti-Spoofing: Insights, Design, and Metrics'
+  authors:
+  - Hyojin Kim
+  - Jiyoon Lee
+  - Yonghyun Jeong
+  - Haneol Jang
+  - YoungJoon Yoo
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw63382.2024.00102
+  arxiv: '2406.12258'
+method: ECLIPS
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI→M, ECLIPS (w/Monte Carlo Dropout), ViT-B/16 CLIP visual encoder, leave-one-out domain generalization, 32 frames per video.
+  protocol_id: null
+  metric: hter
+  value: 1.43
+  source: Table 3
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI→M, ECLIPS (w/Monte Carlo Dropout), ViT-B/16 CLIP visual encoder, leave-one-out domain generalization, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 99.87
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI→C, ECLIPS (w/Monte Carlo Dropout), ViT-B/16 CLIP visual encoder, leave-one-out domain generalization, 32 frames per video.
+  protocol_id: null
+  metric: hter
+  value: 0.78
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI→C, ECLIPS (w/Monte Carlo Dropout), ViT-B/16 CLIP visual encoder, leave-one-out domain generalization, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 99.18
+  source: Table 3
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM→I, ECLIPS (w/Monte Carlo Dropout), ViT-B/16 CLIP visual encoder, leave-one-out domain generalization, 32 frames per video.
+  protocol_id: null
+  metric: hter
+  value: 1.6
+  source: Table 3
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM→I, ECLIPS (w/Monte Carlo Dropout), ViT-B/16 CLIP visual encoder, leave-one-out domain generalization, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 99.16
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM→O, ECLIPS (w/Monte Carlo Dropout), ViT-B/16 CLIP visual encoder, leave-one-out domain generalization, 32 frames per video.
+  protocol_id: null
+  metric: hter
+  value: 3.21
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM→O, ECLIPS (w/Monte Carlo Dropout), ViT-B/16 CLIP visual encoder, leave-one-out domain generalization, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 99.35
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Not recorded: tests on CelebA-Spoof and SiW-Mv2 after training on the four datasets (Table 5), bias and variance metrics (Table 4), the backbone scale comparison of other methods (Table 2) and the ensembling ablation (Table 6, which repeats the ECLIPS values of Table 3).'

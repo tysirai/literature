@@ -1,0 +1,173 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DRL-FAS: A Novel Framework Based on Deep Reinforcement Learning for Face Anti-Spoofing'
+  authors:
+  - Rizhao Cai
+  - Haoliang Li
+  - Shiqi Wang
+  - Changsheng Chen
+  - Alex C. Kot
+  year: 2021
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2020.3026553
+  arxiv: '2009.07529'
+method: DRL-FAS
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Test set. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: apcer
+  value: 5.4
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Test set. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: bpcer
+  value: 4.0
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Test set. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: acer
+  value: 4.7
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Test set. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: apcer
+  value: 3.7
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Test set. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: bpcer
+  value: 0.1
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Test set. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: acer
+  value: 1.9
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean, standard deviation 3.6. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: apcer
+  value: 4.6
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean, standard deviation 1.8. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: bpcer
+  value: 1.3
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean, standard deviation 1.5. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: acer
+  value: 3.0
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean, standard deviation 2.7. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: apcer
+  value: 8.1
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean, standard deviation 5.8. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: bpcer
+  value: 6.9
+  source: Table XIII
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean, standard deviation 3.9. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: acer
+  value: 7.2
+  source: Table XIII
+  checked: false
+  notes: Table XIII prints APCER 8.1 and BPCER 6.9 for this row, whose mean is 7.5.
+- dataset: CASIA-FASD
+  protocol_stated: Intra-dataset. Testing set, column CASIA EER. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: eer
+  value: 0.2
+  source: Table X
+  checked: false
+  notes: Tables II, IV and VII give 0.17 for the same setting.
+- dataset: CASIA-FASD
+  protocol_stated: Intra-dataset. Testing set, column CASIA. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: eer
+  value: 0.17
+  source: Table II
+  checked: false
+  notes: Also in Tables IV and VII; Table X gives 0.2.
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Testing set, column IDIAP HTER. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: hter
+  value: 0.0
+  source: Table X
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Development set. Column IDIAP EER, which Section IV-C names as the development set. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: eer
+  value: 0.0
+  source: Table X
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Column IDIAP; Section IV-B states that intra-database EER is reported on the testing set. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: eer
+  value: 0.0
+  source: Table II
+  checked: false
+  notes: Table X with Section IV-C names the 0.0 EER of this dataset as a development set value.
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column CASIA to IDIAP. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: hter
+  value: 28.4
+  source: Table XIV
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column IDIAP to CASIA. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: hter
+  value: 33.2
+  source: Table XIV
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on MSU-MFSD. Column MSU to IDIAP. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: hter
+  value: 29.7
+  source: Table XIV
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column IDIAP to MSU. Full video frame input, patch size p = 8, T = 8 observation steps.
+  protocol_id: null
+  metric: hter
+  value: 15.6
+  source: Table XIV
+  checked: false
+notes: Read arXiv v2. Also reports ROSE-YOUTU (intra-dataset EER, and tests from ROSE-YOUTU to CASIA and Replay-Attack) and SiW (ACER of protocols 1 to 3), which are not recorded. Table II and Table IV also give EER values on the OULU-NPU protocols, a metric not recorded for them. The input configuration is the full frame unless a table says otherwise (Section IV-B); the face crop configurations of Table III and the other ablations are not recorded. Section IV-B says that intra-database EER is measured on the testing set, while the text on Table X names the 0 EER of Replay-Attack as a development set value.

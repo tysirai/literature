@@ -1,0 +1,126 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Face De-spoofing: Anti-spoofing via Noise Modeling'
+  authors:
+  - Amin Jourabloo
+  - Yaojie Liu
+  - Xiaoming Liu
+  year: 2018
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-01261-8_18
+  arxiv: '1807.09968'
+method: Face De-Spoofing
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Score is the average of the norms of the spoof noise and of the depth map.
+  protocol_id: null
+  metric: apcer
+  value: 1.2
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Score is the average of the norms of the spoof noise and of the depth map.
+  protocol_id: null
+  metric: bpcer
+  value: 1.7
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Score is the average of the norms of the spoof noise and of the depth map.
+  protocol_id: null
+  metric: acer
+  value: 1.5
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Score is the average of the norms of the spoof noise and of the depth map. Column Fusion (Spoof noise, Depth map), Average.
+  protocol_id: null
+  metric: apcer
+  value: 1.27
+  source: Table 2
+  checked: false
+  notes: Table 4 prints 1.2 for the same method and protocol; Tables 2 and 3 print 1.27. BPCER and ACER agree at the precision of Table 4.
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Score is the average of the norms of the spoof noise and of the depth map.
+  protocol_id: null
+  metric: apcer
+  value: 4.2
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Score is the average of the norms of the spoof noise and of the depth map.
+  protocol_id: null
+  metric: bpcer
+  value: 4.4
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Score is the average of the norms of the spoof noise and of the depth map.
+  protocol_id: null
+  metric: acer
+  value: 4.3
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Score is the average of the norms of the spoof noise and of the depth map. Mean over the six folds, standard deviation 1.8.
+  protocol_id: null
+  metric: apcer
+  value: 4.0
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Score is the average of the norms of the spoof noise and of the depth map. Mean over the six folds, standard deviation 1.2.
+  protocol_id: null
+  metric: bpcer
+  value: 3.8
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Score is the average of the norms of the spoof noise and of the depth map. Mean over the six folds, standard deviation 1.6.
+  protocol_id: null
+  metric: acer
+  value: 3.6
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Score is the average of the norms of the spoof noise and of the depth map. Mean over the six folds, standard deviation 6.3.
+  protocol_id: null
+  metric: apcer
+  value: 5.1
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Score is the average of the norms of the spoof noise and of the depth map. Mean over the six folds, standard deviation 5.1.
+  protocol_id: null
+  metric: bpcer
+  value: 6.1
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Score is the average of the norms of the spoof noise and of the depth map. Mean over the six folds, standard deviation 5.7.
+  protocol_id: null
+  metric: acer
+  value: 5.6
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column Train CASIA MFSD, Test Replay Attack. Score is the average of the norms of the spoof noise and of the depth map.
+  protocol_id: null
+  metric: hter
+  value: 28.5
+  source: Table 5
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column Train Replay Attack, Test CASIA MFSD. Score is the average of the norms of the spoof noise and of the depth map.
+  protocol_id: null
+  metric: hter
+  value: 41.1
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the ablations of the score fusion, the loss functions, the image resolution and the blur (Tables 2 and 3, Section 4.3, except the APCER of the final fusion that differs from Table 4) and the classification of the spoof medium (Table 6). For Protocol 3 the printed ACER (3.6) is not the mean of the printed APCER (4.0) and BPCER (3.8).'

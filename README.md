@@ -29,6 +29,7 @@ The tasks and the modalities are lists of [tysirai/catalog](https://github.com/t
 | [`image-captioning/`](image-captioning/) | Image captioning of vision-language models, CIDEr on COCO Captions, NoCaps and Flickr30k: 8 works (8 method papers), 41 values (19 on COCO-Captions, 14 on NoCaps and 8 on Flickr30k-Captions), none checked by a person yet. |
 | [`video-temporal-grounding/`](video-temporal-grounding/) | Video temporal grounding of vision-language models on Charades-STA: 6 works (6 method papers), 27 values (27 on Charades-STA), none checked by a person yet. |
 | [`scene-text-visual-question-answering/`](scene-text-visual-question-answering/) | Vision-language models on the DocVQA, TextVQA and ST-VQA benchmarks, where the answer needs the text in the image to be read: 46 works (43 method papers, 3 dataset papers), 298 values (140 of the ANLS on DocVQA, 145 of the VQA accuracy on TextVQA, 13 of the ANLS on ST-VQA), none checked by a person yet. |
+| [`face-anti-spoofing/`](face-anti-spoofing/) | Face anti-spoofing (face presentation attack detection) on OULU-NPU, CASIA-FASD, Replay-Attack and MSU-MFSD, with the protocols of OULU-NPU, the intra-dataset test and the cross-dataset test: 234 works (195 method papers, 19 comparative studies, 12 dataset papers, 8 reviews), 1815 values (931 on OULU-NPU, 345 on CASIA-FASD, 315 on Replay-Attack and 224 on MSU-MFSD), none checked by a person yet. |
 
 Other topics are added one at a time.
 

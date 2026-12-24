@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: Generalized Face Liveness Detection via De-Fake Face Generator
+  authors:
+  - Xingming Long
+  - Jie Zhang
+  - Shiguang Shan
+  year: 2025
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2024.3507101
+  arxiv: '2401.09006'
+method: AG-FAS
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 5.71
+  source: Table I
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 98.03
+  source: Table I
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 5.44
+  source: Table I
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 98.55
+  source: Table I
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 6.71
+  source: Table I
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 98.23
+  source: Table I
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 9.43
+  source: Table I
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 96.62
+  source: Table I
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C. Limited source domains. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 7.33
+  source: Table II
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C. Limited source domains. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 96.99
+  source: Table II
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O. Limited source domains. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 15.97
+  source: Table II
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O. Limited source domains. ViT-base OA-Net with SSDG training, 10 frames per video. The anomaly-cue generator is also trained on about 130,000 real faces of FFHQ and CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 91.1
+  source: Table II
+  checked: false
+notes: Read arXiv v2. The De-fake Face Generator that produces the anomalous cue is trained on about 130,000 real faces (no attacks) of FFHQ and CelebA-Spoof, in addition to the source datasets named in each setting. Table III repeats the Table I values in the row AG-FAS* and prints 6.714 for the HTER of O&C&M to I. Table VIII (training on the four datasets, testing on HKBU-MARs, WFFD, Rose-Youtu, SiW and WMCA) is not recorded. Tables IV to VII are ablations.

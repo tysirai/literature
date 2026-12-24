@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: Effective Presentation Attack Detection Driven by Face Related Task
+  authors:
+  - Wentian Zhang
+  - Haozhe Liu
+  - Feng Liu
+  - Raghavendra Ramachandra
+  - Christoph Busch
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-20065-6_24
+  arxiv: '2111.11046'
+method: FRT-PAD
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/WentianZhang-ML/FRT-PAD
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Protocol-I, column [O, C, I] to M. Face attribute editing feature with Step-by-Step Graph, faces resized to 256x256.
+  protocol_id: null
+  metric: hter
+  value: 5.71
+  source: Table 4
+  checked: false
+  notes: The abstract prints an HTER of 5.48 for this setting.
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Protocol-I, column [O, C, I] to M. Face attribute editing feature with Step-by-Step Graph, faces resized to 256x256.
+  protocol_id: null
+  metric: auroc
+  value: 97.21
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Protocol-I, column [O, M, I] to C. Face attribute editing feature with Step-by-Step Graph, faces resized to 256x256.
+  protocol_id: null
+  metric: hter
+  value: 10.33
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Protocol-I, column [O, M, I] to C. Face attribute editing feature with Step-by-Step Graph, faces resized to 256x256.
+  protocol_id: null
+  metric: auroc
+  value: 96.73
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Protocol-I, column [O, C, M] to I. Face attribute editing feature with Step-by-Step Graph, faces resized to 256x256.
+  protocol_id: null
+  metric: hter
+  value: 11.37
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Protocol-I, column [O, C, M] to I. Face attribute editing feature with Step-by-Step Graph, faces resized to 256x256.
+  protocol_id: null
+  metric: auroc
+  value: 94.79
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Protocol-I, column [I, C, M] to O. Face attribute editing feature with Step-by-Step Graph, faces resized to 256x256.
+  protocol_id: null
+  metric: hter
+  value: 13.55
+  source: Table 4
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Protocol-I, column [I, C, M] to O. Face attribute editing feature with Step-by-Step Graph, faces resized to 256x256.
+  protocol_id: null
+  metric: auroc
+  value: 94.64
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Not recorded: Protocol-II (training on two datasets, testing on the other two together: [O, M] to [C, I] and [C, I] to [O, M]), BPCER at APCER of 1%, and the ablation and appendix tables. The abstract says HTER 5.48 for the test on MSU-MFSD, while Table 4 and the conclusion say 5.71.'

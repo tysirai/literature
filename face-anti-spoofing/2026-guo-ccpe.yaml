@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: Domain Generalization for Face Anti-Spoofing via Content-Aware Composite Prompt Engineering
+  authors:
+  - Jiabao Guo
+  - Ajian Liu
+  - Yunfeng Diao
+  - Jin Zhang
+  - Hui Ma
+  - Bo Zhao
+  - Richang Hong
+  - Meng Wang
+  year: 2026
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2025.3618575
+  arxiv: '2504.04470'
+method: CCPE
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI to M, Protocol 1 of the paper (leave-one-out), without CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 3.1
+  source: Table I
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI to M, Protocol 1 of the paper (leave-one-out), without CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 99.21
+  source: Table I
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI to C, Protocol 1 of the paper (leave-one-out), without CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 1.33
+  source: Table I
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI to C, Protocol 1 of the paper (leave-one-out), without CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 99.36
+  source: Table I
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM to I, Protocol 1 of the paper (leave-one-out), without CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 6.08
+  source: Table I
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM to I, Protocol 1 of the paper (leave-one-out), without CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 94.36
+  source: Table I
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM to O, Protocol 1 of the paper (leave-one-out), without CelebA-Spoof.
+  protocol_id: null
+  metric: hter
+  value: 5.57
+  source: Table I
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM to O, Protocol 1 of the paper (leave-one-out), without CelebA-Spoof.
+  protocol_id: null
+  metric: auroc
+  value: 98.49
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Not recorded: Protocol 2 on CASIA-SURF, CASIA-SURF CeFA and WMCA (Table II), and the CCPE* rows that add CelebA-Spoof as a source dataset. Table VI is described in the text as run on OMI to C, but its value 5.57 for depth 1 and 8 queries equals the ICM to O HTER of Tables I and III.'

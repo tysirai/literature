@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DINO-VPT: Hierarchical Visual Prompt Tuning for Joint Physical-Digital Face Anti-Spoofing'
+  authors:
+  - Pierre Gallin-Martel
+  - Mika Feng
+  - Koichi Ito
+  - Takafumi Aoki
+  year: 2026
+  venue: IEEE International Joint Conference on Biometrics (IJCB)
+  doi: 10.1109/ijcb69177.2026.11800564
+  arxiv: '2607.20900'
+method: DINO-VPT
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column CIO→M of the MICO benchmark, leave-one-dataset-out, vision-only DINOv2 ViT-B/14 with visual prompts.
+  protocol_id: null
+  metric: hter
+  value: 9.14
+  source: Table 2
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column CIO→M of the MICO benchmark, leave-one-dataset-out, vision-only DINOv2 ViT-B/14 with visual prompts.
+  protocol_id: null
+  metric: auroc
+  value: 96.61
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI→C of the MICO benchmark, leave-one-dataset-out, vision-only DINOv2 ViT-B/14 with visual prompts.
+  protocol_id: null
+  metric: hter
+  value: 10.62
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI→C of the MICO benchmark, leave-one-dataset-out, vision-only DINOv2 ViT-B/14 with visual prompts.
+  protocol_id: null
+  metric: auroc
+  value: 96.1
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM→I of the MICO benchmark, leave-one-dataset-out, vision-only DINOv2 ViT-B/14 with visual prompts.
+  protocol_id: null
+  metric: hter
+  value: 12.53
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM→I of the MICO benchmark, leave-one-dataset-out, vision-only DINOv2 ViT-B/14 with visual prompts.
+  protocol_id: null
+  metric: auroc
+  value: 95.75
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM→O of the MICO benchmark, leave-one-dataset-out, vision-only DINOv2 ViT-B/14 with visual prompts.
+  protocol_id: null
+  metric: hter
+  value: 6.56
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM→O of the MICO benchmark, leave-one-dataset-out, vision-only DINOv2 ViT-B/14 with visual prompts.
+  protocol_id: null
+  metric: auroc
+  value: 98.1
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Also reports ACER, AUC and accuracy on the UniAttackData protocols (Table 1, unified physical and digital attacks), not recorded. The column names of Table 2 were read on the rendered page. The average over the four MICO targets is not recorded.

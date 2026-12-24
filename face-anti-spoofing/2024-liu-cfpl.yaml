@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CFPL-FAS: Class Free Prompt Learning for Generalizable Face Anti-Spoofing'
+  authors:
+  - Ajian Liu
+  - Shuai Xue
+  - Jianwen Gan
+  - Jun Wan
+  - Yanyan Liang
+  - Jiankang Deng
+  - Sergio Escalera
+  - Zhen Lei
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00029
+  arxiv: '2403.14333'
+method: CFPL
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Protocol 1 of the paper, column OCI to M, row CFPL (Ours), without CelebA-Spoof, images resized to 224 x 224.
+  protocol_id: null
+  metric: hter
+  value: 3.09
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Protocol 1 of the paper, column OCI to M, row CFPL (Ours), without CelebA-Spoof, images resized to 224 x 224.
+  protocol_id: null
+  metric: auroc
+  value: 99.45
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Protocol 1 of the paper, column OMI to C, row CFPL (Ours), without CelebA-Spoof, images resized to 224 x 224.
+  protocol_id: null
+  metric: hter
+  value: 2.56
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Protocol 1 of the paper, column OMI to C, row CFPL (Ours), without CelebA-Spoof, images resized to 224 x 224.
+  protocol_id: null
+  metric: auroc
+  value: 99.1
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Protocol 1 of the paper, column OCM to I, row CFPL (Ours), without CelebA-Spoof, images resized to 224 x 224.
+  protocol_id: null
+  metric: hter
+  value: 5.43
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Protocol 1 of the paper, column OCM to I, row CFPL (Ours), without CelebA-Spoof, images resized to 224 x 224.
+  protocol_id: null
+  metric: auroc
+  value: 98.41
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Protocol 1 of the paper, column ICM to O, row CFPL (Ours), without CelebA-Spoof, images resized to 224 x 224.
+  protocol_id: null
+  metric: hter
+  value: 3.33
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Protocol 1 of the paper, column ICM to O, row CFPL (Ours), without CelebA-Spoof, images resized to 224 x 224.
+  protocol_id: null
+  metric: auroc
+  value: 99.05
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: CFPL* (adds CelebA-Spoof to the training data), TPR at FPR=1%, Protocol 2 on CASIA-SURF, CASIA-SURF CeFA and WMCA (Table 2), and the ablations of Tables 3 to 5. In Table 1 the CFPL* values on the CASIA-FASD and Replay-Attack test sets equal those of CFPL.'

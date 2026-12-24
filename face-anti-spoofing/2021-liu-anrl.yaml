@@ -1,0 +1,109 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Normalized Representation Learning for Generalizable Face Anti-Spoofing
+  authors:
+  - ShuBao Liu
+  - Ke-Yue Zhang
+  - Taiping Yao
+  - Mingwei Bi
+  - Shouhong Ding
+  - Jilin Li
+  - Feiyue Huang
+  - Lizhuang Ma
+  year: 2021
+  venue: Proceedings of the 29th ACM International Conference on Multimedia
+  doi: 10.1145/3474085.3475279
+  arxiv: '2108.02667'
+method: ANRL
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: hter
+  value: 16.03
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: auroc
+  value: 91.04
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: hter
+  value: 10.83
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: auroc
+  value: 96.75
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: hter
+  value: 17.85
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: auroc
+  value: 89.26
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: hter
+  value: 15.67
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: auroc
+  value: 91.9
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: hter
+  value: 31.06
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: auroc
+  value: 72.12
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: hter
+  value: 30.73
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, RGB and HSV channels, input 256x256x6.
+  protocol_id: null
+  metric: auroc
+  value: 74.1
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Rows of other methods and the ablations (Tables 3 and 4) are not recorded.

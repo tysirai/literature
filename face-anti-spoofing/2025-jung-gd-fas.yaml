@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: Group-Wise Scaling and Orthogonal Decomposition for Domain-Invariant Feature Extraction in Face Anti-Spoofing
+  authors:
+  - Seungjin Jung
+  - Kanghee Lee
+  - Yonghyun Jeong
+  - Haeun Noh
+  - Jungmin Lee
+  - Jongwon Choi
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.01242
+  arxiv: '2507.04006'
+method: GD-FAS
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/SeungjinJung/GD-FAS
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI to M, GD-FAS (CLIP based), 224x224 input, trained on the source datasets of the column only; the table caption says best results are considered across epochs.
+  protocol_id: null
+  metric: hter
+  value: 0.42
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI to M, GD-FAS (CLIP based), 224x224 input, trained on the source datasets of the column only; the table caption says best results are considered across epochs.
+  protocol_id: null
+  metric: auroc
+  value: 99.88
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI to C, GD-FAS (CLIP based), 224x224 input, trained on the source datasets of the column only; the table caption says best results are considered across epochs.
+  protocol_id: null
+  metric: hter
+  value: 0.93
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI to C, GD-FAS (CLIP based), 224x224 input, trained on the source datasets of the column only; the table caption says best results are considered across epochs.
+  protocol_id: null
+  metric: auroc
+  value: 99.99
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM to I, GD-FAS (CLIP based), 224x224 input, trained on the source datasets of the column only; the table caption says best results are considered across epochs.
+  protocol_id: null
+  metric: hter
+  value: 3.33
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM to I, GD-FAS (CLIP based), 224x224 input, trained on the source datasets of the column only; the table caption says best results are considered across epochs.
+  protocol_id: null
+  metric: auroc
+  value: 98.61
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM to O, GD-FAS (CLIP based), 224x224 input, trained on the source datasets of the column only; the table caption says best results are considered across epochs.
+  protocol_id: null
+  metric: hter
+  value: 2.64
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM to O, GD-FAS (CLIP based), 224x224 input, trained on the source datasets of the column only; the table caption says best results are considered across epochs.
+  protocol_id: null
+  metric: auroc
+  value: 99.34
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column MI to C, leave-two-domains-out protocol (supplementary), GD-FAS.
+  protocol_id: null
+  metric: hter
+  value: 2.22
+  source: Table B
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column MI to C, leave-two-domains-out protocol (supplementary), GD-FAS.
+  protocol_id: null
+  metric: auroc
+  value: 99.15
+  source: Table B
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column MI to O, leave-two-domains-out protocol (supplementary), GD-FAS.
+  protocol_id: null
+  metric: hter
+  value: 3.75
+  source: Table B
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column MI to O, leave-two-domains-out protocol (supplementary), GD-FAS.
+  protocol_id: null
+  metric: auroc
+  value: 98.75
+  source: Table B
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the rows that add CelebA-Spoof as an extra source (second part of Table 1), the single-source results of Table A (all marked as using CelebA-Spoof), the tests among CASIA-SURF, CeFA and WMCA (Table C), ECE and the ablations. SiW-Mv2 is named among the datasets, but no table gives a result for it.'
