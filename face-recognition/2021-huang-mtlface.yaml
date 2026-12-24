@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'When Age-Invariant Face Recognition Meets Face Age Synthesis: A Multi-Task Learning Framework'
+  authors:
+  - Zhizhong Huang
+  - Junping Zhang
+  - Hongming Shan
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00720
+  arxiv: '2103.01520'
+method: MTLFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/Hzzone/MTLFace
+weights: null
+tysirai_model: null
+results:
+- dataset: AgeDB-30
+  protocol_stated: Trained on SCAF. ResNet-50 encoder with attention-based feature decomposition (AFD), CosFace loss (margin 0.35, scale 64). 30-year protocol, 10-fold cross-validation. Column Acc (%).
+  protocol_id: null
+  metric: accuracy
+  value: 96.23
+  source: Table 1a
+  checked: false
+- dataset: CALFW
+  protocol_stated: Trained on LCAF. ResNet-50 encoder with attention-based feature decomposition (AFD), CosFace loss (margin 0.35, scale 64). Same protocol as LFW. Column Acc (%).
+  protocol_id: null
+  metric: accuracy
+  value: 95.62
+  source: Table 1b
+  checked: false
+- dataset: LFW
+  protocol_stated: Trained on SCAF. ResNet-50 encoder with attention-based feature decomposition (AFD), CosFace loss (margin 0.35, scale 64). Verification rate (%); the training set of 0.5M images is stated in Section 4.3.
+  protocol_id: null
+  metric: accuracy
+  value: 99.52
+  source: Table 1g
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: CACD-VS, FG-NET (leave-one-out and MegaFace challenge 1), MegaFace challenge 1 Facescrub, and face age synthesis measures. LCAF (1.7M faces) and SCAF (about 0.5M images of 12K individuals) are datasets released by the paper, built from the cleaned MS-Celeb-1M. The ablation study (Table 1f) gives a CALFW accuracy of 94.72 for MTLFace, against 95.62 in Table 1b, which is trained on LCAF; Table 1f does not state its training set.'

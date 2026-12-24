@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Federated Learning Face Recognition via Privacy-Agnostic Clusters
+  authors:
+  - Qiang Meng
+  - Feng Zhou
+  - Hainan Ren
+  - Tianshu Feng
+  - Guochao Liu
+  - Yuanqing Lin
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.12467'
+method: PrivacyFace
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B
+  method: PrivacyFace (CosFace)
+  protocol_stated: Trained on CASIA-WebFace and BUPT-Balancedface. Pre-trained on CASIA-WebFace, then finetuned by federated learning with 4 clients on the four sub-datasets of BUPT-Balancedface. ResNet18, 512-d features, CosFace loss, DPLC clusters with Gaussian noise. Row phi + p-hat of the CosFace block, column IJB-B TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 71.63
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: PrivacyFace (CosFace)
+  protocol_stated: Trained on CASIA-WebFace and BUPT-Balancedface. Pre-trained on CASIA-WebFace, then finetuned by federated learning with 4 clients on the four sub-datasets of BUPT-Balancedface. ResNet18, 512-d features, CosFace loss, DPLC clusters with Gaussian noise. Row phi + p-hat of the CosFace block, column IJB-C TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 73.72
+  source: Table 1
+  checked: false
+- dataset: IJB-B
+  method: PrivacyFace (ArcFace)
+  protocol_stated: Trained on CASIA-WebFace and BUPT-Balancedface. Pre-trained on CASIA-WebFace, then finetuned by federated learning with 4 clients on the four sub-datasets of BUPT-Balancedface. ResNet18, 512-d features, ArcFace loss, DPLC clusters with Gaussian noise. Row phi + p-hat of the ArcFace block, column IJB-B TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 68.25
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: PrivacyFace (ArcFace)
+  protocol_stated: Trained on CASIA-WebFace and BUPT-Balancedface. Pre-trained on CASIA-WebFace, then finetuned by federated learning with 4 clients on the four sub-datasets of BUPT-Balancedface. ResNet18, 512-d features, ArcFace loss, DPLC clusters with Gaussian noise. Row phi + p-hat of the ArcFace block, column IJB-C TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 71.24
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1 (the first page says it was published at ICLR 2022). Not recorded: RFW, the variant without noise (phi + p), the conventional federated learning and pre-trained baselines, global training, FedSGD instead of FedAvg (Table 2, ArcFace: IJB-B 63.72, IJB-C 68.73), other initial models (Table 7) and client disconnections (Figure 9).'

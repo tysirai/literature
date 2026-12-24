@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Boosting Masked Face Recognition with Multi-Task ArcFace
+  authors:
+  - David Montero
+  - Marcos Nieto
+  - Peter Leskovsky
+  - Naiara Aginako
+  year: 2022
+  venue: 16th International Conference on Signal-Image Technology & Internet-Based Systems (SITIS)
+  doi: 10.1109/sitis57111.2022.00042
+  arxiv: '2104.09874'
+method: MTArcFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/dmonterom/face_recognition_TF2
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on MS1MV2. The training combines MS1MV2 with a masked copy made with MaskTheFace (each image taken from either with probability 50%). Backbone LResNet-50, Multi-Task ArcFace loss. Verification on the original non-masked set, column Proposed Method, row LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.45
+  source: Table II
+  checked: false
+- dataset: CFP-FP
+  protocol_stated: Trained on MS1MV2. The training combines MS1MV2 with a masked copy made with MaskTheFace (each image taken from either with probability 50%). Backbone LResNet-50, Multi-Task ArcFace loss. Verification on the original non-masked set, column Proposed Method, row CFP FP.
+  protocol_id: null
+  metric: accuracy
+  value: 92.27
+  source: Table II
+  checked: false
+- dataset: AgeDB-30
+  protocol_stated: Trained on MS1MV2. The training combines MS1MV2 with a masked copy made with MaskTheFace (each image taken from either with probability 50%). Backbone LResNet-50, Multi-Task ArcFace loss. Verification on the original non-masked set, column Proposed Method, row AGEDB 30.
+  protocol_id: null
+  metric: accuracy
+  value: 95.02
+  source: Table II
+  checked: false
+notes: 'Read arXiv v2. Not recorded: CFP-FF (Table II), masked LFW, CFP-FF, CFP-FP and AgeDB 30 and the MFR2 set (Table I), mask-usage classification accuracy (Table III, average 99.78% in the text), and the original ArcFace model that serves as baseline. The code link is the TensorFlow implementation of the network by the first author that the paper cites as reference 24.'

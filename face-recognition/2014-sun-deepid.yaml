@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Learning Face Representation from Predicting 10,000 Classes
+  authors:
+  - Yi Sun
+  - Xiaogang Wang
+  - Xiaoou Tang
+  year: 2014
+  venue: IEEE Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2014.244
+  arxiv: null
+method: DeepID
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: DeepID on CelebFaces
+  protocol_stated: Trained on CelebFaces. 87,628 images of 5,436 celebrities, DeepID ConvNets on weakly aligned face patches, Joint Bayesian, protocol o (outside data, no LFW training data).
+  protocol_id: null
+  metric: accuracy
+  value: 96.05
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: DeepID on CelebFaces+
+  protocol_stated: Trained on CelebFaces+. 202,599 images of 10,177 celebrities, DeepID ConvNets on 100 face patches, Joint Bayesian, protocol o (outside data, no LFW training data).
+  protocol_id: null
+  metric: accuracy
+  value: 97.2
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: DeepID on CelebFaces+ & TL
+  protocol_stated: Trained on CelebFaces+. DeepID ConvNets on 100 face patches, Joint Bayesian with transfer learning on nine of the ten LFW folds, protocol (o+u).
+  protocol_id: null
+  metric: accuracy
+  value: 97.45
+  source: Table 1
+  checked: false
+notes: Read the open-access copy of the publisher. Only LFW is reported. The other numbers of Section 4 (number of classes, patches, neural network verifier) are ablations and are not recorded.

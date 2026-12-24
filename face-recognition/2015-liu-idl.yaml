@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Targeting Ultimate Accuracy: Face Recognition via Deep Embedding'
+  authors:
+  - Jingtuo Liu
+  - Yafeng Deng
+  - Tao Bai
+  - Zhengping Wei
+  - Chang Huang
+  year: 2015
+  venue: null
+  doi: null
+  arxiv: '1506.07310'
+method: IDL
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: IDL Ensemble Model
+  protocol_stated: Trained on a private set of about 1.2 million face images of about 18,000 people collected from the web. Ensemble of ten models (multi-patch deep CNN and metric learning with triplet loss), 6000-pair protocol, unrestricted, labeled outside data; weights of the models and threshold obtained on nine folds and tested on the leftover one. Column Pair-wise Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 99.77
+  source: Table 3
+  checked: false
+- dataset: LFW
+  method: IDL Single Model
+  protocol_stated: Trained on a private set of about 1.2 million face images of about 18,000 people collected from the web. Single seven-patch embedding model (multi-patch deep CNN and metric learning with triplet loss, 128-d), 6000-pair protocol, unrestricted, labeled outside data. Column Pair-wise Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 99.68
+  source: Table 3
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-24. A footnote says that 99.77 was updated from the original paper after a bug fix in the ensemble algorithm for ten-fold cross validation. Not recorded: the LFW identification and verification protocols other than the 6000 pairs (Table 3 and Section 4, including verification at false accept rates of 0.001 and 0.0001 on LFW), the error rates by training data size and number of patches (Tables 1 and 2), and a private evaluation set of mobile phone photos.'

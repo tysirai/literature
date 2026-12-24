@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Cluster and Aggregate: Face Recognition with Large Probe Set'
+  authors:
+  - Minchul Kim
+  - Feng Liu
+  - Anil K Jain
+  - Xiaoming Liu
+  year: 2022
+  venue: Advances in Neural Information Processing Systems 35
+  doi: 10.52202/068431-2613
+  arxiv: '2210.10864'
+method: CAFace
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B
+  method: CAFace (IResNet101+ArcFace)
+  protocol_stated: Trained on WebFace4M. Feature fusion (CAFace) over a frozen IResNet-101 trained with ArcFace loss; the fusion module is trained on a subset of 813,482 images of 10,000 identities of WebFace4M. 1:1 verification, column TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.53
+  source: Table 2; supplementary Table 3
+  checked: false
+- dataset: IJB-B
+  method: CAFace (IResNet101+AdaFace)
+  protocol_stated: Trained on WebFace4M. Feature fusion (CAFace) over a frozen IResNet-101 trained with AdaFace loss; the fusion module is trained on a subset of 813,482 images of 10,000 identities of WebFace4M. 1:1 verification, column TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.78
+  source: Supplementary Table 3
+  checked: false
+- dataset: IJB-C
+  method: CAFace (IResNet101+ArcFace)
+  protocol_stated: Trained on WebFace4M. Feature fusion (CAFace) over a frozen IResNet-101 trained with ArcFace loss; the fusion module is trained on a subset of 813,482 images of 10,000 identities of WebFace4M. 1:1 verification, column TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.15
+  source: Table 3
+  checked: false
+- dataset: IJB-C
+  method: CAFace (IResNet101+AdaFace)
+  protocol_stated: Trained on WebFace4M. Feature fusion (CAFace) over a frozen IResNet-101 trained with AdaFace loss; the fusion module is trained on a subset of 813,482 images of 10,000 identities of WebFace4M. 1:1 verification, column TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.3
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: TAR at FAR=1e-3 and 1e-5 on IJB-B and IJB-C, IJB-S (rank and TPIR measures) and IJB-A. Ablation rows (Table 1) are not recorded. The abstract says code and pretrained models are available in a link, but no URL is printed.'

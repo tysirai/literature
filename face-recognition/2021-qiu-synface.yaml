@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SynFace: Face Recognition with Synthetic Data'
+  authors:
+  - Haibo Qiu
+  - Baosheng Yu
+  - Dihong Gong
+  - Zhifeng Li
+  - Wei Liu
+  - Dacheng Tao
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01070
+  arxiv: '2108.07960'
+method: SynFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/haibo-qiu/SynFace
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: SynFace (Syn_10K_50)
+  protocol_stated: Trained on Syn_10K_50, synthetic images of 10K identities with 50 samples each, with identity mixup. LResNet50E-IR, ArcFace loss, 112x96 aligned images. Verification accuracy on the 6,000 LFW test pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.97
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: SynFace (Mix_1K_10)
+  protocol_stated: Trained on Syn_10K_50 (synthetic) mixed with 1K real CASIA-WebFace identities with 10 samples each, with identity mixup and domain mixup. LResNet50E-IR, ArcFace loss, 112x96 aligned images. Verification accuracy on the 6,000 LFW test pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.28
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: SynFace (Mix_1K_20)
+  protocol_stated: Trained on Syn_10K_50 (synthetic) mixed with 1K real CASIA-WebFace identities with 20 samples each, with identity mixup and domain mixup. LResNet50E-IR, ArcFace loss, 112x96 aligned images. Verification accuracy on the 6,000 LFW test pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.05
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: SynFace (Mix_2K_10)
+  protocol_stated: Trained on Syn_10K_50 (synthetic) mixed with 2K real CASIA-WebFace identities with 10 samples each, with identity mixup and domain mixup. LResNet50E-IR, ArcFace loss, 112x96 aligned images. Verification accuracy on the 6,000 LFW test pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.78
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: SynFace (Mix_2K_20)
+  protocol_stated: Trained on Syn_10K_50 (synthetic) mixed with 2K real CASIA-WebFace identities with 20 samples each, with identity mixup and domain mixup. LResNet50E-IR, ArcFace loss, 112x96 aligned images. Verification accuracy on the 6,000 LFW test pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.65
+  source: Section 3.4
+  checked: false
+  notes: Given only in the text, not in Table 2.
+notes: 'Read arXiv v2. Face recognition trained on synthetic faces of DiscoFaceGAN with identity mixup and domain mixup; LFW is the only real test set. Also reported and not recorded: the real-data baselines (RealFace, Real_N_S), SynFace without identity mixup (88.98 on LFW, Table 1), accuracy on synthetic versions of LFW, and ablations on long tail, width and depth and facial attributes (Table 3, Figures 6 and 7).'

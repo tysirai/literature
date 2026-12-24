@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UV-GAN: Adversarial Facial UV Map Completion for Pose-Invariant Face Recognition'
+  authors:
+  - Jiankang Deng
+  - Shiyang Cheng
+  - Niannan Xue
+  - Yuxiang Zhou
+  - Stefanos Zafeiriou
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00741
+  arxiv: '1712.04695'
+method: UV-GAN
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: CASIA-sm-augUV
+  protocol_stated: Trained on CASIA. ResNet-27, softmax loss, CASIA augmented with UV-GAN views. Accuracy on LFW, row CASIA-sm-augUV.
+  protocol_id: null
+  metric: accuracy
+  value: 99.22
+  source: Table 3
+  checked: false
+- dataset: CFP-FP
+  method: CASIA-sm-augUV
+  protocol_stated: Trained on CASIA. ResNet-27, softmax loss, CASIA augmented with UV-GAN views. CFP column Frontal-Profile, printed as 93.09 ± 1.72, no synthesis at test time.
+  protocol_id: null
+  metric: accuracy
+  value: 93.09
+  source: Table 4
+  checked: false
+- dataset: CFP-FP
+  method: CASIA-sm-augUV Template2Template
+  protocol_stated: Trained on CASIA. ResNet-27, softmax loss, CASIA augmented with UV-GAN views. CFP column Frontal-Profile, row Template2Template (frontal and profile faces synthesised at test time to form two templates), printed as 94.05 ± 1.73.
+  protocol_id: null
+  metric: accuracy
+  value: 94.05
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the baselines trained by the authors (CASIA-center, CASIA-sphere, CASIA-sm, CASIA-sm-aug1, VGG2-sm, MS1M-sm), the one-sided test-time variants Profile2Frontal (93.55) and Frontal2Profile (93.72), CFP frontal-frontal, and the VGG2 pose template similarity scores.'

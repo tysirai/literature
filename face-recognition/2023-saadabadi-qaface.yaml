@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Quality Aware Sample-to-Sample Comparison for Face Recognition
+  authors:
+  - Mohammad Saeed Ebrahimi Saadabadi
+  - Sahar Rahimi Malakshan
+  - Ali Zafari
+  - Moktari Mostofa
+  - Nasser M. Nasrabadi
+  year: 2023
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv56688.2023.00607
+  arxiv: '2306.04000'
+method: QAFace
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on Webface4M. ResNet backbone (depth not stated), ArcFace loss with quality-aware sample injection (QAFace), 1:1 verification. Column LFW under Verification accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 99.85
+  source: Table 2
+  checked: false
+- dataset: CFP-FP
+  protocol_stated: Trained on Webface4M. ResNet backbone (depth not stated), ArcFace loss with quality-aware sample injection (QAFace), 1:1 verification. Column CFP-FP under Verification accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 99.21
+  source: Table 2
+  checked: false
+- dataset: CPLFW
+  protocol_stated: Trained on Webface4M. ResNet backbone (depth not stated), ArcFace loss with quality-aware sample injection (QAFace), 1:1 verification. Column CPLFW under Verification accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 94.41
+  source: Table 2
+  checked: false
+- dataset: CALFW
+  protocol_stated: Trained on Webface4M. ResNet backbone (depth not stated), ArcFace loss with quality-aware sample injection (QAFace), 1:1 verification. Column CALFW under Verification accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 96.11
+  source: Table 2
+  checked: false
+- dataset: AgeDB-30
+  protocol_stated: Trained on Webface4M. ResNet backbone (depth not stated), ArcFace loss with quality-aware sample injection (QAFace), 1:1 verification. The paper writes AgeDB. Column AgeDB under Verification accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 97.91
+  source: Table 2
+  checked: false
+- dataset: IJB-B
+  protocol_stated: Trained on Webface4M. ResNet backbone (depth not stated), ArcFace loss with quality-aware sample injection (QAFace), 1:1 verification. Column IJB-B under TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.67
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  protocol_stated: Trained on Webface4M. ResNet backbone (depth not stated), ArcFace loss with quality-aware sample injection (QAFace), 1:1 verification. Column IJB-C under TAR@FAR=1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.2
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Recorded is the QAFace row of Table 2; Table 1 (original resolution) gives the same five accuracies. The ablation tables are not recorded: Table 3 (memory length), Table 4 (threshold tau) and Table 5 (augmentation). Table 4 heads its IJB columns TAR@FAR:1e-5, but its row for tau = 2 repeats the values that Table 2 gives at FAR 1e-4 (95.67 and 97.20). Table 1 also reports accuracy on images down-sampled to 8x8 and 16x16, which is not recorded.'

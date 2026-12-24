@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Bias and Diversity in Synthetic-based Face Recognition
+  authors:
+  - Marco Huber
+  - Anh Thi Luu
+  - Fadi Boutros
+  - Arjan Kuijper
+  - Naser Damer
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv57701.2024.00610
+  arxiv: '2311.03970'
+method: null
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: Baseline
+  protocol_stated: Trained on CASIA-WebFace. ResNet50 with CosFace loss, the baseline trained on authentic data. Column LFW; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 99.38
+  source: Table 6
+  checked: false
+- dataset: CALFW
+  method: Baseline
+  protocol_stated: Trained on CASIA-WebFace. ResNet50 with CosFace loss, the baseline trained on authentic data. Column Cross-Age LFW; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 93.22
+  source: Table 6
+  checked: false
+- dataset: CFP-FP
+  method: Baseline
+  protocol_stated: Trained on CASIA-WebFace. ResNet50 with CosFace loss, the baseline trained on authentic data. Column F-P; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 95.84
+  source: Table 7
+  checked: false
+- dataset: LFW
+  method: SFacesynth
+  protocol_stated: Trained on SFace-60. ResNet-50 with CosFace loss, synthetic images, with knowledge transfer from a model trained on CASIA-WebFace. The tables write SFacesyth. Column LFW; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 99.02
+  source: Table 6
+  checked: false
+- dataset: CALFW
+  method: SFacesynth
+  protocol_stated: Trained on SFace-60. ResNet-50 with CosFace loss, synthetic images, with knowledge transfer from a model trained on CASIA-WebFace. The tables write SFacesyth. Column Cross-Age LFW; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 92.08
+  source: Table 6
+  checked: false
+- dataset: CFP-FP
+  method: SFacesynth
+  protocol_stated: Trained on SFace-60. ResNet-50 with CosFace loss, synthetic images, with knowledge transfer from a model trained on CASIA-WebFace. The tables write SFacesyth. Column F-P; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 91.9
+  source: Table 7
+  checked: false
+- dataset: LFW
+  method: SynFace
+  protocol_stated: Trained on Syn 10K 50. ResNet-50 with ArcFace loss and identity mixup, synthetic images, model released by its authors. Column LFW; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 91.77
+  source: Table 6
+  checked: false
+- dataset: CALFW
+  method: SynFace
+  protocol_stated: Trained on Syn 10K 50. ResNet-50 with ArcFace loss and identity mixup, synthetic images, model released by its authors. Column Cross-Age LFW; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 75.18
+  source: Table 6
+  checked: false
+- dataset: CFP-FP
+  method: SynFace
+  protocol_stated: Trained on Syn 10K 50. ResNet-50 with ArcFace loss and identity mixup, synthetic images, model released by its authors. Column F-P; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 74.53
+  source: Table 7
+  checked: false
+- dataset: LFW
+  method: USynthFace
+  protocol_stated: Trained on USynthFace-400k. ResNet-50 with contrastive learning, unlabeled synthetic images, model released by its authors. Column LFW; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 91.83
+  source: Table 6
+  checked: false
+- dataset: CALFW
+  method: USynthFace
+  protocol_stated: Trained on USynthFace-400k. ResNet-50 with contrastive learning, unlabeled synthetic images, model released by its authors. Column Cross-Age LFW; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 76.88
+  source: Table 6
+  checked: false
+- dataset: CFP-FP
+  method: USynthFace
+  protocol_stated: Trained on USynthFace-400k. ResNet-50 with contrastive learning, unlabeled synthetic images, model released by its authors. Column F-P; verification accuracy following the defined protocol of the dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v1. Not recorded: gender and ethnicity subset accuracies on BFW (Tables 4 and 5) and RFW (Table 5), CFP-FF (Table 7), mean accuracy, standard deviation and skewed error ratio, and attribute distributions of the training datasets (Tables 1 to 3). The paper evaluates models that it did not propose; it does not say that it retrained them.'

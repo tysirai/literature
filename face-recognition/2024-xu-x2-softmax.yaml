@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'X2-Softmax: Margin adaptive loss function for face recognition'
+  authors:
+  - Jiamu Xu
+  - Xiaoxiang Liu
+  - Xinyuan Zhang
+  - Yain-Whar Si
+  - Xiaofan Li
+  - Zheng Shi
+  - Ke Wang
+  - Xueyuan Gong
+  year: 2024
+  venue: Expert Systems with Applications
+  doi: 10.1016/j.eswa.2024.123791
+  arxiv: '2312.05281'
+method: X2-Softmax
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on MS1Mv3. ResNet50, X2-Softmax loss (a=-1.0, h=-0.3, k=1.0 selected in Table 2, s=64), 112x112 input, 512-d features. Column LFW Acc(%).
+  protocol_id: null
+  metric: accuracy
+  value: 99.82
+  source: Table 3
+  checked: false
+- dataset: CALFW
+  protocol_stated: Trained on MS1Mv3. ResNet50, X2-Softmax loss (a=-1.0, h=-0.3, k=1.0 selected in Table 2, s=64), 112x112 input, 512-d features. Column CALFW Acc(%).
+  protocol_id: null
+  metric: accuracy
+  value: 95.92
+  source: Table 3
+  checked: false
+- dataset: CPLFW
+  protocol_stated: Trained on MS1Mv3. ResNet50, X2-Softmax loss (a=-1.0, h=-0.3, k=1.0 selected in Table 2, s=64), 112x112 input, 512-d features. Column CPLFW Acc(%).
+  protocol_id: null
+  metric: accuracy
+  value: 91.67
+  source: Table 3
+  checked: false
+- dataset: AgeDB-30
+  protocol_stated: Trained on MS1Mv3. ResNet50, X2-Softmax loss (a=-1.0, h=-0.3, k=1.0 selected in Table 2, s=64), 112x112 input, 512-d features. Column AgeDB-30 Acc(%).
+  protocol_id: null
+  metric: accuracy
+  value: 97.83
+  source: Table 3
+  checked: false
+- dataset: CFP-FP
+  protocol_stated: Trained on MS1Mv3. ResNet50, X2-Softmax loss (a=-1.0, h=-0.3, k=1.0 selected in Table 2, s=64), 112x112 input, 512-d features. Column CFP-FP Acc(%).
+  protocol_id: null
+  metric: accuracy
+  value: 97.2
+  source: Table 3
+  checked: false
+- dataset: IJB-B
+  protocol_stated: Trained on MS1Mv3. ResNet50, X2-Softmax loss (a=-1.0, h=-0.3, k=1.0 selected in Table 2, s=64), 112x112 input, 512-d features. TAR @ FAR = 1e-4, column IJB-B, printed as 0.9495.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.95
+  source: Table 4
+  checked: false
+- dataset: IJB-C
+  protocol_stated: Trained on MS1Mv3. ResNet50, X2-Softmax loss (a=-1.0, h=-0.3, k=1.0 selected in Table 2, s=64), 112x112 input, 512-d features. TAR @ FAR = 1e-4, column IJB-C, printed as 0.9624.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.24
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Not recorded: VGG2-FP accuracy (Table 3) and TAR at FAR=1e-5 on IJB-B and IJB-C (Table 4). The ablation on a, h and k (Table 2) is not recorded; its column labelled AgeDB-30 shows 95.92 for the selected setting, which equals the CALFW value of Table 3, while Table 3 gives 97.83 on AgeDB-30.'

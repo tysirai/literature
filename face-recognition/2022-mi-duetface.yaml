@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DuetFace: Collaborative Privacy-Preserving Face Recognition via Channel Splitting in the Frequency Domain'
+  authors:
+  - Yuxi Mi
+  - Yuge Huang
+  - Jiazhen Ji
+  - Hongquan Liu
+  - Xingkun Xu
+  - Shouhong Ding
+  - Shuigeng Zhou
+  year: 2022
+  venue: Proceedings of the 30th ACM International Conference on Multimedia
+  doi: 10.1145/3503161.3548303
+  arxiv: '2207.07340'
+method: DuetFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/Tencent/TFace/tree/master/recognition/tasks/duetface
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on MS1Mv2. DuetFace (privacy-preserving collaborative inference in the frequency domain), server backbone IR-50, client MobileFaceNet, ArcFace loss. Column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.82
+  source: Table 1
+  checked: false
+- dataset: CFP-FP
+  protocol_stated: Trained on MS1Mv2. DuetFace (privacy-preserving collaborative inference in the frequency domain), server backbone IR-50, client MobileFaceNet, ArcFace loss. Column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 97.79
+  source: Table 1
+  checked: false
+- dataset: AgeDB-30
+  protocol_stated: Trained on MS1Mv2. DuetFace (privacy-preserving collaborative inference in the frequency domain), server backbone IR-50, client MobileFaceNet, ArcFace loss. Column AgeDB (the paper writes AgeDB).
+  protocol_id: null
+  metric: accuracy
+  value: 97.93
+  source: Table 1
+  checked: false
+- dataset: CPLFW
+  protocol_stated: Trained on MS1Mv2. DuetFace (privacy-preserving collaborative inference in the frequency domain), server backbone IR-50, client MobileFaceNet, ArcFace loss. Column CPLFW.
+  protocol_id: null
+  metric: accuracy
+  value: 92.35
+  source: Table 1
+  checked: false
+- dataset: CALFW
+  protocol_stated: Trained on MS1Mv2. DuetFace (privacy-preserving collaborative inference in the frequency domain), server backbone IR-50, client MobileFaceNet, ArcFace loss. Column CALFW.
+  protocol_id: null
+  metric: accuracy
+  value: 96.1
+  source: Table 1
+  checked: false
+- dataset: IJB-B
+  protocol_stated: Trained on MS1Mv2. DuetFace (privacy-preserving collaborative inference in the frequency domain), server backbone IR-50, client MobileFaceNet, ArcFace loss. Column IJB-B(TPR@FPR), at FPR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 93.66
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  protocol_stated: Trained on MS1Mv2. DuetFace (privacy-preserving collaborative inference in the frequency domain), server backbone IR-50, client MobileFaceNet, ArcFace loss. Column IJB-C(TPR@FPR), at FPR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.3
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the ablation rows (Table 3, including DuetFace with IR-18 trained on BUPT: LFW 99.40, CFP-FP 93.79, AgeDB 95.07, CPLFW 89.67, CALFW 95.03), the reconstruction and identity inference attacks (Table 2) and the compared methods. The column headers of IJB-B and IJB-C print TPR@FPR and the text gives the false positive rate 1e-4.'

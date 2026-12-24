@@ -1,0 +1,101 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficient Verification-Based Face Identification
+  authors:
+  - Amit Rozner
+  - Barak Battash
+  - Ofir Lindenbaum
+  - Lior Wolf
+  year: 2024
+  venue: IEEE 18th International Conference on Automatic Face and Gesture Recognition (FG)
+  doi: 10.1109/fg59268.2024.10582040
+  arxiv: '2312.13240'
+method: Hypernetwork-generated verification network
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: Ours FaceTransformer
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen FaceTransformer backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.52
+  source: Table I
+  checked: false
+- dataset: CALFW
+  method: Ours FaceTransformer
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen FaceTransformer backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column CA-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 94.61
+  source: Table I
+  checked: false
+- dataset: CPLFW
+  method: Ours FaceTransformer
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen FaceTransformer backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column CP-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 89.63
+  source: Table I
+  checked: false
+- dataset: CFP-FP
+  method: Ours FaceTransformer
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen FaceTransformer backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 94.96
+  source: Table I
+  checked: false
+- dataset: AgeDB-30
+  method: Ours FaceTransformer
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen FaceTransformer backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column AgeDB-30.
+  protocol_id: null
+  metric: accuracy
+  value: 93.83
+  source: Table I
+  checked: false
+- dataset: LFW
+  method: Ours AdaFace
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen AdaFace ResNet101 backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.55
+  source: Table I
+  checked: false
+- dataset: CALFW
+  method: Ours AdaFace
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen AdaFace ResNet101 backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column CA-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 94.67
+  source: Table I
+  checked: false
+- dataset: CPLFW
+  method: Ours AdaFace
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen AdaFace ResNet101 backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column CP-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 90.58
+  source: Table I
+  checked: false
+- dataset: CFP-FP
+  method: Ours AdaFace
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen AdaFace ResNet101 backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 95.56
+  source: Table I
+  checked: false
+- dataset: AgeDB-30
+  method: Ours AdaFace
+  protocol_stated: Trained on MS-Celeb-1M V2. Frozen AdaFace ResNet101 backbone at enrollment, hypernetwork generates a 0.023M parameter verification network per identity. Column AgeDB-30.
+  protocol_id: null
+  metric: accuracy
+  value: 94.5
+  source: Table I
+  checked: false
+notes: 'Read arXiv v2. Not recorded: VGG2-FP accuracy and the ablation rows (Table II). Table I gives 145.1M enrollment parameters for the AdaFace variant, while Table II gives 118.6M for the row with the same accuracies.'

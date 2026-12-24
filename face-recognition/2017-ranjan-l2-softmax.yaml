@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: L2-constrained Softmax Loss for Discriminative Face Verification
+  authors:
+  - Rajeev Ranjan
+  - Carlos D. Castillo
+  - Rama Chellappa
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1703.09507'
+method: L2-constrained softmax loss
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: L2-S (FR)
+  protocol_stated: Trained on MS-large (3.7 million images of 58207 subjects from MS-Celeb-1M). Face-Resnet (27 convolutional layers), L2-softmax loss, single model, standard protocol of unrestricted with labeled outside data on 6,000 face pairs. Column LFW, row L2-S (FR).
+  protocol_id: null
+  metric: accuracy
+  value: 99.6
+  source: Table 5
+  checked: false
+- dataset: LFW
+  method: L2-S (R101)
+  protocol_stated: Trained on MS-large (3.7 million images of 58207 subjects from MS-Celeb-1M). ResNet-101 initialized on ImageNet, alpha=50, L2-softmax loss, single model, standard protocol of unrestricted with labeled outside data on 6,000 face pairs. Column LFW, row L2-S (R101).
+  protocol_id: null
+  metric: accuracy
+  value: 99.67
+  source: Table 5
+  checked: false
+- dataset: LFW
+  method: L2-S (RX101)
+  protocol_stated: Trained on MS-large (3.7 million images of 58207 subjects from MS-Celeb-1M). ResNeXt-101 initialized on ImageNet, alpha=50, L2-softmax loss, single model, standard protocol of unrestricted with labeled outside data on 6,000 face pairs. Column LFW, row L2-S (RX101).
+  protocol_id: null
+  metric: accuracy
+  value: 99.78
+  source: Table 5
+  checked: false
+notes: Read arXiv v3. Also reports IJB-A and YTF, which are not recorded. Tables 1 to 4 and the figures (MNIST, scale parameter, training on MS-small, other network, center loss) are ablations and not recorded.

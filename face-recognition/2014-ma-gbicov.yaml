@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Covariance descriptor based on bio-inspired features for person re-identification and face verification
+  authors:
+  - Bingpeng Ma
+  - Yu Su
+  - Frédéric Jurie
+  year: 2014
+  venue: Image and Vision Computing
+  doi: 10.1016/j.imavis.2014.04.002
+  arxiv: null
+  coverage: partial
+method: gBiCov
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: gBiCov
+  protocol_stated: Training set not stated. LFW View 2, aligned images, unrestricted setting as printed, gBiCov with whitened PCA to 60 dimensions; the paper says gBiCov needs no training images.
+  protocol_id: null
+  metric: accuracy
+  value: 84.48
+  source: Table 7
+  checked: false
+- dataset: LFW
+  method: kBiCov
+  protocol_stated: Trained on LFW. View 2, image restricted training setting, gBiCov reduced to 60 dimensions by PCA and a metric learned with KISSME.
+  protocol_id: null
+  metric: accuracy
+  value: 86.8
+  source: Table 8
+  checked: false
+notes: Read the author manuscript deposited on HAL (hal-01009958). The paper also reports person re-identification on VIPeR, i-LIDS and ETHZ, which is another task; only the LFW face verification part is recorded. The other rows of Tables 7 and 8 are taken from the LFW website. Table 7 is captioned unrestricted setting, while the text says gBiCov does not need any training images; the data used to fit the whitened PCA of that row is not stated.

@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CurricularFace: Adaptive Curriculum Learning Loss for Deep Face Recognition'
+  authors:
+  - Yuge Huang
+  - Yuhan Wang
+  - Ying Tai
+  - Xiaoming Liu
+  - Pengcheng Shen
+  - Shaoxin Li
+  - Jilin Li
+  - Feiyue Huang
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00594
+  arxiv: '2004.00288'
+method: CurricularFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/HuangYG123/CurricularFace
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on MS1MV2. ResNet100, CurricularFace loss (s = 64, m = 0.5), 112x112 crops aligned with five landmarks. LFW protocol not stated. Column LFW of the row CurricularFace (Ours).
+  protocol_id: null
+  metric: accuracy
+  value: 99.8
+  source: Table 4
+  checked: false
+- dataset: CFP-FP
+  protocol_stated: Trained on MS1MV2. ResNet100, CurricularFace loss (s = 64, m = 0.5), 112x112 crops aligned with five landmarks. LFW protocol not stated. Column CFP-FP of the row CurricularFace (Ours).
+  protocol_id: null
+  metric: accuracy
+  value: 98.37
+  source: Table 4
+  checked: false
+- dataset: AgeDB-30
+  protocol_stated: Trained on MS1MV2. ResNet100, CurricularFace loss (s = 64, m = 0.5), 112x112 crops aligned with five landmarks. The paper writes AgeDB. Column AgeDB of the row CurricularFace (Ours).
+  protocol_id: null
+  metric: accuracy
+  value: 98.32
+  source: Table 4
+  checked: false
+- dataset: CPLFW
+  protocol_stated: Trained on MS1MV2. ResNet100, CurricularFace loss (s = 64, m = 0.5), 112x112 crops aligned with five landmarks. LFW protocol not stated. Column CPLFW of the row CurricularFace (Ours).
+  protocol_id: null
+  metric: accuracy
+  value: 93.13
+  source: Table 4
+  checked: false
+- dataset: CALFW
+  protocol_stated: Trained on MS1MV2. ResNet100, CurricularFace loss (s = 64, m = 0.5), 112x112 crops aligned with five landmarks. LFW protocol not stated. Column CALFW of the row CurricularFace (Ours).
+  protocol_id: null
+  metric: accuracy
+  value: 96.2
+  source: Table 4
+  checked: false
+- dataset: IJB-B
+  protocol_stated: Trained on MS1MV2. ResNet100, CurricularFace loss (s = 64, m = 0.5), 112x112 crops aligned with five landmarks. 1:1 verification, TAR at FAR=1e-4, testing protocol of ArcFace, template as the average of the image features. Column IJB-B of the row Ours-MS1MV2-R100.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.8
+  source: Table 5
+  checked: false
+- dataset: IJB-C
+  protocol_stated: Trained on MS1MV2. ResNet100, CurricularFace loss (s = 64, m = 0.5), 112x112 crops aligned with five landmarks. 1:1 verification, TAR at FAR=1e-4, testing protocol of ArcFace, template as the average of the image features. Column IJB-C of the row Ours-MS1MV2-R100.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.1
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: MegaFace Challenge 1 identification and verification (Table 6; ResNet50 and ResNet100, trained on CASIA-WebFace or MS1MV2). Tables 2 and 3 (LFW, CFP-FP) and the MobileFaceNet experiment trained on CASIA-WebFace (99.25 or 99.20 on LFW) are ablations and are not recorded.'

@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Robust Face Recognition via Multimodal Deep Face Representation
+  authors:
+  - Changxing Ding
+  - Dacheng Tao
+  year: 2015
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2015.2477042
+  arxiv: '1509.00244'
+method: MM-DFR
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: CNN-H1 + JB
+  protocol_stated: Trained on a subset of 9,000 subjects of CASIA-WebFace. Single CNN (CNN-H1, NN2 structure) on the holistic face image. LFW official protocol, mean verification accuracy by 10-fold cross-validation on View 2, supervised mode with Joint Bayesian (unrestricted, labeled outside data).
+  protocol_id: null
+  metric: accuracy
+  value: 98.43
+  source: Table V
+  checked: false
+- dataset: LFW
+  method: MM-DFR-JB
+  protocol_stated: Trained on a subset of 9,000 subjects of CASIA-WebFace. Eight CNNs with features fused by a stacked auto-encoder. LFW official protocol, mean verification accuracy by 10-fold cross-validation on View 2, supervised mode with Joint Bayesian (unrestricted, labeled outside data).
+  protocol_id: null
+  metric: accuracy
+  value: 99.02
+  source: Table V
+  checked: false
+notes: Read arXiv v1. Table III (NN1 and NN2, unsupervised and supervised) and Table IV (the eight single CNNs) are not recorded apart from the CNN-H1 + JB value that Table V repeats. The text gives 99.10 for MM-DFR-JB after excluding five labeling errors of LFW; not recorded. The text gives 98.33 for SAE-SIG and 97.90 for SAE-TANH on View 1 of LFW and then says that SAE-TANH outperforms SAE-SIG. Rank-1 identification on an own CASIA-WebFace protocol (Table VI) is not recorded.

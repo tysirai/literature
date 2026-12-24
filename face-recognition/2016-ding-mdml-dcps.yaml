@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Directional Multi-Level Dual-Cross Patterns for Robust Face Recognition
+  authors:
+  - Changxing Ding
+  - Jonghyun Choi
+  - Dacheng Tao
+  - Larry S. Davis
+  year: 2016
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2015.2462338
+  arxiv: '1401.5311'
+method: Multi-Directional Multi-Level Dual-Cross Patterns (MDML-DCPs)
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: MDML-DCPs + PLDA + Score averaging
+  protocol_stated: Trained on the LFW View 2 training folds only (no outside training data). Image-unrestricted paradigm, mean verification accuracy on View 2; right profile faces flipped to the left. Row printed as MDML-DCPs + PLDA + Score averaging.
+  protocol_id: null
+  metric: accuracy
+  value: 94.57
+  source: Table 10
+  checked: false
+- dataset: LFW
+  method: MDML-DCPs + PLDA + Linear SVM
+  protocol_stated: Trained on the LFW View 2 training folds only (no outside training data). Image-unrestricted paradigm, mean verification accuracy on View 2; right profile faces flipped to the left. Row printed as MDML-DCPs + PLDA + Linear SVM.
+  protocol_id: null
+  metric: accuracy
+  value: 95.13
+  source: Table 10
+  checked: false
+- dataset: LFW
+  method: MDML-DCPs + JB + Linear SVM
+  protocol_stated: Trained on the LFW View 2 training folds only (no outside training data). Image-unrestricted paradigm, mean verification accuracy on View 2; right profile faces flipped to the left. Row printed as MDML-DCPs + JB + Linear SVM.
+  protocol_id: null
+  metric: accuracy
+  value: 95.4
+  source: Table 10
+  checked: false
+- dataset: LFW
+  method: MDML-DCPs + PLDA + JB + Linear SVM
+  protocol_stated: Trained on the LFW View 2 training folds only (no outside training data). Image-unrestricted paradigm, mean verification accuracy on View 2; right profile faces flipped to the left. Row printed as MDML-DCPs + PLDA + JB + Linear SVM.
+  protocol_id: null
+  metric: accuracy
+  value: 95.58
+  source: Table 10
+  checked: false
+- dataset: LFW
+  method: DCP
+  protocol_stated: Training set not stated. DCP face image descriptor, image-restricted paradigm, parameters tuned on View 1, mean verification accuracy on View 2, aligned images (LFW-A). Column DCP.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 6
+  checked: false
+- dataset: LFW
+  method: DCP-Flip
+  protocol_stated: Training set not stated. DCP face image descriptor, image-restricted paradigm, parameters tuned on View 1, mean verification accuracy on View 2, aligned images (LFW-A). With the flip trick. Column DCP-Flip.
+  protocol_id: null
+  metric: accuracy
+  value: 76.37
+  source: Table 6
+  checked: false
+notes: Read arXiv v2. The paper also reports FERET, CAS-PEAL-R1 and FRGC 2.0, which are not recorded. DCP is the descriptor that the paper proposes and MDML-DCPs the representation built on it. The rows of DCP-1 and DCP-2 (parts of DCP) in Table 6 are not recorded.

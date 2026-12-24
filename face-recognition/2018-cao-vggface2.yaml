@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'VGGFace2: A Dataset for Recognising Faces across Pose and Age'
+  authors:
+  - Qiong Cao
+  - Li Shen
+  - Weidi Xie
+  - Omkar M. Parkhi
+  - Andrew Zisserman
+  year: 2018
+  venue: 13th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2018)
+  doi: 10.1109/fg.2018.00020
+  arxiv: '1710.08092'
+method: null
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B
+  method: ResNet-50 (VGGFace)
+  protocol_stated: Trained on VGGFace. ResNet-50, soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column VGGFace, printed as 0.535
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 53.5
+  source: Table VII
+  checked: false
+- dataset: IJB-B
+  method: ResNet-50 (MS1M)
+  protocol_stated: Trained on MS-Celeb-1M. ResNet-50, soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column MS1M, printed as 0.743
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 74.3
+  source: Table VII
+  checked: false
+- dataset: IJB-B
+  method: ResNet-50 (VGGFace2)
+  protocol_stated: Trained on VGGFace2. ResNet-50, soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column VGGFace2, printed as 0.784
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 78.4
+  source: Table VII
+  checked: false
+- dataset: IJB-B
+  method: ResNet-50 (VGGFace2 ft)
+  protocol_stated: Trained on MS-Celeb-1M, then fine-tuned on VGGFace2. ResNet-50, soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column VGGFace2 ft, printed as 0.804
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 80.4
+  source: Table VII
+  checked: false
+- dataset: IJB-B
+  method: SENet (VGGFace2)
+  protocol_stated: Trained on VGGFace2. SE-ResNet-50 (SENet), soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column VGGFace2, printed as 0.800
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 80.0
+  source: Table VII
+  checked: false
+- dataset: IJB-B
+  method: SENet (VGGFace2 ft)
+  protocol_stated: Trained on MS-Celeb-1M, then fine-tuned on VGGFace2. SE-ResNet-50 (SENet), soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column VGGFace2 ft, printed as 0.831
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 83.1
+  source: Table VII
+  checked: false
+- dataset: IJB-C
+  method: ResNet-50 (VGGFace2)
+  protocol_stated: Trained on VGGFace2. ResNet-50, soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column VGGFace2, printed as 0.825
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 82.5
+  source: Table VIII
+  checked: false
+- dataset: IJB-C
+  method: ResNet-50 (VGGFace2 ft)
+  protocol_stated: Trained on MS-Celeb-1M, then fine-tuned on VGGFace2. ResNet-50, soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column VGGFace2 ft, printed as 0.846
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 84.6
+  source: Table VIII
+  checked: false
+- dataset: IJB-C
+  method: SENet (VGGFace2)
+  protocol_stated: Trained on VGGFace2. SE-ResNet-50 (SENet), soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column VGGFace2, printed as 0.840
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 84.0
+  source: Table VIII
+  checked: false
+- dataset: IJB-C
+  method: SENet (VGGFace2 ft)
+  protocol_stated: Trained on MS-Celeb-1M, then fine-tuned on VGGFace2. SE-ResNet-50 (SENet), soft-max loss, cosine similarity of templates, 1:1 verification protocol, column FAR=1E-4, training dataset column VGGFace2 ft, printed as 0.862
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 86.2
+  source: Table VIII
+  checked: false
+notes: 'Read arXiv v2. Introduces the VGGFace2 dataset. The models trained by the authors are recorded; the rows of Whitelam et al. and Maze et al. are read from curves of other papers and are not recorded. MS-Celeb-1M training excludes the identities that overlap the benchmarks. Not recorded: IJB-A verification and identification, the VGGFace2 test set (identification error, pose and age template similarity), IJB-B and IJB-C verification at FAR 1e-5, 1e-3 and 1e-2 and 1:N identification. The paper prints a page of the dataset where it says the dataset and models are available.'

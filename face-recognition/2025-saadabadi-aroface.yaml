@@ -1,0 +1,101 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ARoFace: Alignment Robustness to Improve Low-Quality Face Recognition'
+  authors:
+  - Mohammad Saeed Ebrahimi Saadabadi
+  - Sahar Rahimi Malakshan
+  - Ali Dabouei
+  - Nasser M. Nasrabadi
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-73414-4_18
+  arxiv: '2407.14972'
+method: ARoFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/msed-Ebrahimi/ARoFace
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B
+  method: ArcFace+ARoFace (MS1MV2)
+  protocol_stated: Trained on MS1MV2. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.38
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: ArcFace+ARoFace (MS1MV2)
+  protocol_stated: Trained on MS1MV2. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.66
+  source: Table 1
+  checked: false
+- dataset: IJB-B
+  method: ArcFace+ARoFace (MS1MV3)
+  protocol_stated: Trained on MS1MV3. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.68
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: ArcFace+ARoFace (MS1MV3)
+  protocol_stated: Trained on MS1MV3. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.87
+  source: Table 1
+  checked: false
+- dataset: IJB-B
+  method: ArcFace+ARoFace (WebFace4M)
+  protocol_stated: Trained on WebFace4M. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.83
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: ArcFace+ARoFace (WebFace4M)
+  protocol_stated: Trained on WebFace4M. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.87
+  source: Table 1
+  checked: false
+- dataset: IJB-B
+  method: AdaFace+ARoFace (WebFace4M)
+  protocol_stated: Trained on WebFace4M. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.35
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: AdaFace+ARoFace (WebFace4M)
+  protocol_stated: Trained on WebFace4M. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.51
+  source: Table 1
+  checked: false
+- dataset: IJB-B
+  method: AdaFace+ARoFace (WebFace12M)
+  protocol_stated: Trained on WebFace12M. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.23
+  source: Table 1
+  checked: false
+- dataset: IJB-C
+  method: AdaFace+ARoFace (WebFace12M)
+  protocol_stated: Trained on WebFace12M. ResNet-100. Column TAR@FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 97.6
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: TAR at FAR 1e-6 and 1e-5 and rank identification on IJB-B and IJB-C, TinyFace and IJB-S. Table 3 gives AdaFace+ARoFace 95.91 on IJB-B and 97.12 on IJB-C on aligned inputs without naming the training set, and these values match no row of Table 1; its ArcFace+ARoFace values equal the MS1MV3 row of Table 1. Table 3 also gives values on perturbed alignment, not recorded. In Table 1 the ArcFace+ARoFace IJB-C values are identical for MS1MV3 and WebFace4M at 1e-5 and 1e-4. Section 4.1 names MS1MV3 as the training dataset while Table 1 has rows for MS1MV2, MS1MV3, WebFace4M and WebFace12M. Ablations on CASIA-WebFace are not recorded.'
