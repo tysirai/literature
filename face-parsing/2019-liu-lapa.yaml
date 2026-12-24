@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: A High-Efficiency Framework for Constructing Large-Scale Face Parsing Benchmark
+  authors:
+  - Yinglu Liu
+  - Hailin Shi
+  - Yue Si
+  - Hao Shen
+  - Xiaobo Wang
+  - Tao Mei
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1905.04830'
+method: null
+taxonomy:
+  task: face-parsing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LaPa
+  method: BSPNet
+  protocol_stated: Mean F1. Over the 10 foreground categories, background excluded. Test set. Column mean, row Model C (Baseline). Trained on the training set; input size 473 x 473; ResNet-101 pretrained on ImageNet.
+  protocol_id: null
+  metric: f1
+  value: 87.55
+  source: Table 2
+  checked: false
+- dataset: Helen
+  method: BSPNet
+  protocol_stated: Overall F1. Merged brows, merged eyes, merged mouth and nose categories. Test images as in Liu et al. and Guo et al.; all the training and exemplar images used for training. Column overall. Input size 473 x 473; ResNet-101. ImageNet initialization.
+  protocol_id: null
+  metric: f1
+  value: 91.0
+  source: Table 3
+  checked: false
+- dataset: Helen
+  method: BSPNet+LaPa
+  protocol_stated: Overall F1. Merged brows, merged eyes, merged mouth and nose categories. Test images as in Liu et al. and Guo et al.; all the training and exemplar images used for training. Column overall. Input size 473 x 473; ResNet-101. Model pretrained on LaPa as initialization, finetuned on Helen.
+  protocol_id: null
+  metric: f1
+  value: 91.4
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The paper introduces the LaPa dataset (22,000 images, 11 categories; 19,000 training, 1,000 validation, 2,000 test) and the BSPNet baseline. BSPNet is Model C of Table 2; Models A and B are its ablations and are not recorded. Also reported and not recorded: per-class F1 on LaPa and Helen. Table 1 lists the Helen split as 2,000 training, 230 validation and 100 test images, while Section 5.3.2 says that all the training and exemplar images are used for training.'

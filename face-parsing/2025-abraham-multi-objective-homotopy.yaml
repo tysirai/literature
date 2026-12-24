@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Towards Fair and Robust Face Parsing for Generative AI: A Multi-Objective Approach'
+  authors:
+  - Sophia J. Abraham
+  - Jonathan D. Hauenstein
+  - Walter J. Scheirer
+  year: 2025
+  venue: IEEE 19th International Conference on Automatic Face and Gesture Recognition (FG)
+  doi: 10.1109/fg61629.2025.11099138
+  arxiv: '2502.04391'
+method: Homotopy-based multi-objective face parsing
+taxonomy:
+  task: face-parsing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebAMask-HQ
+  method: Multi-Objective (Linear)
+  protocol_stated: Mean IoU. Over 19 facial classes. U-Net with ResNet-34 encoder pretrained on ImageNet, input 256x256. Column mIoU (%).
+  protocol_id: null
+  metric: miou
+  value: 74.21
+  source: Table I
+  checked: false
+- dataset: CelebAMask-HQ
+  method: Multi-Objective (Sigmoid)
+  protocol_stated: Mean IoU. Over 19 facial classes. U-Net with ResNet-34 encoder pretrained on ImageNet, input 256x256. Column mIoU (%).
+  protocol_id: null
+  metric: miou
+  value: 73.5
+  source: Table I
+  checked: false
+- dataset: CelebAMask-HQ
+  method: Multi-Objective (Piecewise)
+  protocol_stated: Mean IoU. Over 19 facial classes. U-Net with ResNet-34 encoder pretrained on ImageNet, input 256x256. Column mIoU (%).
+  protocol_id: null
+  metric: miou
+  value: 73.8
+  source: Table I
+  checked: false
+- dataset: CelebAMask-HQ
+  method: Multi-Objective (Alt. Fairness)
+  protocol_stated: Mean IoU. Over 19 facial classes. U-Net with ResNet-34 encoder pretrained on ImageNet, input 256x256. Column mIoU (%).
+  protocol_id: null
+  metric: miou
+  value: 73.81
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Table I does not state the split it is measured on, and the sizes of the training, validation and test sets are not given. Not recorded: the single-objective baseline (73.87 mIoU), the Dice column of Table I (94.28 to 94.49 for the multi-objective models), robustness under perturbations, the class-wise Table III, and FID and LPIPS of face synthesis. Table III lists 74.21 for Multi-Objective (Alt. Fairness), the value that Table I gives to Multi-Objective (Linear); Table I gives 73.81 to Alt. Fairness. The related work mentions validation on multiple datasets; only CelebAMask-HQ results are reported.'

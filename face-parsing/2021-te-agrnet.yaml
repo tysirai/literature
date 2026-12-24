@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AGRNet: Adaptive Graph Representation Learning and Reasoning for Face Parsing'
+  authors:
+  - Gusi Te
+  - Wei Hu
+  - Yinglu Liu
+  - Hailin Shi
+  - Tao Mei
+  year: 2021
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2021.3113780
+  arxiv: '2101.07034'
+method: AGRNet
+taxonomy:
+  task: face-parsing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Helen
+  protocol_stated: Overall F1. Merged brows, eyes, nose and mouth (upper lip, lower lip, inner mouth). Split of 2,000 training, 230 validation and 100 test images. Test set. Column Overall. ResNet-101 pretrained on ImageNet, input 473 x 473. Face alignment as preprocessing.
+  protocol_id: null
+  metric: f1
+  value: 93.2
+  source: Table II
+  checked: false
+- dataset: LaPa
+  protocol_stated: Mean F1. The mean value is the average of total categories, in the words of the paper; background not mentioned. Column Mean. ResNet-101 pretrained on ImageNet, input 473 x 473.
+  protocol_id: null
+  metric: f1
+  value: 92.3
+  source: Table II
+  checked: false
+- dataset: LaPa
+  protocol_stated: Mean IoU. The mean value is the average of total categories, in the words of the paper; background not mentioned. Column Mean IoU (%). ResNet-101 pretrained on ImageNet, input 473 x 473.
+  protocol_id: null
+  metric: miou
+  value: 87.0
+  source: Table I
+  checked: false
+  notes: Value of the full model in the ablation tables; Table II gives only F1.
+- dataset: CelebAMask-HQ
+  protocol_stated: Mean F1. The mean value is the average of total categories, in the words of the paper; background not mentioned. Split of 24,183 training, 2,993 validation and 2,824 test images. Column Mean. ResNet-101 pretrained on ImageNet, input 473 x 473.
+  protocol_id: null
+  metric: f1
+  value: 85.5
+  source: Table II
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: per-class F1, pixel accuracy (named Mean Accuracy), ablations and hyperparameter sweeps (Tables I and III), cross-dataset and cross-pose tests (Table IV) and human parsing on LIP (Table V).'

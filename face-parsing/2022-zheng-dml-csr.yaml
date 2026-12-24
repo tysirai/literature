@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: Decoupled Multi-task Learning with Cyclical Self-Regulation for Face Parsing
+  authors:
+  - Qingping Zheng
+  - Jiankang Deng
+  - Zheng Zhu
+  - Ying Li
+  - Stefanos Zafeiriou
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.00412
+  arxiv: '2203.14448'
+method: DML-CSR
+taxonomy:
+  task: face-parsing
+code: https://github.com/deepinsight/insightface/tree/master/parsing/dml_csr
+weights: null
+tysirai_model: null
+results:
+- dataset: Helen
+  protocol_stated: Overall F1. Over the merged facial components brows, eyes, nose and mouth. Test set. ResNet-101 pretrained on ImageNet, input 473x473. Column Overall F1.
+  protocol_id: null
+  metric: f1
+  value: 93.8
+  source: Table 1
+  checked: false
+- dataset: Helen
+  protocol_stated: Mean IoU. Classes of the mean not stated. Test set. ResNet-101 pretrained on ImageNet, input 473x473. Row with all components.
+  protocol_id: null
+  metric: miou
+  value: 85.58
+  source: Table 4
+  checked: false
+- dataset: LaPa
+  protocol_stated: Mean F1. Background excluded. Test set. ResNet-101 pretrained on ImageNet, input 473x473. Column Mean F1.
+  protocol_id: null
+  metric: f1
+  value: 92.4
+  source: Table 2
+  checked: false
+- dataset: LaPa
+  protocol_stated: Mean IoU. Classes of the mean not stated. Test set. ResNet-101 pretrained on ImageNet, input 473x473. Row with all components.
+  protocol_id: null
+  metric: miou
+  value: 87.13
+  source: Table 4
+  checked: false
+- dataset: CelebAMask-HQ
+  protocol_stated: Mean F1. Background excluded. Test set. ResNet-101 pretrained on ImageNet, input 473x473. Column Mean F1.
+  protocol_id: null
+  metric: f1
+  value: 86.1
+  source: Table 3
+  checked: false
+- dataset: CelebAMask-HQ
+  protocol_stated: Mean IoU. Classes of the mean not stated. Test set. ResNet-101 pretrained on ImageNet, input 473x473. Row with all components.
+  protocol_id: null
+  metric: miou
+  value: 77.81
+  source: Table 4
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. The last row of Table 4 prints the F1 values of the full method with two decimals (Helen 93.78, CelebAMask-HQ 86.07, LaPa 92.38), which round to the values of Tables 1 to 3. Not recorded: per-class F1 and the ablations of Tables 4 to 6.'

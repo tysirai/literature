@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: Edge-Aware Graph Representation Learning and Reasoning for Face Parsing
+  authors:
+  - Gusi Te
+  - Yinglu Liu
+  - Wei Hu
+  - Hailin Shi
+  - Tao Mei
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58610-2_16
+  arxiv: '2007.11240'
+method: EAGR
+taxonomy:
+  task: face-parsing
+code: https://github.com/tegusi/EAGRNet
+weights: null
+tysirai_model: null
+results:
+- dataset: Helen
+  protocol_stated: Overall F1. Merged brows (left+right), eyes (left+right), nose and mouth (upper lip+lower lip+inner mouth). Test set (100 images, split 2,000/230/100). Column Overall. Face alignment as pre-processing, results re-mapped to the original image. Input 473x473, backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: f1
+  value: 93.2
+  source: Table 3
+  checked: false
+- dataset: CelebAMask-HQ
+  protocol_stated: Mean F1. Background excluded. Test set (2,824 images). Input 473x473, backbone pretrained on ImageNet. Column Mean.
+  protocol_id: null
+  metric: f1
+  value: 85.1
+  source: Table 4
+  checked: false
+- dataset: LaPa
+  protocol_stated: Mean F1. Background excluded. Test set (2,000 images). Input 473x473, backbone pretrained on ImageNet. Column Mean.
+  protocol_id: null
+  metric: f1
+  value: 91.1
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Not recorded: per-class F1, and the ablation results on Helen (Tables 1 and 2), where the model is also reported with mIoU 78.2, F1 92.8 and pixel accuracy 87.3; this F1 differs from the Overall 93.2 of Table 3.'
