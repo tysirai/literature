@@ -70,7 +70,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert statuses == {"no_board", "not_covered"}, statuses  # no board configured is not the same as not on the board
     assert table["coverage"] == {"papers": 5, "by_type": {"comparative": 1, "method": 3, "review": 1}, "papers_with_our_model": 3,
                                  "papers_with_our_value": 2, "values": 9, "datasets": 3, "values_checked": 0}, table["coverage"]
-    assert [t["topic"] for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"]] == ["facial-age-estimation"]
+    assert [(t["topic"], t["datasets"], len(t["dataset_names"])) for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"]] == [("facial-age-estimation", 3, 3)]
+    assert "C-Age" in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"][0]["dataset_names"]
     pages = {name: (tmp / "out" / name / "index.html").read_text("utf-8") for name in ("", "tasks", "facial-age-estimation")}
     assert ['data-page="home"' in pages[""], 'data-page="tasks"' in pages["tasks"], 'data-page="task" data-topic="facial-age-estimation"' in pages["facial-age-estimation"]] == [True] * 3
     assert "<h1>T</h1>" in pages["facial-age-estimation"] and "9 values reported by 5 papers on 3 datasets" in pages["facial-age-estimation"]  # the title of the task, from tasks.yaml
