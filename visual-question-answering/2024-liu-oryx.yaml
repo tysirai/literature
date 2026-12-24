@@ -404,4 +404,40 @@ results:
   value: 85.0
   source: Table 1
   checked: false
-notes: 'Read arXiv v4. Models: Oryx 7B, Oryx 34B, Oryx-1.5 7B and Oryx-1.5 32B. Table 1 prints Video-MME as one column with two values per model separated by a slash and no label. The text names the second value as with subtitles (''with subtitles, the Oryx-1.5 models achieve mean accuracies of 64.2 and 74.9''), so the first value is probably without subtitles, but the paper does not say so; it is recorded as subtitles not stated. Table 2 gives the Video-MME long-video subset (without and with subtitles), Tables 5, 7, 8 and 9 give ablations; none of these is recorded. The training details state that videos are sampled at 1 frame per second with at most 64 frames; the paper does not say whether the same setting is used at evaluation. MMBench: Table 3 gives one MMBench value per model; language version and split are not stated. The text calls 86.3 a mean accuracy on MMBench. MMBench-Video (a video benchmark) is also reported and is not recorded; Table 5 and Figure 3 ablations on MMBench are not recorded. MVBench: Table 1 gives the MVBench accuracy of Oryx 7B and 34B and Oryx-1.5 7B and 32B. The paper does not state the number of frames used for the evaluation (the 64 frame cap and 1 fps of the appendix are given for training). Rows of other models are not recorded. The paper calls the models Oryx and Oryx-1.5 in the table. MLVU: Reports MLVU for four Oryx models in Table 2 (column MLVU, not named M-Avg; the text calls it mean accuracy). The MLVU values of the ablation tables of the appendix are not recorded. The video training setup is 1 frame per second with at most 64 frames; the evaluation setup is not stated. LongVideoBench: Table 2 prints one LongVideoBench value per Oryx model under the header "LongVideoBench"; the split is not named. The text says training samples video at 1 frame per second with at most 64 frames; the evaluation setup is not stated. Rows of other models are not recorded. OCRBench: Reports OCRBench in points of 1000 for four Oryx models in Table 3. Not recorded: the other models in Table 3, and the OCRBench values of the ablation Table 5 (visual encoder and compression module) and of the resolution study in Figure 3. DocVQA: Table 3 gives one DocVQA number for each of the four Oryx models, without split or metric. The DocVQA values of the ablation Table 5 (visual encoder) and of the resolution study of Figure 3 are not recorded. TextVQA: Table 3 reports TextVQA for Oryx 7B and 34B and Oryx-1.5 7B and 32B without naming the split or the metric. The rows of other models are not recorded. AI2D: Table 3 gives one accuracy for each of the four Oryx models, without naming the split. The rows of other models are not recorded. PerceptionTest: Table 1 gives one PerceptionTest value (column PercepTest) for each of the four Oryx models, without naming the split; the stage 2 training data includes PerceptionTest. NExT-QA: Table 1 reports NextQA multiple-choice accuracy for Oryx 7B and 34B and Oryx-1.5 7B and 32B, without naming the split; the paper states that NextQA was added to the training data, without naming which split of it.'
+- dataset: VCGBench
+  method: Oryx-7B
+  protocol_stated: Average. Column "VCG" of Table 1, the main score of the dataset, judged with GPT-3.5-0613.
+  protocol_id: null
+  metric: judge_score
+  value: 3.53
+  source: Table 1
+  checked: false
+  notes: The paper calls this the main score and does not say which aspects it averages.
+- dataset: VCGBench
+  method: Oryx-34B
+  protocol_stated: Average. Column "VCG" of Table 1, the main score of the dataset, judged with GPT-3.5-0613.
+  protocol_id: null
+  metric: judge_score
+  value: 3.51
+  source: Table 1
+  checked: false
+  notes: The paper calls this the main score and does not say which aspects it averages.
+- dataset: VCGBench
+  method: Oryx-1.5-7B
+  protocol_stated: Average. Column "VCG" of Table 1, the main score of the dataset, judged with GPT-3.5-0613.
+  protocol_id: null
+  metric: judge_score
+  value: 3.62
+  source: Table 1
+  checked: false
+  notes: The paper calls this the main score and does not say which aspects it averages.
+- dataset: VCGBench
+  method: Oryx-1.5-32B
+  protocol_stated: Average. Column "VCG" of Table 1, the main score of the dataset, judged with GPT-3.5-0613.
+  protocol_id: null
+  metric: judge_score
+  value: 3.66
+  source: Table 1
+  checked: false
+  notes: The paper calls this the main score and does not say which aspects it averages.
+notes: 'Read arXiv v4. Models: Oryx 7B, Oryx 34B, Oryx-1.5 7B and Oryx-1.5 32B. Table 1 prints Video-MME as one column with two values per model separated by a slash and no label. The text names the second value as with subtitles (''with subtitles, the Oryx-1.5 models achieve mean accuracies of 64.2 and 74.9''), so the first value is probably without subtitles, but the paper does not say so; it is recorded as subtitles not stated. Table 2 gives the Video-MME long-video subset (without and with subtitles), Tables 5, 7, 8 and 9 give ablations; none of these is recorded. The training details state that videos are sampled at 1 frame per second with at most 64 frames; the paper does not say whether the same setting is used at evaluation. MMBench: Table 3 gives one MMBench value per model; language version and split are not stated. The text calls 86.3 a mean accuracy on MMBench. MMBench-Video (a video benchmark) is also reported and is not recorded; Table 5 and Figure 3 ablations on MMBench are not recorded. MVBench: Table 1 gives the MVBench accuracy of Oryx 7B and 34B and Oryx-1.5 7B and 32B. The paper does not state the number of frames used for the evaluation (the 64 frame cap and 1 fps of the appendix are given for training). Rows of other models are not recorded. The paper calls the models Oryx and Oryx-1.5 in the table. MLVU: Reports MLVU for four Oryx models in Table 2 (column MLVU, not named M-Avg; the text calls it mean accuracy). The MLVU values of the ablation tables of the appendix are not recorded. The video training setup is 1 frame per second with at most 64 frames; the evaluation setup is not stated. LongVideoBench: Table 2 prints one LongVideoBench value per Oryx model under the header "LongVideoBench"; the split is not named. The text says training samples video at 1 frame per second with at most 64 frames; the evaluation setup is not stated. Rows of other models are not recorded. OCRBench: Reports OCRBench in points of 1000 for four Oryx models in Table 3. Not recorded: the other models in Table 3, and the OCRBench values of the ablation Table 5 (visual encoder and compression module) and of the resolution study in Figure 3. DocVQA: Table 3 gives one DocVQA number for each of the four Oryx models, without split or metric. The DocVQA values of the ablation Table 5 (visual encoder) and of the resolution study of Figure 3 are not recorded. TextVQA: Table 3 reports TextVQA for Oryx 7B and 34B and Oryx-1.5 7B and 32B without naming the split or the metric. The rows of other models are not recorded. AI2D: Table 3 gives one accuracy for each of the four Oryx models, without naming the split. The rows of other models are not recorded. PerceptionTest: Table 1 gives one PerceptionTest value (column PercepTest) for each of the four Oryx models, without naming the split; the stage 2 training data includes PerceptionTest. NExT-QA: Table 1 reports NextQA multiple-choice accuracy for Oryx 7B and 34B and Oryx-1.5 7B and 32B, without naming the split; the paper states that NextQA was added to the training data, without naming which split of it. VCGBench: Table 1 gives one VCGBench value (column VCG, main score) for each of the four Oryx models; no per-aspect scores are printed and the aspects averaged are not named. The VDC column and the rows of other models are not recorded.'

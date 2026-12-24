@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models'
+  authors:
+  - Muhammad Maaz
+  - Hanoona Rasheed
+  - Salman Khan
+  - Fahad Shahbaz Khan
+  year: 2024
+  venue: ACL
+  doi: 10.18653/v1/2024.acl-long.679
+  arxiv: '2306.05424'
+method: Video-ChatGPT
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/mbzuai-oryx/Video-ChatGPT
+weights: null
+tysirai_model: null
+results:
+- dataset: VCGBench
+  method: Video-ChatGPT
+  protocol_stated: Correctness. Correctness of Information, GPT-3.5 evaluation pipeline on the test set curated from ActivityNet-200, 7B model
+  protocol_id: null
+  metric: judge_score
+  value: 2.4
+  source: Table 1
+  checked: false
+- dataset: VCGBench
+  method: Video-ChatGPT
+  protocol_stated: Detail. Detail Orientation, GPT-3.5 evaluation pipeline on the test set curated from ActivityNet-200, 7B model
+  protocol_id: null
+  metric: judge_score
+  value: 2.52
+  source: Table 1
+  checked: false
+- dataset: VCGBench
+  method: Video-ChatGPT
+  protocol_stated: Context. Contextual Understanding, GPT-3.5 evaluation pipeline on the test set curated from ActivityNet-200, 7B model
+  protocol_id: null
+  metric: judge_score
+  value: 2.62
+  source: Table 1
+  checked: false
+- dataset: VCGBench
+  method: Video-ChatGPT
+  protocol_stated: Temporal. Temporal Understanding, GPT-3.5 evaluation pipeline on the test set curated from ActivityNet-200, 7B model
+  protocol_id: null
+  metric: judge_score
+  value: 1.98
+  source: Table 1
+  checked: false
+- dataset: VCGBench
+  method: Video-ChatGPT
+  protocol_stated: Consistency. Consistency, GPT-3.5 evaluation pipeline on the test set curated from ActivityNet-200, 7B model
+  protocol_id: null
+  metric: judge_score
+  value: 2.37
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Model: Video-ChatGPT (7B). The paper introduces the benchmark; only the five scores of Video-ChatGPT in Table 1 are recorded, not the baselines. Not recorded: the data ablation of Table 3, which is the only place with a printed average (2.38 for the combined training data, whose five aspect values equal Table 1), and the evaluation of Table 4 with Vicuna-1.5 (13B) as judge (2.49, 2.52, 2.85, 2.38, 3.09 for Video-ChatGPT).'
