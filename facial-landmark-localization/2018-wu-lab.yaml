@@ -1,0 +1,130 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Look at Boundary: A Boundary-Aware Face Alignment Algorithm'
+  authors:
+  - Wenyan Wu
+  - Chen Qian
+  - Shuo Yang
+  - Quan Wang
+  - Yici Cai
+  - Qiang Zhou
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00227
+  arxiv: '1805.10483'
+method: LAB
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization. Column Common Subset.
+  protocol_id: null
+  metric: nme
+  value: 3.42
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization. Column Challenging Subset.
+  protocol_id: null
+  metric: nme
+  value: 6.98
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization. Column Fullset.
+  protocol_id: null
+  metric: nme
+  value: 4.12
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column Common Subset.
+  protocol_id: null
+  metric: nme
+  value: 2.98
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Challenging Subset.
+  protocol_id: null
+  metric: nme
+  value: 5.19
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column Fullset.
+  protocol_id: null
+  metric: nme
+  value: 3.49
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. Column AUC, printed as 0.5885.
+  protocol_id: null
+  metric: ced_auc
+  value: 58.85
+  source: Table 2
+  checked: false
+  notes: The threshold is the one stated for the evaluation metric in Section 4.
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. Column Failure Rate.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.83
+  source: Table 2
+  checked: false
+  notes: The threshold is the one stated for the evaluation metric in Section 4.
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Column Testset.
+  protocol_id: null
+  metric: nme
+  value: 5.27
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column Testset.
+  protocol_id: null
+  metric: failure_rate
+  value: 7.56
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column Testset, printed as 0.5323.
+  protocol_id: null
+  metric: ced_auc
+  value: 53.23
+  source: Table 3
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization. 29 points. Boundary heatmap estimator trained on 300W Fullset.
+  protocol_id: null
+  metric: nme
+  value: 3.92
+  source: Table 4
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. 29 points. Boundary heatmap estimator trained on 300W Fullset.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.39
+  source: Table 4
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Face size. Boundary heatmap estimator trained on 300W Fullset.
+  protocol_id: null
+  metric: nme
+  value: 1.25
+  source: Table 4
+  checked: false
+- dataset: AFLW
+  protocol_stated: Frontal. Box normalization. Face size. Boundary heatmap estimator trained on 300W Fullset.
+  protocol_id: null
+  metric: nme
+  value: 1.14
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. The paper also introduces the WFLW dataset. Also reported and not recorded: the six subsets of WFLW (Table 3), COFW-68 as a cross-dataset test (Figure 7), LAB+Oracle which uses ground truth boundaries, LAB without boundary and other ablations. Table 4 is titled cross-dataset evaluation because the boundary heatmap estimator is trained on 300W.'

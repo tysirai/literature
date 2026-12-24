@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RCFormer: Reliability-aware Context Transformer for Occlusion-Robust Facial Landmark Detection'
+  authors:
+  - Ashish Kumar
+  - Prashant Kumar
+  - Mallika Garg
+  year: 2026
+  venue: Proceedings of the British Machine Vision Conference 2026
+  doi: 10.5244/C.40.235
+  arxiv: '2611.01822'
+method: RCFormer
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/havelhakimi/RCFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. HRNet-based WFLW bounding boxes. Trained from scratch on the target dataset without external data or pretrained weights, four-stacked hourglass detector.
+  protocol_id: null
+  metric: nme
+  value: 3.73
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column FR. HRNet-based WFLW bounding boxes. Trained from scratch on the target dataset without external data or pretrained weights, four-stacked hourglass detector.
+  protocol_id: null
+  metric: failure_rate
+  value: 1.65
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column AUC, printed as 0.624. HRNet-based WFLW bounding boxes. Trained from scratch on the target dataset without external data or pretrained weights, four-stacked hourglass detector.
+  protocol_id: null
+  metric: ced_auc
+  value: 62.4
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Column COFW NME. Trained from scratch on the target dataset without external data or pretrained weights, four-stacked hourglass detector.
+  protocol_id: null
+  metric: nme
+  value: 4.29
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column Full. Trained from scratch on the target dataset without external data or pretrained weights, four-stacked hourglass detector.
+  protocol_id: null
+  metric: nme
+  value: 2.81
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column Comm. Trained from scratch on the target dataset without external data or pretrained weights, four-stacked hourglass detector.
+  protocol_id: null
+  metric: nme
+  value: 2.4
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Chal. Trained from scratch on the target dataset without external data or pretrained weights, four-stacked hourglass detector.
+  protocol_id: null
+  metric: nme
+  value: 4.32
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. The COFW split is given as 1,345 training and 507 test images. Table 1 separates methods by the WFLW bounding boxes they use; RCFormer is in the HRNet-based group. Random synthetic occlusion is used as augmentation. Also reported and not recorded: the six WFLW subsets (Table 2), heatmap L2 loss (Table 3) and ablations (Table 4).'

@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fiducial Focus Augmentation for Facial Landmark Detection
+  authors:
+  - Purbayan Kar
+  - Vishal Chudasama
+  - Naoyuki Onoe
+  - Pankaj Wasnik
+  - Vineeth Balasubramanian
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2402.15044'
+method: FiFA
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COFW
+  protocol_stated: Test set. Normalization not stated. Column NMEic. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: nme
+  value: 2.96
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Normalization not stated. Threshold 10%. Column FR10ic. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.0
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Normalization not stated. Column NMEic Full. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: nme
+  value: 2.89
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Normalization not stated. Column NMEic Common. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: nme
+  value: 2.51
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Normalization not stated. Column NMEic Challenge. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: nme
+  value: 4.47
+  source: Table 1
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Diagonal normalization. Column NMEdiag Full. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: nme
+  value: 0.92
+  source: Table 1
+  checked: false
+- dataset: AFLW
+  protocol_stated: Frontal. Diagonal normalization. Column NMEdiag Frontal. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: nme
+  value: 0.8
+  source: Table 1
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Column NMEbox Full. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: nme
+  value: 1.31
+  source: Table 1
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Threshold 7%. Column AUCbox, written AUC7box in the text. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: ced_auc
+  value: 81.8
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Normalization not stated. Column NMEic Fullset. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: nme
+  value: 3.89
+  source: Table 2
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Normalization not stated. Threshold 10%. Row FR10ic, column Fullset. Pre-trained ViT-B/16 backbone.
+  protocol_id: null
+  metric: failure_rate
+  value: 1.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper writes the normalization of 300W, COFW and WFLW as NMEic and refers to a supplementary material for the definition, which the copy read does not contain. Also reported and not recorded: the six WFLW subsets, ablations on COFW and FiFA added to other methods on COFW (Table 7).'

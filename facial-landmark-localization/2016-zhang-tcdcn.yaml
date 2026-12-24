@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Deep Representation for Face Alignment with Auxiliary Attributes
+  authors:
+  - Zhanpeng Zhang
+  - Ping Luo
+  - Chen Change Loy
+  - Xiaoou Tang
+  year: 2016
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2015.2469286
+  arxiv: '1408.3967'
+method: TCDCN
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. 68 points. Network pre-trained on five landmarks and auxiliary attributes, then fine-tuned on the dense landmarks. Training set of 3,148 faces. Input 60x60 gray-scale.
+  protocol_id: null
+  metric: nme
+  value: 5.54
+  source: Table 5
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. 68 points. Network pre-trained on five landmarks and auxiliary attributes, then fine-tuned on the dense landmarks. Training set of 3,148 faces. Input 60x60 gray-scale.
+  protocol_id: null
+  metric: nme
+  value: 4.8
+  source: Table 5
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. 68 points. Network pre-trained on five landmarks and auxiliary attributes, then fine-tuned on the dense landmarks. Training set of 3,148 faces. Input 60x60 gray-scale.
+  protocol_id: null
+  metric: nme
+  value: 8.6
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v4. The evaluation section states that the mean error is normalized by the inter-ocular distance in all cases. Several rows of other methods in Table 5 equal values that 3DDFA (Zhu et al., 2016) reports with inter-pupil normalization. Also reported and not recorded: MAFL and AFLW with 5 points, Helen with 194 and 68 points (Table 4), and the mean error on COFW with 29 points, which is printed only on the bars of a chart (Fig. 14). The paper says data and code are available at http://mmlab.ie.cuhk.edu.hk/projects/TCDCN.html.'

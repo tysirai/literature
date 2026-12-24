@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ORFormer: Occlusion-Robust Transformer for Accurate Facial Landmark Detection'
+  authors:
+  - Jui-Che Chiang
+  - Hou-Ning Hu
+  - Bo-Syuan Hou
+  - Chia-Yu Tseng
+  - Yu-Lun Liu
+  - Min-Hung Chen
+  - Yen-Yu Lin
+  year: 2025
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv61041.2025.00086
+  arxiv: '2412.13174'
+method: ORFormer
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Column NME. Trained from scratch only on the target dataset without external data or pre-trained weights. Four-stacked hourglass with ORFormer heatmaps, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 3.86
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column FR. Trained from scratch only on the target dataset without external data or pre-trained weights. Four-stacked hourglass with ORFormer heatmaps, input 256x256.
+  protocol_id: null
+  metric: failure_rate
+  value: 1.76
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column AUC, printed as 0.622. Trained from scratch only on the target dataset without external data or pre-trained weights. Four-stacked hourglass with ORFormer heatmaps, input 256x256.
+  protocol_id: null
+  metric: ced_auc
+  value: 62.2
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Column NME. Trained from scratch only on the target dataset without external data or pre-trained weights. Four-stacked hourglass with ORFormer heatmaps, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 4.46
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column Full. Trained from scratch only on the target dataset without external data or pre-trained weights. Four-stacked hourglass with ORFormer heatmaps, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 2.9
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column Comm. Trained from scratch only on the target dataset without external data or pre-trained weights. Four-stacked hourglass with ORFormer heatmaps, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 2.53
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Chal. Trained from scratch only on the target dataset without external data or pre-trained weights. Four-stacked hourglass with ORFormer heatmaps, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 4.43
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Also reports NME on the six subsets of WFLW and ablation studies on WFLW, which are not recorded. Table 5 of the supplement repeats Table 1. The paper prints a link to a project page only.

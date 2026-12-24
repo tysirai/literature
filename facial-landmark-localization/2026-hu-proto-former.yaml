@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Proto-Former: Unified Facial Landmark Detection by Prototype Transformer'
+  authors:
+  - Shengkai Hu
+  - Haozhe Qi
+  - Jun Wan
+  - Jiaxing Huang
+  - Lefei Zhang
+  - Hang Sun
+  - Dacheng Tao
+  year: 2026
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2026.3668577
+  arxiv: '2510.15338'
+method: Proto-Former
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/Husk021118/Proto-Former
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Unified model trained jointly on 300W, AFLW, WFLW and COFW, ResNet backbone, input 512x512.
+  protocol_id: null
+  metric: nme
+  value: 2.95
+  source: Table I
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Unified model trained jointly on 300W, AFLW, WFLW and COFW, ResNet backbone, input 512x512.
+  protocol_id: null
+  metric: nme
+  value: 2.61
+  source: Table I
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Unified model trained jointly on 300W, AFLW, WFLW and COFW, ResNet backbone, input 512x512.
+  protocol_id: null
+  metric: nme
+  value: 4.39
+  source: Table I
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Column NMEip. Unified model trained jointly on 300W, AFLW, WFLW and COFW, ResNet backbone, input 512x512.
+  protocol_id: null
+  metric: nme
+  value: 4.67
+  source: Table II
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold not stated. Column FR (Failure Rate). Unified model trained jointly on 300W, AFLW, WFLW and COFW, ResNet backbone, input 512x512.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.2
+  source: Table II
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Unified model trained jointly on 300W, AFLW, WFLW and COFW, ResNet backbone, input 512x512.
+  protocol_id: null
+  metric: nme
+  value: 4.23
+  source: Table III
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Bounding box size. Unified model trained jointly on 300W, AFLW, WFLW and COFW, ResNet backbone, input 512x512.
+  protocol_id: null
+  metric: nme
+  value: 1.47
+  source: Table IV
+  checked: false
+notes: 'Read arXiv v1. The running text of section IV-C gives a COFW NME of 4.66, Table II gives 4.67. The COFW failure rate cites LAB for its definition and no threshold is stated. Table IV names its column Testset; the text of section IV-D says the 1.47 is on the AFLW-Full test set. Also reported and not recorded: the six WFLW subsets (Table III) and ablations on the 300W challenging subset (Tables V to VII and IX).'

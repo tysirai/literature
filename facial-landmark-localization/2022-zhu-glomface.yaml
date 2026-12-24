@@ -1,0 +1,110 @@
+schema: literature/1
+paper:
+  type: method
+  title: Occlusion-robust Face Alignment using A Viewpoint-invariant Hierarchical Network Architecture
+  authors:
+  - Congcong Zhu
+  - Xintong Wan
+  - Shaorong Xie
+  - Xiaoqiang Li
+  - Yinzheng Gu
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01083
+  arxiv: null
+method: GlomFace
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/zhuccly/GlomFace-Face-Alignment
+weights: https://github.com/zhuccly/GlomFace-Face-Alignment
+tysirai_model: null
+results:
+- dataset: 300W
+  method: GlomFace
+  protocol_stated: Full set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.2
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: GlomFace
+  protocol_stated: Common subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 2.79
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: GlomFace
+  protocol_stated: Challenging subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.87
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: GlomFace*
+  protocol_stated: Full set. Inter-ocular normalization. Row GlomFce* (Ours), CoordConv layer and Wing loss.
+  protocol_id: null
+  metric: nme
+  value: 3.13
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: GlomFace*
+  protocol_stated: Common subset. Inter-ocular normalization. Row GlomFce* (Ours), CoordConv layer and Wing loss.
+  protocol_id: null
+  metric: nme
+  value: 2.72
+  source: Table 1
+  checked: false
+- dataset: 300W
+  method: GlomFace*
+  protocol_stated: Challenging subset. Inter-ocular normalization. Row GlomFce* (Ours), CoordConv layer and Wing loss.
+  protocol_id: null
+  metric: nme
+  value: 4.79
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  method: GlomFace
+  protocol_stated: Full test set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.81
+  source: Table 2
+  checked: false
+- dataset: WFLW
+  method: GlomFace
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column FR.
+  protocol_id: null
+  metric: failure_rate
+  value: 3.77
+  source: Table 2
+  checked: false
+- dataset: COFW
+  method: GlomFace
+  protocol_stated: Test set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.37
+  source: Table 3
+  checked: false
+- dataset: COFW
+  method: GlomFace
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 8%. Column FR8%.
+  protocol_id: null
+  metric: failure_rate
+  value: 4.53
+  source: Table 3
+  checked: false
+- dataset: COFW
+  method: GlomFace
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%. Column FR10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 1.56
+  source: Table 3
+  checked: false
+notes: 'Read the open-access copy of the publisher. GlomFace* is the variant of GlomFace that uses the CoordConv layer and the Wing loss; Table 1 prints its row as GlomFce* and Tables 3 and 4 print GlomFac. Tables 2 and 3 report one GlomFace model without the asterisk. The paper says that models are available at the linked repository. Not recorded: WFLW pose and occlusion subsets, COFW68 (cross-data, Table 4), Masked 300W (cross-data, Table 5) and the CED curves.'

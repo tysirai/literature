@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: Disentangling 3D Pose in a Dendritic CNN for Unconstrained 2D Face Alignment
+  authors:
+  - Amit Kumar
+  - Rama Chellappa
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00052
+  arxiv: '1802.06713'
+method: PCD-CNN
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  method: PCD-CNN
+  protocol_stated: Common subset. Inter-ocular normalization. Column Common. Without test set augmentation. Pose network and convolution branch from training on AFLW.
+  protocol_id: null
+  metric: nme
+  value: 3.67
+  source: Table 4(a)
+  checked: false
+- dataset: 300W
+  method: PCD-CNN
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Challenge. Without test set augmentation. Pose network and convolution branch from training on AFLW.
+  protocol_id: null
+  metric: nme
+  value: 7.62
+  source: Table 4(a)
+  checked: false
+- dataset: 300W
+  method: PCD-CNN
+  protocol_stated: Full set. Inter-ocular normalization. Column Full. Without test set augmentation. Pose network and convolution branch from training on AFLW.
+  protocol_id: null
+  metric: nme
+  value: 4.44
+  source: Table 4(a)
+  checked: false
+- dataset: COFW
+  method: PCD-CNN Pre Test Aug
+  protocol_stated: Test set. Inter-ocular normalization. Row PCD-CNN Pre Test Aug. Pose network and convolution branch from training on AFLW.
+  protocol_id: null
+  metric: nme
+  value: 6.02
+  source: Table 4(b)
+  checked: false
+- dataset: COFW
+  method: PCD-CNN Pre Test Aug
+  protocol_stated: Test set. Inter-ocular normalization. Threshold not stated. Row PCD-CNN Pre Test Aug. Pose network and convolution branch from training on AFLW.
+  protocol_id: null
+  metric: failure_rate
+  value: 4.53
+  source: Table 4(b)
+  checked: false
+- dataset: COFW
+  method: PCD-CNN Post Test Aug
+  protocol_stated: Test set. Inter-ocular normalization. Row PCD-CNN Post Test Aug. Pose network and convolution branch from training on AFLW.
+  protocol_id: null
+  metric: nme
+  value: 5.77
+  source: Table 4(b)
+  checked: false
+- dataset: COFW
+  method: PCD-CNN Post Test Aug
+  protocol_stated: Test set. Inter-ocular normalization. Threshold not stated. Row PCD-CNN Post Test Aug. Pose network and convolution branch from training on AFLW.
+  protocol_id: null
+  metric: failure_rate
+  value: 3.73
+  source: Table 4(b)
+  checked: false
+notes: 'Read arXiv v3. The text says that test set augmentation lowers the 300W challenging error from 7.62 to 7.17; this value is only in the text and is not recorded. The caption of Figure 7 in the supplement describes the COFW errors as taken over visible landmarks, while the evaluation metric paragraph says all annotated landmarks. Also reported and not recorded: AFLW with the PIFA protocol and AFW (Tables 1 to 3), pose estimation, occlusion detection, CED curves on LFPW and Helen.'

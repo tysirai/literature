@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: Generalizable Face Landmarking Guided by Conditional Face Warping
+  authors:
+  - Jiayi Liang
+  - Haotian Liu
+  - Hongteng Xu
+  - Dixin Luo
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00235
+  arxiv: '2404.12322'
+method: conditional face warping
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Normalization not stated. Column Common. Labeled 300W with unlabeled CariFace faces, setting DA (300W to CariFace) and GZSL (Unseen ArtiFace). SLPT backbone.
+  protocol_id: null
+  metric: nme
+  value: 2.79
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Normalization not stated. Column Common. Labeled 300W with unlabeled ArtiFace faces, setting DA (300W to ArtiFace) and GZSL (Unseen CariFace). SLPT backbone.
+  protocol_id: null
+  metric: nme
+  value: 2.9
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Normalization not stated. Column Challenge. Labeled 300W with unlabeled CariFace faces, setting DA (300W to CariFace) and GZSL (Unseen ArtiFace). SLPT backbone.
+  protocol_id: null
+  metric: nme
+  value: 4.91
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Normalization not stated. Column Challenge. Labeled 300W with unlabeled ArtiFace faces, setting DA (300W to ArtiFace) and GZSL (Unseen CariFace). SLPT backbone.
+  protocol_id: null
+  metric: nme
+  value: 5.14
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Normalization not stated. Column Full. Labeled 300W with unlabeled CariFace faces, setting DA (300W to CariFace) and GZSL (Unseen ArtiFace). SLPT backbone.
+  protocol_id: null
+  metric: nme
+  value: 3.2
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Normalization not stated. Column Full. Labeled 300W with unlabeled ArtiFace faces, setting DA (300W to ArtiFace) and GZSL (Unseen CariFace). SLPT backbone.
+  protocol_id: null
+  metric: nme
+  value: 3.34
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The two 300W values per subset come from two training settings, each with labeled 300W faces and unlabeled stylized faces of one dataset. The paper names no normalizing distance. Also reported and not recorded: CariFace and ArtiFace results, the fully supervised Oracle setting that also uses labeled stylized faces, the SBR and HRNet backbones (Table 3), a STAR backbone on the stylized datasets (Table 4) and ablations. The paper gives a project page for the code (https://plustwo0.github.io/project-face-landmarker).'

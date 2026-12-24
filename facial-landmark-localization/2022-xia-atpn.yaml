@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: An efficient multitask neural network for face alignment, head pose estimation and face tracking
+  authors:
+  - Jiahao Xia
+  - Haimin Zhang
+  - Shiping Wen
+  - Shuo Yang
+  - Min Xu
+  year: 2022
+  venue: Expert Systems with Applications
+  doi: 10.1016/j.eswa.2022.117368
+  arxiv: '2103.07615'
+  coverage: partial
+method: ATPN
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Column Testset.
+  protocol_id: null
+  metric: nme
+  value: 5.13
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column Testset, FR0.1(%).
+  protocol_id: null
+  metric: failure_rate
+  value: 6.27
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column Testset, AUC0.1, printed as 0.557.
+  protocol_id: null
+  metric: ced_auc
+  value: 55.7
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. Only the face alignment part is on the topic; the paper also covers head pose estimation and face tracking. Not recorded: WFLW subsets, 300VW (Table 3), head pose estimation on 300W-LP (Tables 6 and 8), face tracking on WIDER Face and ablations (Table 7, whose full model repeats the NME and failure rate of Table 1).'

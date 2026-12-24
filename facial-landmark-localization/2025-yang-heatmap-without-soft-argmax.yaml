@@ -1,0 +1,117 @@
+schema: literature/1
+paper:
+  type: method
+  title: Heatmap Regression without Soft-Argmax for Facial Landmark Detection
+  authors:
+  - Chiao-An Yang
+  - Raymond A. Yeh
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.02668
+  arxiv: '2508.14929'
+method: Structured prediction heatmap regression with image-aware label smoothing
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/ca-joe-yang/regression-without-softarg
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Column NME. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 3.99
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column FR. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: failure_rate
+  value: 1.84
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column AUC, printed as 0.606. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: ced_auc
+  value: 60.6
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Column NME. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 4.58
+  source: Table 3
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%. Column FR. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.79
+  source: Table 3
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%. Column AUC, printed as 0.544. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: ced_auc
+  value: 54.4
+  source: Table 3
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization. Column NME. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 3.15
+  source: Table A4
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. Column FR. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.0
+  source: Table A4
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column Full. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 2.87
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column Comm. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 2.53
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Chal. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 4.27
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization. Column Full. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 4.03
+  source: Table A5
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization. Column Comm. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 3.51
+  source: Table A5
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization. Column Chal. Four-stacked hourglass as in STAR, input 256x256.
+  protocol_id: null
+  metric: nme
+  value: 6.09
+  source: Table A5
+  checked: false
+notes: Read arXiv v1. The method has no name in the paper (rows Ours). Also reports NME, FR and AUC on the six subsets of WFLW and ablation studies, which are not recorded. The dataset description swaps the point counts of COFW and 300W (68 for COFW, 29 for 300W). The text gives the gain over STAR on WFLW as 0.02 in NME and 0.32 in FR, while Table 1 lists 4.02 and 2.32 for STAR and 3.99 and 1.84 for the proposed method. The running text of the appendix introduces Table A5 as a comparison on COFW although the table reports 300W.

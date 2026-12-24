@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Robust Facial Landmark Detection via Aggregation on Geometrically Manipulated Faces
+  authors:
+  - Seyed Mehdi Iranmanesh
+  - Ali Dabouei
+  - Sobhan Soleymani
+  - Hadi Kazemi
+  - Nasser M. Nasrabadi
+  year: 2020
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv45572.2020.9093508
+  arxiv: '2001.03113'
+method: GEAN
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column GEAN. Four-stack hourglass, five branches.
+  protocol_id: null
+  metric: nme
+  value: 3.05
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column GEAN. Four-stack hourglass, five branches.
+  protocol_id: null
+  metric: nme
+  value: 2.68
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column GEAN. Four-stack hourglass, five branches.
+  protocol_id: null
+  metric: nme
+  value: 4.71
+  source: Table 2
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Row AFLW-Full. Column GEAN_Gadv. The paper says normalized by the face size; 19 landmarks (ears left out).
+  protocol_id: null
+  metric: nme
+  value: 1.59
+  source: Table 1
+  checked: false
+- dataset: AFLW
+  protocol_stated: Frontal. Box normalization. Row AFLW-Front. Column GEAN_Gadv. The paper says normalized by the face size; 19 landmarks (ears left out).
+  protocol_id: null
+  metric: nme
+  value: 1.34
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. The final method is the variant with manipulation of semantic landmark groups by adversarial attacks (GEAN_Gadv), printed as GEAN in Table 2; the variants GEAN_adv and GEAN_GK are not recorded. A face recognizer trained on VGGFace2 is used to generate the manipulated faces. Not recorded: the cross-dataset test on COFW with 68 landmarks (model trained on 300W), and the ablation on the number of branches (Table 3).'

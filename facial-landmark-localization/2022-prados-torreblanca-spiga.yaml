@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: Shape Preserving Facial Landmarks with Graph Attention Networks
+  authors:
+  - Andrés Prados-Torreblanca
+  - José M. Buenaposada
+  - Luis Baumela
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.07233'
+method: SPIGA
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/andresprados/SPIGA
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Bounding boxes from GT landmarks (HRnet annotations).
+  protocol_id: null
+  metric: nme
+  value: 4.06
+  source: Table 2
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column FR10. Bounding boxes from GT landmarks (HRnet annotations).
+  protocol_id: null
+  metric: failure_rate
+  value: 2.08
+  source: Table 2
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column AUC10. Bounding boxes from GT landmarks (HRnet annotations).
+  protocol_id: null
+  metric: ced_auc
+  value: 60.56
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 2.59
+  source: Supplementary Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.66
+  source: Supplementary Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 2.99
+  source: Supplementary Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.59
+  source: Supplementary Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 6.73
+  source: Supplementary Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.2
+  source: Supplementary Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Trained on the 300W public dataset (3837 images). 300W private test set, column Full.
+  protocol_id: null
+  metric: nme
+  value: 3.43
+  source: Supplementary Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 8%. Column FR8. Trained on the 300W public dataset (3837 images). 300W private test set, column Full.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.67
+  source: Supplementary Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 8%. Column AUC8. Trained on the 300W public dataset (3837 images). 300W private test set, column Full.
+  protocol_id: null
+  metric: ced_auc
+  value: 57.27
+  source: Supplementary Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Box normalization. NMEbox, geometric mean of the box width and height. SPIGA(4). Trained on the 300W public split, column 300W priv.
+  protocol_id: null
+  metric: nme
+  value: 2.03
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Box normalization. Threshold 7%. Column AUCbox 7, SPIGA(4). Trained on the 300W public split, column 300W priv.
+  protocol_id: null
+  metric: ced_auc
+  value: 71.0
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. The supplementary material restarts the table numbers. Not recorded: the six WFLW subsets, COFW-68 (cross-dataset), MERL-RAV, the indoor and outdoor parts of the 300W private test set, head pose errors and the ablations (Tables 5 and 6).'

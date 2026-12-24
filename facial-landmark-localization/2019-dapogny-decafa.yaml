@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeCaFA: Deep Convolutional Cascade for Face Alignment in the Wild'
+  authors:
+  - Arnaud Dapogny
+  - Matthieu Cord
+  - Kevin Bailly
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00699
+  arxiv: '1904.02549'
+method: DeCaFA
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Column all. Trained on the train partitions of 300W, WFLW and CelebA.
+  protocol_id: null
+  metric: nme
+  value: 4.62
+  source: Table 2
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column all, AUC@0.1. Trained on the train partitions of 300W, WFLW and CelebA. printed as 0.563
+  protocol_id: null
+  metric: ced_auc
+  value: 56.3
+  source: Table 2
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column all, FR@0.1(%). Trained on the train partitions of 300W, WFLW and CelebA.
+  protocol_id: null
+  metric: failure_rate
+  value: 4.84
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column Common. Trained on the train partitions of 300W, WFLW and CelebA.
+  protocol_id: null
+  metric: nme
+  value: 2.93
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Chall.. Trained on the train partitions of 300W, WFLW and CelebA.
+  protocol_id: null
+  metric: nme
+  value: 5.26
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column full. Trained on the train partitions of 300W, WFLW and CelebA.
+  protocol_id: null
+  metric: nme
+  value: 3.39
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: the six WFLW subsets, CelebA (5 landmarks, Table 5), ablations (Table 1) and training on a fraction of 300W and WFLW (Figure 6). Table 4 gives AUC 0.661 and failure rate 0.15 at a maximum error of 0.1 on 300W for DeCaFA but does not name the test images, so these two values are not recorded. The text also gives a mean error of 3.69% on 300W with training on 300W only and 5.01 on WFLW with training on WFLW only; these numbers are not in a table.'

@@ -42,6 +42,9 @@ A paper that proposes a method and also compares it with values cited from other
       | `eer` | in `face-anti-spoofing`: the equal error rate, the error at the threshold where the false acceptance rate equals the false rejection rate | percent |
       | `auroc` | in `face-anti-spoofing`: the area under the ROC curve of the live or attack decision, which papers write AUC | percent |
       | `ap`, `ap@easy`, `ap@medium`, `ap@hard` | in `face-detection`: the average precision of the detected boxes, a box matching a face at an intersection over union of at least 0.5; on WIDER FACE it is given for the Easy, Medium and Hard subsets (`ap@easy`, `ap@medium`, `ap@hard`), on AFW and PASCAL Face for the whole set (`ap`) | percent |
+      | `nme` | in `facial-landmark-localization`: the normalized mean error, the mean distance between the predicted and the reference points divided by a reference length (the distance between the outer eye corners, the distance between the pupils, the size of the face box or its diagonal); `protocol_stated` names the reference length; lower is better | percent |
+      | `failure_rate` | in `facial-landmark-localization`: the share of test images whose normalized error is above a threshold (often 10%, or 8% on 300W), named in `protocol_stated`; lower is better | percent |
+      | `ced_auc` | in `facial-landmark-localization`: the area under the cumulative error distribution curve up to a threshold of the normalized error, named in `protocol_stated`, which papers write AUC | percent |
       | `accuracy_one_off` | in `facial-age-estimation`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 

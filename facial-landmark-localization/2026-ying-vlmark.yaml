@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VLMark: Vision-Language Guided Geometry Grounding for Cross-Domain Facial Landmark Detection'
+  authors:
+  - Zhoujun Ying
+  - Qing Chang
+  - Linzhou Li
+  - Jiahao Geng
+  - Qiming Hou
+  - Yao-Xiang Ding
+  - Zhong Ren
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.26847'
+method: VLMark
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/Tony-yzj/VLMark
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. VLM guidance from Qwen3-VL-4B-Instruct landmark predictors fine-tuned with LoRA on source-domain faces, with a frozen STAR expert (released weights).
+  protocol_id: null
+  metric: nme
+  value: 2.82
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. VLM guidance from Qwen3-VL-4B-Instruct landmark predictors fine-tuned with LoRA on source-domain faces, with a frozen STAR expert (released weights).
+  protocol_id: null
+  metric: nme
+  value: 2.48
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. VLM guidance from Qwen3-VL-4B-Instruct landmark predictors fine-tuned with LoRA on source-domain faces, with a frozen STAR expert (released weights).
+  protocol_id: null
+  metric: nme
+  value: 4.23
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization. Column COFW (Inter-Ocular) NME. VLM guidance from Qwen3-VL-4B-Instruct landmark predictors fine-tuned with LoRA on source-domain faces, with a frozen STAR expert (released weights).
+  protocol_id: null
+  metric: nme
+  value: 3.16
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. Column COFW (Inter-Ocular) FR10%. VLM guidance from Qwen3-VL-4B-Instruct landmark predictors fine-tuned with LoRA on source-domain faces, with a frozen STAR expert (released weights).
+  protocol_id: null
+  metric: failure_rate
+  value: 0.0
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Column COFW (Inter-Pupil) NME. VLM guidance from Qwen3-VL-4B-Instruct landmark predictors fine-tuned with LoRA on source-domain faces, with a frozen STAR expert (released weights).
+  protocol_id: null
+  metric: nme
+  value: 4.55
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%. Column COFW (Inter-Pupil) FR10%. VLM guidance from Qwen3-VL-4B-Instruct landmark predictors fine-tuned with LoRA on source-domain faces, with a frozen STAR expert (released weights).
+  protocol_id: null
+  metric: failure_rate
+  value: 0.79
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The COFW split is given as 1,345 training and 507 test images. A facial-state predictor is also fine-tuned on 200 images of the 300W training split with teacher-generated and manually curated annotations. Also reported and not recorded: cross-domain tests on ArtFace, CariFace and FSW with 300W supervision (Tables 2 and 3) and ablations (Table 4). AUC at 10% is defined as a measure but no value of it is given in the tables.'

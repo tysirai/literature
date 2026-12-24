@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face alignment using cascade Gaussian process regression trees
+  authors:
+  - Donghoon Lee
+  - Hyunsin Park
+  - Chang D. Yoo
+  year: 2015
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2015.7299048
+  arxiv: null
+method: cGPRT
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  method: cGPRT
+  protocol_stated: Full set. Inter-pupil normalization. 68 points. Called inter-ocular distance in the paper and defined there as the distance between the two pupils. Average over 10 trials, standard deviation 0.06.
+  protocol_id: null
+  metric: nme
+  value: 5.71
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: cGPRTfast
+  protocol_stated: Full set. Inter-pupil normalization. 68 points. Called inter-ocular distance in the paper and defined there as the distance between the two pupils. Average over 10 trials, standard deviation 0.07. Faster configuration with fewer trees.
+  protocol_id: null
+  metric: nme
+  value: 6.32
+  source: Table 2
+  checked: false
+notes: 'Read the open-access copy of the publisher. Table 1 repeats the cGPRT value on 300-W. Also reported and not recorded: LFPW with 29 landmarks (with fewer images because of broken links), Helen with 194 landmarks, and comparisons of regularization methods and features shown as plots.'

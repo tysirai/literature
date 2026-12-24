@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Joint Multi-View Face Alignment in the Wild
+  authors:
+  - Jiankang Deng
+  - George Trigeorgis
+  - Yuxiang Zhou
+  - Stefanos Zafeiriou
+  year: 2019
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2019.2899267
+  arxiv: '1708.06023'
+  coverage: partial
+method: Multi-view Hourglass Model
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. 300W (indoor and outdoor) testing dataset. Row Menpo-39-68-300W-U-68-Norm, trained on 300W-68 and Menpo-39-68. printed as 0.6071
+  protocol_id: null
+  metric: ced_auc
+  value: 60.71
+  source: Table II
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. 300W (indoor and outdoor) testing dataset. Row Menpo-39-68-300W-U-68-Norm, trained on 300W-68 and Menpo-39-68.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.33
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. The work covers face detection and landmark localisation; only the landmark part is recorded. The text names the final model Menpo-39-68-300W-68-U-68-Norm, printed in Table II as Menpo-39-68-300W-U-68-Norm; the other rows of Table II are variants. Also reported and not recorded: IBUG (Table I, ablation; the paper does not call it the challenging subset of 300W), COFW with a model that predicts 68 points (Figure 10 and a mean error in the text), the Menpo test set, 300VW (Table III) and face detection on FDDB and MALF.'

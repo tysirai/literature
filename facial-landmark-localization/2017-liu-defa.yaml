@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dense Face Alignment
+  authors:
+  - Yaojie Liu
+  - Amin Jourabloo
+  - William Ren
+  - Xiaoming Liu
+  year: 2017
+  venue: IEEE International Conference on Computer Vision Workshops (ICCVW)
+  doi: 10.1109/iccvw.2017.190
+  arxiv: '1709.01442'
+method: DeFA
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column Common set of Table 4, NME-nf. Trained on 300W-LP, Caltech10k and COFW, then fine-tuned on the 300W training set.
+  protocol_id: null
+  metric: nme
+  value: 5.37
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column Challenging set of Table 4, NME-nf. Trained on 300W-LP, Caltech10k and COFW, then fine-tuned on the 300W training set.
+  protocol_id: null
+  metric: nme
+  value: 9.38
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column Full set of Table 4, NME-nf. Trained on 300W-LP, Caltech10k and COFW, then fine-tuned on the 300W training set.
+  protocol_id: null
+  metric: nme
+  value: 6.1
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. DeFA fits a dense 3D face shape; contour landmarks are moved with landmark marching before the evaluation on 300W. Not recorded: AFLW-LFPA, AFLW2000-3D and IJB-A (Table 3) and the ablation studies (Table 5, Figure 5). The paper prints a project page, not a code link.'

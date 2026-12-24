@@ -1,0 +1,188 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Wing Loss for Robust Face Alignment via Heatmap Regression
+  authors:
+  - Xinyao Wang
+  - Liefeng Bo
+  - Li Fuxin
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00707
+  arxiv: '1904.07399'
+method: AWing
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/protossw512/AdaptiveWingLoss
+weights: null
+tysirai_model: null
+results:
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.36
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 2.84
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. AUC10%, printed as 0.5719.
+  protocol_id: null
+  metric: ced_auc
+  value: 57.19
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: 'Full test set. Inter-ocular normalization. AWing(GTBbox): the ground truth landmarks are used to crop faces.'
+  protocol_id: null
+  metric: nme
+  value: 4.21
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: 'Full test set. Inter-ocular normalization. Threshold 10%. AWing(GTBbox): the ground truth landmarks are used to crop faces.'
+  protocol_id: null
+  metric: failure_rate
+  value: 2.04
+  source: Table 1
+  checked: false
+- dataset: WFLW
+  protocol_stated: 'Full test set. Inter-ocular normalization. Threshold 10%. AUC10%, printed as 0.5895. AWing(GTBbox): the ground truth landmarks are used to crop faces.'
+  protocol_id: null
+  metric: ced_auc
+  value: 58.95
+  source: Table 1
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.94
+  source: Table 2
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.99
+  source: Table 2
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 10%.
+  protocol_id: null
+  metric: ced_auc
+  value: 48.82
+  source: Table 2
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 8%.
+  protocol_id: null
+  metric: failure_rate
+  value: 5.52
+  source: Table 2
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 8%.
+  protocol_id: null
+  metric: ced_auc
+  value: 39.11
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.77
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 6.52
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.31
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 2.72
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.52
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 3.07
+  source: Table 3
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Ground truth landmarks are used to crop faces.
+  protocol_id: null
+  metric: nme
+  value: 3.56
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 8%. Ground truth landmarks are used to crop faces.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.83
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 8%. Ground truth landmarks are used to crop faces.
+  protocol_id: null
+  metric: ced_auc
+  value: 55.76
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. Ground truth landmarks are used to crop faces.
+  protocol_id: null
+  metric: failure_rate
+  value: 0.33
+  source: Table 4
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 10%. Ground truth landmarks are used to crop faces.
+  protocol_id: null
+  metric: ced_auc
+  value: 64.4
+  source: Table 4
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Normalization not stated. 19 landmarks. The paper adopts the protocol from CCL.
+  protocol_id: null
+  metric: nme
+  value: 1.53
+  source: Table 9
+  checked: false
+- dataset: AFLW
+  protocol_stated: Frontal. Normalization not stated. 19 landmarks. The paper adopts the protocol from CCL.
+  protocol_id: null
+  metric: nme
+  value: 1.38
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v3. Stacked hourglass network with four stacks, trained from scratch with the Adaptive Wing loss, a boundary channel and CoordConv. Table 1 also gives AWing(GTBbox), which crops the faces with the ground truth landmarks. The caption of Table 3 says 300W testset, while its columns are the common, challenging and full sets. Also reported and not recorded: the six subsets of WFLW, ablations, other numbers of hourglass stacks (Table 12) and human pose estimation on LSP.'

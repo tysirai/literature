@@ -1,0 +1,109 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AnchorFace: An Anchor-based Facial Landmark Detector Across Large Poses'
+  authors:
+  - Zixuan Xu
+  - Banghuai Li
+  - Ye Yuan
+  - Miao Geng
+  year: 2021
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v35i4.16418
+  arxiv: '2007.03221'
+method: AnchorFace
+taxonomy:
+  task: facial-landmark-localization
+code: https://github.com/nothingelse92/AnchorFace
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW
+  method: AnchorFace
+  protocol_stated: Full. Box normalization. Normalized by face size. ShuffleNet-V2 backbone.
+  protocol_id: null
+  metric: nme
+  value: 1.56
+  source: Table 2
+  checked: false
+- dataset: AFLW
+  method: AnchorFace
+  protocol_stated: Frontal. Box normalization. Normalized by face size. ShuffleNet-V2 backbone.
+  protocol_id: null
+  metric: nme
+  value: 1.38
+  source: Table 2
+  checked: false
+- dataset: 300W
+  method: AnchorFace
+  protocol_stated: Common subset. Inter-ocular normalization. ShuffleNet-V2 backbone.
+  protocol_id: null
+  metric: nme
+  value: 3.12
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: AnchorFace
+  protocol_stated: Challenging subset. Inter-ocular normalization. ShuffleNet-V2 backbone.
+  protocol_id: null
+  metric: nme
+  value: 6.19
+  source: Table 3
+  checked: false
+- dataset: 300W
+  method: AnchorFace
+  protocol_stated: Full set. Inter-ocular normalization. ShuffleNet-V2 backbone.
+  protocol_id: null
+  metric: nme
+  value: 3.72
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  method: AnchorFace
+  protocol_stated: Full test set. Inter-ocular normalization. ShuffleNet-V2 backbone.
+  protocol_id: null
+  metric: nme
+  value: 4.62
+  source: Table 4
+  checked: false
+- dataset: WFLW
+  method: AnchorFace
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. ShuffleNet-V2 backbone.
+  protocol_id: null
+  metric: failure_rate
+  value: 4.2
+  source: Table 4
+  checked: false
+- dataset: WFLW
+  method: AnchorFace
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. ShuffleNet-V2 backbone. Printed as 0.5516.
+  protocol_id: null
+  metric: ced_auc
+  value: 55.16
+  source: Table 4
+  checked: false
+- dataset: WFLW
+  method: AnchorFace*
+  protocol_stated: Full test set. Inter-ocular normalization. HRNet-18 backbone.
+  protocol_id: null
+  metric: nme
+  value: 4.32
+  source: Table 4
+  checked: false
+- dataset: WFLW
+  method: AnchorFace*
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. HRNet-18 backbone.
+  protocol_id: null
+  metric: failure_rate
+  value: 2.96
+  source: Table 4
+  checked: false
+- dataset: WFLW
+  method: AnchorFace*
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. HRNet-18 backbone. Printed as 0.5769.
+  protocol_id: null
+  metric: ced_auc
+  value: 57.69
+  source: Table 4
+  checked: false
+notes: Read arXiv v3. AnchorFace uses ShuffleNet-V2 and AnchorFace* uses HRNet-18. The code link is announced in the abstract as to be made available. Menpo results and the WFLW subsets are in supplementary material that is not part of the copy read. Ablations on AFLW by yaw angle and configuration (Tables 5 to 9) are not recorded.

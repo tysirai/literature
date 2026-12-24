@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: Wing Loss for Robust Facial Landmark Localisation with Convolutional Neural Networks
+  authors:
+  - Zhen-Hua Feng
+  - Josef Kittler
+  - Muhammad Awais
+  - Patrik Huber
+  - Xiao-Jun Wu
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00238
+  arxiv: '1711.06753'
+method: Wing loss
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW
+  method: CNN-6/7 + PDB (Wing)
+  protocol_stated: Full. Box normalization. Width or height of the face box. Two-stage CNN-6 and CNN-7. Printed in units of 10^-2.
+  protocol_id: null
+  metric: nme
+  value: 1.65
+  source: Table 5
+  checked: false
+- dataset: AFLW
+  method: ResNet-50 + PDB (Wing)
+  protocol_stated: Full. Box normalization. Width or height of the face box. ResNet-50 pre-trained on ImageNet, 224x224 input.
+  protocol_id: null
+  metric: nme
+  value: 1.47
+  source: Table 5
+  checked: false
+- dataset: 300W
+  method: CNN-6/7 + PDB (Wing)
+  protocol_stated: Common subset. Inter-pupil normalization. Column Com.. Two-stage CNN-6 and CNN-7.
+  protocol_id: null
+  metric: nme
+  value: 3.27
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: CNN-6/7 + PDB (Wing)
+  protocol_stated: Challenging subset. Inter-pupil normalization. Column Challenge. Two-stage CNN-6 and CNN-7.
+  protocol_id: null
+  metric: nme
+  value: 7.18
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: CNN-6/7 + PDB (Wing)
+  protocol_stated: Full set. Inter-pupil normalization. Column Full. Two-stage CNN-6 and CNN-7.
+  protocol_id: null
+  metric: nme
+  value: 4.04
+  source: Table 4
+  checked: false
+- dataset: 300W
+  method: ResNet-50 + PDB (Wing)
+  protocol_stated: Common subset. Inter-pupil normalization. Column Com.. ResNet-50 pre-trained on ImageNet, 224x224 input.
+  protocol_id: null
+  metric: nme
+  value: 3.01
+  source: Table 5
+  checked: false
+- dataset: 300W
+  method: ResNet-50 + PDB (Wing)
+  protocol_stated: Challenging subset. Inter-pupil normalization. Column Challenge. ResNet-50 pre-trained on ImageNet, 224x224 input.
+  protocol_id: null
+  metric: nme
+  value: 6.01
+  source: Table 5
+  checked: false
+- dataset: 300W
+  method: ResNet-50 + PDB (Wing)
+  protocol_stated: Full set. Inter-pupil normalization. Column Full. ResNet-50 pre-trained on ImageNet, 224x224 input.
+  protocol_id: null
+  metric: nme
+  value: 3.6
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v5. Two final networks trained with the Wing loss and pose-based data balancing are recorded: CNN-6/7 and ResNet-50. Also reported and not recorded: the L2, L1 and smooth L1 loss variants, CNN-6 alone and parameter studies (Tables 1 to 6), and cumulative error curves on AFLW (Figure 6).'

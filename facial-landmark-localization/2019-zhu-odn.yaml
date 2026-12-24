@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Robust Facial Landmark Detection via Occlusion-Adaptive Deep Networks
+  authors:
+  - Meilu Zhu
+  - Daming Shi
+  - Mingjie Zheng
+  - Muhammad Sadiq
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00360
+  arxiv: null
+method: ODN
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column NRMSE. Pre-trained on ImageNet.
+  protocol_id: null
+  metric: nme
+  value: 3.56
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column NRMSE. Pre-trained on ImageNet.
+  protocol_id: null
+  metric: nme
+  value: 4.17
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column NRMSE. Pre-trained on ImageNet.
+  protocol_id: null
+  metric: nme
+  value: 6.67
+  source: Table 2
+  checked: false
+- dataset: AFLW
+  protocol_stated: Full. Box normalization. Width of the bounding box, without the two ear landmarks. 4,386 testing samples. Column NRMSE. Pre-trained on ImageNet.
+  protocol_id: null
+  metric: nme
+  value: 1.63
+  source: Table 3
+  checked: false
+- dataset: AFLW
+  protocol_stated: Frontal. Box normalization. Width of the bounding box, without the two ear landmarks. 1,165 testing samples. Column NRMSE. Pre-trained on ImageNet.
+  protocol_id: null
+  metric: nme
+  value: 1.38
+  source: Table 3
+  checked: false
+notes: 'Read the open-access copy of the publisher. ODN is Occlusion-adaptive Deep Networks, built on ResNet-18. The paper gives 1,165 test images for AFLW-Frontal. Also reported and not recorded: COFW re-annotated with 68 points by models trained on 300W, CED curves and an ablation study on the challenging subset.'

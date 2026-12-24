@@ -1,0 +1,150 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face alignment using a 3D deeply-initialized ensemble of regression trees
+  authors:
+  - Roberto Valle
+  - José M. Buenaposada
+  - Antonio Valdés
+  - Luis Baumela
+  year: 2019
+  venue: Computer Vision and Image Understanding
+  doi: 10.1016/j.cviu.2019.102846
+  arxiv: '1902.01831'
+method: 3DDE
+taxonomy:
+  task: facial-landmark-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: 300W
+  protocol_stated: Common subset. Inter-pupil normalization. Column pupils, 300W public test set.
+  protocol_id: null
+  metric: nme
+  value: 3.73
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Common subset. Inter-ocular normalization. Column corners, 300W public test set.
+  protocol_id: null
+  metric: nme
+  value: 2.69
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-pupil normalization. Column pupils, 300W public test set.
+  protocol_id: null
+  metric: nme
+  value: 7.1
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Challenging subset. Inter-ocular normalization. Column corners, 300W public test set.
+  protocol_id: null
+  metric: nme
+  value: 4.92
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-pupil normalization. Column pupils, 300W public test set.
+  protocol_id: null
+  metric: nme
+  value: 4.39
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Full set. Inter-ocular normalization. Column corners, 300W public test set.
+  protocol_id: null
+  metric: nme
+  value: 3.13
+  source: Table 1
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. 300W private competition, column Full.
+  protocol_id: null
+  metric: nme
+  value: 3.73
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 8%. Column AUC8 under Full.
+  protocol_id: null
+  metric: ced_auc
+  value: 53.94
+  source: Table 2
+  checked: false
+- dataset: 300W
+  protocol_stated: Test set. Inter-ocular normalization. Threshold 8%. Column FR8 under Full.
+  protocol_id: null
+  metric: failure_rate
+  value: 2.33
+  source: Table 2
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization.
+  protocol_id: null
+  metric: nme
+  value: 5.11
+  source: Table 3
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 8%. Column AUC8.
+  protocol_id: null
+  metric: ced_auc
+  value: 38.18
+  source: Table 3
+  checked: false
+- dataset: COFW
+  protocol_stated: Test set. Inter-pupil normalization. Threshold 8%. Column FR8.
+  protocol_id: null
+  metric: failure_rate
+  value: 6.5
+  source: Table 3
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization.
+  protocol_id: null
+  metric: nme
+  value: 4.68
+  source: Table 5
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column AUC10.
+  protocol_id: null
+  metric: ced_auc
+  value: 55.44
+  source: Table 5
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Inter-ocular normalization. Threshold 10%. Column FR10.
+  protocol_id: null
+  metric: failure_rate
+  value: 5.04
+  source: Table 5
+  checked: false
+- dataset: WFLW
+  protocol_stated: Full test set. Box normalization. Height of the ground truth bounding box.
+  protocol_id: null
+  metric: nme
+  value: 2.01
+  source: Table 6
+  checked: false
+  notes: From the ablation table; the paper states that the row CNN+3D+DE+CF is the full 3DDE approach. Table 5 gives the same method with the eye corner normalization.
+- dataset: WFLW
+  protocol_stated: Full test set. Box normalization. Threshold 4%. Column AUC4, height of the ground truth bounding box.
+  protocol_id: null
+  metric: ced_auc
+  value: 51.67
+  source: Table 6
+  checked: false
+  notes: From the ablation table; the paper states that the row CNN+3D+DE+CF is the full 3DDE approach. Table 5 gives the same method with the eye corner normalization.
+- dataset: WFLW
+  protocol_stated: Full test set. Box normalization. Threshold 4%. Column FR4, height of the ground truth bounding box.
+  protocol_id: null
+  metric: failure_rate
+  value: 5.2
+  source: Table 6
+  checked: false
+  notes: From the ablation table; the paper states that the row CNN+3D+DE+CF is the full 3DDE approach. Table 5 gives the same method with the eye corner normalization.
+notes: 'Read arXiv v2. AFLW (Table 4, box height, 2.01 with 19 landmarks and 2.06 with 21) is not recorded: the paper removes faces with annotation errors and draws its own random split (19312 training and validation, 4828 test), and says the values of that table are not strictly comparable. Also not recorded: AUC and failure rate on the 300W full set (Table 1), the indoor and outdoor parts of the 300W test set (Table 2), occlusion precision and recall on COFW, the WFLW subsets (Table 5), ablations (Table 6) and cross-dataset tests (Table 7). The legends of Figure 4, from runs with public code, print values that differ slightly from the tables on COFW and WFLW (for example AUC 38.19 on COFW).'
