@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Center and Scale Prediction: Anchor-free Approach for Pedestrian and Face Detection'
+  authors:
+  - Wei Liu
+  - Irtiza Hasan
+  - Shengcai Liao
+  year: 2023
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2022.109071
+  arxiv: '1904.02948'
+  coverage: partial
+method: CSP
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. WiderFace validation subset; multi-scale testing in a similar way as in PyramidBox. ResNet-50 backbone pretrained on ImageNet, trained on the WiderFace training subset.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.1
+  source: Section 4.3.2 (text) and Fig. 5
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. WiderFace validation subset; multi-scale testing in a similar way as in PyramidBox. ResNet-50 backbone pretrained on ImageNet, trained on the WiderFace training subset.
+  protocol_id: null
+  metric: ap@medium
+  value: 95.2
+  source: Section 4.3.2 (text) and Fig. 5
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. WiderFace validation subset; multi-scale testing in a similar way as in PyramidBox. ResNet-50 backbone pretrained on ImageNet, trained on the WiderFace training subset.
+  protocol_id: null
+  metric: ap@hard
+  value: 90.7
+  source: Section 4.3.2 (text) and Fig. 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. WiderFace testing subset; multi-scale testing in a similar way as in PyramidBox. ResNet-50 backbone pretrained on ImageNet, trained on the WiderFace training subset.
+  protocol_id: null
+  metric: ap@easy
+  value: 94.9
+  source: Section 4.3.2 (text) and Fig. 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. WiderFace testing subset; multi-scale testing in a similar way as in PyramidBox. ResNet-50 backbone pretrained on ImageNet, trained on the WiderFace training subset.
+  protocol_id: null
+  metric: ap@medium
+  value: 94.4
+  source: Section 4.3.2 (text) and Fig. 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. WiderFace testing subset; multi-scale testing in a similar way as in PyramidBox. ResNet-50 backbone pretrained on ImageNet, trained on the WiderFace training subset.
+  protocol_id: null
+  metric: ap@hard
+  value: 89.9
+  source: Section 4.3.2 (text) and Fig. 5
+  checked: false
+notes: 'Read arXiv v4. Pedestrian and face detection; only the face detection part is on this topic (pedestrian results on Caltech, CityPersons and CrowdHuman are not recorded). FDDB: true positive rate at 1,000 false positives, 99.2% on the discontinuous ROC and 86.0% on the continuous ROC. Cross-dataset AP from WiderFace training (Table 9): UCCS 11.3, DarkFace 28.0. Table 11 (height and width against height only) is an ablation and is not recorded.'

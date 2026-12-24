@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: A multi-scale cascade fully convolutional network face detector
+  authors:
+  - Zhenheng Yang
+  - Ramakant Nevatia
+  year: 2016
+  venue: 23rd International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr.2016.7899705
+  arxiv: '1609.03536'
+method: FCN cascade
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFW
+  protocol_stated: Multi-scale test. FCN cascade; test images resized to a longer edge of 600, 400, 260, 170, 100 and 60 pixels (6 streams). Trained with face crops from the VGG Face Dataset as positives (6000) and patches from the MIT Places Database as negatives (80,000 negatives). Legend entry "FCN cascade (AP 97.21)".
+  protocol_id: null
+  metric: ap
+  value: 97.21
+  source: Fig. 3
+  checked: false
+- dataset: PASCAL-Face
+  protocol_stated: Multi-scale test. FCN cascade; test images resized to a longer edge of 600, 400, 260, 170, 100 and 60 pixels (6 streams). Trained with face crops from the VGG Face Dataset as positives (6000) and patches from the MIT Places Database as negatives (80,000 negatives). Legend entry "FCN cascade (AP 89.76)".
+  protocol_id: null
+  metric: ap
+  value: 89.76
+  source: Fig. 5
+  checked: false
+notes: 'Read arXiv v1. Not recorded: FDDB (ROC curves only, no number printed; the detection boxes are extended and shifted to fit the elliptical annotations) and IJB-A (AP and ROC AUC printed in the legends of Fig. 6, FCN cascade AP 74.92 and AUC 73.97).'

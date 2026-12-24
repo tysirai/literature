@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FaceBoxes: A CPU real-time face detector with high accuracy'
+  authors:
+  - Shifeng Zhang
+  - Xiangyu Zhu
+  - Zhen Lei
+  - Hailin Shi
+  - Xiaobo Wang
+  - Stan Z. Li
+  year: 2017
+  venue: IEEE International Joint Conference on Biometrics (IJCB)
+  doi: 10.1109/btas.2017.8272675
+  arxiv: '1708.05234'
+method: FaceBoxes
+taxonomy:
+  task: face-detection
+code: https://github.com/sfzhang15/FaceBoxes
+weights: null
+tysirai_model: null
+results:
+- dataset: AFW
+  protocol_stated: Test scale not stated. Trained on the WIDER FACE training subset (12,880 images); legend 'Ours (AP 98.91)'.
+  protocol_id: null
+  metric: ap
+  value: 98.91
+  source: Figure 4
+  checked: false
+- dataset: PASCAL-Face
+  protocol_stated: Test scale not stated. Trained on the WIDER FACE training subset (12,880 images); legend 'Ours (AP 96.30)'.
+  protocol_id: null
+  metric: ap
+  value: 96.3
+  source: Figure 5
+  checked: false
+notes: 'Read arXiv v4. No WIDER FACE evaluation. Also reported: FDDB, true positive rate at 1,000 false positives, 96.0 percent discrete (Tables 1 and 2 call it mAP) and 0.829 continuous (Figure 6). Speed: 20 FPS on a CPU core and 125 FPS on a GPU for VGA images.'

@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face Detection through Scale-Friendly Deep Convolutional Networks
+  authors:
+  - Shuo Yang
+  - Yuanjun Xiong
+  - Chen Change Loy
+  - Xiaoou Tang
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1706.02863'
+method: ScaleFace
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Test
+  method: ScaleFace
+  protocol_stated: Single-scale test. Longer side no more than 1,300; trained on the WIDER FACE training split (12,921 images, augmented to 44,000); test set; row ScaleFace (ResNet-50).
+  protocol_id: null
+  metric: ap@easy
+  value: 86.7
+  source: Table 6
+  checked: false
+- dataset: WIDER-FACE-Test
+  method: ScaleFace
+  protocol_stated: Single-scale test. Longer side no more than 1,300; trained on the WIDER FACE training split (12,921 images, augmented to 44,000); test set; row ScaleFace (ResNet-50).
+  protocol_id: null
+  metric: ap@medium
+  value: 86.6
+  source: Table 6
+  checked: false
+- dataset: WIDER-FACE-Test
+  method: ScaleFace
+  protocol_stated: Single-scale test. Longer side no more than 1,300; trained on the WIDER FACE training split (12,921 images, augmented to 44,000); test set; row ScaleFace (ResNet-50).
+  protocol_id: null
+  metric: ap@hard
+  value: 76.4
+  source: Table 6
+  checked: false
+- dataset: WIDER-FACE-Test
+  method: ScaleFace-Fast
+  protocol_stated: Single-scale test. Longer side no more than 1,300; trained on the WIDER FACE training split (12,921 images, augmented to 44,000); test set; hard set, ScaleFace-Fast (ResNet-50 with half the filters).
+  protocol_id: null
+  metric: ap@hard
+  value: 75.5
+  source: Table 7 and Figure 6
+  checked: false
+notes: 'Read arXiv v1. Validation set values appear only in the design ablations and are not recorded (Table 4, three splits, and Table 5, joint optimize: 86.8, 86.7, 77.2). The caption of Table 6 repeats the caption of Table 4. Section 5.2 writes 76.6 average precision at 4 fps for ScaleFace, against 76.4 in Table 7 and 7 fps in the abstract. Also reported: FDDB, discrete ROC, recall 94.55 percent at 200 false positives and 96 percent at 2,000, with a linear regressor to the ellipse annotation.'

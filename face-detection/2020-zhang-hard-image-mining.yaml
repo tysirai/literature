@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: Robust Face Detection via Learning Small Faces on Hard Images
+  authors:
+  - Zhishuai Zhang
+  - Wei Shen
+  - Siyuan Qiao
+  - Yan Wang
+  - Bo Wang
+  - Alan Yuille
+  year: 2020
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv45572.2020.9093445
+  arxiv: '1811.11662'
+method: Single-level small face detector with hard image mining
+taxonomy:
+  task: face-detection
+code: https://github.com/bairdzhang/smallhardface
+weights: https://github.com/bairdzhang/smallhardface
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. VGG16; image pyramid (short side 100, 300, 600, 1000 and 1400 pixels for WIDER FACE), horizontal flip and bounding-box voting; trained on the WIDER FACE training set. Val dataset, printed as 95.7, 94.9, 89.7.
+  protocol_id: null
+  metric: ap@easy
+  value: 95.7
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. VGG16; image pyramid (short side 100, 300, 600, 1000 and 1400 pixels for WIDER FACE), horizontal flip and bounding-box voting; trained on the WIDER FACE training set. Val dataset, printed as 95.7, 94.9, 89.7.
+  protocol_id: null
+  metric: ap@medium
+  value: 94.9
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. VGG16; image pyramid (short side 100, 300, 600, 1000 and 1400 pixels for WIDER FACE), horizontal flip and bounding-box voting; trained on the WIDER FACE training set. Val dataset, printed as 95.7, 94.9, 89.7.
+  protocol_id: null
+  metric: ap@hard
+  value: 89.7
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. VGG16; image pyramid (short side 100, 300, 600, 1000 and 1400 pixels for WIDER FACE), horizontal flip and bounding-box voting; trained on the WIDER FACE training set. Hard subset of the test dataset, legend entry Ours-0.889.
+  protocol_id: null
+  metric: ap@hard
+  value: 88.9
+  source: Figure 5
+  checked: false
+- dataset: AFW
+  protocol_stated: Multi-scale test. VGG16; image pyramid (short side 100, 300, 600, 1000 and 1400 pixels for WIDER FACE), horizontal flip and bounding-box voting; trained on the WIDER FACE training set. Printed as 99.60.
+  protocol_id: null
+  metric: ap
+  value: 99.6
+  source: Figure 6c
+  checked: false
+- dataset: PASCAL-Face
+  protocol_stated: Multi-scale test. VGG16; image pyramid (short side 100, 300, 600, 1000 and 1400 pixels for WIDER FACE), horizontal flip and bounding-box voting; trained on the WIDER FACE training set. Printed as 99.0.
+  protocol_id: null
+  metric: ap
+  value: 99.0
+  source: Figure 6b
+  checked: false
+notes: 'Read arXiv v1. FDDB: discontinuous ROC, true positive rate 98.7% at 1000 false positives. The AFW and PASCAL Face sections do not restate the test scales. Test set Easy and Medium values are not printed. Speed table gives 89.3 on val Hard without horizontal flip (ablation, not recorded).'

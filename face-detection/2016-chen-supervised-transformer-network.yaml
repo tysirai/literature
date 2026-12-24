@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Supervised Transformer Network for Efficient Face Detection
+  authors:
+  - Dong Chen
+  - Gang Hua
+  - Fang Wen
+  - Jian Sun
+  year: 2016
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-319-46454-1_8
+  arxiv: '1607.05477'
+method: Supervised Transformer Network
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFW
+  protocol_stated: Test scale not stated. Trained on about 400K web face images labelled with 5 facial points and negatives from COCO; IoU threshold 0.5; global regression from the 5 facial points to face rectangles; toolbox of Mathias et al. GoogLeNet-based RPN and RCNN. Legend name Ours, printed as AP 98.35.
+  protocol_id: null
+  metric: ap
+  value: 98.35
+  source: Figure 7
+  checked: false
+- dataset: PASCAL-Face
+  protocol_stated: Test scale not stated. Trained on about 400K web face images labelled with 5 facial points and negatives from COCO; IoU threshold 0.5; global regression from the 5 facial points to face rectangles; toolbox of Mathias et al. GoogLeNet-based RPN and RCNN. Legend name Ours, printed as AP 94.10.
+  protocol_id: null
+  metric: ap
+  value: 94.1
+  source: Figure 7
+  checked: false
+notes: 'Read arXiv v1. FDDB: true positive rate against false positives up to 200 (Figure 7), no value printed for the comparison; the ablations give the recall at 10 false positives, with 67 unlabeled faces added to the annotation (Table 2: 89.6% for the full model; Table 3 for ROI convolution settings). The paper describes an ROI convolution over a sparse image pyramid for speed and does not say whether the curves of Figure 7 use it.'

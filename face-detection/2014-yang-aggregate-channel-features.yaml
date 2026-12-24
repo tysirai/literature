@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Aggregate channel features for multi-view face detection
+  authors:
+  - Bin Yang
+  - Junjie Yan
+  - Zhen Lei
+  - Stan Z. Li
+  year: 2014
+  venue: IEEE International Joint Conference on Biometrics
+  doi: 10.1109/btas.2014.6996284
+  arxiv: '1407.4023'
+method: Aggregate channel features
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFW
+  method: Ours-singleScale
+  protocol_stated: Multi-scale test. Detection over a feature pyramid; trained on AFLW faces with negatives from PASCAL VOC 2007; multi-view detectors with view-specific detection adjustment; legend name Ours-singleScale (single-scale features).
+  protocol_id: null
+  metric: ap
+  value: 95.9
+  source: Figure 5
+  checked: false
+- dataset: AFW
+  method: Ours-multiScale
+  protocol_stated: Multi-scale test. Detection over a feature pyramid; trained on AFLW faces with negatives from PASCAL VOC 2007; multi-view detectors with view-specific detection adjustment; legend name Ours-multiScale (multi-scale features).
+  protocol_id: null
+  metric: ap
+  value: 96.8
+  source: Figure 5
+  checked: false
+notes: 'Read arXiv v2. Single-scale and multi-scale in the model names refer to the channel features, not to the test scale. Also reported on FDDB: discrete true positive rate 83.7% with the false positives fixed to 284 (about 1 false positive per image) and continuous score true positive rate 61.9% at 1 false positive per image. The feature design experiments use a Jaccard index threshold of 0.3; the paper says that the final evaluation follows the database protocol.'

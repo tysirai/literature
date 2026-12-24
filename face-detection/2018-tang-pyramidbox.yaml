@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PyramidBox: A Context-Assisted Single Shot Face Detector'
+  authors:
+  - Xu Tang
+  - Daniel K. Du
+  - Zeqiang He
+  - Jingtuo Liu
+  year: 2018
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-01240-3_49
+  arxiv: '1803.07737'
+method: PyramidBox
+taxonomy:
+  task: face-detection
+code: https://github.com/PaddlePaddle/models/tree/develop/fluid/face_detection
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Test scale not stated. Trained on the WIDER FACE training set (12,880 images) with color distort, random crop, horizontal flip and data-anchor-sampling; extended VGG16 backbone. WIDER FACE validation set; also printed as 0.961.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.1
+  source: Table 4
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Test scale not stated. Trained on the WIDER FACE training set (12,880 images) with color distort, random crop, horizontal flip and data-anchor-sampling; extended VGG16 backbone. WIDER FACE validation set; also printed as 0.950.
+  protocol_id: null
+  metric: ap@medium
+  value: 95.0
+  source: Table 4
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Test scale not stated. Trained on the WIDER FACE training set (12,880 images) with color distort, random crop, horizontal flip and data-anchor-sampling; extended VGG16 backbone. WIDER FACE validation set; also printed as 0.889.
+  protocol_id: null
+  metric: ap@hard
+  value: 88.9
+  source: Table 4
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Test scale not stated. Trained on the WIDER FACE training set (12,880 images) with color distort, random crop, horizontal flip and data-anchor-sampling; extended VGG16 backbone. WIDER FACE testing set; printed as 0.956.
+  protocol_id: null
+  metric: ap@easy
+  value: 95.6
+  source: Figure 7 and Section 4.2
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Test scale not stated. Trained on the WIDER FACE training set (12,880 images) with color distort, random crop, horizontal flip and data-anchor-sampling; extended VGG16 backbone. WIDER FACE testing set; printed as 0.946.
+  protocol_id: null
+  metric: ap@medium
+  value: 94.6
+  source: Figure 7 and Section 4.2
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Test scale not stated. Trained on the WIDER FACE training set (12,880 images) with color distort, random crop, horizontal flip and data-anchor-sampling; extended VGG16 backbone. WIDER FACE testing set; printed as 0.887.
+  protocol_id: null
+  metric: ap@hard
+  value: 88.7
+  source: Figure 7 and Section 4.2
+  checked: false
+notes: 'Read arXiv v2. Also reports FDDB as discontinuous and continuous ROC curves (true positive rate: 0.987 discontinuous and 0.860 continuous in the legend of Figure 6). Tables 1 to 3 are ablations and are not recorded. The test-time scales are not described.'

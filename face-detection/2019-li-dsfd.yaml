@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DSFD: Dual Shot Face Detector'
+  authors:
+  - Jian Li
+  - Yabiao Wang
+  - Changan Wang
+  - Ying Tai
+  - Jianjun Qian
+  - Jian Yang
+  - Chengjie Wang
+  - Jilin Li
+  - Feiyue Huang
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00520
+  arxiv: '1810.10220'
+method: DSFD
+taxonomy:
+  task: face-detection
+code: https://github.com/TencentYoutuResearch/FaceDetection-DSFD
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Image pyramid for multi-scale testing and a more powerful backbone (Section 4.3); trained only on the WIDER FACE training set.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.6
+  source: Section 4.3, Figure 6
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Image pyramid for multi-scale testing and a more powerful backbone (Section 4.3); trained only on the WIDER FACE training set.
+  protocol_id: null
+  metric: ap@medium
+  value: 95.7
+  source: Section 4.3, Figure 6
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Image pyramid for multi-scale testing and a more powerful backbone (Section 4.3); trained only on the WIDER FACE training set.
+  protocol_id: null
+  metric: ap@hard
+  value: 90.4
+  source: Section 4.3, Figure 6
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. Image pyramid for multi-scale testing and a more powerful backbone (Section 4.3); trained only on the WIDER FACE training set.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.0
+  source: Section 4.3, Figure 6
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. Image pyramid for multi-scale testing and a more powerful backbone (Section 4.3); trained only on the WIDER FACE training set.
+  protocol_id: null
+  metric: ap@medium
+  value: 95.3
+  source: Section 4.3, Figure 6
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. Image pyramid for multi-scale testing and a more powerful backbone (Section 4.3); trained only on the WIDER FACE training set.
+  protocol_id: null
+  metric: ap@hard
+  value: 90.0
+  source: Section 4.3, Figure 6
+  checked: false
+notes: 'Read arXiv v3. The validation values equal the ResNet152 row of the ablation Tables 4 and 5; Section 4.3 does not name the backbone of the compared model. Table 4 also has a large batch size variant (96.4, 95.7, 91.2), not recorded as an ablation row. FDDB: true positive rate at 1,000 false positives, discontinuous 99.1 and continuous 86.2 (Section 4.3; the Figure 7 legend with additional annotations prints 0.861 for continuous).'

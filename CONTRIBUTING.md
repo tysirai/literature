@@ -41,6 +41,7 @@ A paper that proposes a method and also compares it with values cited from other
       | `hter` | in `face-anti-spoofing`: the half total error rate, the mean of the false acceptance rate and the false rejection rate on the test set, at a threshold chosen on other data | percent |
       | `eer` | in `face-anti-spoofing`: the equal error rate, the error at the threshold where the false acceptance rate equals the false rejection rate | percent |
       | `auroc` | in `face-anti-spoofing`: the area under the ROC curve of the live or attack decision, which papers write AUC | percent |
+      | `ap`, `ap@easy`, `ap@medium`, `ap@hard` | in `face-detection`: the average precision of the detected boxes, a box matching a face at an intersection over union of at least 0.5; on WIDER FACE it is given for the Easy, Medium and Hard subsets (`ap@easy`, `ap@medium`, `ap@hard`), on AFW and PASCAL Face for the whole set (`ap`) | percent |
       | `accuracy_one_off` | in `facial-age-estimation`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 

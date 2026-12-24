@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Face Attention Network: An Effective Face Detector for the Occluded Faces'
+  authors:
+  - Jianfeng Wang
+  - Ye Yuan
+  - Gang Yu
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1711.07246'
+method: FAN
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. ResNet-50, trained on the WIDER FACE training set with data augmentation; test scales 600, 800, 1000, 1200, 1400; validation set.
+  protocol_id: null
+  metric: ap@easy
+  value: 95.3
+  source: Table 4 and Section 4.1.4
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. ResNet-50, trained on the WIDER FACE training set with data augmentation; test scales 600, 800, 1000, 1200, 1400; validation set.
+  protocol_id: null
+  metric: ap@medium
+  value: 94.2
+  source: Table 4 and Section 4.1.4
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. ResNet-50, trained on the WIDER FACE training set with data augmentation; test scales 600, 800, 1000, 1200, 1400; validation set.
+  protocol_id: null
+  metric: ap@hard
+  value: 88.8
+  source: Table 4 and Section 4.1.4
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Single-scale test. ResNet-50, trained on the WIDER FACE training set with data augmentation; validation set, the row of the full model without the Multi-scale mark.
+  protocol_id: null
+  metric: ap@easy
+  value: 94.0
+  source: Table 4
+  checked: false
+  notes: Row of the ablation table with all components except multi-scale testing.
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Single-scale test. ResNet-50, trained on the WIDER FACE training set with data augmentation; validation set, the row of the full model without the Multi-scale mark.
+  protocol_id: null
+  metric: ap@medium
+  value: 93.0
+  source: Table 4
+  checked: false
+  notes: Row of the ablation table with all components except multi-scale testing.
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Single-scale test. ResNet-50, trained on the WIDER FACE training set with data augmentation; validation set, the row of the full model without the Multi-scale mark.
+  protocol_id: null
+  metric: ap@hard
+  value: 86.8
+  source: Table 4
+  checked: false
+  notes: Row of the ablation table with all components except multi-scale testing.
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. ResNet-50, trained on the WIDER FACE training set with data augmentation; test scales 600, 800, 1000, 1200, 1400; test set.
+  protocol_id: null
+  metric: ap@easy
+  value: 94.6
+  source: Table 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. ResNet-50, trained on the WIDER FACE training set with data augmentation; test scales 600, 800, 1000, 1200, 1400; test set.
+  protocol_id: null
+  metric: ap@medium
+  value: 93.6
+  source: Table 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. ResNet-50, trained on the WIDER FACE training set with data augmentation; test scales 600, 800, 1000, 1200, 1400; test set.
+  protocol_id: null
+  metric: ap@hard
+  value: 88.5
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v2. The single-scale values are from the ablation table; the short side is not named there (Table 7 gives hard AP 86.8 at minimum size 1000). Table 2 has the caption test set while the text calls it the validation set. Also reported: MAFA test set, AP 88.3 (all) with scales 400, 600, 800, 1000.'

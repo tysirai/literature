@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RetinaFace: Single-stage Dense Face Localisation in the Wild'
+  authors:
+  - Jiankang Deng
+  - Jia Guo
+  - Yuxiang Zhou
+  - Jinke Yu
+  - Irene Kotsia
+  - Stefanos Zafeiriou
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1905.00641'
+  coverage: partial
+method: RetinaFace
+taxonomy:
+  task: face-detection
+code: https://github.com/deepinsight/insightface/tree/master/RetinaFace
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Flip and multi-scale (short edge of image at [500, 800, 1100, 1400, 1700]), box voting at IoU 0.4; ResNet-152 pre-trained on ImageNet-11k; trained on the WIDER FACE training set with the added five facial landmark annotations.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.9
+  source: Section 4.4, Figure 5
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Flip and multi-scale (short edge of image at [500, 800, 1100, 1400, 1700]), box voting at IoU 0.4; ResNet-152 pre-trained on ImageNet-11k; trained on the WIDER FACE training set with the added five facial landmark annotations.
+  protocol_id: null
+  metric: ap@medium
+  value: 96.1
+  source: Section 4.4, Figure 5
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Flip and multi-scale (short edge of image at [500, 800, 1100, 1400, 1700]), box voting at IoU 0.4; ResNet-152 pre-trained on ImageNet-11k; trained on the WIDER FACE training set with the added five facial landmark annotations.
+  protocol_id: null
+  metric: ap@hard
+  value: 91.8
+  source: Section 4.4, Figure 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. Flip and multi-scale (short edge of image at [500, 800, 1100, 1400, 1700]), box voting at IoU 0.4; ResNet-152 pre-trained on ImageNet-11k; trained on the WIDER FACE training set with the added five facial landmark annotations.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.3
+  source: Section 4.4, Figure 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. Flip and multi-scale (short edge of image at [500, 800, 1100, 1400, 1700]), box voting at IoU 0.4; ResNet-152 pre-trained on ImageNet-11k; trained on the WIDER FACE training set with the added five facial landmark annotations.
+  protocol_id: null
+  metric: ap@medium
+  value: 95.6
+  source: Section 4.4, Figure 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. Flip and multi-scale (short edge of image at [500, 800, 1100, 1400, 1700]), box voting at IoU 0.4; ResNet-152 pre-trained on ImageNet-11k; trained on the WIDER FACE training set with the added five facial landmark annotations.
+  protocol_id: null
+  metric: ap@hard
+  value: 91.4
+  source: Section 4.4, Figure 5
+  checked: false
+notes: Read arXiv v2. Only a part of the paper is on face detection; it also covers five landmark localization, dense 3D face regression and face recognition (LFW, CFP-FP, AgeDB-30, IJB-C). Table 3 (ablation, validation set) gives 96.942, 96.175 and 91.857 for the full model, which Section 4.4 and Figure 5 print as 96.9, 96.1 and 91.8. Section 4.8 gives AP 78.2 on the WIDER FACE hard set for a MobileNet-0.25 model without naming validation or test or the test scale, so it is not recorded. Table 3 also reports mAP at IoU 0.5:0.05:0.95. The CVPR 2020 version is in 2020-deng-retinaface.yaml and prints other values.

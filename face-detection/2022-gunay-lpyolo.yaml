@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LPYOLO: Low Precision YOLO for Face Detection on FPGA'
+  authors:
+  - Bestami Gunay
+  - Sefa Burak Okcu
+  - Hasan Sakir Bilge
+  year: 2022
+  venue: World Congress on Electrical Engineering and Computer Systems and Science
+  doi: 10.11159/mvml22.108
+  arxiv: '2207.10482'
+method: LPYOLO
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Single-scale test. Input resized to 416x416x3; 4W4A quantized model (4-bit weights and activations), trained with quantization aware training on WIDER FACE; accuracy measured on the validation part of WIDER FACE; printed as mAP 0,757 (Easy), 0,590 (Medium), 0,261 (Hard).
+  protocol_id: null
+  metric: ap@easy
+  value: 75.7
+  source: Table 2
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Single-scale test. Input resized to 416x416x3; 4W4A quantized model (4-bit weights and activations), trained with quantization aware training on WIDER FACE; accuracy measured on the validation part of WIDER FACE; printed as mAP 0,757 (Easy), 0,590 (Medium), 0,261 (Hard).
+  protocol_id: null
+  metric: ap@medium
+  value: 59.0
+  source: Table 2
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Single-scale test. Input resized to 416x416x3; 4W4A quantized model (4-bit weights and activations), trained with quantization aware training on WIDER FACE; accuracy measured on the validation part of WIDER FACE; printed as mAP 0,757 (Easy), 0,590 (Medium), 0,261 (Hard).
+  protocol_id: null
+  metric: ap@hard
+  value: 26.1
+  source: Table 2
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-24. LPYOLO is a reduced and quantized TinyYolov3 trained on WIDER FACE and deployed on a PYNQ-Z2 FPGA. Recorded is the 4W4A model (4-bit weights and activations), the one the paper reports in its abstract and deploys. Table 2 also gives Easy/Medium/Hard for other quantization settings, not recorded: non-quantized 0.765/0.631/0.294, 2W4A 0.671/0.469/0.199, 3W5A 0.733/0.563/0.247, 4W2A 0.705/0.521/0.224, 6W4A 0.764/0.608/0.274, 8W3A 0.740/0.571/0.252. The paper calls the measure mAP and does not state the IoU threshold. It also reports latency, 18 FPS and 2.4 W board power.'

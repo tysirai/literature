@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CRFace: Confidence Ranker for Model-Agnostic Face Detection Refinement'
+  authors:
+  - Noranart Vesdapunt
+  - Baoyuan Wang
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00172
+  arxiv: '2103.07017'
+method: CRFace
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  method: HRNet with confidence ranker
+  protocol_stated: Single-scale test. Image used as is without resizing (image width 1024), HRNet-W48 baseline (re-implementation of HAMBox with HRNet), row rank. Confidence ranker (ResNet-50 unless said otherwise) trained on the WiderFace training set, WiderFace validation set, NMS IoU 0.4.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.9
+  source: Table 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: HRNet with confidence ranker
+  protocol_stated: Single-scale test. Image used as is without resizing (image width 1024), HRNet-W48 baseline (re-implementation of HAMBox with HRNet), row rank. Confidence ranker (ResNet-50 unless said otherwise) trained on the WiderFace training set, WiderFace validation set, NMS IoU 0.4.
+  protocol_id: null
+  metric: ap@medium
+  value: 96.2
+  source: Table 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: HRNet with confidence ranker
+  protocol_stated: Single-scale test. Image used as is without resizing (image width 1024), HRNet-W48 baseline (re-implementation of HAMBox with HRNet), row rank. Confidence ranker (ResNet-50 unless said otherwise) trained on the WiderFace training set, WiderFace validation set, NMS IoU 0.4.
+  protocol_id: null
+  metric: ap@hard
+  value: 92.7
+  source: Table 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: HAMBox with confidence ranker
+  protocol_stated: Single-scale test. Image used as is without resizing (image width 1024), re-implemented HAMBox detector, row rank. Confidence ranker (ResNet-50 unless said otherwise) trained on the WiderFace training set, WiderFace validation set, NMS IoU 0.4.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.1
+  source: Table 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: HAMBox with confidence ranker
+  protocol_stated: Single-scale test. Image used as is without resizing (image width 1024), re-implemented HAMBox detector, row rank. Confidence ranker (ResNet-50 unless said otherwise) trained on the WiderFace training set, WiderFace validation set, NMS IoU 0.4.
+  protocol_id: null
+  metric: ap@medium
+  value: 95.4
+  source: Table 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: HAMBox with confidence ranker
+  protocol_stated: Single-scale test. Image used as is without resizing (image width 1024), re-implemented HAMBox detector, row rank. Confidence ranker (ResNet-50 unless said otherwise) trained on the WiderFace training set, WiderFace validation set, NMS IoU 0.4.
+  protocol_id: null
+  metric: ap@hard
+  value: 91.7
+  source: Table 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: RetinaFace with confidence ranker
+  protocol_stated: Single-scale test. Image used as is without resizing (image width 1024), open-source RetinaFace detector, row rank. Confidence ranker (ResNet-50 unless said otherwise) trained on the WiderFace training set, WiderFace validation set, NMS IoU 0.4.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.1
+  source: Table 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: RetinaFace with confidence ranker
+  protocol_stated: Single-scale test. Image used as is without resizing (image width 1024), open-source RetinaFace detector, row rank. Confidence ranker (ResNet-50 unless said otherwise) trained on the WiderFace training set, WiderFace validation set, NMS IoU 0.4.
+  protocol_id: null
+  metric: ap@medium
+  value: 95.3
+  source: Table 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: RetinaFace with confidence ranker
+  protocol_stated: Single-scale test. Image used as is without resizing (image width 1024), open-source RetinaFace detector, row rank. Confidence ranker (ResNet-50 unless said otherwise) trained on the WiderFace training set, WiderFace validation set, NMS IoU 0.4.
+  protocol_id: null
+  metric: ap@hard
+  value: 88.7
+  source: Table 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: small confidence ranker
+  protocol_stated: Single-scale test. On 1024, ranker backbone MobileNet v1 with 64 channels in the confidence module (8MB), WiderFace validation set.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.6
+  source: Section 5.5
+  checked: false
+  notes: The sentence does not name the face detector under the small ranker.
+- dataset: WIDER-FACE-Detection
+  method: small confidence ranker
+  protocol_stated: Single-scale test. On 1024, ranker backbone MobileNet v1 with 64 channels in the confidence module (8MB), WiderFace validation set.
+  protocol_id: null
+  metric: ap@medium
+  value: 95.7
+  source: Section 5.5
+  checked: false
+  notes: The sentence does not name the face detector under the small ranker.
+- dataset: WIDER-FACE-Detection
+  method: small confidence ranker
+  protocol_stated: Single-scale test. On 1024, ranker backbone MobileNet v1 with 64 channels in the confidence module (8MB), WiderFace validation set.
+  protocol_id: null
+  metric: ap@hard
+  value: 91.7
+  source: Section 5.5
+  checked: false
+  notes: The sentence does not name the face detector under the small ranker.
+notes: Read arXiv v1. CRFace re-ranks the confidences of the boxes of an existing face detector. Also reports AP on an own 8K resolution test set (1,428 images from Div8K and YouTube, and models trained with 8K face detector outputs), which is not recorded. The multi-scale and single-scale rows of the detectors without the ranker and the ablations (loss functions, number of pairs) are not recorded. Table 5 repeats the HRNet values as "Ours".

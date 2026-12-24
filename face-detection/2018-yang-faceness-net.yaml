@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Faceness-Net: Face Detection through Deep Facial Part Responses'
+  authors:
+  - Shuo Yang
+  - Ping Luo
+  - Chen Change Loy
+  - Xiaoou Tang
+  year: 2018
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2017.2738644
+  arxiv: '1701.08393'
+method: Faceness-Net
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFW
+  method: Faceness-Net
+  protocol_stated: Test scale not stated. Trained on CelebA (attribute-aware networks) and AFLW (detector), no WIDER FACE images; generic object proposals (MCG); IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 97.2
+  source: Figure 14
+  checked: false
+- dataset: AFW
+  method: Faceness-Net-SR
+  protocol_stated: Test scale not stated. Trained on CelebA (attribute-aware networks) and AFLW (detector), no WIDER FACE images; single attribute-aware network, generic object proposals; IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 97.38
+  source: Figure 14
+  checked: false
+- dataset: AFW
+  method: Faceness-Net-TP
+  protocol_stated: Test scale not stated. Trained on CelebA (attribute-aware networks) and AFLW (detector), no WIDER FACE images; template proposals; IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 97.25
+  source: Figure 14
+  checked: false
+- dataset: AFW
+  method: Faceness-Net-SR-TP
+  protocol_stated: Test scale not stated. Trained on CelebA (attribute-aware networks) and AFLW (detector), no WIDER FACE images; single attribute-aware network, template proposals; IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 98.05
+  source: Figure 14
+  checked: false
+- dataset: PASCAL-Face
+  method: Faceness-Net
+  protocol_stated: Test scale not stated. Trained on CelebA (attribute-aware networks) and AFLW (detector), no WIDER FACE images; generic object proposals (MCG); IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 92.11
+  source: Figure 15
+  checked: false
+- dataset: PASCAL-Face
+  method: Faceness-Net-SR
+  protocol_stated: Test scale not stated. Trained on CelebA (attribute-aware networks) and AFLW (detector), no WIDER FACE images; single attribute-aware network, generic object proposals; IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 91.65
+  source: Figure 15
+  checked: false
+- dataset: PASCAL-Face
+  method: Faceness-Net-TP
+  protocol_stated: Test scale not stated. Trained on CelebA (attribute-aware networks) and AFLW (detector), no WIDER FACE images; template proposals; IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 91.23
+  source: Figure 15
+  checked: false
+- dataset: PASCAL-Face
+  method: Faceness-Net-SR-TP
+  protocol_stated: Test scale not stated. Trained on CelebA (attribute-aware networks) and AFLW (detector), no WIDER FACE images; single attribute-aware network, template proposals; IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 91.79
+  source: Figure 15
+  checked: false
+notes: Read arXiv v3. WIDER FACE Easy, Medium and Hard AP of the four variants are printed in the legend of Figure 19 but not recorded, because the paper does not say whether they are on the validation or the test set; it only says that the external protocol (training on external data) is used. Also reports FDDB as ROC curves with the discrete and the continuous score (recall against false positives, Figures 16 and 17). Section 5.3 writes "Faceness-Net-SP-TP" for Faceness-Net-SR-TP. The 300 pixel test image height in Section 6 belongs to the runtime measurement.
