@@ -32,7 +32,7 @@ PERCENT = ("cs@", "accuracy", "f1", "anls")  # the metrics that the paper files 
 # `accuracy` is the card `accuracy`.
 # The metrics recorded here that have no metric card in TysirAI yet: a score that papers report and that
 # no scorer of the framework computes. tools/check_metrics.py skips them, and no board value is joined with them.
-NO_CARD = {"mme_score", "anls", "judge_score"}
+NO_CARD = {"mme_score", "anls", "judge_score", "cider"}
 CARD_OF = {"facial-age-estimation": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}}
 
 

@@ -1,0 +1,162 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MM1: Methods, Analysis & Insights from Multimodal LLM Pre-training'
+  authors:
+  - Brandon McKinzie
+  - Zhe Gan
+  - Jean-Philippe Fauconnier
+  - Sam Dodge
+  - Bowen Zhang
+  - Philipp Dufter
+  - Dhruti Shah
+  - Xianzhi Du
+  - Futang Peng
+  - Floris Weers
+  - Anton Belyi
+  - Haotian Zhang
+  - Karanjeet Singh
+  - Doug Kang
+  - Ankur Jain
+  - Hongyu Hè
+  - Max Schwarzer
+  - Tom Gunter
+  - Xiang Kong
+  - Aonan Zhang
+  - Jianyu Wang
+  - Chong Wang
+  - Nan Du
+  - Tao Lei
+  - Sam Wiseman
+  - Guoli Yin
+  - Mark Lee
+  - Zirui Wang
+  - Ruoming Pang
+  - Peter Grasch
+  - Alexander Toshev
+  - Yinfei Yang
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2403.09611'
+  coverage: partial
+method: MM1
+taxonomy:
+  task: image-captioning
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO-Captions
+  method: MM1-3B
+  protocol_stated: Karpathy test. Column "COCO" under Captioning, zero-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 73.5
+  source: Table 3
+  checked: false
+- dataset: NoCaps
+  method: MM1-3B
+  protocol_stated: Val. Column "NoCaps" under Captioning, zero-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 55.6
+  source: Table 3
+  checked: false
+- dataset: COCO-Captions
+  method: MM1-3B
+  protocol_stated: Karpathy test. Column "COCO" under Captioning, 8-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 114.6
+  source: Table 3
+  checked: false
+- dataset: NoCaps
+  method: MM1-3B
+  protocol_stated: Val. Column "NoCaps" under Captioning, 8-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 104.7
+  source: Table 3
+  checked: false
+- dataset: COCO-Captions
+  method: MM1-7B
+  protocol_stated: Karpathy test. Column "COCO" under Captioning, zero-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 76.3
+  source: Table 3
+  checked: false
+- dataset: NoCaps
+  method: MM1-7B
+  protocol_stated: Val. Column "NoCaps" under Captioning, zero-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 61.0
+  source: Table 3
+  checked: false
+- dataset: COCO-Captions
+  method: MM1-7B
+  protocol_stated: Karpathy test. Column "COCO" under Captioning, 8-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 116.3
+  source: Table 3
+  checked: false
+- dataset: NoCaps
+  method: MM1-7B
+  protocol_stated: Val. Column "NoCaps" under Captioning, 8-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 106.6
+  source: Table 3
+  checked: false
+- dataset: COCO-Captions
+  method: MM1-30B
+  protocol_stated: Karpathy test. Column "COCO" under Captioning, zero-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 70.3
+  source: Table 3
+  checked: false
+- dataset: NoCaps
+  method: MM1-30B
+  protocol_stated: Val. Column "NoCaps" under Captioning, zero-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 54.6
+  source: Table 3
+  checked: false
+- dataset: COCO-Captions
+  method: MM1-30B
+  protocol_stated: Karpathy test. Column "COCO" under Captioning, 8-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 123.1
+  source: Table 3
+  checked: false
+- dataset: NoCaps
+  method: MM1-30B
+  protocol_stated: Val. Column "NoCaps" under Captioning, 8-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 111.6
+  source: Table 3
+  checked: false
+- dataset: COCO-Captions
+  method: MM1-30B
+  protocol_stated: Karpathy test. Column "COCO" under Captioning, 16-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 125.3
+  source: Table 3
+  checked: false
+- dataset: NoCaps
+  method: MM1-30B
+  protocol_stated: Val. Column "NoCaps" under Captioning, 16-shot, pre-trained model without instruction fine-tuning; split given in Table 8.
+  protocol_id: null
+  metric: cider
+  value: 116.0
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v4. The paper reports COCO and NoCaps captioning CIDEr of the pre-trained MM1-3B, MM1-7B and MM1-30B at 0, 4, 8 and 16 shots (Table 3, full in Table 6); no captioning score is given for the -Chat models. Not recorded: TextCaps and the pre-training ablations. The 4-shot values and the 16-shot values of the 3B and 7B models, printed only in the appendix Table 6, are not recorded. Only a part of the paper is on this task (image captioning); its other results are in `visual-question-answering/2024-mckinzie-mm1.yaml`.'

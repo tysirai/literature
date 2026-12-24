@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond'
+  authors:
+  - Jinze Bai
+  - Shuai Bai
+  - Shusheng Yang
+  - Shijie Wang
+  - Sinan Tan
+  - Peng Wang
+  - Junyang Lin
+  - Chang Zhou
+  - Jingren Zhou
+  year: 2023
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2308.12966'
+  coverage: partial
+method: Qwen-VL
+taxonomy:
+  task: image-captioning
+code: https://github.com/QwenLM/Qwen-VL
+weights: null
+tysirai_model: null
+results:
+- dataset: NoCaps
+  method: Qwen-VL
+  protocol_stated: Val. Column "Nocaps (0-shot)" under Image Caption, zero-shot; split given in Table 9; greedy search.
+  protocol_id: null
+  metric: cider
+  value: 121.4
+  source: Table 4
+  checked: false
+- dataset: Flickr30k-Captions
+  method: Qwen-VL
+  protocol_stated: Karpathy test. Column "Flickr30K (0-shot)" under Image Caption, zero-shot; split given in Table 9; greedy search.
+  protocol_id: null
+  metric: cider
+  value: 85.8
+  source: Table 4
+  checked: false
+- dataset: NoCaps
+  method: Qwen-VL-Chat
+  protocol_stated: Val. Column "Nocaps (0-shot)" under Image Caption, zero-shot; split given in Table 9; greedy search.
+  protocol_id: null
+  metric: cider
+  value: 120.2
+  source: Table 4
+  checked: false
+- dataset: Flickr30k-Captions
+  method: Qwen-VL-Chat
+  protocol_stated: Karpathy test. Column "Flickr30K (0-shot)" under Image Caption, zero-shot; split given in Table 9; greedy search.
+  protocol_id: null
+  metric: cider
+  value: 81.0
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v3. The paper reports zero-shot image captioning CIDEr on NoCaps and Flickr30K for Qwen-VL and Qwen-VL-Chat (Table 4). Not recorded: the few-shot Flickr30k results of Figure 4 and the convergence curve of Figure 6, which are plots. COCO Caption is used as training data. Only a part of the paper is on this task (image captioning); its other results are in `visual-question-answering/2023-bai-qwen-vl.yaml`.'
