@@ -1,0 +1,98 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CogVLM: Visual Expert for Pretrained Language Models'
+  authors:
+  - Weihan Wang
+  - Qingsong Lv
+  - Wenmeng Yu
+  - Wenyi Hong
+  - Ji Qi
+  - Yan Wang
+  - Junhui Ji
+  - Zhuoyi Yang
+  - Lei Zhao
+  - Xixuan Song
+  - Jiazheng Xu
+  - Bin Xu
+  - Juanzi Li
+  - Yuxiao Dong
+  - Ming Ding
+  - Jie Tang
+  year: 2024
+  venue: NeurIPS
+  doi: 10.52202/079017-3860
+  arxiv: '2311.03079'
+  coverage: partial
+method: CogVLM
+taxonomy:
+  task: visual-grounding
+code: https://github.com/THUDM/CogVLM
+weights: null
+tysirai_model: null
+results:
+- dataset: RefCOCO
+  method: CogVLM-Grounding
+  protocol_stated: Val. Column RefCOCO val; generalist model with bounding box inputs and outputs, grounding data includes RefCOCO
+  protocol_id: null
+  metric: accuracy
+  value: 92.76
+  source: Table 3
+  checked: false
+- dataset: RefCOCO
+  method: CogVLM-Grounding
+  protocol_stated: TestA. Column RefCOCO test-A; generalist model with bounding box inputs and outputs, grounding data includes RefCOCO
+  protocol_id: null
+  metric: accuracy
+  value: 94.75
+  source: Table 3
+  checked: false
+- dataset: RefCOCO
+  method: CogVLM-Grounding
+  protocol_stated: TestB. Column RefCOCO test-B; generalist model with bounding box inputs and outputs, grounding data includes RefCOCO
+  protocol_id: null
+  metric: accuracy
+  value: 88.99
+  source: Table 3
+  checked: false
+- dataset: RefCOCO+
+  method: CogVLM-Grounding
+  protocol_stated: Val. Column RefCOCO+ val; generalist model with bounding box inputs and outputs, grounding data includes RefCOCO
+  protocol_id: null
+  metric: accuracy
+  value: 88.68
+  source: Table 3
+  checked: false
+- dataset: RefCOCO+
+  method: CogVLM-Grounding
+  protocol_stated: TestA. Column RefCOCO+ test-A; generalist model with bounding box inputs and outputs, grounding data includes RefCOCO
+  protocol_id: null
+  metric: accuracy
+  value: 92.91
+  source: Table 3
+  checked: false
+- dataset: RefCOCO+
+  method: CogVLM-Grounding
+  protocol_stated: TestB. Column RefCOCO+ test-B; generalist model with bounding box inputs and outputs, grounding data includes RefCOCO
+  protocol_id: null
+  metric: accuracy
+  value: 83.39
+  source: Table 3
+  checked: false
+- dataset: RefCOCOg
+  method: CogVLM-Grounding
+  protocol_stated: Val. Column RefCOCOg val; generalist model with bounding box inputs and outputs, grounding data includes RefCOCO
+  protocol_id: null
+  metric: accuracy
+  value: 89.75
+  source: Table 3
+  checked: false
+- dataset: RefCOCOg
+  method: CogVLM-Grounding
+  protocol_stated: Test. Column RefCOCOg test; generalist model with bounding box inputs and outputs, grounding data includes RefCOCO
+  protocol_id: null
+  metric: accuracy
+  value: 90.79
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Table 3 reports referring expression comprehension on the three splits of RefCOCO and RefCOCO+ and on val and test of RefCOCOg for CogVLM-Grounding; the Visual7W column and the rows of other models are not recorded. The text of Section 3.4 gives 89.27 on RefCOCOg test as the value of UNINEXT-H, while Table 3 gives 89.37 for UNINEXT-H and 89.27 for ONE-PEACE. Only a part of the paper is on this task (visual grounding); its other results are in `visual-question-answering/2024-wang-cogvlm.yaml`.
