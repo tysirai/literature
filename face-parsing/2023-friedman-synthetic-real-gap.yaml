@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Knowing the Distance: Understanding the Gap Between Synthetic and Real Data For Face Parsing'
+  authors:
+  - Eli Friedman
+  - Assaf Lehr
+  - Alexey Gruzdev
+  - Vladimir Loginov
+  - Max Kogan
+  - Moran Rubin
+  - Orly Zvitia
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2303.15219'
+method: null
+taxonomy:
+  task: face-parsing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebAMask-HQ
+  method: UNet ResNet-18
+  protocol_stated: Mean F1. Averaged over all the categories excluding the earrings, clothes, and necklace, for a total of 16 categories. Test set. Images resized to 512x512. UNet with ResNet-18 trained on CelebAMask only, row CelebAMask.
+  protocol_id: null
+  metric: f1
+  value: 91.2
+  source: Table 2
+  checked: false
+- dataset: CelebAMask-HQ
+  method: UNet ResNet-18, synthetic data with label adaptation
+  protocol_stated: Mean F1. Averaged over all the categories excluding the earrings, clothes, and necklace, for a total of 16 categories. Test set. Images resized to 512x512. Trained on synthetic data with added variance, label adaptation network trained on the full CelebAMask training set.
+  protocol_id: null
+  metric: f1
+  value: 90.1
+  source: Table 2
+  checked: false
+  notes: Appendix B gives 90.0 for label adaptation with 24000 images.
+- dataset: CelebAMask-HQ
+  method: UNet ResNet-18, synthetic data with label adaptation
+  protocol_stated: Mean F1. Averaged over all the categories excluding the earrings, clothes, and necklace, for a total of 16 categories. Test set. Images resized to 512x512. Trained on synthetic data with added variance, label adaptation network trained on 24000 CelebAMask images.
+  protocol_id: null
+  metric: f1
+  value: 90.0
+  source: Appendix B
+  checked: false
+  notes: Table 2 gives 90.1 for label adaptation.
+- dataset: CelebAMask-HQ
+  method: UNet ResNet-18, synthetic data with fine-tuning
+  protocol_stated: Mean F1. Averaged over all the categories excluding the earrings, clothes, and necklace, for a total of 16 categories. Test set. Images resized to 512x512. Trained on synthetic data, then fine-tuned on 24000 CelebAMask training images.
+  protocol_id: null
+  metric: f1
+  value: 91.3
+  source: Appendix B
+  checked: false
+notes: 'Read arXiv v1. Study of the gap between synthetic and real training data; the synthetic images come from the Datagen platform. Not recorded: models trained on synthetic data only and tested on CelebAMask-HQ (80.7 and 86.3 in Table 2; 83 and 83.7 with the Face Synthetics dataset in Section 4.4), runs that use only part of the CelebAMask training set (Table 3, Figure 6, Appendix B), and the Initial Synthetic dataset. Appendix B labels the full training set as 24000 images, while Section 3.1 gives 24,183.'

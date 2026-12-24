@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EHANet: An Effective Hierarchical Aggregation Network for Face Parsing'
+  authors:
+  - Ling Luo
+  - Dingyu Xue
+  - Xinglong Feng
+  year: 2020
+  venue: Applied Sciences
+  doi: 10.3390/app10093135
+  arxiv: null
+method: EHANet
+taxonomy:
+  task: face-parsing
+code: https://github.com/JACKYLUO1991/FaceParsing
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebAMask-HQ
+  method: EHANet + BA
+  protocol_stated: Mean IoU. Over 19 classes including background. Test set (2,824 images). Column mIoU (%). Input 512x512, ResNet18 backbone pretrained on ImageNet, with the boundary-aware branch.
+  protocol_id: null
+  metric: miou
+  value: 77.71
+  source: Table 1
+  checked: false
+- dataset: CelebAMask-HQ
+  method: EHANet + BA (ResNet34)
+  protocol_stated: Mean IoU. Over 19 classes including background. Test set (2,824 images). Column mIoU (%). Input 512x512, ResNet34 backbone, with the boundary-aware branch.
+  protocol_id: null
+  metric: miou
+  value: 78.19
+  source: Table 1
+  checked: false
+- dataset: Helen
+  method: EHANet
+  protocol_stated: Overall F1. Eyebrow, eye, mouth and nose categories combined. Test set. Column Overall F1-Score (%). Pre-processing of Guo et al. ResNet18 backbone (the default of the paper).
+  protocol_id: null
+  metric: f1
+  value: 90.7
+  source: Table 2
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: per-class IoU, pixel accuracy, the row without the boundary-aware branch (76.69 mIoU, also quoted in the introduction), and the ablation, resolution and backbone studies (Tables 3 to 5); the ablations are on the CelebAMask-HQ validation set and Table 5 repeats their 73.00 mIoU; Table 5 gives 76.51 mIoU for ResNet18 at 512x512 and 83 FPS, where Table 1 gives 77.71 at 83 FPS. The paper states the Helen split as 2330 training, 100 validation and 300 test images.'

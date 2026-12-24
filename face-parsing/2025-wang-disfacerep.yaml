@@ -1,0 +1,31 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DisFaceRep: Representation Disentanglement for Co-occurring Facial Components in Weakly Supervised Face Parsing'
+  authors:
+  - Xiaoqin Wang
+  - Xianxu Hou
+  - Meidan Ding
+  - Junliang Chen
+  - Kaijun Deng
+  - Jinheng Xie
+  - Linlin Shen
+  year: 2025
+  venue: Proceedings of the 33rd ACM International Conference on Multimedia
+  doi: 10.1145/3746027.3755285
+  arxiv: '2508.01250'
+method: DisFaceRep
+taxonomy:
+  task: face-parsing
+code: https://github.com/CVI-SZU/DisFaceRep
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebAMask-HQ
+  protocol_stated: 'Mean F1. Background excluded. Test set. Weakly supervised face parsing: DeepLab-V1 with ResNet38 trained on pseudo labels of the training set generated from image-level labels and language supervision, without CRF post-processing. Column test.'
+  protocol_id: null
+  metric: f1
+  value: 40.73
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Weakly supervised setting, not comparable with fully supervised parsing. Not recorded: the validation set (40.44) and the pseudo masks on a subset of 3,820 training images (44.81) of Table 1; models trained on CelebAMask-HQ pseudo labels and tested on LaPa (28.79 test) and Helen (27.66 test) in Table 2, which are cross-dataset; ablations (Tables 3 and 4). The text names DeiT-S as the backbone of the pseudo label model while Table 1 lists ViT-B. The paper says the code will be released at the recorded link.'

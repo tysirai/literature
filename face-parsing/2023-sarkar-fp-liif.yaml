@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Parameter Efficient Local Implicit Image Function Network for Face Segmentation
+  authors:
+  - Mausoom Sarkar
+  - Nikitha SR
+  - Mayur Hemani
+  - Rishabh Jain
+  - Balaji Krishnamurthy
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.02009
+  arxiv: '2303.15122'
+method: FP-LIIF
+taxonomy:
+  task: face-parsing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LaPa
+  protocol_stated: Mean F1. Background class excluded. Test set. Column Mean, row Ours. Input and evaluation at 256x256, no pretraining.
+  protocol_id: null
+  metric: f1
+  value: 92.41
+  source: Table 1
+  checked: false
+- dataset: LaPa
+  protocol_stated: 'Mean F1. Background class excluded. Test set. Column Mean, row Ours512: output generated at 512x512 from a 256x256 input, no pretraining.'
+  protocol_id: null
+  metric: f1
+  value: 92.38
+  source: Table 1
+  checked: false
+- dataset: LaPa
+  protocol_stated: Mean F1. Background class excluded. Test set. Mean over multiple runs, standard deviation 0.06. 256x256, no pretraining.
+  protocol_id: null
+  metric: f1
+  value: 92.35
+  source: Table 7
+  checked: false
+  notes: Table 7 gives the mean over several runs; Table 1 gives 92.41.
+- dataset: CelebAMask-HQ
+  protocol_stated: Mean F1. Background class excluded. Test set. Column Mean, row Ours. Input and evaluation at 256x256, no pretraining.
+  protocol_id: null
+  metric: f1
+  value: 86.07
+  source: Table 2
+  checked: false
+- dataset: CelebAMask-HQ
+  protocol_stated: 'Mean F1. Background class excluded. Test set. Column Mean, row Ours512: output generated at 512x512 from a 256x256 input, no pretraining.'
+  protocol_id: null
+  metric: f1
+  value: 86.14
+  source: Table 2
+  checked: false
+- dataset: CelebAMask-HQ
+  protocol_stated: Mean F1. Background class excluded. Test set. Mean over multiple runs, standard deviation 0.20. 256x256, no pretraining.
+  protocol_id: null
+  metric: f1
+  value: 85.9
+  source: Table 7
+  checked: false
+  notes: Table 7 gives the mean over several runs; Table 2 gives 86.07.
+- dataset: Helen
+  protocol_stated: Overall F1. Background class excluded. Test set. Column Overall, row Ours. Non-aligned Helen face images, 256x256, no pretraining.
+  protocol_id: null
+  metric: f1
+  value: 91.2
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Not recorded: per-class values, the upsampled low-resolution outputs (Ours192 to 256 down to Ours64 to 256), the ablations, and the Helen value of Table 7 (91.12, standard deviation 0.10), for which the paper does not say whether it is the Overall score. The text says that mIoU is used to compare with DML CSR, but no face parsing mIoU value was found in the paper.'

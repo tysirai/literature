@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: RoI Tanh-polar transformer network for face parsing in the wild
+  authors:
+  - Yiming Lin
+  - Jie Shen
+  - Yujiang Wang
+  - Maja Pantic
+  year: 2021
+  venue: Image and Vision Computing
+  doi: 10.1016/j.imavis.2021.104190
+  arxiv: '2102.02717'
+method: RTNet
+taxonomy:
+  task: face-parsing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Helen
+  protocol_stated: Overall F1. Test set (100 images). Column Inner parts. RoI Tanh-polar input 512x512, HybridNet-50 backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: f1
+  value: 92.7
+  source: Table 10
+  checked: false
+- dataset: Helen
+  protocol_stated: Mean F1. Over the foreground classes. Test set (100 images). Column Foreground mean. RoI Tanh-polar input 512x512, HybridNet-50 backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: f1
+  value: 91.8
+  source: Table 10
+  checked: false
+- dataset: LaPa
+  protocol_stated: Mean F1. Over the foreground classes. Test set. Column Mean. RoI Tanh-polar input 512x512, HybridNet-50 backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: f1
+  value: 92.5
+  source: Table 11
+  checked: false
+notes: 'Read arXiv v3. The column Inner parts of Table 10 is recorded as the Helen overall F1; Section 5.2 defines Inner Parts as eyebrows, eyes, lips and inner mouth merged and does not name the nose. Not recorded: per-class F1; results on iBugMask and LFW-PL; Table 7, which gives only region F1 (inner parts, hair, skin) on iBugMask-related settings for models trained on Helen, CelebAMask-HQ (extra classes assigned to background), LaPa and iBugMask; ablations. Table 2 lists 927 LaPa test images, Section 3.1 lists 2,000.'

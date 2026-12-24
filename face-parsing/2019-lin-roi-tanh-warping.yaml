@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face Parsing With RoI Tanh-Warping
+  authors:
+  - Jinpeng Lin
+  - Hao Yang
+  - Dong Chen
+  - Ming Zeng
+  - Fang Wen
+  - Lu Yuan
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00580
+  arxiv: '1906.01342'
+method: RoI Tanh-warping
+taxonomy:
+  task: face-parsing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Helen
+  protocol_stated: Overall F1. Union of all inner facial component (eyes/brows/nose/mouth) labels. Split 2,000 training, 230 validation and 100 test images. F-measure on the original image sized annotations. Column overall. Trained on HELEN.
+  protocol_id: null
+  metric: f1
+  value: 92.4
+  source: Table 1
+  checked: false
+- dataset: Helen
+  protocol_stated: Overall F1. Union of all inner facial component (eyes/brows/nose/mouth) labels. Split 2,000 training, 230 validation and 100 test images. F-measure on the original image sized annotations. Column overall. Trained on HELEN*, the training and validation sets relabeled by the authors.
+  protocol_id: null
+  metric: f1
+  value: 93.1
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. HELEN* is the HELEN training and validation sets with hair and facial skin re-annotated by the authors and the facial component labels reprocessed accordingly; the test set is unchanged. Also reported and not recorded: per-class F-measures on HELEN, LFW-PL (Table 2) and ablation models (Table 3).'
