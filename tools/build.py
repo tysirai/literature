@@ -1,4 +1,4 @@
-"""Build the literature tables: one JSON file per topic, an index and a static page.
+"""Build the literature tables: one JSON file per topic, an index and the static pages.
 
 Each reported value is joined with the TysirAI leaderboard of the topic, when the paper names a
 model of ours (`tysirai_model`) and the board has this model on the same dataset card.
@@ -9,6 +9,7 @@ The boards are read from the base URLs of tools/boards.json (board.json and resu
 """
 
 import argparse
+import html
 import json
 import pathlib
 import shutil
@@ -116,6 +117,7 @@ def build_topic(folder, ours):
         "papers_with_our_model": sum(p["tysirai_model"] is not None for p in papers),
         "papers_with_our_value": len(tested),
         "values": len(results),
+        "datasets": len({r["dataset"] for r in results}),
         "values_checked": sum(r["checked"] for r in results),
     }
     return {"schema": "literature-table/1", "topic": folder.name, "tolerance": TOLERANCE, "tolerance_points": TOLERANCE_POINTS, "coverage": coverage, "papers": papers, "results": results}
@@ -151,7 +153,25 @@ def build(root, out, boards, catalog):
             shutil.copy(out / f"{folder.name}.json", out / f"{OLD_NAMES[folder.name]}.json")
         topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"]})
     (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values()), "modalities": modalities}, indent=1, ensure_ascii=False) + "\n", "utf-8")
-    shutil.copy(ROOT / "tools" / "page.html", out / "index.html")
+    # One file is the three kinds of page: the first page, the page of a task and the lists. The JSON files stay beside the
+    # first page, where the other tools read them.
+    template = (ROOT / "tools" / "page.html").read_text("utf-8")
+
+    def page(path, **values):
+        text = template
+        for key, value in values.items():
+            text = text.replace(f"__{key.upper()}__", html.escape(value))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, "utf-8")
+
+    about = "with the stated protocol and the source of each value."
+    page(out / "index.html", page="home", topic="", title="TysirAI literature tables", h1="Literature tables", description=f"The results that papers report, per task, {about}")
+    page(out / "tasks" / "index.html", page="tasks", topic="", title="Tasks and modalities | TysirAI literature tables", h1="Tasks and modalities",
+         description="The tasks that a paper file of the TysirAI literature tables can name, each with its definition, and the modalities of their inputs.")
+    for topic in topics:
+        title = tasks[topic["topic"]]["title"]
+        page(out / topic["topic"] / "index.html", page="task", topic=topic["topic"], title=f"{title}: reported results | TysirAI literature tables", h1=title,
+             description=f"{title}: {topic['values']} values reported by {topic['papers']} papers on {topic['datasets']} datasets, {about}")
     return topics
 
 
