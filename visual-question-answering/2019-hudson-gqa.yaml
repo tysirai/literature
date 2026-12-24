@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'GQA: A New Dataset for Real-World Visual Reasoning and Compositional Question Answering'
+  authors:
+  - Drew A. Hudson
+  - Christopher D. Manning
+  year: 2019
+  venue: CVPR
+  doi: 10.1109/cvpr.2019.00686
+  arxiv: '1902.09506'
+method: null
+taxonomy:
+  task: visual-question-answering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GQA
+  method: CNN
+  protocol_stated: Test. Row "Accuracy", column "CNN" of Table 1; the caption says all results refer to the test set.
+  protocol_id: null
+  metric: accuracy
+  value: 17.82
+  source: Table 1
+  checked: false
+- dataset: GQA
+  method: LSTM
+  protocol_stated: Test. Row "Accuracy", column "LSTM" of Table 1; the caption says all results refer to the test set.
+  protocol_id: null
+  metric: accuracy
+  value: 41.07
+  source: Table 1
+  checked: false
+- dataset: GQA
+  method: CNN+LSTM
+  protocol_stated: Test. Row "Accuracy", column "CNN+LSTM" of Table 1; the caption says all results refer to the test set.
+  protocol_id: null
+  metric: accuracy
+  value: 46.55
+  source: Table 1
+  checked: false
+- dataset: GQA
+  method: BottomUp
+  protocol_stated: Test. Row "Accuracy", column "BottomUp" of Table 1; the caption says all results refer to the test set.
+  protocol_id: null
+  metric: accuracy
+  value: 49.74
+  source: Table 1
+  checked: false
+- dataset: GQA
+  method: MAC
+  protocol_stated: Test. Row "Accuracy", column "MAC" of Table 1; the caption says all results refer to the test set.
+  protocol_id: null
+  metric: accuracy
+  value: 54.06
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. Introduces the GQA dataset. The recorded values are the overall accuracy of the trained models of Table 1; CNN and LSTM are the image-only and question-only baselines. Not recorded: the Global Prior and Local Prior baselines, the human performance, the accuracy per question type, and the consistency, validity, plausibility, distribution and grounding metrics. Also not recorded: the transfer experiment of Section 4.3 (a MAC model trained on VQA gets 39.8% on GQA before fine-tuning and 46.5% after) and the appendix ablations, where the text gives 53.8% for MAC on the textual questions (Table 1 gives 54.06) and 59.7% on the functional programs. The data is announced at visualreasoning.net; no link to code or weights is recorded.'
