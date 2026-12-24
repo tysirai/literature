@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-view Face Detection Using Deep Convolutional Neural Networks
+  authors:
+  - Sachin Sudhakar Farfade
+  - Mohammad J. Saberian
+  - Li-Jia Li
+  year: 2015
+  venue: Proceedings of the 5th ACM on International Conference on Multimedia Retrieval
+  doi: 10.1145/2671188.2749408
+  arxiv: '1502.02766'
+method: DDFD
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PASCAL-Face
+  protocol_stated: Multi-scale test. Image rescaled 3 times per octave; AlexNet fine-tuned on AFLW; evaluation toolbox of Mathias et al. with corrected annotations; legend name DDFD NMS-avg.
+  protocol_id: null
+  metric: ap
+  value: 91.79
+  source: Figure 10
+  checked: false
+  notes: PASCAL Face was also used to select and tune the parameters of the detector. Figure 9 prints the same value.
+- dataset: AFW
+  protocol_stated: Multi-scale test. Image rescaled 3 times per octave; AlexNet fine-tuned on AFLW; evaluation toolbox of Mathias et al. with corrected annotations; legend name DDFD NMS-avg.
+  protocol_id: null
+  metric: ap
+  value: 96.26
+  source: Figure 10
+  checked: false
+notes: 'Read arXiv v3. The variants DDFD NMS-max (AP 89.76 on PASCAL Face) and the R-CNN detectors of Figure 9 are not recorded. Also reported on FDDB: true positive rate against false positives up to 500, with 0.840 printed for DDFD NMS-avg in the legend of Figure 11.'

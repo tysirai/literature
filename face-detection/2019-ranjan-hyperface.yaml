@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HyperFace: A Deep Multi-Task Learning Framework for Face Detection, Landmark Localization, Pose Estimation, and Gender Recognition'
+  authors:
+  - Rajeev Ranjan
+  - Vishal M. Patel
+  - Rama Chellappa
+  year: 2019
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2017.2781233
+  arxiv: '1603.01249'
+  coverage: partial
+method: HyperFace
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFW
+  method: HyperFace
+  protocol_stated: Test scale not stated. AlexNet-based network; trained on the AFLW dataset; Selective Search region proposals, iterative region proposals and landmarks-based NMS; the paper states that for improved face detection performance an SVM is learned on fc_detection features using the FDDB training splits. Printed as mAP.
+  protocol_id: null
+  metric: ap
+  value: 97.9
+  source: Figure 7(a), Section 5.1
+  checked: false
+- dataset: PASCAL-Face
+  method: HyperFace
+  protocol_stated: Test scale not stated. AlexNet-based network; trained on the AFLW dataset; Selective Search region proposals, iterative region proposals and landmarks-based NMS; the paper states that for improved face detection performance an SVM is learned on fc_detection features using the FDDB training splits. Printed as mAP.
+  protocol_id: null
+  metric: ap
+  value: 92.46
+  source: Figure 7(b), Section 5.1
+  checked: false
+- dataset: AFW
+  method: HF-ResNet
+  protocol_stated: Test scale not stated. ResNet-101 backbone; trained on the AFLW dataset; Selective Search region proposals, iterative region proposals and landmarks-based NMS; the paper states that for improved face detection performance an SVM is learned on fc_detection features using the FDDB training splits. Printed as mAP.
+  protocol_id: null
+  metric: ap
+  value: 99.4
+  source: Figure 7(a), Section 5.1
+  checked: false
+- dataset: PASCAL-Face
+  method: HF-ResNet
+  protocol_stated: Test scale not stated. ResNet-101 backbone; trained on the AFLW dataset; Selective Search region proposals, iterative region proposals and landmarks-based NMS; the paper states that for improved face detection performance an SVM is learned on fc_detection features using the FDDB training splits. Printed as mAP.
+  protocol_id: null
+  metric: ap
+  value: 96.2
+  source: Figure 7(b), Section 5.1
+  checked: false
+notes: 'Read arXiv v3. Only a part of the paper is on face detection; it also covers landmark localization, pose estimation and gender recognition. FDDB: mean average precision as printed on the ROC curve (true positive rate against false positives, axis up to 250): HyperFace 90.1; no FDDB value for HF-ResNet is printed. Not recorded: the baselines R-CNN Face and Multitask Face, the post-processing variants of Figure 13 and Fast-HyperFace (SSD proposals, mAP 97.6 on AFW, Section 5.6). Section 5.1 gives 468 faces for AFW.'

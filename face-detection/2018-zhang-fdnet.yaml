@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face Detection Using Improved Faster RCNN
+  authors:
+  - Changzheng Zhang
+  - Xiang Xu
+  - Dandan Tu
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1802.02142'
+method: FDNet1.0
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. WIDER FACE validation set, Easy subset; shorter side resized to 600, 800, 1000, 1200, 1400 pixels and tested independently, outputs merged with a voted-based NMS; ResNet-v1-101 backbone, trained only on the train set.
+  protocol_id: null
+  metric: ap@easy
+  value: 95.9
+  source: Section 4.2, Figure 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. WIDER FACE validation set, Medium subset; shorter side resized to 600, 800, 1000, 1200, 1400 pixels and tested independently, outputs merged with a voted-based NMS; ResNet-v1-101 backbone, trained only on the train set.
+  protocol_id: null
+  metric: ap@medium
+  value: 94.5
+  source: Section 4.2, Figure 3
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. WIDER FACE validation set, Hard subset; shorter side resized to 600, 800, 1000, 1200, 1400 pixels and tested independently, outputs merged with a voted-based NMS; ResNet-v1-101 backbone, trained only on the train set.
+  protocol_id: null
+  metric: ap@hard
+  value: 87.9
+  source: Section 4.2, Figure 3
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-24. The text says that the method is evaluated on both the validation and the test set, but it prints values for the validation set only. Other benchmarks are not reported. Figure 3 places FDNet1.0 second on Hard, below FAN, and first on Easy and Medium.

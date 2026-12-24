@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SSH: Single Stage Headless Face Detector'
+  authors:
+  - Mahyar Najibi
+  - Pouya Samangouei
+  - Rama Chellappa
+  - Larry S. Davis
+  year: 2017
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2017.522
+  arxiv: '1708.03979'
+method: SSH
+taxonomy:
+  task: face-detection
+code: https://github.com/mahyarnajibi/SSH
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: 'Single-scale test. Row SSH(VGG-16): shortest side up to 1200, longest side below 1600; trained on the WIDER FACE training set; validation set.'
+  protocol_id: null
+  metric: ap@easy
+  value: 91.9
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: 'Single-scale test. Row SSH(VGG-16): shortest side up to 1200, longest side below 1600; trained on the WIDER FACE training set; validation set.'
+  protocol_id: null
+  metric: ap@medium
+  value: 90.7
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: 'Single-scale test. Row SSH(VGG-16): shortest side up to 1200, longest side below 1600; trained on the WIDER FACE training set; validation set.'
+  protocol_id: null
+  metric: ap@hard
+  value: 81.4
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: 'Multi-scale test. Row SSH(VGG-16)+Pyramid: four level image pyramid (shortest sides 500, 800, 1200, 1600); trained on the WIDER FACE training set; validation set.'
+  protocol_id: null
+  metric: ap@easy
+  value: 93.1
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: 'Multi-scale test. Row SSH(VGG-16)+Pyramid: four level image pyramid (shortest sides 500, 800, 1200, 1600); trained on the WIDER FACE training set; validation set.'
+  protocol_id: null
+  metric: ap@medium
+  value: 92.1
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: 'Multi-scale test. Row SSH(VGG-16)+Pyramid: four level image pyramid (shortest sides 500, 800, 1200, 1600); trained on the WIDER FACE training set; validation set.'
+  protocol_id: null
+  metric: ap@hard
+  value: 84.5
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. Image pyramid; legend SSH(VGG-16), test set, printed as 0.927, 0.915, 0.844.
+  protocol_id: null
+  metric: ap@easy
+  value: 92.7
+  source: Figure 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. Image pyramid; legend SSH(VGG-16), test set, printed as 0.927, 0.915, 0.844.
+  protocol_id: null
+  metric: ap@medium
+  value: 91.5
+  source: Figure 5
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Multi-scale test. Image pyramid; legend SSH(VGG-16), test set, printed as 0.927, 0.915, 0.844.
+  protocol_id: null
+  metric: ap@hard
+  value: 84.4
+  source: Figure 5
+  checked: false
+- dataset: PASCAL-Face
+  protocol_stated: Single-scale test. Shortest side 400, longest side below 800; trained on the WIDER FACE training set; legend 'SSH (AP 98.27)'.
+  protocol_id: null
+  metric: ap
+  value: 98.27
+  source: Figure 6c
+  checked: false
+notes: 'Read arXiv v3. The test set curves (Figure 5) are labelled SSH(VGG-16); Section 4.3 says the detections were submitted with an image pyramid. Also reported: FDDB, discrete and continuous ROC curves up to 1,000 false positives (legend values SSH 0.981 discrete, 0.744 continuous). Ablations (Figure 7, Table 3) are not recorded.'

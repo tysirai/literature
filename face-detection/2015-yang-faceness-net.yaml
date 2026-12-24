@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Facial Parts Responses to Face Detection: A Deep Learning Approach'
+  authors:
+  - Shuo Yang
+  - Ping Luo
+  - Chen-Change Loy
+  - Xiaoou Tang
+  year: 2015
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2015.419
+  arxiv: '1509.06451'
+method: Faceness-Net
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PASCAL-Face
+  protocol_stated: Test scale not stated. Two-stage detector on the top 200 MCG proposals re-ranked by faceness; attribute networks trained on CelebFaces, detector trained on AFLW faces and PASCAL VOC 2007 person-free images; PASCAL VOC precision-recall protocol, IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 92.11
+  source: Figure 11
+  checked: false
+- dataset: AFW
+  protocol_stated: Test scale not stated. Two-stage detector on the top 200 MCG proposals re-ranked by faceness; attribute networks trained on CelebFaces, detector trained on AFLW faces and PASCAL VOC 2007 person-free images; PASCAL VOC precision-recall protocol, IoU 0.5.
+  protocol_id: null
+  metric: ap
+  value: 97.2
+  source: Figure 12
+  checked: false
+notes: 'Read arXiv v1. Also reported on FDDB: recall (discrete) against false positives, 90.99% recall printed for Faceness-Net (legend of Figure 10, curves up to 2,000 false positives) and 88.32% at 167 false positives. The fast version (Edgebox proposals) is reported only by its FDDB recall of 87%.'

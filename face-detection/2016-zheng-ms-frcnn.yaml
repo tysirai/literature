@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards a deep learning framework for unconstrained face detection
+  authors:
+  - Yutong Zheng
+  - Chenchen Zhu
+  - Khoa Luu
+  - Chandrasekhar Bhagavatula
+  - T. Hoang Ngan Le
+  - Marios Savvides
+  year: 2016
+  venue: IEEE 8th International Conference on Biometrics Theory, Applications and Systems (BTAS)
+  doi: 10.1109/btas.2016.7791203
+  arxiv: '1612.05322'
+method: MS-FRCNN
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Test
+  protocol_stated: Test scale not stated. Faster R-CNN with multiple scale features (conv3, conv4, conv5) on VGG-16, trained on the WIDER FACE training set (159,424 faces in 12,880 images), evaluated on the testing set. Printed as 0.879, legend entry "MS-FRCNN-0.879".
+  protocol_id: null
+  metric: ap@easy
+  value: 87.9
+  source: Fig. 5 and Section 5.3
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Test scale not stated. Faster R-CNN with multiple scale features (conv3, conv4, conv5) on VGG-16, trained on the WIDER FACE training set (159,424 faces in 12,880 images), evaluated on the testing set. Printed as 0.773, legend entry "MS-FRCNN-0.773".
+  protocol_id: null
+  metric: ap@medium
+  value: 77.3
+  source: Fig. 5 and Section 5.3
+  checked: false
+- dataset: WIDER-FACE-Test
+  protocol_stated: Test scale not stated. Faster R-CNN with multiple scale features (conv3, conv4, conv5) on VGG-16, trained on the WIDER FACE training set (159,424 faces in 12,880 images), evaluated on the testing set. Printed as 0.399, legend entry "MS-FRCNN-0.399".
+  protocol_id: null
+  metric: ap@hard
+  value: 39.9
+  source: Fig. 5 and Section 5.3
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-24. Not recorded: the comparison with Faster R-CNN (Fig. 3, on the validation set: AP 0.329 for MS-FRCNN and 0.188 for Faster R-CNN, with no difficulty subset named in the text) and FDDB (discrete ROC curves, no number printed). The text says MS-FRCNN has the best AP on all levels, while the Fig. 5 legend gives 0.400 on the hard level to Multiscale Cascade CNN against 0.399 for MS-FRCNN.'

@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FDLite: A Single Stage Lightweight Face Detector Network'
+  authors:
+  - Yogesh Aggarwal
+  - Prithwijit Guha
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.19107'
+method: FDLite
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Flip and multi-scale (short edge of the image at [500, 800, 1100, 1400, 1700]), confidence threshold 0.02, NMS Jaccard overlap 0.4, top 750 detections; BLite backbone pre-trained on ImageNet1K, trained on WIDER FACE.
+  protocol_id: null
+  metric: ap@easy
+  value: 92.305
+  source: Table 2
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Flip and multi-scale (short edge of the image at [500, 800, 1100, 1400, 1700]), confidence threshold 0.02, NMS Jaccard overlap 0.4, top 750 detections; BLite backbone pre-trained on ImageNet1K, trained on WIDER FACE.
+  protocol_id: null
+  metric: ap@medium
+  value: 89.906
+  source: Table 2
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Flip and multi-scale (short edge of the image at [500, 800, 1100, 1400, 1700]), confidence threshold 0.02, NMS Jaccard overlap 0.4, top 750 detections; BLite backbone pre-trained on ImageNet1K, trained on WIDER FACE.
+  protocol_id: null
+  metric: ap@hard
+  value: 82.302
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. FDDB is also reported: true positive rate of 97.86% at 1,000 false positives on the original images (discrete or continuous score not stated). The running text gives different rounded WIDER FACE values than Table 2: 92.3, 89.9 and 82.1 in one sentence, 92.3, 89.9 and 82.2 in another, and 92.3, 89.8 and 82.2 in the abstract and introduction; the Figure 1 caption gives 82.3 on Hard. The ablation Table 3 has a row with 92.3, 89.8 and 82.4. The parameter count is given as 0.26M in the abstract and introduction and as 0.24M elsewhere.'

@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'YOLO-FaceV2: A scale and occlusion aware face detector'
+  authors:
+  - Ziping Yu
+  - Hongbo Huang
+  - Weijun Chen
+  - Yongxin Su
+  - Yahui Liu
+  - Xiuying Wang
+  year: 2024
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2024.110714
+  arxiv: '2208.02019'
+method: YOLO-FaceV2
+taxonomy:
+  task: face-detection
+code: https://github.com/Krasjet-Yu/YOLO-FaceV2
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Test scale not stated. WiderFace validation set, trained on the WiderFace training set, YOLOv5-based detector with CSPDarknet53 backbone, NMS IoU 0.5; printed as 0.987.
+  protocol_id: null
+  metric: ap@easy
+  value: 98.7
+  source: Table 4
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Test scale not stated. WiderFace validation set, trained on the WiderFace training set, YOLOv5-based detector with CSPDarknet53 backbone, NMS IoU 0.5; printed as 0.972.
+  protocol_id: null
+  metric: ap@medium
+  value: 97.2
+  source: Table 4
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Test scale not stated. WiderFace validation set, trained on the WiderFace training set, YOLOv5-based detector with CSPDarknet53 backbone, NMS IoU 0.5; printed as 0.877.
+  protocol_id: null
+  metric: ap@hard
+  value: 87.7
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. Values are those of the YOLO-FaceV2 row of Table 4, which match the legends of Figure 6. The last row of the ablation Table 2 (all modules) prints 98.78, 97.39 and 87.75. The text says the data of Table 4 is obtained from the official website of WiderFace, and that the model was evaluated on the validation and test sets, but no test set value is printed.

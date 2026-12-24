@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Fast and Accurate System for Face Detection, Identification, and Verification
+  authors:
+  - Rajeev Ranjan
+  - Ankan Bansal
+  - Jingxiao Zheng
+  - Hongyu Xu
+  - Joshua Gleason
+  - Boyu Lu
+  - Anirudh Nanduri
+  - Jun-Cheng Chen
+  - Carlos Castillo
+  - Rama Chellappa
+  year: 2019
+  venue: IEEE Transactions on Biometrics, Behavior, and Identity Science
+  doi: 10.1109/tbiom.2019.2908436
+  arxiv: '1809.07586'
+  coverage: partial
+method: DPSSD
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Input resized so that the minimum side is 512 pixels, and an image pyramid as in HR to further improve detection; trained on the WIDER FACE training set. Printed as mAP 0.925.
+  protocol_id: null
+  metric: ap@easy
+  value: 92.5
+  source: Section 4.1.1, Figure 7
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Input resized so that the minimum side is 512 pixels, and an image pyramid as in HR to further improve detection; trained on the WIDER FACE training set. Printed as mAP 0.908.
+  protocol_id: null
+  metric: ap@medium
+  value: 90.8
+  source: Section 4.1.1, Figure 7
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Input resized so that the minimum side is 512 pixels, and an image pyramid as in HR to further improve detection; trained on the WIDER FACE training set. Printed as mAP 0.857.
+  protocol_id: null
+  metric: ap@hard
+  value: 85.7
+  source: Section 4.1.1, Figure 7
+  checked: false
+- dataset: PASCAL-Face
+  protocol_stated: Multi-scale test. Input resized so that the minimum side is 512 pixels, and an image pyramid as in HR to further improve detection; trained on the WIDER FACE training set. Printed as mAP 96.11%.
+  protocol_id: null
+  metric: ap
+  value: 96.11
+  source: Section 4.1.4, Figure 10
+  checked: false
+notes: 'Read arXiv v1. Only a part of the paper is on face detection (the DPSSD detector); the rest is face alignment, identification and verification (IJB-A, IJB-B, IJB-C, CS5). Also reports UFDD (mAP 0.706) and FDDB: discrete protocol ROC, printed as mAP 0.969 (the number of false positives is not stated in the text).'

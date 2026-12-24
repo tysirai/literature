@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RetinaFace: Single-Shot Multi-Level Face Localisation in the Wild'
+  authors:
+  - Jiankang Deng
+  - Jia Guo
+  - Evangelos Ververas
+  - Irene Kotsia
+  - Stefanos Zafeiriou
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00525
+  arxiv: null
+  coverage: partial
+method: RetinaFace
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  method: RetinaFace (ResNet-50)
+  protocol_stated: Multi-scale test. Flipping and multi-scale testing (shorter image size at [500, 800, 1100, 1400, 1700]) with box voting; trained on the WIDER FACE training set with the extra landmark and 3D vertex annotations of the paper; ResNet-50 backbone, row 'L5pts+mesh', validation set.
+  protocol_id: null
+  metric: ap@easy
+  value: 96.713
+  source: Table 1
+  checked: false
+  notes: Full model row of the ablation table (all components, landmark and mesh branches). The caption names both the validation subset and the Hard test subset; the text puts the settings on the validation set and the average AP column on the Hard test subset.
+- dataset: WIDER-FACE-Detection
+  method: RetinaFace (ResNet-50)
+  protocol_stated: Multi-scale test. Flipping and multi-scale testing (shorter image size at [500, 800, 1100, 1400, 1700]) with box voting; trained on the WIDER FACE training set with the extra landmark and 3D vertex annotations of the paper; ResNet-50 backbone, row 'L5pts+mesh', validation set.
+  protocol_id: null
+  metric: ap@medium
+  value: 96.082
+  source: Table 1
+  checked: false
+  notes: Full model row of the ablation table (all components, landmark and mesh branches). The caption names both the validation subset and the Hard test subset; the text puts the settings on the validation set and the average AP column on the Hard test subset.
+- dataset: WIDER-FACE-Detection
+  method: RetinaFace (ResNet-50)
+  protocol_stated: Multi-scale test. Flipping and multi-scale testing (shorter image size at [500, 800, 1100, 1400, 1700]) with box voting; trained on the WIDER FACE training set with the extra landmark and 3D vertex annotations of the paper; ResNet-50 backbone, row 'L5pts+mesh', validation set.
+  protocol_id: null
+  metric: ap@hard
+  value: 91.447
+  source: Table 1
+  checked: false
+  notes: Full model row of the ablation table (all components, landmark and mesh branches). The caption names both the validation subset and the Hard test subset; the text puts the settings on the validation set and the average AP column on the Hard test subset.
+- dataset: WIDER-FACE-Test
+  method: RetinaFace (ResNet-152)
+  protocol_stated: Multi-scale test. Flipping and multi-scale testing (shorter image size at [500, 800, 1100, 1400, 1700]) with box voting; trained on the WIDER FACE training set with the extra landmark and 3D vertex annotations of the paper; ResNet-152 backbone, test set Hard subset, results submitted to the organisers; printed as 91.7% and 0.917.
+  protocol_id: null
+  metric: ap@hard
+  value: 91.7
+  source: Section 4.3 and Figure 7
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: average AP over IoU 0.50:0.05:0.95 (Table 1, 55.02 for the full ResNet-50 model). The other tasks of the paper (five facial landmarks, 3D vertex regression, pose, segmentation) are outside face detection. The training set annotations of FDDB are used for other tasks; no FDDB detection result is reported. The arXiv preprint (1905.00641) is in 2019-deng-retinaface.yaml and prints other values.'

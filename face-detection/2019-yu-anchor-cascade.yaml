@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: Anchor Cascade for Efficient Face Detection
+  authors:
+  - Baosheng Yu
+  - Dacheng Tao
+  year: 2019
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2018.2886790
+  arxiv: '1805.03363'
+method: Anchor Cascade
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  method: APN24+RNet48
+  protocol_stated: Multi-scale test. Coarse image pyramid with anchors, min-face Smin = 8, nC = 3; trained on samples from the WIDER FACE training set, tested on the validation set; printed as 0.883.
+  protocol_id: null
+  metric: ap@easy
+  value: 88.3
+  source: Table III
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: APN24+RNet48
+  protocol_stated: Multi-scale test. Coarse image pyramid with anchors, min-face Smin = 8, nC = 3; trained on samples from the WIDER FACE training set, tested on the validation set; printed as 0.879.
+  protocol_id: null
+  metric: ap@medium
+  value: 87.9
+  source: Table III
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: APN24+RNet48
+  protocol_stated: Multi-scale test. Coarse image pyramid with anchors, min-face Smin = 8, nC = 3; trained on samples from the WIDER FACE training set, tested on the validation set; printed as 0.761.
+  protocol_id: null
+  metric: ap@hard
+  value: 76.1
+  source: Table III
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: APN24+RNet48+RNet96
+  protocol_stated: Multi-scale test. Coarse image pyramid with anchors, min-face Smin = 8, nC = 3; trained on samples from the WIDER FACE training set, tested on the validation set; printed as 0.906.
+  protocol_id: null
+  metric: ap@easy
+  value: 90.6
+  source: Table III
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: APN24+RNet48+RNet96
+  protocol_stated: Multi-scale test. Coarse image pyramid with anchors, min-face Smin = 8, nC = 3; trained on samples from the WIDER FACE training set, tested on the validation set; printed as 0.895.
+  protocol_id: null
+  metric: ap@medium
+  value: 89.5
+  source: Table III
+  checked: false
+- dataset: WIDER-FACE-Detection
+  method: APN24+RNet48+RNet96
+  protocol_stated: Multi-scale test. Coarse image pyramid with anchors, min-face Smin = 8, nC = 3; trained on samples from the WIDER FACE training set, tested on the validation set; printed as 0.801.
+  protocol_id: null
+  metric: ap@hard
+  value: 80.1
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. APN24+RNet48 is the two-stage and APN24+RNet48+RNet96 the three-stage anchor cascade; Figure 12 labels the three-stage values Anchor Cascade. Also reports FDDB, not recorded: discrete true positive (detection) rate at 1,000 false positives, 97.04 percent for the two-stage detector (Table II) and 98.37 percent for the three-stage detector (text and Figure 13); and the proposal recall of the first stage on FDDB and WIDER FACE.'

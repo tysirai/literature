@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: Group Sampling for Scale Invariant Face Detection
+  authors:
+  - Xiang Ming
+  - Fangyun Wei
+  - Ting Zhang
+  - Dong Chen
+  - Fang Wen
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00356
+  arxiv: null
+method: Group Sampling
+taxonomy:
+  task: face-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. ResNet-50 FPN (finest level) with group sampling and Fast R-CNN, IoU least square loss, pre-trained on ImageNet (torchvision) and fine-tuned on the WIDER FACE training set; image pyramid, test image side at most 3000 pixels. Final model, last row of the table (+ Group Sampling).
+  protocol_id: null
+  metric: ap@easy
+  value: 96.2
+  source: Table 5, Figure 5
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. ResNet-50 FPN (finest level) with group sampling and Fast R-CNN, IoU least square loss, pre-trained on ImageNet (torchvision) and fine-tuned on the WIDER FACE training set; image pyramid, test image side at most 3000 pixels. Final model, last row of the table (+ Group Sampling).
+  protocol_id: null
+  metric: ap@medium
+  value: 95.5
+  source: Table 5, Figure 5
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. ResNet-50 FPN (finest level) with group sampling and Fast R-CNN, IoU least square loss, pre-trained on ImageNet (torchvision) and fine-tuned on the WIDER FACE training set; image pyramid, test image side at most 3000 pixels. Final model, last row of the table (+ Group Sampling).
+  protocol_id: null
+  metric: ap@hard
+  value: 91.1
+  source: Table 5, Figure 5
+  checked: false
+notes: 'Read the open-access copy of the publisher. The running text differs from Table 5 and Figure 5 for the final model: Section 6.3 gives 96.3, 95.6 and 91.2, and Section 7 gives 96.2, 95.7 and 91.1. Section 5 mentions testing on the WIDER FACE testing set, but no test set value is given. FDDB: discontinuous score, true positive rate 0.966 with at most 200 false positives (Figure 6). Ablation tables are not recorded.'

@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Weave Mamba Fusion: Global Cross-Scale Interaction for Lightweight Face Detection'
+  authors:
+  - Dohun Kim
+  - Jinmyung Jung
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2610.05865'
+method: WeaveFace
+taxonomy:
+  task: face-detection
+code: https://github.com/dohun-mat/WeaveMambaFusion
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Input images are resized to multiple scales and the predictions merged by NMS; EResNet backbone, WeaveBiFPN neck, training images resized to 640x640, landmark branch trained with the five-point annotations of RetinaFace. Column Easy.
+  protocol_id: null
+  metric: ap@easy
+  value: 94.33
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Input images are resized to multiple scales and the predictions merged by NMS; EResNet backbone, WeaveBiFPN neck, training images resized to 640x640, landmark branch trained with the five-point annotations of RetinaFace. Column Medium.
+  protocol_id: null
+  metric: ap@medium
+  value: 92.76
+  source: Table 1
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Input images are resized to multiple scales and the predictions merged by NMS; EResNet backbone, WeaveBiFPN neck, training images resized to 640x640, landmark branch trained with the five-point annotations of RetinaFace. Column Hard.
+  protocol_id: null
+  metric: ap@hard
+  value: 87.14
+  source: Table 1
+  checked: false
+- dataset: AFW
+  protocol_stated: Multi-scale test. Without fine-tuning, trained solely on WIDER FACE, AP protocol of Mathias et al. Column AFW AP (%).
+  protocol_id: null
+  metric: ap
+  value: 99.5
+  source: Table 2
+  checked: false
+- dataset: PASCAL-Face
+  protocol_stated: Multi-scale test. Without fine-tuning, trained solely on WIDER FACE, AP protocol of Mathias et al. Column PASCAL AP (%).
+  protocol_id: null
+  metric: ap
+  value: 98.77
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The statement of multi-scale testing is in the implementation details (Section 4.1); Table 2 (AFW, PASCAL Face) does not restate the test scales. Not recorded: the backbone variants of Appendix A Table 7 (MobileNetV1-0.25, ResNet-50, ResNet-152), the fusion, topology, divisor and scan count ablations (Tables 3 to 6), and generic object detection on COCO val2017 and PASCAL VOC (Table 9). The qualitative comparison of Fig. 4 uses single-scale inference (short side 1600).'

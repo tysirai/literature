@@ -26,7 +26,7 @@ NOT_TOPICS = {"schema", "tools", "build"}
 OLD_NAMES = {"facial-age-estimation": "age", "visual-question-answering": "vlm"}
 TOLERANCE = 0.05  # mae: relative to the reported value
 TOLERANCE_POINTS = 1.0  # cs@N, accuracy and f1: percentage points (5 % of 90 would be 4.5 points)
-PERCENT = ("cs@", "accuracy", "f1", "anls", "miou", "acer", "apcer", "bpcer", "hter", "eer", "auroc")  # the metrics that the paper files store in percent and the boards as a share
+PERCENT = ("cs@", "accuracy", "f1", "anls", "miou", "acer", "apcer", "bpcer", "hter", "eer", "auroc", "ap")  # the metrics that the paper files store in percent and the boards as a share
 # Per topic, the metric card of a metric that is named differently here. In `facial-age-estimation`, papers call the accuracy
 # over age groups accuracy, and the metric cards and the boards name the computation. In another topic,
 # `accuracy` is the card `accuracy`.

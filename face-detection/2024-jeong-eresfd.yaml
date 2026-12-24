@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EResFD: Rediscovery of the Effectiveness of Standard Convolution for Lightweight Face Detection'
+  authors:
+  - Joonhyun Jeong
+  - Beomyoung Kim
+  - Joonsang Yu
+  - YoungJoon Yoo
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv57701.2024.00103
+  arxiv: '2204.01209'
+method: EResFD
+taxonomy:
+  task: face-detection
+code: https://github.com/clovaai/EResFD
+weights: null
+tysirai_model: null
+results:
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Flip and multi-scale testing, predictions merged by box voting at IoU 0.3, WIDER FACE validation set, EResNet-1x backbone with SepFPN + CCPM, trained on WIDER FACE; printed as 89.02.
+  protocol_id: null
+  metric: ap@easy
+  value: 89.02
+  source: Table 8
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Flip and multi-scale testing, predictions merged by box voting at IoU 0.3, WIDER FACE validation set, EResNet-1x backbone with SepFPN + CCPM, trained on WIDER FACE; printed as 87.96.
+  protocol_id: null
+  metric: ap@medium
+  value: 87.96
+  source: Table 8
+  checked: false
+- dataset: WIDER-FACE-Detection
+  protocol_stated: Multi-scale test. Flip and multi-scale testing, predictions merged by box voting at IoU 0.3, WIDER FACE validation set, EResNet-1x backbone with SepFPN + CCPM, trained on WIDER FACE; printed as 80.41.
+  protocol_id: null
+  metric: ap@hard
+  value: 80.41
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v3. Values are those of the EResFD row with SepFPN + CCPM in Table 8; the rows without these modules are ablations. The supplementary Table 2 gives the same model rounded (89.0, 87.9, 80.4). Not recorded: the overall mAP (85.80), larger width multipliers shown only in figures, and landmark detection on AFLW.'
