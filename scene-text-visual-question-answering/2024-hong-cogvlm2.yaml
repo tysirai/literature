@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CogVLM2: Visual Language Models for Image and Video Understanding'
+  authors:
+  - Wenyi Hong
+  - Weihan Wang
+  - Ming Ding
+  - Wenmeng Yu
+  - Qingsong Lv
+  - Yan Wang
+  - Yean Cheng
+  - Shiyu Huang
+  - Junhui Ji
+  - Zhao Xue
+  - Lei Zhao
+  - Zhuoyi Yang
+  - Xiaotao Gu
+  - Xiaohan Zhang
+  - Guanyu Feng
+  - Da Yin
+  - Zihan Wang
+  - Ji Qi
+  - Xixuan Song
+  - Peng Zhang
+  - Debing Liu
+  - Bin Xu
+  - Juanzi Li
+  - Yuxiao Dong
+  - Jie Tang
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2408.16500'
+  coverage: partial
+method: CogVLM2
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/THUDM/CogVLM2
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 4 (image understanding comparison on popular benchmarks), which the paper calls "performance". Table 2 marks DocVQA as a training dataset of CogVLM2.
+  protocol_id: null
+  metric: anls
+  method: CogVLM2-LLaMA3
+  value: 92.3
+  source: Table 4
+  checked: false
+- dataset: DocVQA
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 4 (image understanding comparison on popular benchmarks), which the paper calls "performance". Table 2 marks DocVQA as a training dataset of GLM4V-9B.
+  protocol_id: null
+  metric: anls
+  method: GLM-4V-9B
+  value: 81.0
+  source: Table 4
+  checked: false
+- dataset: DocVQA
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 4 (image understanding comparison on popular benchmarks), which the paper calls "performance".
+  protocol_id: null
+  metric: anls
+  method: GLM-4V-Plus
+  value: 92.3
+  source: Table 4
+  checked: false
+- dataset: TextVQA
+  method: CogVLM2-LLaMA3
+  protocol_stated: Split not stated. Column "TextVQA".
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 4
+  checked: false
+- dataset: TextVQA
+  method: GLM-4V-9B
+  protocol_stated: Split not stated. Column "TextVQA".
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 4
+  checked: false
+- dataset: TextVQA
+  method: GLM-4V-Plus
+  protocol_stated: Split not stated. Column "TextVQA".
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 4
+  checked: false
+  notes: Listed under "Ours"; the paper describes it as available through an API.
+notes: 'Read arXiv v1. DocVQA: Table 4 gives one DocVQA value for CogVLM2-LLaMA3, GLM-4V-9B and GLM-4V-Plus; the rows of other models and the radar chart of Figure 4 are not recorded. The introduction says CogVLM2 achieves top scores on DocVQA among other benchmarks, but in Table 4 its 92.3 is below Qwen-VL-Max (93.1) and InternVL2-26B (92.9). TextVQA: Table 4 reports TextVQA accuracy for CogVLM2-LLaMA3, GLM-4V-9B and GLM-4V-Plus, without naming the split. The radar chart of Figure 4 is not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-hong-cogvlm2.yaml`.'

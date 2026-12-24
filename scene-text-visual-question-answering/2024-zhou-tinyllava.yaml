@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TinyLLaVA: A Framework of Small-scale Large Multimodal Models'
+  authors:
+  - Baichuan Zhou
+  - Ying Hu
+  - Xi Weng
+  - Junlong Jia
+  - Jie Luo
+  - Xien Liu
+  - Ji Wu
+  - Lei Huang
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2402.14289'
+  coverage: partial
+method: TinyLLaVA
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/DLCV-BUAA/TinyLLaVABench
+weights: null
+tysirai_model: null
+results:
+- dataset: TextVQA
+  method: TinyLLaVA-share-C-Phi
+  protocol_stated: Split not stated. Column VQA^T.
+  protocol_id: null
+  metric: accuracy
+  value: 53.5
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: TinyLLaVA-share-Sig-Phi
+  protocol_stated: Split not stated. Column VQA^T.
+  protocol_id: null
+  metric: accuracy
+  value: 59.1
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. TextVQA: TextVQA (column VQA^T) is reported for twelve TinyLLaVA variants in Table A1, and Table 3 repeats the two share-recipe Phi-2 variants. The appendix description of the benchmark mentions the test set of TextVQA, but no table or setup sentence names the split of the values. Only the two models of Table 3 are recorded; the other variants of Table A1 are not, as for the other benchmarks. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-zhou-tinyllava.yaml`.'

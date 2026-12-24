@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improved Baselines with Visual Instruction Tuning
+  authors:
+  - Haotian Liu
+  - Chunyuan Li
+  - Yuheng Li
+  - Yong Jae Lee
+  year: 2024
+  venue: CVPR
+  doi: 10.1109/cvpr52733.2024.02484
+  arxiv: '2310.03744'
+  coverage: partial
+method: LLaVA-1.5
+taxonomy:
+  task: scene-text-visual-question-answering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: TextVQA
+  method: LLaVA-1.5-7B
+  protocol_stated: Split not stated. Column "TextVQA"; 336x336 input; no mark of training set seen on this column for this row. The paper says TextVQA requires "processing the noisy outputs from the OCR engine".
+  protocol_id: null
+  metric: accuracy
+  value: 58.2
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: LLaVA-1.5-13B
+  protocol_stated: Split not stated. Column "TextVQA"; 336x336 input; no mark of training set seen on this column for this row. The paper says TextVQA requires "processing the noisy outputs from the OCR engine".
+  protocol_id: null
+  metric: accuracy
+  value: 61.3
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: LLaVA-1.5-13B-HD
+  protocol_stated: Split not stated. Column "TextVQA"; 448x448 input; no mark of training set seen on this column for this row. The paper says TextVQA requires "processing the noisy outputs from the OCR engine".
+  protocol_id: null
+  metric: accuracy
+  value: 62.5
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. TextVQA: Table 3 gives TextVQA for LLaVA-1.5 7B, 13B and 13B-HD, without naming the split. The ablations on LLM choice and data size show TextVQA only as relative performance in Figures 3 and 4 and are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-liu-llava-1.5.yaml`.'

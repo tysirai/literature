@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'InternLM-XComposer2-4KHD: A Pioneering Large Vision-Language Model Handling Resolutions from 336 Pixels to 4K HD'
+  authors:
+  - Xiaoyi Dong
+  - Pan Zhang
+  - Yuhang Zang
+  - Yuhang Cao
+  - Bin Wang
+  - Linke Ouyang
+  - Songyang Zhang
+  - Haodong Duan
+  - Wenwei Zhang
+  - Yining Li
+  - Hang Yan
+  - Yang Gao
+  - Zhe Chen
+  - Xinyue Zhang
+  - Wei Li
+  - Jingwen Li
+  - Wenhai Wang
+  - Kai Chen
+  - Conghui He
+  - Xingcheng Zhang
+  - Jifeng Dai
+  - Yu Qiao
+  - Dahua Lin
+  - Jiaqi Wang
+  year: 2024
+  venue: NeurIPS
+  doi: 10.52202/079017-1348
+  arxiv: '2404.06512'
+  coverage: partial
+method: InternLM-XComposer2-4KHD
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/InternLM/InternLM-XComposer
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: InternLM-XComposer2-4KHD
+  protocol_stated: Test. Metric not named. Column "Doc VQA" of Table 3; the split is in the column "DocVQA^Test" of Table 5 (same value); the text says "a score of 90.0% on DocVQA". DocVQA is in the supervised fine-tuning data (Table 2); evaluation mainly with the OpenCompass VLMEvalKit.
+  protocol_id: null
+  metric: anls
+  value: 90.0
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: InternLM-XComposer2-4KHD
+  protocol_stated: Val. Column "Text VQA" of Table 3; the split is in the column "TextVQA^Val" of Table 5 (same value). TextVQA is in the supervised fine-tuning data (Table 2); evaluation mainly with the OpenCompass VLMEvalKit.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. DocVQA: Table 3 gives 90.0 for IXC2-4KHD, repeated in Table 5 with the test split. The values on the validation set for other resolution settings (Figure 5 and the column Doc of Table 6) are not recorded, nor are the IXC2-VL row (57.7) and the other models. TextVQA: Table 3 gives 77.2 for IXC2-4KHD, repeated in Table 5 on the validation set. The resolution and design ablations (Figure 5, Tables 6 to 9; Tables 8 and 9 repeat 77.2 for the final setting) and the rows of other models, including IXC2-VL (70.1), are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-dong-internlm-xcomposer2-4khd.yaml`.'

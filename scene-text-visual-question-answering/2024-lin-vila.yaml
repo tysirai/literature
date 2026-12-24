@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VILA: On Pre-training for Visual Language Models'
+  authors:
+  - Ji Lin
+  - Hongxu Yin
+  - Wei Ping
+  - Yao Lu
+  - Pavlo Molchanov
+  - Andrew Tao
+  - Huizi Mao
+  - Jan Kautz
+  - Mohammad Shoeybi
+  - Song Han
+  year: 2024
+  venue: CVPR
+  doi: 10.1109/cvpr52733.2024.02520
+  arxiv: '2312.07533'
+  coverage: partial
+method: VILA
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/NVlabs/VILA
+weights: null
+tysirai_model: null
+results:
+- dataset: TextVQA
+  method: VILA-7B
+  protocol_stated: Split not stated. Column "VQA^T" of Table 5; the caption marks with "*" the datasets whose training images were seen, and this column carries no mark.
+  protocol_id: null
+  metric: accuracy
+  value: 64.4
+  source: Table 5
+  checked: false
+- dataset: TextVQA
+  method: VILA-13B
+  protocol_stated: Split not stated. Column "VQA^T" of Table 5; the caption marks with "*" the datasets whose training images were seen, and this column carries no mark.
+  protocol_id: null
+  metric: accuracy
+  value: 66.6
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v4. TextVQA: TextVQA (column VQA^T): Table 5 gives one value for VILA-7B and VILA-13B without naming the split. The row +ShareGPT4V (65.3), the ablations of Tables 1 and 7 (a different evaluation protocol), the LoRA comparison of Table 9 (64.4, equal to VILA-7B) and the rows of other models are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-lin-vila.yaml`.'

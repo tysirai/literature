@@ -471,86 +471,6 @@ results:
   value: 77.2
   source: Table 8
   checked: false
-- dataset: DocVQA
-  method: Eagle-X5 (Llama3-8B, Cambrian-1 data)
-  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 8, in the group "OCR and Chart"; same training data as Cambrian-1.
-  protocol_id: null
-  metric: anls
-  value: 87.1
-  source: Table 8
-  checked: false
-- dataset: DocVQA
-  method: Eagle-X5 (Vicuna-13B, Cambrian-1 data)
-  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 8, in the group "OCR and Chart"; same training data as Cambrian-1.
-  protocol_id: null
-  metric: anls
-  value: 86.7
-  source: Table 8
-  checked: false
-- dataset: DocVQA
-  method: Eagle-X5 (Yi-34B, Cambrian-1 data)
-  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 8, in the group "OCR and Chart"; same training data as Cambrian-1.
-  protocol_id: null
-  metric: anls
-  value: 83.0
-  source: Table 8
-  checked: false
-- dataset: TextVQA
-  method: Eagle-X5 (Vicuna-7B & Qwen-7B)
-  protocol_stated: Split not stated. Column "TextVQA" of Table 6. Base training data (Eagle1.8M).
-  protocol_id: null
-  metric: accuracy
-  value: 71.2
-  source: Table 6
-  checked: false
-- dataset: TextVQA
-  method: Eagle-X5 (+Pre-Align) (Vicuna-7B & Qwen-7B)
-  protocol_stated: Split not stated. Column "TextVQA" of Table 6. Base training data (Eagle1.8M).
-  protocol_id: null
-  metric: accuracy
-  value: 71.9
-  source: Table 6
-  checked: false
-- dataset: TextVQA
-  method: Eagle-X5 (Vicuna-13B)
-  protocol_stated: Split not stated. Column "TextVQA" of Table 6. Base training data (Eagle1.8M).
-  protocol_id: null
-  metric: accuracy
-  value: 74.2
-  source: Table 6
-  checked: false
-- dataset: TextVQA
-  method: Eagle-X5 (+Pre-Align) (Vicuna-13B)
-  protocol_stated: Split not stated. Column "TextVQA" of Table 6. Base training data (Eagle1.8M).
-  protocol_id: null
-  metric: accuracy
-  value: 73.3
-  source: Table 6
-  checked: false
-- dataset: TextVQA
-  method: Eagle-X5 (Llama3-8B, Cambrian-1 data)
-  protocol_stated: Split not stated. Column "TextVQA" of Table 8, in the group "OCR and Chart". Same pre-training and supervised fine-tuning data as Cambrian-1.
-  protocol_id: null
-  metric: accuracy
-  value: 76.7
-  source: Table 8
-  checked: false
-- dataset: TextVQA
-  method: Eagle-X5 (Vicuna-13B, Cambrian-1 data)
-  protocol_stated: Split not stated. Column "TextVQA" of Table 8, in the group "OCR and Chart". Same pre-training and supervised fine-tuning data as Cambrian-1.
-  protocol_id: null
-  metric: accuracy
-  value: 74.9
-  source: Table 8
-  checked: false
-- dataset: TextVQA
-  method: Eagle-X5 (Yi-34B, Cambrian-1 data)
-  protocol_stated: Split not stated. Column "TextVQA" of Table 8, in the group "OCR and Chart". Same pre-training and supervised fine-tuning data as Cambrian-1.
-  protocol_id: null
-  metric: accuracy
-  value: 78.8
-  source: Table 8
-  checked: false
 - dataset: AI2D
   method: Eagle-X5 (Llama3-8B, Cambrian-1 data)
   protocol_stated: Split not stated. Column "AI2D" of Table 8 (Knowledge group), results with the same training data as Cambrian-1. Setup not stated.
@@ -775,4 +695,4 @@ results:
   value: 69.5
   source: Table 8
   checked: false
-notes: 'Read arXiv v2. Models: Eagle-X5 with Vicuna-7B (the Table 6 block is labelled Vicuna-7B & Qwen-7B, so the LLM of the 7B rows is not stated per row), Vicuna-13B, Llama3-8B and Yi-34B backbones; Table 6 (base training data) also has a +Pre-Align variant, Table 8 uses the Cambrian-1 training data. The design-space tables have no MMMU column. Rows of other models in Tables 6 and 8 are not recorded. POPE: Table 6 gives POPE as F1-score for Eagle-X5 with and without Pre-Align at two LLM sizes, without the random, popular or adversarial setting. Table 8 (Cambrian-1 data) has no POPE column; POPE columns in the ablation Tables 9 to 13 are not recorded. MMBench: The evaluation paragraph states the en_dev split for MMBench; it is applied to Table 6 and to Table 8 (Cambrian-1 training data), which does not restate it. The group header of the 7B block in Table 6 reads "Vicuna-7B & Qwen-7B" and the paper does not say which backbone each Eagle row uses. MME: Tables 6 and 8 report the MME perception score of Eagle-X5 (with and without Pre-Align in Table 6). In Table 6 the 7B block carries the label "Vicuna-7B & Qwen-7B" and does not say which of the two LLMs the Eagle rows use, so the name keeps the label. The cognition score and the ablation values (Tables 10, 12, 13, Fig. 1) are not recorded. SEED-Bench: Table 6 reports the SEED image split for Eagle-X5 and Eagle-X5 (+Pre-Align) at two sizes; Table 8 reports SEED for Eagle-X5 with three language models; Section 3.2 says the image split is reported in the paper. The ablation rows (Tables 7, 13 and the encoder tables) are not recorded. MathVista: Table 6 (base training data) and Table 8 (Cambrian-1 training data) report MathVista for Eagle-X5; the split is stated in the text on Table 6 (test-mini) and assumed for Table 8 as the same evaluation paragraph. Backbone is added to the method name to tell rows apart. Rows of other models are not recorded. OCRBench: OCRBench is reported in Table 6 (points of 1000, column "OCR") and, as a value on a scale of 100, in Table 8 (column "OCR", not named OCRBench there); the two tables use different training data. The ablation tables 9 to 13 have an "OCR" column that is not recorded. Rows of other models are not recorded. ChartQA: ChartQA: Table 6 (base training data) gives Eagle-X5 with and without Pre-Align at two LLM sizes and Table 8 (Cambrian-1 training data) gives three language models; neither names the split. The ablation tables 9 to 13 and the rows of other models are not recorded. DocVQA: DocVQA is reported for Eagle-X5 with three language models in Table 8, without split or metric name; Table 6 (base training data) has no DocVQA column. The ablation tables 9 to 13 and the rows of other models are not recorded. TextVQA: Table 6 (base training data) gives Eagle-X5 with and without Pre-Align at two LLM sizes and Table 8 (Cambrian-1 training data) gives three language models; neither names the split. The design-space figures and tables of Section 2 and the rows of other models are not recorded. AI2D: Table 8 gives AI2D for Eagle-X5 with three language models trained on the Cambrian-1 data. Table 6 (base training data) has no AI2D column; AI2D appears otherwise only in the ablation Tables 9 to 13, which are not recorded, as are the rows of other models. ScienceQA: ScienceQA-IMG is reported in Table 6 (base training data) and Table 8 (Cambrian-1 training data). The rows of other models, the SQA or SciQA columns of the ablation Tables 9 to 13 and the values drawn in Fig. 1 are not recorded. VQAv2: Table 6 gives VQAv2 for Eagle-X5 with and without Pre-Align at two LLM sizes, without naming the split or explaining the "*" mark. Table 8 (Cambrian-1 data) has no VQAv2 column, and the rows of other models are not recorded. GQA: Tables 6 and 8 give a GQA accuracy for Eagle-X5; the paper does not name the split and does not explain the asterisk on the GQA values of Table 6. The design-space and training-recipe values (Tables 9 to 13) and the rows of other models are not recorded. VizWiz: Table 6 gives VizWiz for Eagle-X5 with and without Pre-Align at two LLM sizes, without naming the split or the metric. Table 8 (Cambrian-1 data) has no VizWiz column; the VizWiz values of the design-space tables and figures and the rows of other models are not recorded. RealWorldQA: Table 8 (Cambrian-1 training data) reports RealWorldQA (column RWQA) for Eagle-X5 with three LLMs, and Table 6 has no RealWorldQA column. The values in Figure 1 and in the ablation Tables 9 to 13 are not recorded.'
+notes: 'Read arXiv v2. Models: Eagle-X5 with Vicuna-7B (the Table 6 block is labelled Vicuna-7B & Qwen-7B, so the LLM of the 7B rows is not stated per row), Vicuna-13B, Llama3-8B and Yi-34B backbones; Table 6 (base training data) also has a +Pre-Align variant, Table 8 uses the Cambrian-1 training data. The design-space tables have no MMMU column. Rows of other models in Tables 6 and 8 are not recorded. POPE: Table 6 gives POPE as F1-score for Eagle-X5 with and without Pre-Align at two LLM sizes, without the random, popular or adversarial setting. Table 8 (Cambrian-1 data) has no POPE column; POPE columns in the ablation Tables 9 to 13 are not recorded. MMBench: The evaluation paragraph states the en_dev split for MMBench; it is applied to Table 6 and to Table 8 (Cambrian-1 training data), which does not restate it. The group header of the 7B block in Table 6 reads "Vicuna-7B & Qwen-7B" and the paper does not say which backbone each Eagle row uses. MME: Tables 6 and 8 report the MME perception score of Eagle-X5 (with and without Pre-Align in Table 6). In Table 6 the 7B block carries the label "Vicuna-7B & Qwen-7B" and does not say which of the two LLMs the Eagle rows use, so the name keeps the label. The cognition score and the ablation values (Tables 10, 12, 13, Fig. 1) are not recorded. SEED-Bench: Table 6 reports the SEED image split for Eagle-X5 and Eagle-X5 (+Pre-Align) at two sizes; Table 8 reports SEED for Eagle-X5 with three language models; Section 3.2 says the image split is reported in the paper. The ablation rows (Tables 7, 13 and the encoder tables) are not recorded. MathVista: Table 6 (base training data) and Table 8 (Cambrian-1 training data) report MathVista for Eagle-X5; the split is stated in the text on Table 6 (test-mini) and assumed for Table 8 as the same evaluation paragraph. Backbone is added to the method name to tell rows apart. Rows of other models are not recorded. OCRBench: OCRBench is reported in Table 6 (points of 1000, column "OCR") and, as a value on a scale of 100, in Table 8 (column "OCR", not named OCRBench there); the two tables use different training data. The ablation tables 9 to 13 have an "OCR" column that is not recorded. Rows of other models are not recorded. ChartQA: ChartQA: Table 6 (base training data) gives Eagle-X5 with and without Pre-Align at two LLM sizes and Table 8 (Cambrian-1 training data) gives three language models; neither names the split. The ablation tables 9 to 13 and the rows of other models are not recorded. AI2D: Table 8 gives AI2D for Eagle-X5 with three language models trained on the Cambrian-1 data. Table 6 (base training data) has no AI2D column; AI2D appears otherwise only in the ablation Tables 9 to 13, which are not recorded, as are the rows of other models. ScienceQA: ScienceQA-IMG is reported in Table 6 (base training data) and Table 8 (Cambrian-1 training data). The rows of other models, the SQA or SciQA columns of the ablation Tables 9 to 13 and the values drawn in Fig. 1 are not recorded. VQAv2: Table 6 gives VQAv2 for Eagle-X5 with and without Pre-Align at two LLM sizes, without naming the split or explaining the "*" mark. Table 8 (Cambrian-1 data) has no VQAv2 column, and the rows of other models are not recorded. GQA: Tables 6 and 8 give a GQA accuracy for Eagle-X5; the paper does not name the split and does not explain the asterisk on the GQA values of Table 6. The design-space and training-recipe values (Tables 9 to 13) and the rows of other models are not recorded. VizWiz: Table 6 gives VizWiz for Eagle-X5 with and without Pre-Align at two LLM sizes, without naming the split or the metric. Table 8 (Cambrian-1 data) has no VizWiz column; the VizWiz values of the design-space tables and figures and the rows of other models are not recorded. RealWorldQA: Table 8 (Cambrian-1 training data) reports RealWorldQA (column RWQA) for Eagle-X5 with three LLMs, and Table 6 has no RealWorldQA column. The values in Figure 1 and in the ablation Tables 9 to 13 are not recorded. The TextVQA, ST-VQA and DocVQA values of this paper are in `scene-text-visual-question-answering/2024-shi-eagle.yaml`.'

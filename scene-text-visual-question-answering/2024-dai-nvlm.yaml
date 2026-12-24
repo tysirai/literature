@@ -1,0 +1,127 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NVLM: Open Frontier-Class Multimodal LLMs'
+  authors:
+  - Wenliang Dai
+  - Nayeon Lee
+  - Boxin Wang
+  - Zhuolin Yang
+  - Zihan Liu
+  - Jon Barker
+  - Tuomas Rintamaki
+  - Mohammad Shoeybi
+  - Bryan Catanzaro
+  - Wei Ping
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2409.11402'
+  coverage: partial
+method: NVLM
+taxonomy:
+  task: scene-text-visual-question-answering
+code: null
+weights: https://huggingface.co/nvidia/NVLM-D-72B
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: NVLM-D 1.0 72B
+  protocol_stated: Test. Metric not named. Column "DocVQA test"; the paper reports "scores". "We do evaluation on its test set." The supervised fine-tuning data includes DocVQA (Table 6).
+  protocol_id: null
+  metric: anls
+  value: 92.6
+  source: Table 7
+  checked: false
+- dataset: DocVQA
+  method: NVLM-X 1.0 72B
+  protocol_stated: Test. Metric not named. Column "DocVQA test"; the paper reports "scores". "We do evaluation on its test set." The supervised fine-tuning data includes DocVQA (Table 6).
+  protocol_id: null
+  metric: anls
+  value: 82.9
+  source: Table 7
+  checked: false
+- dataset: DocVQA
+  method: NVLM-H 1.0 72B
+  protocol_stated: Test. Metric not named. Column "DocVQA test"; the paper reports "scores". "We do evaluation on its test set." The supervised fine-tuning data includes DocVQA (Table 6).
+  protocol_id: null
+  metric: anls
+  value: 83.1
+  source: Table 7
+  checked: false
+- dataset: DocVQA
+  method: NVLM-D 34B
+  protocol_stated: Test. Metric not named. Column "DocVQA test"; the paper reports "scores". "We do evaluation on its test set." The supervised fine-tuning data includes DocVQA (Table 6). Yi-34B backbone, results the paper calls unoptimized.
+  protocol_id: null
+  metric: anls
+  value: 89.1
+  source: Table 12
+  checked: false
+- dataset: DocVQA
+  method: NVLM-X 34B
+  protocol_stated: Test. Metric not named. Column "DocVQA test"; the paper reports "scores". "We do evaluation on its test set." The supervised fine-tuning data includes DocVQA (Table 6). Yi-34B backbone, results the paper calls unoptimized.
+  protocol_id: null
+  metric: anls
+  value: 79.2
+  source: Table 12
+  checked: false
+- dataset: DocVQA
+  method: NVLM-H 34B
+  protocol_stated: Test. Metric not named. Column "DocVQA test"; the paper reports "scores". "We do evaluation on its test set." The supervised fine-tuning data includes DocVQA (Table 6). Yi-34B backbone, results the paper calls unoptimized.
+  protocol_id: null
+  metric: anls
+  value: 80.5
+  source: Table 12
+  checked: false
+- dataset: TextVQA
+  method: NVLM-D 1.0 72B
+  protocol_stated: Val. Column "TextVQA" (val).
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 7
+  checked: false
+- dataset: TextVQA
+  method: NVLM-X 1.0 72B
+  protocol_stated: Val. Column "TextVQA" (val).
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 7
+  checked: false
+- dataset: TextVQA
+  method: NVLM-H 1.0 72B
+  protocol_stated: Val. Column "TextVQA" (val).
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 7
+  checked: false
+- dataset: TextVQA
+  method: NVLM-D 34B
+  protocol_stated: Val. Column "TextVQA" (val).
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 12
+  checked: false
+  notes: Appendix F, results the authors call unoptimized.
+- dataset: TextVQA
+  method: NVLM-X 34B
+  protocol_stated: Val. Column "TextVQA" (val).
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 12
+  checked: false
+  notes: Appendix F, results the authors call unoptimized.
+- dataset: TextVQA
+  method: NVLM-H 34B
+  protocol_stated: Val. Column "TextVQA" (val).
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 12
+  checked: false
+  notes: Appendix F, results the authors call unoptimized.
+notes: 'Read arXiv v2. DocVQA: The DocVQA test values of the 72B models (Table 7) and of the unoptimized 34B models (Table 12) are recorded; the paper never names the metric. The ablations of Table 1, Table 2, Table 5 and Table 9 are not recorded. TextVQA: TextVQA val is reported for the three 72B models (Table 7) and the three 34B models (Table 12). The ablations of Tables 1, 2, 5 and 9 are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-dai-nvlm.yaml`.'

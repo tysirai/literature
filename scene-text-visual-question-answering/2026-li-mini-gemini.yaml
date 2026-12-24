@@ -1,0 +1,98 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Mini-Gemini: Mining the Potential of Multi-modality Vision Language Models'
+  authors:
+  - Yanwei Li
+  - Yuechen Zhang
+  - Chengyao Wang
+  - Zhisheng Zhong
+  - Yixin Chen
+  - Ruihang Chu
+  - Shaoteng Liu
+  - Jiaya Jia
+  year: 2026
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2025.3637265
+  arxiv: '2403.18814'
+  coverage: partial
+method: Mini-Gemini
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/dvlab-research/MiniGemini
+weights: https://github.com/dvlab-research/MiniGemini
+tysirai_model: null
+results:
+- dataset: TextVQA
+  method: Mini-Gemini (Gemma-2B)
+  protocol_stated: Split not stated. Column "VQA^T" (TextVQA); zero-shot benchmark; normal resolution setting, 336. No OCR tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 56.2
+  source: Table 1
+  checked: false
+- dataset: TextVQA
+  method: Mini-Gemini (Vicuna-7B)
+  protocol_stated: Split not stated. Column "VQA^T" (TextVQA); zero-shot benchmark; normal resolution setting, 336. No OCR tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 65.2
+  source: Table 1
+  checked: false
+- dataset: TextVQA
+  method: Mini-Gemini (Vicuna-13B)
+  protocol_stated: Split not stated. Column "VQA^T" (TextVQA); zero-shot benchmark; normal resolution setting, 336. No OCR tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 65.9
+  source: Table 1
+  checked: false
+- dataset: TextVQA
+  method: Mini-Gemini (Mixtral-8x7B)
+  protocol_stated: Split not stated. Column "VQA^T" (TextVQA); zero-shot benchmark; normal resolution setting, 336. No OCR tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 69.2
+  source: Table 1
+  checked: false
+- dataset: TextVQA
+  method: Mini-Gemini (Hermes-2-Yi-34B)
+  protocol_stated: Split not stated. Column "VQA^T" (TextVQA); zero-shot benchmark; normal resolution setting, 336. No OCR tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 70.1
+  source: Table 1
+  checked: false
+- dataset: TextVQA
+  method: Mini-Gemini-HD (Vicuna-7B)
+  protocol_stated: Split not stated. Column "VQA^T" (TextVQA); zero-shot benchmark; high resolution setting, 672. No OCR tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 68.4
+  source: Table 1
+  checked: false
+- dataset: TextVQA
+  method: Mini-Gemini-HD (Vicuna-13B)
+  protocol_stated: Split not stated. Column "VQA^T" (TextVQA); zero-shot benchmark; high resolution setting, 672. No OCR tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table 1
+  checked: false
+- dataset: TextVQA
+  method: Mini-Gemini-HD (Mixtral-8x7B)
+  protocol_stated: Split not stated. Column "VQA^T" (TextVQA); zero-shot benchmark; high resolution setting, 672. No OCR tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 71.9
+  source: Table 1
+  checked: false
+- dataset: TextVQA
+  method: Mini-Gemini-HD (Hermes-2-Yi-34B)
+  protocol_stated: Split not stated. Column "VQA^T" (TextVQA); zero-shot benchmark; high resolution setting, 672. No OCR tokens.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. TextVQA: Table 1 gives VQA^T for five Mini-Gemini and four Mini-Gemini-HD configurations without naming the split; the paper says its OCR detector only generates training data and is not used at test time. The ablation Tables 2 and 3 (VQAT, Vicuna-7B variants) are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2026-li-mini-gemini.yaml`.'

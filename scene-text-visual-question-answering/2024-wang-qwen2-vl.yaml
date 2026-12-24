@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Qwen2-VL: Enhancing Vision-Language Model''s Perception of the World at Any Resolution'
+  authors:
+  - Peng Wang
+  - Shuai Bai
+  - Sinan Tan
+  - Shijie Wang
+  - Zhihao Fan
+  - Jinze Bai
+  - Keqin Chen
+  - Xuejing Liu
+  - Jialin Wang
+  - Wenbin Ge
+  - Yang Fan
+  - Kai Dang
+  - Mengfei Du
+  - Xuancheng Ren
+  - Rui Men
+  - Dayiheng Liu
+  - Chang Zhou
+  - Jingren Zhou
+  - Junyang Lin
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2409.12191'
+  coverage: partial
+method: Qwen2-VL
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/QwenLM/Qwen2-VL
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: Qwen2-VL-72B
+  protocol_stated: Test. Metric not named. Row "DocVQAtest" of Table 2; the text calls the benchmarks of this list "metrics" and gives no name to the number.
+  protocol_id: null
+  metric: anls
+  value: 96.5
+  source: Table 2
+  checked: false
+- dataset: DocVQA
+  method: Qwen2-VL-7B
+  protocol_stated: Test. Metric not named. Row "DocVQAtest" of Table 2; the text calls the benchmarks of this list "metrics" and gives no name to the number.
+  protocol_id: null
+  metric: anls
+  value: 94.5
+  source: Table 2
+  checked: false
+- dataset: DocVQA
+  method: Qwen2-VL-2B
+  protocol_stated: Test. Metric not named. Row "DocVQAtest" of Table 2; the text calls the benchmarks of this list "metrics" and gives no name to the number.
+  protocol_id: null
+  metric: anls
+  value: 90.1
+  source: Table 2
+  checked: false
+- dataset: TextVQA
+  method: Qwen2-VL-72B
+  protocol_stated: Val. Row TextVQAval.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 2
+  checked: false
+- dataset: TextVQA
+  method: Qwen2-VL-7B
+  protocol_stated: Val. Row TextVQAval.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 2
+  checked: false
+- dataset: TextVQA
+  method: Qwen2-VL-2B
+  protocol_stated: Val. Row TextVQAval.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. DocVQA: Table 2 gives the test values of the 72B, 7B and 2B models without naming the metric. The M-RoPE ablation of Table 8, on pre-trained models with a Qwen2-1.5B backbone, has a DocVQA column and is not recorded; the previous SoTA and closed models are not recorded. TextVQA: TextVQA val is reported in Table 2 for Qwen2-VL-72B, 7B and 2B. The M-RoPE ablation of Table 8 (71.3 and 71.8, Qwen2-1.5B backbone) and the compared models are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-wang-qwen2-vl.yaml`.'

@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MoE-LLaVA: Mixture of Experts for Large Vision-Language Models'
+  authors:
+  - Bin Lin
+  - Zhenyu Tang
+  - Yang Ye
+  - Jinfa Huang
+  - Junwu Zhang
+  - Yatian Pang
+  - Peng Jin
+  - Munan Ning
+  - Jiebo Luo
+  - Li Yuan
+  year: 2026
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2026.3654458
+  arxiv: '2401.15947'
+  coverage: partial
+method: MoE-LLaVA
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/PKU-YuanGroup/MoE-LLaVA
+weights: null
+tysirai_model: null
+results:
+- dataset: TextVQA
+  method: MoE-LLaVA-1.6B×4-Top2
+  protocol_stated: Split not stated. Column "VQA^T" under "Image Question Answering", input resolution 336.
+  protocol_id: null
+  metric: accuracy
+  value: 50.1
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: MoE-LLaVA-1.8B×4-Top2
+  protocol_stated: Split not stated. Column "VQA^T" under "Image Question Answering", input resolution 336.
+  protocol_id: null
+  metric: accuracy
+  value: 48.0
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: MoE-LLaVA-2.7B×4-Top2
+  protocol_stated: Split not stated. Column "VQA^T" under "Image Question Answering", input resolution 336.
+  protocol_id: null
+  metric: accuracy
+  value: 51.4
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: MoE-LLaVA-1.6B×4-Top2
+  protocol_stated: Split not stated. Column "VQA^T" under "Image Question Answering", input resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 54.3
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: MoE-LLaVA-2.7B×4-Top2
+  protocol_stated: Split not stated. Column "VQA^T" under "Image Question Answering", input resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 57.0
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v5. TextVQA: Table 3 reports TextVQA accuracy for MoE-LLaVA at resolutions 336 and 384, without naming the split. The ablation values in Tables 5, 7, 10 and 11 (including an OpenChat-7B variant in Table 10) are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2026-lin-moe-llava.yaml`.'

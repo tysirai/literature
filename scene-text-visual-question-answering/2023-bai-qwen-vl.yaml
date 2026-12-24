@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond'
+  authors:
+  - Jinze Bai
+  - Shuai Bai
+  - Shusheng Yang
+  - Shijie Wang
+  - Sinan Tan
+  - Peng Wang
+  - Junyang Lin
+  - Chang Zhou
+  - Jingren Zhou
+  year: 2023
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2308.12966'
+  coverage: partial
+method: Qwen-VL
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/QwenLM/Qwen-VL
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: Qwen-VL
+  protocol_stated: Test. ANLS stated. Column "DocVQA" of Table 5; split "test" and metric ANLS are given in Table 9. DocVQA is part of the multi-task pre-training data (Table 3).
+  protocol_id: null
+  metric: anls
+  value: 65.1
+  source: Table 5
+  checked: false
+- dataset: DocVQA
+  method: Qwen-VL-Chat
+  protocol_stated: Test. ANLS stated. Column "DocVQA" of Table 5; split "test" and metric ANLS are given in Table 9. DocVQA is part of the multi-task pre-training data (Table 3).
+  protocol_id: null
+  metric: anls
+  value: 62.6
+  source: Table 5
+  checked: false
+- dataset: TextVQA
+  method: Qwen-VL
+  protocol_stated: Val. Column TextVQA of Table 5; Table 9 gives val as the split and VQA Score as the metric.
+  protocol_id: null
+  metric: accuracy
+  value: 63.8
+  source: Table 5
+  checked: false
+- dataset: TextVQA
+  method: Qwen-VL-Chat
+  protocol_stated: Val. Column TextVQA of Table 5; Table 9 gives val as the split and VQA Score as the metric.
+  protocol_id: null
+  metric: accuracy
+  value: 61.5
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v3. DocVQA: DocVQA is reported for Qwen-VL (Qwen-7B) and Qwen-VL-Chat in Table 5, with the split (test) and the metric (ANLS) named in Table 9. Rows of other models are not recorded. TextVQA: Table 5 reports TextVQA val accuracy of Qwen-VL and Qwen-VL-Chat. The few-shot TextVQA curve of Figure 4 is only plotted and is not recorded, and the rows of other models are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2023-bai-qwen-vl.yaml`.'

@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VideoLLaMA 3: Frontier Multimodal Foundation Models for Image and Video Understanding'
+  authors:
+  - Boqiang Zhang
+  - Kehan Li
+  - Zesen Cheng
+  - Zhiqiang Hu
+  - Yuqian Yuan
+  - Guanzheng Chen
+  - Sicong Leng
+  - Yuming Jiang
+  - Hang Zhang
+  - Xin Li
+  - Peng Jin
+  - Wenqi Zhang
+  - Fan Wang
+  - Lidong Bing
+  - Deli Zhao
+  year: 2025
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2501.13106'
+  coverage: partial
+method: VideoLLaMA3
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/DAMO-NLP-SG/VideoLLaMA3
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: VideoLLaMA3-2B
+  protocol_stated: Test. Metric not named. Row "DocVQAtest" (test as subscript). DocVQA is part of the training data. The paper says it follows the original benchmarks for scores and aligns with lmms-eval and VLMEvalKit.
+  protocol_id: null
+  metric: anls
+  value: 91.9
+  source: Table 5
+  checked: false
+- dataset: DocVQA
+  method: VideoLLaMA3-7B
+  protocol_stated: Test. Metric not named. Row "DocVQAtest" (test as subscript). DocVQA is part of the training data. The paper says it follows the original benchmarks for scores and aligns with lmms-eval and VLMEvalKit.
+  protocol_id: null
+  metric: anls
+  value: 94.9
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v4. DocVQA: DocVQA test is reported for the 2B model (Table 5) and the 7B model (Table 6), without a metric name. The DocVQA val values of the vision encoder ablation (Table 9) and the values of the compared models are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2025-zhang-videollama3.yaml`.'

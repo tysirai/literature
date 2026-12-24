@@ -1,0 +1,114 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Eagle: Exploring The Design Space for Multimodal LLMs with Mixture of Encoders'
+  authors:
+  - Min Shi
+  - Fuxiao Liu
+  - Shihao Wang
+  - Shijia Liao
+  - Subhashree Radhakrishnan
+  - Yilin Zhao
+  - De-An Huang
+  - Hongxu Yin
+  - Karan Sapra
+  - Yaser Yacoob
+  - Humphrey Shi
+  - Bryan Catanzaro
+  - Andrew Tao
+  - Jan Kautz
+  - Zhiding Yu
+  - Guilin Liu
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2408.15998'
+  coverage: partial
+method: Eagle
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/NVlabs/Eagle
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: Eagle-X5 (Llama3-8B, Cambrian-1 data)
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 8, in the group "OCR and Chart"; same training data as Cambrian-1.
+  protocol_id: null
+  metric: anls
+  value: 87.1
+  source: Table 8
+  checked: false
+- dataset: DocVQA
+  method: Eagle-X5 (Vicuna-13B, Cambrian-1 data)
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 8, in the group "OCR and Chart"; same training data as Cambrian-1.
+  protocol_id: null
+  metric: anls
+  value: 86.7
+  source: Table 8
+  checked: false
+- dataset: DocVQA
+  method: Eagle-X5 (Yi-34B, Cambrian-1 data)
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 8, in the group "OCR and Chart"; same training data as Cambrian-1.
+  protocol_id: null
+  metric: anls
+  value: 83.0
+  source: Table 8
+  checked: false
+- dataset: TextVQA
+  method: Eagle-X5 (Vicuna-7B & Qwen-7B)
+  protocol_stated: Split not stated. Column "TextVQA" of Table 6. Base training data (Eagle1.8M).
+  protocol_id: null
+  metric: accuracy
+  value: 71.2
+  source: Table 6
+  checked: false
+- dataset: TextVQA
+  method: Eagle-X5 (+Pre-Align) (Vicuna-7B & Qwen-7B)
+  protocol_stated: Split not stated. Column "TextVQA" of Table 6. Base training data (Eagle1.8M).
+  protocol_id: null
+  metric: accuracy
+  value: 71.9
+  source: Table 6
+  checked: false
+- dataset: TextVQA
+  method: Eagle-X5 (Vicuna-13B)
+  protocol_stated: Split not stated. Column "TextVQA" of Table 6. Base training data (Eagle1.8M).
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 6
+  checked: false
+- dataset: TextVQA
+  method: Eagle-X5 (+Pre-Align) (Vicuna-13B)
+  protocol_stated: Split not stated. Column "TextVQA" of Table 6. Base training data (Eagle1.8M).
+  protocol_id: null
+  metric: accuracy
+  value: 73.3
+  source: Table 6
+  checked: false
+- dataset: TextVQA
+  method: Eagle-X5 (Llama3-8B, Cambrian-1 data)
+  protocol_stated: Split not stated. Column "TextVQA" of Table 8, in the group "OCR and Chart". Same pre-training and supervised fine-tuning data as Cambrian-1.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 8
+  checked: false
+- dataset: TextVQA
+  method: Eagle-X5 (Vicuna-13B, Cambrian-1 data)
+  protocol_stated: Split not stated. Column "TextVQA" of Table 8, in the group "OCR and Chart". Same pre-training and supervised fine-tuning data as Cambrian-1.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 8
+  checked: false
+- dataset: TextVQA
+  method: Eagle-X5 (Yi-34B, Cambrian-1 data)
+  protocol_stated: Split not stated. Column "TextVQA" of Table 8, in the group "OCR and Chart". Same pre-training and supervised fine-tuning data as Cambrian-1.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v2. DocVQA: DocVQA is reported for Eagle-X5 with three language models in Table 8, without split or metric name; Table 6 (base training data) has no DocVQA column. The ablation tables 9 to 13 and the rows of other models are not recorded. TextVQA: Table 6 (base training data) gives Eagle-X5 with and without Pre-Align at two LLM sizes and Table 8 (Cambrian-1 training data) gives three language models; neither names the split. The design-space figures and tables of Section 2 and the rows of other models are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-shi-eagle.yaml`.'
