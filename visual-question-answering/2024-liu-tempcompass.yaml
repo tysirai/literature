@@ -1,0 +1,114 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'TempCompass: Do Video LLMs Really Understand Videos?'
+  authors:
+  - Yuanxin Liu
+  - Shicheng Li
+  - Yi Liu
+  - Yuxiang Wang
+  - Shuhuai Ren
+  - Lei Li
+  - Sishuo Chen
+  - Xu Sun
+  - Lu Hou
+  year: 2024
+  venue: Findings of ACL
+  doi: 10.18653/v1/2024.findings-acl.517
+  arxiv: '2403.00476'
+method: null
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/llyx97/TempCompass
+weights: null
+tysirai_model: null
+results:
+- dataset: TempCompass
+  method: LLaVA-1.5 (13B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; middle frame (1 frame) (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 42.8
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: SPHINX-v2 (13B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; middle frame (1 frame) (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 50.9
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: Qwen-VL-Chat (7B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; middle frame (1 frame) (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 50.6
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: Video-LLaVA (7B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; 8 frames, uniform (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 44.7
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: LLaMA-VID (7B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; 1 fps, variable number of frames (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 35.3
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: mPLUG-Owl (7B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; 8 frames, uniform (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 40.0
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: PandaGPT (13B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; 10 frames (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 31.1
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: Valley (7B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; 8 frames, uniform (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 31.8
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: VideoChat2 (7B)
+  protocol_stated: 'Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; 16 frames, uniform (Table 7); answer prompt "Best Option: ("; rule-based matching with ChatGPT evaluation of unmatched responses.'
+  protocol_id: null
+  metric: accuracy
+  value: 51.1
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: Video-ChatGPT (7B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; 100 frames, uniform (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 35.2
+  source: Table 2
+  checked: false
+- dataset: TempCompass
+  method: Video-LLaMA (13B)
+  protocol_stated: Multiple choice. Table 2, block "Multi-Choice QA", row "Avg" over the temporal aspects; 8 frames, uniform (Table 7); answer prompt "Best Option:"; rule-based matching with ChatGPT evaluation of unmatched responses.
+  protocol_id: null
+  metric: accuracy
+  value: 33.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Models: the 3 image LLMs and 8 video LLMs of Table 2, one multi-choice QA average per model; model names are written as in Tables 7 and 8. Not recorded: the random and human baselines, the per-aspect values, the Match Rate rows, the averages of the Yes/No QA, Caption Matching and Caption Generation blocks, Table 5 (image LLMs with and without conflicting videos), Table 8 (fine-grained aspects) and Table 9 (two answer prompts). The paper prints no average over the four task formats. The code link is the benchmark repository printed in the abstract.'
