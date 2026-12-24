@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: What matters when building vision-language models?
+  authors:
+  - Hugo Laurençon
+  - Léo Tronchon
+  - Matthieu Cord
+  - Victor Sanh
+  year: 2024
+  venue: NeurIPS
+  doi: 10.52202/079017-2789
+  arxiv: '2405.02246'
+  coverage: partial
+method: Idefics2
+taxonomy:
+  task: image-captioning
+code: null
+weights: https://huggingface.co/collections/HuggingFaceM4/idefics2-661d1971b7c50831dd3ce0fe
+tysirai_model: null
+results:
+- dataset: COCO-Captions
+  method: Idefics2-base
+  protocol_stated: Test. Column "COCO" (CIDEr) of Table 8, 8 random in-context examples, 64 tokens per image.
+  protocol_id: null
+  metric: cider
+  value: 116.0
+  source: Table 8
+  checked: false
+notes: Read arXiv v1. The paper reports COCO captioning CIDEr on the test split for the base model (Idefics2-base, Table 8). The rows of other models and the COCO column of the vision encoder ablation are not recorded. Only a part of the paper is on this task (image captioning); its other results are in `visual-question-answering/2024-laurencon-idefics2.yaml`.

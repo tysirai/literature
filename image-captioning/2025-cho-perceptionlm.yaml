@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PerceptionLM: Open-Access Data and Models for Detailed Visual Understanding'
+  authors:
+  - Jang Hyun Cho
+  - Andrea Madotto
+  - Effrosyni Mavroudi
+  - Triantafyllos Afouras
+  - Tushar Nagarajan
+  - Muhammad Maaz
+  - Yale Song
+  - Tengyu Ma
+  - Shuming Hu
+  - Suyog Jain
+  - Miguel Martin
+  - Huiyu Wang
+  - Hanoona Rasheed
+  - Peize Sun
+  - Po-Yao Huang
+  - Daniel Bolya
+  - Nikhila Ravi
+  - Shashank Jain
+  - Tammy Stark
+  - Shane Moon
+  - Babak Damavandi
+  - Vivian Lee
+  - Andrew Westbury
+  - Salman Khan
+  - Philipp Krähenbühl
+  - Piotr Dollár
+  - Lorenzo Torresani
+  - Kristen Grauman
+  - Christoph Feichtenhofer
+  year: 2025
+  venue: NeurIPS
+  doi: 10.52202/085713-0795
+  arxiv: '2504.13180'
+  coverage: partial
+method: PerceptionLM
+taxonomy:
+  task: image-captioning
+code: https://github.com/facebookresearch/perception_models
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO-Captions
+  method: PLM-1B
+  protocol_stated: Karpathy test. Column "COCO (karparthy) CIDEr" of Table 13 (appendix F.2). COCO captions are in the training data mix.
+  protocol_id: null
+  metric: cider
+  value: 138.6
+  source: Table 13
+  checked: false
+- dataset: NoCaps
+  method: PLM-1B
+  protocol_stated: 'Val. Column "Nocap CIDEr" of Table 13 (appendix F.2). The split is the default of the paper (Section 6.1: validation set performance unless a split is given in brackets under the benchmark name); this column has no bracket.'
+  protocol_id: null
+  metric: cider
+  value: 124.2
+  source: Table 13
+  checked: false
+- dataset: Flickr30k-Captions
+  method: PLM-1B
+  protocol_stated: Split not stated. Column "Flickr CIDEr" of Table 13 (appendix F.2). The column has no bracket; the paper default is validation set performance.
+  protocol_id: null
+  metric: cider
+  value: 100.5
+  source: Table 13
+  checked: false
+- dataset: COCO-Captions
+  method: PLM-3B
+  protocol_stated: Karpathy test. Column "COCO (karparthy) CIDEr" of Table 13 (appendix F.2). COCO captions are in the training data mix.
+  protocol_id: null
+  metric: cider
+  value: 144.9
+  source: Table 13
+  checked: false
+- dataset: NoCaps
+  method: PLM-3B
+  protocol_stated: 'Val. Column "Nocap CIDEr" of Table 13 (appendix F.2). The split is the default of the paper (Section 6.1: validation set performance unless a split is given in brackets under the benchmark name); this column has no bracket.'
+  protocol_id: null
+  metric: cider
+  value: 126.5
+  source: Table 13
+  checked: false
+- dataset: Flickr30k-Captions
+  method: PLM-3B
+  protocol_stated: Split not stated. Column "Flickr CIDEr" of Table 13 (appendix F.2). The column has no bracket; the paper default is validation set performance.
+  protocol_id: null
+  metric: cider
+  value: 98.0
+  source: Table 13
+  checked: false
+- dataset: COCO-Captions
+  method: PLM-8B
+  protocol_stated: Karpathy test. Column "COCO (karparthy) CIDEr" of Table 13 (appendix F.2). COCO captions are in the training data mix.
+  protocol_id: null
+  metric: cider
+  value: 146.7
+  source: Table 13
+  checked: false
+- dataset: NoCaps
+  method: PLM-8B
+  protocol_stated: 'Val. Column "Nocap CIDEr" of Table 13 (appendix F.2). The split is the default of the paper (Section 6.1: validation set performance unless a split is given in brackets under the benchmark name); this column has no bracket.'
+  protocol_id: null
+  metric: cider
+  value: 129.9
+  source: Table 13
+  checked: false
+- dataset: Flickr30k-Captions
+  method: PLM-8B
+  protocol_stated: Split not stated. Column "Flickr CIDEr" of Table 13 (appendix F.2). The column has no bracket; the paper default is validation set performance.
+  protocol_id: null
+  metric: cider
+  value: 105.6
+  source: Table 13
+  checked: false
+notes: Read arXiv v3. Reports CIDEr of PLM-1B, PLM-3B and PLM-8B on COCO, NoCaps and Flickr in appendix Table 13, all recorded; the rows of other models and the captioning average of the ablation study are not recorded. Only a part of the paper is on this task (image captioning); its other results are in `visual-question-answering/2025-cho-perceptionlm.yaml`.

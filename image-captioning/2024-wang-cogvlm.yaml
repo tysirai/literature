@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CogVLM: Visual Expert for Pretrained Language Models'
+  authors:
+  - Weihan Wang
+  - Qingsong Lv
+  - Wenmeng Yu
+  - Wenyi Hong
+  - Ji Qi
+  - Yan Wang
+  - Junhui Ji
+  - Zhuoyi Yang
+  - Lei Zhao
+  - Xixuan Song
+  - Jiazheng Xu
+  - Bin Xu
+  - Juanzi Li
+  - Yuxiao Dong
+  - Ming Ding
+  - Jie Tang
+  year: 2024
+  venue: NeurIPS
+  doi: 10.52202/079017-3860
+  arxiv: '2311.03079'
+  coverage: partial
+method: CogVLM
+taxonomy:
+  task: image-captioning
+code: https://github.com/THUDM/CogVLM
+weights: null
+tysirai_model: null
+results:
+- dataset: NoCaps
+  method: CogVLM
+  protocol_stated: Val. Column NoCaps val, overall; pre-trained base model, zero-shot.
+  protocol_id: null
+  metric: cider
+  value: 128.3
+  source: Table 1
+  checked: false
+- dataset: NoCaps
+  method: CogVLM
+  protocol_stated: Test. Column NoCaps test, overall; pre-trained base model, zero-shot.
+  protocol_id: null
+  metric: cider
+  value: 126.4
+  source: Table 1
+  checked: false
+- dataset: Flickr30k-Captions
+  method: CogVLM
+  protocol_stated: Karpathy test. Column Flickr, Karp.; pre-trained base model, zero-shot.
+  protocol_id: null
+  metric: cider
+  value: 94.9
+  source: Table 1
+  checked: false
+- dataset: COCO-Captions
+  method: CogVLM
+  protocol_stated: Karpathy test. Column COCO, Karp.; pre-trained base model, finetuned on COCO.
+  protocol_id: null
+  metric: cider
+  value: 148.7
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. For image captioning, the paper reports CIDEr of the pre-trained base model on NoCaps val and test, Flickr30K and COCO; the out-of-domain NoCaps scores, TextCaps and the ablation values of Table 4 are not recorded. Only a part of the paper is on this task (image captioning); its other results are in `visual-question-answering/2024-wang-cogvlm.yaml`.

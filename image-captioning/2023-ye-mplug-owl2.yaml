@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'mPLUG-Owl2: Revolutionizing Multi-modal Large Language Model with Modality Collaboration'
+  authors:
+  - Qinghao Ye
+  - Haiyang Xu
+  - Jiabo Ye
+  - Ming Yan
+  - Anwen Hu
+  - Haowei Liu
+  - Qi Qian
+  - Ji Zhang
+  - Fei Huang
+  - Jingren Zhou
+  year: 2023
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2311.04257'
+  coverage: partial
+method: mPLUG-Owl2
+taxonomy:
+  task: image-captioning
+code: https://github.com/X-PLUG/mPLUG-Owl/tree/main/mPLUG-Owl2
+weights: https://github.com/X-PLUG/mPLUG-Owl/tree/main/mPLUG-Owl2
+tysirai_model: null
+results:
+- dataset: COCO-Captions
+  method: mPLUG-Owl2
+  protocol_stated: Karpathy test. Column "COCO" under "Image Caption" of Table 1 (split karpathy-test in Table 16); COCO is in the pre-training and instruction data of the model.
+  protocol_id: null
+  metric: cider
+  value: 137.3
+  source: Table 1
+  checked: false
+- dataset: Flickr30k-Captions
+  method: mPLUG-Owl2
+  protocol_stated: Karpathy test. Column "Flickr30K (Zero-Shot)" of Table 1 (split karpathy-test in Table 16); zero-shot.
+  protocol_id: null
+  metric: cider
+  value: 85.1
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Reports CIDEr of mPLUG-Owl2 on COCO and on Flickr30K (zero-shot) in Table 1, both recorded; the rows of other models are not recorded. Only a part of the paper is on this task (image captioning); its other results are in `visual-question-answering/2023-ye-mplug-owl2.yaml`.
