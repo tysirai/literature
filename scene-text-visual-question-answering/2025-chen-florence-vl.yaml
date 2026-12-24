@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Florence-VL: Enhancing Vision-Language Models with Generative Vision Encoder and Depth-Breadth Fusion'
+  authors:
+  - Jiuhai Chen
+  - Jianwei Yang
+  - Haiping Wu
+  - Dianqi Li
+  - Jianfeng Gao
+  - Tianyi Zhou
+  - Bin Xiao
+  year: 2025
+  venue: CVPR
+  doi: 10.1109/cvpr52734.2025.02321
+  arxiv: '2412.04424'
+  coverage: partial
+method: Florence-VL
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/JiuhaiChen/Florence-VL
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: Florence-VL 3B
+  protocol_stated: Split not stated. Metric not named. Column 'DocVQA' in the OCR & Chart group; the text calls the DocVQA column one of the benchmark 'tasks' and the values 'results'.
+  protocol_id: null
+  metric: anls
+  value: 82.1
+  source: Table 2
+  checked: false
+- dataset: DocVQA
+  method: Florence-VL 8B
+  protocol_stated: Split not stated. Metric not named. Column 'DocVQA' in the OCR & Chart group; the text calls the DocVQA column one of the benchmark 'tasks' and the values 'results'.
+  protocol_id: null
+  metric: anls
+  value: 84.9
+  source: Table 2
+  checked: false
+- dataset: TextVQA
+  method: Florence-VL 3B
+  protocol_stated: Split not stated. Column "TextVQA" in the group "OCR & Chart" of Table 2(b), row "Florence-VL 3B (ours)".
+  protocol_id: null
+  metric: accuracy
+  value: 69.1
+  source: Table 2(b)
+  checked: false
+- dataset: TextVQA
+  method: Florence-VL 8B
+  protocol_stated: Split not stated. Column "TextVQA" in the group "OCR & Chart" of Table 2(b), row "Florence-VL 8B (ours)".
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 2(b)
+  checked: false
+notes: 'Read arXiv v1. DocVQA: Table 2 gives DocVQA for Florence-VL 3B and 8B without naming the metric or the split. Not recorded: the ablations of Table 3 (training on the LLaVA 1.5 data only: Florence-VL 3B 46.1, 7B 44.5, 8B 44.4), Table 4 (feature depth) and Table 6 (feature breadth). TextVQA: Table 2(b) gives one value for Florence-VL 3B and 8B without naming the split. Not recorded: the models trained on the LLaVA 1.5 data only (Table 3: 3B 61.6, 7B 62.8, 8B 68.0) and the rows of other models. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2025-chen-florence-vl.yaml`.'

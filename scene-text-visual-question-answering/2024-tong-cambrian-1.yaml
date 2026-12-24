@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Cambrian-1: A Fully Open, Vision-Centric Exploration of Multimodal LLMs'
+  authors:
+  - Shengbang Tong
+  - Ellis Brown
+  - Penghao Wu
+  - Sanghyun Woo
+  - Manoj Middepogu
+  - Sai Charitha Akula
+  - Jihan Yang
+  - Shusheng Yang
+  - Adithya Iyer
+  - Xichen Pan
+  - Ziteng Wang
+  - Rob Fergus
+  - Yann LeCun
+  - Saining Xie
+  year: 2024
+  venue: NeurIPS
+  doi: 10.52202/079017-2771
+  arxiv: '2406.16860'
+  coverage: partial
+method: Cambrian-1
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/cambrian-mllm/cambrian
+weights: https://huggingface.co/nyu-visionx/
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: Cambrian-1-8B
+  protocol_stated: Split not stated. Metric not named. Column 'DocVQA' in the OCR & Chart group; the text evaluates with fuzzy matching in general and calls the quantity accuracy in the appendix, without saying how DocVQA is scored; DocVQA is among the instruction tuning data sources.
+  protocol_id: null
+  metric: anls
+  value: 77.8
+  source: Table 9
+  checked: false
+- dataset: DocVQA
+  method: Cambrian-1-13B
+  protocol_stated: Split not stated. Metric not named. Column 'DocVQA' in the OCR & Chart group; the text evaluates with fuzzy matching in general and calls the quantity accuracy in the appendix, without saying how DocVQA is scored; DocVQA is among the instruction tuning data sources.
+  protocol_id: null
+  metric: anls
+  value: 76.8
+  source: Table 9
+  checked: false
+- dataset: DocVQA
+  method: Cambrian-1-34B
+  protocol_stated: Split not stated. Metric not named. Column 'DocVQA' in the OCR & Chart group; the text evaluates with fuzzy matching in general and calls the quantity accuracy in the appendix, without saying how DocVQA is scored; DocVQA is among the instruction tuning data sources.
+  protocol_id: null
+  metric: anls
+  value: 75.5
+  source: Table 9
+  checked: false
+- dataset: TextVQA
+  method: Cambrian-1-8B
+  protocol_stated: Split not stated. Column TextVQA under OCR & Chart; fuzzy matching.
+  protocol_id: null
+  metric: accuracy
+  value: 71.7
+  source: Table 9
+  checked: false
+- dataset: TextVQA
+  method: Cambrian-1-13B
+  protocol_stated: Split not stated. Column TextVQA under OCR & Chart; fuzzy matching.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 9
+  checked: false
+  notes: Table 24 (fuzzy matching against LLM grading) prints 71.7 for the 13B fuzzy matching row, which repeats the 8B row in this column.
+- dataset: TextVQA
+  method: Cambrian-1-34B
+  protocol_stated: Split not stated. Column TextVQA under OCR & Chart; fuzzy matching.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v2. DocVQA: Table 9 reports DocVQA for Cambrian-1 8B, 13B and 34B without naming the metric or the split. The DocVQA values of the vision backbone and data studies (ablations) are not recorded, and Table 24 (fuzzy matching against GPT-3.5 grading) has no DocVQA column. TextVQA: Table 9 reports TextVQA for Cambrian-1-8B, 13B and 34B. The GPT3.5 grading values of Table 24, the values of the ablation tables and the rows of other models are not recorded; Table 24 prints 71.7 for the 13B fuzzy matching value against 72.8 in Table 9. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-tong-cambrian-1.yaml`.'

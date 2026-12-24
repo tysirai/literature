@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LLaVA-NeXT-Interleave: Tackling Multi-image, Video, and 3D in Large Multimodal Models'
+  authors:
+  - Feng Li
+  - Renrui Zhang
+  - Hao Zhang
+  - Yuanhan Zhang
+  - Bo Li
+  - Wei Li
+  - Zejun Ma
+  - Chunyuan Li
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2407.07895'
+  coverage: partial
+method: LLaVA-NeXT-Interleave
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/LLaVA-VL/LLaVA-NeXT
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: LLaVA-NeXT-Interleave 0.5B
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of the multi-patch (single-image) benchmarks, row "Interleave". The training data M4-Instruct includes DocVQA samples (Table 15) and LLaVA-NeXT single-image data.
+  protocol_id: null
+  metric: anls
+  value: 59.2
+  source: Table 4
+  checked: false
+- dataset: DocVQA
+  method: LLaVA-NeXT-Interleave 7B
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of the multi-patch (single-image) benchmarks, row "Interleave". The training data M4-Instruct includes DocVQA samples (Table 15) and LLaVA-NeXT single-image data.
+  protocol_id: null
+  metric: anls
+  value: 75.7
+  source: Table 4
+  checked: false
+- dataset: DocVQA
+  method: LLaVA-NeXT-Interleave 14B
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of the multi-patch (single-image) benchmarks, row "Interleave". The training data M4-Instruct includes DocVQA samples (Table 15) and LLaVA-NeXT single-image data.
+  protocol_id: null
+  metric: anls
+  value: 78.9
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. DocVQA: Table 4 gives a DocVQA value for the 0.5B, 7B and 14B models without naming the split or the metric. The LLaVA-NeXT-Image rows (Single) of Table 4 and the ablations of Table 5 and Table 14 are not recorded; the DocVQA samples of the multi-image set of LLaVA-Interleave Bench (Table 16) are not the full benchmark. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-li-llava-next-interleave.yaml`.'

@@ -15,6 +15,7 @@ paper:
   venue: CVPR
   doi: 10.1109/cvpr.2019.00851
   arxiv: '1904.08920'
+  coverage: partial
 method: null
 taxonomy:
   task: visual-question-answering
@@ -22,110 +23,6 @@ code: https://github.com/facebookresearch/pythia
 weights: null
 tysirai_model: null
 results:
-- dataset: TextVQA
-  method: Q (LA)
-  protocol_stated: Val. Column "Val" of "Accuracy(%)"; VQA accuracy metric, validation accuracies averaged over 5 runs with different seeds. No OCR tokens.
-  protocol_id: null
-  metric: accuracy
-  value: 8.09
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: Q (LA)
-  protocol_stated: Test. Column "Test" of "Accuracy(%)"; VQA accuracy metric, model with the best validation accuracy used for the test accuracy. No OCR tokens.
-  protocol_id: null
-  metric: accuracy
-  value: 8.7
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: I (LA)
-  protocol_stated: Val. Column "Val" of "Accuracy(%)"; VQA accuracy metric, validation accuracies averaged over 5 runs with different seeds. No OCR tokens.
-  protocol_id: null
-  metric: accuracy
-  value: 6.29
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: I (LA)
-  protocol_stated: Test. Column "Test" of "Accuracy(%)"; VQA accuracy metric, model with the best validation accuracy used for the test accuracy. No OCR tokens.
-  protocol_id: null
-  metric: accuracy
-  value: 5.58
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: Pythia (I+Q) (LA)
-  protocol_stated: Val. Column "Val" of "Accuracy(%)"; VQA accuracy metric, validation accuracies averaged over 5 runs with different seeds. No OCR tokens.
-  protocol_id: null
-  metric: accuracy
-  value: 13.04
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: Pythia (I+Q) (LA)
-  protocol_stated: Test. Column "Test" of "Accuracy(%)"; VQA accuracy metric, model with the best validation accuracy used for the test accuracy. No OCR tokens.
-  protocol_id: null
-  metric: accuracy
-  value: 14.0
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: Pythia+O (LA)
-  protocol_stated: Val. Column "Val" of "Accuracy(%)"; VQA accuracy metric, validation accuracies averaged over 5 runs with different seeds. OCR tokens in the input.
-  protocol_id: null
-  metric: accuracy
-  value: 18.35
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: Pythia+O+C
-  protocol_stated: Val. Column "Val" of "Accuracy(%)"; VQA accuracy metric, validation accuracies averaged over 5 runs with different seeds. OCR tokens in the input.
-  protocol_id: null
-  metric: accuracy
-  value: 20.06
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: Pythia+LoRRA (LA)
-  protocol_stated: Val. Column "Val" of "Accuracy(%)"; VQA accuracy metric, validation accuracies averaged over 5 runs with different seeds. OCR tokens in the input.
-  protocol_id: null
-  metric: accuracy
-  value: 26.23
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: Pythia+LoRRA (SA)
-  protocol_stated: Val. Column "Val" of "Accuracy(%)"; VQA accuracy metric, validation accuracies averaged over 5 runs with different seeds. OCR tokens in the input.
-  protocol_id: null
-  metric: accuracy
-  value: 26.56
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: Pythia+LoRRA (SA)
-  protocol_stated: Test. Column "Test" of "Accuracy(%)"; VQA accuracy metric, model with the best validation accuracy used for the test accuracy. OCR tokens in the input.
-  protocol_id: null
-  metric: accuracy
-  value: 27.63
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: BAN (I+Q) (LA)
-  protocol_stated: Val. Column "Val" of "Accuracy(%)"; VQA accuracy metric, validation accuracies averaged over 5 runs with different seeds. No OCR tokens.
-  protocol_id: null
-  metric: accuracy
-  value: 12.3
-  source: Table 2
-  checked: false
-- dataset: TextVQA
-  method: BAN+LoRRA (SA)
-  protocol_stated: Val. Column "Val" of "Accuracy(%)"; VQA accuracy metric, validation accuracies averaged over 5 runs with different seeds. OCR tokens in the input.
-  protocol_id: null
-  metric: accuracy
-  value: 18.41
-  source: Table 2
-  checked: false
 - dataset: VQAv2
   method: Pythia v0.3
   protocol_stated: Test-dev. Column "test-dev" of "VQA 2.0 Accuracy", single model; further setup for this table not stated.
@@ -150,4 +47,4 @@ results:
   value: 54.72
   source: Table 1
   checked: false
-notes: 'Read arXiv v2. Models: the trained baselines and ablations of Table 2 (right), named by the row and the vocabulary (LA large, SA short); the rows written +O, +O+C and +LoRRA are attached to Pythia or BAN. O is OCR tokens'' features and C the copy mechanism. Not recorded: the heuristics, the upper bounds and the human performance of Table 2 (left), and the rows of Table 1 that are not marked as the models of the authors. Splits: 34,602 train, 5,000 validation and 5,734 test questions. Inside the paper, the text says majority answer gets 4.48% on the test set, while Table 2 prints 4.48 for validation and 2.63 for test. VQAv2: Table 1 gives VQA 2.0 test-dev accuracy for the authors'' Pythia v0.3 and Pythia v0.3 + LoRRA (marked "Ours" in the table). The rows of other models (BUTD, Counter, BAN, Pythia v0.1) are not recorded. VizWiz: Table 1 gives VizWiz test accuracy for the authors'' Pythia v0.3 (marked "Ours"), which is recorded. The BAN row of the same table is another work''s model and is not recorded.'
+notes: 'Read arXiv v2. VQAv2: Table 1 gives VQA 2.0 test-dev accuracy for the authors'' Pythia v0.3 and Pythia v0.3 + LoRRA (marked "Ours" in the table). The rows of other models (BUTD, Counter, BAN, Pythia v0.1) are not recorded. VizWiz: Table 1 gives VizWiz test accuracy for the authors'' Pythia v0.3 (marked "Ours"), which is recorded. The BAN row of the same table is another work''s model and is not recorded. Only a part of the paper is on this task; its TextVQA values are in `scene-text-visual-question-answering/2019-singh-textvqa.yaml`.'

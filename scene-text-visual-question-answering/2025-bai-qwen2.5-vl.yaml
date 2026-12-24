@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: Qwen2.5-VL Technical Report
+  authors:
+  - Shuai Bai
+  - Keqin Chen
+  - Xuejing Liu
+  - Jialin Wang
+  - Wenbin Ge
+  - Sibo Song
+  - Kai Dang
+  - Peng Wang
+  - Shijie Wang
+  - Jun Tang
+  - Humen Zhong
+  - Yuanzhi Zhu
+  - Mingkun Yang
+  - Zhaohai Li
+  - Jianqiang Wan
+  - Pengfei Wang
+  - Wei Ding
+  - Zheren Fu
+  - Yiheng Xu
+  - Jiabo Ye
+  - Xi Zhang
+  - Tianbao Xie
+  - Zesen Cheng
+  - Hang Zhang
+  - Zhibo Yang
+  - Haiyang Xu
+  - Junyang Lin
+  year: 2025
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2502.13923'
+  coverage: partial
+method: Qwen2.5-VL
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/QwenLM/Qwen2.5-VL
+weights: https://huggingface.co/Qwen
+tysirai_model: null
+results:
+- dataset: DocVQA
+  protocol_stated: Test. Metric not named. Row "DocVQAtest" of Table 5 (OCR, chart and document understanding); the paper calls the results "performance".
+  protocol_id: null
+  metric: anls
+  method: Qwen2.5-VL-72B
+  value: 96.4
+  source: Table 5
+  checked: false
+- dataset: DocVQA
+  protocol_stated: Test. Metric not named. Row "DocVQAtest" of Table 5 (OCR, chart and document understanding); the paper calls the results "performance".
+  protocol_id: null
+  metric: anls
+  method: Qwen2.5-VL-7B
+  value: 95.7
+  source: Table 5
+  checked: false
+- dataset: DocVQA
+  protocol_stated: Test. Metric not named. Row "DocVQAtest" of Table 5 (OCR, chart and document understanding); the paper calls the results "performance".
+  protocol_id: null
+  metric: anls
+  method: Qwen2.5-VL-3B
+  value: 93.9
+  source: Table 5
+  checked: false
+- dataset: TextVQA
+  method: Qwen2.5-VL-72B
+  protocol_stated: Val. Row TextVQAval of Table 5.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 5
+  checked: false
+- dataset: TextVQA
+  method: Qwen2.5-VL-7B
+  protocol_stated: Val. Row TextVQAval of Table 5.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 5
+  checked: false
+- dataset: TextVQA
+  method: Qwen2.5-VL-3B
+  protocol_stated: Val. Row TextVQAval of Table 5.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. DocVQA: Table 5 gives the test value for the 72B, 7B and 3B models without naming the metric. The columns of other models are not recorded. TextVQA: Table 5 reports TextVQA val of Qwen2.5-VL 72B, 7B and 3B; the 7B value is printed higher than the 72B value. The columns of other models are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2025-bai-qwen2.5-vl.yaml`.'

@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PerceptionLM: Open-Access Data and Models for Detailed Visual Understanding'
+  authors:
+  - Jang Hyun Cho
+  - Andrea Madotto
+  - Effrosyni Mavroudi
+  - Triantafyllos Afouras
+  - Tushar Nagarajan
+  - Muhammad Maaz
+  - Yale Song
+  - Tengyu Ma
+  - Shuming Hu
+  - Suyog Jain
+  - Miguel Martin
+  - Huiyu Wang
+  - Hanoona Rasheed
+  - Peize Sun
+  - Po-Yao Huang
+  - Daniel Bolya
+  - Nikhila Ravi
+  - Shashank Jain
+  - Tammy Stark
+  - Shane Moon
+  - Babak Damavandi
+  - Vivian Lee
+  - Andrew Westbury
+  - Salman Khan
+  - Philipp Krähenbühl
+  - Piotr Dollár
+  - Lorenzo Torresani
+  - Kristen Grauman
+  - Christoph Feichtenhofer
+  year: 2025
+  venue: NeurIPS
+  doi: 10.52202/085713-0795
+  arxiv: '2504.13180'
+  coverage: partial
+method: PerceptionLM
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/facebookresearch/perception_models
+weights: null
+tysirai_model: null
+results:
+- dataset: TextVQA
+  method: PLM-1B
+  protocol_stated: Val. Column "TextVQA acc" of Table 3; the paper reports validation set performance unless specified.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: PLM-3B
+  protocol_stated: Val. Column "TextVQA acc" of Table 3; the paper reports validation set performance unless specified.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: PLM-8B
+  protocol_stated: Val. Column "TextVQA acc" of Table 3; the paper reports validation set performance unless specified.
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. DocVQA: Table 3 gives 90.7, 93.8 and 94.6 for PLM-1B, 3B and 8B on the test set (column "DocVQA (test) acc"). Appendix C.1 states that the accuracy of selecting the correct option is reported for this group of benchmarks and the paper never names ANLS, so the values are not recorded under anls. TextVQA: TextVQA is reported for PLM-1B, PLM-3B and PLM-8B in Table 3 (repeated in Table 12). Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2025-cho-perceptionlm.yaml`.'

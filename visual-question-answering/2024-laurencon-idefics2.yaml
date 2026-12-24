@@ -84,46 +84,6 @@ results:
   value: 51.4
   source: Table 9
   checked: false
-- dataset: DocVQA
-  method: Idefics2 (64 tokens per image)
-  protocol_stated: Test. ANLS stated. Column "DocVQA" of Table 15; the caption gives "(DocVQA, test, ANLS score)". Zero-shot. DocVQA is listed in The Cauldron, the instruction fine-tuning data (Table 14).
-  protocol_id: null
-  metric: anls
-  value: 67.3
-  source: Table 15
-  checked: false
-- dataset: DocVQA
-  method: Idefics2 (320 tokens per image)
-  protocol_stated: Test. ANLS stated. Column "DocVQA" of Table 15; the caption gives "(DocVQA, test, ANLS score)". Zero-shot. DocVQA is listed in The Cauldron, the instruction fine-tuning data (Table 14).
-  protocol_id: null
-  metric: anls
-  value: 74.0
-  source: Table 15
-  checked: false
-- dataset: TextVQA
-  method: Idefics2-base
-  protocol_stated: Val. Column "TextVQA" (VQA acc.), 8 random in-context examples, open-ended setting, 64 tokens per image.
-  protocol_id: null
-  metric: accuracy
-  value: 57.9
-  source: Table 8
-  checked: false
-- dataset: TextVQA
-  method: Idefics2
-  protocol_stated: Val. Column "TextVQA" (VQA acc.), zero-shot, 64 tokens per image.
-  protocol_id: null
-  metric: accuracy
-  value: 70.4
-  source: Table 9
-  checked: false
-- dataset: TextVQA
-  method: Idefics2
-  protocol_stated: Val. Column "TextVQA" (VQA acc.), zero-shot, 320 tokens per image. Same weights as the 64-token setting, with image splitting at inference.
-  protocol_id: null
-  metric: accuracy
-  value: 73.0
-  source: Table 9
-  checked: false
 - dataset: OK-VQA
   method: Idefics2-base
   protocol_stated: Val. Column "OKVQA" (VQA acc.) of Table 8, 8 random in-context examples, open-ended setting, 64 tokens per image.
@@ -156,4 +116,4 @@ results:
   value: 81.2
   source: Table 15
   checked: false
-notes: 'Read arXiv v1. Model of the paper: Idefics2 (8B), the instruction-tuned model; the table writes "Idefics2, 8B" with 64 or 320 tokens per image, so the token count was added to the method name here. The same values are in Table 15 (appendix). Table 9 gives MMMU as "val/test". The base and chatty checkpoints have no MMMU value. The scores of the compared models are not recorded. The weights link is the collection printed in the paper. MMBench: Tables 9 and 15 give one MMBench test accuracy for the 8B model at 64 and 320 visual tokens per image; the language version is not stated. The chat-optimized checkpoint (Idefics2-chatty) has no MMBench value. MathVista: Table 9 reports the Idefics2 instruction-tuned model with 64 and 320 tokens per image (same weights). Table 15 repeats both values, but its note reads testmini/test; it is not recorded again. DocVQA: DocVQA test (ANLS) is reported for Idefics2 8B at 64 and 320 tokens per image in Table 15 only. The validation values of the image splitting text (72.7 and 72.9 ANLS) and the OCR data ablation of Table 7 are not recorded, nor are the rows of other models. TextVQA: TextVQA is reported for Idefics2-base (Table 8) and Idefics2 8B at 64 and 320 tokens per image (Table 9, repeated in Table 15). The ablations are not recorded, including the image splitting comparison of Section 3.3 (73.6 vs 73.0 on the authors'' validation set of TextVQA). OK-VQA: Table 8 gives an OKVQA accuracy for the base model only (Idefics2-base). The vision encoder ablation (Table 10) also has an OKVQA column and is not recorded; the tables of the instruction fine-tuned model have no OKVQA value. VQAv2: VQAv2 test-dev is reported for Idefics2-base (Table 8, 8 in-context examples) and for Idefics2 8B at 64 and 320 tokens per image (Table 15, zero shot). The rows of other models and the ablations are not recorded.'
+notes: 'Read arXiv v1. Model of the paper: Idefics2 (8B), the instruction-tuned model; the table writes "Idefics2, 8B" with 64 or 320 tokens per image, so the token count was added to the method name here. The same values are in Table 15 (appendix). Table 9 gives MMMU as "val/test". The base and chatty checkpoints have no MMMU value. The scores of the compared models are not recorded. The weights link is the collection printed in the paper. MMBench: Tables 9 and 15 give one MMBench test accuracy for the 8B model at 64 and 320 visual tokens per image; the language version is not stated. The chat-optimized checkpoint (Idefics2-chatty) has no MMBench value. MathVista: Table 9 reports the Idefics2 instruction-tuned model with 64 and 320 tokens per image (same weights). Table 15 repeats both values, but its note reads testmini/test; it is not recorded again. OK-VQA: Table 8 gives an OKVQA accuracy for the base model only (Idefics2-base). The vision encoder ablation (Table 10) also has an OKVQA column and is not recorded; the tables of the instruction fine-tuned model have no OKVQA value. VQAv2: VQAv2 test-dev is reported for Idefics2-base (Table 8, 8 in-context examples) and for Idefics2 8B at 64 and 320 tokens per image (Table 15, zero shot). The rows of other models and the ablations are not recorded. The TextVQA, ST-VQA and DocVQA values of this paper are in `scene-text-visual-question-answering/2024-laurencon-idefics2.yaml`.'

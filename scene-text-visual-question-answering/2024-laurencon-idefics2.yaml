@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: What matters when building vision-language models?
+  authors:
+  - Hugo Laurençon
+  - Léo Tronchon
+  - Matthieu Cord
+  - Victor Sanh
+  year: 2024
+  venue: NeurIPS
+  doi: 10.52202/079017-2789
+  arxiv: '2405.02246'
+  coverage: partial
+method: Idefics2
+taxonomy:
+  task: scene-text-visual-question-answering
+code: null
+weights: https://huggingface.co/collections/HuggingFaceM4/idefics2-661d1971b7c50831dd3ce0fe
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: Idefics2 (64 tokens per image)
+  protocol_stated: Test. ANLS stated. Column "DocVQA" of Table 15; the caption gives "(DocVQA, test, ANLS score)". Zero-shot. DocVQA is listed in The Cauldron, the instruction fine-tuning data (Table 14).
+  protocol_id: null
+  metric: anls
+  value: 67.3
+  source: Table 15
+  checked: false
+- dataset: DocVQA
+  method: Idefics2 (320 tokens per image)
+  protocol_stated: Test. ANLS stated. Column "DocVQA" of Table 15; the caption gives "(DocVQA, test, ANLS score)". Zero-shot. DocVQA is listed in The Cauldron, the instruction fine-tuning data (Table 14).
+  protocol_id: null
+  metric: anls
+  value: 74.0
+  source: Table 15
+  checked: false
+- dataset: TextVQA
+  method: Idefics2-base
+  protocol_stated: Val. Column "TextVQA" (VQA acc.), 8 random in-context examples, open-ended setting, 64 tokens per image.
+  protocol_id: null
+  metric: accuracy
+  value: 57.9
+  source: Table 8
+  checked: false
+- dataset: TextVQA
+  method: Idefics2
+  protocol_stated: Val. Column "TextVQA" (VQA acc.), zero-shot, 64 tokens per image.
+  protocol_id: null
+  metric: accuracy
+  value: 70.4
+  source: Table 9
+  checked: false
+- dataset: TextVQA
+  method: Idefics2
+  protocol_stated: Val. Column "TextVQA" (VQA acc.), zero-shot, 320 tokens per image. Same weights as the 64-token setting, with image splitting at inference.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v1. DocVQA: DocVQA test (ANLS) is reported for Idefics2 8B at 64 and 320 tokens per image in Table 15 only. The validation values of the image splitting text (72.7 and 72.9 ANLS) and the OCR data ablation of Table 7 are not recorded, nor are the rows of other models. TextVQA: TextVQA is reported for Idefics2-base (Table 8) and Idefics2 8B at 64 and 320 tokens per image (Table 9, repeated in Table 15). The ablations are not recorded, including the image splitting comparison of Section 3.3 (73.6 vs 73.0 on the authors'' validation set of TextVQA). Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-laurencon-idefics2.yaml`.'

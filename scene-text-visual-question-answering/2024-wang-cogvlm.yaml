@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CogVLM: Visual Expert for Pretrained Language Models'
+  authors:
+  - Weihan Wang
+  - Qingsong Lv
+  - Wenmeng Yu
+  - Wenyi Hong
+  - Ji Qi
+  - Yan Wang
+  - Junhui Ji
+  - Zhuoyi Yang
+  - Lei Zhao
+  - Xixuan Song
+  - Jiazheng Xu
+  - Bin Xu
+  - Juanzi Li
+  - Yuxiao Dong
+  - Ming Ding
+  - Jie Tang
+  year: 2024
+  venue: NeurIPS
+  doi: 10.52202/079017-3860
+  arxiv: '2311.03079'
+  coverage: partial
+method: CogVLM
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/THUDM/CogVLM
+weights: null
+tysirai_model: null
+results:
+- dataset: TextVQA
+  method: CogVLM-Chat
+  protocol_stated: Val. Column "TextVQA" of Table 2, marked "*" (trained during the SFT stage); the split and the VQA score metric are read from Table 7.
+  protocol_id: null
+  metric: accuracy
+  value: 70.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. TextVQA: Table 2 gives one value for CogVLM-Chat (Vicuna-7B), with the training set seen in the SFT stage. The ablations of Table 4 (column TextVQA, top1) and the decline of 2.5 with the smaller visual encoder stated in the text are not recorded, nor are the rows of other models. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-wang-cogvlm.yaml`.'

@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Oryx MLLM: On-Demand Spatial-Temporal Understanding at Arbitrary Resolution'
+  authors:
+  - Zuyan Liu
+  - Yuhao Dong
+  - Ziwei Liu
+  - Winston Hu
+  - Jiwen Lu
+  - Yongming Rao
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2409.12961'
+  coverage: partial
+method: Oryx
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/Oryx-mllm/Oryx
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: Oryx-7B
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 3; the text calls the 92.7 value "accuracy".
+  protocol_id: null
+  metric: anls
+  value: 89.0
+  source: Table 3
+  checked: false
+- dataset: DocVQA
+  method: Oryx-34B
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 3; the text calls the 92.7 value "accuracy".
+  protocol_id: null
+  metric: anls
+  value: 91.4
+  source: Table 3
+  checked: false
+- dataset: DocVQA
+  method: Oryx-1.5-7B
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 3; the text calls the 92.7 value "accuracy".
+  protocol_id: null
+  metric: anls
+  value: 90.1
+  source: Table 3
+  checked: false
+- dataset: DocVQA
+  method: Oryx-1.5-32B
+  protocol_stated: Split not stated. Metric not named. Column "DocVQA" of Table 3; the text calls the 92.7 value "accuracy".
+  protocol_id: null
+  metric: anls
+  value: 92.7
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: Oryx-7B
+  protocol_stated: Split not stated. Column TextVQA of Table 3.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: Oryx-34B
+  protocol_stated: Split not stated. Column TextVQA of Table 3.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: Oryx-1.5-7B
+  protocol_stated: Split not stated. Column TextVQA of Table 3.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 3
+  checked: false
+- dataset: TextVQA
+  method: Oryx-1.5-32B
+  protocol_stated: Split not stated. Column TextVQA of Table 3.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v4. DocVQA: Table 3 gives one DocVQA number for each of the four Oryx models, without split or metric. The DocVQA values of the ablation Table 5 (visual encoder) and of the resolution study of Figure 3 are not recorded. TextVQA: Table 3 reports TextVQA for Oryx 7B and 34B and Oryx-1.5 7B and 32B without naming the split or the metric. The rows of other models are not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-liu-oryx.yaml`.'

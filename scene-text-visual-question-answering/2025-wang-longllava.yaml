@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LongLLaVA: Scaling Multi-modal LLMs to 1000 Images Efficiently via a Hybrid Architecture'
+  authors:
+  - Xidong Wang
+  - Dingjie Song
+  - Shunian Chen
+  - Junyin Chen
+  - Zhenyang Cai
+  - Chen Zhang
+  - Lichao Sun
+  - Benyou Wang
+  year: 2025
+  venue: Findings of EMNLP
+  doi: 10.18653/v1/2025.findings-emnlp.1168
+  arxiv: '2409.02889'
+  coverage: partial
+method: LongLLaVA
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/FreedomIntelligence/LongLLaVA
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  method: LongLLaVA-9B
+  protocol_stated: Split not stated. Metric not named. Column 'DocVQA' of the single-image evaluation; the caption calls the values 'scores'. Default inference settings.
+  protocol_id: null
+  metric: anls
+  value: 47.4
+  source: Table 11
+  checked: false
+- dataset: DocVQA
+  method: LongLLaVA-A13B
+  protocol_stated: Split not stated. Metric not named. Column 'DocVQA' of the single-image evaluation; the caption calls the values 'scores'. Default inference settings.
+  protocol_id: null
+  metric: anls
+  value: 51.2
+  source: Table 11
+  checked: false
+- dataset: DocVQA
+  method: LongLLaVA-9B*
+  protocol_stated: Split not stated. Metric not named. Column 'DocVQA' of the single-image evaluation; the caption calls the values 'scores'. With the token compression mitigation strategy of Section 5.2 (marked *).
+  protocol_id: null
+  metric: anls
+  value: 83.6
+  source: Table 11
+  checked: false
+- dataset: DocVQA
+  method: LongLLaVA-A13B*
+  protocol_stated: Split not stated. Metric not named. Column 'DocVQA' of the single-image evaluation; the caption calls the values 'scores'. With the token compression mitigation strategy of Section 5.2 (marked *).
+  protocol_id: null
+  metric: anls
+  value: 90.8
+  source: Table 11
+  checked: false
+notes: 'Read arXiv v3. DocVQA: Table 11 (appendix) reports DocVQA for LongLLaVA-9B and LongLLaVA-A13B, with and without the token compression mitigation strategy, without naming the metric or the split. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2025-wang-longllava.yaml`.'

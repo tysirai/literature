@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Monkey: Image Resolution and Text Label Are Important Things for Large Multi-modal Models'
+  authors:
+  - Zhang Li
+  - Biao Yang
+  - Qiang Liu
+  - Zhiyin Ma
+  - Shuo Zhang
+  - Jingxu Yang
+  - Yabo Sun
+  - Yuliang Liu
+  - Xiang Bai
+  year: 2024
+  venue: CVPR
+  doi: 10.1109/cvpr52733.2024.02527
+  arxiv: '2311.06607'
+  coverage: partial
+method: Monkey
+taxonomy:
+  task: scene-text-visual-question-answering
+code: https://github.com/Yuliang-Liu/Monkey
+weights: null
+tysirai_model: null
+results:
+- dataset: DocVQA
+  protocol_stated: Test. ANLS stated. Column "DocVQA" of Table 4 (Doc-oriented VQA); Table 7 gives split "test" and metric ANLS for DocVQA. DocVQA is among the training datasets (Section 4.1).
+  protocol_id: null
+  metric: anls
+  method: Monkey
+  value: 66.5
+  source: Table 4
+  checked: false
+- dataset: TextVQA
+  method: Monkey
+  protocol_stated: Val. Column "TextVQA" of Table 3 (Scene Text-centric VQA); Table 7 (appendix) gives TextVQA with split "val" and metric "VQA Score".
+  protocol_id: null
+  metric: accuracy
+  value: 67.6
+  source: Table 3
+  checked: false
+- dataset: ST-VQA
+  method: Monkey
+  protocol_stated: Test. ANLS stated. Column "STVQA" of Table 3 (Scene Text-centric VQA); Table 7 (appendix) gives STVQA with split "test*" and metric "ANLS"; the paper says it followed the split provided by its reference [30].
+  protocol_id: null
+  metric: anls
+  value: 67.7
+  source: Table 3
+  checked: false
+  notes: The paper does not explain the asterisk of "test*". The main experiments were mainly conducted with images of size 896x896.
+notes: 'Read arXiv v4. DocVQA: Table 4 gives 66.5 for Monkey. The Qwen-VL row and the ablations (Table 5, rows r1 to r9, where r9 repeats 66.5; the 6.2% gain from global features in appendix G) are not recorded. TextVQA: Monkey is reported on TextVQA in Table 3. The ablations on TextVQA (Table 5 on Qwen-VL, Table 6 on LLaVA1.5 and the global feature study of Section G) are not recorded. ST-VQA: Table 3 gives 67.7 for Monkey on the test split. The STVQA column of the input resolution and adapter ablation (Table 5, on Qwen-VL) is not recorded. Only a part of the paper is on this task (visual question answering on scene text); its other results are in `visual-question-answering/2024-li-monkey.yaml`.'
