@@ -147,4 +147,28 @@ results:
   value: 64.7
   source: Table 1
   checked: false
-notes: 'Read arXiv v4. Models: VideoChat-Flash 2B at resolution 448 and 7B at resolutions 224 and 448 (the 2B model has no 224 row). Table 1 gives Video-MME as without / with subtitles, an Overall value (average duration 1010s) and a Long value (average 2386s); only the Overall values are recorded. The paper does not state the number of frames at evaluation. The Video-MME values of the ablation Tables 2 to 5 and 7 are not recorded; Table 7 (appendix) repeats 64.0 without subtitles for the 7B model at 224 and Table 2 repeats 65.3 for the 7B model with high-resolution post-finetuning. MVBench: MVBench: Table 1 gives the average accuracy of VideoChat-Flash 2B at resolution 448 and 7B at resolutions 224 and 448 (the 2B model has no 224 row). The paper does not state the number of frames at evaluation. Table 7 (appendix) repeats 73.2 for the 7B model at 224 with the UMT-L encoder; the ablation Tables 2 to 5 and the other values of Table 7 are not recorded. Rows of other models in Table 1 are not recorded. MLVU: Table 1 gives M-Avg for three variants (the suffix is the input resolution of the video encoder, 224 or 448). The paper does not name the MLVU split or the number of frames used at evaluation. Ablation tables (the connector, encoder and token compression studies) are not recorded. LongVideoBench: Table 1 gives the LongVideoBench validation accuracy of VideoChat-Flash at 224 and 448 input resolution for the 2B (448 only) and 7B models. The ablation table with a LongVideoBench column is not recorded.'
+- dataset: PerceptionTest
+  method: VideoChat-Flash-2B @448
+  protocol_stated: Val. Column "PerceptionTest" (header "Val"); average video duration 23s. Model at resolution 448. Number of frames at evaluation not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.5
+  source: Table 1
+  checked: false
+- dataset: PerceptionTest
+  method: VideoChat-Flash-7B @224
+  protocol_stated: Val. Column "PerceptionTest" (header "Val"); average video duration 23s. Model at resolution 224. Number of frames at evaluation not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 1
+  checked: false
+- dataset: PerceptionTest
+  method: VideoChat-Flash-7B @448
+  protocol_stated: Val. Column "PerceptionTest" (header "Val"); average video duration 23s. Model at resolution 448. Number of frames at evaluation not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v4. Models: VideoChat-Flash 2B at resolution 448 and 7B at resolutions 224 and 448 (the 2B model has no 224 row). Table 1 gives Video-MME as without / with subtitles, an Overall value (average duration 1010s) and a Long value (average 2386s); only the Overall values are recorded. The paper does not state the number of frames at evaluation. The Video-MME values of the ablation Tables 2 to 5 and 7 are not recorded; Table 7 (appendix) repeats 64.0 without subtitles for the 7B model at 224 and Table 2 repeats 65.3 for the 7B model with high-resolution post-finetuning. MVBench: MVBench: Table 1 gives the average accuracy of VideoChat-Flash 2B at resolution 448 and 7B at resolutions 224 and 448 (the 2B model has no 224 row). The paper does not state the number of frames at evaluation. Table 7 (appendix) repeats 73.2 for the 7B model at 224 with the UMT-L encoder; the ablation Tables 2 to 5 and the other values of Table 7 are not recorded. Rows of other models in Table 1 are not recorded. MLVU: Table 1 gives M-Avg for three variants (the suffix is the input resolution of the video encoder, 224 or 448). The paper does not name the MLVU split or the number of frames used at evaluation. Ablation tables (the connector, encoder and token compression studies) are not recorded. LongVideoBench: Table 1 gives the LongVideoBench validation accuracy of VideoChat-Flash at 224 and 448 input resolution for the 2B (448 only) and 7B models. The ablation table with a LongVideoBench column is not recorded. PerceptionTest: Table 1 gives the validation accuracy of the 2B model at 448 and the 7B model at 224 and 448. Table 7 (appendix, video encoder comparison) repeats 75.6 for the UMT-L encoder and gives 76.3 for an InternVideo2-1B encoder, which is not recorded.'

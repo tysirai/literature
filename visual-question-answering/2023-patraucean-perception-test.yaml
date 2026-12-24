@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'Perception Test: A Diagnostic Benchmark for Multimodal Video Models'
+  authors:
+  - Viorica Pătrăucean
+  - Lucas Smaira
+  - Ankush Gupta
+  - Adrià Recasens Continente
+  - Larisa Markeeva
+  - Dylan Banarse
+  - Skanda Koppula
+  - Joseph Heyward
+  - Mateusz Malinowski
+  - Yi Yang
+  - Carl Doersch
+  - Tatiana Matejovicova
+  - Yury Sulsky
+  - Antoine Miech
+  - Alex Frechette
+  - Hanna Klimczak
+  - Raphael Koster
+  - Junlin Zhang
+  - Stephanie Winkler
+  - Yusuf Aytar
+  - Simon Osindero
+  - Dima Damen
+  - Andrew Zisserman
+  - João Carreira
+  year: 2023
+  venue: NeurIPS
+  doi: 10.52202/075280-1852
+  arxiv: '2305.13786'
+method: null
+taxonomy:
+  task: visual-question-answering
+code: https://github.com/deepmind/perception_test
+weights: null
+tysirai_model: null
+results:
+- dataset: PerceptionTest
+  method: Flamingo-3B
+  protocol_stated: Val. Column '0-shot' of the mc-vQA table (top-1 accuracy, one of 3 options), validation split.
+  protocol_id: null
+  metric: accuracy
+  value: 43.6
+  source: Table A6
+  checked: false
+  notes: The appendix text says 43.6% was obtained on the test set, while the caption of Table A6 says validation split.
+- dataset: PerceptionTest
+  method: Flamingo-3B
+  protocol_stated: Val. Column '8-shot' of the mc-vQA table (top-1 accuracy, one of 3 options), validation split.
+  protocol_id: null
+  metric: accuracy
+  value: 45.8
+  source: Table A6
+  checked: false
+- dataset: PerceptionTest
+  method: Flamingo-9B
+  protocol_stated: Val. Column '0-shot' of the mc-vQA table (top-1 accuracy, one of 3 options), validation split.
+  protocol_id: null
+  metric: accuracy
+  value: 40.5
+  source: Table A6
+  checked: false
+- dataset: PerceptionTest
+  method: Flamingo-9B
+  protocol_stated: Val. Column '8-shot' of the mc-vQA table (top-1 accuracy, one of 3 options), validation split.
+  protocol_id: null
+  metric: accuracy
+  value: 44.4
+  source: Table A6
+  checked: false
+- dataset: PerceptionTest
+  method: Flamingo-80B
+  protocol_stated: Val. Column '0-shot' of the mc-vQA table (top-1 accuracy, one of 3 options), validation split.
+  protocol_id: null
+  metric: accuracy
+  value: 41.6
+  source: Table A6
+  checked: false
+- dataset: PerceptionTest
+  method: Flamingo-80B
+  protocol_stated: Val. Column '8-shot' of the mc-vQA table (top-1 accuracy, one of 3 options), validation split.
+  protocol_id: null
+  metric: accuracy
+  value: 45.4
+  source: Table A6
+  checked: false
+- dataset: PerceptionTest
+  method: SeViLA
+  protocol_stated: Val. Column '0-shot' of the mc-vQA table (top-1 accuracy, one of 3 options), validation split.
+  protocol_id: null
+  metric: accuracy
+  value: 46.2
+  source: Table A6
+  checked: false
+  notes: Table 4 gives the same value as the top-performing baseline.
+- dataset: PerceptionTest
+  method: SeViLA
+  protocol_stated: Val. Column 'Fine-tuned' of the mc-vQA table (top-1 accuracy, one of 3 options), validation split.
+  protocol_id: null
+  metric: accuracy
+  value: 62.0
+  source: Table A6
+  checked: false
+notes: Read arXiv v2. Dataset paper. Table A6 gives the multiple-choice video QA accuracy of Flamingo-3B, 9B and 80B (0-shot, 8-shot; 30 frames at 1 fps, audio ignored) and SeViLA (0-shot, fine-tuned; 32 frames of which 4 keyframes) on the validation split. The Frequency baseline, the human baseline, the results per skill area (figures) and the tracking, localisation and grounded video QA results are not recorded. The appendix text says the 0-shot Flamingo value of 43.6% is on the test set, which disagrees with the caption of Table A6.
