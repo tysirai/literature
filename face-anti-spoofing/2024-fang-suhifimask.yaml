@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: Surveillance Face Anti-Spoofing
+  authors:
+  - Hao Fang
+  - Ajian Liu
+  - Jun Wan
+  - Sergio Escalera
+  - Chenxu Zhao
+  - Xu Zhang
+  - Stan Z. Li
+  - Zhen Lei
+  year: 2024
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2023.3337970
+  arxiv: '2301.00975'
+method: null
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  method: ResNet18
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Table VI, train CASIA-MFSD, test Replay-Attack, HTER.
+  protocol_id: null
+  metric: hter
+  value: 36.3
+  source: Table VI
+  checked: false
+- dataset: CASIA-FASD
+  method: ResNet18
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Table VI, train ReplayAttack, test CASIA-MFSD, HTER.
+  protocol_id: null
+  metric: hter
+  value: 50.9
+  source: Table VI
+  checked: false
+- dataset: Replay-Attack
+  method: ViT
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Table VI, train CASIA-MFSD, test Replay-Attack, HTER.
+  protocol_id: null
+  metric: hter
+  value: 34.9
+  source: Table VI
+  checked: false
+- dataset: CASIA-FASD
+  method: ViT
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Table VI, train ReplayAttack, test CASIA-MFSD, HTER.
+  protocol_id: null
+  metric: hter
+  value: 44.8
+  source: Table VI
+  checked: false
+- dataset: Replay-Attack
+  method: CDCN
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Table VI, train CASIA-MFSD, test Replay-Attack, HTER.
+  protocol_id: null
+  metric: hter
+  value: 15.6
+  source: Table VI
+  checked: false
+- dataset: CASIA-FASD
+  method: CDCN
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Table VI, train ReplayAttack, test CASIA-MFSD, HTER.
+  protocol_id: null
+  metric: hter
+  value: 32.6
+  source: Table VI
+  checked: false
+notes: 'Read arXiv v1. Introduces the SuHiFiMask dataset (surveillance scenes) and the method CQIL. CQIL is not evaluated on any of the four datasets of this collection. Table VI also has a row AUX.(Depth) that is not recorded: the experiment settings name only ResNet18, ViT and CDCN as the networks whose results the paper reports. Also reported and not recorded: APCER, BPCER and ACER on the SuHiFiMask protocols, cross-quality testing on MARsV2 (Table VII), and HTER on SuHiFiMask in Table VI. Figure 1 compares ResNet18 on SiW, HiFiMask, OULU-NPU and SuHiFiMask as a plot.'

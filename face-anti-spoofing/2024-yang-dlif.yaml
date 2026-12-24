@@ -1,0 +1,106 @@
+schema: literature/1
+paper:
+  type: method
+  title: Generalized Face Anti-Spoofing via Finer Domain Partition and Disentangling Liveness-Irrelevant Factors
+  authors:
+  - Jingyi Yang
+  - Zitong Yu
+  - Xiuming Ni
+  - Jia He
+  - Hui Li
+  year: 2024
+  venue: Frontiers in Artificial Intelligence and Applications
+  doi: 10.3233/faia240498
+  arxiv: '2407.08243'
+method: DLIF
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, DLIF (Ours), ResNet18 encoders, leave-one-out setting.
+  protocol_id: null
+  metric: hter
+  value: 3.75
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, DLIF (Ours), ResNet18 encoders, leave-one-out setting.
+  protocol_id: null
+  metric: auroc
+  value: 98.33
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, DLIF (Ours), ResNet18 encoders, leave-one-out setting.
+  protocol_id: null
+  metric: hter
+  value: 6.67
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, DLIF (Ours), ResNet18 encoders, leave-one-out setting.
+  protocol_id: null
+  metric: auroc
+  value: 97.27
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, DLIF (Ours), ResNet18 encoders, leave-one-out setting.
+  protocol_id: null
+  metric: hter
+  value: 5.82
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, DLIF (Ours), ResNet18 encoders, leave-one-out setting.
+  protocol_id: null
+  metric: auroc
+  value: 98.13
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, DLIF (Ours), ResNet18 encoders, leave-one-out setting.
+  protocol_id: null
+  metric: hter
+  value: 8.89
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, DLIF (Ours), ResNet18 encoders, leave-one-out setting.
+  protocol_id: null
+  metric: auroc
+  value: 96.36
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, DLIF (Ours), ResNet18 encoders, limited source domains setting.
+  protocol_id: null
+  metric: hter
+  value: 11.11
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, DLIF (Ours), ResNet18 encoders, limited source domains setting.
+  protocol_id: null
+  metric: auroc
+  value: 92.77
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, DLIF (Ours), ResNet18 encoders, limited source domains setting.
+  protocol_id: null
+  metric: hter
+  value: 16.97
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, DLIF (Ours), ResNet18 encoders, limited source domains setting.
+  protocol_id: null
+  metric: auroc
+  value: 89.64
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Not recorded: ablations (Tables 3, 6 and 7), the variants with FaceNet and CosFace backbones (Table 4) and training with CelebA-Spoof in place of a source dataset (Table 5). The paper says the code will be released soon.'

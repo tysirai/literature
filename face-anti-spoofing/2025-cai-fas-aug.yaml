@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Towards Data-Centric Face Anti-spoofing: Improving Cross-Domain Generalization via Physics-Based Data Synthesis'
+  authors:
+  - Rizhao Cai
+  - Cecelia Soh
+  - Zitong Yu
+  - Haoliang Li
+  - Wenhan Yang
+  - Alex C. Kot
+  year: 2025
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-024-02240-2
+  arxiv: '2409.03501'
+method: FAS-Aug
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/RizhaoCai/FAS_Aug
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column C&I&O to M, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: hter
+  value: 4.62
+  source: Table 2
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column C&I&O to M, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: auroc
+  value: 98.92
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: hter
+  value: 7.28
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: auroc
+  value: 97.02
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: hter
+  value: 10.89
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: auroc
+  value: 97.05
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: hter
+  value: 6.77
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: auroc
+  value: 98.25
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: hter
+  value: 16.89
+  source: Table 10
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: auroc
+  value: 90.06
+  source: Table 10
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: hter
+  value: 15.1
+  source: Table 10
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, ViT-Convpass&FA&CS (FAS-Aug with the contrastive loss and SARE), 224x224 face crops.
+  protocol_id: null
+  metric: auroc
+  value: 92.69
+  source: Table 10
+  checked: false
+notes: 'Read arXiv v1. The method is the FAS-Aug data augmentation with Spoofing Attack Risk Equalization (SARE); the values are those of ViT-Convpass&FA&CS (Table 6 repeats the values of Table 2). Not recorded: the other backbones and ablations, the MICO+SY protocol with extra real faces from SiW and ROSE-Youtu (Table 3), FAS-Aug added to other methods (Table 4), the MICY protocol (Table 7, trained with or tested on ROSE-Youtu), the combination with traditional augmentation (Table 8) and the 3D mask cross tests between CeFA, CASIA-SURF, HiFiMask and HKBU MARs V2 (Table 9).'

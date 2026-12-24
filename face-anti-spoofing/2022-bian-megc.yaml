@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Multiple Explainable and Generalizable Cues for Face Anti-Spoofing
+  authors:
+  - Ying Bian
+  - Peng Zhang
+  - Jingjing Wang
+  - Chunmao Wang
+  - Shiliang Pu
+  year: 2022
+  venue: IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/icassp43922.2022.9747677
+  arxiv: '2202.10187'
+method: MEGC
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column Train C, Test R. Input of 256x256 face crops in RGB and HSV.
+  protocol_id: null
+  metric: hter
+  value: 20.2
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column Train R, Test C. Input of 256x256 face crops in RGB and HSV.
+  protocol_id: null
+  metric: hter
+  value: 27.9
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 1 repeats the two values for the full method next to ablation rows, which are not recorded. Only CASIA-MFSD and Replay-Attack are used, in cross-dataset tests.

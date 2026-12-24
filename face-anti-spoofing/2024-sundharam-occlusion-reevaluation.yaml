@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Re-evaluation of Face Anti-spoofing Algorithm in Post COVID-19 Era Using Mask Based Occlusion Attack
+  authors:
+  - Vaibhav Sundharam
+  - Abhijit Sarkar
+  - A. Lynn Abbott
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2408.13251'
+method: null
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  method: LBP+SVM
+  protocol_stated: Intra-dataset. Grandtest protocol, column No occlusion, frame-level input, threshold at the equal error rate of the development set.
+  protocol_id: null
+  metric: hter
+  value: 15.6
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  method: QM+SVM
+  protocol_stated: Intra-dataset. Grandtest protocol, column No occlusion, frame-level input, threshold at the equal error rate of the development set.
+  protocol_id: null
+  metric: hter
+  value: 4.6
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  method: FD+SVM
+  protocol_stated: Intra-dataset. Grandtest protocol, column No occlusion, frame-level input, threshold at the equal error rate of the development set.
+  protocol_id: null
+  metric: hter
+  value: 13.2
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  method: Hybrid CNN
+  protocol_stated: Intra-dataset. Grandtest protocol, column No occlusion, frame-level input, threshold at the equal error rate of the development set.
+  protocol_id: null
+  metric: hter
+  value: 1.9
+  source: Table 1
+  checked: false
+  notes: The paper does not state the training set of the hybrid CNN; it says un-occluded images are used for training and reports the result as on Replay-Attack.
+notes: 'Read arXiv v1. A footnote says the work was done in 2020. The study tests PAD algorithms under synthetic mask and glasses occlusions and also introduces a hybrid CNN with LBP maps. Not recorded: all results on occluded test images (Tables 1 and 2), and the Deep-PiXBiS values without occlusion on OULU-NPU Protocol 1 (APCER 0.83, BPCER 0.0, ACER 0.42, Table 2), which come from pretrained weights and which the text cites to the Deep-PiXBiS references.'

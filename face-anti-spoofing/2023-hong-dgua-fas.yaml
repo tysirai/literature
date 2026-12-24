@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: Domain-Generalized Face Anti-Spoofing with Unknown Attacks
+  authors:
+  - Zong-Wei Hong
+  - Yu-Chen Lin
+  - Hsuan-Tung Liu
+  - Yi-Ren Yeh
+  - Chu-Song Chen
+  year: 2023
+  venue: IEEE International Conference on Image Processing (ICIP)
+  doi: 10.1109/icip49359.2023.10223078
+  arxiv: '2310.11758'
+method: DGUA-FAS
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/AI-Application-and-Integration-Lab/DGUA_FAS
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  method: DGUA-FAS
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M (leave-one-out), MobileViT-S backbone.
+  protocol_id: null
+  metric: auroc
+  value: 98.156
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  method: DGUA-FAS
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C (leave-one-out), MobileViT-S backbone.
+  protocol_id: null
+  metric: auroc
+  value: 97.0
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  method: DGUA-FAS
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I (leave-one-out), MobileViT-S backbone.
+  protocol_id: null
+  metric: auroc
+  value: 99.187
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  method: DGUA-FAS
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O (leave-one-out), MobileViT-S backbone.
+  protocol_id: null
+  metric: auroc
+  value: 96.369
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  method: DGUA-FAS
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C (limited source), MobileViT-S backbone.
+  protocol_id: null
+  metric: hter
+  value: 19.222
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  method: DGUA-FAS
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C (limited source), MobileViT-S backbone.
+  protocol_id: null
+  metric: auroc
+  value: 86.806
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  method: DGUA-FAS
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O (limited source), MobileViT-S backbone.
+  protocol_id: null
+  metric: hter
+  value: 20.052
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  method: DGUA-FAS
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O (limited source), MobileViT-S backbone.
+  protocol_id: null
+  metric: auroc
+  value: 88.746
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  method: DGUA-FAS w/ setting of SSDG
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C (limited source), ResNet18 backbone.
+  protocol_id: null
+  metric: hter
+  value: 18.667
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  method: DGUA-FAS w/ setting of SSDG
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C (limited source), ResNet18 backbone.
+  protocol_id: null
+  metric: auroc
+  value: 87.089
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  method: DGUA-FAS w/ setting of SSDG
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O (limited source), ResNet18 backbone.
+  protocol_id: null
+  metric: hter
+  value: 20.139
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  method: DGUA-FAS w/ setting of SSDG
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O (limited source), ResNet18 backbone.
+  protocol_id: null
+  metric: auroc
+  value: 87.523
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Table 2 gives only the AUC for the leave-one-out test; per-dataset HTER is not printed (Table 5, an ablation, gives an average HTER of 7.1). Not recorded: averages, the unknown-attack tests on CelebA-Spoof and WMCA (Table 4) and the ablation of Table 5. The variant of Table 3 named Proposed approach w/ setting of SSDG uses a ResNet18 backbone with the losses of SSDG.'

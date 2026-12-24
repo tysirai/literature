@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: Steering Vision-Language Pre-trained Models for Incremental Face Presentation Attack Detection
+  authors:
+  - Haoze Li
+  - Jie Zhang
+  - Guoying Zhao
+  - Stephen Lin
+  - Shiguang Shan
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2512.19022'
+method: SVLP-IL
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, the three source domains learned incrementally without rehearsal of earlier data (Protocol-3 of the paper).
+  protocol_id: null
+  metric: hter
+  value: 6.51
+  source: Table III
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, the three source domains learned incrementally without rehearsal of earlier data (Protocol-3 of the paper).
+  protocol_id: null
+  metric: auroc
+  value: 96.6
+  source: Table III
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, the three source domains learned incrementally without rehearsal of earlier data (Protocol-3 of the paper).
+  protocol_id: null
+  metric: hter
+  value: 6.21
+  source: Table III
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, the three source domains learned incrementally without rehearsal of earlier data (Protocol-3 of the paper).
+  protocol_id: null
+  metric: auroc
+  value: 98.71
+  source: Table III
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, the three source domains learned incrementally without rehearsal of earlier data (Protocol-3 of the paper).
+  protocol_id: null
+  metric: hter
+  value: 7.83
+  source: Table III
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, the three source domains learned incrementally without rehearsal of earlier data (Protocol-3 of the paper).
+  protocol_id: null
+  metric: auroc
+  value: 97.96
+  source: Table III
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, the three source domains learned incrementally without rehearsal of earlier data (Protocol-3 of the paper).
+  protocol_id: null
+  metric: hter
+  value: 8.77
+  source: Table III
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, the three source domains learned incrementally without rehearsal of earlier data (Protocol-3 of the paper).
+  protocol_id: null
+  metric: auroc
+  value: 95.47
+  source: Table III
+  checked: false
+notes: 'Read arXiv v2. Not recorded: the domain-incremental sequence over MSU-MFSD, CASIA-FASD, Replay-Attack and OULU-NPU, where each dataset is tested after training on several of them including itself (Table I), the attack-type increments on subsets of SiW and OULU-NPU (Table II) and the eight-dataset sequence with HKBU-MARs-V1+, WFFD, ROSE-Youtu, SiW and CelebA-Spoof, given as plots (Fig. 3).'

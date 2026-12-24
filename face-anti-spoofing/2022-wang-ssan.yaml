@@ -1,0 +1,194 @@
+schema: literature/1
+paper:
+  type: method
+  title: Domain Generalization via Shuffled Style Assembly for Face Anti-Spoofing
+  authors:
+  - Zhuo Wang
+  - Zezheng Wang
+  - Zitong Yu
+  - Weihong Deng
+  - Jiahong Li
+  - Tingting Gao
+  - Zhongyuan Wang
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.00409
+  arxiv: '2203.05340'
+method: SSAN
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/wangzhuo2019/SSAN
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 10.42
+  source: Table 2
+  checked: false
+- dataset: MSU-MFSD
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 94.76
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 16.47
+  source: Table 2
+  checked: false
+  notes: Table 2 value; Table 5 prints 16.67 for the same model and setting.
+- dataset: CASIA-FASD
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 90.81
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 16.67
+  source: Table 5
+  checked: false
+  notes: Table 5 (row SSAN-M (Ours)) value; Table 2 prints 16.47.
+- dataset: Replay-Attack
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 14.0
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 94.58
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 19.51
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 88.17
+  source: Table 2
+  checked: false
+- dataset: MSU-MFSD
+  method: SSAN-R
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. SSAN-R (ResNet-18), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 6.67
+  source: Table 2
+  checked: false
+- dataset: MSU-MFSD
+  method: SSAN-R
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M. SSAN-R (ResNet-18), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 98.75
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  method: SSAN-R
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. SSAN-R (ResNet-18), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 10.0
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  method: SSAN-R
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C. SSAN-R (ResNet-18), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 96.67
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  method: SSAN-R
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. SSAN-R (ResNet-18), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 8.88
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  method: SSAN-R
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I. SSAN-R (ResNet-18), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 96.79
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  method: SSAN-R
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. SSAN-R (ResNet-18), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 13.72
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  method: SSAN-R
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O. SSAN-R (ResNet-18), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 93.63
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 30.0
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 76.2
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: hter
+  value: 29.44
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  method: SSAN-M
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O. SSAN-M (DepthNet embedding), RGB frames.
+  protocol_id: null
+  metric: auroc
+  value: 76.62
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v4. SSAN is the shuffled style assembly network. Table 5 prints an HTER of 16.67 for SSAN-M on O&M&I to C where Table 2 prints 16.47. Also reported and not recorded: the large-scale benchmarks on twelve merged datasets (Table 4) and ablation rows (Table 5).'

@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Complementary countermeasures for detecting scenic face spoofing attacks
+  authors:
+  - Jukka Komulainen
+  - Abdenour Hadid
+  - Matti Pietikainen
+  - Andre Anjos
+  - Sebastien Marcel
+  year: 2013
+  venue: International Conference on Biometrics (ICB)
+  doi: 10.1109/icb.2013.6612968
+  arxiv: null
+method: fusion of motion and texture based countermeasures
+taxonomy:
+  task: face-anti-spoofing
+code: http://pypi.python.org/pypi/antispoofing.fusion
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  method: LLR fusion of Motion+MLP and LBP+SVM
+  protocol_stated: 'Intra-dataset. Test set of Replay-Attack with the threshold at the EER of the development set. Table 3, row LLR, column Test Complex: score level fusion by linear logistic regression of motion correlation (MLP) and LBP (SVM), scored on time windows of 20 frames.'
+  protocol_id: null
+  metric: hter
+  value: 5.11
+  source: Table 3
+  checked: false
+- dataset: Replay-Attack
+  method: LLR fusion of Motion+LDA and LBP+LDA
+  protocol_stated: 'Intra-dataset. Test set of Replay-Attack with the threshold at the EER of the development set. Table 3, row LLR, column Test LDA: score level fusion by linear logistic regression of motion correlation (LDA) and LBP (LDA), scored on time windows of 20 frames.'
+  protocol_id: null
+  metric: hter
+  value: 5.47
+  source: Table 3
+  checked: false
+notes: Read the open-access copy downloaded on 2026-12-24. The only evaluation of the paper is on Replay-Attack. Both fusion variants that the paper discusses are recorded; the individual motion and LBP countermeasures and the development set HTER values are not. The abstract and the conclusion round the values to 5.1% and 5.5%. HTER over the accumulated frames of an access attempt is shown only as a curve (Figure 4).

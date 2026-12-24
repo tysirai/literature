@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Novel Deep Learning Architecture With Image Diffusion for Robust Face Presentation Attack Detection
+  authors:
+  - Madini O. Alassafi
+  - Muhammad Sohail Ibrahim
+  - Imran Naseem
+  - Rayed AlGhamdi
+  - Reem Alotaibi
+  - Faris A. Kateb
+  - Hadi Mohsen Oqaibi
+  - Abdulrahman A. Alshdadi
+  - Syed Adnan Yusuf
+  year: 2023
+  venue: IEEE Access
+  doi: 10.1109/access.2023.3285826
+  arxiv: null
+method: Interpolation-based image diffusion with MobileNet
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/mhdshl/Face-PAD-transfer-learning-diffusion
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Proposed method, 25 random frames per real video and 10 per attack video, frames of 30 x 40. Column HTER (%).
+  protocol_id: null
+  metric: hter
+  value: 0.09
+  source: Table 6
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Proposed method, 25 random frames per real video and 10 per attack video, frames of 30 x 40. EER(%) as printed in the caption of the ROC figure.
+  protocol_id: null
+  metric: eer
+  value: 0.06
+  source: Figure 8 caption
+  checked: false
+  notes: Printed only in the caption of Figure 8, not in a table.
+- dataset: CASIA-FASD
+  protocol_stated: Intra-dataset. Proposed method, 40 frames per real video and 15 per attack video, frames of 224 x 224. Column HTER/EER (%), first number.
+  protocol_id: null
+  metric: hter
+  value: 0.09
+  source: Table 9
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Intra-dataset. Proposed method, 40 frames per real video and 15 per attack video, frames of 224 x 224. Column HTER/EER (%), second number.
+  protocol_id: null
+  metric: eer
+  value: 0.09
+  source: Table 9
+  checked: false
+  notes: The sensitivity 0.9902 and specificity 0.9709 of Table 3 for CASIA-FASD do not correspond to an error of 0.09.
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column RA → CF.
+  protocol_id: null
+  metric: hter
+  value: 23.09
+  source: Table 10
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column CF → RA.
+  protocol_id: null
+  metric: hter
+  value: 28.89
+  source: Table 10
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: Replay-Mobile and ROSE-Youtu (intra-dataset and cross-dataset), accuracy, sensitivity, specificity, Youden index, F1-score and AUC of the intra-dataset tests, and the ablations on ROSE-Youtu (Tables 4 and 5). The paper states five independent runs and prints no standard deviation. For CASIA-FASD the values of Table 3 (sensitivity 0.9902, specificity 0.9709) do not agree with the HTER of 0.09 in Table 9. The printed code link is stated to cover training and testing on CASIA-FASD.'

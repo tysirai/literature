@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Ensemble Learning with Frame Skipping for Face Anti-Spoofing
+  authors:
+  - Usman Muhammad
+  - Md Ziaul Hoque
+  - Mourad Oussalah
+  - Jorma Laaksonen
+  year: 2023
+  venue: Twelfth International Conference on Image Processing Theory, Tools and Applications (IPTA)
+  doi: 10.1109/ipta59101.2023.10320013
+  arxiv: '2307.02858'
+method: Deep ensemble learning with frame skipping (Meta-Model)
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, row Meta-Model (Ours), frames sampled by frame skipping.
+  protocol_id: null
+  metric: hter
+  value: 3.12
+  source: Table I
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, row Meta-Model (Ours), frames sampled by frame skipping.
+  protocol_id: null
+  metric: auroc
+  value: 99.89
+  source: Table I
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, row Meta-Model (Ours), frames sampled by frame skipping.
+  protocol_id: null
+  metric: hter
+  value: 23.71
+  source: Table I
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, row Meta-Model (Ours), frames sampled by frame skipping.
+  protocol_id: null
+  metric: auroc
+  value: 99.66
+  source: Table I
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, row Meta-Model (Ours), frames sampled by frame skipping.
+  protocol_id: null
+  metric: hter
+  value: 11.19
+  source: Table I
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, row Meta-Model (Ours), frames sampled by frame skipping.
+  protocol_id: null
+  metric: auroc
+  value: 90.95
+  source: Table I
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, row Meta-Model (Ours), frames sampled by frame skipping.
+  protocol_id: null
+  metric: hter
+  value: 12.23
+  source: Table I
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, row Meta-Model (Ours), frames sampled by frame skipping.
+  protocol_id: null
+  metric: auroc
+  value: 97.7
+  source: Table I
+  checked: false
+notes: 'Read arXiv v2. The paper states that the EER is computed on the testing set of the source databases and the HTER is then calculated on the unseen target dataset. Not recorded: the single CNN-LSTM, CNN-BiLSTM and CNN-GRU rows of Table I (components of the ensemble).'

@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face Presentation Attack Detection Using Deep Background Subtraction
+  authors:
+  - Azeddine Benlamoudi
+  - Salah Eddine Bekhouche
+  - Maarouf Korichi
+  - Khaled Bensid
+  - Abdeldjalil Ouahabi
+  - Abdenour Hadid
+  - Abdelmalik Taleb-Ahmed
+  year: 2022
+  venue: Sensors
+  doi: 10.3390/s22103760
+  arxiv: null
+method: BS-CNN+MV
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-FASD
+  protocol_stated: Intra-dataset. Overall scenario, column Overall, EER printed as 00.00. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: eer
+  value: 0.0
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Column Overall EER. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: eer
+  value: 0.58
+  source: Table 3
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Column Overall HTER, threshold set on the development set. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: hter
+  value: 0.62
+  source: Table 3
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Intra-dataset. Column Overall, EER printed as 00.00. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: eer
+  value: 0.0
+  source: Table 5
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column Protocol CR. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: hter
+  value: 17.62
+  source: Table 7
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column Protocol CM. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: hter
+  value: 23.75
+  source: Table 7
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column Protocol RC. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: hter
+  value: 20.35
+  source: Table 7
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column Protocol RM. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: hter
+  value: 24.16
+  source: Table 7
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on MSU-MFSD. Column Protocol MC. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: hter
+  value: 35.45
+  source: Table 7
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on MSU-MFSD. Column Protocol MR. Video decision by majority vote over frames after background subtraction, ResNet-50.
+  protocol_id: null
+  metric: hter
+  value: 44.33
+  source: Table 7
+  checked: false
+notes: Read the open-access copy of the publisher. The per-scenario values on CASIA-FASD (Table 2), the per-attack values on Replay-Attack (Table 4) and MSU-MFSD (Table 5) and the cross-type AUC (Table 6) are not recorded. Table 4 repeats the overall EER and HTER of Table 3. The text of Section 4.5 says that 17.62 HTER on protocol CR exceeds the previous state of the art by 2%, while Table 7 lists lower CR values for several earlier methods (for example 15.50 for CDCN).

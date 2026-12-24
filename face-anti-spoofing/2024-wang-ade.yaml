@@ -1,0 +1,82 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Domain Incremental Learning for Face Presentation Attack Detection
+  authors:
+  - Keyao Wang
+  - Guosheng Zhang
+  - Haixiao Yue
+  - Ajian Liu
+  - Gang Zhang
+  - Haocheng Feng
+  - Junyu Han
+  - Errui Ding
+  - Jingdong Wang
+  year: 2024
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v38i6.28359
+  arxiv: null
+method: Adaptive Domain-specific Experts (ADE)
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, row Ours. The three training datasets are learned one after the other (incremental learning), not jointly. ViT-B/16, input 224x224.
+  protocol_id: null
+  metric: hter
+  value: 5.71
+  source: Table 3
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, row Ours. The three training datasets are learned one after the other (incremental learning), not jointly. ViT-B/16, input 224x224.
+  protocol_id: null
+  metric: auroc
+  value: 98.19
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, row Ours. The three training datasets are learned one after the other (incremental learning), not jointly. ViT-B/16, input 224x224.
+  protocol_id: null
+  metric: hter
+  value: 13.22
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, row Ours. The three training datasets are learned one after the other (incremental learning), not jointly. ViT-B/16, input 224x224.
+  protocol_id: null
+  metric: auroc
+  value: 91.94
+  source: Table 3
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, row Ours. The three training datasets are learned one after the other (incremental learning), not jointly. ViT-B/16, input 224x224.
+  protocol_id: null
+  metric: hter
+  value: 11.25
+  source: Table 3
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, row Ours. The three training datasets are learned one after the other (incremental learning), not jointly. ViT-B/16, input 224x224.
+  protocol_id: null
+  metric: auroc
+  value: 95.44
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, row Ours. The three training datasets are learned one after the other (incremental learning), not jointly. ViT-B/16, input 224x224.
+  protocol_id: null
+  metric: hter
+  value: 12.47
+  source: Table 3
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, row Ours. The three training datasets are learned one after the other (incremental learning), not jointly. ViT-B/16, input 224x224.
+  protocol_id: null
+  metric: auroc
+  value: 94.22
+  source: Table 3
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: the incremental-learning results on previously seen domains over MSU-MFSD, CASIA-FASD, Replay-Attack and OULU-NPU (Table 1; the tested domain was part of the training sequence), the cross-attack-type incremental settings on SiW and OULU-NPU subsets (Table 2) and the classifier comparison (Table 4).'

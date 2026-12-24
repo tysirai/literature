@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face Anti-Spoofing Method Based on Residual Network with Channel Attention Mechanism
+  authors:
+  - Yueping Kong
+  - Xinyuan Li
+  - Guangye Hao
+  - Chu Liu
+  year: 2022
+  venue: Electronics
+  doi: 10.3390/electronics11193056
+  arxiv: null
+method: SE-ResNet50
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Table 3, column Replay-Attack EER. SE-ResNet50 with reduction ratio 16, images of 224x224.
+  protocol_id: null
+  metric: eer
+  value: 0.2
+  source: Table 3
+  checked: false
+  notes: Table 2 prints an EER of 0.02 for the same model (r = 16); Table 3 prints 0.20.
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Table 2, row r = 16, column Replay-Attack EER. SE-ResNet50 with reduction ratio 16, images of 224x224.
+  protocol_id: null
+  metric: eer
+  value: 0.02
+  source: Table 2
+  checked: false
+  notes: Table 3 prints an EER of 0.20 and an HTER of 0.02 for the same model.
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Column Replay-Attack HTER. SE-ResNet50 with reduction ratio 16, images of 224x224.
+  protocol_id: null
+  metric: hter
+  value: 0.02
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Intra-dataset. Column CASIA-FASD EER. SE-ResNet50 with reduction ratio 16, images of 224x224.
+  protocol_id: null
+  metric: eer
+  value: 2.02
+  source: Table 3
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Intra-dataset. Column CASIA-FASD HTER. SE-ResNet50 with reduction ratio 16, images of 224x224.
+  protocol_id: null
+  metric: hter
+  value: 1.84
+  source: Table 3
+  checked: false
+notes: Read the open-access copy of the publisher. The accuracy values (Tables 1 and 2) and the results on the self-built illumination data set (Table 4) are not recorded. Table 2 and Table 3 print different Replay-Attack EER values for the same model (0.02 and 0.20); both are recorded. The CASIA-FASD EER of 2.02 is the same in both tables.

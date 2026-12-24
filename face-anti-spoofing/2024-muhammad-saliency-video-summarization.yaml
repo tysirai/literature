@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: Saliency-based video summarization for face anti-spoofing
+  authors:
+  - Usman Muhammad
+  - Mourad Oussalah
+  - Jorma Laaksonen
+  year: 2024
+  venue: Pattern Recognition Letters
+  doi: 10.1016/j.patrec.2024.08.008
+  arxiv: '2308.12364'
+method: saliency-based video summarization
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M.
+  protocol_id: null
+  metric: hter
+  value: 4.51
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M.
+  protocol_id: null
+  metric: auroc
+  value: 99.17
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C.
+  protocol_id: null
+  metric: hter
+  value: 4.16
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C.
+  protocol_id: null
+  metric: auroc
+  value: 99.96
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I.
+  protocol_id: null
+  metric: hter
+  value: 9.75
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I.
+  protocol_id: null
+  metric: auroc
+  value: 94.65
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O.
+  protocol_id: null
+  metric: hter
+  value: 8.47
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O.
+  protocol_id: null
+  metric: auroc
+  value: 96.8
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C.
+  protocol_id: null
+  metric: hter
+  value: 23.88
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C.
+  protocol_id: null
+  metric: auroc
+  value: 99.78
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O.
+  protocol_id: null
+  metric: hter
+  value: 16.87
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O.
+  protocol_id: null
+  metric: auroc
+  value: 94.05
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Each video is summarized into one image and classified with a DenseNet-201 and GRU network. An intra-dataset test on the silicone mask dataset SMFMVD (APCER, BPCER, ACER, EER) is not recorded.

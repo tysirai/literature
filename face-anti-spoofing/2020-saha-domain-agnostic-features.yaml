@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: Domain Agnostic Feature Learning for Image and Video Based Face Anti-spoofing
+  authors:
+  - Suman Saha
+  - Wenhao Xu
+  - Menelaos Kanakis
+  - Stamatios Georgoulis
+  - Yuhua Chen
+  - Danda Pani Paudel
+  - Luc Van Gool
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw50498.2020.00409
+  arxiv: '1912.07124'
+method: Domain agnostic feature learning
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M; full model (ResNet-50, image and video branches with class-conditional domain discriminators).
+  protocol_id: null
+  metric: hter
+  value: 15.42
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M; full model (ResNet-50, image and video branches with class-conditional domain discriminators).
+  protocol_id: null
+  metric: auroc
+  value: 91.13
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C; full model (ResNet-50, image and video branches with class-conditional domain discriminators).
+  protocol_id: null
+  metric: hter
+  value: 17.41
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C; full model (ResNet-50, image and video branches with class-conditional domain discriminators).
+  protocol_id: null
+  metric: auroc
+  value: 90.12
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I; full model (ResNet-50, image and video branches with class-conditional domain discriminators).
+  protocol_id: null
+  metric: hter
+  value: 15.87
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I; full model (ResNet-50, image and video branches with class-conditional domain discriminators).
+  protocol_id: null
+  metric: auroc
+  value: 91.72
+  source: Table 1
+  checked: false
+  notes: Table 1 and Table 2 print 91.72; Table 3 (full model row) prints 91.87.
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I; full model (ResNet-50, image and video branches with class-conditional domain discriminators).
+  protocol_id: null
+  metric: auroc
+  value: 91.87
+  source: Table 3
+  checked: false
+  notes: Full model row of the ablation table; Table 1 and Table 2 print 91.72.
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O; full model (ResNet-50, image and video branches with class-conditional domain discriminators).
+  protocol_id: null
+  metric: hter
+  value: 14.72
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O; full model (ResNet-50, image and video branches with class-conditional domain discriminators).
+  protocol_id: null
+  metric: auroc
+  value: 93.08
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The paper states that the final output is taken from the image-based or the video-based classifier, whichever performs best on the validation set. Table 3 prints the same values as Table 1 for the full model except the AUC of O&C&M to I (91.87 against 91.72). Not recorded: ablations (Tables 3 and 4), the ResNet-18 backbone (Table 7), settings that add SiW and Replay-Mobile to the training data (Tables 4 and 8), and domain adaptation with unlabelled target data (Table 9).'

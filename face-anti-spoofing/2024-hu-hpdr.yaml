@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking Generalizable Face Anti-Spoofing via Hierarchical Prototype-Guided Distribution Refinement in Hyperbolic Space
+  authors:
+  - Chengyang Hu
+  - Ke-Yue Zhang
+  - Taiping Yao
+  - Shouhong Ding
+  - Lizhuang Ma
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00104
+  arxiv: null
+method: HPDR
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: hter
+  value: 11.3
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: auroc
+  value: 94.42
+  source: Table 1
+  checked: false
+  notes: Tables 4 to 7 print 94.43 for the full model in this setting.
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: hter
+  value: 11.26
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: auroc
+  value: 92.49
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: hter
+  value: 4.58
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: auroc
+  value: 96.02
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: hter
+  value: 9.93
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: auroc
+  value: 95.26
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: hter
+  value: 22.22
+  source: Table 2
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to C, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: auroc
+  value: 85.54
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: hter
+  value: 21.07
+  source: Table 2
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on Replay-Attack and MSU-MFSD. Column M&I to O, HPDR with the embedding part of DepthNet, 256 x 256 RGB face region.
+  protocol_id: null
+  metric: auroc
+  value: 87.53
+  source: Table 2
+  checked: false
+notes: 'Read the open-access copy of the publisher. Also reported and not recorded: cross-attack ACER on HQ-WMCA (Table 3) and ablations on O&M&I to C (Tables 4 to 7). Table 1 gives an AUC of 94.42 for O&M&I to C, Tables 4 to 7 give 94.43 for the same model. Results with ResNet-18 and IADG embedding parts are said to be in the supplementary material, which is not part of this copy.'

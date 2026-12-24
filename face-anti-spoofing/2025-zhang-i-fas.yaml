@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Interpretable Face Anti-Spoofing: Enhancing Generalization with Multimodal Large Language Models'
+  authors:
+  - Guosheng Zhang
+  - Keyao Wang
+  - Haixiao Yue
+  - Ajian Liu
+  - Gang Zhang
+  - Kun Yao
+  - Errui Ding
+  - Jingdong Wang
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i9.33073
+  arxiv: '2501.01720'
+method: I-FAS
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, Protocol 1 of the paper, 224x224 RGB face crops, mean of three runs.
+  protocol_id: null
+  metric: hter
+  value: 0.32
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column O&C&I to M, Protocol 1 of the paper, 224x224 RGB face crops, mean of three runs.
+  protocol_id: null
+  metric: auroc
+  value: 99.88
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, Protocol 1 of the paper, 224x224 RGB face crops, mean of three runs.
+  protocol_id: null
+  metric: hter
+  value: 0.04
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column O&M&I to C, Protocol 1 of the paper, 224x224 RGB face crops, mean of three runs.
+  protocol_id: null
+  metric: auroc
+  value: 99.99
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, Protocol 1 of the paper, 224x224 RGB face crops, mean of three runs.
+  protocol_id: null
+  metric: hter
+  value: 3.22
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column O&C&M to I, Protocol 1 of the paper, 224x224 RGB face crops, mean of three runs.
+  protocol_id: null
+  metric: auroc
+  value: 98.48
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, Protocol 1 of the paper, 224x224 RGB face crops, mean of three runs.
+  protocol_id: null
+  metric: hter
+  value: 1.74
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column I&C&M to O, Protocol 1 of the paper, 224x224 RGB face crops, mean of three runs.
+  protocol_id: null
+  metric: auroc
+  value: 99.66
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Protocol 2 of the paper (training on CelebA-Spoof only, testing on 11 datasets including the four recorded here, Table 2) and the ablations are not recorded, because the training set is outside the four datasets.

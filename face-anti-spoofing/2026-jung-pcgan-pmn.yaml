@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: Domain-generalizable face anti-spoofing with patch-based multi-tasking and artifact pattern conversion
+  authors:
+  - Seungjin Jung
+  - Yonghyun Jeong
+  - Minha Kim
+  - Jimin Min
+  - Youngjoon Yoo
+  - Jongwon Choi
+  year: 2026
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2026.113640
+  arxiv: '2604.09018'
+method: PCGAN + PMN
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCIM, AUC (%), best epoch, face-cropped images.
+  protocol_id: null
+  metric: auroc
+  value: 99.35
+  source: Table 2
+  checked: false
+  notes: Table 2 gives the best epoch.
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMIC, AUC (%), best epoch, face-cropped images.
+  protocol_id: null
+  metric: auroc
+  value: 99.32
+  source: Table 2
+  checked: false
+  notes: Table 2 gives the best epoch.
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCMI, AUC (%), best epoch, face-cropped images.
+  protocol_id: null
+  metric: auroc
+  value: 99.11
+  source: Table 2
+  checked: false
+  notes: Table 2 gives the best epoch.
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICMO, AUC (%), best epoch, face-cropped images.
+  protocol_id: null
+  metric: auroc
+  value: 99.08
+  source: Table 2
+  checked: false
+  notes: Table 2 gives the best epoch.
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCIM, AUC (%), average over the last 10 epochs, face-cropped images.
+  protocol_id: null
+  metric: auroc
+  value: 96.95
+  source: Table 3
+  checked: false
+  notes: Table 3 gives the average of the last 10 epochs.
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMIC, AUC (%), average over the last 10 epochs, face-cropped images.
+  protocol_id: null
+  metric: auroc
+  value: 98.76
+  source: Table 3
+  checked: false
+  notes: Table 3 gives the average of the last 10 epochs.
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCMI, AUC (%), average over the last 10 epochs, face-cropped images.
+  protocol_id: null
+  metric: auroc
+  value: 96.72
+  source: Table 3
+  checked: false
+  notes: Table 3 gives the average of the last 10 epochs.
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICMO, AUC (%), average over the last 10 epochs, face-cropped images.
+  protocol_id: null
+  metric: auroc
+  value: 98.23
+  source: Table 3
+  checked: false
+  notes: Table 3 gives the average of the last 10 epochs.
+notes: 'Read arXiv v1. Only the AUC is recorded for the four leave-one-out settings. The paper prints the error rate of these cross-dataset tests as ACER, not HTER, and it is not recorded here: OCIM, OMIC, OCMI, ICMO are 2.50, 2.04, 3.33, 3.29 in Table 2 (best epoch) and 8.21, 5.41, 9.55, 5.51 in Table 3 (last 10 epochs). Table 4 reports CASIA-SURF CeFA, CASIA-SURF and WMCA; Rose-Youtu is used for visualization. Ablation rows (including PCGAN only) are not recorded.'

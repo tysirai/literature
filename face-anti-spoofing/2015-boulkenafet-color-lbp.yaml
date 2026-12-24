@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face anti-spoofing based on color texture analysis
+  authors:
+  - Zinelabidine Boulkenafet
+  - Jukka Komulainen
+  - Abdenour Hadid
+  year: 2015
+  venue: IEEE International Conference on Image Processing (ICIP)
+  doi: 10.1109/icip.2015.7351280
+  arxiv: '1511.06316'
+method: Color LBP (YCbCr+HSV-LBP)
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-FASD
+  method: Color LBP (YCbCr+HSV-LBP), SVM-RBF
+  protocol_stated: Intra-dataset. Test set, overall scenario (column 7), video level, average of the features in the first time window of each video, SVM with RBF kernel.
+  protocol_id: null
+  metric: eer
+  value: 6.2
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  method: Color LBP (YCbCr+HSV-LBP), SVM-RBF
+  protocol_stated: Intra-dataset. Development set. EER column, SVM with RBF kernel.
+  protocol_id: null
+  metric: eer
+  value: 0.4
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  method: Color LBP (YCbCr+HSV-LBP), SVM-RBF
+  protocol_stated: Intra-dataset. Test set, HTER column, SVM with RBF kernel.
+  protocol_id: null
+  metric: hter
+  value: 2.9
+  source: Table 2
+  checked: false
+- dataset: Replay-Attack
+  method: Color LBP (YCbCr+HSV-LBP), SVM-RBF
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column Replay-Attack Test, row Our method (SVM-RBF), trained and tuned on CASIA-FASD.
+  protocol_id: null
+  metric: hter
+  value: 20.6
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  method: Color LBP (YCbCr+HSV-LBP), SVM-RBF
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column CASIA Test, row Our method (SVM-RBF), trained and tuned on Replay-Attack.
+  protocol_id: null
+  metric: hter
+  value: 43.9
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  method: Color LBP (YCbCr+HSV-LBP), linear SVM
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column Replay-Attack Test, row Our method (SVM-linear), trained and tuned on CASIA-FASD.
+  protocol_id: null
+  metric: hter
+  value: 16.7
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  method: Color LBP (YCbCr+HSV-LBP), linear SVM
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column CASIA Test, row Our method (SVM-linear), trained and tuned on Replay-Attack.
+  protocol_id: null
+  metric: hter
+  value: 37.6
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. Intra-dataset results use the SVM with RBF kernel; the cross-dataset test is reported with both the RBF and the linear SVM. Table 4 also gives HTER on the development set of Replay-Attack (22.5 and 17.7) and on the training set of CASIA-FASD (47.5 and 38.6), not recorded. The per-scenario EER of CASIA-FASD (Table 1, columns 1 to 6) is not recorded.

@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: Detecting face presentation attacks in mobile devices with a patch-based CNN and a sensor-aware loss function
+  authors:
+  - Waldir R. Almeida
+  - Fernanda A. Andaló
+  - Rafael Padilha
+  - Gabriel Bertocco
+  - William Dias
+  - Ricardo da S. Torres
+  - Jacques Wainer
+  - Anderson Rocha
+  year: 2020
+  venue: PLOS ONE
+  doi: 10.1371/journal.pone.0238058
+  arxiv: null
+method: Patch-based CNN with sensor-aware loss
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: OULU-NPU
+  protocol_stated: Protocol 1. Column Test ACER, column group Protocol I cross-session; SqueezeNet with multi-resolution patches and triplet plus cross-entropy loss, video score is the average over frames.
+  protocol_id: null
+  metric: acer
+  value: 8.8
+  source: Table 5
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 2. Column Test ACER, column group Protocol II cross-attack; SqueezeNet with multi-resolution patches and triplet plus cross-entropy loss, video score is the average over frames.
+  protocol_id: null
+  metric: acer
+  value: 7.2
+  source: Table 5
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 3. Mean over the six folds, standard deviation 7.0. Column Test ACER, column group Protocol III cross-device; SqueezeNet with multi-resolution patches and triplet plus cross-entropy loss, video score is the average over frames.
+  protocol_id: null
+  metric: acer
+  value: 13.6
+  source: Table 5
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Protocol 4. Mean over the six folds, standard deviation 6.1. Column Test ACER, column group Protocol IV cross-*; SqueezeNet with multi-resolution patches and triplet plus cross-entropy loss, video score is the average over frames.
+  protocol_id: null
+  metric: acer
+  value: 14.2
+  source: Table 5
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Intra-dataset. Column CASIA, the caption gives the metric as EER.
+  protocol_id: null
+  metric: eer
+  value: 4.8
+  source: Table 6
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Intra-dataset. Column REPLAY-ATTACK, the caption gives the metric as HTER 0.5.
+  protocol_id: null
+  metric: hter
+  value: 1.5
+  source: Table 6
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on CASIA-FASD. Column CASIA to REPLAY-ATTACK, HTER 0.5 in the caption.
+  protocol_id: null
+  metric: hter
+  value: 30.8
+  source: Table 6
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on Replay-Attack. Column REPLAY-ATTACK to CASIA, HTER 0.5 in the caption.
+  protocol_id: null
+  metric: hter
+  value: 53.9
+  source: Table 6
+  checked: false
+notes: Read the open-access copy of the publisher. Table 5 (OULU-NPU) gives only the validation EER and the test ACER, no APCER or BPCER; the validation EER is not recorded. Tables 2 to 4 report RECOD-MPAD, a dataset introduced by the paper (intra, cross-session, cross-attack, cross-device and user-specific threshold adaptation), which is not recorded. Table 6 labels its values HTER 0.5. The paper does not define the subscript; in Table 2 the 0.5 columns are set apart from HTER at the threshold theta (the EER of the validation set), so it appears to be a fixed threshold of 0.5.

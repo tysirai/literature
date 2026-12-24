@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-View Slot Attention using Paraphrased Texts for Face Anti-Spoofing
+  authors:
+  - Jeongmin Yu
+  - Susang Kim
+  - Kisu Lee
+  - Taekyoung Kwon
+  - Won-Yong Shin
+  - Ha Young Kim
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.01962
+  arxiv: '2509.06336'
+method: MVP-FAS
+taxonomy:
+  task: face-anti-spoofing
+code: https://github.com/Elune001/MVP-FAS
+weights: null
+tysirai_model: null
+results:
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI to M, Protocol 1 of the paper (leave-one-out), MVP-FAS with CLIP ViT-B/16 and M = 3 views, 224x224 input.
+  protocol_id: null
+  metric: hter
+  value: 1.71
+  source: Table 1
+  checked: false
+- dataset: MSU-MFSD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and Replay-Attack. Column OCI to M, Protocol 1 of the paper (leave-one-out), MVP-FAS with CLIP ViT-B/16 and M = 3 views, 224x224 input.
+  protocol_id: null
+  metric: auroc
+  value: 99.83
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI to C, Protocol 1 of the paper (leave-one-out), MVP-FAS with CLIP ViT-B/16 and M = 3 views, 224x224 input.
+  protocol_id: null
+  metric: hter
+  value: 0.75
+  source: Table 1
+  checked: false
+- dataset: CASIA-FASD
+  protocol_stated: Cross-dataset, trained on OULU-NPU, Replay-Attack and MSU-MFSD. Column OMI to C, Protocol 1 of the paper (leave-one-out), MVP-FAS with CLIP ViT-B/16 and M = 3 views, 224x224 input.
+  protocol_id: null
+  metric: auroc
+  value: 99.89
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM to I, Protocol 1 of the paper (leave-one-out), MVP-FAS with CLIP ViT-B/16 and M = 3 views, 224x224 input.
+  protocol_id: null
+  metric: hter
+  value: 1.99
+  source: Table 1
+  checked: false
+- dataset: Replay-Attack
+  protocol_stated: Cross-dataset, trained on OULU-NPU, CASIA-FASD and MSU-MFSD. Column OCM to I, Protocol 1 of the paper (leave-one-out), MVP-FAS with CLIP ViT-B/16 and M = 3 views, 224x224 input.
+  protocol_id: null
+  metric: auroc
+  value: 99.59
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM to O, Protocol 1 of the paper (leave-one-out), MVP-FAS with CLIP ViT-B/16 and M = 3 views, 224x224 input.
+  protocol_id: null
+  metric: hter
+  value: 2.82
+  source: Table 1
+  checked: false
+- dataset: OULU-NPU
+  protocol_stated: Cross-dataset, trained on CASIA-FASD, Replay-Attack and MSU-MFSD. Column ICM to O, Protocol 1 of the paper (leave-one-out), MVP-FAS with CLIP ViT-B/16 and M = 3 views, 224x224 input.
+  protocol_id: null
+  metric: auroc
+  value: 99.49
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. TPR at FPR=1% and the second protocol among CASIA-SURF, CASIA CeFA and WMCA (Table 2) are not recorded.

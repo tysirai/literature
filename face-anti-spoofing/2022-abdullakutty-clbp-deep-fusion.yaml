@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fusion Methods for Face Presentation Attack Detection
+  authors:
+  - Faseela Abdullakutty
+  - Pamela Johnston
+  - Eyad Elyan
+  year: 2022
+  venue: Sensors
+  doi: 10.3390/s22145196
+  arxiv: null
+method: CLBP and deep feature fusion
+taxonomy:
+  task: face-anti-spoofing
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-FASD
+  method: VGG-16 + CLBP
+  protocol_stated: Intra-dataset. Official train-test split, frames extracted at 2 fps, detected faces resized to 224 x 224; column HTER (%), stated as the average of FPR and FNR.
+  protocol_id: null
+  metric: hter
+  value: 13.26
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  method: ResNet-50 + CLBP
+  protocol_stated: Intra-dataset. Official train-test split, frames extracted at 2 fps, detected faces resized to 224 x 224; column HTER (%), stated as the average of FPR and FNR.
+  protocol_id: null
+  metric: hter
+  value: 8.68
+  source: Table 4
+  checked: false
+  notes: The FPR (15.29) and FNR (1.74) of the same row average to 8.52, not to the printed HTER.
+- dataset: CASIA-FASD
+  method: Inception V3 + CLBP
+  protocol_stated: Intra-dataset. Official train-test split, frames extracted at 2 fps, detected faces resized to 224 x 224; column HTER (%), stated as the average of FPR and FNR.
+  protocol_id: null
+  metric: hter
+  value: 18.54
+  source: Table 4
+  checked: false
+- dataset: CASIA-FASD
+  method: Custom CNN + CLBP
+  protocol_stated: Intra-dataset. Official train-test split, frames extracted at 2 fps, detected faces resized to 224 x 224; column HTER (%), stated as the average of FPR and FNR.
+  protocol_id: null
+  metric: hter
+  value: 15.47
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  method: VGG-16 + CLBP
+  protocol_stated: Intra-dataset. Official train-test split, frames extracted at 2 fps, detected faces resized to 224 x 224; column HTER (%), stated as the average of FPR and FNR.
+  protocol_id: null
+  metric: hter
+  value: 15.14
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  method: ResNet-50 + CLBP
+  protocol_stated: Intra-dataset. Official train-test split, frames extracted at 2 fps, detected faces resized to 224 x 224; column HTER (%), stated as the average of FPR and FNR.
+  protocol_id: null
+  metric: hter
+  value: 2.64
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  method: Inception V3 + CLBP
+  protocol_stated: Intra-dataset. Official train-test split, frames extracted at 2 fps, detected faces resized to 224 x 224; column HTER (%), stated as the average of FPR and FNR.
+  protocol_id: null
+  metric: hter
+  value: 16.19
+  source: Table 4
+  checked: false
+- dataset: Replay-Attack
+  method: Custom CNN + CLBP
+  protocol_stated: Intra-dataset. Official train-test split, frames extracted at 2 fps, detected faces resized to 224 x 224; column HTER (%), stated as the average of FPR and FNR.
+  protocol_id: null
+  metric: hter
+  value: 8.51
+  source: Table 4
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: accuracy, precision, recall, F1, FPR and FNR, the baselines without CLBP (Table 3), and the results on SiW. The paper does not state how the decision threshold of the HTER is chosen. No cross-dataset test.'
