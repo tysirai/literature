@@ -33,7 +33,10 @@ PERCENT = ("cs@", "accuracy", "f1", "anls", "miou", "acer", "apcer", "bpcer", "h
 # The metrics recorded here that have no metric card in TysirAI yet: a score that papers report and that
 # no scorer of the framework computes. tools/check_metrics.py skips them, and no board value is joined with them.
 NO_CARD = {"mme_score", "anls", "judge_score", "cider", "miou", "acer", "apcer", "bpcer", "hter"}
-CARD_OF = {"facial-age-estimation": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"}}
+CARD_OF = {
+    "facial-age-estimation": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"},
+    "brain-tumor-classification": {"f1": "f1_macro"},
+}
 
 
 def close(metric, ours, reported):
@@ -69,10 +72,12 @@ def load_board(base, topic):
         cells = {}
         for entry in board["datasets"]:
             card = entry["card"].split("/")[-1].split("@")[0]
+            # a board of several protocols names one per test set; a board of one protocol names it once
+            protocol = entry.get("protocol") or board["protocol"]["ref"]
             for metric, value in row["datasets"].get(entry["name"], {}).items():
                 if isinstance(value, (int, float)) and not isinstance(value, bool):
                     # under the name of the paper files, so that a reported value finds it
-                    cells.setdefault((card, paper_name.get(metric, metric), entry["protocol"]), []).append(value)
+                    cells.setdefault((card, paper_name.get(metric, metric), protocol), []).append(value)
         for (card, metric, protocol), values in cells.items():
             # a protocol with several test sets of one card (the 5 splits of UTKFace) gives their mean
             ours.setdefault((row["model"], card, metric), {})[protocol] = to_paper_unit(metric, statistics.fmean(values))
