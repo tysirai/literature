@@ -1,0 +1,90 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering'
+  authors:
+  - Pan Lu
+  - Swaroop Mishra
+  - Tony Xia
+  - Liang Qiu
+  - Kai-Wei Chang
+  - Song-Chun Zhu
+  - Oyvind Tafjord
+  - Peter Clark
+  - Ashwin Kalyan
+  year: 2022
+  venue: NeurIPS
+  doi: 10.52202/068431-0182
+  arxiv: '2209.09513'
+method: null
+taxonomy:
+  task: visual-question-answering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ScienceQA
+  method: UnifiedQA_BASE (CoT) QCM→AE
+  protocol_stated: Image subset. Test split. Column IMG of Table 3; fine-tuned on the ScienceQA training set, images given as captions, output answer with explanation.
+  protocol_id: null
+  metric: accuracy
+  value: 64.8
+  source: Table 3
+  checked: false
+- dataset: ScienceQA
+  method: UnifiedQA_BASE (CoT) QCM→AE
+  protocol_stated: All questions. Test split. Column Avg of Table 3; fine-tuned on the ScienceQA training set, images given as captions, output answer with explanation.
+  protocol_id: null
+  metric: accuracy
+  value: 73.33
+  source: Table 3
+  checked: false
+- dataset: ScienceQA
+  method: UnifiedQA_BASE (CoT) QCM→ALE
+  protocol_stated: Image subset. Test split. Column IMG of Table 3; fine-tuned on the ScienceQA training set, images given as captions, output answer with lecture and explanation.
+  protocol_id: null
+  metric: accuracy
+  value: 66.53
+  source: Table 3
+  checked: false
+- dataset: ScienceQA
+  method: UnifiedQA_BASE (CoT) QCM→ALE
+  protocol_stated: All questions. Test split. Column Avg of Table 3; fine-tuned on the ScienceQA training set, images given as captions, output answer with lecture and explanation.
+  protocol_id: null
+  metric: accuracy
+  value: 74.11
+  source: Table 3
+  checked: false
+- dataset: ScienceQA
+  method: GPT-3 (CoT) QCM→AE
+  protocol_stated: Image subset. Test split. Column IMG of Table 3; 2-shot chain-of-thought prompting with text-davinci-002, images given as captions, output answer with explanation.
+  protocol_id: null
+  metric: accuracy
+  value: 66.09
+  source: Table 3
+  checked: false
+- dataset: ScienceQA
+  method: GPT-3 (CoT) QCM→AE
+  protocol_stated: All questions. Test split. Column Avg of Table 3; 2-shot chain-of-thought prompting with text-davinci-002, images given as captions, output answer with explanation.
+  protocol_id: null
+  metric: accuracy
+  value: 74.61
+  source: Table 3
+  checked: false
+- dataset: ScienceQA
+  method: GPT-3 (CoT) QCM→ALE
+  protocol_stated: Image subset. Test split. Column IMG of Table 3; 2-shot chain-of-thought prompting with text-davinci-002, images given as captions, output answer with lecture and explanation.
+  protocol_id: null
+  metric: accuracy
+  value: 67.43
+  source: Table 3
+  checked: false
+- dataset: ScienceQA
+  method: GPT-3 (CoT) QCM→ALE
+  protocol_stated: All questions. Test split. Column Avg of Table 3; 2-shot chain-of-thought prompting with text-davinci-002, images given as captions, output answer with lecture and explanation.
+  protocol_id: null
+  metric: accuracy
+  value: 75.17
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The paper introduces ScienceQA (21,208 questions, split 60:20:20). Recorded from Table 3 (test set): the IMG and Avg columns of the chain-of-thought rows of UnifiedQA_BASE and GPT-3. The other baselines (random chance, blind studies, VQA baselines, UnifiedQA and GPT-3 without chain of thought), the human performance, the other columns of Table 3 and the GPT-3 variants of Tables 5, 6, 7 and Figures 7 and 8 are not recorded. The paper prints a project page (scienceqa.github.io) for data and code, not a code repository.'
