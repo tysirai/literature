@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'ActivityNet-QA: A Dataset for Understanding Complex Web Videos via Question Answering'
+  authors:
+  - Zhou Yu
+  - Dejing Xu
+  - Jun Yu
+  - Ting Yu
+  - Zhou Zhao
+  - Yueting Zhuang
+  - Dacheng Tao
+  year: 2019
+  venue: AAAI
+  doi: 10.1609/aaai.v33i01.33019127
+  arxiv: '1906.02467'
+method: null
+taxonomy:
+  task: visual-question-answering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ActivityNet-QA
+  method: E-VQA
+  protocol_stated: Test. Table 3, column "All" under "Accuracy (%)"; 800 videos and 8,000 QA pairs of the test split; trained on the train split; answer chosen by classification over the 1,000 most frequent train answers, exact match; FS sampling with T=20 frame units and mean-pooling fusion (the stated defaults); VGG-16 and C3D features.
+  protocol_id: null
+  metric: accuracy
+  value: 25.1
+  source: Table 3
+  checked: false
+- dataset: ActivityNet-QA
+  method: E-MN
+  protocol_stated: Test. Table 3, column "All" under "Accuracy (%)"; 800 videos and 8,000 QA pairs of the test split; trained on the train split; answer chosen by classification over the 1,000 most frequent train answers, exact match; FS sampling with T=20 frame units and mean-pooling fusion (the stated defaults); VGG-16 and C3D features.
+  protocol_id: null
+  metric: accuracy
+  value: 27.1
+  source: Table 3
+  checked: false
+- dataset: ActivityNet-QA
+  method: E-SA
+  protocol_stated: Test. Table 3, column "All" under "Accuracy (%)"; 800 videos and 8,000 QA pairs of the test split; trained on the train split; answer chosen by classification over the 1,000 most frequent train answers, exact match; FS sampling with T=20 frame units and mean-pooling fusion (the stated defaults); VGG-16 and C3D features.
+  protocol_id: null
+  metric: accuracy
+  value: 31.8
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Introduces ActivityNet-QA (58,000 QA pairs on 5,800 videos). Models: the baselines E-VQA, E-MN and E-SA (Table 3). Not recorded: the Q-type prior row (a baseline that does not look at the video, 14.8), the accuracies per question type (Tables 3 and 4), WUPS@0.9 and WUPS@0.0, and the sampling and fusion variants shown only as plots (Figure 4). The paper prints a link to the dataset repository (https://github.com/MILVLG/activitynet-qa).'
