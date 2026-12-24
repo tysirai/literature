@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VideoLLaMA 3: Frontier Multimodal Foundation Models for Image and Video Understanding'
+  authors:
+  - Boqiang Zhang
+  - Kehan Li
+  - Zesen Cheng
+  - Zhiqiang Hu
+  - Yuqian Yuan
+  - Guanzheng Chen
+  - Sicong Leng
+  - Yuming Jiang
+  - Hang Zhang
+  - Xin Li
+  - Peng Jin
+  - Wenqi Zhang
+  - Fan Wang
+  - Lidong Bing
+  - Deli Zhao
+  year: 2025
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2501.13106'
+  coverage: partial
+method: VideoLLaMA3
+taxonomy:
+  task: video-temporal-grounding
+code: https://github.com/DAMO-NLP-SG/VideoLLaMA3
+weights: null
+tysirai_model: null
+results:
+- dataset: Charades-STA
+  method: VideoLLaMA3-2B
+  protocol_stated: mIoU. Row "Charades-STA" of Table 7, column "VideoLLaMA3 2B". At most 180 frames. Charades-STA is part of the temporal grounding training data (Table 4).
+  protocol_id: null
+  metric: miou
+  value: 55.5
+  source: Table 7
+  checked: false
+- dataset: Charades-STA
+  method: VideoLLaMA3-7B
+  protocol_stated: mIoU. Row "Charades-STA" of Table 8, column "VideoLLaMA3-7B". At most 180 frames. Charades-STA is part of the temporal grounding training data (Table 4).
+  protocol_id: null
+  metric: miou
+  value: 60.7
+  source: Table 8
+  checked: false
+notes: Read arXiv v4. Tables 7 and 8 report mIoU on Charades-STA for VideoLLaMA3 2B and 7B (the metric is named in Section 4.2.2); no recall at an IoU threshold is given. Charades-STA is listed among the temporal grounding training data (Table 4). Only a part of the paper is on this task (video temporal grounding); its other results are in `visual-question-answering/2025-zhang-videollama3.yaml`.

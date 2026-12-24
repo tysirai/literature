@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TimeMarker: A Versatile Video-LLM for Long and Short Video Understanding with Superior Temporal Localization Ability'
+  authors:
+  - Shimin Chen
+  - Xiaohan Lan
+  - Yitian Yuan
+  - Zequn Jie
+  - Lin Ma
+  year: 2024
+  venue: arXiv preprint
+  doi: null
+  arxiv: '2411.18211'
+  coverage: partial
+method: TimeMarker
+taxonomy:
+  task: video-temporal-grounding
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Charades-STA
+  method: TimeMarker
+  protocol_stated: R@1, IoU 0.3. Column "R@1, IoU=0.3" under "Charades-STA" in Table 3. Zero-shot on Charades-STA (no grounding data from Charades-STA in training).
+  protocol_id: null
+  metric: accuracy
+  value: 73.5
+  source: Table 3
+  checked: false
+- dataset: Charades-STA
+  method: TimeMarker
+  protocol_stated: R@1, IoU 0.5. Column "R@1, IoU=0.5" under "Charades-STA" in Table 3. Zero-shot on Charades-STA (no grounding data from Charades-STA in training).
+  protocol_id: null
+  metric: accuracy
+  value: 51.9
+  source: Table 3
+  checked: false
+- dataset: Charades-STA
+  method: TimeMarker
+  protocol_stated: R@1, IoU 0.7. Column "R@1, IoU=0.7" under "Charades-STA" in Table 3. Zero-shot on Charades-STA (no grounding data from Charades-STA in training).
+  protocol_id: null
+  metric: accuracy
+  value: 26.9
+  source: Table 3
+  checked: false
+- dataset: Charades-STA
+  method: TimeMarker
+  protocol_stated: mIoU. Column "mIoU" under "Charades-STA" in Table 3. Zero-shot on Charades-STA (no grounding data from Charades-STA in training).
+  protocol_id: null
+  metric: miou
+  value: 48.4
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Table 3 reports R@1 at IoU 0.3, 0.5 and 0.7 and mIoU on Charades-STA for TimeMarker. The ablation TimeMarker-wo-sep (Table 4) and ActivityNet Captions are not recorded. Only a part of the paper is on this task (video temporal grounding); its other results are in `visual-question-answering/2024-chen-timemarker.yaml`.

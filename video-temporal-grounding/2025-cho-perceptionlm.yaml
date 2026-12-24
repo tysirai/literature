@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PerceptionLM: Open-Access Data and Models for Detailed Visual Understanding'
+  authors:
+  - Jang Hyun Cho
+  - Andrea Madotto
+  - Effrosyni Mavroudi
+  - Triantafyllos Afouras
+  - Tushar Nagarajan
+  - Muhammad Maaz
+  - Yale Song
+  - Tengyu Ma
+  - Shuming Hu
+  - Suyog Jain
+  - Miguel Martin
+  - Huiyu Wang
+  - Hanoona Rasheed
+  - Peize Sun
+  - Po-Yao Huang
+  - Daniel Bolya
+  - Nikhila Ravi
+  - Shashank Jain
+  - Tammy Stark
+  - Shane Moon
+  - Babak Damavandi
+  - Vivian Lee
+  - Andrew Westbury
+  - Salman Khan
+  - Philipp Krähenbühl
+  - Piotr Dollár
+  - Lorenzo Torresani
+  - Kristen Grauman
+  - Christoph Feichtenhofer
+  year: 2025
+  venue: NeurIPS
+  doi: 10.52202/085713-0795
+  arxiv: '2504.13180'
+  coverage: partial
+method: PerceptionLM
+taxonomy:
+  task: video-temporal-grounding
+code: https://github.com/facebookresearch/perception_models
+weights: null
+tysirai_model: null
+results:
+- dataset: Charades-STA
+  method: PLM-1B
+  protocol_stated: mIoU. Column Charades-STA mIOU, 32 frames sampled uniformly (default of the video benchmarks).
+  protocol_id: null
+  metric: miou
+  value: 55.2
+  source: Table 4
+  checked: false
+- dataset: Charades-STA
+  method: PLM-3B
+  protocol_stated: mIoU. Column Charades-STA mIOU, 32 frames sampled uniformly (default of the video benchmarks).
+  protocol_id: null
+  metric: miou
+  value: 57.7
+  source: Table 4
+  checked: false
+- dataset: Charades-STA
+  method: PLM-8B
+  protocol_stated: mIoU. Column Charades-STA mIOU, 32 frames sampled uniformly (default of the video benchmarks).
+  protocol_id: null
+  metric: miou
+  value: 58.6
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v3. Charades-STA: Table 4 gives only the mIoU of PLM-1B, PLM-3B and PLM-8B (the text of Section 6.3 repeats 58.6), and no recall at any IoU threshold; the training data mix (Table 9) includes temporal localization samples from Charades. Rows of other models and the ablation averages are not recorded. Only a part of the paper is on this task (video temporal grounding); its other results are in `visual-question-answering/2025-cho-perceptionlm.yaml`.'
