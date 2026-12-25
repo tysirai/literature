@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MiVOLO: Multi-input Transformer for Age and Gender Estimation'
+  authors:
+  - Maksim Kuprashevich
+  - Irina Tolstykh
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2307.04616'
+  coverage: partial
+method: MiVOLO
+taxonomy:
+  task: facial-gender-classification
+code: https://github.com/WildChlamydia/MiVOLO
+weights: https://github.com/WildChlamydia/MiVOLO
+tysirai_model: null
+results:
+- dataset: Adience-Gender
+  protocol_stated: Other split. Not trained on Adience. All five folds are used as one test set. MiVOLO-D1 with face input only, trained on the LAGENDA train set of the paper (proprietary) for age and gender. Coarse aligned images, faces refined with the detector of the paper, in-plane aligned versions not used.
+  protocol_id: null
+  metric: accuracy
+  value: 96.51
+  source: Table 4
+  checked: false
+  notes: The model is evaluated on the five folds and is not cross-validated by training.
+notes: 'Read arXiv v2. The part on the task is the gender output of an age and gender model. Reported and not recorded: age accuracy on Adience; gender accuracy on IMDB-clean, UTKFace, LAGENDA, FairFace and AgeDB; age MAE and CS@5. In Table 3 the UTKFace row of MiVOLO-D1 trained on IMDB, face and body input, prints CS@5 97.72 and gender accuracy 59.46, which appear to be swapped. The paper states that the model trained on LAGENDA is offered as a demo linked from the repository.'

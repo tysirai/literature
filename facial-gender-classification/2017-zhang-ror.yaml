@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Age Group and Gender Estimation in the Wild with Deep RoR Architecture
+  authors:
+  - Ke Zhang
+  - Ce Gao
+  - Liru Guo
+  - Miao Sun
+  - Xingfang Yuan
+  - Tony X. Han
+  - Zhenbing Zhao
+  - Baogang Li
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1710.02985'
+  coverage: partial
+method: RoR
+taxonomy:
+  task: facial-gender-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Adience-Gender
+  method: RoR-34+IMDB-WIKI
+  protocol_stated: Five-fold cross-validation. Trained on Adience. In-plane aligned images, Table X. Pretrained on ImageNet and fine-tuned on IMDB-WIKI-101, RoR-34, standard deviation 1.77.
+  protocol_id: null
+  metric: accuracy
+  value: 93.24
+  source: Table X
+  checked: false
+- dataset: Adience-Gender
+  method: RoR-34+SD by Pre-training on ImageNet
+  protocol_stated: Five-fold cross-validation. Trained on Adience. In-plane aligned images, Table X. Pretrained on ImageNet, RoR-34 with stochastic depth, standard deviation 1.51.
+  protocol_id: null
+  metric: accuracy
+  value: 92.43
+  source: Table X
+  checked: false
+- dataset: Adience-Gender
+  method: Pre-RoR-82+SD
+  protocol_stated: Five-fold cross-validation. Trained on Adience. In-plane aligned images, Table X. Pre-RoR-82 with stochastic depth, no pretraining stated, standard deviation 1.52.
+  protocol_id: null
+  metric: accuracy
+  value: 92.37
+  source: Table X
+  checked: false
+notes: 'Read arXiv v1. Age group and gender estimation; the part on this topic is gender classification. Table X holds further RoR variants (Pre-RoR-34, 50, 58 and 101 with stochastic depth); the three with the best accuracy are recorded. The RoR-152 model of the abstract has an age result only. Also reported and not recorded: age group accuracy, single-fold results on folder0 (Tables III to V) and baseline networks.'
