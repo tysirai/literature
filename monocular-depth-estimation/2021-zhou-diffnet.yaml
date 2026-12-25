@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Supervised Monocular Depth Estimation with Internal Feature Fusion
+  authors:
+  - Hang Zhou
+  - David Greenwood
+  - Sarah Taylor
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.09482'
+method: DIFFNet
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/brandleyzhou/DIFFNet
+weights: https://github.com/brandleyzhou/DIFFNet
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. DIFFNet, HRNet based encoder pretrained on ImageNet, monocular video (M), input 1024x320.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.097
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. DIFFNet, HRNet based encoder pretrained on ImageNet, monocular video (M), input 1024x320.
+  protocol_id: null
+  metric: rmse
+  value: 4.345
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. DIFFNet, HRNet based encoder pretrained on ImageNet, binocular video (MS), input 640x192.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.101
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. DIFFNet, HRNet based encoder pretrained on ImageNet, binocular video (MS), input 640x192.
+  protocol_id: null
+  metric: rmse
+  value: 4.445
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. The paper states no depth cap, no test time scaling and no unit of RMSE. The DIFFNet M row at 640x192 (Table 1) is not recorded; the best resolution per kind of training is kept. Also reported and not recorded: squared relative error, RMSE log, threshold accuracies, ablations (Table 2), a subset of 23 hard KITTI test images (Table 3), parameters and speed.'

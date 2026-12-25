@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Depth Map Prediction from a Single Image using a Multi-Scale Deep Network
+  authors:
+  - David Eigen
+  - Christian Puhrsch
+  - Rob Fergus
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1406.2283'
+method: Multi-Scale Deep Network
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. Official train/test split, raw NYU Depth v2 training data, coarse and fine network stacks. Column Coarse + Fine.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.215
+  source: Table 1
+  checked: false
+  notes: The paper names the official split but states a 694-image test set.
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. Official train/test split, raw NYU Depth v2 training data, coarse and fine network stacks. Column Coarse + Fine.
+  protocol_id: null
+  metric: rmse
+  value: 0.907
+  source: Table 1
+  checked: false
+  notes: The paper names the official split but states a 694-image test set.
+notes: 'Read arXiv v1. The paper states a 694-image NYU Depth v2 test set (Section 4.1) while it says it uses the official train/test split. KITTI results (Table 2, abs relative difference and linear RMSE, among others) are not recorded: the paper does not name the Eigen split; it describes 28 training and 28 test scenes of the raw data and states no depth cap. The Coarse column of Table 1 (without the fine network) is not recorded. Also reported and not recorded: threshold accuracies, squared relative difference, logarithmic and scale-invariant errors.'

@@ -1,0 +1,117 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BinsFormer: Revisiting Adaptive Bins for Monocular Depth Estimation'
+  authors:
+  - Zhenyu Li
+  - Xuyang Wang
+  - Xianming Liu
+  - Junjun Jiang
+  year: 2024
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/TIP.2024.3416065
+  arxiv: '2204.00987'
+method: BinsFormer
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: BinsFormer Swin-Large†
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-Large backbone, ImageNet-22K pretraining. Garg crop. Column REL.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.052
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: BinsFormer Swin-Large†
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-Large backbone, ImageNet-22K pretraining. Garg crop. Column RMS.
+  protocol_id: null
+  metric: rmse
+  value: 2.098
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: BinsFormer Swin-Base†
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-Base backbone, ImageNet-22K pretraining. Garg crop. Column REL.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.053
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: BinsFormer Swin-Base†
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-Base backbone, ImageNet-22K pretraining. Garg crop. Column RMS.
+  protocol_id: null
+  metric: rmse
+  value: 2.141
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: BinsFormer Swin-Base
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-Base backbone. Garg crop. Column REL.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.056
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: BinsFormer Swin-Base
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-Base backbone. Garg crop. Column RMS.
+  protocol_id: null
+  metric: rmse
+  value: 2.248
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: BinsFormer Swin-Large†
+  protocol_stated: Test set. Supervised. Ratio. Swin-Large backbone, ImageNet-22K pretraining. 50K training pairs, center crop of Eigen et al. Column REL.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.094
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: BinsFormer Swin-Large†
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-Large backbone, ImageNet-22K pretraining. 50K training pairs, center crop of Eigen et al. Column RMS.
+  protocol_id: null
+  metric: rmse
+  value: 0.33
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: BinsFormer Swin-Base†
+  protocol_stated: Test set. Supervised. Ratio. Swin-Base backbone, ImageNet-22K pretraining. 50K training pairs, center crop of Eigen et al. Column REL.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.098
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: BinsFormer Swin-Base†
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-Base backbone, ImageNet-22K pretraining. 50K training pairs, center crop of Eigen et al. Column RMS.
+  protocol_id: null
+  metric: rmse
+  value: 0.34
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: BinsFormer Swin-Base
+  protocol_stated: Test set. Supervised. Ratio. Swin-Base backbone. 50K training pairs, center crop of Eigen et al. Column REL.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.104
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: BinsFormer Swin-Base
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-Base backbone. 50K training pairs, center crop of Eigen et al. Column RMS.
+  protocol_id: null
+  metric: rmse
+  value: 0.362
+  source: Table 3
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Also reported and not recorded: threshold accuracies, Sq-rel, RMS log, log10, the online KITTI depth prediction benchmark (Table 2), SUN RGB-D cross-dataset results (Table 4), ablations on NYUv2 (Tables 5 to 7). Tables 1 and 3 also list BinsFormer with ResNet-18, ResNet-50, Swin-Tiny (and Swin-Base without the ImageNet-22K mark), of which only the three with the best Abs Rel are kept. The code link is the toolbox printed in the footnote; the abstract says that code and models will be made publicly available.'

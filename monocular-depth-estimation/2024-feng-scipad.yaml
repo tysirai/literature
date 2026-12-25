@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SCIPaD: Incorporating Spatial Clues into Unsupervised Pose-Depth Joint Learning'
+  authors:
+  - Yi Feng
+  - Zizhan Guo
+  - Qijun Chen
+  - Rui Fan
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.05283'
+  coverage: partial
+method: SCIPaD
+taxonomy:
+  task: monocular-depth-estimation
+code: https://mias.group/SCIPaD
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, input 192x640. ImageNet pretrained encoder.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.09
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, input 192x640. ImageNet pretrained encoder.
+  protocol_id: null
+  metric: rmse
+  value: 4.056
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, input 320x1024. ImageNet pretrained encoder.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.086
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, input 320x1024. ImageNet pretrained encoder.
+  protocol_id: null
+  metric: rmse
+  value: 4.006
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, input 192x640, improved ground truth. ImageNet pretrained encoder.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.059
+  source: Table II
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, input 192x640, improved ground truth. ImageNet pretrained encoder.
+  protocol_id: null
+  metric: rmse
+  value: 2.871
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. coverage: the depth part of a joint depth and camera pose framework; camera pose on KITTI Odometry is not recorded. Also reported and not recorded: Sq Rel, RMSE log and threshold accuracies, zero-shot results on Make3D, the pose network of SCIPaD placed in other depth methods (Table IV) and ablations (Table V).'

@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Self-supervised Monocular Depth Estimation: Let’s Talk About The Weather'
+  authors:
+  - Kieran Saunders
+  - George Vogiatzis
+  - Luis J. Manso
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00818
+  arxiv: '2307.08357'
+method: Robust-Depth
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Robust-Depth
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, ResNet18 (Monodepth2 network), ImageNet pretraining, weather augmentations, 640x192, 697 Eigen test images, unaugmented (Sunny) input.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.115
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Robust-Depth
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video, ResNet18 (Monodepth2 network), ImageNet pretraining, weather augmentations, 640x192, 697 Eigen test images, unaugmented (Sunny) input.
+  protocol_id: null
+  metric: rmse
+  value: 4.84
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Robust-Depth
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, ResNet18 (Monodepth2 network), ImageNet pretraining, weather augmentations, 640x192, improved ground truth, unaugmented (Sunny) input.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.091
+  source: Table 8
+  checked: false
+- dataset: KITTI-Eigen
+  method: Robust-Depth
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video, ResNet18 (Monodepth2 network), ImageNet pretraining, weather augmentations, 640x192, improved ground truth, unaugmented (Sunny) input.
+  protocol_id: null
+  metric: rmse
+  value: 3.975
+  source: Table 8
+  checked: false
+- dataset: KITTI-Eigen
+  method: Robust-Depth*
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, MonoViT backbone, ImageNet pretraining, weather augmentations, 640x192, 697 Eigen test images, unaugmented (Sunny) input.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.1
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Robust-Depth*
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video, MonoViT backbone, ImageNet pretraining, weather augmentations, 640x192, 697 Eigen test images, unaugmented (Sunny) input.
+  protocol_id: null
+  metric: rmse
+  value: 4.455
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Robust-Depth*
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, MonoViT backbone, ImageNet pretraining, weather augmentations, 640x192, improved ground truth, unaugmented (Sunny) input.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.077
+  source: Table 8
+  checked: false
+- dataset: KITTI-Eigen
+  method: Robust-Depth*
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video, MonoViT backbone, ImageNet pretraining, weather augmentations, 640x192, improved ground truth, unaugmented (Sunny) input.
+  protocol_id: null
+  metric: rmse
+  value: 3.548
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v1. The paper does not state the depth cap. Robust-Depth* is the variant with the MonoViT backbone; the asterisk marks its rows in Tables 2 and 8. Also reported and not recorded: the Bad w. rows (augmented KITTI test images), DrivingStereo, Foggy CityScapes, NuScenes-Night, ablations, squared relative error, RMSE log and threshold accuracies.'

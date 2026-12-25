@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Depthformer: Multiscale Vision Transformer for Monocular Depth Estimation with Global Local Information Fusion'
+  authors:
+  - Ashutosh Agarwal
+  - Chetan Arora
+  year: 2022
+  venue: IEEE International Conference on Image Processing (ICIP)
+  doi: 10.1109/ICIP46576.2022.9897187
+  arxiv: '2207.04535'
+method: Depthformer
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/ashutosh1807/Depthformer.git
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. MiT-B4 pretrained encoder with Transbins decoder, 24K training subset, Eigen center crop, 654 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.1
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. MiT-B4 pretrained encoder with Transbins decoder, 24K training subset, Eigen center crop, 654 test images.
+  protocol_id: null
+  metric: rmse
+  value: 0.345
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. 697 test images. MiT-B4 pretrained encoder with Transbins decoder, about 26K training images of the left view, random training crop 704x352, Garg crop, columns Rel and RMSE.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.058
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. 697 test images. MiT-B4 pretrained encoder with Transbins decoder, about 26K training images of the left view, random training crop 704x352, Garg crop, columns Rel and RMSE.
+  protocol_id: null
+  metric: rmse
+  value: 2.285
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. On KITTI (Table 2) the paper gives 697 test images, the Garg crop and a maximum of 80 m. Also reported and not recorded: threshold accuracies; a comparison of transformer encoders with a common decoder on NYUV2 (Table 3); ablations of the decoder (Table 4).'

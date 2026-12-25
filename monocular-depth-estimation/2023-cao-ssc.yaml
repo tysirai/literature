@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Toward Better SSIM Loss for Unsupervised Monocular Depth Estimation
+  authors:
+  - Yijun Cao
+  - Fuya Luo
+  - Yongjie Li
+  year: 2023
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-46305-1_7
+  arxiv: '2506.04758'
+method: SSC
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Monodepth2 + SSC
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monodepth2 with the SSIMa loss and sub-pixel convolution, monocular video, 640x192, evaluated from 0 to 80 m, RMS column.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.115
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  method: Monodepth2 + SSC
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monodepth2 with the SSIMa loss and sub-pixel convolution, monocular video, 640x192, evaluated from 0 to 80 m, RMS column.
+  protocol_id: null
+  metric: rmse
+  value: 4.813
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  method: GVO + SSC
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. GVO with the SSIMa loss and sub-pixel convolution, monocular video, 640x192, evaluated from 0 to 80 m, RMS column.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.115
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  method: GVO + SSC
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. GVO with the SSIMa loss and sub-pixel convolution, monocular video, 640x192, evaluated from 0 to 80 m, RMS column.
+  protocol_id: null
+  metric: rmse
+  value: 4.416
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. SSC is the SSIMa loss with sub-pixel convolution, applied to Monodepth2 and GVO. The paper states monocular training for the ablations; it does not restate it for the GVO row. Also reported and not recorded: ablations on the loss weights and upsampling (Tables 1 to 4), squared relative error, RMSE log and threshold accuracies.'

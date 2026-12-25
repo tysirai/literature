@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: CLIP Can Understand Depth
+  authors:
+  - Sohee Kim
+  - Jisu Kang
+  - Dunam Kim
+  - Seokju Lee
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2402.03251'
+method: CLIP2Depth
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. Frozen CLIP ViT-B/16, CLIPSeg decoder pretrained on PhraseCut, input 352x352, 654 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.1
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. Frozen CLIP ViT-B/16, CLIPSeg decoder pretrained on PhraseCut, input 352x352, 654 test images.
+  protocol_id: null
+  metric: rmse
+  value: 0.379
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. Frozen CLIP ViT-B/16, CLIPSeg decoder pretrained on PhraseCut, input 352x352, Garg crop, 696 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.074
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. Frozen CLIP ViT-B/16, CLIPSeg decoder pretrained on PhraseCut, input 352x352, Garg crop, 696 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.948
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. The paper states no maximum depth for the KITTI evaluation. Its KITTI test set has 696 images. Also reported and not recorded: Sq Rel, log10 and threshold accuracies, zero-shot results from NYU Depth v2 to SUN RGB-D (Table 6) and ablations on KITTI (Tables 7 to 9); the ablation of Table 8, trained from scratch, gives CLIP2Depth 0.0768 Abs Rel and 3.1267 RMSE.'

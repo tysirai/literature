@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PlaneDepth: Self-Supervised Depth Estimation via Orthogonal Planes'
+  authors:
+  - Ruoyu Wang
+  - Zehao Yu
+  - Shenghua Gao
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.02052
+  arxiv: '2210.01612'
+method: PlaneDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/svip-lab/PlaneDepth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Ours (S)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet-50-A, stereo, no post-processing, 1280x384, 697 Eigen raw test images, Eigen crop.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.085
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (S)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet-50-A, stereo, no post-processing, 1280x384, 697 Eigen raw test images, Eigen crop.
+  protocol_id: null
+  metric: rmse
+  value: 4.023
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours† (S)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet-50-A, stereo, post-processing used to make the self-distillation labels (Ours with dagger), 1280x384, 697 Eigen raw test images, Eigen crop.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.083
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours† (S)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet-50-A, stereo, post-processing used to make the self-distillation labels (Ours with dagger), 1280x384, 697 Eigen raw test images, Eigen crop.
+  protocol_id: null
+  metric: rmse
+  value: 3.919
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours* (MS), PP
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet-50-A, monocular video and stereo, post-processing, trained at low resolution without self-distillation, resolution column 1280x384, 697 Eigen raw test images, Eigen crop.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.09
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours* (MS), PP
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet-50-A, monocular video and stereo, post-processing, trained at low resolution without self-distillation, resolution column 1280x384, 697 Eigen raw test images, Eigen crop.
+  protocol_id: null
+  metric: rmse
+  value: 4.13
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (S)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet-50-A, stereo, no post-processing, 1280x384, 652 images with the improved ground truth, Eigen crop.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.063
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (S)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet-50-A, stereo, no post-processing, 1280x384, 652 images with the improved ground truth, Eigen crop.
+  protocol_id: null
+  metric: rmse
+  value: 2.718
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours† (S)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet-50-A, stereo, post-processing used to make the self-distillation labels (Ours with dagger), 1280x384, 652 images with the improved ground truth, Eigen crop.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.062
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours† (S)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet-50-A, stereo, post-processing used to make the self-distillation labels (Ours with dagger), 1280x384, 652 images with the improved ground truth, Eigen crop.
+  protocol_id: null
+  metric: rmse
+  value: 2.609
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Further variants in Table 2 are not recorded: stereo with post-processing (column PP) and monocular plus stereo without post-processing. The improved ground truth part of Table 2 has no monocular plus stereo rows. Also reported and not recorded: ablations, squared relative error, RMSE log and threshold accuracies.'

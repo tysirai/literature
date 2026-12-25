@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GeoNet: Unsupervised Learning of Dense Depth, Optical Flow and Camera Pose'
+  authors:
+  - Zhichao Yin
+  - Jianping Shi
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1803.02276'
+method: GeoNet
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/yzcjtr/GeoNet
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: GeoNet (VGG)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video (sequence length 3), VGG encoder, trained on KITTI. Column Ours VGG. Ground truth from Velodyne points, input 128 x 416.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.164
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: GeoNet (VGG)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video (sequence length 3), VGG encoder, trained on KITTI. Column Ours VGG. Ground truth from Velodyne points, input 128 x 416.
+  protocol_id: null
+  metric: rmse
+  value: 6.09
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: GeoNet (ResNet)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video (sequence length 3), ResNet encoder, trained on KITTI. Column Ours ResNet, K. Ground truth from Velodyne points, input 128 x 416.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.155
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: GeoNet (ResNet)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video (sequence length 3), ResNet encoder, trained on KITTI. Column Ours ResNet, K. Ground truth from Velodyne points, input 128 x 416.
+  protocol_id: null
+  metric: rmse
+  value: 5.857
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: GeoNet (ResNet)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video (sequence length 3), ResNet encoder, trained on Cityscapes and KITTI. Column Ours ResNet, CS + K. Ground truth from Velodyne points, input 128 x 416.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.153
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: GeoNet (ResNet)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video (sequence length 3), ResNet encoder, trained on Cityscapes and KITTI. Column Ours ResNet, CS + K. Ground truth from Velodyne points, input 128 x 416.
+  protocol_id: null
+  metric: rmse
+  value: 5.737
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Table 1 labels rows capped at 50 m and names no cap for the other rows; only the rows without a cap label are recorded. Rows at cap 50 m exist for Ours VGG and Ours ResNet. Also reported and not recorded: threshold accuracies, squared relative error, RMSE log, optical flow on KITTI 2015 and camera pose on KITTI odometry.'

@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RM-Depth: Unsupervised Learning of Recurrent Monocular Depth in Dynamic Scenes'
+  authors:
+  - Tak-Wai Hui
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.00172
+  arxiv: '2303.04456'
+method: RM-Depth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/twhui/RM-Depth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Trained on KITTI. Monocular video, modified ResNet18 encoder pretrained on ImageNet, median scaling, input 640x192. Column RMS.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.107
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Trained on KITTI. Monocular video, modified ResNet18 encoder pretrained on ImageNet, median scaling, input 640x192. Column RMS.
+  protocol_id: null
+  metric: rmse
+  value: 4.476
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Trained on Cityscapes and KITTI (CS + K). Monocular video, modified ResNet18 encoder pretrained on ImageNet, median scaling, input 640x192. Column RMS.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.105
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Trained on Cityscapes and KITTI (CS + K). Monocular video, modified ResNet18 encoder pretrained on ImageNet, median scaling, input 640x192. Column RMS.
+  protocol_id: null
+  metric: rmse
+  value: 4.368
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1, which states that it differs from the CVPR version in the object motion decoder and in pre-training. Also reported and not recorded: squared relative error, RMS log and threshold accuracies; Cityscapes depth; motion segmentation and optical flow on KITTI 2015; ablations (Table 4 gives AbsRel 0.1081 and RMS 4.5138 for the full model on KITTI).'

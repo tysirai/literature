@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Pyramid Feature Attention Network for Monocular Depth Prediction
+  authors:
+  - Yifang Xu
+  - Chenglei Peng
+  - Ming Li
+  - Yang Li
+  - Sidan Du
+  year: 2021
+  venue: IEEE International Conference on Multimedia and Expo (ICME)
+  doi: 10.1109/ICME51207.2021.9428446
+  arxiv: '2403.01440'
+method: PFANet
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. ResNeXt-101 encoder pretrained on ILSVRC, 697 test images, row Ours.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.061
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. ResNeXt-101 encoder pretrained on ILSVRC, 697 test images, row Ours.
+  protocol_id: null
+  metric: rmse
+  value: 2.699
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: threshold accuracies, Sq Rel, RMSE log, the backbone comparison (Table 2: DenseNet-161 and ResNet-101 variants) and the ablation (Table 3). The paper says that the maximum depth of the image in the KITTI dataset is 80, in the description of the dataset, and does not state an evaluation cap. Section 3.1 names DenseNet-161 as the encoder, while the values of Table 1 equal the ResNeXt-101 row of Table 2. The full model with DenseNet-161 has abs_rel 0.065 in Table 2 and 0.063 in Table 3.'

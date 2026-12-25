@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RA-Depth: Resolution Adaptive Self-Supervised Monocular Depth Estimation'
+  authors:
+  - Mu He
+  - Le Hui
+  - Yikai Bian
+  - Jian Ren
+  - Jin Xie
+  - Jian Yang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.11984'
+method: RA-Depth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/hmhemu/RA-Depth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, HRNet18 encoder pretrained on ImageNet, median scaling, input 640x192.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.096
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, HRNet18 encoder pretrained on ImageNet, median scaling, input 640x192.
+  protocol_id: null
+  metric: rmse
+  value: 4.216
+  source: Table 1
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Also reported and not recorded: squared relative error, RMSE log and threshold accuracies; KITTI Eigen split results at test resolutions other than the training resolution (Table 2); Make3D generalization; NYU-V2 generalization of the KITTI-trained model (Table 3, AbsRel 0.250 and RMSE 0.843 at 640x192), not recorded because the paper does not name the NYU-V2 test set; ablations.'

@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards real-time unsupervised monocular depth estimation on CPU
+  authors:
+  - Matteo Poggi
+  - Filippo Aleotti
+  - Fabio Tosi
+  - Stefano Mattoccia
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1806.11430'
+method: PyD-Net
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/mattpoggi/pydnet
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: PyD-Net (200)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Stereo pairs, trained on Cityscapes and fine-tuned on KITTI. Column PyD-Net (200), CS+K. Crop of Eigen et al., Velodyne ground truth, input 512 x 256, 697 test images, no post-processing.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.146
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: PyD-Net (200)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Stereo pairs, trained on Cityscapes and fine-tuned on KITTI. Column PyD-Net (200), CS+K. Crop of Eigen et al., Velodyne ground truth, input 512 x 256, 697 test images, no post-processing.
+  protocol_id: null
+  metric: rmse
+  value: 5.907
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: PyD-Net (50)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Stereo pairs, trained on Cityscapes and fine-tuned on KITTI. Column PyD-Net (50), CS+K. Crop of Eigen et al., Velodyne ground truth, input 512 x 256, 697 test images, no post-processing.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.148
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: PyD-Net (50)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Stereo pairs, trained on Cityscapes and fine-tuned on KITTI. Column PyD-Net (50), CS+K. Crop of Eigen et al., Velodyne ground truth, input 512 x 256, 697 test images, no post-processing.
+  protocol_id: null
+  metric: rmse
+  value: 5.929
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: PyD-Net (200)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Stereo pairs, trained on KITTI. Column PyD-Net (200), K. Crop of Eigen et al., Velodyne ground truth, input 512 x 256, 697 test images, no post-processing.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.153
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: PyD-Net (200)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Stereo pairs, trained on KITTI. Column PyD-Net (200), K. Crop of Eigen et al., Velodyne ground truth, input 512 x 256, 697 test images, no post-processing.
+  protocol_id: null
+  metric: rmse
+  value: 6.03
+  source: Table I
+  checked: false
+notes: 'Read arXiv v3. The number in PyD-Net (50) and PyD-Net (200) is the number of training epochs. A fourth final row, PyD-Net (50) trained on KITTI only, is not recorded. Table I labels rows capped at 50 m and names no cap for the other rows; only the rows without a cap label are recorded. Also reported and not recorded: threshold accuracies, squared relative error, RMSE log, results at cap 50 m, runtime on three devices and accuracy at lower resolutions.'

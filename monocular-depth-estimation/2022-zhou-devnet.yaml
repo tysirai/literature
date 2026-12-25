@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DevNet: Self-supervised Monocular Depth Learning via Density Volume Construction'
+  authors:
+  - Kaichen Zhou
+  - Lanqing Hong
+  - Changhao Chen
+  - Hang Xu
+  - Chaoqiang Ye
+  - Qingyong Hu
+  - Zhenguo Li
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2209.06351'
+method: DevNet
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet50 depth encoder, 24 planes (P24), monocular video (M). Median scaling with the ground truth, evaluation depth 0.1 m to 80 m, input 320x1024. Column RMSE.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.1
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet50 depth encoder, 24 planes (P24), monocular video (M). Median scaling with the ground truth, evaluation depth 0.1 m to 80 m, input 320x1024. Column RMSE.
+  protocol_id: null
+  metric: rmse
+  value: 4.412
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet50 depth encoder, 24 planes (P24), monocular video and stereo (MS). Median scaling with the ground truth, evaluation depth 0.1 m to 80 m, input 320x1024. Column RMSE.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.095
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet50 depth encoder, 24 planes (P24), monocular video and stereo (MS). Median scaling with the ground truth, evaluation depth 0.1 m to 80 m, input 320x1024. Column RMSE.
+  protocol_id: null
+  metric: rmse
+  value: 4.365
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Self-supervised. Ratio. ResNet18 backbone, 24 planes (P24), monocular video (M), input 288x384, depth range 0.1 m to 10 m. Column RMSE.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.129
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Self-supervised. Unit not stated. ResNet18 backbone, 24 planes (P24), monocular video (M), input 288x384, depth range 0.1 m to 10 m. Column RMSE.
+  protocol_id: null
+  metric: rmse
+  value: 0.492
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v4. Recorded: DevNet(R50)(P24) on KITTI and DevNet(R18)(P24) on NYU-V2. Not recorded: DevNet(R50)(P16) in Table 1 (M, abs rel 0.103, RMSE 4.459) as a variant with fewer planes, the model without pretraining, the ablations (Table 4), KITTI odometry (Table 3), squared relative error, RMSE log and threshold accuracies. Table 5 (trained on KITTI, tested on NYU-V2) is not recorded because the paper states no alignment for that test. The paper reports 4,424 test images for the KITTI Eigen split, which differs from the usual 697.'

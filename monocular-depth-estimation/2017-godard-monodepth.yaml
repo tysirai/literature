@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unsupervised Monocular Depth Estimation with Left-Right Consistency
+  authors:
+  - Clement Godard
+  - Oisin Mac Aodha
+  - Gabriel J. Brostow
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2017.699
+  arxiv: '1609.03677'
+method: monodepth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/mrharicot/monodepth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: monodepth resnet pp
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo pairs, Cityscapes and KITTI (CS + K), ResNet50 encoder, post-processing with the flipped image, velodyne ground truth, crop of Garg et al., 697 test images. Row Ours resnet pp.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.114
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: monodepth resnet pp
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit m. Stereo pairs, Cityscapes and KITTI (CS + K), ResNet50 encoder, post-processing with the flipped image, velodyne ground truth, crop of Garg et al., 697 test images. Row Ours resnet pp.
+  protocol_id: null
+  metric: rmse
+  value: 4.935
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: monodepth pp
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo pairs, Cityscapes and KITTI (CS + K), post-processing with the flipped image, velodyne ground truth, crop of Garg et al., 697 test images. Row Ours pp.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.118
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: monodepth pp
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit m. Stereo pairs, Cityscapes and KITTI (CS + K), post-processing with the flipped image, velodyne ground truth, crop of Garg et al., 697 test images. Row Ours pp.
+  protocol_id: null
+  metric: rmse
+  value: 5.015
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: monodepth
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo pairs, Cityscapes and KITTI (CS + K), no post-processing, velodyne ground truth, crop of Garg et al., 697 test images. Row Ours.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.124
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: monodepth
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit m. Stereo pairs, Cityscapes and KITTI (CS + K), no post-processing, velodyne ground truth, crop of Garg et al., 697 test images. Row Ours.
+  protocol_id: null
+  metric: rmse
+  value: 5.311
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The paper gives the method no name; monodepth is the name in its project page and code links. A fourth final row in Table 2, Ours trained on KITTI only, is not recorded (limit of three variants). Also not recorded: rows with a 50 m cap, rows on uncropped ground truth, Ours No LR (ablation), the KITTI 2015 split of 200 disparity images including the stereo-input model (Table 1), Make3D (Table 3), squared relative error, logarithmic RMSE and threshold accuracies.'

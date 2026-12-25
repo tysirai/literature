@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SPIdepth: Strengthened Pose Information for Self-Supervised Monocular Depth Estimation'
+  authors:
+  - Mykola Lavreniuk
+  - Alla Lavreniuk
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/CVPRW67362.2025.00091
+  arxiv: '2404.12501'
+method: SPIdepth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/Lavreniuk/SPIdepth
+weights: https://github.com/Lavreniuk/SPIdepth
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: 'Eigen split. Cap not stated. Self-supervised. Ratio. ConvNeXtV2 Huge backbone. Monocular videos and stereo pairs (column Train: MS). One single frame at test time. Median scaling. Input 1024 x 320. 697 test images.'
+  protocol_id: null
+  metric: abs_rel
+  value: 0.071
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: 'Eigen split. Cap not stated. Self-supervised. Unit not stated. ConvNeXtV2 Huge backbone. Monocular videos and stereo pairs (column Train: MS). One single frame at test time. Median scaling. Input 1024 x 320. 697 test images.'
+  protocol_id: null
+  metric: rmse
+  value: 3.662
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. ConvNeXtV2 Huge backbone. Self-supervised pretrained and metric fine-tuned model. 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.029
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. ConvNeXtV2 Huge backbone. Self-supervised pretrained and metric fine-tuned model. 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 1.394
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3, whose first page lists Mykola Lavreniuk as the only author. The maximum depth of the KITTI evaluation is not stated. The abstract gives 0.029 and 1.394 as the KITTI results; they are those of the metric fine-tuned model of Table 2. Table 1 marks SPIdepth as trained with monocular videos and stereo pairs (MS), while Section 4.1.1 says that the KITTI training uses no additional stereo pairs. The backbone of the recorded values is taken from the ablation in Table 5, which gives the same numbers for ConvNeXtV2 Huge. Also reported and not recorded: SqRel, RMSE log, threshold accuracies, results on Cityscapes and Make3D, ablation on backbones.'

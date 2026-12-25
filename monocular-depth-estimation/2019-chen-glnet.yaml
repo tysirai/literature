@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Self-Supervised Learning With Geometric Constraints in Monocular Video: Connecting Flow, Depth, and Camera'
+  authors:
+  - Yuhua Chen
+  - Cordelia Schmid
+  - Cristian Sminchisescu
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV.2019.00716
+  arxiv: '1907.05820'
+method: GLNet
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: GLNet(-ref.)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, ResNet18 encoder with ImageNet weights, 697 test images, input 128 x 416, known camera intrinsics, column name GLNet(-ref.), without online refinement.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.135
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: GLNet(-ref.)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video, ResNet18 encoder with ImageNet weights, 697 test images, input 128 x 416, known camera intrinsics, column name GLNet(-ref.), without online refinement.
+  protocol_id: null
+  metric: rmse
+  value: 5.23
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Table 1 also reports GLNet with online refinement, with known and with predicted camera intrinsics, trained on KITTI; these are not recorded because the refinement optimizes the network or its output at test time on the test image and its two adjacent frames. The rows trained on Cityscapes and evaluated on KITTI are not recorded (transfer between datasets, alignment with the ground truth not stated). Also reported: squared relative error, RMSE log, threshold accuracies, optical flow on KITTI 2015, camera pose on KITTI odometry, ablations (Table 2).'

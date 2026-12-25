@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Global-Local Path Networks for Monocular Depth Estimation with Vertical CutDepth
+  authors:
+  - Doyeon Kim
+  - Woonghyun Ka
+  - Pyunghwan Ahn
+  - Donggyu Joo
+  - Sewhan Chun
+  - Junmo Kim
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.07436'
+method: Global-Local Path Networks
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. MiT-b4 encoder with pretrained weights, vertical CutDepth, Eigen center crop, maximum range 10 m, column AbsRel.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.098
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. MiT-b4 encoder with pretrained weights, vertical CutDepth, Eigen center crop, maximum range 10 m, column AbsRel.
+  protocol_id: null
+  metric: rmse
+  value: 0.344
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. 697 test images. MiT-b4 encoder with pretrained weights, vertical CutDepth, about 23K training images, random training crop 704x352, Garg crop, columns AbsRel and RMSE.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.057
+  source: Table 6
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. 697 test images. MiT-b4 encoder with pretrained weights, vertical CutDepth, about 23K training images, random training crop 704x352, Garg crop, columns AbsRel and RMSE.
+  protocol_id: null
+  metric: rmse
+  value: 2.297
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: threshold accuracies, log10, SUN RGB-D with the NYU-trained model (Table 2), the ablations (Tables 3 and 5), corrupted NYU Depth v2 images (Tables 4 and 8) and iBims-1 (Table 7). The KITTI values are from the appendix (Table 6), which gives 697 test images, the Garg crop and 80 m. Table 5 gives RMSE 0.343 for the setting p = 0.75, while Table 1 gives 0.344. The paper says that the code will be available soon.'

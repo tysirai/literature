@@ -1,0 +1,121 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unsupervised Scale-Consistent Depth Learning from Video
+  authors:
+  - Jia-Wang Bian
+  - Huangying Zhan
+  - Naiyan Wang
+  - Zhichao Li
+  - Le Zhang
+  - Chunhua Shen
+  - Ming-Ming Cheng
+  - Ian Reid
+  year: 2021
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-021-01484-6
+  arxiv: '2105.11610'
+method: SC-Depth
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: SC-Depth ResNet50 (WR)
+  protocol_stated: Test set. Self-supervised. Ratio. ResNet50 encoder, weak rectification of the training frames (WR-M), monocular video, encoder pretrained on ImageNet, input 320x256, median scaling, depth capped at 10 m.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.142
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SC-Depth ResNet50 (WR)
+  protocol_stated: Test set. Self-supervised. Unit not stated. ResNet50 encoder, weak rectification of the training frames (WR-M), monocular video, encoder pretrained on ImageNet, input 320x256, median scaling, depth capped at 10 m.
+  protocol_id: null
+  metric: rmse
+  value: 0.529
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SC-Depth ResNet18 (WR)
+  protocol_stated: Test set. Self-supervised. Ratio. ResNet18 encoder, weak rectification of the training frames (WR-M), monocular video, encoder pretrained on ImageNet, input 320x256, median scaling, depth capped at 10 m.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.143
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SC-Depth ResNet18 (WR)
+  protocol_stated: Test set. Self-supervised. Unit not stated. ResNet18 encoder, weak rectification of the training frames (WR-M), monocular video, encoder pretrained on ImageNet, input 320x256, median scaling, depth capped at 10 m.
+  protocol_id: null
+  metric: rmse
+  value: 0.538
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SC-Depth ResNet50
+  protocol_stated: Test set. Self-supervised. Ratio. ResNet50 encoder, no weak rectification (M), monocular video, encoder pretrained on ImageNet, input 320x256, median scaling, depth capped at 10 m.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.157
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SC-Depth ResNet50
+  protocol_stated: Test set. Self-supervised. Unit not stated. ResNet50 encoder, no weak rectification (M), monocular video, encoder pretrained on ImageNet, input 320x256, median scaling, depth capped at 10 m.
+  protocol_id: null
+  metric: rmse
+  value: 0.593
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: SC-Depth ResNet50 832x256
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. 697 test images, training/testing split of Zhou et al. 2017. ResNet50 encoder, monocular video, encoder pretrained on ImageNet, input 832x256, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.114
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SC-Depth ResNet50 832x256
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. 697 test images, training/testing split of Zhou et al. 2017. ResNet50 encoder, monocular video, encoder pretrained on ImageNet, input 832x256, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 4.706
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SC-Depth ResNet18 832x256
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. 697 test images, training/testing split of Zhou et al. 2017. ResNet18 encoder, monocular video, encoder pretrained on ImageNet, input 832x256, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.119
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SC-Depth ResNet18 832x256
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. 697 test images, training/testing split of Zhou et al. 2017. ResNet18 encoder, monocular video, encoder pretrained on ImageNet, input 832x256, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 4.95
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SC-Depth ResNet50 416x128
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. 697 test images, training/testing split of Zhou et al. 2017. ResNet50 encoder, monocular video, encoder pretrained on ImageNet, input 416x128, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.126
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SC-Depth ResNet50 416x128
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. 697 test images, training/testing split of Zhou et al. 2017. ResNet50 encoder, monocular video, encoder pretrained on ImageNet, input 416x128, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 5.245
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. On KITTI (Table 1) the split is given as the training and testing split of Zhou et al. 2017 with 697 test images. The KITTI row of the ResNet18 model at 416x128 and the NYUv2 rows of the ResNet18 model without weak rectification are left out by the limit of three variants. Also reported and not recorded: squared relative error, log errors, threshold accuracies, speed, ablations (Tables 2 and 3), visual odometry on KITTI and KAIST, depth consistency.'

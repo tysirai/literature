@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TIE-KD: Teacher-independent and explainable knowledge distillation for monocular depth estimation'
+  authors:
+  - Sangwon Choi
+  - Daejune Choi
+  - Duksu Kim
+  year: 2024
+  venue: Image and Vision Computing
+  doi: 10.1016/j.imavis.2024.105110
+  arxiv: '2402.14340'
+method: TIE-KD
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: TIE-KD (AdaBins teacher)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. MobileNetV2 student distilled from a pretrained AdaBins teacher, no ground truth depth in the student loss, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.0654
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: TIE-KD (AdaBins teacher)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. MobileNetV2 student distilled from a pretrained AdaBins teacher, no ground truth depth in the student loss, 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.4315
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: TIE-KD (BTS teacher)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. MobileNetV2 student distilled from a pretrained BTS teacher, no ground truth depth in the student loss, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.0656
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: TIE-KD (BTS teacher)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. MobileNetV2 student distilled from a pretrained BTS teacher, no ground truth depth in the student loss, 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.4984
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: TIE-KD (DepthFormer teacher)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. MobileNetV2 student distilled from a pretrained DepthFormer teacher, no ground truth depth in the student loss, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.0657
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: TIE-KD (DepthFormer teacher)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. MobileNetV2 student distilled from a pretrained DepthFormer teacher, no ground truth depth in the student loss, 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.4402
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. The student is trained on KITTI images with the teacher depth maps as the only target. The paper gives 80 m as the depth range of the data and of the depth bins and states no cap for the evaluation. Also reported and not recorded: Sq Rel, RMSE log and threshold accuracies, similarity between student and teacher outputs (Tables 2 and 3), ablations and ResNet18 and ResNet50 student backbones (Tables 4 to 7).'

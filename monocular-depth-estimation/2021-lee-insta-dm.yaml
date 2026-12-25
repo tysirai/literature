@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Monocular Depth in Dynamic Scenes via Instance-Aware Projection Consistency
+  authors:
+  - Seokju Lee
+  - Sunghoon Im
+  - Stephen Lin
+  - In So Kweon
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2102.02629'
+method: Insta-DM
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/SeokjuLee/Insta-DM
+weights: https://github.com/SeokjuLee/Insta-DM
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Ours ResNet18 (C+K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. ResNet18 backbone, pretrained on Cityscapes and fine-tuned on KITTI (C+K), monocular video, instance masks in training (S), input 832x256.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.109
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours ResNet18 (C+K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. ResNet18 backbone, pretrained on Cityscapes and fine-tuned on KITTI (C+K), monocular video, instance masks in training (S), input 832x256.
+  protocol_id: null
+  metric: rmse
+  value: 4.547
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours ResNet18 (K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. ResNet18 backbone, trained on KITTI (K), monocular video, instance masks in training (S), input 832x256.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.112
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours ResNet18 (K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. ResNet18 backbone, trained on KITTI (K), monocular video, instance masks in training (S), input 832x256.
+  protocol_id: null
+  metric: rmse
+  value: 4.772
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours DispResNet (C+K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. DispResNet backbone, pretrained on Cityscapes and fine-tuned on KITTI (C+K), monocular video, instance masks in training (S), input 832x256.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.119
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours DispResNet (C+K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. DispResNet backbone, pretrained on Cityscapes and fine-tuned on KITTI (C+K), monocular video, instance masks in training (S), input 832x256.
+  protocol_id: null
+  metric: rmse
+  value: 4.984
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. The paper calls the method Ours; the name Insta-DM is that of its code repository. The paper states no depth cap, no test time scaling and no unit of RMSE. The DispResNet model trained on KITTI only (AbsRel 0.124, RMSE 5.061) is left out by the limit of three variants. Also reported and not recorded: squared relative error, RMSE log, threshold accuracies, Cityscapes test results, KITTI 2015 scene flow disparity (Table 3), ablations (Table 2), visual odometry.'

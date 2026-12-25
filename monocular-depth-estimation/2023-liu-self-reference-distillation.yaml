@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Supervised Monocular Depth Estimation With Self-Reference Distillation and Disparity Offset Refinement
+  authors:
+  - Zhong Liu
+  - Ran Li
+  - Shuwei Shao
+  - Xingming Wu
+  - Weihai Chen
+  year: 2023
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/TCSVT.2023.3275584
+  arxiv: '2302.09789'
+method: Self-reference distillation and disparity offset refinement
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Ours (MPViT-S), 640x192
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. MPViT-S backbone, monocular video, ImageNet pretraining, per-image median scaling, 640x192, test set of 697 images which the paper says provides 652 depth labels.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.099
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (MPViT-S), 640x192
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. MPViT-S backbone, monocular video, ImageNet pretraining, per-image median scaling, 640x192, test set of 697 images which the paper says provides 652 depth labels.
+  protocol_id: null
+  metric: rmse
+  value: 4.314
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (ResNet50), 1024x320
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet50 backbone, monocular video, ImageNet pretraining, per-image median scaling, 1024x320, test set of 697 images which the paper says provides 652 depth labels.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.102
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (ResNet50), 1024x320
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet50 backbone, monocular video, ImageNet pretraining, per-image median scaling, 1024x320, test set of 697 images which the paper says provides 652 depth labels.
+  protocol_id: null
+  metric: rmse
+  value: 4.381
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (MPViT-S), 1024x320
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. MPViT-S backbone, monocular video, ImageNet pretraining, per-image median scaling, 1024x320, test set of 697 images which the paper says provides 652 depth labels.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.096
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (MPViT-S), 1024x320
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. MPViT-S backbone, monocular video, ImageNet pretraining, per-image median scaling, 1024x320, test set of 697 images which the paper says provides 652 depth labels.
+  protocol_id: null
+  metric: rmse
+  value: 4.158
+  source: Table I
+  checked: false
+notes: 'Read arXiv v2. The paper calls its models Ours. Further variants are not recorded (ResNet18 at both resolutions, ResNet50 at 640x192, Swin-T in Table II). The paper says the test set has 697 images which provide 652 depth ground truth labels and does not say whether the improved ground truth is used. Also reported and not recorded: Make3D, ablations, squared relative error, RMSE log and threshold accuracies.'

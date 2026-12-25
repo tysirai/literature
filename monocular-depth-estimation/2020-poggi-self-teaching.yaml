@@ -1,0 +1,113 @@
+schema: literature/1
+paper:
+  type: method
+  title: On the uncertainty of self-supervised monocular depth estimation
+  authors:
+  - Matteo Poggi
+  - Filippo Aleotti
+  - Fabio Tosi
+  - Stefano Mattoccia
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2005.06209'
+method: Self-Teaching (Monodepth2-Self)
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/mattpoggi/mono-uncertainty
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Improved ground truth. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Monocular video (M), depth scaled at test time as in the baseline.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.087
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Improved ground truth. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Monocular video (M), depth scaled at test time as in the baseline.
+  protocol_id: null
+  metric: rmse
+  value: 3.826
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Improved ground truth. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Stereo (S).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.084
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Improved ground truth. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Stereo (S).
+  protocol_id: null
+  metric: rmse
+  value: 3.835
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Improved ground truth. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Monocular video and stereo (MS).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.083
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Improved ground truth. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Monocular video and stereo (MS).
+  protocol_id: null
+  metric: rmse
+  value: 3.682
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Improved ground truth. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Monocular video (M), depth scaled at test time as in the baseline.
+  protocol_id: null
+  metric: rmse
+  value: 3.827
+  source: Table 1 of the supplementary material
+  checked: false
+  notes: The supplementary material prints 3.827 where Table 1 of the main text prints 3.826.
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Raw lidar ground truth with the Garg crop. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Monocular video (M), depth scaled at test time as in the baseline.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.111
+  source: Table 10 of the supplementary material
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Raw lidar ground truth with the Garg crop. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Monocular video (M), depth scaled at test time as in the baseline.
+  protocol_id: null
+  metric: rmse
+  value: 4.756
+  source: Table 10 of the supplementary material
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Raw lidar ground truth with the Garg crop. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Stereo (S).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.109
+  source: Table 11 of the supplementary material
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Raw lidar ground truth with the Garg crop. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Stereo (S).
+  protocol_id: null
+  metric: rmse
+  value: 4.92
+  source: Table 11 of the supplementary material
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Raw lidar ground truth with the Garg crop. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Monocular video and stereo (MS).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.104
+  source: Table 12 of the supplementary material
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Raw lidar ground truth with the Garg crop. Monodepth2-Self (Self-Teaching), ImageNet-pretrained encoder, input 192x640. Monocular video and stereo (MS).
+  protocol_id: null
+  metric: rmse
+  value: 4.686
+  source: Table 12 of the supplementary material
+  checked: false
+notes: 'Read arXiv v1. The paper compares uncertainty estimation strategies applied to Monodepth2 and proposes Self-Teaching; only Monodepth2-Self is recorded, one model each for M, S and MS. The combinations Boot+Self and Snap+Self also use the proposed technique and are not recorded. Also reported and not recorded: the other strategies, threshold accuracies, Sq Rel, RMSE log, the 50 m cap (supplementary Tables 4 to 9), uncertainty metrics AUSE and AURG. The code link is announced as future availability.'

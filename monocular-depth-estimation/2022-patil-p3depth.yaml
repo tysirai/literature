@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'P3Depth: Monocular Depth Estimation with a Piecewise Planarity Prior'
+  authors:
+  - Vaishakh Patil
+  - Christos Sakaridis
+  - Alexander Liniger
+  - Luc Van Gool
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.00166
+  arxiv: '2204.02091'
+method: P3Depth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/SysCV/P3Depth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. ResNet101 encoder pretrained on ImageNet, median scaling, column A.Rel.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.071
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. ResNet101 encoder pretrained on ImageNet, median scaling, column A.Rel.
+  protocol_id: null
+  metric: rmse
+  value: 2.842
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. ResNet101 encoder pretrained on ImageNet, maximum depth 10 m, median scaling, column A.Rel.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.104
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. ResNet101 encoder pretrained on ImageNet, maximum depth 10 m, median scaling, column A.Rel.
+  protocol_id: null
+  metric: rmse
+  value: 0.356
+  source: Table 2
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Also reported and not recorded: threshold accuracies, Sq Rel, RMSE log, log10, the Garg split rows with cap 50 m (Table 3), zero-shot tests on ScanNet, SUN-RGBD, DIODE Indoor and ETH-3D (Table 4), the ablation on NYU Depth v2 (Table 5) and the KITTI online benchmark (Table 6). The text says that the method outperforms earlier methods on NYU Depth v2 in all six metrics, while Table 2 lists a lower A.Rel for another method (0.101).'

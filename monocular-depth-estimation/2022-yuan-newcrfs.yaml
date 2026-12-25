@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Neural Window Fully-connected CRFs for Monocular Depth Estimation
+  authors:
+  - Weihao Yuan
+  - Xiaodong Gu
+  - Zuozhuo Dai
+  - Siyu Zhu
+  - Ping Tan
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.00389
+  arxiv: '2203.01502'
+method: NeW CRFs
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin transformer encoder, no additional training data, row Ours, 0-80m.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.052
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin transformer encoder, no additional training data, row Ours, 0-80m.
+  protocol_id: null
+  metric: rmse
+  value: 2.129
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. Swin transformer encoder, no additional training data, row Ours.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.095
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. Swin transformer encoder, no additional training data, row Ours.
+  protocol_id: null
+  metric: rmse
+  value: 0.334
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: threshold accuracies, Sq Rel, RMSE log, log10, the KITTI official split with its validation set and online benchmark (Table 2), MatterPort3D (Table 4), the ablation on KITTI (Table 5) and the window size study of the supplement. The paper links a project page and prints no link to code.'

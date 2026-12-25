@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Mining Supervision for Dynamic Regions in Self-Supervised Monocular Depth Estimation
+  authors:
+  - Hoang Chuong Nguyen
+  - Tianyu Wang
+  - Jose M. Alvarez
+  - Miaomiao Liu
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.00994
+  arxiv: '2404.14908'
+method: Self-supervised training with pseudo depth labels for dynamic regions
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/HoangChuongNguyen/mono-consistent-depth.git
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: DiffNet + Ours (semantic prior)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, DiffNet network, object and ground masks from the pretrained SEEM segmentation model, all region, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.1
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: DiffNet + Ours
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, DiffNet network, self-supervised object and ground masks, all region, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.102
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: BrNet + Ours
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, BrNet network, self-supervised object and ground masks, all region, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.103
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. No RMSE is reported. A fourth KITTI variant, BrNet + Ours with semantic prior, has the same all region Abs Rel (0.103) as BrNet + Ours and is not listed. Also reported and not recorded: Sq Rel and threshold accuracy, dynamic and static region errors on KITTI, Cityscapes results (Tables 2 and 3).'

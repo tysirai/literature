@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Transformers in Self-Supervised Monocular Depth Estimation with Unknown Camera Intrinsics
+  authors:
+  - Arnav Varma
+  - Hemang Chawla
+  - Bahram Zonooz
+  - Elahe Arani
+  year: 2022
+  venue: Proceedings of the 17th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications
+  doi: 10.5220/0010884000003124
+  arxiv: '2202.03131'
+method: MT-SfMLearner
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: MT-SfMLearner (416x128)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, transformer depth and ego-motion networks (DeiT-Base) pretrained on ImageNet, given camera intrinsics, per-image scaling, input 416x128.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.125
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: MT-SfMLearner (416x128)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, transformer depth and ego-motion networks (DeiT-Base) pretrained on ImageNet, given camera intrinsics, per-image scaling, input 416x128.
+  protocol_id: null
+  metric: rmse
+  value: 5.096
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: MT-SfMLearner (640x192)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, transformer depth and ego-motion networks (DeiT-Base) pretrained on ImageNet, given camera intrinsics, per-image scaling, input 640x192.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.112
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: MT-SfMLearner (640x192)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, transformer depth and ego-motion networks (DeiT-Base) pretrained on ImageNet, given camera intrinsics, per-image scaling, input 640x192.
+  protocol_id: null
+  metric: rmse
+  value: 4.771
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: MT-SfMLearner (1024x320)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, transformer depth and ego-motion networks (DeiT-Base) pretrained on ImageNet, given camera intrinsics, per-image scaling, input 1024x320.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.104
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: MT-SfMLearner (1024x320)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, transformer depth and ego-motion networks (DeiT-Base) pretrained on ImageNet, given camera intrinsics, per-image scaling, input 1024x320.
+  protocol_id: null
+  metric: rmse
+  value: 4.547
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: squared relative error, RMSE log and threshold accuracies; the KITTI online depth prediction benchmark (Table 4); the four combinations of convolutional and transformer depth and ego-motion networks (Table 5); robustness to corruptions and adversarial attacks; speed and energy. With learned camera intrinsics, Table 6 gives AbsRel 0.112 and RMSE 4.734 at 640x192 for the transformer networks, against 0.112 and 4.771 with given intrinsics; the learned intrinsics row is part of the study of the intrinsics module and is not recorded.'

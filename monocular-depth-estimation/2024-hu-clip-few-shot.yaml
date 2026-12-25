@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning to Adapt CLIP for Few-Shot Monocular Depth Estimation
+  authors:
+  - Xueting Hu
+  - Ce Zhang
+  - Yi Zhang
+  - Bowen Hai
+  - Ke Yu
+  - Zhihai He
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV57701.2024.00550
+  arxiv: '2311.01034'
+method: Few-shot CLIP adaptation
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. CLIP ResNet-50, few-shot (1-shot, one training image per scene category), samples cropped to 416x512. Column MARE.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.347
+  source: Table 1
+  checked: false
+  notes: The column is MARE, named mean absolute relative error in the text; the formulas of Eq. 13 and 14 for MARE and MSRE appear to be exchanged.
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. CLIP ResNet-50, few-shot (1-shot, one training image per scene category), samples cropped to 416x512. Column RMSE.
+  protocol_id: null
+  metric: rmse
+  value: 1.049
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. 697 test images, split of ASTransformer. CLIP ResNet-50, few-shot (1-shot, 27 training images), samples cropped to 352x704. Column MARE.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.384
+  source: Table 2
+  checked: false
+  notes: The column is MARE, named mean absolute relative error in the text; the formulas of Eq. 13 and 14 for MARE and MSRE appear to be exchanged.
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. 697 test images, split of ASTransformer. CLIP ResNet-50, few-shot (1-shot, 27 training images), samples cropped to 352x704. Column RMSE.
+  protocol_id: null
+  metric: rmse
+  value: 12.29
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The method has no name in the paper. On KITTI (Table 2) the paper takes the split of ASTransformer with 697 test images. Also reported and not recorded: threshold accuracies, AELS, MSRE, ablations on NYUv2 (Tables 3 and 4). Eq. 13, given for MARE, squares the absolute error, and Eq. 14, given for MSRE, does not. Table 5 prints an RMSE of 1.147 for DepthCLIP where Table 1 prints 1.167.'

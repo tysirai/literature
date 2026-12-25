@@ -1,0 +1,122 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RSA: Resolving Scale Ambiguities in Monocular Depth Estimators through Language Descriptions'
+  authors:
+  - Ziyao Zeng
+  - Yangchao Wu
+  - Hyoungseob Park
+  - Daniel Wang
+  - Fengyu Yang
+  - Stefano Soatto
+  - Dong Lao
+  - Byung-Woo Hong
+  - Alex Wong
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2410.02924'
+method: RSA
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/Adonis-galaxy/RSA
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: RSA (DPT, trained on NYUv2,KITTI)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2,KITTI, no alignment with ground truth at test time. 652 test images with valid ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.06
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: RSA (DPT, trained on NYUv2,KITTI)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2,KITTI, no alignment with ground truth at test time. 652 test images with valid ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 2.342
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: RSA (DPT, trained on KITTI)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on KITTI, no alignment with ground truth at test time. 652 test images with valid ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.061
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: RSA (DPT, trained on KITTI)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on KITTI, no alignment with ground truth at test time. 652 test images with valid ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 2.354
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: RSA (DPT, trained on NYUv2,KITTI,VOID)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2,KITTI,VOID, no alignment with ground truth at test time. 652 test images with valid ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.064
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: RSA (DPT, trained on NYUv2,KITTI,VOID)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2,KITTI,VOID, no alignment with ground truth at test time. 652 test images with valid ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 2.335
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: RSA (DPT, trained on NYUv2)
+  protocol_stated: Test set. Supervised. Ratio. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2, no alignment with ground truth at test time.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.097
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: RSA (DPT, trained on NYUv2)
+  protocol_stated: Test set. Supervised. Unit not stated. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2, no alignment with ground truth at test time.
+  protocol_id: null
+  metric: rmse
+  value: 0.347
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: RSA (DPT, trained on NYUv2,KITTI)
+  protocol_stated: Test set. Supervised. Ratio. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2,KITTI, no alignment with ground truth at test time.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.099
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: RSA (DPT, trained on NYUv2,KITTI)
+  protocol_stated: Test set. Supervised. Unit not stated. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2,KITTI, no alignment with ground truth at test time.
+  protocol_id: null
+  metric: rmse
+  value: 0.352
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: RSA (DPT, trained on NYUv2,KITTI,VOID)
+  protocol_stated: Test set. Supervised. Ratio. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2,KITTI,VOID, no alignment with ground truth at test time.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.099
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: RSA (DPT, trained on NYUv2,KITTI,VOID)
+  protocol_stated: Test set. Supervised. Unit not stated. DPT-Hybrid fine-tuned on this dataset, with scale and shift predicted from text (RSA), RSA trained on NYUv2,KITTI,VOID, no alignment with ground truth at test time.
+  protocol_id: null
+  metric: rmse
+  value: 0.355
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. RSA is a module that predicts the scale and shift of an existing relative depth model. Tables 1 and 2 also give RSA rows with MiDaS 3.1 and Depth-Anything-Small for the three training sets; only the three rows with the best Abs Rel on each dataset are kept, all with DPT. Also reported and not recorded: log10, RMSE log, threshold accuracies, baselines with other scaling (global, image features, median, linear fit), VOID (Table 3), zero-shot generalization to SUN RGB-D and DDAD (Tables 4 and 5), ablations of the text prompt (Table 6). The cap of 80 m is taken from the depth range given in the dataset description.'

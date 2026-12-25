@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Depth From Videos in the Wild: Unsupervised Monocular Depth Learning From Unknown Cameras'
+  authors:
+  - Ariel Gordon
+  - Hanhan Li
+  - Rico Jonschkowski
+  - Anelia Angelova
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV.2019.00907
+  arxiv: '1904.04998'
+method: Depth from videos in the wild
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Ours (given intrinsics)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, ResNet-18 based UNet, masks of possibly moving objects from a pretrained network, row 'Given intrinsics'.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.129
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (given intrinsics)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, ResNet-18 based UNet, masks of possibly moving objects from a pretrained network, row 'Given intrinsics'.
+  protocol_id: null
+  metric: rmse
+  value: 5.23
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (learned intrinsics)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, ResNet-18 based UNet, masks of possibly moving objects from a pretrained network, row 'Learned intrinsics'.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.128
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (learned intrinsics)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, ResNet-18 based UNet, masks of possibly moving objects from a pretrained network, row 'Learned intrinsics'.
+  protocol_id: null
+  metric: rmse
+  value: 5.23
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: KITTI Eigen values for training on Cityscapes only (abs rel 0.172, RMSE 6.21) and on Cityscapes and KITTI together (0.124, 5.12), in Table A3, which is not a comparison with other methods; ablations (Table 3), Cityscapes, EuRoC, odometry, camera intrinsics, squared relative error, RMSE log and threshold accuracies.'

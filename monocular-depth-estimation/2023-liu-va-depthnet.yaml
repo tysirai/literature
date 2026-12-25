@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VA-DepthNet: A Variational Approach to Single Image Depth Prediction'
+  authors:
+  - Ce Liu
+  - Suryansh Kumar
+  - Shuhang Gu
+  - Radu Timofte
+  - Luc Van Gool
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2302.06556'
+method: VA-DepthNet
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. Swin-L backbone pretrained on ImageNet-22K. 697 test images, input 352 x 1216.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.05
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Zero-shot. Ratio. Swin-L backbone pretrained on ImageNet-22K. Trained on NYU Depth V2 without fine-tuning on KITTI.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.221
+  source: Table 13
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Zero-shot. Unit not stated. Swin-L backbone pretrained on ImageNet-22K. Trained on NYU Depth V2 without fine-tuning on KITTI.
+  protocol_id: null
+  metric: rmse
+  value: 5.36
+  source: Table 13
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. Swin-L backbone pretrained on ImageNet-22K. 654 test images, input 480 x 640.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.086
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-L backbone pretrained on ImageNet-22K. 654 test images, input 480 x 640.
+  protocol_id: null
+  metric: rmse
+  value: 0.304
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Zero-shot. Ratio. Swin-L backbone pretrained on ImageNet-22K. Trained on the KITTI Eigen train set without fine-tuning on NYU.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.148
+  source: Table 12
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Zero-shot. Unit not stated. Swin-L backbone pretrained on ImageNet-22K. Trained on the KITTI Eigen train set without fine-tuning on NYU.
+  protocol_id: null
+  metric: rmse
+  value: 0.474
+  source: Table 12
+  checked: false
+notes: 'Read arXiv v2. The RMS values of the KITTI Eigen comparison (Table 3, repeated in Table 11) are about a tenth of those in Table 13 for the same test set. The paper does not state an evaluation cap on KITTI or an alignment for the tests of Tables 12 and 13. Also reported and not recorded: SILog, RMS log, threshold accuracies, the official KITTI benchmark, SUN RGB-D, ablations, inference time and parameters. The text links the code without printing its address. Table 3 prints an RMSE of 0.209 on KITTI for the supervised model, on another scale than Table 13 of the same paper (5.360 for the zero-shot model), so this value is not recorded.'
