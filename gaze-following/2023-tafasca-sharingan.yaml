@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sharingan: A Transformer-based Architecture for Gaze Following'
+  authors:
+  - Samy Tafasca
+  - Anshul Gupta
+  - Jean-Marc Odobez
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2310.00816'
+method: Sharingan
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: Sharingan (Heatmap)
+  protocol_stated: Test set. Ratio. ViT Base transformer encoder initialized with weights from Bachmann et al., ResNet-18 gaze backbone pretrained on Gaze360, single image, head crop and head bounding box given as input. Column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.938
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Sharingan (Heatmap)
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow, with only the in-vs-out classifier fine-tuned on VideoAttentionTarget. ViT Base transformer encoder initialized with weights from Bachmann et al., ResNet-18 gaze backbone pretrained on Gaze360, single image, head crop and head bounding box given as input. Column AP.
+  protocol_id: null
+  metric: ap
+  value: 0.823
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Sharingan (2D Point, Np = 1)
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow, with only the in-vs-out classifier fine-tuned on VideoAttentionTarget. ViT Base transformer encoder initialized with weights from Bachmann et al., ResNet-18 gaze backbone pretrained on Gaze360, single image, head crop and head bounding box given as input. Column AP.
+  protocol_id: null
+  metric: ap
+  value: 0.857
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Sharingan (2D Point, Np = 6)
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow, with only the in-vs-out classifier fine-tuned on VideoAttentionTarget. ViT Base transformer encoder initialized with weights from Bachmann et al., ResNet-18 gaze backbone pretrained on Gaze360, single image, head crop and head bounding box given as input. Column AP.
+  protocol_id: null
+  metric: ap
+  value: 0.854
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Table 1 also reports the average and minimum distance on GazeFollow and the distance on VideoAttentionTarget. The 2D point variants predict no heatmap and have no AUC. The heatmap variant has a VideoAttentionTarget AUC of 0.831 in Table 1, not recorded: its gaze prediction part is trained on GazeFollow only, which the paper calls cross-dataset performance. The text says the heatmap models have the best VideoAttentionTarget results among image-only methods; in Table 1 the AUC and AP of the heatmap variant are lower than those of the other image-only rows that report them. The paper says the code will be made publicly available and prints no link.'
