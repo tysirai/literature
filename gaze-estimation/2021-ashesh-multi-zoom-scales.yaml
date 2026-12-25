@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 360-Degree Gaze Estimation in the Wild Using Multiple Zoom Scales
+  authors:
+  - Ashesh Ashesh
+  - Chu-Song Chen
+  - Hsuan-Tien Lin
+  year: 2021
+  venue: Proceedings of the British Machine Vision Conference 2021
+  doi: 10.5244/c.35.185
+  arxiv: '2009.06924'
+method: MSA
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/ashesh-0/MultiZoomGaze
+weights: https://github.com/ashesh-0/MultiZoomGaze
+tysirai_model: null
+results:
+- dataset: Gaze360
+  method: MSA
+  protocol_stated: Trained on Gaze360 (training set). Head crops of the dataset, single image, Resnet18 pretrained backbone, pinball loss; three models were trained for each configuration. Column All 360 (all test images).
+  protocol_id: null
+  metric: angular_error
+  value: 13.9
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: MSA
+  protocol_stated: Trained on Gaze360 (training set). Head crops of the dataset, single image, Resnet18 pretrained backbone, pinball loss; three models were trained for each configuration. Column Front 180.
+  protocol_id: null
+  metric: angular_error
+  value: 12.2
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: MSA+Seq
+  protocol_stated: Trained on Gaze360 (training set). Head crops of the dataset, sequence of 7 frames (T=3), Resnet18 pretrained backbone, pinball loss; three models were trained for each configuration. Column All 360 (all test images).
+  protocol_id: null
+  metric: angular_error
+  value: 12.5
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: MSA+Seq
+  protocol_stated: Trained on Gaze360 (training set). Head crops of the dataset, sequence of 7 frames (T=3), Resnet18 pretrained backbone, pinball loss; three models were trained for each configuration. Column Front 180.
+  protocol_id: null
+  metric: angular_error
+  value: 10.7
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: MSA+raw (Resnet18)
+  protocol_stated: Trained on ETH-XGaze (training set). Test set of 15 subjects, normalized (pre-processed) face images, direct prediction of yaw and pitch, backbone B4 (Resnet18).
+  protocol_id: null
+  metric: angular_error
+  value: 4.1
+  source: Table 3
+  checked: false
+- dataset: ETH-XGaze
+  method: MSA+raw (Hardnet68)
+  protocol_stated: Trained on ETH-XGaze (training set). Test set of 15 subjects, normalized (pre-processed) face images, direct prediction of yaw and pitch, backbone B5 (Hardnet68).
+  protocol_id: null
+  metric: angular_error
+  value: 4.0
+  source: Table 3
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Table 1 also gives the errors on backward gazes (column Back: 19.9 for MSA, 19.0 for MSA+Seq), a part of the test set that is not recorded, and variants of the model (MSA+raw, MSA+avg, SSA, LSTM aggregation) that are not recorded. MSA+raw on Gaze360 is an ablation there, while MSA+raw is the model used on ETH-XGaze and RT-GENE. RT-GENE is also reported (Table 2). The paper does not say whether the ETH-XGaze test values come from the benchmark server.'

@@ -1,0 +1,21 @@
+schema: literature/1
+paper:
+  type: method
+  title: Is Geometry Enough? An Evaluation of Landmark-Based Gaze Estimation
+  authors:
+  - Daniele Agostinelli
+  - Thomas Agostinelli
+  - Andrea Generosi
+  - Maura Mengoni
+  year: 2026
+  venue: IEEE Access
+  doi: 10.1109/access.2026.3696778
+  arxiv: '2603.24724'
+method: Landmark-based gaze estimation
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/daniele-agostinelli/LandmarkGaze.git
+weights: null
+tysirai_model: null
+results: []
+notes: 'Read arXiv v1. Gaze is regressed from 20 facial landmarks (MediaPipe). Only images with a detection confidence of at least 0.8 are kept, for training and testing (Table II: 78.06% of Gaze360, 73.90% of ETH-XGaze). The paper calls XGBoost a non-deep learning baseline and also one of its three proposed regression models. ETH-XGaze is split by the authors over the 80 annotated subjects (64 training, 8 validation, 8 test). The ResNet18 values are taken from the literature and are not recorded. GazeGene is not recorded. Table IV (cross-domain) is not recorded: it tests on the whole of another dataset, not on its test set; no MPIIGaze or MPIIFaceGaze test is reported. The values of Table III (Gaze360: 18.81, 14.95, 14.68; ETH-XGaze: 11.63, 8.54, 8.50) are not recorded: both test sets keep only the images where MediaPipe detects the face with a confidence of 0.8 or more, and ETH-XGaze is a 64/8/8 split of the subjects made by the authors.'

@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Domain Generalization on Gaze Estimation via Branch-Out Auxiliary Regularization
+  authors:
+  - Ruijie Zhao
+  - Pinyan Tang
+  - Sihui Luo
+  year: 2025
+  venue: IEEE Signal Processing Letters
+  doi: 10.1109/lsp.2024.3515817
+  arxiv: '2405.01439'
+method: Gaze-BAR
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze (training set, 5 subjects partitioned for validation). Cross-dataset task DE to DM. ResNet-18 pretrained on ImageNet, input 224 x 224 face images (Fig. 2); no target domain data. Gaze-BAR. The paper names the test set MPIIGaze (45K images from 15 subjects).
+  protocol_id: null
+  metric: angular_error
+  value: 6.35
+  source: Table II
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on Gaze360 (images with eye-related content). Cross-dataset task DG to DM. ResNet-18 pretrained on ImageNet, input 224 x 224 face images (Fig. 2); no target domain data. Gaze-BAR. The paper names the test set MPIIGaze (45K images from 15 subjects).
+  protocol_id: null
+  metric: angular_error
+  value: 6.96
+  source: Table II
+  checked: false
+notes: Read arXiv v1. The cross-dataset tasks on EyeDiap are not recorded. The test set is named MPIIGaze; it is recorded as MPIIFaceGaze because the model takes face images (Fig. 2). Table III also plugs BAR into Full-Face (9.04 and 8.70 on the two tasks tested on MPIIGaze) and Dilated-Net (14.22 from Gaze360); these are not recorded.

@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: '3DGazeNet: Generalizing 3D Gaze Estimation with Weak-Supervision from Synthetic Views'
+  authors:
+  - Evangelos Ververas
+  - Polydefkis Gkagkos
+  - Jiankang Deng
+  - Michail Christos Doukas
+  - Jia Guo
+  - Stefanos Zafeiriou
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-72664-4_22
+  arxiv: '2212.02997'
+method: 3DGazeNet
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/Vagver/3DGazeNet
+weights: null
+tysirai_model: null
+results:
+- dataset: Gaze360
+  protocol_stated: Trained on ITWG-MV (in-the-wild faces with pseudo-labels and synthetic views). ResNet-18, face and eye patches, no adaptation. Gaze360 test set, only frontal facing images with head pose yaw up to 90 degrees. No gaze ground truth.
+  protocol_id: null
+  metric: angular_error
+  value: 18.1
+  source: Table 1(a)
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on GazeCapture and ITWG-MV (in-the-wild faces with pseudo-labels and synthetic views). ResNet-18, face and eye patches, no adaptation. Gaze360 test set, only frontal facing images with head pose yaw up to 90 degrees. Cross-dataset.
+  protocol_id: null
+  metric: angular_error
+  value: 17.6
+  source: Table 1(b)
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on ETH-XGaze and ITWG-MV (in-the-wild faces with pseudo-labels and synthetic views). ResNet-18, face and eye patches, no adaptation. Gaze360 test set, only frontal facing images with head pose yaw up to 90 degrees. Cross-dataset.
+  protocol_id: null
+  metric: angular_error
+  value: 15.4
+  source: Table 1(b)
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360 and ITWG-MV (in-the-wild faces with pseudo-labels and synthetic views). ResNet-18, face and eye patches, no adaptation. Gaze360 test set, only frontal facing images with head pose yaw up to 90 degrees. Within-dataset.
+  protocol_id: null
+  metric: angular_error
+  value: 9.3
+  source: Table 1(c)
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360. ResNet-18, face and eye patches, no adaptation. Gaze360 test set, only frontal facing images with head pose yaw up to 90 degrees. Within-dataset, ground truth meshes and vectors only (M+V).
+  protocol_id: null
+  metric: angular_error
+  value: 9.6
+  source: Table 1(c) and Table 3
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze. ResNet-18, face and eye patches, no adaptation. Cross-dataset (domain generalization), column "EXG".
+  protocol_id: null
+  metric: angular_error
+  value: 7.7
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze and ITWG-MV (in-the-wild faces with pseudo-labels and synthetic views). ResNet-18, face and eye patches, no adaptation. Cross-dataset, column "EXG+IMV".
+  protocol_id: null
+  metric: angular_error
+  value: 6.0
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on Gaze360. ResNet-18, face and eye patches, no adaptation. Cross-dataset, column "G360".
+  protocol_id: null
+  metric: angular_error
+  value: 9.1
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on Gaze360 and ITWG-MV (in-the-wild faces with pseudo-labels and synthetic views). ResNet-18, face and eye patches, no adaptation. Cross-dataset, column "G360+IMV".
+  protocol_id: null
+  metric: angular_error
+  value: 6.3
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIFaceGaze. ResNet-18, face and eye patches, no adaptation. Within-dataset on the predefined training and test splits (number of folds not stated), column "M+V".
+  protocol_id: null
+  metric: angular_error
+  value: 4.0
+  source: Table 3
+  checked: false
+- dataset: ETH-XGaze
+  protocol_stated: Trained on ETH-XGaze. ResNet-18, face and eye patches, no adaptation. Within-dataset on the predefined training and test splits (official test set or split of the training subjects not stated), column "M+V".
+  protocol_id: null
+  metric: angular_error
+  value: 4.2
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. GazeCapture is also reported as a test set (not recorded). Table 1 also has variants trained with AVA and CMU-Panoptic subsets or with GazeCapture or ETH-XGaze alone, tested on Gaze360; Tables 4, 5 and 8 give further within-dataset and cross-dataset values of ablation variants; Table 7 and the columns V and M of Table 3 are ablations. These are not recorded.

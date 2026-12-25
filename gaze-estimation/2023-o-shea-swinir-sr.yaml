@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Toward Super-Resolution for Appearance-Based Gaze Estimation
+  authors:
+  - Galen O'Shea
+  - Majid Komeili
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2303.10151'
+method: SwinIR super-resolution preprocessing
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: SwinIR-2x Downsampled
+  protocol_stated: Trained on MPIIFaceGaze. GazeTR pretrained on ETH-XGaze, face images of size 224 upscaled with SwinIR, gaze model input 224. Column POG, printed in degrees. Row Proposed SwinIR-2x Downsampled.
+  protocol_id: null
+  metric: angular_error
+  value: 3.94
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  method: SwinIR-2x
+  protocol_stated: Trained on MPIIFaceGaze. GazeTR pretrained on ETH-XGaze, face images of size 224 upscaled with SwinIR, gaze model input 448. Column POG, printed in degrees. Row Proposed SwinIR-2x.
+  protocol_id: null
+  metric: angular_error
+  value: 3.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper calls its error the point of gaze (POG) error but prints it in degrees next to values of prior works; the values are recorded as printed. The leave-one-out protocol is stated for the experiment of Table 1 and not repeated for Table 2. Not recorded: values on downsampled or degraded images (Tables 1, 3 and 4) and with 5 to 20 percent of the labels, including the SuperVision model (Table 5). The text of Section 3.2 also names 3.94 as the value of the original 448 x 448 data.'

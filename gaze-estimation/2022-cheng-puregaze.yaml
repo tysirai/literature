@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PureGaze: Purifying Gaze Feature for Generalizable Gaze Estimation'
+  authors:
+  - Yihua Cheng
+  - Yiwei Bao
+  - Feng Lu
+  year: 2022
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v36i1.19921
+  arxiv: '2103.13173'
+method: PureGaze
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/yihuacheng/PureGaze
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: PureGaze
+  protocol_stated: Trained on Gaze360 (training set). Images without face detection results removed. Cross-dataset test without target samples on MPIIGaze (45K images of 15 subjects, full face), task G to M, ResNet-18 backbone.
+  protocol_id: null
+  metric: angular_error
+  value: 9.28
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: PureGaze
+  protocol_stated: Trained on ETH-XGaze (training set). 5 of the 80 training subjects held out for validation. Cross-dataset test without target samples on MPIIGaze (45K images of 15 subjects, full face), task E to M, ResNet-50 backbone.
+  protocol_id: null
+  metric: angular_error
+  value: 7.08
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Also reports EyeDiap as test set. Fine-tuned PureGaze (target samples) and the baseline without the SA-Module are not recorded. The text states a ResNet-50 backbone for the ETH-XGaze tasks, while the appendix states a ResNet-18 backbone and its Table 3 gives 11.2M parameters for PureGaze. The text refers to the cross-dataset results as Table 3 although they are in Table 1. The rows of Table 2 where the framework is added to other methods (Full-Face+SA, CA-Net+SA) are not recorded.

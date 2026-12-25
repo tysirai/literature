@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Causal Representation-Based Domain Generalization on Gaze Estimation
+  authors:
+  - Younghan Kim
+  - Kangryun Moon
+  - Yongjun Park
+  - Yonggyu Kim
+  year: 2025
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW)
+  doi: 10.1109/wacvw65960.2025.00045
+  arxiv: '2408.16964'
+method: CauGE
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze (training set of 80 subjects, five subjects excluded for validation). Domain generalization task DE to DM. Face images, 224 x 224 RGB; ResNet-18; no target domain data.
+  protocol_id: null
+  metric: angular_error
+  value: 6.28
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on Gaze360 (images where the face of the subject is visible). Domain generalization task DG to DM. Face images, 224 x 224 RGB; ResNet-18; no target domain data.
+  protocol_id: null
+  metric: angular_error
+  value: 6.36
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The tasks tested on EyeDiap are not recorded. Ablation and variant rows (Tables 2 and 3) are not recorded.

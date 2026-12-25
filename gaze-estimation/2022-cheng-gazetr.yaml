@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Gaze Estimation using Transformer
+  authors:
+  - Yihua Cheng
+  - Feng Lu
+  year: 2022
+  venue: 26th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr56361.2022.9956687
+  arxiv: '2105.14424'
+method: GazeTR
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/yihuacheng/GazeTR
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: GazeTR-Pure
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-person-out). Pretrained on the ETH-XGaze training set (80 subjects); 45K face images of 15 subjects, data processing of Cheng et al. 2021, 224x224 face images; row GazeTR-Pure.
+  protocol_id: null
+  metric: angular_error
+  value: 4.74
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: GazeTR-Pure
+  protocol_stated: Trained on Gaze360 (training set). Pretrained on the ETH-XGaze training set (80 subjects); 84K images of 54 subjects for training and 16K images of 15 subjects for test, data processing of Cheng et al. 2021, face images; row GazeTR-Pure.
+  protocol_id: null
+  metric: angular_error
+  value: 13.58
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GazeTR-Hybrid
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-person-out). Pretrained on the ETH-XGaze training set (80 subjects); 45K face images of 15 subjects, data processing of Cheng et al. 2021, 224x224 face images; row GazeTR-Hybrid.
+  protocol_id: null
+  metric: angular_error
+  value: 4.0
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: GazeTR-Hybrid
+  protocol_stated: Trained on Gaze360 (training set). Pretrained on the ETH-XGaze training set (80 subjects); 84K images of 54 subjects for training and 16K images of 15 subjects for test, data processing of Cheng et al. 2021, face images; row GazeTR-Hybrid.
+  protocol_id: null
+  metric: angular_error
+  value: 10.62
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GazeTR-Hybrid (POG)
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-person-out). Pretrained on the ETH-XGaze training set (80 subjects); 45K face images of 15 subjects, data processing of Cheng et al. 2021, 224x224 face images; network changed to estimate the point of gaze, with eye and face corner positions added, and the result converted to a gaze direction; column Gaze Direction.
+  protocol_id: null
+  metric: angular_error
+  value: 3.08
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Also reports EyeDiap and RT-Gene, and point of gaze errors in centimetres (Table 2). The part of the Gaze360 test set is given only by the image count and the reference to the data processing of Cheng et al. 2021. Tables 3 to 5 (hyper-parameters, ablations, pure CNN comparison) are not recorded as separate rows.

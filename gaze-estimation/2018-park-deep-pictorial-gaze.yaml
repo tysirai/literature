@@ -1,0 +1,27 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Pictorial Gaze Estimation
+  authors:
+  - Seonwook Park
+  - Adrian Spurr
+  - Otmar Hilliges
+  year: 2018
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-01261-8_44
+  arxiv: '1807.10002'
+method: Deep Pictorial Gaze Estimation
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  protocol_stated: Trained on MPIIGaze (leave-one-person-out). Within-dataset cross-person evaluation over 15 participants, single eye image (150x90) without head pose, 1500 entries each from left and right eyes of the 14 training persons, tested on the test set of the left-out person (1000 entries), stacked hourglass gazemap network and DenseNet (k=8). Column ours.
+  protocol_id: null
+  metric: angular_error
+  value: 4.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Table 1 gives an ablation of the gazemap loss with DenseNet k=32 on MPIIGaze (4.56 with and 4.67 without), not recorded. Also reported and not recorded: Columbia Gaze and EYEDIAP (5-fold). The paper states that the gaze direction is eye centred, so it does not compare directly with face centred results.'

@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Contrastive Regression for Domain Adaptation on Gaze Estimation
+  authors:
+  - Yaoming Wang
+  - Yangzhou Jiang
+  - Jin Li
+  - Bingbing Ni
+  - Wenrui Dai
+  - Chenglin Li
+  - Hongkai Xiong
+  - Teng Li
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01877
+  arxiv: null
+method: CRGA
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: CDG
+  protocol_stated: Trained on ETH-XGaze (training set). CDG (contrastive domain generalization) without target images, ResNet-50, row CDG, column DE to DM, cross-dataset.
+  protocol_id: null
+  metric: angular_error
+  value: 6.73
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: CDG
+  protocol_stated: Trained on Gaze360 (training set). CDG (contrastive domain generalization) without target images, ResNet-50, row CDG, column DG to DM, cross-dataset.
+  protocol_id: null
+  metric: angular_error
+  value: 7.03
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: CDG
+  protocol_stated: Trained on ETH-XGaze (training set). CDG (contrastive domain generalization) without target images, ResNet-50, row CDG, column Source for DE, within-dataset; the paper compares with the value reported by the ETH-XGaze paper.
+  protocol_id: null
+  metric: angular_error
+  value: 4.56
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: CDG
+  protocol_stated: Trained on Gaze360 (training set). CDG (contrastive domain generalization) without target images, ResNet-50, row CDG, column Source for DG, within-dataset; the paper compares with the value reported by the Gaze360 paper.
+  protocol_id: null
+  metric: angular_error
+  value: 11.0
+  source: Table 1
+  checked: false
+notes: Read the open-access copy of the publisher. CSA and CRGA use unlabeled target images and are not recorded; CDG is the source-only stage of the method. Also reports RT-GENE, GazeCapture and EyeDiap as targets, 100-image experiments (Table 5) and head pose estimation. The text writes MPIIGaze; Figure 3 labels the set as MpiiFace, so the values are recorded as MPIIFaceGaze. The test split of the within-dataset values is not stated. The baseline Gaze360 to GazeCapture value is 12.55 in Table 2 and 9.23 in Tables 1 and 4.

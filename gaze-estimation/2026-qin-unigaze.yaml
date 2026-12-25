@@ -1,0 +1,148 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UniGaze: Towards Universal Gaze Estimation via Large-scale Pre-Training'
+  authors:
+  - Jiawei Qin
+  - Xucong Zhang
+  - Yusuke Sugano
+  year: 2026
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv61042.2026.00563
+  arxiv: '2502.02307'
+method: UniGaze
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/ut-vision/UniGaze
+weights: https://github.com/ut-vision/UniGaze
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: UniGaze-B
+  protocol_stated: Trained on XGaze. Cross-dataset. Test on MPIIFaceGaze, no subject split stated for testing. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 6.21
+  source: Table 2a
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-H
+  protocol_stated: Trained on XGaze. Cross-dataset. Test on MPIIFaceGaze, no subject split stated for testing. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 5.57
+  source: Table 2a
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-B
+  protocol_stated: Trained on GazeCapture. Cross-dataset. Test on MPIIFaceGaze, no subject split stated for testing. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 5.01
+  source: Table 2c
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-H
+  protocol_stated: Trained on GazeCapture. Cross-dataset. Test on MPIIFaceGaze, no subject split stated for testing. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 4.89
+  source: Table 2c
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-B
+  protocol_stated: Trained on EYEDIAP. Cross-dataset. Test on MPIIFaceGaze, no subject split stated for testing. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 8.91
+  source: Table 2d
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-H
+  protocol_stated: Trained on EYEDIAP. Cross-dataset. Test on MPIIFaceGaze, no subject split stated for testing. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 8.93
+  source: Table 2d
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-B
+  protocol_stated: Trained on Gaze360. Cross-dataset. Test on MPIIFaceGaze, no subject split stated for testing. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 6.0
+  source: Table 2e
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-H
+  protocol_stated: Trained on Gaze360. Cross-dataset. Test on MPIIFaceGaze, no subject split stated for testing. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 5.43
+  source: Table 2e
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-H
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-subject-out). Within-dataset. Column M. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 4.07
+  source: Table 4
+  checked: false
+- dataset: Gaze360
+  method: UniGaze-H
+  protocol_stated: Trained on Gaze360 (training set). Within-dataset, test split of the original paper. Column G360 (the same value is in Supplementary Table 1). Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 9.44
+  source: Table 4
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-B
+  protocol_stated: Trained on XGaze, GazeCapture, EYEDIAP and Gaze360 (leave-one-dataset-out). Test on the entire MPIIFaceGaze dataset. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 4.73
+  source: Table 5
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-L
+  protocol_stated: Trained on XGaze, GazeCapture, EYEDIAP and Gaze360 (leave-one-dataset-out). Test on the entire MPIIFaceGaze dataset. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 4.64
+  source: Table 5
+  checked: false
+- dataset: MPIIFaceGaze
+  method: UniGaze-H
+  protocol_stated: Trained on XGaze, GazeCapture, EYEDIAP and Gaze360 (leave-one-dataset-out). Test on the entire MPIIFaceGaze dataset. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 4.51
+  source: Table 5
+  checked: false
+- dataset: Gaze360
+  method: UniGaze-B
+  protocol_stated: Trained on the training splits of XGaze, MPIIFaceGaze, GazeCapture, EYEDIAP and Gaze360 (joint-dataset). Test on the Gaze360 test split. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 9.64
+  source: Table 6
+  checked: false
+- dataset: Gaze360
+  method: UniGaze-L
+  protocol_stated: Trained on the training splits of XGaze, MPIIFaceGaze, GazeCapture, EYEDIAP and Gaze360 (joint-dataset). Test on the Gaze360 test split. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 9.29
+  source: Table 6
+  checked: false
+- dataset: Gaze360
+  method: UniGaze-H
+  protocol_stated: Trained on the training splits of XGaze, MPIIFaceGaze, GazeCapture, EYEDIAP and Gaze360 (joint-dataset). Test on the Gaze360 test split. Input normalized face image (224x224), ViT with MAE pretraining on normalized face datasets.
+  protocol_id: null
+  metric: angular_error
+  value: 9.07
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v2. Not recorded: GazeCapture and EYEDIAP values; MPIIFaceGaze values on the five test subjects of the first-ten/last-five split (Table 6 and Supplementary Table 1); Gaze360 values where Gaze360 is the unseen target (Tables 2a to 2d, 3 and 5), because these columns are not marked as the test split: the supplement states that Table 5 uses the entire left-out dataset, and Table 2 does not state the part used; ablations (Tables 7 and supplementary 2 and 3). Table 3 and Supplementary Tables 4 and 5 repeat values of Table 2. The ETH-XGaze value of Table 4 (3.96) uses another train-test split than Supplementary Table 1 (4.62). The ETH-XGaze values (Tables 2, 4, 5 and 6, Supplementary Table 1) are not recorded: they are on a split of the ETH-XGaze training subjects made by the authors, not on the test set of the benchmark.'

@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Gaze Label Alignment: Alleviating Domain Shift for Gaze Estimation'
+  authors:
+  - Guanzhong Zeng
+  - Jingjing Wang
+  - Zefu Xu
+  - Pengwei Yin
+  - Wenqi Ren
+  - Di Xie
+  - Jiang Zhu
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i9.33060
+  arxiv: '2412.15601'
+method: GLA
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: GLA
+  protocol_stated: Trained on ETH-XGaze. Cross-domain evaluation on MPIIFaceGaze (DM), no target domain data. Labels of the source domains aligned with GLA. Images 224 x 224. ResNet-18 baseline, column DM w. Single source training set split randomly into two subsets for GLA.
+  protocol_id: null
+  metric: angular_error
+  value: 6.83
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GLA
+  protocol_stated: Trained on GazeCapture. Cross-domain evaluation on MPIIFaceGaze (DM), no target domain data. Labels of the source domains aligned with GLA. Images 224 x 224. ResNet-18 baseline, column DM w. Single source training set split randomly into two subsets for GLA.
+  protocol_id: null
+  metric: angular_error
+  value: 6.61
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GLA
+  protocol_stated: Trained on Gaze360. Cross-domain evaluation on MPIIFaceGaze (DM), no target domain data. Labels of the source domains aligned with GLA. Images 224 x 224. ResNet-18 baseline, column DM w. Single source training set split randomly into two subsets for GLA.
+  protocol_id: null
+  metric: angular_error
+  value: 7.62
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GLA
+  protocol_stated: Trained on ETH-XGaze and GazeCapture. Cross-domain evaluation on MPIIFaceGaze (DM), no target domain data. Labels of the source domains aligned with GLA. Images 224 x 224. ResNet-18 baseline, column DM w.
+  protocol_id: null
+  metric: angular_error
+  value: 6.58
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GLA
+  protocol_stated: Trained on ETH-XGaze and Gaze360. Cross-domain evaluation on MPIIFaceGaze (DM), no target domain data. Labels of the source domains aligned with GLA. Images 224 x 224. ResNet-18 baseline, column DM w.
+  protocol_id: null
+  metric: angular_error
+  value: 6.63
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GLA
+  protocol_stated: Trained on Gaze360 and GazeCapture. Cross-domain evaluation on MPIIFaceGaze (DM), no target domain data. Labels of the source domains aligned with GLA. Images 224 x 224. ResNet-18 baseline, column DM w.
+  protocol_id: null
+  metric: angular_error
+  value: 5.05
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GLA
+  protocol_stated: Trained on ETH-XGaze, Gaze360 and GazeCapture. Cross-domain evaluation on MPIIFaceGaze (DM), no target domain data. Labels of the source domains aligned with GLA. Images 224 x 224. ResNet-18 baseline, column DM w.
+  protocol_id: null
+  metric: angular_error
+  value: 4.89
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reports EyeDiap as a target domain. Not recorded: values without GLA, the unsupervised and supervised domain adaptation rows of Table 2 (they use target samples) and the ablations (Tables 3 to 6). The EyeDiap value of the baseline without GLA trained on ETH-XGaze and GazeCapture is 7.29 in Tables 1 and 4 and 7.39 in Tables 2, 3, 5 and 6. The rows of Table 2 where GLA is added to other methods (PureGaze, CDG, CLIP-Gaze) are not recorded.'

@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PCFGaze: Physics-Consistent Feature for Appearance-based Gaze Estimation'
+  authors:
+  - Yiwei Bao
+  - Feng Lu
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2309.02165'
+method: PCFGaze
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: PCFGaze
+  protocol_stated: Trained on ETH-XGaze. Cross-domain, no target domain data. Tested on MPIIFaceGaze, column DE->DM. Face images. ResNet-18, default 300 neighbors (row PCFGaze).
+  protocol_id: null
+  metric: angular_error
+  value: 7.4
+  source: Table 1; Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  method: PCFGaze*
+  protocol_stated: Trained on ETH-XGaze. Cross-domain, no target domain data. Tested on MPIIFaceGaze, column DE->DM. Face images. ResNet-18, number of neighbors customized for each source domain (row PCFGaze*).
+  protocol_id: null
+  metric: angular_error
+  value: 7.0
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: PCFGaze (ResNet-50)
+  protocol_stated: Trained on ETH-XGaze. Cross-domain, no target domain data. Tested on MPIIFaceGaze, column DE->DM. Face images. ResNet-50 (row printed PCFGaze with a dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 6.15
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  method: PCFGaze
+  protocol_stated: Trained on Gaze360. Cross-domain, no target domain data. Tested on MPIIFaceGaze, column DG->DM. Face images. ResNet-18, default 300 neighbors (row PCFGaze).
+  protocol_id: null
+  metric: angular_error
+  value: 8.36
+  source: Table 1; Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  method: PCFGaze*
+  protocol_stated: Trained on Gaze360. Cross-domain, no target domain data. Tested on MPIIFaceGaze, column DG->DM. Face images. ResNet-18, number of neighbors customized for each source domain (row PCFGaze*).
+  protocol_id: null
+  metric: angular_error
+  value: 7.71
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: PCFGaze (ResNet-50)
+  protocol_stated: Trained on Gaze360. Cross-domain, no target domain data. Tested on MPIIFaceGaze, column DG->DM. Face images. ResNet-50 (row printed PCFGaze with a dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 7.61
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. EyeDiap is also a target domain (not recorded). Values with 100 target domain images (Table 4) are not recorded. Table 3 gives mean and standard deviation over the last 5 epochs, which differ from the last-epoch values of Table 1 (PCFGaze 7.44 on DE->DM and 8.33 on DG->DM) and are not recorded. The DM->DE and DM->DG values are on a part of the target data limited to the gaze range of MPIIFaceGaze. The text states different numbers of cross-domain settings (6, 7 and 8) in different places. The values trained on MPIIFaceGaze (13.69 on ETH-XGaze, 13.76 on Gaze360, Table 1) are not recorded: they are on the target samples within the gaze range of MPIIFaceGaze only.'

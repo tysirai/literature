@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EyeTAG: Eye Trajectory-Aware Gaze Estimation'
+  authors:
+  - Jungmin Lee
+  - Niamat Ullah
+  - Yoseob Han
+  year: 2026
+  venue: Proceedings of the British Machine Vision Conference 2026
+  doi: 10.5244/c.40.149
+  arxiv: '2610.00922'
+method: EyeTAG
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/peter8366/EyeTAG
+weights: null
+tysirai_model: null
+results:
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360 (training set). Official split (84,902 training, 11,318 validation and 16,031 test annotated frames), subset All (|yaw| up to 180 degrees of the target frame). Input face and both eye crops, causal window of T = 48 frames with autoregressive gaze history, ResNet-50 (VGGFace2) face encoder and ResNet-18 (ImageNet) eye encoder. Column All.
+  protocol_id: null
+  metric: angular_error
+  value: 9.29
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360 (training set). Official split (84,902 training, 11,318 validation and 16,031 test annotated frames), subset Semi-Front (|yaw| up to 90 degrees of the target frame). Input face and both eye crops, causal window of T = 48 frames with autoregressive gaze history, ResNet-50 (VGGFace2) face encoder and ResNet-18 (ImageNet) eye encoder. Column Semi-Front.
+  protocol_id: null
+  metric: angular_error
+  value: 9.12
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360 (training set). Official split (84,902 training, 11,318 validation and 16,031 test annotated frames), subset Front (|yaw| up to 20 degrees of the target frame). Input face and both eye crops, causal window of T = 48 frames with autoregressive gaze history, ResNet-50 (VGGFace2) face encoder and ResNet-18 (ImageNet) eye encoder. Column Front.
+  protocol_id: null
+  metric: angular_error
+  value: 8.08
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 2 also prints a Mean of 8.83, the average over the All, Semi-Front and Front subsets, which is not a test set value and is not recorded. The paper also reports on EVE. Ablations (Tables 4, 5, S1 to S4), the early frames of each clip (Table S5) and the temporal measures of Table 3 are not recorded.

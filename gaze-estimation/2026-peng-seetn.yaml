@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'See Through the Noise: Improving Domain Generalization in Gaze Estimation'
+  authors:
+  - Yanming Peng
+  - Shijing Wang
+  - Yaping Huang
+  - Yi Tian
+  year: 2026
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr54509.2026.02923
+  arxiv: '2604.16562'
+method: SeeTN
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ETH-XGaze
+  method: ResNet-18+SeeTN
+  protocol_stated: 'Trained on ETH-XGaze (within-domain, column within D_E). The split is not stated. Input: face images; backbone ResNet-18.'
+  protocol_id: null
+  metric: angular_error
+  value: 4.4
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: ResNet-18+SeeTN
+  protocol_stated: 'Trained on Gaze360 (within-domain, column within D_G). The paper uses 84,902 images with frontal faces; the split is not stated. Input: face images; backbone ResNet-18.'
+  protocol_id: null
+  metric: angular_error
+  value: 10.73
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: ResNet-18+SeeTN
+  protocol_stated: 'Trained on ETH-XGaze. Cross-domain, column D_E to D_M, no target-domain data. Input: face images; backbone ResNet-18.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.58
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: ResNet-18+SeeTN
+  protocol_stated: 'Trained on Gaze360. Cross-domain, column D_G to D_M, no target-domain data; 84,902 Gaze360 images with frontal faces. Input: face images; backbone ResNet-18.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.57
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: ResNet-50+SeeTN
+  protocol_stated: 'Trained on ETH-XGaze (within-domain, column within D_E). The split is not stated. Input: face images; backbone ResNet-50.'
+  protocol_id: null
+  metric: angular_error
+  value: 4.16
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: ResNet-50+SeeTN
+  protocol_stated: 'Trained on Gaze360 (within-domain, column within D_G). The paper uses 84,902 images with frontal faces; the split is not stated. Input: face images; backbone ResNet-50.'
+  protocol_id: null
+  metric: angular_error
+  value: 10.45
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: ResNet-50+SeeTN
+  protocol_stated: 'Trained on ETH-XGaze. Cross-domain, column D_E to D_M, no target-domain data. Input: face images; backbone ResNet-50.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.31
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: ResNet-50+SeeTN
+  protocol_stated: 'Trained on Gaze360. Cross-domain, column D_G to D_M, no target-domain data; 84,902 Gaze360 images with frontal faces. Input: face images; backbone ResNet-50.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.75
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reports cross-domain values on EyeDiap (Tables 1 to 3). Not recorded: fine-tuning on 100 target samples (supplementary Table 3), training with synthetic label noise (supplementary Tables 1 and 2), and ablations (Tables 4 and 5 and supplementary Tables 4 and 5).'

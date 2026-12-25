@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EM-Net: Gaze Estimation with Expectation Maximization Algorithm'
+  authors:
+  - ZHANG CHENG
+  - yanxia wang
+  - Guoyu Xia
+  year: 2025
+  venue: null
+  doi: 10.2139/ssrn.5935012
+  arxiv: '2412.08074'
+method: EM-Net
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIFaceGaze (only 50% of the training data, the samples with odd serial numbers). Input 224x224x3 full-face image, improved MobileNetV3 backbone with GAM and EM module, weights pretrained on ETH-XGaze. Cross validation protocol not stated. Column MPIIFaceGaze.
+  protocol_id: null
+  metric: angular_error
+  value: 3.88
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360 (only 50% of the training data, the samples with odd serial numbers). Input 224x224x3 full-face image, improved MobileNetV3 backbone with GAM and EM module, weights pretrained on ETH-XGaze. Part of the test set not stated. Column Gaze360.
+  protocol_id: null
+  metric: angular_error
+  value: 10.29
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. RT-Gene values (6.27 degrees), the robustness test with Gaussian noise (Table 5), the attention and ablation tables (Tables 4 and 6), parameters, FLOPs and inference time are not recorded. The abstract and Section 4.3 give the gain over GazeNAS-ETH as 2.2% (Gaze360), 2.02% (MPIIFaceGaze) and 2.03% (RT-Gene).

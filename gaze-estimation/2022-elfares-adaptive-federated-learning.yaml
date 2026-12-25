@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: Federated Learning for Appearance-based Gaze Estimation in the Wild
+  authors:
+  - Mayar Elfares
+  - Zhiming Hu
+  - Pascal Reisert
+  - Andreas Bulling
+  - Ralf Küsters
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2211.07330'
+method: Adaptive federated learning
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  protocol_stated: Trained on MPIIGaze (person-independent, one participant left out of the training set). Eye image of 60x36 and head angles as input, multi-modal CNN after Zhang et al. 2015, adaptive federated learning across participants (server optimiser Adam, participant optimiser SGD). The paper gives 213,659 samples for the dataset.
+  protocol_id: null
+  metric: angular_error
+  value: 8.95
+  source: Section 4
+  checked: false
+notes: Read arXiv v1. The value 8.95 is printed in the abstract and in Section 4, not in a table. The FedAvg (10.63), individual training (9.10) and person-specific minimum and maximum values are not recorded; data centre training appears only in figures. The paper describes the dataset with all 213,659 samples, not the evaluation subset.

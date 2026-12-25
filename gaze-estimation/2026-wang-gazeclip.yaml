@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GazeCLIP: Enhancing gaze estimation through text-guided multimodal learning'
+  authors:
+  - Jun Wang
+  - Hao Ruan
+  - Liangjian Wen
+  - Yong Dai
+  - Mingjie Wang
+  year: 2026
+  venue: Neurocomputing
+  doi: 10.1016/j.neucom.2026.133584
+  arxiv: '2401.00260'
+method: GazeCLIP
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-subject-out). Input normalized face image (224x224x3) and a text prompt, CLIP ResNet-50 image encoder fine-tuned, frozen text encoder, L1 loss. Values printed to one decimal. Column MPIIFaceGaze.
+  protocol_id: null
+  metric: angular_error
+  value: 3.5
+  source: Table 1
+  checked: false
+  notes: Table 4 (RN50) prints the same value. Tables 2 and 3 print 3.6 for the full model.
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-subject-out). Input normalized face image (224x224x3) and a text prompt, CLIP ResNet-50 image encoder fine-tuned, frozen text encoder, L1 loss. Values printed to one decimal. Ablation row of the full configuration (pre-defined prompt, fixed text encoder).
+  protocol_id: null
+  metric: angular_error
+  value: 3.6
+  source: Table 2
+  checked: false
+  notes: Same configuration as the 3.5 of Table 1; also 3.6 in Table 3 and Figure 3. The paper does not explain the difference.
+notes: Read arXiv v4. EyeDiap and RT-Gene values, the other ablation rows and the other backbones (RN101, ViT/B-32 in Table 4) are not recorded. The abstract states an average reduction of 0.4 degrees (8%) and Section 5.1 a reduction of 0.5 degrees (12%) on MPIIFaceGaze. The paper says code and model will be made public and prints no link.

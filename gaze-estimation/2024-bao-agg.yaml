@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Feature to Gaze: A Generalizable Replacement of Linear Layer for Gaze Estimation'
+  authors:
+  - Yiwei Bao
+  - Feng Lu
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00140
+  arxiv: null
+method: Analytical Gaze Generalization framework (AGG)
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: ResNet18+AGG
+  protocol_stated: Trained on ETH-XGaze. Cross-domain evaluation without target domain data for adaptation, tested on MPIIFaceGaze (45k images, standard test set), face images, ResNet-18 backbone, column DE to DM.
+  protocol_id: null
+  metric: angular_error
+  value: 7.1
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  method: ResNet18+AGG
+  protocol_stated: Trained on Gaze360. Cross-domain evaluation without target domain data for adaptation, tested on MPIIFaceGaze (45k images, standard test set), face images, ResNet-18 backbone, only images with frontal faces used from Gaze360, column DG to DM.
+  protocol_id: null
+  metric: angular_error
+  value: 7.87
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  method: ResNet18+AGG
+  protocol_stated: Trained on Gaze360. Within-dataset, only images with frontal faces, ResNet-18 backbone, column within DG.
+  protocol_id: null
+  metric: angular_error
+  value: 13.03
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  method: ResNet50+AGG
+  protocol_stated: Trained on ETH-XGaze. Cross-domain evaluation without target domain data for adaptation, tested on MPIIFaceGaze (45k images, standard test set), face images, ResNet-50 backbone, column DE to DM.
+  protocol_id: null
+  metric: angular_error
+  value: 5.91
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  method: ResNet50+AGG
+  protocol_stated: Trained on Gaze360. Cross-domain evaluation without target domain data for adaptation, tested on MPIIFaceGaze (45k images, standard test set), face images, ResNet-50 backbone, only images with frontal faces used from Gaze360, column DG to DM.
+  protocol_id: null
+  metric: angular_error
+  value: 9.2
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  method: ResNet50+AGG
+  protocol_stated: Trained on Gaze360. Within-dataset, only images with frontal faces, ResNet-50 backbone, column within DG.
+  protocol_id: null
+  metric: angular_error
+  value: 15.63
+  source: Table 2
+  checked: false
+notes: 'Read the open-access copy of the publisher. Also reported: cross-domain tests on EyeDiap. Table 3 repeats the MPIIFaceGaze values of ResNet18+AGG and ResNet50+AGG. Table 2 also gives VGG16+AGG (not in the comparison of Table 3; not recorded). Baselines without AGG and the replacement of the last layer alone (Table 1) are not recorded. At test time the features of target samples are added to the Isomap distance map built on the source domain; the learned parameters stay fixed. The within-dataset ETH-XGaze values of Table 2 (5.56 and 6.29) are not recorded: they are on a split of the ETH-XGaze training subjects made by the authors, not on the test set of the benchmark.'

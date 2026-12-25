@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Real-time Appearance-based Gaze Estimation for Open Domains
+  authors:
+  - Zhenhao Li
+  - Zheng Liu
+  - Seunghyun Lee
+  - Amin Fadaeinejad
+  - Yuanhao Yu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.26945'
+method: multi-task AGE framework
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/liszth87/GazeTorch
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: MobileNet-v2
+  protocol_stated: 'Trained on ETH-XGaze. Cross-domain, column to D_M, angular error d. Input: face images; MobileNet-v2 backbone. For this experiment the data filtering and the classification loss are omitted. The pitch SupCon term is also omitted.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.04
+  source: Table 8
+  checked: false
+- dataset: MPIIFaceGaze
+  method: MobileNet-v2
+  protocol_stated: 'Trained on ETH-XGaze, GazeCapture and GazeGene. Cross-domain, column to D_M, angular error d. Input: face images; MobileNet-v2 backbone. For this experiment the data filtering and the classification loss are omitted.'
+  protocol_id: null
+  metric: angular_error
+  value: 5.16
+  source: Table 8
+  checked: false
+- dataset: MPIIFaceGaze
+  method: ViT-B
+  protocol_stated: 'Trained on ETH-XGaze. Cross-domain, column to D_M, angular error d. Input: face images; ViT-B backbone. For this experiment the data filtering and the classification loss are omitted. The pitch SupCon term is also omitted.'
+  protocol_id: null
+  metric: angular_error
+  value: 5.25
+  source: Table 8
+  checked: false
+- dataset: MPIIFaceGaze
+  method: ViT-B
+  protocol_stated: 'Trained on ETH-XGaze, GazeCapture and GazeGene. Cross-domain, column to D_M, angular error d. Input: face images; ViT-B backbone. For this experiment the data filtering and the classification loss are omitted.'
+  protocol_id: null
+  metric: angular_error
+  value: 4.57
+  source: Table 8
+  checked: false
+notes: Read arXiv v2. The paper gives the method no name; the printed GitHub page is liszth87/GazeTorch. Also reports EYEDIAP (Table 8), and point-of-gaze errors in millimetres on the RealGaze dataset of the authors and on MPIIFaceGaze with and without personal calibration (Tables 3, 4, 6, 7, 9); ZeroGaze results are given as distributions. The pitch and yaw components of Table 8 are not recorded.

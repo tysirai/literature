@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EFE: End-to-end Frame-to-Gaze Estimation'
+  authors:
+  - Haldun Balim
+  - Seonwook Park
+  - Xi Wang
+  - Xucong Zhang
+  - Otmar Hilliges
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw59228.2023.00269
+  arxiv: '2305.05526'
+method: EFE
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: 'Trained on MPIIFaceGaze (15-fold cross-validation). Input: raw camera frame resized to 640x480 and re-projected with a common virtual camera, without face or eye cropping; gaze origin and direction predicted; EfficientNet-V2 small backbone.'
+  protocol_id: null
+  metric: angular_error
+  value: 4.4
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. Also reports point-of-gaze error in millimetres on MPIIFaceGaze (38.9), results on EVE (including the cross-camera table) and point-of-gaze error on GazeCapture; these are not recorded.

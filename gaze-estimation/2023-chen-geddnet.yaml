@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards High Performance Low Complexity Calibration in Appearance Based Gaze Estimation
+  authors:
+  - Zhaokang Chen
+  - Bertram E. Shi
+  year: 2023
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2022.3148386
+  arxiv: '2001.09284'
+method: GEDDNet
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/HKUST-NISL/GEDDnet
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIGaze (15-fold leave-one-subject-out). Evaluation Subset, 3000 full-face images per subject. GEDDNet (Dilated CNN + GD), inputs face and both eyes, evaluated without calibration.
+  protocol_id: null
+  metric: angular_error
+  value: 4.5
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on the Mixed Location Subset of NISLGaze. Cross-dataset test on MPIIGaze. GEDDNet (Dilated CNN + GD), inputs face and both eyes, evaluated without calibration.
+  protocol_id: null
+  metric: angular_error
+  value: 7.2
+  source: Section 5.1
+  checked: false
+notes: 'Read arXiv v2. The paper writes MPIIGaze and describes it as images of the full face of 15 subjects. Not recorded: all calibrated results, the ablation rows of Table 1, and the results on EYEDIAP, ColumbiaGaze and NISLGaze.'

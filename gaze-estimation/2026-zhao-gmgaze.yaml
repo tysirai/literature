@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GMGaze: MoE-based context-aware gaze estimation with CLIP and multiscale transformer'
+  authors:
+  - Xinyuan Zhao
+  - Yihang Wu
+  - Ahmad Chaddad
+  - Sarah A. Alkhodair
+  - Reem Kateb
+  year: 2026
+  venue: Knowledge-Based Systems
+  doi: 10.1016/j.knosys.2026.116120
+  arxiv: '2605.00799'
+method: GMGaze
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/AIPMLab/GazeFormer-MoE
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: 'Trained on MPIIFaceGaze (within-domain). The paper says it follows the protocols of its reference [14] for MPIIFaceGaze and does not state the split. Input: face image; frozen CLIP ViT-B/32 image encoder, ResNet-50 and a MoE Transformer; column name as printed M.'
+  protocol_id: null
+  metric: angular_error
+  value: 2.49
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: 'Trained on Gaze360 (official training set). Official training and testing sets. Input: face image; frozen CLIP ViT-B/32 image encoder, ResNet-50 and a MoE Transformer; column name as printed G.'
+  protocol_id: null
+  metric: angular_error
+  value: 10.16
+  source: Table 2
+  checked: false
+- dataset: ETH-XGaze
+  protocol_stated: 'Trained on ETH-XGaze. The paper says it follows the protocols of its reference [14] for ETH-XGaze (756,540 images of 80 subjects) and does not state whether the test set is the official one. Input: face image; frozen CLIP ViT-B/32 image encoder, ResNet-50 and a MoE Transformer; column name as printed Et.'
+  protocol_id: null
+  metric: angular_error
+  value: 1.44
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reports EYEDIAP (3.22, Table 2). The cross-domain values of Table 3 (ETH-XGaze or Gaze360 to MPIIGaze and EYEDIAP) are not recorded: the FT rows fine-tune on 100 labelled target samples, and the rows labelled DG are defined in the caption as using no target-domain samples, while Sections 3.1 and 3.6 and Algorithm 2 describe the cross-domain training with adversarial alignment on unlabeled target images and describe no training without it. Ablation tables (4, 5, 8, 10, 11, 12) and the image degradation values (Table 9) are not recorded. The paper extends GazeFormer-MoE by the same group; the within-domain values are the same.'

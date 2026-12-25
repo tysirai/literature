@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MTGLS: Multi-Task Gaze Estimation with Limited Supervision'
+  authors:
+  - Shreya Ghosh
+  - Munawar Hayat
+  - Abhinav Dhall
+  - Jarrod Knibbe
+  year: 2022
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv51458.2022.00123
+  arxiv: '2110.12100'
+method: MTGLS
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  method: MTGLS
+  protocol_stated: Trained on MPII (leave-one-person-out). Input eye patches, ResNet-50. Representation learned without gaze labels on the training partition of the same dataset, then linear probing (LP, Table 1). Column Gaze Error, row MTGLS.
+  protocol_id: null
+  metric: angular_error
+  value: 4.21
+  source: Table 2
+  checked: false
+- dataset: MPIIGaze
+  method: MTGLS (MS-Celeb-1M)
+  protocol_stated: Trained on MPII (leave-one-person-out). Input eye patches, ResNet-50. Representation learned on MS-Celeb-1M, then fine-tuning (FT, Table 1). Column Gaze Error, row MTGLS (MS-Celeb-1M).
+  protocol_id: null
+  metric: angular_error
+  value: 4.07
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  method: MTGLS
+  protocol_stated: Trained on Gaze360 (training set). Input eye patches, ResNet-50. Representation learned without gaze labels on the training partition of the same dataset, then linear probing (LP, Table 1). Column Gaze Error, row MTGLS. Part of the Gaze360 test set not stated.
+  protocol_id: null
+  metric: angular_error
+  value: 12.89
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  method: MTGLS (MS-Celeb-1M)
+  protocol_stated: Trained on Gaze360 (training set). Input eye patches, ResNet-50. Representation learned on MS-Celeb-1M, then fine-tuning (FT, Table 1). Column Gaze Error, row MTGLS (MS-Celeb-1M). Part of the Gaze360 test set not stated.
+  protocol_id: null
+  metric: angular_error
+  value: 12.83
+  source: Table 2
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. MPII is recorded as MPIIGaze because the input is eye patches. Table 1 gives linear probing and fine-tuning values with pretraining on VGGFace2, MS-Celeb-1M and the target dataset; the values recorded are those of the comparison in Table 2. Section 4.2.2 gives in the text an average error of 5.02 degrees without person-specific calibration on MPII (and 2.22 with calibration), which differs from the values of Tables 1 and 2 and is not recorded. Also reported: CAVE (Columbia Gaze) errors, driver gaze zone accuracy on DGW, few-shot and person-specific curves, and ablations.'

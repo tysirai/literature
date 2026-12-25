@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: Mixed Effects Neural Networks (MeNets) With Applications to Gaze Estimation
+  authors:
+  - Yunyang Xiong
+  - Hyunwoo J. Kim
+  - Vikas Singh
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00793
+  arxiv: null
+method: MeNet
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/vsingh-group/MeNets
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  protocol_stated: Trained on MPIIGaze (leave-one-person-out). Leave-one-person-out setting, eye images, ResNet architecture with mixed effects. Row MPIIGaze.
+  protocol_id: null
+  metric: angular_error
+  value: 4.9
+  source: Table 1
+  checked: false
+- dataset: MPIIGaze
+  protocol_stated: Trained on UT Multiview. Cross-dataset evaluation, test error on MPIIGaze, eye images. Row Cross-dataset.
+  protocol_id: null
+  metric: angular_error
+  value: 9.51
+  source: Table 1
+  checked: false
+notes: 'Read the open-access copy of the publisher. Also reports on a private Real-video dataset and on UT Multiview, not recorded. Not recorded: personalized estimation with 200 calibration samples, mixed-dataset evaluation and within-subjects evaluation. The caption of Figure 5 gives 4.34 degrees for MeNet across subjects (14 subjects for training, one for testing), which differs from the 4.90 of Table 1.'

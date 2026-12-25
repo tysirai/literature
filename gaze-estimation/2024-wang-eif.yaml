@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cross-Dataset Gaze Estimation by Evidential Inter-intra Fusion
+  authors:
+  - Shijing Wang
+  - Yaping Huang
+  - Jun Xie
+  - Yi Tian
+  - Feng Chen
+  - Zhepeng Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.04766'
+method: Evidential Inter-intra Fusion (EIF)
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Gaze360
+  protocol_stated: Trained on ETH-XGaze and Gaze360. Two-stage cross-dataset training, ResNet-18, images resized to 224x224, no adaptation. Row "Our Method EIF". Source domain "G360" test set (16k images from 15 subjects); part of the test set not stated.
+  protocol_id: null
+  metric: angular_error
+  value: 10.46
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze and Gaze360. Two-stage cross-dataset training, ResNet-18, images resized to 224x224, no adaptation. Row "Our Method EIF". Target domain "MPII".
+  protocol_id: null
+  metric: angular_error
+  value: 6.01
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. EyeDiap is also reported (not recorded). The domain adaptation values of Table 2 (100 labeled target images), the baselines and the ablations (Tables 3 and 4) are not recorded. Section 4.1 names the target dataset MPIIGaze; the supplementary material names MPIIFaceGaze. The ETH-XGaze value of Table 1 (4.42) is not recorded: it is on a split of the ETH-XGaze training subjects made by the authors, not on the test set of the benchmark.'

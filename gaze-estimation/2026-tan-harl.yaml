@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: Hybrid-Domain Adaptative Representation Learning for Gaze Estimation
+  authors:
+  - Qida Tan
+  - Hongyu Yang
+  - Wenchao Du
+  year: 2026
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v40i11.37891
+  arxiv: '2511.13222'
+method: HARL
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/da60266/HARL
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: 'Trained on MPIIFace (leave-one-subject-out). Input: facial image with cropped eye regions, ResNet18 encoder, near-eye images of OpenEDS2020 as extra high-quality source data. Column MPIIFace.'
+  protocol_id: null
+  metric: angular_error
+  value: 3.36
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  protocol_stated: 'Trained on Gaze360. In-dataset evaluation; samples with missing eye regions were filtered out during training, part of the test set not stated. Input: facial image with cropped eye regions, ResNet18 encoder, near-eye images of OpenEDS2020 as extra high-quality source data. Column Gaze360.'
+  protocol_id: null
+  metric: angular_error
+  value: 9.26
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: 'Trained on Gaze360. Cross-domain evaluation without target samples (domain generalization). Input: facial image with cropped eye regions, ResNet18 encoder, near-eye images of OpenEDS2020 as extra high-quality source data. Column G to M.'
+  protocol_id: null
+  metric: angular_error
+  value: 7.49
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The paper calls the full-face set MPIIFace and MPIIFaceGaze. It also reports on EyeDiap (in-dataset 5.02 and Gaze360 to EyeDiap 7.63), which is not recorded. Ablations (Tables 3 and 4) are not recorded. The part of the Gaze360 test set is not stated.
