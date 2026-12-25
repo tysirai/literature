@@ -54,7 +54,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-25) 
 | [`2021-robinson-survey`](2021-robinson-survey.yaml) | review | Robinson et al. | 2021 |  | 0 |  |  |  |  |  |  |
 | [`2022-li-aclmha-fml`](2022-li-aclmha-fml.yaml) | method | Li et al. | 2022 | ACLMHA and FML | 1 |  |  |  |  |  | 1 |
 | [`2022-robinson-fiw-mm`](2022-robinson-fiw-mm.yaml) | dataset | Robinson et al. | 2022 |  | 0 |  |  |  |  |  |  |
-| [`2022-tian-pvt-cnn-ensemble`](2022-tian-pvt-cnn-ensemble.yaml) | method | Tian et al. | 2022 | PVT and CNN ensemble | 0 |  |  |  |  |  |  |
+| [`2022-teng-pvt-cnn-ensemble`](2022-teng-pvt-cnn-ensemble.yaml) | method | Teng et al. | 2022 | PVT and CNN ensemble | 0 |  |  |  |  |  |  |
 | [`2023-aliradi-color-ms-bsif`](2023-aliradi-color-ms-bsif.yaml) | method | Aliradi et al. | 2023 | Color MS-BSIF Learning | 1 |  |  |  | 1 |  |  |
 | [`2023-belabbaci-msr-lpq-vgg16`](2023-belabbaci-msr-lpq-vgg16.yaml) | method | Belabbaci et al. | 2023 | MSR with LPQ and VGG16 score fusion | 9 |  |  | 5 | 1 | 3 |  |
 | [`2023-bendib-supervised-contrastive-learning`](2023-bendib-supervised-contrastive-learning.yaml) | method | Bendib | 2023 | Supervised contrastive learning with feature fusion | 2 |  |  |  |  |  | 2 |
