@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Recognizing Families In the Wild (RFIW): The 4th Edition'
+  authors:
+  - Joseph P. Robinson
+  - Yu Yin
+  - Zaid Khan
+  - Ming Shao
+  - Siyu Xia
+  - Michael Stopa
+  - Samson Timoner
+  - Matthew A. Turk
+  - Rama Chellappa
+  - Yun Fu
+  year: 2020
+  venue: 15th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2020)
+  doi: 10.1109/fg47880.2020.00138
+  arxiv: null
+method: null
+taxonomy:
+  task: facial-kinship-verification
+code: https://github.com/visionjo/pykinship
+weights: null
+tysirai_model: null
+results:
+- dataset: FIW
+  method: Sphereface (baseline)
+  protocol_stated: Average. RFIW 2020, track 1, test set. Average over the eleven relation types, weighted by pair count. Row Sphereface [16] (baseline), printed as 0.64.
+  protocol_id: null
+  metric: accuracy
+  value: 64
+  source: Table II
+  checked: false
+- dataset: FIW
+  method: stefhoer
+  method_paper: facial-kinship-verification/2020-hormann-multi-task-comparator
+  protocol_stated: Average. RFIW 2020, track 1, test set. Average over the eleven relation types, weighted by pair count. Row stefhoer [12], printed as 0.74.
+  protocol_id: null
+  metric: accuracy
+  value: 74
+  source: Table II
+  checked: false
+- dataset: FIW
+  method: ustc-nelslip
+  method_paper: facial-kinship-verification/2020-yu-deep-fusion-siamese
+  protocol_stated: Average. RFIW 2020, track 1, test set. Average over the eleven relation types, weighted by pair count. Row ustc-nelslip [35], printed as 0.76.
+  protocol_id: null
+  metric: accuracy
+  value: 76
+  source: Table II
+  checked: false
+- dataset: FIW
+  method: DeepBlueAI
+  method_paper: facial-kinship-verification/2020-luo-symmetric-network
+  protocol_stated: Average. RFIW 2020, track 1, test set. Average over the eleven relation types, weighted by pair count. Row DeepBlueAI [38], printed as 0.76.
+  protocol_id: null
+  metric: accuracy
+  value: 76
+  source: Table II
+  checked: false
+- dataset: FIW
+  method: vuvko
+  method_paper: facial-kinship-verification/2020-shadrikov-arcface-finetune
+  protocol_stated: Average. RFIW 2020, track 1, test set. Average over the eleven relation types, weighted by pair count. Row vuvko [29], printed as 0.78.
+  protocol_id: null
+  metric: accuracy
+  value: 78
+  source: Table II
+  checked: false
+notes: 'Read arXiv v3. Challenge report of the fourth Recognizing Families In the Wild (RFIW) challenge. The entries are the track 1 submissions listed in Table II next to the organizer baseline; faces for the baseline are encoded with a SphereFace network and compared by cosine similarity, with the threshold set on the validation set. Also reported and not recorded: accuracy per relation type (Table II), tri-subject verification (Table IV) and search and retrieval of missing children (Table VI). The text says the overall accuracy is weighted by the pair count. The code link is the baseline code printed in the conclusion.'

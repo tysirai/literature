@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Unified Approach to Kinship Verification
+  authors:
+  - Eran Dahan
+  - Yosi Keller
+  year: 2020
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2020.3036993
+  arxiv: '2009.05871'
+method: Unified multi-task kin verification
+taxonomy:
+  task: facial-kinship-verification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FIW
+  method: Unified multi-task kin verification (VGG)
+  protocol_stated: Average. FG2018 challenge, restricted protocol. Five-fold cross-validation, pretrained VGG-Face embedding. Average over eleven relation types, row ours of Table 4.
+  protocol_id: null
+  metric: accuracy
+  value: 68.2
+  source: Table 4
+  checked: false
+  notes: The paper does not name the backbone in Table 4; the per-relation values of this row equal those of Ours (VGG) in Table 5.
+- dataset: FIW
+  method: Unified multi-task kin verification (VGG)
+  protocol_stated: Average. FG2018 challenge. Five-fold cross-validation, pretrained VGG-Face backbone. Average over seven relation types, row Ours (VGG) of Table 5.
+  protocol_id: null
+  metric: accuracy
+  value: 71.1
+  source: Table 5
+  checked: false
+  notes: Table 5 mixes restricted and unrestricted protocols and does not mark them per row; the text ties the VGG-Face comparison to pretrained VGG-Face.
+- dataset: FIW
+  method: Unified multi-task kin verification
+  protocol_stated: Average. FG2018 challenge. Unrestricted protocol, five-fold cross-validation, face embedding pretrained on CASIA-WebFace and refined on FIW. Average over seven relation types, row Ours of Table 5.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 5
+  checked: false
+  notes: Table 5 does not mark the protocol per row; the unrestricted protocol is taken from Sections 4 and 4.1.
+- dataset: FIW
+  method: Unified multi-task kin verification
+  protocol_stated: Average. RFIW FG2020 challenge, unrestricted setup. Average over eight relation columns, row ours of Table 6, printed as 0.78.
+  protocol_id: null
+  metric: accuracy
+  value: 78
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. The paper gives its method no name. The two variants are the SphereFace-based network and the VGG-Face-based network. Also reported and not recorded: accuracy per relation type (Tables 4 to 6) and an ablation study (Table 8). Table 6 has two columns labelled S-S and no column for the grandparent relations, to which the method was not applied, so its average covers a different set of relations from Table 4. The text states that the method exceeds the second best of Table 4 by 13.8%, which does not match the averages printed there (68.2 and 62.4).'

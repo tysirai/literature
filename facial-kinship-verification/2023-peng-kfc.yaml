@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'KFC: Kinship Verification with Fair Contrastive Loss and Multi-Task Learning'
+  authors:
+  - Jia Luo Peng
+  - Keng Wei Chang
+  - Shang-Hong Lai
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2309.10641'
+method: KFC
+taxonomy:
+  task: facial-kinship-verification
+code: https://github.com/garynlfd/KFC
+weights: null
+tysirai_model: null
+results:
+- dataset: UB-KinFace
+  method: KFC(multi-task)
+  protocol_stated: Set 1. Five-fold cross-validation, standard protocol. Row KFC(multi-task). ArcFace pre-trained ResNet101 backbone.
+  protocol_id: null
+  metric: accuracy
+  value: 87.24
+  source: Table 5
+  checked: false
+  notes: The paper presents the UB KinFace experiment as an evaluation of generalization and does not say clearly whether the training folds are those of UB KinFace only or include its combined KinRace dataset.
+- dataset: UB-KinFace
+  method: KFC(multi-task)
+  protocol_stated: Set 2. Five-fold cross-validation, standard protocol. Row KFC(multi-task). ArcFace pre-trained ResNet101 backbone.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 5
+  checked: false
+  notes: The paper presents the UB KinFace experiment as an evaluation of generalization and does not say clearly whether the training folds are those of UB KinFace only or include its combined KinRace dataset.
+- dataset: UB-KinFace
+  method: KFC(multi-task)
+  protocol_stated: Mean. Five-fold cross-validation, standard protocol. Row KFC(multi-task). ArcFace pre-trained ResNet101 backbone. Std column 1.36.
+  protocol_id: null
+  metric: accuracy
+  value: 84.12
+  source: Table 5
+  checked: false
+  notes: The paper presents the UB KinFace experiment as an evaluation of generalization and does not say clearly whether the training folds are those of UB KinFace only or include its combined KinRace dataset.
+- dataset: UB-KinFace
+  method: KFC(adversarial)
+  protocol_stated: Set 1. Five-fold cross-validation, standard protocol. Row KFC(adversarial). ArcFace pre-trained ResNet101 backbone.
+  protocol_id: null
+  metric: accuracy
+  value: 82.71
+  source: Table 5
+  checked: false
+  notes: The paper presents the UB KinFace experiment as an evaluation of generalization and does not say clearly whether the training folds are those of UB KinFace only or include its combined KinRace dataset.
+- dataset: UB-KinFace
+  method: KFC(adversarial)
+  protocol_stated: Set 2. Five-fold cross-validation, standard protocol. Row KFC(adversarial). ArcFace pre-trained ResNet101 backbone.
+  protocol_id: null
+  metric: accuracy
+  value: 77.75
+  source: Table 5
+  checked: false
+  notes: The paper presents the UB KinFace experiment as an evaluation of generalization and does not say clearly whether the training folds are those of UB KinFace only or include its combined KinRace dataset.
+- dataset: UB-KinFace
+  method: KFC(adversarial)
+  protocol_stated: Mean. Five-fold cross-validation, standard protocol. Row KFC(adversarial). ArcFace pre-trained ResNet101 backbone. Std column 0.06.
+  protocol_id: null
+  metric: accuracy
+  value: 80.23
+  source: Table 5
+  checked: false
+  notes: The paper presents the UB KinFace experiment as an evaluation of generalization and does not say clearly whether the training folds are those of UB KinFace only or include its combined KinRace dataset.
+notes: 'Read arXiv v2. KFC has two reported variants, multi-task and adversarial (gradient reversal). Not recorded: the KinRace dataset built by the authors (Tables 2 to 4) and the FIW results (Table 6), which give the four parent-child relations without an average. The Std of Table 5 is not defined in its caption; elsewhere in the paper Std is the deviation over four race groups.'

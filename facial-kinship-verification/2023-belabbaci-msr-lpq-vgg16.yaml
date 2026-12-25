@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: Enhancing Kinship Verification through Multiscale Retinex and Combined Deep-Shallow features
+  authors:
+  - El Ouanas Belabbaci
+  - Mohammed Khammari
+  - Ammar Chouchane
+  - Mohcene Bessaoudi
+  - Abdelmalik Ouamane
+  - Yassine Himeur
+  - Shadi Atallal
+  - Wathiq Mansoor
+  year: 2023
+  venue: 6th International Conference on Signal Processing and Information Security (ICSPIS)
+  doi: 10.1109/icspis60075.2023.10344115
+  arxiv: '2312.03562'
+method: MSR with LPQ and VGG16 score fusion
+taxonomy:
+  task: facial-kinship-verification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cornell-KinFace
+  protocol_stated: All pairs. 5-fold cross-validation. LR fusion of LPQ (R=3) and pre-trained VGG16 scores.
+  protocol_id: null
+  metric: accuracy
+  value: 95.18
+  source: Table II
+  checked: false
+- dataset: UB-KinFace
+  protocol_stated: Set 1. 5-fold cross-validation. LR fusion of LPQ (R=3) and pre-trained VGG16 scores.
+  protocol_id: null
+  metric: accuracy
+  value: 91.16
+  source: Table IV
+  checked: false
+- dataset: UB-KinFace
+  protocol_stated: Set 2. 5-fold cross-validation. LR fusion of LPQ (R=3) and pre-trained VGG16 scores.
+  protocol_id: null
+  metric: accuracy
+  value: 91.52
+  source: Table IV
+  checked: false
+- dataset: UB-KinFace
+  protocol_stated: Mean. 5-fold cross-validation. LR fusion of LPQ (R=3) and pre-trained VGG16 scores.
+  protocol_id: null
+  metric: accuracy
+  value: 91.34
+  source: Table IV
+  checked: false
+- dataset: TSKinFace
+  protocol_stated: F-S. 5-fold cross-validation. LR fusion of LPQ (R=3) and pre-trained VGG16 scores.
+  protocol_id: null
+  metric: accuracy
+  value: 90.3
+  source: Table VI
+  checked: false
+- dataset: TSKinFace
+  protocol_stated: F-D. 5-fold cross-validation. LR fusion of LPQ (R=3) and pre-trained VGG16 scores.
+  protocol_id: null
+  metric: accuracy
+  value: 91.49
+  source: Table VI
+  checked: false
+- dataset: TSKinFace
+  protocol_stated: M-S. 5-fold cross-validation. LR fusion of LPQ (R=3) and pre-trained VGG16 scores.
+  protocol_id: null
+  metric: accuracy
+  value: 93.17
+  source: Table VI
+  checked: false
+- dataset: TSKinFace
+  protocol_stated: M-D. 5-fold cross-validation. LR fusion of LPQ (R=3) and pre-trained VGG16 scores.
+  protocol_id: null
+  metric: accuracy
+  value: 92.28
+  source: Table VI
+  checked: false
+- dataset: TSKinFace
+  protocol_stated: Mean. 5-fold cross-validation. LR fusion of LPQ (R=3) and pre-trained VGG16 scores.
+  protocol_id: null
+  metric: accuracy
+  value: 91.81
+  source: Table VI
+  checked: false
+  notes: The text of the discussion gives 92.81 for TSKinFace; Tables VI and VII give 91.81.
+notes: Read arXiv v1. The method uses Multiscale Retinex pre-processing, TXQDA+WCCN subspace learning, cosine matching and logistic regression score fusion. TSKinFace is reported on the four parent-child relations only. Single descriptor, histogram and MSR ablations (Tables I to VI) and ROC curves are not recorded. The seventh author is written as the first page of the PDF prints it; the arXiv record has Shadi Alallal.
