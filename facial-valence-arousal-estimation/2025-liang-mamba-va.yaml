@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Mamba-VA: A Mamba-Based Approach for Continuous Emotion Recognition in Valence-Arousal Space'
+  authors:
+  - Yuheng Liang
+  - Zheyu Wang
+  - Feng Liu
+  - Mingzhou Liu
+  - Yu Yao
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw67362.2025.00562
+  arxiv: '2503.10104'
+method: Mamba-VA
+taxonomy:
+  task: facial-valence-arousal-estimation
+code: https://github.com/FreedomPuppy77/Charon
+weights: null
+tysirai_model: null
+results:
+- dataset: Aff-Wild2
+  protocol_stated: 'Mean of valence and arousal. Validation set of the Valence-Arousal Estimation challenge of the 8th ABAW competition (Fold 0 of Table 1, which the text calls the official validation set); input: video frames, as overlapping segments of frames encoded by a ViT-Large masked autoencoder, visual only; a single model; training data: the challenge training set, with the encoder initialised from ViT-Large pre-trained weights; column Average(CCC) as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.4651
+  source: Table 1, Fold 0
+  checked: false
+- dataset: Aff-Wild2
+  protocol_stated: 'Valence. Validation set of the Valence-Arousal Estimation challenge of the 8th ABAW competition (Fold 0 of Table 1); input: video frames, visual only; a single model; training data: the challenge training set, with the encoder initialised from ViT-Large pre-trained weights; column Valence(CCC) as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.5454
+  source: Table 1, Fold 0
+  checked: false
+- dataset: Aff-Wild2
+  protocol_stated: 'Arousal. Validation set of the Valence-Arousal Estimation challenge of the 8th ABAW competition (Fold 0 of Table 1); input: video frames, visual only; a single model; training data: the challenge training set, with the encoder initialised from ViT-Large pre-trained weights; column Arousal(CCC) as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.3848
+  source: Table 1, Fold 0
+  checked: false
+notes: 'Read arXiv v1 (arXiv:2503.10104v1). Method for the Valence-Arousal Estimation challenge of the 8th ABAW competition: a masked autoencoder (ViT-Large) for frame features, a four-layer temporal convolutional network, and a Mamba encoder, with a regression layer. The paper uses only video frames. Inconsistency: the abstract gives valence 0.5362 and arousal 0.4310 on the validation set, but Table 1 prints these numbers for Fold 2 of a five-fold cross-validation, and the text says Fold 0 is the official validation set (valence 0.5454, arousal 0.3848). The Table 1 values for Fold 0 are recorded; the abstract validation values are not. Not recorded: Folds 1 to 5 of Table 1 (single folds of a cross-validation whose base set the paper does not state), the baseline row of Table 1 (0.2400, 0.2000, 0.2200, not the paper''s own model), the average of the test set (not printed), and the test set values of the mean, which the abstract does not give. The paper does not describe the cross-validation folds further. The abstract''s test values (valence 0.5036, arousal 0.4119) are recorded from the abstract. The paper names the dataset as an augmented version of Aff-Wild2 with 594 videos and gives the split as 356 training, 76 validation and 162 test videos. The test values of the abstract (valence 0.5036, arousal 0.4119) are not recorded: they appear in no table, and the validation values of the abstract belong to another fold than the official validation set.'

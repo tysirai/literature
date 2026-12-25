@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'ABAW: Valence-Arousal Estimation, Expression Recognition, Action Unit Detection & Multi-Task Learning Challenges'
+  authors:
+  - Dimitrios Kollias
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw56347.2022.00259
+  arxiv: '2202.10659'
+method: null
+taxonomy:
+  task: facial-valence-arousal-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Aff-Wild2
+  method: ResNet50
+  protocol_stated: 'Valence. ABAW3 2022 Competition baseline: ResNet50 pre-trained on ImageNet with a linear output layer, evaluated on the validation set of Aff-Wild2, input single image (cropped and aligned face), column CCC-Valence.'
+  protocol_id: null
+  metric: ccc
+  value: 0.31
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: ResNet50
+  protocol_stated: 'Arousal. ABAW3 2022 Competition baseline: ResNet50 pre-trained on ImageNet with a linear output layer, evaluated on the validation set of Aff-Wild2, input single image (cropped and aligned face), column CCC-Arousal.'
+  protocol_id: null
+  metric: ccc
+  value: 0.17
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: ResNet50
+  protocol_stated: 'Mean of valence and arousal. ABAW3 2022 Competition baseline: ResNet50 pre-trained on ImageNet with a linear output layer, evaluated on the validation set of Aff-Wild2, input single image (cropped and aligned face), column PVA, the evaluation criterion of the challenge as the paper prints it.'
+  protocol_id: null
+  metric: ccc
+  value: 0.24
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Overview of the third ABAW Competition (held with CVPR 2022) on Aff-Wild2, with four challenges: uni-task valence-arousal estimation, uni-task expression classification, uni-task action unit detection and multi-task learning. Only the valence-arousal baseline (Table 2) is recorded. The expression, action unit and multi-task baselines (Tables 3 to 5) are not on valence and arousal alone and are not recorded. The paper reports no results of participating teams and no test set results.'

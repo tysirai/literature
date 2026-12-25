@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Factorized Higher-Order CNNs With an Application to Spatio-Temporal Emotion Estimation
+  authors:
+  - Jean Kossaifi
+  - Antoine Toisoul
+  - Adrian Bulat
+  - Yannis Panagakis
+  - Timothy M. Hospedales
+  - Maja Pantic
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00610
+  arxiv: '1906.06196'
+method: CP-HOConv
+taxonomy:
+  task: facial-valence-arousal-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet-VA
+  protocol_stated: 'Valence. Split not stated: the paper says only that it divided each dataset into subject independent training, validation and testing sets. Input: a single face image (static images only). The model is a ResNet-18 with factorized higher-order (CP) convolutions, trained on AffectNet with a regression loss on valence and arousal and a classification loss on the expression classes. Column CCC, Valence, as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.71
+  source: Table 1
+  checked: false
+- dataset: AffectNet-VA
+  protocol_stated: 'Arousal. Split not stated: the paper says only that it divided each dataset into subject independent training, validation and testing sets. Input: a single face image (static images only). The model is a ResNet-18 with factorized higher-order (CP) convolutions, trained on AffectNet with a regression loss on valence and arousal and a classification loss on the expression classes. Column CCC, Arousal, as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.63
+  source: Table 1
+  checked: false
+- dataset: AffectNet-VA
+  protocol_stated: 'Valence. Split not stated: the paper says only that it divided each dataset into subject independent training, validation and testing sets. Input: a single face image (static images only). The model is a ResNet-18 with factorized higher-order (CP) convolutions, trained on AffectNet with a regression loss on valence and arousal and a classification loss on the expression classes. Column RMSE, Valence, as printed; scale of the labels not stated.'
+  protocol_id: null
+  metric: rmse
+  value: 0.35
+  source: Table 1
+  checked: false
+- dataset: AffectNet-VA
+  protocol_stated: 'Arousal. Split not stated: the paper says only that it divided each dataset into subject independent training, validation and testing sets. Input: a single face image (static images only). The model is a ResNet-18 with factorized higher-order (CP) convolutions, trained on AffectNet with a regression loss on valence and arousal and a classification loss on the expression classes. Column RMSE, Arousal, as printed; scale of the labels not stated.'
+  protocol_id: null
+  metric: rmse
+  value: 0.32
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Table 1 (AffectNet) also prints the classification accuracy of the proposed model (Acc. 0.59, not recorded) and the PCC and SAGR values (not recorded). The rows of the AffectNet baseline, Face-SSD, VGG-Face+2M imgs and Baseline ResNet-18 are other methods, cited or re-run, and are not recorded. The AFEW-VA (Table 3) and SEWA (Table 2) values are not recorded: for these the paper uses one subject independent training, validation and testing split, which is neither a cross-validation over subjects nor a cross-dataset test. The supplementary document, mentioned in the paper, reports LSEMSW and CIFAR-10 results, which are not included here.'

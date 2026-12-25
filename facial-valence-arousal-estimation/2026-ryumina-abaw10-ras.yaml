@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Team RAS in 10th ABAW Competition: Multimodal Valence and Arousal Estimation Approach'
+  authors:
+  - Elena Ryumina
+  - Maxim Markitantov
+  - Alexandr Axyonov
+  - Dmitry Ryumin
+  - Mikhail Dolgushin
+  - Denis Dresvyanskiy
+  - Alexey Karpov
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.13056'
+method: null
+taxonomy:
+  task: facial-valence-arousal-estimation
+code: https://github.com/SMIL-SPCRAS/CVPRW-26
+weights: null
+tysirai_model: null
+results:
+- dataset: Aff-Wild2
+  method: GRADA + Transformer
+  protocol_stated: 'Valence. Aff-Wild2 development set (validation set) of the 10th ABAW VA task; single model; input: the curated face track of each video, frame-level GRADA embeddings (EfficientNet-B1, face crops) with transformer temporal regression; column Valence of the development set.'
+  protocol_id: null
+  metric: ccc
+  value: 0.5869
+  source: Table 1
+  checked: false
+- dataset: Aff-Wild2
+  method: GRADA + Transformer
+  protocol_stated: 'Arousal. Aff-Wild2 development set (validation set) of the 10th ABAW VA task; single model; input: the curated face track of each video, frame-level GRADA embeddings (EfficientNet-B1, face crops) with transformer temporal regression; column Arousal of the development set.'
+  protocol_id: null
+  metric: ccc
+  value: 0.6508
+  source: Table 1
+  checked: false
+- dataset: Aff-Wild2
+  method: GRADA + Transformer
+  protocol_stated: 'Mean of valence and arousal. Aff-Wild2 development set (validation set) of the 10th ABAW VA task; single model; input: the curated face track of each video, frame-level GRADA embeddings (EfficientNet-B1, face crops) with transformer temporal regression; column Avg. of the development set.'
+  protocol_id: null
+  metric: ccc
+  value: 0.6189
+  source: Table 1
+  checked: false
+- dataset: Aff-Wild2
+  method: GRADA + Transformer
+  protocol_stated: 'Mean of valence and arousal. Aff-Wild2 test set of the 10th ABAW VA task, scored by the challenge server; single model; input: the curated face track of each video, frame-level GRADA embeddings (EfficientNet-B1, face crops) with transformer temporal regression; column Avg. of the test set.'
+  protocol_id: null
+  metric: ccc
+  value: 0.54
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Challenge report on the valence-arousal task of the 10th ABAW challenge. Recorded: the two models of Table 1 that use the video frames only, model 1 (face frames) and the visual setting of model 2 (Qwen3 + Mamba, whose prompt also asks about body posture, gestures and scene, but the embedding is taken from visual tokens). Test set values are printed only as averages, and only for models 1, 5, 7 and 8. Not recorded: model 3 (video and text prompt), model 4 (audio model), models 5 to 8 (fusion with the audio model). The Aff-Wild2 split used is 356 training, 76 development and 162 test videos. The abstract gives CCC 0.658 on the development set, which is the 0.6576 of model 8 (not recorded) rounded; the text gives the same 0.62 test value for model 8 as the table. The row Qwen3 + Mamba (valence 0.2499, arousal 0.5515, mean 0.4007) is not recorded: the prompt of the vision-language model also asks about the body and the scene, so the value is not from the face alone.'

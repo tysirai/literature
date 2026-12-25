@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: Continuous Emotion Recognition with Audio-visual Leader-follower Attentive Fusion
+  authors:
+  - Su Zhang
+  - Yi Ding
+  - Ziquan Wei
+  - Cuntai Guan
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)
+  doi: 10.1109/iccvw54120.2021.00397
+  arxiv: '2107.01175'
+  coverage: partial
+method: Leader-follower attentive fusion
+taxonomy:
+  task: facial-valence-arousal-estimation
+code: https://github.com/sucv/ABAW2
+weights: null
+tysirai_model: null
+results:
+- dataset: Aff-Wild2
+  method: UM
+  protocol_stated: 'Valence. Test set of Aff-Wild2 in the ABAW2021 challenge; input: sequences of cropped and aligned face frames of the video, no audio; single unimodal model; column Valence of Table 2.'
+  protocol_id: null
+  metric: ccc
+  value: 0.267
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: UM
+  protocol_stated: 'Arousal. Test set of Aff-Wild2 in the ABAW2021 challenge; input: sequences of cropped and aligned face frames of the video, no audio; single unimodal model; column Arousal of Table 2.'
+  protocol_id: null
+  metric: ccc
+  value: 0.303
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: UM
+  protocol_stated: 'Mean of valence and arousal. Test set of Aff-Wild2 in the ABAW2021 challenge; input: sequences of cropped and aligned face frames of the video, no audio; single unimodal model; column Mean of Table 2, as the paper prints it.'
+  protocol_id: null
+  metric: ccc
+  value: 0.285
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: UM-CV-EC
+  protocol_stated: 'Valence. Test set of Aff-Wild2 in the ABAW2021 challenge; input: sequences of cropped and aligned face frames of the video, no audio; ensemble of 6 models (6-fold cross-validation, early clipping, CCC-centering of the fold predictions); column Valence of Table 2.'
+  protocol_id: null
+  metric: ccc
+  value: 0.264
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: UM-CV-EC
+  protocol_stated: 'Arousal. Test set of Aff-Wild2 in the ABAW2021 challenge; input: sequences of cropped and aligned face frames of the video, no audio; ensemble of 6 models (6-fold cross-validation, early clipping, CCC-centering of the fold predictions); column Arousal of Table 2.'
+  protocol_id: null
+  metric: ccc
+  value: 0.276
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: UM-CV-EC
+  protocol_stated: 'Mean of valence and arousal. Test set of Aff-Wild2 in the ABAW2021 challenge; input: sequences of cropped and aligned face frames of the video, no audio; ensemble of 6 models (6-fold cross-validation, early clipping, CCC-centering of the fold predictions); column Mean of Table 2, as the paper prints it.'
+  protocol_id: null
+  metric: ccc
+  value: 0.27
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: UM-CV-LC
+  protocol_stated: 'Valence. Test set of Aff-Wild2 in the ABAW2021 challenge; input: sequences of cropped and aligned face frames of the video, no audio; ensemble of 6 models (6-fold cross-validation, late clipping, CCC-centering of the fold predictions); column Valence of Table 2.'
+  protocol_id: null
+  metric: ccc
+  value: 0.265
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: UM-CV-LC
+  protocol_stated: 'Arousal. Test set of Aff-Wild2 in the ABAW2021 challenge; input: sequences of cropped and aligned face frames of the video, no audio; ensemble of 6 models (6-fold cross-validation, late clipping, CCC-centering of the fold predictions); column Arousal of Table 2.'
+  protocol_id: null
+  metric: ccc
+  value: 0.276
+  source: Table 2
+  checked: false
+- dataset: Aff-Wild2
+  method: UM-CV-LC
+  protocol_stated: 'Mean of valence and arousal. Test set of Aff-Wild2 in the ABAW2021 challenge; input: sequences of cropped and aligned face frames of the video, no audio; ensemble of 6 models (6-fold cross-validation, late clipping, CCC-centering of the fold predictions); column Mean of Table 2, as the paper prints it.'
+  protocol_id: null
+  metric: ccc
+  value: 0.271
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Table 2 prints the test-set CCC of the unimodal rows (UM, UM-CV-EC, UM-CV-LC; video frames only, recorded here), of the multimodal rows (MM, MM-CV-EC, MM-CV-LC; video frames with mfcc and VGGish features, not recorded), and of the baseline and the other teams of ABAW2021 (not recorded). The final model of the paper is MM-CV-LC, with 0.463 for valence and 0.492 for arousal on the test set (audio-visual, not recorded). The validation values of the paper (Table 1, 6-fold cross-validation over the training and validation data, fold 0 is the original ABAW2021 split) are single folds and are not recorded; the text gives 0.469 and 0.649 for the final model on the validation set. Coverage: an audio-visual model; the part on the face alone is the unimodal model. Values are CCC as printed in ratios; the rows are the values of the printed table. The paper does not name its model beyond the title.'
