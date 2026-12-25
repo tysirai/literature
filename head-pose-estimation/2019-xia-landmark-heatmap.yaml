@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Head Pose Estimation in the Wild Assisted by Facial Landmarks Based on Convolutional Neural Networks
+  authors:
+  - Jiahao Xia
+  - Libo Cao
+  - Guanjun Zhang
+  - Jiacai Liao
+  year: 2019
+  venue: IEEE Access
+  doi: 10.1109/access.2019.2909327
+  arxiv: null
+method: CNN with task simplifier and landmark heatmap generator
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Tested on the entire AFLW2000-3D. Affine image with heatmap (task simplifier and landmark heatmap), landmarks from Dlib and FAN, input 112 x 112. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 1.46
+  source: Table 3
+  checked: false
+  notes: Yaw 0.63, pitch 2.05, roll 1.70. Table 2 prints the same MAE with roll 1.10.
+- dataset: BIWI
+  protocol_stated: Trained on BIWI (five-fold cross validation at the video level). RGB images with landmarks added by the authors with FAN and by hand. Affine image with heatmap (task simplifier and landmark heatmap), landmarks from Dlib and FAN, input 112 x 112. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.74
+  source: Table 4
+  checked: false
+  notes: Yaw 2.83, pitch 5.52, roll 2.86.
+notes: 'Read the open-access copy of the publisher. Not recorded: the five-fold cross validation on AFLW2000-3D of the ablation study (Table 1), the ablation rows including Ours(raw image) of Tables 2 to 4, the accuracy within 15 degrees, the yaw and pitch errors on CASPEAL (Table 5) and the accuracies on DrivFace and the Driver Pose dataset of the authors. The roll of the full model on AFLW2000-3D is 1.10 in Table 2 and 1.70 in Table 3.'

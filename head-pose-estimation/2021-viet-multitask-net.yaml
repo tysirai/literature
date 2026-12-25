@@ -1,0 +1,31 @@
+schema: literature/1
+paper:
+  type: method
+  title: Simultaneous face detection and 360 degree head pose estimation
+  authors:
+  - Hoang Nguyen Viet
+  - Linh Nguyen Viet
+  - Tuan Nguyen Dinh
+  - Duc Tran Minh
+  - Long Tran Quac
+  year: 2021
+  venue: 13th International Conference on Knowledge and Systems Engineering (KSE)
+  doi: 10.1109/kse53942.2021.9648838
+  arxiv: '2111.11604'
+  coverage: partial
+method: Multitask-Net
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Tested on all of BIWI; face detection and head pose in one network with Darknet-53 backbone; pose represented by vectors of the rotation matrix; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.48
+  source: Table 1
+  checked: false
+  notes: Yaw 4.62, pitch 4.29, roll 4.52. Row Multitask-Netv2 (vector base).
+notes: Read arXiv v1. The paper is on joint face detection and head pose estimation; only the head pose part is recorded. Table 1 also prints the Euler angle variant of Multitask-Netv2 (ablation of the pose representation, not recorded). Table 2 (BIWI, 70/30 split) prints IoU, yaw, pitch and roll without a mean, so nothing is recorded from it. Table 3 reports results on CMU Panoptic (not recorded).

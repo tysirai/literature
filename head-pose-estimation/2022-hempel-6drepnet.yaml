@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 6d Rotation Representation For Unconstrained Head Pose Estimation
+  authors:
+  - Thorsten Hempel
+  - Ahmed A. Abdelrahman
+  - Ayoub Al-Hamadi
+  year: 2022
+  venue: IEEE International Conference on Image Processing (ICIP)
+  doi: 10.1109/icip46576.2022.9897219
+  arxiv: '2202.12555'
+method: 6DRepNet
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/thohemp/6DRepNet
+weights: https://github.com/thohemp/6DRepNet
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000. Only samples with Euler angles between -99 and 99 degrees are kept. RepVGG-B1g2 backbone. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.97
+  source: Table 1
+  checked: false
+  notes: Yaw 3.63, pitch 4.91, roll 3.37.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Tested on BIWI, heads cropped loosely with MTCNN. Only samples with Euler angles between -99 and 99 degrees are kept. RepVGG-B1g2 backbone. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.47
+  source: Table 1
+  checked: false
+  notes: Yaw 3.24, pitch 4.48, roll 2.68.
+- dataset: BIWI
+  protocol_stated: Trained on BIWI (70%). BIWI randomly split 7:3 into training and testing. Heads cropped loosely with MTCNN. Only samples with Euler angles between -99 and 99 degrees are kept. RepVGG-B1g2 backbone. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 2.66
+  source: Table 2
+  checked: false
+  notes: Yaw 2.69, pitch 2.92, roll 2.36.
+notes: Read arXiv v2. Tables 3 and 4 (ablations of the loss and the backbone) repeat the three values of the final model; their other rows are not recorded. The number of AFLW2000 images after the angle filter is not stated.

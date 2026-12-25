@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MOS: A Low Latency and Lightweight Framework for Face Detection, Landmark Localization, and Head Pose Estimation'
+  authors:
+  - Yepeng Liu
+  - Zaiwang Gu
+  - Shenghua Gao
+  - Dong Wang
+  - Yusheng Zeng
+  - Jun Cheng
+  year: 2021
+  venue: Proceedings of the British Machine Vision Conference 2021
+  doi: 10.5244/c.35.162
+  arxiv: '2110.10953'
+  coverage: partial
+method: MOS
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: MOS-S-widerface
+  protocol_stated: Trained on WIDER FACE (head pose labels annotated by the authors). Tested on AFLW2000, protocol of Hopenet, number of test images not stated; ShuffleNet V2 backbone; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 5.97
+  source: Table 3
+  checked: false
+  notes: Yaw 4.52, pitch 6.91, roll 6.48.
+- dataset: AFLW2000
+  method: MOS-L-widerface
+  protocol_stated: Trained on WIDER FACE (head pose labels annotated by the authors). Tested on AFLW2000, protocol of Hopenet, number of test images not stated; ResNet-152 backbone; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 5.4
+  source: Table 3
+  checked: false
+  notes: Yaw 4.05, pitch 6.29, roll 5.87.
+- dataset: AFLW2000
+  method: MOS-S-300wlp
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000, protocol of Hopenet, number of test images not stated; ShuffleNet V2 backbone; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.43
+  source: Table 3
+  checked: false
+  notes: Yaw 3.91, pitch 5.42, roll 3.98.
+notes: 'Read arXiv v3. Face detection, landmarks and head pose in one network. Not recorded: face detection on WIDER FACE and FDDB, landmarks on AFLW, a head pose MAE of 4.89 on AFLW (training on AFLW, only in the text), and the ablation of Table 1 (its last row, 5.97 on AFLW2000, matches MOS-S-widerface). The paper prints a GitHub address (lyp-deeplearning/MOS-Multi-Task-Face-Detect) as the place where the pose annotations will be available, and says that code and annotations will be released.'

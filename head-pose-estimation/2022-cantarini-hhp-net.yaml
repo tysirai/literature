@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HHP-Net: A light Heteroscedastic neural network for Head Pose estimation with uncertainty'
+  authors:
+  - Giorgio Cantarini
+  - Federico Figari Tomenotti
+  - Nicoletta Noceti
+  - Francesca Odone
+  year: 2022
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv51458.2022.00340
+  arxiv: '2111.01440'
+method: HHP-Net
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/cantarinigiorgio/HHP-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Protocol P1, tested on AFLW2000. Head pose from five face keypoints given by OpenPose, 0.4 MB model. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 7.7
+  source: Table 4
+  checked: false
+  notes: Yaw 5.26, pitch 10.12, roll 7.73.
+- dataset: AFLW2000
+  protocol_stated: Trained on AFLW without the AFLW2000 images. Tested on AFLW2000. Head pose from five face keypoints given by OpenPose, 0.4 MB model. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 6.16
+  source: Table 4
+  checked: false
+  notes: Yaw 7.40, pitch 6.63, roll 4.47. Row marked with an asterisk.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Protocol P1, tested on BIWI. Head pose from five face keypoints given by OpenPose, 0.4 MB model. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 5.18
+  source: Table 3
+  checked: false
+  notes: Yaw 4.14, pitch 7.00, roll 4.40.
+- dataset: BIWI
+  protocol_stated: Trained on BIWI (16-9 sequence split, as printed). Protocol P2, training and test from BIWI. Head pose from five face keypoints given by OpenPose, 0.4 MB model. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.68
+  source: Table 2
+  checked: false
+  notes: Yaw 3.04, pitch 4.79, roll 3.21.
+notes: Read arXiv v2. The BIWI split is printed as 16-9 sequences, which adds to 25, while BIWI has 24 sequences. Table 1 and supplementary Table 6 (loss ablation) and Table 7 (model sizes) are not recorded. The paper also reports social interaction detection (UCO-LAEO). The number of test images is not stated.

@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CLERF: Contrastive LEaRning for Full Range Head Pose Estimation'
+  authors:
+  - Ting-Ruen Wei
+  - Haowei Liu
+  - Huei-Chung Hu
+  - Xuyang Wu
+  - Yi Fang
+  - Hsin-Tai Wu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.02066'
+method: CLERF
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP and PanoHead-generated images. Representation model (Swin Transformer Base, ImageNet pretrained) trained on 20,000 images of 300W-LP and 20,000 PanoHead-generated images, then frozen and followed by an MLP trained on an exclusive subset of the training data. Test on the original AFLW2000, number of images not stated. Column Mean (average of the MAEs of yaw, pitch and roll).
+  protocol_id: null
+  metric: mae
+  value: 5.02
+  source: Table 1
+  checked: false
+  notes: Yaw 4.22, pitch 6.18, roll 4.67.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP and PanoHead-generated images. Representation model (Swin Transformer Base, ImageNet pretrained) trained on 20,000 images of 300W-LP and 20,000 PanoHead-generated images, then frozen and followed by an MLP trained on an exclusive subset of the training data. Test on the original BIWI, number of frames and subset not stated. Column Mean (average of the MAEs of yaw, pitch and roll).
+  protocol_id: null
+  metric: mae
+  value: 3.73
+  source: Table 1
+  checked: false
+  notes: Yaw 3.57, pitch 4.49, roll 3.13.
+notes: 'Read arXiv v1. Not recorded: the results on the slightly augmented (SA) and fully augmented (FA) versions of AFLW2000 and BIWI (Table 1), the supervised ablation (Table 2), the augmentation ablation (Table 3) and the curves of batch size, epochs and backbone (Figure 3). The text of Section 5.1 says that the mean on FA AFLW2000 improves by 0.03 degrees over the original version, while Table 1 prints 4.98 and 5.02. The paper says that the code will be released.'

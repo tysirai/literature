@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Orientation Cues-Aware Facial Relationship Representation for Head Pose Estimation via Transformer
+  authors:
+  - Hai Liu
+  - Cheng Zhang
+  - Yongjian Deng
+  - Tingting Liu
+  - Zhaoli Zhang
+  - You-Fu Li
+  year: 2023
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2023.3331309
+  arxiv: null
+method: TokenHPE
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: TokenHPE-N
+  protocol_stated: Trained on 300W-LP. Protocol 1 of FSA-Net. Rotation matrix output, ViT-B/16 feature extractor, random initialization, images resized to 240x240 and cropped to 224x224, RGB input. Column MAE. Number of test images not stated (AFLW2000 described as 2000 images). Nine basic orientation regions.
+  protocol_id: null
+  metric: mae
+  value: 4.85
+  source: Table I
+  checked: false
+  notes: Yaw 4.53, pitch 5.73, roll 4.29.
+- dataset: AFLW2000
+  method: TokenHPE-E
+  protocol_stated: Trained on 300W-LP. Protocol 1 of FSA-Net. Rotation matrix output, ViT-B/16 feature extractor, random initialization, images resized to 240x240 and cropped to 224x224, RGB input. Column MAE. Number of test images not stated (AFLW2000 described as 2000 images). Eleven basic orientation regions.
+  protocol_id: null
+  metric: mae
+  value: 4.66
+  source: Table I
+  checked: false
+  notes: Yaw 4.36, pitch 5.54, roll 4.08.
+- dataset: BIWI
+  method: TokenHPE-E
+  protocol_stated: Trained on 300W-LP. Protocol 1 of FSA-Net. Rotation matrix output, ViT-B/16 feature extractor, random initialization, images resized to 240x240 and cropped to 224x224, RGB input. Column MAE. BIWI as test set. Eleven basic orientation regions.
+  protocol_id: null
+  metric: mae
+  value: 3.72
+  source: Table II
+  checked: false
+  notes: Yaw 3.95, pitch 4.51, roll 2.71.
+- dataset: BIWI
+  method: TokenHPE-E
+  protocol_stated: Trained on BIWI (70% of the videos). Protocol 2 of FSA-Net, random 7:3 split for training and testing. ViT-B/16 feature extractor. Column MAE. Eleven basic orientation regions.
+  protocol_id: null
+  metric: mae
+  value: 2.49
+  source: Table III
+  checked: false
+  notes: Yaw 2.28, pitch 3.01, roll 2.01.
+notes: Read the open-access copy of the publisher (author's accepted version, IEEE early access). Extended work on TokenHPE (CVPR 2023, listed separately); the AFLW2000 and BIWI values of TokenHPE-N and TokenHPE-E equal those of TokenHPE-v1 and TokenHPE-v2 there, although the two papers state different training schedules (120 epochs here, 60 there). Also reports the mean absolute error of vectors (MAEV) in Tables I, II, V, VI and VIII, not recorded. Ablations on AFLW2000 (Tables IV to VIII) are not recorded.

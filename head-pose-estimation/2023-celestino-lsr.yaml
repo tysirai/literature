@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 2D Image head pose estimation via latent space regression under occlusion settings
+  authors:
+  - José Celestino
+  - Manuel Marques
+  - Jacinto C. Nascimento
+  - João Paulo Costeira
+  year: 2023
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2022.109288
+  arxiv: '2311.06038'
+method: LSR
+taxonomy:
+  task: head-pose-estimation
+code: http://github.com/Jose-Celestino/OcclusionHPE
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Synthetically occluded and non-occluded images of 300W-LP, ResNet-50 backbone, 224x224 face crops found with a face detector, initialised from a Hopenet model trained on 300W-LP, latent space regression weight beta = 0.999. Tested on the non-occluded AFLW2000; 31 images with angles outside -99 to 99 degrees are not used. Column Average MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.412
+  source: Table 4
+  checked: false
+  notes: Yaw 3.813, pitch 5.420, roll 4.003.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Synthetically occluded and non-occluded images of 300W-LP, ResNet-50 backbone, 224x224 face crops found with a face detector, initialised from a Hopenet model trained on 300W-LP, latent space regression weight beta = 0.999. Tested on the non-occluded BIWI (RGB images). Column Average MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.033
+  source: Table 3
+  checked: false
+  notes: Yaw 4.297, pitch 4.186, roll 3.617.
+notes: 'Read arXiv v1. Recorded: the non-occluded results of LSR with beta = 0.999, the setting the text of Section 5.1.2 gives as the best trade-off; the other beta values (0, 0.5, 0.990, 1) in Tables 3 and 4 and the alpha study of Tables 1 and 2 are not recorded. Not recorded either: results on the synthetically occluded BIWI and AFLW2000 images, the combined averages, the occlusion severity study (Table 6) and Pandora (Table 5). The non-occluded row of the Lightweight method is printed with the same numbers in Table 3 (BIWI) and Table 4 (AFLW2000).'

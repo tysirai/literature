@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: An Improved Tiered Head Pose Estimation Network with Self-Adjust Loss Function
+  authors:
+  - Xiaoliang Zhu
+  - Qiaolai Yang
+  - Liang Zhao
+  - Zhicheng Dai
+  - Zili He
+  - Wenting Rong
+  - Junyi Sun
+  - Gendong Liu
+  year: 2022
+  venue: Entropy
+  doi: 10.3390/e24070974
+  arxiv: null
+method: THESL-Net
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000, number of test images not stated. Images cropped to 224x224 around the face; ResNet-50 backbone, RGB; images with Euler angles outside -99 to 99 degrees filtered out. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.4
+  source: Table 2
+  checked: false
+  notes: Yaw 4.22, pitch 5.42, roll 3.56.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Tested on BIWI. Faces from Yolo5-face on BIWI, images cropped to 224x224 around the face; ResNet-50 backbone, RGB; images with Euler angles outside -99 to 99 degrees filtered out. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.56
+  source: Table 3
+  checked: false
+  notes: Yaw 3.53, pitch 4.64, roll 2.51.
+- dataset: BIWI
+  protocol_stated: Trained on BIWI (70% of the data). Tested on the other 30%, without crossover (16 videos for training, 8 for testing). Faces from Yolo5-face on BIWI, images cropped to 224x224 around the face; ResNet-50 backbone, RGB; images with Euler angles outside -99 to 99 degrees filtered out. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 2.85
+  source: Table 4
+  checked: false
+  notes: Yaw 2.53, pitch 3.08, roll 2.95. The text says the model is first fine-tuned.
+notes: Read the open-access copy of the publisher. Also reports UPNA (Table 5), other backbones and ablations (Tables 1, 7, 8, ResNet-50 with the proposed method repeats the values of Tables 2 and 3) and a comparison of loss functions (Table 6), not recorded.

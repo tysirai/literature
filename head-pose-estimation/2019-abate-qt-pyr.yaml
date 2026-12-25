@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: Near Real-Time Three Axis Head Pose Estimation Without Training
+  authors:
+  - Andrea F. Abate
+  - Paola Barra
+  - Carmen Bisogni
+  - Michele Nappi
+  - Stefano Ricciardi
+  year: 2019
+  venue: IEEE Access
+  doi: 10.1109/access.2019.2917451
+  arxiv: null
+method: QT_PYR
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  method: QT_PYR
+  protocol_stated: 'Training set not stated. No training stage: the descriptor of each test image is matched against a reference pose gallery of 2223 poses rendered from a synthetic 3D head model. BIWI RGB images, number of test images not stated; faces detected with Viola-Jones; column Mean (deg), row MAE.'
+  protocol_id: null
+  metric: mae
+  value: 8.18
+  source: Table 1
+  checked: false
+  notes: Pitch 12.80, yaw 5.41, roll 6.33.
+- dataset: BIWI
+  method: QT_PY+R
+  protocol_stated: 'Training set not stated. No training stage: the descriptor of each test image is matched against a reference pose gallery of 2223 poses rendered from a synthetic 3D head model. BIWI RGB images, number of test images not stated; faces detected with Viola-Jones; column Mean (deg), row MAE. Roll is first removed using the eye corners (QT_PY+R).'
+  protocol_id: null
+  metric: mae
+  value: 8.45
+  source: Table 2
+  checked: false
+  notes: Pitch 14.95, yaw 6.28, roll 4.12. Table 5 repeats this row.
+notes: 'Read the open-access copy of the publisher. Also reported and not recorded: results on AFLW (Tables 1, 2 and 4), RMSE and standard deviation (Tables 1 and 2), and one row per BIWI gallery subject (Table 3, ten subjects). The text refers to a Table 6 with methods without training, which is not in the copy read. The pose gallery covers yaw within 45, pitch within 30 and roll within 20 degrees in steps of 5 degrees. Table 5 gives 5.69 with a reference gallery made from a BIWI subject; it is not recorded.'

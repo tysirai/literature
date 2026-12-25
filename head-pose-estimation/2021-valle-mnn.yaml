@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Task Head Pose Estimation in-the-Wild
+  authors:
+  - Roberto Valle
+  - Jose M. Buenaposada
+  - Luis Baumela
+  year: 2021
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2020.3046323
+  arxiv: '2202.02299'
+  coverage: partial
+method: MNN
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Head poses of the training set computed from corrected landmark annotations; face crop is the rectangle enclosing the annotated landmarks, enlarged by 30% and resized to 256 x 256. AFLW2000-3D (2,000 faces), original annotations. Column mean.
+  protocol_id: null
+  metric: mae
+  value: 3.83
+  source: Table 2
+  checked: false
+  notes: Yaw 3.34, pitch 4.69, roll 3.48.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Head poses of the training set computed from corrected landmark annotations; tested on Biwi (15,677 images, 24 sequences); face located by thresholding the depth image, enlarged by 30% and resized to 256 x 256. Column mean.
+  protocol_id: null
+  metric: mae
+  value: 3.66
+  source: Table 2
+  checked: false
+  notes: Yaw 3.98, pitch 4.61, roll 2.39. The depth image is used to locate the face.
+notes: 'Read arXiv v1. Also reported and not recorded: AFLW head pose (3.22), AFLW2000-3D-POSIT, the test set re-annotated by the authors (1.71), training strategy ablation (Table 1), landmark alignment and visibility results. Only a part of the paper is on head pose estimation; the other parts are landmark location and visibility estimation.'

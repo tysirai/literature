@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Semi-Supervised Unconstrained Head Pose Estimation in the Wild
+  authors:
+  - Huayi Zhou
+  - Fei Jiang
+  - Jin Yuan
+  - Yong Rui
+  - Hongtao Lu
+  - Kui Jia
+  year: 2026
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2025.3631642
+  arxiv: '2404.02544'
+method: SemiUHPE
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/hnuzhy/SemiUHPE
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: SemiUHPE (ResNet50)
+  protocol_stated: 'Trained on 300W-LP. Setting2 (300W-COCOHead): all labeled 300W-LP plus unlabeled heads of COCOHead (semi-supervised). Test on AFLW2000 with samples kept within Euler angles of ±90 degrees as stated, number of test images not stated. Loosely cropped head images padded and resized to 224x224. Backbone ResNet50. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 3.37
+  source: Table 3
+  checked: false
+  notes: Yaw 2.89, pitch 4.52, roll 2.71.
+- dataset: AFLW2000
+  method: SemiUHPE (RepVGG)
+  protocol_stated: 'Trained on 300W-LP. Setting2 (300W-COCOHead): all labeled 300W-LP plus unlabeled heads of COCOHead (semi-supervised). Test on AFLW2000 with samples kept within Euler angles of ±90 degrees as stated, number of test images not stated. Loosely cropped head images padded and resized to 224x224. Backbone RepVGG. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 3.35
+  source: Table 3
+  checked: false
+  notes: Yaw 2.86, pitch 4.43, roll 2.75.
+- dataset: AFLW2000
+  method: SemiUHPE (EffNetV2-S)
+  protocol_stated: 'Trained on 300W-LP. Setting2 (300W-COCOHead): all labeled 300W-LP plus unlabeled heads of COCOHead (semi-supervised). Test on AFLW2000 with samples kept within Euler angles of ±90 degrees as stated, number of test images not stated. Loosely cropped head images padded and resized to 224x224. Backbone EffNetV2-S. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 3.31
+  source: Table 3
+  checked: false
+  notes: Yaw 2.79, pitch 4.39, roll 2.77.
+notes: 'Read arXiv v4. Table 3 (Setting2) is recorded. Not recorded: Table 2 (Setting1, AFLW2000 MAE of SemiUHPE when 2%, 5%, 10% or 20% of 300W-LP is labeled and the rest is unlabeled) and Table 10 (the same setting with TinyViT-22M); the supervised and semi-supervised baseline rows; the ablation in Table 8. The paper also reports the Frobenius norm and geodesic angle error on DAD-3DHeads (Tables 4, 5 and 9), 3D head reconstruction measures on DAD-3DHeads (Table 7) and object rotation errors on Pascal3D+ (Table 6). No BIWI results. The stated test range of ±90 degrees differs from the range of -99 to 99 degrees used by most papers.'

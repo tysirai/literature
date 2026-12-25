@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: On the representation and methodology for wide and short range head pose estimation
+  authors:
+  - Alejandro Cobo
+  - Roberto Valle
+  - José M. Buenaposada
+  - Luis Baumela
+  year: 2024
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2024.110263
+  arxiv: '2401.05807'
+method: Opal
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: Ours (unaligned), Euler
+  protocol_stated: Trained on 300W-LP. Test on AFLW2000-3D, discarding 30 images with yaw, pitch or roll outside -99 to 99 degrees. Euler representation, MobileNet-V2 style encoder, 128x128 input. Column MAE mean.
+  protocol_id: null
+  metric: mae
+  value: 3.26
+  source: Table 3
+  checked: false
+  notes: Yaw 2.76, pitch 4.28, roll 2.82.
+- dataset: AFLW2000
+  method: Ours (unaligned), 6D
+  protocol_stated: Trained on 300W-LP. Test on AFLW2000-3D, discarding 30 images with yaw, pitch or roll outside -99 to 99 degrees. 6D representation, MobileNet-V2 style encoder, 128x128 input. Column MAE mean.
+  protocol_id: null
+  metric: mae
+  value: 3.49
+  source: Table 3
+  checked: false
+  notes: Yaw 2.85, pitch 4.59, roll 3.04.
+- dataset: BIWI
+  method: Ours (unaligned), Euler
+  protocol_stated: Trained on 300W-LP. Test on 13,219 frames of BIWI with bounding boxes of the MTCNN face detector. Euler representation, MobileNet-V2 style encoder, 128x128 input. Column MAE mean.
+  protocol_id: null
+  metric: mae
+  value: 4.13
+  source: Table 4
+  checked: false
+  notes: Yaw 4.54, pitch 5.05, roll 2.80.
+- dataset: BIWI
+  method: Ours (unaligned), 6D
+  protocol_stated: Trained on 300W-LP. Test on 13,219 frames of BIWI with bounding boxes of the MTCNN face detector. 6D representation, MobileNet-V2 style encoder, 128x128 input. Column MAE mean.
+  protocol_id: null
+  metric: mae
+  value: 3.98
+  source: Table 4
+  checked: false
+  notes: Yaw 4.58, pitch 4.65, roll 2.71.
+notes: 'Read arXiv v1. The paper studies representations and metrics for short and wide range head pose estimation, proposes the Opal loss and an alignment of the reference systems of training and test data; the short range rows of Tables 3 and 4 do not use the Opal loss. Aligned values use test ground truth and are not comparable with unaligned ones. Not recorded: geodesic error, the synthetic experiments (Table 2), the CMU Panoptic benchmark (Table 5, geodesic error only) and the aligned rows of other methods. The paper says AFLW2000-3D loses 30 images by the angle filter and gives 15,677 BIWI frames. The "aligned" rows of Tables 3 and 4 align the reference frames with the labels of the test set; they are not recorded.'

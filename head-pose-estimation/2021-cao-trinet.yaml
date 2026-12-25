@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Vector-based Representation to Enhance Head Pose Estimation
+  authors:
+  - Zhiwen Cao
+  - Zongcheng Chu
+  - Dongfang Liu
+  - Yingjie Chen
+  year: 2021
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv48630.2021.00123
+  arxiv: '2010.07184'
+method: TriNet
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Test samples with Euler angles outside -99 to 99 degrees removed (count not stated). Column MAE of the Euler angle errors.
+  protocol_id: null
+  metric: mae
+  value: 4.669
+  source: Table 1
+  checked: false
+  notes: 'Yaw 4.198, pitch 5.767, roll 4.042. Printed in parentheses: converted from the predicted vectors.'
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Tested on BIWI (15,678 pictures), faces detected with MTCNN and loosely cropped, samples outside -99 to 99 degrees removed. Column MAE of the Euler angle errors.
+  protocol_id: null
+  metric: mae
+  value: 3.972
+  source: Table 2
+  checked: false
+  notes: 'Yaw 3.046, pitch 4.758, roll 4.112. Printed in parentheses: converted from the predicted vectors.'
+- dataset: BIWI
+  protocol_stated: Trained on BIWI (70% of the data). Remaining 30% for testing (caption of Table 3); the text calls it a 3-fold cross validation with 16 videos for training and 8 for testing per round and reports the mean validation errors. Faces detected with MTCNN. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 2.801
+  source: Table 3
+  checked: false
+  notes: 'Yaw 2.440, pitch 3.035, roll 2.928. Printed in parentheses: converted from the predicted vectors.'
+notes: Read arXiv v2. The mean absolute error of vectors (MAEV) and the vector errors are printed and not recorded; ablations (Tables 4 to 6) not recorded. Table 3 is described as a 70/30 split in its caption and as a 3-fold cross validation (16 and 8 videos) in Section 4.2.

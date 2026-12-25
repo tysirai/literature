@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: Synergy between 3DMM and 3D Landmarks for Accurate 3D Facial Geometry
+  authors:
+  - Cho-Ying Wu
+  - Qiangeng Xu
+  - Ulrich Neumann
+  year: 2021
+  venue: International Conference on 3D Vision (3DV)
+  doi: 10.1109/3dv53792.2021.00055
+  arxiv: '2110.09772'
+  coverage: partial
+method: SynergyNet
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000-3D with its angles, except for 31 samples whose yaw angles are outside [-99, 99]. MobileNet-V2 backbone. Column Mean.
+  protocol_id: null
+  metric: mae
+  value: 3.35
+  source: Table 8
+  checked: false
+  notes: Yaw 3.42, pitch 4.09, roll 2.55.
+notes: Read arXiv v3. AFLW2000-3D is the only head pose test set. The same value is printed in Table 6 (ablation). The supplement gives an MAE of 5.76 for the angles from the landmark-to-3DMM output, which is not the final output and is not recorded. Only a part of the paper is on head pose (face orientation estimation); 3D face alignment (AFLW2000-3D, AFLW) and 3D face modeling (AFLW2000-3D, Florence) are not recorded. The paper prints a project page for code and data, not a direct code link.

@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Pose Estimation by Deep Learning from Label Distributions
+  authors:
+  - Zhaoxiang Liu
+  - Zezhou Chen
+  - Jinqiang Bai
+  - Shaohua Li
+  - Shiguo Lian
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision Workshop (ICCVW)
+  doi: 10.1109/iccvw.2019.00156
+  arxiv: '1904.13102'
+method: Gaussian label distribution learning
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: Ours(α = 0.01)
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000 (number of test images not stated). ResNet50 pretrained on ImageNet. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.9255
+  source: Table 1
+  checked: false
+  notes: Yaw 3.0288, pitch 5.0634, roll 3.6842.
+- dataset: BIWI
+  method: Ours(α = 0)
+  protocol_stated: Trained on 300W-LP. BIWI used as test set, color frames only (number of frames not stated). ResNet50 pretrained on ImageNet. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.2948
+  source: Table 1
+  checked: false
+  notes: Yaw 4.1233, pitch 5.6142, roll 3.1469.
+- dataset: BIWI
+  method: Ours(α = 0.1)
+  protocol_stated: Trained on AFLW. BIWI used as test set, color frames only (number of frames not stated). ResNet50 pretrained on ImageNet. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 7.3845
+  source: Table 1
+  checked: false
+  notes: Yaw 4.5839, pitch 9.4471, roll 8.1225.
+notes: Read arXiv v4. Recorded are the models that the text of Section 4.2 names as best for each test set and training set; α is the weight of the mean squared error loss. Table 1 also gives the other values of α (0, 0.01, 0.1, 1, 2) for both training sets. Table 2 (AFLW) and Figure 5 (AFW) are not recorded.

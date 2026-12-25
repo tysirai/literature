@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DirectMHP: Direct 2D Multi-Person Head Pose Estimation with Full-range Angles'
+  authors:
+  - Huayi Zhou
+  - Fei Jiang
+  - Hongtao Lu
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2302.01110'
+method: DirectMHP
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/hnuzhy/DirectMHP
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. DirectMHP-M, 512x512 input, 300 epochs, protocol 1 of FSA-Net, evaluated on matched heads. Test set AFLW2000; images with yaw outside -99 to 99 degrees are removed. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.035
+  source: Table I
+  checked: false
+  notes: Yaw 2.988, pitch 5.351, roll 3.767.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. DirectMHP-M, 512x512 input, 300 epochs, protocol 1 of FSA-Net, evaluated on matched heads. Test set BIWI (val-set), monocular RGB. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.355
+  source: Table I
+  checked: false
+  notes: Yaw 3.566, pitch 5.475, roll 4.022.
+- dataset: AFLW2000
+  protocol_stated: 'Trained on 300W-LP. DirectMHP-M, pretrained in a weakly supervised way on WIDER FACE relabeled by RetinaFace and finetuned on 300W-LP (column Extra dataset: WIDER FACE), 512x512 input, evaluated on matched heads. Test set AFLW2000; images with yaw outside -99 to 99 degrees are removed. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 3.701
+  source: Table I
+  checked: false
+  notes: Yaw 2.876, pitch 4.924, roll 3.303.
+- dataset: BIWI
+  protocol_stated: 'Trained on 300W-LP. DirectMHP-M, pretrained in a weakly supervised way on WIDER FACE relabeled by RetinaFace and finetuned on 300W-LP (column Extra dataset: WIDER FACE), 512x512 input, evaluated on matched heads. Test set BIWI (val-set), monocular RGB. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 3.686
+  source: Table I
+  checked: false
+  notes: Yaw 3.473, pitch 4.817, roll 2.769.
+notes: 'Read arXiv v2. Recorded: the two DirectMHP-M rows of Table I. Not recorded: results on the AGORA-HPE and CMU-HPE benchmarks built by the authors (Tables II and III, DirectMHP-S and DirectMHP-M, narrow and full range), the head detection AP and matching ratio, and the ablations.'

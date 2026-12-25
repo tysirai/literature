@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LwPosr: Lightweight Efficient Fine Grained Head Pose Estimation'
+  authors:
+  - Naina Dhingra
+  year: 2022
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv51458.2022.00127
+  arxiv: '2202.03544'
+method: LwPosr
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: LwPosr
+  protocol_stated: Trained on 300W-LP. Protocol P1, tested on AFLW2000. Rotation angles between -99 and 99 degrees, faces detected with MTCNN, no tracking. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 5.35
+  source: Table 1
+  checked: false
+  notes: Yaw 4.80, pitch 6.38, roll 4.88.
+- dataset: BIWI
+  method: LwPosr
+  protocol_stated: Trained on 300W-LP. Protocol P1, tested on BIWI. Rotation angles between -99 and 99 degrees, faces detected with MTCNN, no tracking. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.05
+  source: Table 1
+  checked: false
+  notes: Yaw 4.11, pitch 4.87, roll 3.19.
+- dataset: AFLW2000
+  method: LwPosr*
+  protocol_stated: Trained on 300W-LP. Protocol P1, tested on AFLW2000. Rotation angles between -99 and 99 degrees, faces detected with MTCNN, no tracking. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.95
+  source: Table 1
+  checked: false
+  notes: Yaw 4.44, pitch 6.06, roll 4.35. LwPosr with GeLU in the transformer encoders.
+- dataset: BIWI
+  method: LwPosr*
+  protocol_stated: Trained on 300W-LP. Protocol P1, tested on BIWI. Rotation angles between -99 and 99 degrees, faces detected with MTCNN, no tracking. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.25
+  source: Table 1
+  checked: false
+  notes: Yaw 4.41, pitch 5.11, roll 3.24. LwPosr with GeLU in the transformer encoders.
+- dataset: BIWI
+  method: LwPosr
+  protocol_stated: Trained on BIWI (70%). Protocol P2, 70% training and 30% testing, single RGB image, faces detected with MTCNN and an empirical tracking method so that all faces are detected. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.01
+  source: Table 2
+  checked: false
+  notes: Yaw 3.62, pitch 4.65, roll 3.78.
+notes: Read the arXiv copy downloaded on 2026-12-25. The paper marks the second Table 1 row with an asterisk and states that it differs only by the GeLU activation. Table 3 (ablations) is not recorded. The parameter count is printed as 0.15 million in Tables 1 and 2 and as 0.159 million in the text and Table 3. The number of test images is not stated.

@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'img2pose: Face Alignment and Detection via 6DoF, Face Pose Estimation'
+  authors:
+  - Vitor Albiero
+  - Xingyu Chen
+  - Xi Yin
+  - Guan Pang
+  - Tal Hassner
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00753
+  arxiv: '2012.07791'
+  coverage: partial
+method: img2pose
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/vitoralbiero/img2pose
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: 'Trained on WIDER FACE (weakly supervised pose labels), fine-tuned on 300W-LP. 1,969 test images (31 of 2,000 removed, angles outside [-99, +99]). No face detector or face crop: whole image scaled to 400 x 400, ResNet-18 backbone. Column MAEr.'
+  protocol_id: null
+  metric: mae
+  value: 3.913
+  source: Table 1
+  checked: false
+  notes: Yaw 3.426, pitch 5.034, roll 3.278.
+- dataset: BIWI
+  protocol_stated: 'Trained on WIDER FACE (weakly supervised pose labels), fine-tuned on 300W-LP. Protocol 1: tested on the entire BIWI dataset (15,678 frames), RGB images at 933 x 700, face closest to the image center with score above 0.9, ResNet-18 backbone. Column MAEr.'
+  protocol_id: null
+  metric: mae
+  value: 3.786
+  source: Table 2
+  checked: false
+  notes: Yaw 4.567, pitch 3.546, roll 3.244.
+notes: 'Read arXiv v2. Also reported and not recorded: translation MAE on AFLW2000-3D (Table 1), WIDER FACE detection AP (Table 3), and the loss ablation (Table 4), whose full-loss values (4.657 on AFLW2000-3D, 3.856 on BIWI) differ from those of Tables 1 and 2. Only a part of the paper is on head pose estimation (6DoF face pose); the other part is face detection.'

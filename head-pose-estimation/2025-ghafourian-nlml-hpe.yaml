@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NLML-HPE: Head Pose Estimation with Limited Data via Manifold Learning'
+  authors:
+  - Mahdi Ghafourian
+  - Federico M. Sukno
+  year: 2025
+  venue: IEEE International Joint Conference on Biometrics (IJCB)
+  doi: 10.1109/ijcb65343.2025.11411574
+  arxiv: '2507.18429'
+method: NLML-HPE
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/MahdiGhafoorian/NLML_HPE
+weights: https://github.com/MahdiGhafoorian/NLML_HPE
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: 'Trained on 70% of the generated dataset (synthetic, rendered from FaceScape 3D models). Input: facial landmarks extracted with MediaPipe Face Mesh. Tested on AFLW2000; number of test images not stated (the dataset is described as the first 2,000 AFLW images), same test setting as TokenHPE and 6DRepNet. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 3.08
+  source: Table 1
+  checked: false
+  notes: Yaw 3.06, pitch 4.23, roll 1.96.
+- dataset: BIWI
+  protocol_stated: 'Trained on 70% of the generated dataset (synthetic, rendered from FaceScape 3D models). Input: facial landmarks extracted with MediaPipe Face Mesh. Tested on BIWI (described as 15,678 images of 20 individuals), same test setting as TokenHPE and 6DRepNet. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 3.85
+  source: Table 1
+  checked: false
+  notes: Yaw 3.58, pitch 5.29, roll 2.67.
+notes: 'Read arXiv v1. Also printed and not recorded: the mean absolute error of vectors (MAEV) on AFLW2000 and BIWI (Table 1) and the errors on the authors'' own validation set (Table 2). For that validation set the text gives an MAE of 1.8 for NLML-HPE, while Table 2 gives 3.1. Section 5.3 says the compared methods were trained on 300W-LP, unlike NLML-HPE.'

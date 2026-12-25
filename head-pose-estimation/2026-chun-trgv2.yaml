@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: Bidirectional regression for monocular 6DoF head pose estimation and reference system alignment
+  authors:
+  - Sungho Chun
+  - Boeun Kim
+  - Hyung Jin Chang
+  - Ju Yong Chang
+  year: 2026
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2026.113585
+  arxiv: '2407.14136'
+method: TRGv2
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  protocol_stated: Trained on ARKitFace training set (717,840 frames of 400 subjects). BIWI used only as test data (cross-dataset), RGB image, protocol of [6, 35]; number of test images not stated. Backbone ResNet18. Column MAEr.
+  protocol_id: null
+  metric: mae
+  value: 2.87
+  source: Table 5
+  checked: false
+  notes: Yaw 3.12, pitch 3.60, roll 1.90. Same rotation values with and without reference system alignment (which changes only the translation).
+notes: 'Read arXiv v2. Not recorded: geodesic error, translation errors and ADD on BIWI; ARKitFace (Table 4, rotation MAE, and dense landmark errors in Table 3) and DD-Pose (Table 6). The ablation rows of Table 1 are not recorded. The paper says code will be publicly available and prints no link.'

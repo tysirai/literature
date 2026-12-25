@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Head Pose Estimation in Complex Environment Based on Four-Branch Feature Selective Extraction and Regional Information Exchange Fusion Network
+  authors:
+  - Bin-Yu Wang
+  - Kai Xie
+  - Sheng-Tao He
+  - Chang Wen
+  - Jian-Biao He
+  year: 2022
+  venue: IEEE Access
+  doi: 10.1109/access.2022.3165203
+  arxiv: null
+method: FSEN
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Protocol 1, tested on AFLW2000, number of test images not stated (the dataset is described with 2,000 images). RGB; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.67
+  source: Table 1
+  checked: false
+  notes: Yaw 3.24, pitch 4.37, roll 3.41.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Protocol 1, tested on BIWI without tracking, MTCNN face detection samples with rotation angles in [-99, +99]. RGB; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.36
+  source: Table 2
+  checked: false
+  notes: Yaw 3.34, pitch 3.45, roll 3.29.
+- dataset: BIWI
+  protocol_stated: Trained on BIWI (16 videos). Protocol 2, tested on the remaining 8 videos; MTCNN with experience tracking to detect faces. RGB; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.27
+  source: Table 3
+  checked: false
+  notes: Yaw 3.24, pitch 3.28, roll 3.31. Row in the RGB-based group.
+notes: Read the open-access copy of the publisher. The paper calls the whole model Ours; FSEN is its four-branch feature selective extraction network. Also reports a self-built real complex environment dataset (RCE, Table 4) and ablations (Tables 5 to 8), not recorded. Tables 1 to 4 are images in the PDF.

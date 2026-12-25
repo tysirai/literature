@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: On the power of data augmentation for head pose estimation
+  authors:
+  - Michael Welter
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.05357'
+method: OpNet
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/opentrack/neuralnet-tracker-traincode/tree/paper
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: OpNet BL
+  protocol_stated: Trained on the combination of custom large pose expansions of 300W-LP, WFLW and LaPa. AFLW2000-3D, the standard protocol in [43] apart from the input crop, with the removal of 30 samples with yaw, pitch or roll angles larger than 99 degrees. 129x129 monochrome face crop. Column MAE, averaged over five networks.
+  protocol_id: null
+  metric: mae
+  value: 3.19
+  source: Table 1
+  checked: false
+  notes: Yaw 2.80, pitch 4.22, roll 2.54.
+- dataset: BIWI
+  method: OpNet BL
+  protocol_stated: Trained on the combination of custom large pose expansions of 300W-LP, WFLW and LaPa. Biwi, experimental protocol from [51] apart from the crop, exactly the same frames and facial bounding boxes as in [6] (from the annotations file, shrunk by 80%), box expanded to a square and enlarged by 10%. 129x129 monochrome face crop. Column MAE, averaged over five networks. Without alignment.
+  protocol_id: null
+  metric: mae
+  value: 3.77
+  source: Table 2
+  checked: false
+  notes: Yaw 3.80, pitch 4.93, roll 2.57.
+- dataset: AFLW2000
+  method: OpNet BL + FS
+  protocol_stated: Trained on the combination of custom large pose expansions of 300W-LP, WFLW and LaPa, plus Face Synthetics. AFLW2000-3D, the standard protocol in [43] apart from the input crop, with the removal of 30 samples with yaw, pitch or roll angles larger than 99 degrees. 129x129 monochrome face crop. Column MAE, averaged over five networks.
+  protocol_id: null
+  metric: mae
+  value: 3.15
+  source: Table 1
+  checked: false
+  notes: Yaw 2.79, pitch 4.18, roll 2.49.
+- dataset: BIWI
+  method: OpNet BL + FS
+  protocol_stated: Trained on the combination of custom large pose expansions of 300W-LP, WFLW and LaPa, plus Face Synthetics. Biwi, experimental protocol from [51] apart from the crop, exactly the same frames and facial bounding boxes as in [6] (from the annotations file, shrunk by 80%), box expanded to a square and enlarged by 10%. 129x129 monochrome face crop. Column MAE, averaged over five networks. Without alignment.
+  protocol_id: null
+  metric: mae
+  value: 3.57
+  source: Table 2
+  checked: false
+  notes: Yaw 3.66, pitch 4.61, roll 2.44.
+notes: 'Read arXiv v3. BL and BL + FS differ in the training data. Not recorded: the geodesic errors of Tables 1 to 4, the ablations of backbone, losses, augmentation and training data (Tables 3 and 4), the noise study (Figure 3) and the 68-landmark NME on AFLW2000-3D (Table 5). The paper questions whether the aligned Biwi results are representative of the true performance. The "Aligned" BIWI values of Table 2 (2.83 and 2.65) compensate a bias per sequence; they are not recorded.'
