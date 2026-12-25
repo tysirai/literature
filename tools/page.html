@@ -15,6 +15,10 @@
   .crumbs { margin: 22px 0 0; }
   .crumbs:not([hidden]) + h1 { margin-top: 2px; }
   #topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
+  #stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; margin: 18px 0 6px; }
+  #stats div { display: flex; flex-direction: column-reverse; }
+  #stats dt { color: var(--muted); font-size: 13px; font-weight: 400; margin: 0; }
+  #stats dd { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
   a.card { display: block; color: inherit; text-decoration: none; }
   a.card:hover, a.card:focus-visible { border-color: var(--accent); }
   a.card .tag { margin: 0 4px 8px 0; }
@@ -64,6 +68,8 @@ so two values are comparable only when their stated protocols agree. A value mar
 <a href="https://huggingface.co/tysirai">TysirAI leaderboard</a> for the model of the paper.</p>
 
 <div data-on="home">
+<dl id="stats"></dl>
+<p id="checked" class="small"></p>
 <div id="topics"></div>
 <p><a href="tasks/">All tasks and modalities</a>: every task that a paper file can name, with its definition. To add a paper or to correct a value, see
 <a href="https://github.com/tysirai/literature/blob/main/CONTRIBUTING.md">the contribution guide</a>.</p>
@@ -445,6 +451,13 @@ function home() {
     location.replace(`${old}/#${wanted}`);
     return;
   }
+  const sum = (key) => index.topics.reduce((n, t) => n + t[key], 0);
+  const n = (x) => x.toLocaleString("en-US");
+  // a paper file that is in two task folders counts once per folder
+  const stats = [["Tasks", index.topics.length], ["Paper files", sum("papers")], ["Reported values", sum("values")],
+    ["Datasets", new Set(index.topics.flatMap((t) => t.dataset_names)).size]];
+  $("stats").replaceChildren(...stats.map(([name, value]) => { const d = el("div"); d.append(el("dt", name), el("dd", n(value))); return d; }));
+  $("checked").textContent = `${n(sum("values_checked"))} of ${n(sum("values"))} values checked by a person.`;
   $("topics").replaceChildren(...index.topics.map((t) => {
     const card = el("a", null, { className: "card", href: `${t.topic}/` });
     const tags = el("div");
