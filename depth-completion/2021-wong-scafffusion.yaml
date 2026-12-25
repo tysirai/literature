@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Topology From Synthetic Data for Unsupervised Depth Completion
+  authors:
+  - Alex Wong
+  - Safa Cicek
+  - Stefano Soatto
+  year: 2021
+  venue: IEEE Robotics and Automation Letters
+  doi: 10.1109/LRA.2021.3058072
+  arxiv: '2106.02994'
+method: ScaffFusion
+taxonomy:
+  task: depth-completion
+code: https://github.com/alexklwong/learning-topology-synthetic-data
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Unsupervised training on KITTI, with the ScaffNet topology estimator pretrained on synthetic Virtual KITTI depth and then frozen. Model named FusionNet in the table.
+  protocol_id: null
+  metric: rmse
+  value: 1121.93
+  source: Table III
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Unsupervised training on KITTI, with the ScaffNet topology estimator pretrained on synthetic Virtual KITTI depth and then frozen. Model named FusionNet in the table.
+  protocol_id: null
+  metric: mae
+  value: 280.76
+  source: Table III
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Validation set. Depth and image. Unit mm. Unsupervised training on KITTI, with the ScaffNet topology estimator pretrained on synthetic Virtual KITTI depth and then frozen. Model named FusionNet in the table.
+  protocol_id: null
+  metric: rmse
+  value: 1182.81
+  source: Table II
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Validation set. Depth and image. Unit mm. Unsupervised training on KITTI, with the ScaffNet topology estimator pretrained on synthetic Virtual KITTI depth and then frozen. Model named FusionNet in the table.
+  protocol_id: null
+  metric: mae
+  value: 286.35
+  source: Table II
+  checked: false
+notes: 'Read arXiv v3. The name ScaffFusion is the one the supplementary material gives for the method (ScaffNet followed by FusionNet). Also reported and not recorded: iMAE and iRMSE, the sparse-depth-only ScaffNet, ablation tables, VOID, monocular depth comparisons on the KITTI validation set, and Table XII on an NYUv2 test set (a generalization study with no number of sparse samples, no stated unit and no other methods). The parameter count of FusionNet differs between places in the paper.'

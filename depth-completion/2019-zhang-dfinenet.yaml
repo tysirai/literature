@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DFineNet: Ego-Motion Estimation and Depth Refinement from Sparse, Noisy Depth Input with RGB Guidance'
+  authors:
+  - Yilun Zhang
+  - Ty Nguyen
+  - Ian D. Miller
+  - Shreyas S. Shivakumar
+  - Steven Chen
+  - Camillo J. Taylor
+  - Vijay Kumar
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1903.06397'
+  coverage: partial
+method: DFineNet
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised loss with semi-dense ground truth plus unsupervised photometric loss on consecutive frames, joint pose network. Row Ours(RGBD).
+  protocol_id: null
+  metric: rmse
+  value: 943.89
+  source: Table I
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised loss with semi-dense ground truth plus unsupervised photometric loss on consecutive frames, joint pose network. Row Ours(RGBD).
+  protocol_id: null
+  metric: mae
+  value: 304.17
+  source: Table I
+  checked: false
+notes: 'Read arXiv v4. Table I also has a row Ours (d) (RMSE 1184.35, MAE 403.18); the paper does not define (d), so its input is not identified and it is not recorded. Also reported and not recorded: iRMSE and iMAE, depth completion and refinement on TUM RGB-D SLAM, pose estimation on KITTI odometry and TUM. Only the depth completion part of the joint depth and ego-motion model is recorded.'

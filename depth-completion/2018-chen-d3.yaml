@@ -1,0 +1,117 @@
+schema: literature/1
+paper:
+  type: method
+  title: Estimating Depth from RGB and Sparse Sensing
+  authors:
+  - Zhao Chen
+  - Vijay Badrinarayanan
+  - Gilad Drozdov
+  - Andrew Rabinovich
+  year: 2018
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-01225-0_11
+  arxiv: '1804.02771'
+method: D3 (Deep Depth Densification)
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: D3
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. 0.011 percent of the points sampled on a regular grid, downsampling factor 96x96, supervised, trained on NYUv2.
+  protocol_id: null
+  metric: rmse
+  value: 0.318
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3
+  protocol_stated: Test set. Samples not stated. Depth and image. Percent. 0.011 percent of the points sampled on a regular grid, downsampling factor 96x96, supervised, trained on NYUv2.
+  protocol_id: null
+  metric: abs_rel
+  value: 7.2
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. 0.043 percent of the points sampled on a regular grid, downsampling factor 48x48, supervised, trained on NYUv2.
+  protocol_id: null
+  metric: rmse
+  value: 0.193
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3
+  protocol_stated: Test set. Samples not stated. Depth and image. Percent. 0.043 percent of the points sampled on a regular grid, downsampling factor 48x48, supervised, trained on NYUv2.
+  protocol_id: null
+  metric: abs_rel
+  value: 3.21
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. 0.174 percent of the points sampled on a regular grid, downsampling factor 24x24, supervised, trained on NYUv2.
+  protocol_id: null
+  metric: rmse
+  value: 0.118
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3
+  protocol_stated: Test set. Samples not stated. Depth and image. Percent. 0.174 percent of the points sampled on a regular grid, downsampling factor 24x24, supervised, trained on NYUv2.
+  protocol_id: null
+  metric: abs_rel
+  value: 1.49
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. 0.391 percent of the points sampled on a regular grid, downsampling factor 16x16, supervised, trained on NYUv2.
+  protocol_id: null
+  metric: rmse
+  value: 0.087
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3
+  protocol_stated: Test set. Samples not stated. Depth and image. Percent. 0.391 percent of the points sampled on a regular grid, downsampling factor 16x16, supervised, trained on NYUv2.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.99
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3 Mixed
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. 0.043 percent of the points sampled on a regular grid, downsampling factor 48x48, supervised, trained jointly on NYUv2 and KITTI.
+  protocol_id: null
+  metric: rmse
+  value: 0.217
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3 Mixed
+  protocol_stated: Test set. Samples not stated. Depth and image. Percent. 0.043 percent of the points sampled on a regular grid, downsampling factor 48x48, supervised, trained jointly on NYUv2 and KITTI.
+  protocol_id: null
+  metric: abs_rel
+  value: 3.77
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3 Mixed
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. 0.174 percent of the points sampled on a regular grid, downsampling factor 24x24, supervised, trained jointly on NYUv2 and KITTI.
+  protocol_id: null
+  metric: rmse
+  value: 0.131
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: D3 Mixed
+  protocol_stated: Test set. Samples not stated. Depth and image. Percent. 0.174 percent of the points sampled on a regular grid, downsampling factor 24x24, supervised, trained jointly on NYUv2 and KITTI.
+  protocol_id: null
+  metric: abs_rel
+  value: 1.76
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The paper gives the sparsity as a percentage of points and a grid downsampling factor, not as a number of samples. MRE is recorded as abs_rel. The KITTI results (Table 3) use depth sub-sampled on a grid and the full validation set, so they are not recorded. Also reported: delta accuracies, timing, a test on a larger NYUv2 set, ORB sampling patterns, averaged sampling, errors in the sparse input and ablations.'

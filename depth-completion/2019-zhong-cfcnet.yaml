@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep RGB-D Canonical Correlation Analysis For Sparse Depth Completion
+  authors:
+  - Yiqi Zhong
+  - Cho-Ying Wu
+  - Suya You
+  - Ulrich Neumann
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1906.08967'
+method: CFCNet
+taxonomy:
+  task: depth-completion
+code: https://github.com/choyingw/CFCNet
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, stereo sparsifier (samples only on edges and textured objects), VGG16-like encoders.
+  protocol_id: null
+  metric: rmse
+  value: 0.476
+  source: Table 5
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 200 samples. Depth and image. Unit m. Supervised, stereo sparsifier (samples only on edges and textured objects), VGG16-like encoders.
+  protocol_id: null
+  metric: rmse
+  value: 0.531
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v3. The NYUv2 input points come from a stereo sparsifier, not from uniform random sampling. Also reported and not recorded: MAE and threshold accuracies, 100 samples on NYUv2 (Table 5), other sample numbers and input types on NYUv2 (Tables 1 and 2), KITTI odometry with 500 points (Table 3), training on Cityscapes or KITTI with a 50 m cap (Table 4), SLAM RGBD datasets (Table 6).'

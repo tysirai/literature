@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Context-Aware Multi-Modal Network for Depth Completion
+  authors:
+  - Shanshan Zhao
+  - Mingming Gong
+  - Huan Fu
+  - Dacheng Tao
+  year: 2021
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/TIP.2021.3079821
+  arxiv: '2008.10833'
+method: ACMNet
+taxonomy:
+  task: depth-completion
+code: https://github.com/sshan-zhao/ACMNet
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained from scratch without additional data.
+  protocol_id: null
+  metric: rmse
+  value: 744.91
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained from scratch without additional data.
+  protocol_id: null
+  metric: mae
+  value: 206.09
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, trained on about 48k images of the training set.
+  protocol_id: null
+  metric: rmse
+  value: 0.105
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, trained on about 48k images of the training set.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.015
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The text gives REL in meter, although it is a relative error. Tables 3 to 6 report ablations on the KITTI validation set, which are not recorded. Also reports iRMSE, iMAE, threshold accuracies and KITTI with sub-sampled LiDAR input (plots).

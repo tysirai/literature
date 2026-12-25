@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dense Depth Posterior (DDP) From Single Image and Sparse Range
+  authors:
+  - Yanchao Yang
+  - Alex Wong
+  - Stefano Soatto
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2019.00347
+  arxiv: '1901.10034'
+method: DDP
+taxonomy:
+  task: depth-completion
+code: https://github.com/YanchaoYang/Dense-Depth-Posterior
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: DDP (supervised)
+  protocol_stated: Test set. Depth and image. Unit not stated. Supervised, two-branch encoder-decoder with ResNet blocks.
+  protocol_id: null
+  metric: rmse
+  value: 836.0
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: DDP (supervised)
+  protocol_stated: Test set. Depth and image. Unit not stated. Supervised, two-branch encoder-decoder with ResNet blocks.
+  protocol_id: null
+  metric: mae
+  value: 205.4
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: DDP (unsupervised)
+  protocol_stated: Test set. Depth and image. Unit not stated. Unsupervised, Conditional Prior Network trained on Virtual KITTI, stereo pairs used in training, loss Ls(psi_c, psi_s).
+  protocol_id: null
+  metric: rmse
+  value: 1263.19
+  source: Table 2
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: DDP (unsupervised)
+  protocol_stated: Test set. Depth and image. Unit not stated. Unsupervised, Conditional Prior Network trained on Virtual KITTI, stereo pairs used in training, loss Ls(psi_c, psi_s).
+  protocol_id: null
+  metric: mae
+  value: 343.46
+  source: Table 2
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: DDP (unsupervised)
+  protocol_stated: Validation set. Depth and image. Unit not stated. Unsupervised, Conditional Prior Network trained on Virtual KITTI, stereo pairs used in training, loss Ls(psi_c, psi_s).
+  protocol_id: null
+  metric: rmse
+  value: 1310.03
+  source: Table 2
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: DDP (unsupervised)
+  protocol_stated: Validation set. Depth and image. Unit not stated. Unsupervised, Conditional Prior Network trained on Virtual KITTI, stereo pairs used in training, loss Ls(psi_c, psi_s).
+  protocol_id: null
+  metric: mae
+  value: 347.17
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: iRMSE, iMAE, an NYUv2 study with varying input density on a separately selected set of 500 samples (supplementary Table 3), supervision ablations (Table 2 and supplementary Table 4), norm selection curves (Figure 3).'

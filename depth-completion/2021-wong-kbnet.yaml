@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unsupervised Depth Completion with Calibrated Backprojection Layers
+  authors:
+  - Alex Wong
+  - Stefano Soatto
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV48922.2021.01251
+  arxiv: '2108.10531'
+method: KBNet
+taxonomy:
+  task: depth-completion
+code: https://github.com/alexklwong/calibrated-backprojection-network
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit not stated. Unsupervised (photometric reprojection), camera intrinsics as additional input.
+  protocol_id: null
+  metric: rmse
+  value: 1069.47
+  source: Table 2
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit not stated. Unsupervised (photometric reprojection), camera intrinsics as additional input.
+  protocol_id: null
+  metric: mae
+  value: 256.76
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 1500 samples. Depth and image. Unit not stated. Unsupervised, trained on 46K frames of the training split, about 1500 sparse points sampled with a Harris corner detector, camera intrinsics as additional input.
+  protocol_id: null
+  metric: rmse
+  value: 197.77
+  source: Table 5
+  checked: false
+notes: Read arXiv v2. Table 3 gives an ablation on the KITTI validation set, including the full model, which is not recorded. Also reports iMAE, iRMSE, MAE on NYUv2, VOID, and a model trained on VOID and tested on NYUv2. Tables 9 and 10 of the supplementary material repeat the KITTI test values.

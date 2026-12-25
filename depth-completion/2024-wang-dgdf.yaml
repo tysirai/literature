@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Decomposed Guided Dynamic Filters for Efficient RGB-Guided Depth Completion
+  authors:
+  - Yufei Wang
+  - Yuxin Mao
+  - Qi Liu
+  - Yuchao Dai
+  year: 2024
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/TCSVT.2023.3292398
+  arxiv: '2309.02043'
+method: DGDF
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: DGDF-A
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, GuideNet backbone, stochastic depth.
+  protocol_id: null
+  metric: rmse
+  value: 708.3
+  source: Table IV
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: DGDF-A
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, GuideNet backbone, stochastic depth.
+  protocol_id: null
+  metric: mae
+  value: 205.01
+  source: Table IV
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DGDF-A
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, GuideNet backbone, stochastic depth.
+  protocol_id: null
+  metric: rmse
+  value: 0.099
+  source: Table V
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DGDF-A
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, GuideNet backbone, stochastic depth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.014
+  source: Table V
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: DGDF-B
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, GuideNet backbone, stochastic depth.
+  protocol_id: null
+  metric: rmse
+  value: 707.93
+  source: Table IV
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: DGDF-B
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, GuideNet backbone, stochastic depth.
+  protocol_id: null
+  metric: mae
+  value: 205.11
+  source: Table IV
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DGDF-B
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, GuideNet backbone, stochastic depth.
+  protocol_id: null
+  metric: rmse
+  value: 0.098
+  source: Table V
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DGDF-B
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, GuideNet backbone, stochastic depth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.014
+  source: Table V
+  checked: false
+notes: 'Read arXiv v1. The two variants DGDF-A and DGDF-B are the two decomposition schemes of the guided dynamic filters. Not recorded: iRMSE, iMAE, the threshold accuracies, the ablations on the KITTI validation set (Tables II and III), the curves over input density and the RGB-D salient object detection results.'

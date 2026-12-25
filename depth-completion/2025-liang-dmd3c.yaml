@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Distilling Monocular Foundation Model for Fine-grained Depth Completion
+  authors:
+  - Yingping Liang
+  - Yutao Hu
+  - Wenqi Shao
+  - Ying Fu
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52734.2025.02073
+  arxiv: '2503.16970'
+method: DMD3C
+taxonomy:
+  task: depth-completion
+code: https://github.com/Sharpiless/DMD3C
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: 'Test set. Depth and image. Unit mm. Two-stage distillation from monocular foundation models: pretraining on about 360,000 unlabeled images, then supervised fine-tuning, BP-Net architecture.'
+  protocol_id: null
+  metric: rmse
+  value: 678.12
+  source: Table 2
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: 'Test set. Depth and image. Unit not stated. Two-stage distillation from monocular foundation models: pretraining on about 360,000 unlabeled images, then supervised fine-tuning, BP-Net architecture.'
+  protocol_id: null
+  metric: mae
+  value: 194.46
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: 'Test set. Samples not stated. Depth and image. Unit not stated. Two-stage distillation from monocular foundation models: pretraining on about 360,000 unlabeled images, then supervised fine-tuning, BP-Net architecture.'
+  protocol_id: null
+  metric: rmse
+  value: 0.085
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: 'Test set. Samples not stated. Depth and image. Ratio. Two-stage distillation from monocular foundation models: pretraining on about 360,000 unlabeled images, then supervised fine-tuning, BP-Net architecture.'
+  protocol_id: null
+  metric: abs_rel
+  value: 0.011
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: iRMSE, iMAE, threshold accuracy, ablations on KITTI with other networks (Tables 3 and 4, split not named) and zero-shot tests on ScanNet, DDAD and VOID1500. The number of sparse samples on NYU Depth v2 is not stated.'

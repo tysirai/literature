@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PENet: Towards Precise and Efficient Image Guided Depth Completion'
+  authors:
+  - Mu Hu
+  - Shuling Wang
+  - Bin Li
+  - Shiyu Ning
+  - Li Fan
+  - Xiaojin Gong
+  year: 2021
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA48506.2021.9561035
+  arxiv: '2103.00783'
+method: PENet
+taxonomy:
+  task: depth-completion
+code: https://github.com/JUGGHM/PENet_ICRA2021
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: PENet
+  protocol_stated: Test set. Depth and image. Unit mm. Full model with DA-CSPN++ refinement, trained from scratch.
+  protocol_id: null
+  metric: rmse
+  value: 730.08
+  source: Table III
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: PENet
+  protocol_stated: Test set. Depth and image. Unit mm. Full model with DA-CSPN++ refinement, trained from scratch.
+  protocol_id: null
+  metric: mae
+  value: 210.55
+  source: Table III
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: ENet
+  protocol_stated: Test set. Depth and image. Unit mm. Backbone without depth refinement, trained from scratch.
+  protocol_id: null
+  metric: rmse
+  value: 741.3
+  source: Table III
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: ENet
+  protocol_stated: Test set. Depth and image. Unit mm. Backbone without depth refinement, trained from scratch.
+  protocol_id: null
+  metric: mae
+  value: 216.26
+  source: Table III
+  checked: false
+notes: Read arXiv v3. ENet is the geometric encoded backbone of PENet without the depth refinement module. Table I reports ablation variants on the validation set, including the full model (B4+GCL+C2), which are not recorded here. Also reports iRMSE, iMAE and runtime.

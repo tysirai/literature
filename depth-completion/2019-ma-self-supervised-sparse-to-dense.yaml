@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Self-Supervised Sparse-to-Dense: Self-Supervised Depth Completion from LiDAR and Monocular Camera'
+  authors:
+  - Fangchang Ma
+  - Guilherme Venturelli Cavalheiro
+  - Sertac Karaman
+  year: 2019
+  venue: International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA.2019.8793637
+  arxiv: '1807.00275'
+method: Self-Supervised Sparse-to-Dense
+taxonomy:
+  task: depth-completion
+code: https://github.com/fangchangma/self-supervised-depth-completion
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: Ours-d
+  protocol_stated: Test set. Depth only. Unit mm. Supervised with semi-dense annotations, ResNet-34 based network, column input d, row Ours-d.
+  protocol_id: null
+  metric: rmse
+  value: 954.36
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: Ours-d
+  protocol_stated: Test set. Depth only. Unit mm. Supervised with semi-dense annotations, ResNet-34 based network, column input d, row Ours-d.
+  protocol_id: null
+  metric: mae
+  value: 288.64
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: Ours-RGBd
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised with semi-dense annotations, ResNet-34 based network, column input RGBd, row Ours-RGBd.
+  protocol_id: null
+  metric: rmse
+  value: 814.73
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: Ours-RGBd
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised with semi-dense annotations, ResNet-34 based network, column input RGBd, row Ours-RGBd.
+  protocol_id: null
+  metric: mae
+  value: 249.95
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: Self-Supervised
+  protocol_stated: Validation set. Depth and image. Unit mm. Self-supervised from sequences of colour and sparse depth images, no dense labels, row Self-Supervised.
+  protocol_id: null
+  metric: rmse
+  value: 1384.85
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: Self-Supervised
+  protocol_stated: Validation set. Depth and image. Unit mm. Self-supervised from sequences of colour and sparse depth images, no dense labels, row Self-Supervised.
+  protocol_id: null
+  metric: mae
+  value: 358.92
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Table 3 (validation set) also gives Photometric Loss Only (RMSE 1901.16, MAE 658.13) and Supervised Learning (RMSE 878.56, MAE 260.90), not recorded as they are the comparison of training methods. Also reported: iRMSE and iMAE, an ablation of the network (Table 2) and a study with fewer scan lines and sub-sampled input.'

@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FCFR-Net: Feature Fusion based Coarse-to-Fine Residual Learning for Depth Completion'
+  authors:
+  - Lina Liu
+  - Xibin Song
+  - Xiaoyang Lyu
+  - Junwei Diao
+  - Mengmeng Wang
+  - Yong Liu
+  - Liangjun Zhang
+  year: 2021
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v35i3.16311
+  arxiv: '2012.08270'
+method: FCFR-Net
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, coarse network pre-trained on KITTI.
+  protocol_id: null
+  metric: rmse
+  value: 735.81
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, coarse network pre-trained on KITTI.
+  protocol_id: null
+  metric: mae
+  value: 217.15
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, trained on 45K images of the training split.
+  protocol_id: null
+  metric: rmse
+  value: 0.106
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, trained on 45K images of the training split.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.015
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Table 2 gives the unit m for REL, although it is a relative error. Table 3 reports an ablation on the KITTI selected validation set, which is not recorded. Also reports iRMSE, iMAE and threshold accuracies.

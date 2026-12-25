@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: Depth Completion with Twin Surface Extrapolation at Occlusion Boundaries
+  authors:
+  - Saif Imran
+  - Xiaoming Liu
+  - Daniel Morris
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR46437.2021.00261
+  arxiv: '2104.02253'
+method: TWISE
+taxonomy:
+  task: depth-completion
+code: https://github.com/imransai/TWISE
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, no synthetic pre-training.
+  protocol_id: null
+  metric: rmse
+  value: 840.2
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, no synthetic pre-training.
+  protocol_id: null
+  metric: mae
+  value: 195.58
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Validation set. Depth and image. Unit mm. Supervised, no synthetic pre-training.
+  protocol_id: null
+  metric: rmse
+  value: 879.4
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Validation set. Depth and image. Unit mm. Supervised, no synthetic pre-training.
+  protocol_id: null
+  metric: mae
+  value: 193.4
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. Supervised, trained on 50K images of the training split.
+  protocol_id: null
+  metric: rmse
+  value: 0.097
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Samples not stated. Depth and image. Ratio. Supervised, trained on 50K images of the training split.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.013
+  source: Table 2
+  checked: false
+notes: Read arXiv v3. The number of sparse depth samples on NYUv2 is not stated. Also reports iMAE, iRMSE, tMAE, tRMSE, threshold accuracies, runtime, row-subsampled LiDAR and Virtual KITTI. Tables 3 to 5 are ablations.

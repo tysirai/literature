@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: RGB-Depth Fusion GAN for Indoor Depth Completion
+  authors:
+  - Haowen Wang
+  - Mingyuan Wang
+  - Zhengping Che
+  - Zhiyuan Xu
+  - Xiuquan Qiao
+  - Mengshi Qi
+  - Feifei Feng
+  - Jian Tang
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.00611
+  arxiv: '2203.10856'
+method: RDF-GAN
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: 'Test set. 500 samples. Depth and image. Unit not stated. Setting T* to T: samples drawn from the reconstructed depth map. Supervised, ResNet-18 encoder of the constraint network pretrained on ImageNet, trained on about 50K unlabeled images.'
+  protocol_id: null
+  metric: rmse
+  value: 0.103
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: 'Test set. 500 samples. Depth and image. Ratio. Setting T* to T: samples drawn from the reconstructed depth map. Supervised, ResNet-18 encoder of the constraint network pretrained on ImageNet, trained on about 50K unlabeled images.'
+  protocol_id: null
+  metric: abs_rel
+  value: 0.016
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: the setting R to T (raw sensor depth as input, RMSE 0.139, Rel 0.013), the setting R* to T (500 samples drawn from the raw sensor depth, RMSE 0.309, Rel 0.053), threshold accuracies, ablation studies, SUN RGB-D depth completion and 3D object detection.'

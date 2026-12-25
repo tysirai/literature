@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SelfDeco: Self-Supervised Monocular Depth Completion in Challenging Indoor Environments'
+  authors:
+  - Jaehoon Choi
+  - Dongki Jung
+  - Yonghan Lee
+  - Deokhwa Kim
+  - Dinesh Manocha
+  - Donghwan Lee
+  year: 2021
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA48506.2021.9560831
+  arxiv: '2011.04977'
+method: SelfDeco
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Validation set. Depth and image. Unit mm. Self-supervised training on monocular video, ResNet34 RGB encoder pretrained on ImageNet.
+  protocol_id: null
+  metric: rmse
+  value: 1212.89
+  source: Table III
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Validation set. Depth and image. Unit mm. Self-supervised training on monocular video, ResNet34 RGB encoder pretrained on ImageNet.
+  protocol_id: null
+  metric: mae
+  value: 346.12
+  source: Table III
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit not stated. Self-supervised training on monocular video, ResNet34 RGB encoder pretrained on ImageNet.
+  protocol_id: null
+  metric: rmse
+  value: 0.178
+  source: Table II
+  checked: false
+  notes: The table gives no unit. The text on the indoor metrics says that RMSE is represented in mm, which does not match the size of the values.
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Self-supervised training on monocular video, ResNet34 RGB encoder pretrained on ImageNet.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.033
+  source: Table II
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 200 samples. Depth and image. Unit not stated. Self-supervised training on monocular video, ResNet34 RGB encoder pretrained on ImageNet.
+  protocol_id: null
+  metric: rmse
+  value: 0.24
+  source: Table II
+  checked: false
+  notes: The table gives no unit. The text on the indoor metrics says that RMSE is represented in mm, which does not match the size of the values.
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 200 samples. Depth and image. Ratio. Self-supervised training on monocular video, ResNet34 RGB encoder pretrained on ImageNet.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.048
+  source: Table II
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: iRMSE, iMAE, threshold accuracies and the NAVERLABS indoor dataset. The paper says that the encoder was pretrained on ImageNet and also that the network was trained from scratch.'

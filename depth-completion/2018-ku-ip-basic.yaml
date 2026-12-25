@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'In Defense of Classical Image Processing: Fast Depth Completion on the CPU'
+  authors:
+  - Jason Ku
+  - Ali Harakeh
+  - Steven L. Waslander
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1802.00036'
+method: IP-Basic
+taxonomy:
+  task: depth-completion
+code: https://github.com/kujason/ip_basic
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth only. Unit mm. Non-learning image processing on the CPU, no training data, row Ours (IP-Basic).
+  protocol_id: null
+  metric: rmse
+  value: 1288.46
+  source: Table I
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth only. Unit mm. Non-learning image processing on the CPU, no training data, row Ours (IP-Basic).
+  protocol_id: null
+  metric: mae
+  value: 302.6
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Tables II and III give validation set values for design choices (kernel size, kernel shape, blur), not recorded; the final design there (median and Gaussian blur) has RMSE 1350.93 mm and MAE 305.35 mm. Also reported: iRMSE, iMAE and runtime.'
