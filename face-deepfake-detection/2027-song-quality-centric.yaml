@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Not all fakes are equal: A quality-centric framework for deepfake detection'
+  authors:
+  - Wentang Song
+  - Zhiyuan Yan
+  - Yuzhen Lin
+  - Changsheng Chen
+  - Bin Li
+  year: 2027
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2026.115392
+  arxiv: '2411.05335'
+method: quality-centric framework
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset test, frame-level AUC, Swin-Transformer-V2 Base backbone with ImageNet1k weights, column CDF of the Frame-Level AUC part.
+  protocol_id: null
+  metric: auroc
+  value: 89.18
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset test, frame-level AUC, Swin-Transformer-V2 Base backbone with ImageNet1k weights, column DFDC-p of the Frame-Level AUC part.
+  protocol_id: null
+  metric: auroc
+  value: 90.94
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset test, frame-level AUC, Swin-Transformer-V2 Base backbone with ImageNet1k weights, column DFDC (the DFDC Public Test Set) of the Frame-Level AUC part.
+  protocol_id: null
+  metric: auroc
+  value: 77.65
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset test, video-level AUC (predictions averaged over the frames of a video), Swin-Transformer-V2 Base backbone with ImageNet1k weights, column CDF of the Video-Level AUC part.
+  protocol_id: null
+  metric: auroc
+  value: 94.75
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset test, video-level AUC (predictions averaged over the frames of a video), Swin-Transformer-V2 Base backbone with ImageNet1k weights, column DFDC-p of the Video-Level AUC part.
+  protocol_id: null
+  metric: auroc
+  value: 93.41
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset test, video-level AUC (predictions averaged over the frames of a video), Swin-Transformer-V2 Base backbone with ImageNet1k weights, column DFDC (the DFDC Public Test Set) of the Video-Level AUC part.
+  protocol_id: null
+  metric: auroc
+  value: 82.04
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: WildDeepfake (Table 1), cross-manipulation tests within FaceForensics++ and tests on six DF40 methods (Figure 4, curves only), and ablations (Table 2, Figure 5). No in-dataset value on all FaceForensics++ manipulation methods is printed.'

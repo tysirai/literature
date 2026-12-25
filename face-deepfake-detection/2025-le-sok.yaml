@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'SoK: Systematization and Benchmarking of Deepfake Detectors in a Unified Framework'
+  authors:
+  - Binh M. Le
+  - Jiwon Kim
+  - Simon S. Woo
+  - Kristen Moore
+  - Alsharif Abuadbba
+  - Shahroz Tariq
+  year: 2025
+  venue: IEEE 10th European Symposium on Security and Privacy (EuroS&P)
+  doi: 10.1109/eurosp63326.2025.00055
+  arxiv: '2401.04364'
+method: null
+taxonomy:
+  task: face-deepfake-detection
+code: https://anonymous.4open.science/r/deepfakeframework
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: SBIs
+  protocol_stated: Trained on FaceForensics++. Gray-box evaluation of the released pretrained detector on CelebDF (590 original videos, 5,639 DeepFake videos); video level (for frame-based methods frame predictions are aggregated to a video score); compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 93.2
+  source: Section 5.1.1
+  checked: false
+- dataset: DFDC
+  method: SBIs
+  protocol_stated: Trained on FaceForensics++. Gray-box evaluation of the released pretrained detector on DFDC (more than 100,000 faceswap videos); video level (for frame-based methods frame predictions are aggregated to a video score); compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 86.2
+  source: Section 5.1.1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CADDM
+  protocol_stated: Trained on FaceForensics++. Gray-box evaluation of the released pretrained detector on CelebDF (590 original videos, 5,639 DeepFake videos); video level (for frame-based methods frame predictions are aggregated to a video score); compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 91.0
+  source: Section 5.1.1
+  checked: false
+- dataset: DFDC
+  method: CADDM
+  protocol_stated: Trained on FaceForensics++. Gray-box evaluation of the released pretrained detector on DFDC (more than 100,000 faceswap videos); video level (for frame-based methods frame predictions are aggregated to a video score); compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 76.8
+  source: Section 5.1.1
+  checked: false
+notes: Read arXiv v4. The paper runs 16 pretrained detectors. Recorded are the four values that the text prints (SBIs and CADDM, Section 5.1.1). The AUC of the other detectors on CelebDF and DFDC is given only as bar labels of Figure 3 and is not recorded, nor are the averages over detectors. Table 7 reports results on the white-box set of the paper and on an in-the-wild set; the FF++ score column of Table 2 cites the values of other papers. The text states that the detectors were mainly trained on FF++, except CLRNet and CCViT (DFDC). The code link is the hyperlink of the sentence "Our evaluation code is provided here".

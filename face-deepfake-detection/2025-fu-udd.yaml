@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploring Unbiased Deepfake Detection via Token-Level Shuffling and Mixing
+  authors:
+  - Xinghe Fu
+  - Zhiyuan Yan
+  - Taiping Yao
+  - Shen Chen
+  - Xi Li
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i3.32312
+  arxiv: '2501.04376'
+method: UDD
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, frame-level AUC, column CDF, ViT-B with CLIP pretraining, 8 frames per training video. Celeb-DF version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 86.9
+  source: Table 1
+  checked: false
+  notes: Table 10 prints 86.74 for the same frame-level Celeb-DF setting (mixing ratio 0.3).
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, frame-level AUC, column DFDCP, ViT-B with CLIP pretraining, 8 frames per training video.
+  protocol_id: null
+  metric: auroc
+  value: 85.6
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, frame-level AUC, column DFDC, ViT-B with CLIP pretraining, 8 frames per training video.
+  protocol_id: null
+  metric: auroc
+  value: 75.8
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, video-level AUC, column CDF, ViT-B with CLIP pretraining, 8 frames per training video. Celeb-DF version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 93.1
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, video-level AUC, column DFDCP, ViT-B with CLIP pretraining, 8 frames per training video.
+  protocol_id: null
+  metric: auroc
+  value: 88.1
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, video-level AUC, column DFDC, ViT-B with CLIP pretraining, 8 frames per training video.
+  protocol_id: null
+  metric: auroc
+  value: 81.2
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, frame-level AUC, column 0.3 of the mixing ratio table, on CDF, ViT-B with CLIP pretraining, 8 frames per training video. Celeb-DF version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 86.74
+  source: Table 10
+  checked: false
+  notes: Table 1 prints 86.9 for the same setting; Table 10 is the mixing ratio ablation and 0.3 is the ratio of the final model.
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++ (c23). Test on FF++ (c23), frame-level AUC, column s = 0 (no cutout), row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 98.66
+  source: Table 11
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: DeepFakeDetection (Table 1), WildDeepfake, FaceShifter and FFIW (Table 12), ablations with other backbones, branches, mixing stages and mixing ratios (Tables 2 to 4, 9 and 10; Tables 2 and 9 repeat the video-level values of Table 1 with two decimals), cutout testing with a non-zero size (Table 11) and robustness curves under perturbations (Figure 4).'

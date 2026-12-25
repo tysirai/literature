@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploiting Style Latent Flows for Generalizing Deepfake Video Detection
+  authors:
+  - Jongwook Choi
+  - Taehoon Kim
+  - Yonghyun Jeong
+  - Seungryul Baek
+  - Jongwon Choi
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00114
+  arxiv: '2403.06592'
+method: StyleGRU with style attention module
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, 518 test videos of CelebDF-v2, column CDF, row Ours; level not stated in Table 1 (Tables 3 and 4 give the same 89.0 as video-level AUC). 3D ResNet-50 content features with StyleGRU, style attention module and temporal transformer encoder. FTCN pretrain weights used for the cross-dataset experiments.
+  protocol_id: null
+  metric: auroc
+  value: 89.0
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c23). Table 9, experiment on low-quality images, test compression raw, column raw, row Ours; level not stated in the table. 3D ResNet-50 content features with StyleGRU, style attention module and temporal transformer encoder.
+  protocol_id: null
+  metric: auroc
+  value: 99.6
+  source: Table 9
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c23). Table 9, experiment on low-quality images, test compression c23, column c23, row Ours; level not stated in the table. 3D ResNet-50 content features with StyleGRU, style attention module and temporal transformer encoder.
+  protocol_id: null
+  metric: auroc
+  value: 99.1
+  source: Table 9
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c23). Table 9, experiment on low-quality images, test compression c40, column c40, row Ours; level not stated in the table. 3D ResNet-50 content features with StyleGRU, style attention module and temporal transformer encoder.
+  protocol_id: null
+  metric: auroc
+  value: 71.8
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: DFD, FaceShifter, DeeperForensics-1.0 and KoDF (Tables 1 and 10), cross-manipulation on FF++ (Table 2), robustness to perturbations including a clean column of 99.6 whose test set and compression are not stated (Table 8), ablations (Tables 3 to 7). Table 4 gives a video-level AUC of 99.1 on FF++ for the full model.'

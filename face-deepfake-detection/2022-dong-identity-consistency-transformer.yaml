@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Protecting Celebrities from DeepFake with Identity Consistency Transformer
+  authors:
+  - Xiaoyi Dong
+  - Jianmin Bao
+  - Dongdong Chen
+  - Ting Zhang
+  - Weiming Zhang
+  - Nenghai Yu
+  - Dong Chen
+  - Fang Wen
+  - Baining Guo
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.00925
+  arxiv: '2203.01318'
+method: Identity Consistency Transformer (ICT)
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/LightDXY/ICT_DeepFake
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: ICT
+  protocol_stated: Trained on MS-Celeb-1M, with face swaps made by mask blending from real faces (no videos of face manipulation methods). Frame level; compression not stated; vision Transformer trained from scratch at 112x112; row 'ICT (Ours)', column 'FF++'.
+  protocol_id: null
+  metric: auroc
+  value: 90.22
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: ICT
+  protocol_stated: Trained on MS-Celeb-1M, with face swaps made by mask blending from real faces (no videos of face manipulation methods). Frame level; vision Transformer trained from scratch at 112x112; row 'ICT (Ours)', column 'CD2'.
+  protocol_id: null
+  metric: auroc
+  value: 85.71
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: ICT-Ref
+  protocol_stated: Trained on MS-Celeb-1M, with face swaps made by mask blending from real faces (no videos of face manipulation methods). Frame level; compression not stated; reference set of 10 images per identity from the real videos of the test datasets; vision Transformer trained from scratch at 112x112; row 'ICT-Ref (Ours)', column 'FF++'.
+  protocol_id: null
+  metric: auroc
+  value: 98.56
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: ICT-Ref
+  protocol_stated: Trained on MS-Celeb-1M, with face swaps made by mask blending from real faces (no videos of face manipulation methods). Frame level; reference set of 10 images per identity from the real videos of the test datasets; vision Transformer trained from scratch at 112x112; row 'ICT-Ref (Ours)', column 'CD2'.
+  protocol_id: null
+  metric: auroc
+  value: 94.43
+  source: Table 1
+  checked: false
+notes: Read arXiv v3. Also reports on DFD, DeeperForensics, Celeb-DF v1, crafted videos from the Internet (Table 2) and image degradations (Fig. 5, curves). Tables 3 and 4 are ablations. ICT-Ref is the reference-assisted variant, which uses real images of the identities in the test datasets.

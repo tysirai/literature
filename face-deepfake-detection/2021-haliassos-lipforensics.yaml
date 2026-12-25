@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Lips Don''t Lie: A Generalisable and Robust Approach to Face Forgery Detection'
+  authors:
+  - Alexandros Haliassos
+  - Konstantinos Vougioukas
+  - Stavros Petridis
+  - Maja Pantic
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00500
+  arxiv: '2012.07657'
+method: LipForensics
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/ahaliassos/LipForensics
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (Raw). Trained and tested on uncompressed (raw) videos, video-level AUC, first 110 frames of each test video; ResNet-18 with MS-TCN pretrained on LRW lipreading, mouth crops; column Raw of Video-level AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.9
+  source: Table 4
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Trained and tested on slightly compressed (HQ) videos, video-level AUC, first 110 frames of each test video; ResNet-18 with MS-TCN pretrained on LRW lipreading, mouth crops; column HQ of Video-level AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.7
+  source: Table 4
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (LQ). Trained and tested on heavily compressed (LQ) videos, video-level AUC, first 110 frames of each test video; ResNet-18 with MS-TCN pretrained on LRW lipreading, mouth crops; column LQ of Video-level AUC.
+  protocol_id: null
+  metric: auroc
+  value: 98.1
+  source: Table 4
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (all four methods; compression not stated for this table). Cross-dataset test on the Celeb-DF-v2 test set of 518 videos, video-level AUC; ResNet-18 with MS-TCN pretrained on LRW, only the temporal network finetuned; column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 82.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The DFDC value (73.5, Table 2) is not recorded: it is on a subset of the test set of the full DFDC dataset (3,215 videos; Appendix A.2 keeps single-person videos where the face and landmark detectors did not fail). Also not recorded: FaceShifter, DeeperForensics, the cross-manipulation AUC (Table 1), the values under perturbations (Table 3, whose Clean column repeats the raw value 99.9), accuracy and the ablation rows.'

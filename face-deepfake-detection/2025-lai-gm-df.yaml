@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GM-DF: Generalized Multi-Scenario Deepfake Detection'
+  authors:
+  - Yingxin Lai
+  - Hongyang Wang
+  - Jing Yang
+  - Xiangui Kang
+  - Bin Li
+  - Linlin Shen
+  - Zitong Yu
+  year: 2025
+  venue: Proceedings of the 33rd ACM International Conference on Multimedia
+  doi: 10.1145/3746027.3755386
+  arxiv: '2406.20078'
+method: GM-DF
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/laiyingxin2/GM-DF
+weights: null
+tysirai_model: null
+results:
+- dataset: DFDC
+  protocol_stated: Trained on FF++, Celeb-DF (V2) and DFF. Cross-domain, column Tested on DFDC, level not stated, ViT-B/16 backbone with CLIP, 100 frames extracted from each video for validation and test.
+  protocol_id: null
+  metric: auroc
+  value: 77.54
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++, Celeb-DF (V2) and DFF. In-domain, column Test On FF++, compression not stated, level not stated, ViT-B/16 backbone with CLIP, 100 frames extracted from each video for validation and test.
+  protocol_id: null
+  metric: auroc
+  value: 98.23
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++, Celeb-DF (V2) and DFF. In-domain, column Test On Celeb, level not stated, ViT-B/16 backbone with CLIP, 100 frames extracted from each video for validation and test.
+  protocol_id: null
+  metric: auroc
+  value: 99.99
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (C23). Cross-domain, column Celeb (Celeb-DF(V2)), level not stated, ViT-B/16 backbone with CLIP, 100 frames extracted from each video for validation and test.
+  protocol_id: null
+  metric: auroc
+  value: 83.16
+  source: Table 5
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FF++ (C23). Cross-domain, column DFDC, level not stated, ViT-B/16 backbone with CLIP, 100 frames extracted from each video for validation and test.
+  protocol_id: null
+  metric: auroc
+  value: 77.23
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1, which is formatted for IEEE Transactions on Dependable and Secure Computing. Also reported and not recorded: WildDeepfake, DFF (images generated from IMDB-WIKI), accuracy, the multi-domain protocols with MEER and AUC over several test sets (Table 3), cross-manipulation results on FF++ (Table 4) and ablations. The text near Table 5 mentions internal tests with improvements of 4.17% and 3.59% that no column of Table 5 shows.'

@@ -1,0 +1,150 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Revisiting Face Forgery Detection: From Facial Representation to Forgery Detection'
+  authors:
+  - Zonghui Guo
+  - Yingjie Liu
+  - Jie Zhang
+  - Haiyong Zheng
+  - Shiguang Shan
+  year: 2026
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2026.3675018
+  arxiv: '2409.16945'
+method: Competitive FaceBEiT (CFB)
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/zhenglab/FFDBackbone
+weights: https://github.com/zhenglab/FFDBackbone
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: CFB
+  protocol_stated: Trained on FaceForensics++ (c23). In-set test on FF++. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT pre-trained on ImageNet-1K and 550k real faces, competitive fine-tuning. Column In-set FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.36
+  source: Table 8
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CFB
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT pre-trained on ImageNet-1K and 550k real faces, competitive fine-tuning. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 90.46
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: CFB
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT pre-trained on ImageNet-1K and 550k real faces, competitive fine-tuning. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 84.9
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: CFB
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT pre-trained on ImageNet-1K and 550k real faces, competitive fine-tuning. Column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 87.16
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: CFB++
+  protocol_stated: Trained on FaceForensics++ (c23). In-set test on FF++. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT++ pre-trained further on 7500k real faces, competitive fine-tuning. Column In-set FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.13
+  source: Table 8
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CFB++
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT++ pre-trained further on 7500k real faces, competitive fine-tuning. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 90.99
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: CFB++
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT++ pre-trained further on 7500k real faces, competitive fine-tuning. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 86.79
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: CFB++
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT++ pre-trained further on 7500k real faces, competitive fine-tuning. Column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 87.17
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: CFB w/ SBI
+  protocol_stated: Trained on FaceForensics++ (c23). In-set test on FF++. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT pre-trained on ImageNet-1K and 550k real faces, competitive fine-tuning with SBI data augmentation. Column In-set FF++.
+  protocol_id: null
+  metric: auroc
+  value: 89.7
+  source: Table 8
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CFB w/ SBI
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT pre-trained on ImageNet-1K and 550k real faces, competitive fine-tuning with SBI data augmentation. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 95.35
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: CFB w/ SBI
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT pre-trained on ImageNet-1K and 550k real faces, competitive fine-tuning with SBI data augmentation. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 85.45
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: CFB w/ SBI
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT pre-trained on ImageNet-1K and 550k real faces, competitive fine-tuning with SBI data augmentation. Column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 94.13
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: CFB++ w/ SBI
+  protocol_stated: Trained on FaceForensics++ (c23). In-set test on FF++. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT++ pre-trained further on 7500k real faces, competitive fine-tuning with SBI data augmentation. Column In-set FF++.
+  protocol_id: null
+  metric: auroc
+  value: 91.96
+  source: Table 8
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CFB++ w/ SBI
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT++ pre-trained further on 7500k real faces, competitive fine-tuning with SBI data augmentation. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 95.46
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: CFB++ w/ SBI
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT++ pre-trained further on 7500k real faces, competitive fine-tuning with SBI data augmentation. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 88.66
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: CFB++ w/ SBI
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-set test. Video-level AUC (frame probabilities averaged per video); ViT-B backbone FaceBEiT++ pre-trained further on 7500k real faces, competitive fine-tuning with SBI data augmentation. Column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 94.42
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The backbones FB and FB++ without the competitive framework (Tables 1, 5, 7, 8) are not recorded. Also not recorded: FFIW, DFD, DF40 and nine own GAN and diffusion test sets (Tables 2 to 4), few-shot adaptation (Table 5), ablations (Tables 6 and 7), accuracy under different thresholds (Tables 9 and 10) and presentation attack detection (Table 11). Table 8 repeats the CDF and DFDC values of Table 2 for the four CFB models.'

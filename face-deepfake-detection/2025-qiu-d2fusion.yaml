@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: ' D 2 Fusion: Dual-domain fusion with feature superposition for Deepfake detection'
+  authors:
+  - Xueqi Qiu
+  - Xingyu Miao
+  - Fan Wan
+  - Haoran Duan
+  - Tejal Shah
+  - Varun Ojha
+  - Yang Long
+  - Rajiv Ranjan
+  year: 2025
+  venue: Information Fusion
+  doi: 10.1016/j.inffus.2025.103087
+  arxiv: '2503.17184'
+method: D2Fusion
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (LQ). Frame-level AUC, ResNet34 backbone pre-trained on ImageNet, 32 frames per video. Intra-dataset evaluation, tested on FF++ (LQ), column LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 93.33
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, ResNet34 backbone pre-trained on ImageNet, 32 frames per video. Intra-dataset evaluation, tested on FF++ (HQ), column HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.42
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (RAW). Frame-level AUC, ResNet34 backbone pre-trained on ImageNet, 32 frames per video. Intra-dataset evaluation, tested on FF++ (RAW), column RAW AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.83
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, ResNet34 backbone pre-trained on ImageNet, 32 frames per video. Cross-dataset evaluation, column CD2.
+  protocol_id: null
+  metric: auroc
+  value: 83.29
+  source: Table 6
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, ResNet34 backbone pre-trained on ImageNet, 32 frames per video. Cross-dataset evaluation, column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 74.93
+  source: Table 6
+  checked: false
+  notes: Table 8 prints 73.93 for the full model.
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, ResNet34 backbone pre-trained on ImageNet, 32 frames per video. Cross-dataset evaluation, column DFDC, full model row of the ablation study.
+  protocol_id: null
+  metric: auroc
+  value: 73.93
+  source: Table 8
+  checked: false
+  notes: Table 6 prints 74.93 for the same model and setting.
+notes: 'Read arXiv v1. Also reported and not recorded: Celeb-DF v1 (CD1) and DeeperForensics-1.0 (DFR), cross-manipulation and multi-source manipulation evaluations on FF++(HQ) (Tables 4 and 5), ACC, P, R and F1, and ablations (Tables 7 and 8, except the full-model DFDC value that differs from Table 6). The DFDC value of the full model is 74.93 in Table 6 and 73.93 in Table 8; the text difference to LSDA (1.33) agrees with 74.93.'

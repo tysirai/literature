@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeepFidelity: Perceptual Forgery Fidelity Assessment for Deepfake Detection'
+  authors:
+  - Chunlei Peng
+  - Huiqing Guo
+  - Decheng Liu
+  - Nannan Wang
+  - Ruimin Hu
+  - Xinbo Gao
+  year: 2026
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2025.3621207
+  arxiv: '2312.04961'
+method: DeepFidelity
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/shimmer-ghq/DeepFidelity
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++ (HQ). Intra-dataset evaluation on FF++ (HQ). SSAAFormer backbone with perceptual forgery fidelity regression (SVR), 224x224 face images, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 99.67
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on Celeb-DF (v2). Intra-dataset evaluation, column Celeb-DF (v2). SSAAFormer backbone with perceptual forgery fidelity regression (SVR), 224x224 face images, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 100.0
+  source: Table 1
+  checked: false
+  notes: Printed as 100.
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (LQ). Cross-dataset evaluation on Celeb-DF (v2). SSAAFormer backbone with perceptual forgery fidelity regression (SVR), 224x224 face images, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 75.99
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on WildDeepfake. Cross-dataset evaluation on FF++ (LQ). SSAAFormer backbone with perceptual forgery fidelity regression (SVR), 224x224 face images, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 71.94
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on WildDeepfake. Cross-dataset evaluation on Celeb-DF (v2). SSAAFormer backbone with perceptual forgery fidelity regression (SVR), 224x224 face images, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 91.2
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Also reports results on WildDeepfake (Tables 1, 2, 4, 5) and accuracy; these are not recorded. The caption of Table 4 names WildDeepfake only, but the table also has FF++ (HQ) and Celeb-DF (v2) columns; its ablation rows are not recorded.

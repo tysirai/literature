@@ -1,0 +1,106 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Standing on the Shoulders of Giants: Reprogramming Visual-Language Model for General Deepfake Detection'
+  authors:
+  - Kaiqing Lin
+  - Yuzhen Lin
+  - Weixiang Li
+  - Taiping Yao
+  - Bin Li
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i5.32559
+  arxiv: '2409.02664'
+method: RepDFD
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (DF). Only the Deepfakes (DF) subset of FaceForensics++ (HQ) is used for training. Frame-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (DF), column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 78.61
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (DF). Only the Deepfakes (DF) subset of FaceForensics++ (HQ) is used for training. Frame-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (DF), column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 86.15
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (DF). Only the Deepfakes (DF) subset of FaceForensics++ (HQ) is used for training. Frame-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (DF), column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 72.43
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (DF). Only the Deepfakes (DF) subset of FaceForensics++ (HQ) is used for training. Video-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (DF), column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 88.41
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (DF). Only the Deepfakes (DF) subset of FaceForensics++ (HQ) is used for training. Video-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (DF), column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 90.68
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (DF). Only the Deepfakes (DF) subset of FaceForensics++ (HQ) is used for training. Video-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (DF), column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 77.19
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Training on the DF, F2F, FS and NT subsets, HQ version. Frame-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (FF++), column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 80.0
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Training on the DF, F2F, FS and NT subsets, HQ version. Frame-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (FF++), column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 90.57
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Training on the DF, F2F, FS and NT subsets, HQ version. Frame-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (FF++), column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 77.34
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Training on the DF, F2F, FS and NT subsets, HQ version. Video-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (FF++), column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 89.94
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Training on the DF, F2F, FS and NT subsets, HQ version. Video-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (FF++), column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 95.03
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Training on the DF, F2F, FS and NT subsets, HQ version. Video-level AUC, cross-dataset. CLIP ViT-L pretrained on LAION-400M, frozen, with learned visual prompt. Row Ours (FF++), column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 80.99
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v4. Also reported and not recorded: WildDeepfake AUC, EER (Table 7, appendix), cross-manipulation AUC on FaceForensics++ (Table 3), ablations (Tables 4, 5, 8, Figure 5). No in-dataset value on FaceForensics++ is printed. The ablation section says its experiments are trained on FF++ (DF), but the ViT-L row Ours of Table 4 (89.94, 88.05, 95.03) equals the video-level row Ours (FF++) of Table 2. The DFDC set is the public test set of 5000 videos.'

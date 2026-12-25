@@ -1,0 +1,121 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Open-Set Deepfake Detection: A Parameter-Efficient Adaptation Method With Forgery Style Mixture'
+  authors:
+  - Chenqi Kong
+  - Anwei Luo
+  - Peijun Bao
+  - Haoliang Li
+  - Renjie Wan
+  - Zengwei Zheng
+  - Anderson Rocha
+  - Alex C. Kot
+  year: 2026
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2026.3669190
+  arxiv: '2408.12791'
+method: OSDFD
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: OSDFD (ViT-B)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Frame-level AUC (upper part of the table), column CDF. Backbone ViT-Base pre-trained on ImageNet-21K, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 83.35
+  source: Table III
+  checked: false
+- dataset: DFDC-Preview
+  method: OSDFD (ViT-B)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Frame-level AUC (upper part of the table), column DFDC-P. Backbone ViT-Base pre-trained on ImageNet-21K, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 76.28
+  source: Table III
+  checked: false
+- dataset: DFDC
+  method: OSDFD (ViT-B)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Frame-level AUC (upper part of the table), column DFDC. Backbone ViT-Base pre-trained on ImageNet-21K, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 75.52
+  source: Table III
+  checked: false
+- dataset: Celeb-DF-v2
+  method: OSDFD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Frame-level AUC (upper part of the table), column CDF. Backbone CLIP ViT-L/14, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 88.32
+  source: Table III
+  checked: false
+- dataset: DFDC-Preview
+  method: OSDFD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Frame-level AUC (upper part of the table), column DFDC-P. Backbone CLIP ViT-L/14, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 79.42
+  source: Table III
+  checked: false
+- dataset: DFDC
+  method: OSDFD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Frame-level AUC (upper part of the table), column DFDC. Backbone CLIP ViT-L/14, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 77.88
+  source: Table III
+  checked: false
+- dataset: Celeb-DF-v2
+  method: OSDFD (ViT-B)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Video-level AUC, frame scores averaged per video (lower part of the table), column CDF. Backbone ViT-Base pre-trained on ImageNet-21K, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 90.81
+  source: Table III
+  checked: false
+- dataset: DFDC-Preview
+  method: OSDFD (ViT-B)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Video-level AUC, frame scores averaged per video (lower part of the table), column DFDC-P. Backbone ViT-Base pre-trained on ImageNet-21K, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 79.49
+  source: Table III
+  checked: false
+- dataset: DFDC
+  method: OSDFD (ViT-B)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Video-level AUC, frame scores averaged per video (lower part of the table), column DFDC. Backbone ViT-Base pre-trained on ImageNet-21K, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 78.74
+  source: Table III
+  checked: false
+- dataset: Celeb-DF-v2
+  method: OSDFD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Video-level AUC, frame scores averaged per video (lower part of the table), column CDF. Backbone CLIP ViT-L/14, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 93.23
+  source: Table III
+  checked: false
+- dataset: DFDC-Preview
+  method: OSDFD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Video-level AUC, frame scores averaged per video (lower part of the table), column DFDC-P. Backbone CLIP ViT-L/14, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 83.13
+  source: Table III
+  checked: false
+- dataset: DFDC
+  method: OSDFD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation. Video-level AUC, frame scores averaged per video (lower part of the table), column DFDC. Backbone CLIP ViT-L/14, only the inserted Adapter and LoRA layers trained.
+  protocol_id: null
+  metric: auroc
+  value: 80.65
+  source: Table III
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: cross-manipulation AUC and accuracy on FaceForensics++ c23 and c40 (Tables I and II), WildDeepfake, DeeperForensics-1.0 (DFR), FFIW, DF40 and FakeAVCeleb, EER, robustness curves and ablations. Table XIII gives AUC over seven seeds (CDF 79.59 and DFDC-P 77.24 on average), which differs from the OSDFD (ViT-B) values of Table III (frame level, CDF 83.35 and DFDC-P 76.28).'

@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DiffusionFake: Enhancing Generalization in Deepfake Detection via Guided Stable Diffusion'
+  authors:
+  - Ke Sun
+  - Shen Chen
+  - Taiping Yao
+  - Hong Liu
+  - Xiaoshuai Sun
+  - Shouhong Ding
+  - Rongrong Ji
+  year: 2024
+  venue: Advances in Neural Information Processing Systems 37
+  doi: 10.52202/079017-3218
+  arxiv: '2410.04372'
+method: DiffusionFake
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/skJack/DiffusionFake.git
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: En-b4+Ours
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame level; cross-database evaluation; frozen pre-trained Stable Diffusion 1.5 guides training, inputs 224x224; version not stated; column Celeb-DF AUC.
+  protocol_id: null
+  metric: auroc
+  value: 83.17
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  method: En-b4+Ours
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame level; cross-database evaluation; frozen pre-trained Stable Diffusion 1.5 guides training, inputs 224x224; DFDC-P with 1,133 real and 4,080 fake videos; column DFDC-P AUC.
+  protocol_id: null
+  metric: auroc
+  value: 77.35
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: VIT-B+Ours
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame level; cross-database evaluation; frozen pre-trained Stable Diffusion 1.5 guides training, inputs 224x224; version not stated; column Celeb-DF AUC.
+  protocol_id: null
+  metric: auroc
+  value: 80.46
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  method: VIT-B+Ours
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame level; cross-database evaluation; frozen pre-trained Stable Diffusion 1.5 guides training, inputs 224x224; DFDC-P with 1,133 real and 4,080 fake videos; column DFDC-P AUC.
+  protocol_id: null
+  metric: auroc
+  value: 80.95
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: WildDeepfake, DFD, DiffSwap and their average, EER, cross-manipulation results on FaceForensics++ (Tables 4 and 5) and ablations (Tables 2 and 3, including the ResNet, En-b0 and Vit-S backbones).'

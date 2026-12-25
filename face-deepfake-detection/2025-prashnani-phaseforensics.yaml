@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: Generalizable Deepfake Detection With Phase-Based Motion Analysis
+  authors:
+  - Ekta Prashnani
+  - Michael Goebel
+  - B. S. Manjunath
+  year: 2025
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2024.3441821
+  arxiv: '2211.09363'
+method: PhaseForensics
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++. Video-level AUC; lip region, phase input, ResNet-18 and MS-TCN, pretrained on lip reading (LRW); compression not stated. Cross-dataset test, column CDFv2.
+  protocol_id: null
+  metric: auroc
+  value: 91.2
+  source: Table 1(a)
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++. Video-level AUC; lip region, phase input, ResNet-18 and MS-TCN, pretrained on lip reading (LRW); compression not stated. Cross-dataset test on the DFDC test subset, column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 78.2
+  source: Table 1(a)
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. Video-level AUC; lip region, phase input, ResNet-18 and MS-TCN, pretrained on lip reading (LRW); compression not stated. Test on FF++ test videos, column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.5
+  source: Table 1(b)
+  checked: false
+notes: 'Read arXiv v1. Not recorded: VideoForensicsHQ (VFHQ), DeeperForensics and FaceShifter results, robustness to distortions and adversarial attacks (Tables 2, 5 to 9) and ablations (Tables 3, 4, 10, 11).'

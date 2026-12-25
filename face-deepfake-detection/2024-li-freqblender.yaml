@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FreqBlender: Enhancing DeepFake Detection by Blending Frequency Knowledge'
+  authors:
+  - Hanzhe Li
+  - Jiaran Zhou
+  - Yuezun Li
+  - Baoyuan Wu
+  - Bin Li
+  - Junyu Dong
+  year: 2024
+  venue: Advances in Neural Information Processing Systems 37
+  doi: 10.52202/079017-1429
+  arxiv: '2404.13872'
+method: FreqBlender
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fake faces from SBI and FreqBlender, EfficientNet-b4, input type Frame, other settings as SBI; level not stated. Cross-dataset, column CDF; compression of training videos not stated.
+  protocol_id: null
+  metric: auroc
+  value: 94.59
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fake faces from SBI and FreqBlender, EfficientNet-b4, input type Frame, other settings as SBI; level not stated. Cross-dataset, column DFDC; compression of training videos not stated.
+  protocol_id: null
+  metric: auroc
+  value: 74.59
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fake faces from SBI and FreqBlender, EfficientNet-b4, input type Frame, other settings as SBI; level not stated. Cross-dataset, column DFDCP; compression of training videos not stated.
+  protocol_id: null
+  metric: auroc
+  value: 87.56
+  source: Table 1
+  checked: false
+  notes: Table 6 prints 74.59 for DFDCP in the row of the full method, the same number as its DFDC column.
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fake faces from SBI and FreqBlender, EfficientNet-b4, input type Frame, other settings as SBI; level not stated. Tested on the FF++ Low-quality (LQ) set; compression of training videos not stated.
+  protocol_id: null
+  metric: auroc
+  value: 77.56
+  source: Table 10
+  checked: false
+  notes: The paper does not say whether this is one test set of all manipulations or a mean over them.
+notes: 'Read arXiv v3. Also reported and not recorded: FFIW-10k, cross-manipulation results on FF++ (Table 2), FF++ averages over the four manipulations (96.13 in Tables 2, 7 and 9), ablations and combinations with other blending methods and backbones (Tables 3 to 9), diffusion and StyleGAN images (Table 11) and evasion attacks (Table 12). Table 6 prints 74.59 as DFDCP for the full method while Table 1 prints 87.56.'

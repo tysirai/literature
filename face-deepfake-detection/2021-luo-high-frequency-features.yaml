@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: Generalizing Face Forgery Detection with High-frequency Features
+  authors:
+  - Yuchen Luo
+  - Yong Zhang
+  - Junchi Yan
+  - Wei Liu
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01605
+  arxiv: '2103.12376'
+method: Two-stream high-frequency feature model
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-database test, column DFDC, printed as 0.797; the paper writes DFDC, and Table 2 lists 1133 real and 4080 fake videos for it. AUC, level not stated; Xception backbone pre-trained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 79.7
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. The paper calls the dataset DFDC (Deepfake Detection Challenge); it is recorded as the preview version because the video counts of Table 2 (1133 real, 4080 fake) are of that size, not of the full dataset. Celeb-DF values (0.794, Tables 5 and 8) are not recorded: Table 2 lists 408 real and 795 fake videos, which is version 1. Also not recorded: DeepfakeDetection, DeeperForensics-1.0, the cross-manipulation AUC on FaceForensics++ (Table 4), accuracy (Tables 6 and 7) and the ablation (Table 3). The paper reports no AUC on FaceForensics++ with all methods together. The method has no name in the paper.'

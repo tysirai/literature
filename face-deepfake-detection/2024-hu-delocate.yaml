@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Delocate: Detection and Localization for Deepfake Videos with Randomly-Located Tampered Traces'
+  authors:
+  - Juan Hu
+  - Xin Liao
+  - Difei Gao
+  - Satoshi Tsutsui
+  - Qian Wang
+  - Zheng Qin
+  - Mike Zheng Shou
+  year: 2024
+  venue: Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence
+  doi: 10.24963/ijcai.2024/648
+  arxiv: '2401.13516'
+method: Delocate
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: 'Trained on FaceForensics++ (four manipulation types: DF, F2F, FS, NT). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate (masked autoencoder pretrained on real faces, then localization stage), column CDF.'
+  protocol_id: null
+  metric: auroc
+  value: 91.3
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: 'Trained on FaceForensics++ (four manipulation types: DF, F2F, FS, NT). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate (masked autoencoder pretrained on real faces, then localization stage), column DFDC.'
+  protocol_id: null
+  metric: auroc
+  value: 84.0
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ DF only (one manipulation type). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate, column CDF under DF.
+  protocol_id: null
+  metric: auroc
+  value: 78.2
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ DF only (one manipulation type). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate, column DFDC under DF.
+  protocol_id: null
+  metric: auroc
+  value: 76.3
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ F2F only (one manipulation type). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate, column CDF under F2F.
+  protocol_id: null
+  metric: auroc
+  value: 80.9
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ F2F only (one manipulation type). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate, column DFDC under F2F.
+  protocol_id: null
+  metric: auroc
+  value: 79.9
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ FS only (one manipulation type). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate, column CDF under FS.
+  protocol_id: null
+  metric: auroc
+  value: 81.6
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ FS only (one manipulation type). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate, column DFDC under FS.
+  protocol_id: null
+  metric: auroc
+  value: 80.8
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ NT only (one manipulation type). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate, column CDF under NT.
+  protocol_id: null
+  metric: auroc
+  value: 76.8
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ NT only (one manipulation type). Cross-dataset test, AUC (%), level not stated, compression not stated, Delocate, column DFDC under NT.
+  protocol_id: null
+  metric: auroc
+  value: 75.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v5. Not recorded: EER, DeeperForensics-1.0 (DFo) values, intra-dataset AUC per manipulation type on FaceForensics++ (c23) in Table 4, localization IoU and PBCA (Table 3) and the ablations (Tables 5 to 7). The text on Table 4 speaks of average accuracy while the table is captioned as AUC.'

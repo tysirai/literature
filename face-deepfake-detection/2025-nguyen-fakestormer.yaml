@@ -1,0 +1,110 @@
+schema: literature/1
+paper:
+  type: method
+  title: Vulnerability-Aware Spatio-Temporal Learning for Generalizable Deepfake Video Detection
+  authors:
+  - Dat Nguyen
+  - Marcella Astrid
+  - Anis Kacem
+  - Enjie Ghorbel
+  - Djamila Aouada
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.01004
+  arxiv: '2501.01184'
+method: FakeSTormer
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/10Ring/FakeSTormer
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: FakeSTormer (T = 4)
+  protocol_stated: Trained on FaceForensics++ (c23), real videos only. Pseudo-fakes generated with Self-Blended Video (SBV). Video-level AUC, cross-dataset test. TimeSformer backbone (revisited) with pretrained MAE weights. 4 frames. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 92.4
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  method: FakeSTormer (T = 4)
+  protocol_stated: Trained on FaceForensics++ (c23), real videos only. Pseudo-fakes generated with Self-Blended Video (SBV). Video-level AUC, cross-dataset test. TimeSformer backbone (revisited) with pretrained MAE weights. 4 frames. Column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 90.0
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  method: FakeSTormer (T = 4)
+  protocol_stated: Trained on FaceForensics++ (c23), real videos only. Pseudo-fakes generated with Self-Blended Video (SBV). Video-level AUC, cross-dataset test. TimeSformer backbone (revisited) with pretrained MAE weights. 4 frames. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 74.6
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: FakeSTormer (T = 8)
+  protocol_stated: Trained on FaceForensics++ (c23), real videos only. Pseudo-fakes generated with Self-Blended Video (SBV). Video-level AUC, cross-dataset test. TimeSformer backbone (revisited) with pretrained MAE weights. 8 frames. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 92.4
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  method: FakeSTormer (T = 8)
+  protocol_stated: Trained on FaceForensics++ (c23), real videos only. Pseudo-fakes generated with Self-Blended Video (SBV). Video-level AUC, cross-dataset test. TimeSformer backbone (revisited) with pretrained MAE weights. 8 frames. Column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 90.0
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  method: FakeSTormer (T = 8)
+  protocol_stated: Trained on FaceForensics++ (c23), real videos only. Pseudo-fakes generated with Self-Blended Video (SBV). Video-level AUC, cross-dataset test. TimeSformer backbone (revisited) with pretrained MAE weights. 8 frames. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 74.9
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: FakeSTormer (T = 16)
+  protocol_stated: Trained on FaceForensics++ (c23), real videos only. Pseudo-fakes generated with Self-Blended Video (SBV). Video-level AUC, cross-dataset test. TimeSformer backbone (revisited) with pretrained MAE weights. 16 frames. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 92.8
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  method: FakeSTormer (T = 16)
+  protocol_stated: Trained on FaceForensics++ (c23), real videos only. Pseudo-fakes generated with Self-Blended Video (SBV). Video-level AUC, cross-dataset test. TimeSformer backbone (revisited) with pretrained MAE weights. 16 frames. Column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 90.2
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  method: FakeSTormer (T = 16)
+  protocol_stated: Trained on FaceForensics++ (c23), real videos only. Pseudo-fakes generated with Self-Blended Video (SBV). Video-level AUC, cross-dataset test. TimeSformer backbone (revisited) with pretrained MAE weights. 16 frames. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 75.1
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: FakeSTormer
+  protocol_stated: Trained on FaceForensics++ (c0), real videos only. Pseudo-fakes generated with SBV. Video-level AUC, cross-dataset test (raw training data). Column CDF; number of frames not stated in the table (the paper uses T = 4 in most experiments).
+  protocol_id: null
+  metric: auroc
+  value: 96.5
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: FakeSTormer
+  protocol_stated: Trained on FaceForensics++ (c0), real videos only. Pseudo-fakes generated with SBV. Video-level AUC, cross-dataset test (raw training data). Column DFDCP; number of frames not stated in the table (the paper uses T = 4 in most experiments).
+  protocol_id: null
+  metric: auroc
+  value: 94.1
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Not recorded: DFD, WildDeepfake, DiffSwap and DF40 subsets (Tables 1 and 2), FaceForensics++ c40 cross-manipulation (Table 3), per-manipulation FaceForensics++ values and their average (Table 4), ablations (Tables 5 to 9), perturbation robustness (Table 10, Figure 3) and multi-shot inference (Table 11, whose one-shot row gives CDF 92.35, DFDCP 90.02, DFDC 74.56). The paper gives no FaceForensics++ test AUC over all manipulations together.'

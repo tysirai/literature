@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Detection of Deepfake Videos Using Long-Distance Attention
+  authors:
+  - Wei Lu
+  - Lingyi Liu
+  - Bolin Zhang
+  - Junwei Luo
+  - Xianfeng Zhao
+  - Yicong Zhou
+  - Jiwu Huang
+  year: 2024
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2022.3233063
+  arxiv: '2106.12832'
+method: spatial-temporal model with long distance attention
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. Backbone Xception, spatial and temporal long distance attention; level not stated (the paper describes the task as judging whether the tested video is fake or real); test videos LQ (c40); column LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 98.49
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. Backbone Xception, spatial and temporal long distance attention; level not stated (the paper describes the task as judging whether the tested video is fake or real); test videos HQ (c23); column HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.88
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Training set not stated. Backbone Xception, spatial and temporal long distance attention; level not stated; Celeb-DF, described as more than 5000 deepfake videos; column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.87
+  source: Table II
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ and LQ). Backbone Xception, spatial and temporal long distance attention; level not stated; compression of the test videos not stated; column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.97
+  source: Table IV
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ and LQ). Backbone Xception, spatial and temporal long distance attention; level not stated; cross-dataset test on Celeb-DF; column Celeb-DF.
+  protocol_id: null
+  metric: auroc
+  value: 70.33
+  source: Table IV
+  checked: false
+notes: Read arXiv v1. Accuracy is also printed (Tables I to III). Table III gives values per manipulation method of FaceForensics++ (not recorded). Tables V to VII are ablations.

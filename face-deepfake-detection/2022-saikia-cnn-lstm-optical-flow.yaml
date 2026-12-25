@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Hybrid CNN-LSTM model for Video Deepfake Detection by Leveraging Optical Flow Features
+  authors:
+  - Pallabi Saikia
+  - Dhwani Dholaria
+  - Priyanka Yadav
+  - Vaidehi Patel
+  - Mohendra Roy
+  year: 2022
+  venue: International Joint Conference on Neural Networks (IJCNN)
+  doi: 10.1109/ijcnn55064.2022.9892905
+  arxiv: '2208.00788'
+method: CNN-LSTM with optical flow
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. 80:20 split into training and testing. Test on FaceForensics++ (Deepfakes, Face2Face, FaceSwap, NeuralTextures), 70 frames, printed as 0.91. Optical flow with VGG16 CNN and LSTM. AUC, level not stated (one decision per sequence of video frames), compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 91
+  source: Table II
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on DFDC. 80:20 split into training and testing. Test on DFDC, described as 5214 videos (the preview version), 40 frames in the text on Table II, printed as 0.66. Optical flow with VGG16 CNN and LSTM. AUC, level not stated (one decision per sequence of video frames), compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 66
+  source: Table II
+  checked: false
+  notes: Table III gives the AUC 0.66 at 30 frames and 0.63 at 40 frames, while the text on Table II says 40 frames for DFDC.
+notes: 'Read arXiv v1. Celeb-DF is described with 408 real and 795 fake videos (version 1), so its AUC (0.79) is not recorded. The DFDC set is described with 66 actors and 5214 videos, which is the preview version, although the paper cites the full DFDC paper; a later sentence gives 3293 videos for DFDC. The hybrid CNN and LSTM model with VGG16 (Table IV) is recorded. Not recorded: accuracy, precision, recall, F1, the base models of Table I, the OF+CNN and OF+RNN variants of Table II (OF+CNN has AUC 0.83 on Celeb-DF, 0.68 on DFDC, 0.88 on FF++) and the other frame counts of Table III.'

@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Beyond the Prior Forgery Knowledge: Mining Critical Clues for General Face Forgery Detection'
+  authors:
+  - Anwei Luo
+  - Chenqi Kong
+  - Jiwu Huang
+  - Yongjian Hu
+  - Xiangui Kang
+  - Alex C. Kot
+  year: 2024
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2023.3332218
+  arxiv: '2304.12489'
+method: Critical Forgery Mining (CFM)
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (C40). Intra-dataset, AUC at the image (frame) level, test compression C40, CFM with EfficientNet-B4 backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 96.97
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (C23). Intra-dataset, AUC at the image (frame) level, test compression C23, CFM with EfficientNet-B4 backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 99.25
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (C40). Intra-dataset, AUC at the video level (image scores averaged over all frames), test compression C40, CFM with EfficientNet-B4 backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 97.87
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (C23). Intra-dataset, AUC at the video level (image scores averaged over all frames), test compression C23, CFM with EfficientNet-B4 backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 99.62
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the image (frame) level, column CDF, CFM with EfficientNet-B4 backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 82.78
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the video level, column CDF, CFM with EfficientNet-B4 backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 89.65
+  source: Table II
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the image (frame) level, column DFDC, CFM with EfficientNet-B4 backbone pretrained on ImageNet. The paper writes DFDC, cites the DFDC preview dataset paper and gives 1,133 real and 4,080 fake videos.
+  protocol_id: null
+  metric: auroc
+  value: 75.82
+  source: Table II
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the video level, column DFDC, CFM with EfficientNet-B4 backbone pretrained on ImageNet. The paper writes DFDC, cites the DFDC preview dataset paper and gives 1,133 real and 4,080 fake videos.
+  protocol_id: null
+  metric: auroc
+  value: 80.22
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. The dataset the paper calls DFDC is recorded as DFDC-Preview because of the cited reference [83] (The deepfake detection challenge (DFDC) preview dataset) and the video counts. Also reported and not recorded: WildDeepfake, DFD, DeeperForensics-1.0 and their average, EER, accuracy, cross-manipulation results (Table III), robustness to perturbations (Table IV), CFM on Xception, EfficientNet-B0 and MobileNet-V2 (Table V, FF++, CDF and WDF), ablations (Tables VI to XI).'

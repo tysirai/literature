@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Selective Domain-Invariant Feature for Generalizable Deepfake Detection
+  authors:
+  - Yingxin Lai
+  - Guoqing Yang
+  - Yifan He
+  - Zhiming Luo
+  - Shaozi Li
+  year: 2024
+  venue: ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/icassp48485.2024.10447889
+  arxiv: '2403.12707'
+method: SDIF
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: 'Trained on FaceForensics++ (HQ). In-domain comparison, test on FF++ (HQ). Frame or video level: level not stated. ResNet18 pre-trained on ImageNet. Column FF++ (HQ) AUC.'
+  protocol_id: null
+  metric: auroc
+  value: 99.93
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: 'Trained on FaceForensics++ (LQ). In-domain comparison, test on FF++ (LQ). Frame or video level: level not stated. ResNet18 pre-trained on ImageNet. Column FF++ (LQ) AUC.'
+  protocol_id: null
+  metric: auroc
+  value: 96.14
+  source: Table 1
+  checked: false
+  notes: The text of the cross-dataset test also names FF++(LQ) as a target of the model trained on FF++(HQ); the table is captioned as an in-domain comparison.
+- dataset: Celeb-DF-v2
+  protocol_stated: 'Trained on FaceForensics++ (HQ). Cross-dataset test. Frame or video level: level not stated. ResNet18 pre-trained on ImageNet. Column Celeb-DF.'
+  protocol_id: null
+  metric: auroc
+  value: 81.79
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: 'Trained on FaceForensics++ (HQ). Cross-dataset test. Frame or video level: level not stated. ResNet18 pre-trained on ImageNet. Column DFDC.'
+  protocol_id: null
+  metric: auroc
+  value: 80.65
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Not recorded: accuracy, cross-manipulation AUC after training on NeuralTextures (Table 3) and an ablation on WildDeepfake (Table 4). Inconsistencies in the text: it calls 99.19 and 92.17 the accuracies on FF++(LQ) and Celeb-DF, while Table 1 gives them as the accuracies on FF++ (HQ) and FF++ (LQ); it lists 81.79 and 80.65 after naming DFDC before Celeb-DF, while Table 2 gives 81.79 for Celeb-DF and 80.65 for DFDC; it gives 74.70 for SRM on one set where Table 2 prints 79.70.'

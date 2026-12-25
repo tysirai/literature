@@ -1,0 +1,117 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Spatiotemporal Inconsistency via Thumbnail Layout for Face Deepfake Detection
+  authors:
+  - Yuting Xu
+  - Jian Liang
+  - Lijun Sheng
+  - Xiao-Yu Zhang
+  year: 2024
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-024-02054-2
+  arxiv: '2403.10261'
+method: TALL
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/rainy-xu/TALL4Deepfake
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: TALL
+  protocol_stated: Trained on FaceForensics++ (HQ). Intra-dataset test on FF++ (HQ). Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column FF++ (HQ) AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.87
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: TALL++
+  protocol_stated: Trained on FaceForensics++ (HQ). Intra-dataset test on FF++ (HQ). Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column FF++ (HQ) AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.92
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: TALL
+  protocol_stated: Trained on FaceForensics++ (LQ). Intra-dataset test on FF++ (LQ). Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column FF++ (LQ) AUC.
+  protocol_id: null
+  metric: auroc
+  value: 94.57
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: TALL++
+  protocol_stated: Trained on FaceForensics++ (LQ). Intra-dataset test on FF++ (LQ). Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column FF++ (LQ) AUC.
+  protocol_id: null
+  metric: auroc
+  value: 98.68
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: TALL
+  protocol_stated: Trained on CDF. Intra-dataset evaluation. Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 99.24
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: TALL++
+  protocol_stated: Trained on CDF. Intra-dataset evaluation. Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 99.98
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: TALL
+  protocol_stated: Trained on DFDC. Intra-dataset evaluation. Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 89.61
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: TALL++
+  protocol_stated: Trained on DFDC. Intra-dataset evaluation. Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 90.68
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: TALL
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test on an unseen dataset. Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 90.79
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: TALL++
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test on an unseen dataset. Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 91.96
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  method: TALL
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test on an unseen dataset. Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 76.78
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  method: TALL++
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test on an unseen dataset. Swin-B backbone pretrained on ImageNet-21K, video-level AUC. Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 78.51
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Celeb-DF is cited as the CVPR 2020 version and described with 5,693 deepfake videos (the second version has 5,639). The text of Section 4.3 says TALL obtains 90.68% on DFDC without the GRB and SC loss, while Table 2 gives 89.61 to TALL and 90.68 to TALL++. Not recorded: TALL with other backbones (Table 6), ablations and design variants (Tables 7 to 11), results under perturbations (Table 4, Figure 7), FaceShifter, DeeperForensics, Wild-Deepfake, the DLB set of diffusion and GAN images (Table 5), KoDF method recognition (Figure 8) and accuracy.'

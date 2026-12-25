@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: Continual Face Forgery Detection via Historical Distribution Preserving
+  authors:
+  - Ke Sun
+  - Shen Chen
+  - Taiping Yao
+  - Xiaoshuai Sun
+  - Shouhong Ding
+  - Rongrong Ji
+  year: 2025
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-024-02160-1
+  arxiv: '2308.06217'
+method: HDP (Historical Distribution Preserving)
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: HDP (buffer 0)
+  protocol_stated: Trained on FFpp, Celeb-DF, WildDeepfake and DFDC in this order (continual learning, Protocol 2). The last model is tested on the test set of each dataset; EfficientNet-b4 pre-trained on ImageNet; level not stated; compression not stated. HDP with no replay buffer, column FFpp AUC.
+  protocol_id: null
+  metric: auroc
+  value: 96.48
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: HDP (buffer 0)
+  protocol_stated: Trained on FFpp, Celeb-DF, WildDeepfake and DFDC in this order (continual learning, Protocol 2). The last model is tested on the test set of each dataset; EfficientNet-b4 pre-trained on ImageNet; level not stated; compression not stated. HDP with no replay buffer, column Celeb-DF AUC.
+  protocol_id: null
+  metric: auroc
+  value: 93.2
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: HDP (buffer 0)
+  protocol_stated: Trained on FFpp, Celeb-DF, WildDeepfake and DFDC in this order (continual learning, Protocol 2). The last model is tested on the test set of each dataset; EfficientNet-b4 pre-trained on ImageNet; level not stated; compression not stated. HDP with no replay buffer, column DFDC AUC.
+  protocol_id: null
+  metric: auroc
+  value: 95.05
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: HDP (buffer 50)
+  protocol_stated: Trained on FFpp, Celeb-DF, WildDeepfake and DFDC in this order (continual learning, Protocol 2). The last model is tested on the test set of each dataset; EfficientNet-b4 pre-trained on ImageNet; level not stated; compression not stated. HDP with buffer of 50 images per stage, column FFpp AUC.
+  protocol_id: null
+  metric: auroc
+  value: 98.26
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: HDP (buffer 50)
+  protocol_stated: Trained on FFpp, Celeb-DF, WildDeepfake and DFDC in this order (continual learning, Protocol 2). The last model is tested on the test set of each dataset; EfficientNet-b4 pre-trained on ImageNet; level not stated; compression not stated. HDP with buffer of 50 images per stage, column Celeb-DF AUC.
+  protocol_id: null
+  metric: auroc
+  value: 94.98
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: HDP (buffer 50)
+  protocol_stated: Trained on FFpp, Celeb-DF, WildDeepfake and DFDC in this order (continual learning, Protocol 2). The last model is tested on the test set of each dataset; EfficientNet-b4 pre-trained on ImageNet; level not stated; compression not stated. HDP with buffer of 50 images per stage, column DFDC AUC.
+  protocol_id: null
+  metric: auroc
+  value: 95.77
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Not recorded: WildDeepfake and the AVG and PRE averages (Table 2), accuracy, Protocol 1 on the four FaceForensics++ manipulations (Tables 1 and 4), Protocol 3 averages (Table 3) and ablations (Tables 5 to 7). The paper cites the CVPR 2020 Celeb-DF paper and does not print the version number.'

@@ -1,0 +1,115 @@
+schema: literature/1
+paper:
+  type: method
+  title: Generalized Deepfakes Detection with Reconstructed-Blended Images and Multi-scale Feature Reconstruction Network
+  authors:
+  - Yuyang Sun
+  - Huy H. Nguyen
+  - Chun-Shien Lu
+  - ZhiYong Zhang
+  - Lu Sun
+  - Isao Echizen
+  year: 2024
+  venue: IEEE International Joint Conference on Biometrics (IJCB)
+  doi: 10.1109/ijcb62174.2024.10744491
+  arxiv: '2312.08020'
+method: RBIs + MFRN
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++, real videos only. RBIs + MFRN, EfficientNet-B4 pretrained, compression of the training videos not stated. Cross-manipulation test on the FF++ test set, frame level (five faces per video). Raw (c0) test videos, all five manipulations (DF, F2F, FS, NT, FaceShifter), column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.71
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++, real videos only. RBIs + MFRN, EfficientNet-B4 pretrained, compression of the training videos not stated. Cross-manipulation test on the FF++ test set, frame level (five faces per video). Raw (c0) test videos, four manipulations (DF, F2F, FS, NT), column FF++(w/o FSH).
+  protocol_id: null
+  metric: auroc
+  value: 99.92
+  source: Table 1
+  checked: false
+  notes: Table 4 (column c0 (raw)) and Table 5 give the same number.
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++, real videos only. RBIs + MFRN, EfficientNet-B4 pretrained, compression of the training videos not stated. FF++ test videos at c23, level not stated, column c23.
+  protocol_id: null
+  metric: auroc
+  value: 88.55
+  source: Table 4
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++, real videos only. RBIs + MFRN, EfficientNet-B4 pretrained, compression of the training videos not stated. FF++ test videos at c40, level not stated, column c40.
+  protocol_id: null
+  metric: auroc
+  value: 64.63
+  source: Table 4
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++, real videos only. RBIs + MFRN, EfficientNet-B4 pretrained, compression of the training videos not stated. Cross-dataset, video level (mean over 32 frames). Column CDF-v2.
+  protocol_id: null
+  metric: auroc
+  value: 95.27
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FF++, real videos only. RBIs + MFRN, EfficientNet-B4 pretrained, compression of the training videos not stated. Cross-dataset, video level (mean over 32 frames). Column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 73.31
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FF++, real videos only. RBIs + MFRN, EfficientNet-B4 pretrained, compression of the training videos not stated. Cross-dataset, video level (mean over 32 frames). Column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 83.66
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on CDF-v2. RBIs + MFRN, EfficientNet-B4 pretrained, the method needs only genuine samples for training, in-dataset, video level (mean over 32 frames), column CDF-v2.
+  protocol_id: null
+  metric: auroc
+  value: 93.53
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on CDF-v2. RBIs + MFRN, EfficientNet-B4 pretrained, the method needs only genuine samples for training, cross-dataset, video level (mean over 32 frames), column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 73.4
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on CDF-v2. RBIs + MFRN, EfficientNet-B4 pretrained, the method needs only genuine samples for training, cross-dataset, video level (mean over 32 frames), column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 85.21
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF-c23. RBIs + MFRN, EfficientNet-B4 pretrained, the method needs only genuine samples for training, cross-dataset, video level (mean over 32 frames), column CDF-v2.
+  protocol_id: null
+  metric: auroc
+  value: 93.89
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FF-c23. RBIs + MFRN, EfficientNet-B4 pretrained, the method needs only genuine samples for training, cross-dataset, video level (mean over 32 frames), column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 72.7
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FF-c23. RBIs + MFRN, EfficientNet-B4 pretrained, the method needs only genuine samples for training, cross-dataset, video level (mean over 32 frames), column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 81.72
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported: DFD, and per-manipulation AUC on FF++ (Table 1); ablations in Tables 5 to 7. With the same number of test videos per manipulation, the FF++ values of Table 1 are close to the mean of the per-manipulation AUCs; the paper presents them as results on the complete FF++ test set. Section 4.2 writes 98.88 for FaceSwap where Table 1 has 99.88. Section 4.1 sets the loss weights to 100 and 50, and the text of the supplement says 50 and 100 perform best while its Table 7 has the reported values at 50 and 100.'

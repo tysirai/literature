@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: Video Face Manipulation Detection Through Ensemble of CNNs
+  authors:
+  - Nicolo Bonettini
+  - Edoardo Daniele Cannas
+  - Sara Mandelli
+  - Luca Bondi
+  - Paolo Bestagini
+  - Stefano Tubaro
+  year: 2021
+  venue: 25th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr48806.2021.9412711
+  arxiv: '2004.07676'
+method: Ensemble of CNNs
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/polimi-ispl/icpr2020dfdc
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: EfficientNetB4
+  protocol_stated: Trained on FaceForensics++ (c23). Intra-dataset test, frame level (per-frame), FF++ c23 videos, split of 720 training, 140 validation and 140 test source videos, 32 frames per video, BlazeFace face crops of 224 x 224, EfficientNetB4 trained end to end. Column AUC FF++, printed as 0.9382.
+  protocol_id: null
+  metric: auroc
+  value: 93.82
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  method: EfficientNetB4ST
+  protocol_stated: Trained on FaceForensics++ (c23). Intra-dataset test, frame level (per-frame), FF++ c23 videos, split of 720 training, 140 validation and 140 test source videos, 32 frames per video, BlazeFace face crops of 224 x 224, EfficientNetB4 with siamese (triplet) training. Column AUC FF++, printed as 0.9337.
+  protocol_id: null
+  metric: auroc
+  value: 93.37
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  method: EfficientNetB4Att
+  protocol_stated: Trained on FaceForensics++ (c23). Intra-dataset test, frame level (per-frame), FF++ c23 videos, split of 720 training, 140 validation and 140 test source videos, 32 frames per video, BlazeFace face crops of 224 x 224, EfficientNetB4 with attention, trained end to end. Column AUC FF++, printed as 0.9360.
+  protocol_id: null
+  metric: auroc
+  value: 93.6
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  method: EfficientNetB4AttST
+  protocol_stated: Trained on FaceForensics++ (c23). Intra-dataset test, frame level (per-frame), FF++ c23 videos, split of 720 training, 140 validation and 140 test source videos, 32 frames per video, BlazeFace face crops of 224 x 224, EfficientNetB4 with attention and siamese training. Column AUC FF++, printed as 0.9293.
+  protocol_id: null
+  metric: auroc
+  value: 92.93
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  method: EfficientNetB4 + B4ST + B4Att + B4AttST ensemble
+  protocol_stated: Trained on FaceForensics++ (c23). Intra-dataset test, frame level (per-frame), FF++ c23 videos, split of 720 training, 140 validation and 140 test source videos, 32 frames per video, BlazeFace face crops of 224 x 224, average of the scores of the four EfficientNetB4 models. Column AUC FF++, printed as 0.9444.
+  protocol_id: null
+  metric: auroc
+  value: 94.44
+  source: Table I
+  checked: false
+- dataset: DFDC
+  method: EfficientNetB4
+  protocol_stated: Trained on DFDC (the training set released for the Kaggle challenge, folders 1 to 35). Intra-dataset test, frame level (per-frame), own split of the released Kaggle training set, folders 41 to 50 for testing, 32 frames per video, BlazeFace face crops of 224 x 224, EfficientNetB4 trained end to end. Column AUC DFDC, printed as 0.8766.
+  protocol_id: null
+  metric: auroc
+  value: 87.66
+  source: Table I
+  checked: false
+- dataset: DFDC
+  method: EfficientNetB4ST
+  protocol_stated: Trained on DFDC (the training set released for the Kaggle challenge, folders 1 to 35). Intra-dataset test, frame level (per-frame), own split of the released Kaggle training set, folders 41 to 50 for testing, 32 frames per video, BlazeFace face crops of 224 x 224, EfficientNetB4 with siamese (triplet) training. Column AUC DFDC, printed as 0.8658.
+  protocol_id: null
+  metric: auroc
+  value: 86.58
+  source: Table I
+  checked: false
+- dataset: DFDC
+  method: EfficientNetB4Att
+  protocol_stated: Trained on DFDC (the training set released for the Kaggle challenge, folders 1 to 35). Intra-dataset test, frame level (per-frame), own split of the released Kaggle training set, folders 41 to 50 for testing, 32 frames per video, BlazeFace face crops of 224 x 224, EfficientNetB4 with attention, trained end to end. Column AUC DFDC, printed as 0.8642.
+  protocol_id: null
+  metric: auroc
+  value: 86.42
+  source: Table I
+  checked: false
+- dataset: DFDC
+  method: EfficientNetB4AttST
+  protocol_stated: Trained on DFDC (the training set released for the Kaggle challenge, folders 1 to 35). Intra-dataset test, frame level (per-frame), own split of the released Kaggle training set, folders 41 to 50 for testing, 32 frames per video, BlazeFace face crops of 224 x 224, EfficientNetB4 with attention and siamese training. Column AUC DFDC, printed as 0.8360.
+  protocol_id: null
+  metric: auroc
+  value: 83.6
+  source: Table I
+  checked: false
+- dataset: DFDC
+  method: EfficientNetB4 + B4ST + B4Att + B4AttST ensemble
+  protocol_stated: Trained on DFDC (the training set released for the Kaggle challenge, folders 1 to 35). Intra-dataset test, frame level (per-frame), own split of the released Kaggle training set, folders 41 to 50 for testing, 32 frames per video, BlazeFace face crops of 224 x 224, average of the scores of the four EfficientNetB4 models. Column AUC DFDC, printed as 0.8782.
+  protocol_id: null
+  metric: auroc
+  value: 87.82
+  source: Table I
+  checked: false
+notes: Read arXiv v1. DFDC values are on an own split of the training set released for the Kaggle challenge (more than 119,000 videos; the paper says the complete dataset was not yet released), not on the challenge test sets. Table I also has the XceptionNet baseline (not recorded) and ten partial ensembles of two or three of the four proposed models (not recorded). LogLoss is printed and not recorded. The Kaggle leaderboard rank of the four-model ensemble is stated without a score. The text of Section V says the AUC and LogLoss of all combinations are better than the baseline; in Table I several combinations have a DFDC AUC below the XceptionNet value.

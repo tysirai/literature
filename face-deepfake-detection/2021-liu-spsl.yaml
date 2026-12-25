@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Spatial-Phase Shallow Learning: Rethinking Face Forgery Detection in Frequency Domain'
+  authors:
+  - Honggu Liu
+  - Xiaodan Li
+  - Wenbo Zhou
+  - Yuefeng Chen
+  - Yuan He
+  - Hui Xue
+  - Weiming Zhang
+  - Nenghai Yu
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00083
+  arxiv: '2103.01856'
+method: SPSL
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ (c23)). Tested on FaceForensics++ HQ (c23). AUC, level not stated; Xception backbone (Blocks 1-3 and 12); row Ours(Xception), column HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 95.32
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (LQ (c40)). Tested on FaceForensics++ LQ (c40). AUC, level not stated; Xception backbone (Blocks 1-3 and 12); row Ours(Xception), column LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 82.82
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (compression not stated for this table). Trained on FF++ with multiple manipulations, cross-dataset test on Celeb-DF. AUC, level not stated; row SPSL(Xception).
+  protocol_id: null
+  metric: auroc
+  value: 76.88
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test on Celeb-DF. AUC, level not stated; row 4 (phase spectrum and shallow network) of the ablation study, the full SPSL.
+  protocol_id: null
+  metric: auroc
+  value: 72.39
+  source: Table 5
+  checked: false
+  notes: Table 3 gives 76.88 for SPSL(Xception) on Celeb-DF; the paper does not explain the difference.
+notes: 'Read arXiv v3. The FF++ column of Table 3 (96.91) is not recorded: the caption says it is the test on the deepfake class only. Celeb-DF is recorded as version 2: the version is not written out, the cited reference is the CVPR 2020 Celeb-DF paper. Also not recorded: accuracy, the values per manipulation method (Table 2), the multi-class recall (Table 4) and SPSL with ResNet-34 and ResNet-50 backbones (Table 6, a study of the generality over backbones; FF++ AUC 89.26 and 91.04, Celeb-DF AUC 71.78 and 73.09, compression not stated).'

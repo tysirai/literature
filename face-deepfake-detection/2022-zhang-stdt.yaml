@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deepfake Video Detection with Spatiotemporal Dropout Transformer
+  authors:
+  - DaiChi Zhang
+  - Fanzhao Lin
+  - Yingying Hua
+  - Pengju Wang
+  - Dan Zeng
+  - Shiming Ge
+  year: 2022
+  venue: Proceedings of the 30th ACM International Conference on Multimedia
+  doi: 10.1145/3503161.3547913
+  arxiv: '2207.06612'
+method: Spatiotemporal Dropout Transformer (STDT)
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on Celeb-DF-v2. Video level (video-level detector), STDT with ViT-Base-16 backbone pretrained on ImageNet. Train and test split of the same dataset made by the authors, column AUC(%). 518 test videos.
+  protocol_id: null
+  metric: auroc
+  value: 97.21
+  source: Table 2
+  checked: false
+  notes: Table 1 prints it rounded to 97.2.
+- dataset: DFDC
+  protocol_stated: 'Trained on DFDC. Video level (video-level detector), STDT with ViT-Base-16 backbone pretrained on ImageNet. Train and test split of the same dataset made by the authors, column AUC(%). DFDC split of the authors: 6,261 training, 800 validation and 781 test videos.'
+  protocol_id: null
+  metric: auroc
+  value: 99.14
+  source: Table 2
+  checked: false
+  notes: Table 1 prints it rounded to 99.1.
+- dataset: DFDC
+  protocol_stated: 'Trained on Celeb-DF-v2. Video level (video-level detector), STDT with ViT-Base-16 backbone pretrained on ImageNet. Cross-dataset test, Table 4 columns Train, Test, AUC(%). DFDC split of the authors: 6,261 training, 800 validation and 781 test videos.'
+  protocol_id: null
+  metric: auroc
+  value: 70.14
+  source: Table 4
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on DFDC. Video level (video-level detector), STDT with ViT-Base-16 backbone pretrained on ImageNet. Cross-dataset test, Table 4 columns Train, Test, AUC(%).
+  protocol_id: null
+  metric: auroc
+  value: 73.6
+  source: Table 4
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ Deepfakes (FF-DF), raw. Video level (video-level detector), STDT with ViT-Base-16 backbone pretrained on ImageNet. Cross-dataset test, Table 4 columns Train, Test, AUC(%).
+  protocol_id: null
+  metric: auroc
+  value: 69.78
+  source: Table 4
+  checked: false
+- dataset: DFDC
+  protocol_stated: 'Trained on FaceForensics++ Deepfakes (FF-DF), raw. Video level (video-level detector), STDT with ViT-Base-16 backbone pretrained on ImageNet. Cross-dataset test, Table 4 columns Train, Test, AUC(%). DFDC split of the authors: 6,261 training, 800 validation and 781 test videos.'
+  protocol_id: null
+  metric: auroc
+  value: 66.99
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. No FaceForensics++ value on all manipulation methods together is recorded: the FF++ column of Table 1 (99.8) and of Table 6 (99.76) matches the Deepfakes subset of Table 2, and Section 4.2 says the comparison is on the FaceForensics++ Deepfakes subset. Table 2 gives the other subsets one by one, and the FF-DF test results of Table 4 are on Deepfakes only. The raw (uncompressed) FaceForensics++ videos are used. The DFDC reference of the paper is the report on the preview dataset, while the text calls it the DeepFake Detection Challenge dataset. Accuracy, recall, precision and F1 are printed, as are results under perturbations (Table 3) and ablations (Tables 5 to 7).'

@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning to Discover Forgery Cues for Face Forgery Detection
+  authors:
+  - Jiahe Tian
+  - Peng Chen
+  - Cai Yu
+  - Xiaomeng Fu
+  - Xi Wang
+  - Jiao Dai
+  - Jizhong Han
+  year: 2024
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2024.3372773
+  arxiv: '2409.01030'
+method: FoCus
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++ (HQ). Frame-level AUC on the FF++ test set, HQ, official split, 10 frames per video, faces cropped with RetinaFace and resized to 224x224, ViT small backbone (pretrained), prediction from the fused head, column FF++(HQ) AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.15
+  source: Table VII
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (HQ). Frame-level AUC on the Celeb-Deepfake v2 test set (cross-dataset), 10 frames per video, faces cropped with RetinaFace and resized to 224x224, ViT small backbone (pretrained), prediction from the fused head, column CDF AUC.
+  protocol_id: null
+  metric: auroc
+  value: 83.17
+  source: Table VII
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FF++ (HQ). Frame-level AUC on the DFDC preview (DFDCp) test set (cross-dataset), 10 frames per video, faces cropped with RetinaFace and resized to 224x224, ViT small backbone (pretrained), prediction from the fused head, column DFDCp AUC.
+  protocol_id: null
+  metric: auroc
+  value: 78.01
+  source: Table VII
+  checked: false
+notes: Read arXiv v1. Table VII also gives FF++ accuracy and AUC on WildDeepfake (76.02). Its DFDC value (72.98) is not recorded because the paper tests only on the DFDC videos that contain one subject. Tables I to III give evaluation models and PCL, LTTD and CADDM detectors supervised by FoCus maps, trained on FF++ (HQ or LQ), and Tables V and VI are ablations; these are not recorded. The text says FoCus is best on DFDC in Table VII, but SFDG has a higher value there (73.64).

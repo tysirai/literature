@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unlocking the Hidden Potential of CLIP in Generalizable Deepfake Detection
+  authors:
+  - Andrii Yermakov
+  - Jan Cech
+  - Jiri Matas
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.19683'
+method: CLIP ViT-L/14 with LN-tuning
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/yermandy/deepfake-detection
+weights: https://github.com/yermandy/deepfake-detection
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Video-level AUROC, mean of the predictions on 32 frames per video; CLIP ViT-L/14 image encoder (OpenAI) with LN-tuning, L2 normalization, uniformity and alignment losses and slerp augmentation; column CDFv2.
+  protocol_id: null
+  metric: auroc
+  value: 96.62
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23). Video-level AUROC, mean of the predictions on 32 frames per video; CLIP ViT-L/14 image encoder (OpenAI) with LN-tuning, L2 normalization, uniformity and alignment losses and slerp augmentation; column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 87.15
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. The paper calls its model Proposed; the method name here is descriptive. The same repository link is given for code and model weights. Also reports DFD, FFIW and DeepSpeak v1.0 (DSv1), not recorded. The custom validation set includes 15% of the FF++ test set (Section 4.1). Table 2 lists fewer test videos than the original datasets where the face detector failed. Table 4 is an ablation whose last row equals the Table 3 values.

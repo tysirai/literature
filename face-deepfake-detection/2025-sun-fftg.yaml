@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards General Visual-Linguistic Face Forgery Detection(V2)
+  authors:
+  - Ke Sun
+  - Shen Chen
+  - Taiping Yao
+  - Ziyin Zhou
+  - Jiayi Ji
+  - Xiaoshuai Sun
+  - Chia-Wen Lin
+  - Rongrong Ji
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2502.20698'
+method: FFTG
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/skJack/VLFFD.git
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame level, column FF++ AUC (intra-domain), tested on FF++ (HQ), CLIP ViT-L/14 image encoder fine-tuned with FFTG text annotations, output of the image feature classification branch.
+  protocol_id: null
+  metric: auroc
+  value: 99.16
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame level, column DFDC-P AUC (1133 real and 4080 fake videos in the dataset), CLIP ViT-L/14 image encoder fine-tuned with FFTG text annotations, output of the image feature classification branch.
+  protocol_id: null
+  metric: auroc
+  value: 83.21
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame level, column Celeb-DF AUC (version not stated), CLIP ViT-L/14 image encoder fine-tuned with FFTG text annotations, output of the image feature classification branch.
+  protocol_id: null
+  metric: auroc
+  value: 83.15
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Not recorded: EER; DFD and WildDeepfake; the average AUC over five datasets and the annotation scores (Table 1); the accuracy of the fine-tuned LLaVA model on FF++ and Celeb-DF (Table 1); ablations (Tables 3 and 4); cross-manipulation results (Table 5) and leave-one-manipulation-out accuracy (Table 6). The reference for Celeb-DF is the arXiv paper 1909.12962 and no video counts are given.'

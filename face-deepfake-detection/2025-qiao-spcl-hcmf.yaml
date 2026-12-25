@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Generalizable Deepfake Detection with Spatial-Frequency Collaborative Learning and Hierarchical Cross-Modal Fusion
+  authors:
+  - Mengyu Qiao
+  - Runze Tian
+  - Yang Wang
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2504.17223'
+method: SPCL-HCMF
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ, c23). Intra-dataset test on FF++ (HQ, c23), split of 720, 140 and 140 videos. AUC at the image (frame) level; spatial backbone EfficientNet-B4 pre-trained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 99.58
+  source: Table 1, Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (LQ, c40). Intra-dataset test on FF++ (LQ, c40), split of 720, 140 and 140 videos. AUC at the image (frame) level; spatial backbone EfficientNet-B4 pre-trained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 94.21
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ, c23). 50 frames per video, cross-dataset test, column Celeb-DF(v2). AUC at the image (frame) level; spatial backbone EfficientNet-B4 pre-trained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 74.68
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ, c23). 50 frames per video, cross-dataset test, column DFDC. AUC at the image (frame) level; spatial backbone EfficientNet-B4 pre-trained on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 73.71
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The tables name the method SPCL-HCMF, the text calls the framework Spatial-Frequency Collaborative Learning (SFCL) with Hierarchical Cross-Modal Fusion (HCMF). The full-model rows of Tables 3 and 4 repeat the FF++ (c23) value. Not recorded: accuracy (Table 1), ablations (Tables 3 and 4).'

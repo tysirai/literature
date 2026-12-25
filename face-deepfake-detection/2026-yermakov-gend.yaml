@@ -1,0 +1,129 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deepfake Detection that Generalizes Across Benchmarks
+  authors:
+  - Andrii Yermakov
+  - Jan Cech
+  - Jiri Matas
+  - Mario Fritz
+  year: 2026
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv61042.2026.00082
+  arxiv: '2508.06248'
+method: GenD
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/yermandy/GenD
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: GenD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column CDFv2, CLIP ViT-L/14 image encoder, layer normalization tuning.
+  protocol_id: null
+  metric: auroc
+  value: 96.0
+  source: Table 2
+  checked: false
+  notes: Table 4 gives another value for the same model and setting (mean over five seeds).
+- dataset: DFDC
+  method: GenD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column DFDC, CLIP ViT-L/14 image encoder, layer normalization tuning.
+  protocol_id: null
+  metric: auroc
+  value: 87.1
+  source: Table 2
+  checked: false
+  notes: Table 4 gives another value for the same model and setting (mean over five seeds).
+- dataset: Celeb-DF-v2
+  method: GenD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column CDFv2, CLIP ViT-L/14 image encoder, layer normalization tuning. Mean over five training seeds.
+  protocol_id: null
+  metric: auroc
+  value: 94.6
+  source: Table 4
+  checked: false
+  notes: Mean over five training seeds; Table 2 gives another value for the same model and setting.
+- dataset: DFDC
+  method: GenD (CLIP)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column DFDC, CLIP ViT-L/14 image encoder, layer normalization tuning. Mean over five training seeds.
+  protocol_id: null
+  metric: auroc
+  value: 86.4
+  source: Table 4
+  checked: false
+  notes: Mean over five training seeds; Table 2 gives another value for the same model and setting.
+- dataset: Celeb-DF-v2
+  method: GenD (PE)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column CDFv2, PEcoreL image encoder, layer normalization tuning.
+  protocol_id: null
+  metric: auroc
+  value: 95.8
+  source: Table 2
+  checked: false
+  notes: Table 4 gives another value for the same model and setting (mean over five seeds).
+- dataset: DFDC
+  method: GenD (PE)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column DFDC, PEcoreL image encoder, layer normalization tuning.
+  protocol_id: null
+  metric: auroc
+  value: 81.6
+  source: Table 2
+  checked: false
+  notes: Table 4 gives another value for the same model and setting (mean over five seeds).
+- dataset: Celeb-DF-v2
+  method: GenD (PE)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column CDFv2, PEcoreL image encoder, layer normalization tuning. Mean over five training seeds.
+  protocol_id: null
+  metric: auroc
+  value: 95.0
+  source: Table 4
+  checked: false
+  notes: Mean over five training seeds; Table 2 gives another value for the same model and setting.
+- dataset: DFDC
+  method: GenD (PE)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column DFDC, PEcoreL image encoder, layer normalization tuning. Mean over five training seeds.
+  protocol_id: null
+  metric: auroc
+  value: 82.2
+  source: Table 4
+  checked: false
+  notes: Mean over five training seeds; Table 2 gives another value for the same model and setting.
+- dataset: Celeb-DF-v2
+  method: GenD (DINO)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column CDFv2, DINOv3 ViT-L/16 image encoder, layer normalization tuning.
+  protocol_id: null
+  metric: auroc
+  value: 92.2
+  source: Table 2
+  checked: false
+  notes: Table 4 gives another value for the same model and setting (mean over five seeds).
+- dataset: DFDC
+  method: GenD (DINO)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column DFDC, DINOv3 ViT-L/16 image encoder, layer normalization tuning.
+  protocol_id: null
+  metric: auroc
+  value: 84.7
+  source: Table 2
+  checked: false
+  notes: Table 4 gives another value for the same model and setting (mean over five seeds).
+- dataset: Celeb-DF-v2
+  method: GenD (DINO)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column CDFv2, DINOv3 ViT-L/16 image encoder, layer normalization tuning. Mean over five training seeds.
+  protocol_id: null
+  metric: auroc
+  value: 92.5
+  source: Table 4
+  checked: false
+  notes: Mean over five training seeds; Table 2 gives another value for the same model and setting.
+- dataset: DFDC
+  method: GenD (DINO)
+  protocol_stated: Trained on FaceForensics++ (c23). Video level (average of the probabilities of 32 frames), column DFDC, DINOv3 ViT-L/16 image encoder, layer normalization tuning. Mean over five training seeds.
+  protocol_id: null
+  metric: auroc
+  value: 85.6
+  source: Table 4
+  checked: false
+  notes: Mean over five training seeds; Table 2 gives another value for the same model and setting.
+notes: 'Read arXiv v4. Table 2 and Table 4 give different values for the three GenD variants; the text says that all GenD values except those of Table 2 are averaged over five seeds. The DFDC test set is 2500 real and 2500 fake videos, less 185 and 111 face detection failures (Table 1). Not recorded: DFD, UADFV, FaceShifter, FFIW, KoDF, FakeAVCeleb, DFDM, PolyGlotFake, IDForge, DeepSpeak v1.1 and v2.0, Celeb-DF++ (CDFv3) and the means over datasets; the FF++ values per manipulation and their mean (Table 3); the values of ForAda and Effort; ablations and paired versus unpaired training (Table 6, Tables S1, S2, S8); AP, EER and TPR at fixed FPR (Tables S4 to S7); models trained on other sets and robustness curves.'

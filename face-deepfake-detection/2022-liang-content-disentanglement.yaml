@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploring Disentangled Content Information for Face Forgery Detection
+  authors:
+  - Jiahao Liang
+  - Huafeng Shi
+  - Weihong Deng
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-19781-9_8
+  arxiv: '2207.09202'
+method: Content information disentanglement framework
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: Gram-Net + Ours
+  protocol_stated: Trained on FaceForensics++-DF. Level not stated. FaceForensics++ is used in the LQ version by default. Cross-dataset evaluation, column Celeb-DF (Test) AUC. Backbone ResNet-18, row Gram-Net + Ours.
+  protocol_id: null
+  metric: auroc
+  value: 74.94
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: RFM + Ours
+  protocol_stated: Trained on FaceForensics++-DF. Level not stated. FaceForensics++ is used in the LQ version by default. Cross-dataset evaluation, column Celeb-DF (Test) AUC. Backbone Xception, row RFM + Ours.
+  protocol_id: null
+  metric: auroc
+  value: 74.44
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: ResNet-50 + Ours
+  protocol_stated: Trained on FaceForensics++-DF. Level not stated. FaceForensics++ is used in the LQ version by default. Cross-dataset evaluation, column Celeb-DF (Test) AUC. Backbone ResNet-50, row ResNet-50 + Ours.
+  protocol_id: null
+  metric: auroc
+  value: 74.71
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Xception + Ours
+  protocol_stated: Trained on FaceForensics++-DF. Level not stated. FaceForensics++ is used in the LQ version by default. Cross-dataset evaluation, column Celeb-DF (Test) AUC. Backbone Xception, row Xception + Ours.
+  protocol_id: null
+  metric: auroc
+  value: 76.91
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: ResNest-50 + Ours
+  protocol_stated: Trained on FaceForensics++-DF. Level not stated. FaceForensics++ is used in the LQ version by default. Cross-dataset evaluation, column Celeb-DF (Test) AUC. Backbone ResNest-50, row ResNest-50 + Ours.
+  protocol_id: null
+  metric: auroc
+  value: 82.38
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The framework is embedded in five detectors; each result names the row of Table 3. The FF++-DF column of Table 3 is accuracy (caption) and is not recorded. Table 1 (accuracy on FF++ LQ per manipulation method), Table 2 (cross-manipulation AUC on FF++ c40), the ablation (Tables 4 and 5, Table 4 repeats 76.91) and the unbalanced datasets (Table 6) are not recorded.

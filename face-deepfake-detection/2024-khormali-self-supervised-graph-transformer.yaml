@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Supervised Graph Transformer for Deepfake Detection
+  authors:
+  - Aminollah Khormali
+  - Jiann-Shiun Yuan
+  year: 2024
+  venue: IEEE Access
+  doi: 10.1109/access.2024.3392512
+  arxiv: '2307.15019'
+method: Self-supervised graph Transformer
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. In-dataset setting, level not stated, column AUC (%), row FaceForensics++ (Raw), raw videos. Graph Transformer on the features of a self-supervised vision Transformer that is pre-trained on the training sets of FaceForensics++, Celeb-DF (V2) and WildDeepfake.
+  protocol_id: null
+  metric: auroc
+  value: 99.96
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. In-dataset setting, level not stated, column AUC (%), row FaceForensics++ (HQ), slightly compressed videos (HQ). Graph Transformer on the features of a self-supervised vision Transformer that is pre-trained on the training sets of FaceForensics++, Celeb-DF (V2) and WildDeepfake.
+  protocol_id: null
+  metric: auroc
+  value: 99.34
+  source: Table I
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. In-dataset setting, level not stated, column AUC (%), row FaceForensics++ (LQ), heavily compressed videos (LQ). Graph Transformer on the features of a self-supervised vision Transformer that is pre-trained on the training sets of FaceForensics++, Celeb-DF (V2) and WildDeepfake.
+  protocol_id: null
+  metric: auroc
+  value: 95.16
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on Celeb-DF (V2). In-dataset setting, level not stated, column AUC (%), row Celeb-DF (V2). Graph Transformer on the features of a self-supervised vision Transformer that is pre-trained on the training sets of FaceForensics++, Celeb-DF (V2) and WildDeepfake.
+  protocol_id: null
+  metric: auroc
+  value: 99.43
+  source: Table I
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++. Cross-dataset generalization, level not stated, column DFDC (named DeepFake Detection Challenge; the paper cites the preview dataset paper and describes over 4,000 manipulated videos from 1,000 real videos). Graph Transformer on the features of a self-supervised vision Transformer that is pre-trained on the training sets of FaceForensics++, Celeb-DF (V2) and WildDeepfake.
+  protocol_id: null
+  metric: auroc
+  value: 77.3
+  source: Table II
+  checked: false
+  notes: Recorded as DFDC-Preview from the citation and the description; the table writes DFDC.
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++. Cross-dataset generalization, level not stated, column CDF, Celeb-DF (V2). Graph Transformer on the features of a self-supervised vision Transformer that is pre-trained on the training sets of FaceForensics++, Celeb-DF (V2) and WildDeepfake.
+  protocol_id: null
+  metric: auroc
+  value: 87.9
+  source: Table II
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. Comparison with state of the art, frame-level analysis, compression not stated in the table (the paper says the HQ version is predominantly used), column FaceForensics++ AUC (%). Graph Transformer on the features of a self-supervised vision Transformer that is pre-trained on the training sets of FaceForensics++, Celeb-DF (V2) and WildDeepfake.
+  protocol_id: null
+  metric: auroc
+  value: 99.9
+  source: Table VI
+  checked: false
+  notes: Table I gives 99.96 (Raw), 99.34 (HQ) and 95.16 (LQ) for this dataset.
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. Robustness experiment, column Clean (no perturbation), model trained over grayscale clips with horizontal flipping and random cropping only, level and compression not stated. Graph Transformer on the features of a self-supervised vision Transformer that is pre-trained on the training sets of FaceForensics++, Celeb-DF (V2) and WildDeepfake.
+  protocol_id: null
+  metric: auroc
+  value: 99.7
+  source: Table V
+  checked: false
+notes: 'Read arXiv v1. Not recorded: accuracy; WildDeepfake, DeeperForensics and FaceShifter values; the average of Table II; cross-manipulation (Table III) and cross-compression (Table IV) values on single manipulation types; values under perturbations (Table V); ablations on Celeb-DF (V2) (Table VII). Table VI repeats the Celeb-DF (V2) value of Table I rounded to 99.4 (frame level), not recorded again. The self-supervised pre-training uses the training sets of FaceForensics++, Celeb-DF (V2) and WildDeepfake, also for the cross-dataset test on Celeb-DF (V2).'

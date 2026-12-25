@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Forensics Adapter: Unleashing CLIP for Generalizable Face Forgery Detection'
+  authors:
+  - Xinjie Cui
+  - Yuezun Li
+  - Delong Zhu
+  - Jiaran Zhou
+  - Junyu Dong
+  - Siwei Lyu
+  year: 2026
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2026.3706492
+  arxiv: '2411.19715'
+method: Forensics Adapter
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/OUC-VAS/ForensicsAdapter
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: Forensics Adapter
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column CDF-v2, printed as 0.900.
+  protocol_id: null
+  metric: auroc
+  value: 90.0
+  source: Table I
+  checked: false
+- dataset: DFDC
+  method: Forensics Adapter
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column DFDC, printed as 0.843.
+  protocol_id: null
+  metric: auroc
+  value: 84.3
+  source: Table I
+  checked: false
+- dataset: DFDC-Preview
+  method: Forensics Adapter
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column DFDCP, printed as 0.890.
+  protocol_id: null
+  metric: auroc
+  value: 89.0
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Forensics Adapter
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, video-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column CDF-v2, printed as 0.957.
+  protocol_id: null
+  metric: auroc
+  value: 95.7
+  source: Table II
+  checked: false
+- dataset: DFDC
+  method: Forensics Adapter
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, video-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column DFDC, printed as 0.872.
+  protocol_id: null
+  metric: auroc
+  value: 87.2
+  source: Table II
+  checked: false
+- dataset: DFDC-Preview
+  method: Forensics Adapter
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, video-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column DFDCP, printed as 0.929.
+  protocol_id: null
+  metric: auroc
+  value: 92.9
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Forensics Adapter++
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column CDF-v2, printed as 0.903.
+  protocol_id: null
+  metric: auroc
+  value: 90.3
+  source: Table I
+  checked: false
+- dataset: DFDC
+  method: Forensics Adapter++
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column DFDC, printed as 0.863.
+  protocol_id: null
+  metric: auroc
+  value: 86.3
+  source: Table I
+  checked: false
+- dataset: DFDC-Preview
+  method: Forensics Adapter++
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column DFDCP, printed as 0.900.
+  protocol_id: null
+  metric: auroc
+  value: 90.0
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Forensics Adapter++
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, video-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column CDF-v2, printed as 0.940.
+  protocol_id: null
+  metric: auroc
+  value: 94.0
+  source: Table II
+  checked: false
+- dataset: DFDC
+  method: Forensics Adapter++
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, video-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column DFDC, printed as 0.887.
+  protocol_id: null
+  metric: auroc
+  value: 88.7
+  source: Table II
+  checked: false
+- dataset: DFDC-Preview
+  method: Forensics Adapter++
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, video-level AUC; CLIP ViT-L/14 with adapter, 32 frames per video, RetinaFace crops, DeepfakeBench configuration. Column DFDCP, printed as 0.947.
+  protocol_id: null
+  metric: auroc
+  value: 94.7
+  source: Table II
+  checked: false
+notes: 'Read arXiv v4. Also reported and not recorded: CDF-v1, DFD and WildDeepfake (Tables I and II), ablations with AUC, AP and EER, robustness curves under perturbations, and AUC on whole face images from GAN and diffusion generators (Table XIX). Table III repeats the video-level values of CDF-v2 and DFDC. No result on FaceForensics++ as a test set.'

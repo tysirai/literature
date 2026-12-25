@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking gradient operator for exposing AI-enabled face forgeries
+  authors:
+  - Zhiqing Guo
+  - Gaobo Yang
+  - Dengyong Zhang
+  - Ming Xia
+  year: 2023
+  venue: Expert Systems with Applications
+  doi: 10.1016/j.eswa.2022.119361
+  arxiv: '2205.00767'
+method: GocNet
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/EricGzq/GocNet-pytorch
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c23). Tested on the FF++ c23 (HQ) videos; level not stated (face frames extracted from the videos, resized to 299x299); dual-stream ResNet-18 with TP and MTA modules; column AUC(%) C23.
+  protocol_id: null
+  metric: auroc
+  value: 97.55
+  source: Table VI
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c40). Tested on the FF++ c40 (LQ) videos; level not stated (face frames extracted from the videos, resized to 299x299); dual-stream ResNet-18 with TP and MTA modules; column AUC(%) C40.
+  protocol_id: null
+  metric: auroc
+  value: 94.21
+  source: Table VI
+  checked: false
+- dataset: Celeb-DF-v2
+  method: GocNet-HQ
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test on Celeb-DF (5,639 deepfake videos); level not stated; row GocNet-HQ, training dataset printed as FaceForensics++ dataset.
+  protocol_id: null
+  metric: auroc
+  value: 59.46
+  source: Table X
+  checked: false
+- dataset: Celeb-DF-v2
+  method: GocNet-LQ
+  protocol_stated: Trained on FaceForensics++ (c40). Cross-dataset test on Celeb-DF (5,639 deepfake videos); level not stated; row GocNet-LQ, training dataset printed as FaceForensics++ dataset.
+  protocol_id: null
+  metric: auroc
+  value: 67.43
+  source: Table X
+  checked: false
+notes: 'Read arXiv v1. The DFDC value (AUC 95.97, Table VIII) is not recorded because the experiments use a random selection of 2,891 real and 20,210 fake DFDC videos, not the full dataset. Table VIII states no compression level. Also reported and not recorded: DFD, the HFF image dataset, ACC and EER, and the module comparisons and ablations on FF++ LQ (Tables II to V). The setting of Section IV states that FF++ c23 is HQ and c40 is LQ.'

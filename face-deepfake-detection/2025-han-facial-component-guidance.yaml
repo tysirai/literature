@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards More General Video-based Deepfake Detection through Facial Component Guided Adaptation for Foundation Model
+  authors:
+  - Yue-Hua Han
+  - Tai-Ming Huang
+  - Kai-Lung Hua
+  - Jun-Cheng Chen
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.02141
+  arxiv: '2404.05583'
+method: Facial Component Guidance side-network decoder
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ), training subset. Cross-dataset, video-level AUROC in percent, column CDF, CLIP ViT-L/14 image encoder with spatial and temporal side-network modules and Facial Component Guidance, 10 frames per clip.
+  protocol_id: null
+  metric: auroc
+  value: 95.0
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ with random flipping and random resize cropping augmentations only. FF++ testing subset, compression not stated, clean videos (column Clean), level not stated in the table, model denoted Ours with a dagger, CLIP ViT-L/14.
+  protocol_id: null
+  metric: auroc
+  value: 99.2
+  source: Table 6
+  checked: false
+  notes: Model of the robustness protocol of Section 4.7, trained with other augmentations than the model of Table 1.
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ with random flipping and random resize cropping augmentations only. Cross-dataset on CDF, clean videos (column Clean), level not stated in the table, model denoted Ours with a dagger, CLIP ViT-L/14.
+  protocol_id: null
+  metric: auroc
+  value: 91.0
+  source: Table 6
+  checked: false
+  notes: Model of the robustness protocol of Section 4.7, trained with other augmentations than the model of Table 1.
+notes: 'Read arXiv v3. The paper gives the whole framework no name. DFDC values (81.8 in Table 1) are not recorded because they are on a subset of 3,814 of the 5,000 test samples (footnote 3). Also reported and not recorded: FaceShifter, DeeperForensics-1.0 and WildDeepfake AUC (Table 1), leave-one-manipulation-out values (Table 3), ablations and reduced training data (Tables 2, 4, 5, 7 and 8), perturbed videos (Table 6), 56 AI avatar videos (AUC 86.1) and diffusion generated face images (average precision, Tables 9 and 10).'

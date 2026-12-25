@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Implicit Identity Driven Deepfake Face Swapping Detection
+  authors:
+  - Baojin Huang
+  - Zhongyuan Wang
+  - Jifan Yang
+  - Jiaxin Ai
+  - Qin Zou
+  - Qian Wang
+  - Dengpan Ye
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.00436
+  arxiv: null
+method: IID
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (C23). In-dataset test on FF++(C23). 50 frames per video, faces aligned with RetinaFace at 224 x 224, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 99.32
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset test. 50 frames per video, faces aligned with RetinaFace at 224 x 224, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 83.8
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset test, DFDC test set given as 1,133 real and 4,080 fake videos. 50 frames per video, faces aligned with RetinaFace at 224 x 224, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 81.23
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (C40). Cross-dataset test, low-quality setting. 50 frames per video, faces aligned with RetinaFace at 224 x 224, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 82.04
+  source: Table 3
+  checked: false
+notes: Read the open-access copy of the publisher. DFD results, EER and accuracy are printed and not recorded, as are the cross-manipulation (Table 4) and multi-source manipulation (Table 5) results. The FF++ value of Table 3 (96.79) is on the Deepfakes class only and is not recorded. The ablation on Celeb-DF and DFDC (Table 1) repeats the values of the full model. The paper gives the DFDC test set as 1,133 real and 4,080 fake videos and cites the DFDC dataset paper (arXiv 2006.07397); these counts are not those of a test set of 5,000 videos that other papers give for the full version.

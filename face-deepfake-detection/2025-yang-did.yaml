@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CrossDF: improving cross-domain deepfake detection with deep information decomposition'
+  authors:
+  - Shanmin Yang
+  - Hui Guo
+  - Shu Hu
+  - Bin Zhu
+  - Ying Fu
+  - Siwei Lyu
+  - Xi Wu
+  - Xin Wang
+  year: 2025
+  venue: Frontiers in Big Data
+  doi: 10.3389/fdata.2025.1669488
+  arxiv: '2310.00359'
+method: DID (Deep Information Decomposition)
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: EfficientNet-v2-L + DID
+  protocol_stated: Trained on FaceForensics++ (HQ, c23). Intra-dataset test on the FF++ test split with its four manipulation methods; column Intra-dataset AUC, printed as 0.970. Frame images, EfficientNet v2-L backbone pre-trained on ImageNet, faces converted to grayscale; level (frame or video) not stated, the compared baselines are described as frame-level.
+  protocol_id: null
+  metric: auroc
+  value: 97.0
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: EfficientNet-v2-L + DID
+  protocol_stated: Trained on FaceForensics++ (HQ, c23). Cross-dataset test on the Celeb-DF v2 test set; column Cross-dataset AUC, printed as 0.779. Frame images, EfficientNet v2-L backbone pre-trained on ImageNet, faces converted to grayscale; level (frame or video) not stated, the compared baselines are described as frame-level.
+  protocol_id: null
+  metric: auroc
+  value: 77.9
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: EfficientNet-v2-L + DID
+  protocol_stated: Trained on a subset of DFFD (excluding inaccessible deepfake videos). Cross-dataset test on Celeb-DF V2, printed as 0.763. Frame images, EfficientNet v2-L backbone pre-trained on ImageNet, faces converted to grayscale; level (frame or video) not stated, the compared baselines are described as frame-level.
+  protocol_id: null
+  metric: auroc
+  value: 76.3
+  source: Table II
+  checked: false
+  notes: The same AUC 0.763 and EER 0.302 are printed for the w/o Adom row of Table III.
+- dataset: Celeb-DF-v2
+  method: ResNet50 + DID
+  protocol_stated: Trained on a subset of DFFD (excluding inaccessible deepfake videos). Cross-dataset test on Celeb-DF V2, printed as 0.727. ResNet50 backbone; level (frame or video) not stated.
+  protocol_id: null
+  metric: auroc
+  value: 72.7
+  source: Table II
+  checked: false
+notes: Read arXiv v3 (laid out as an IEEE Transactions on Multimedia manuscript). Equal error rate is printed in Tables II and III and is not recorded; ablations (Table III, Figure 4) are not recorded. The w/o Adom row of Table III, the alpha = 1.0 run of the text and the EfficientNet-v2-L + DID row of Table II all give AUC 0.763; Table III does not name its training set.

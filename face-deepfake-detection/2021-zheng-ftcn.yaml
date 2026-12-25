@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploring Temporal Coherence for More General Video Face Forgery Detection
+  authors:
+  - Yinglin Zheng
+  - Jianmin Bao
+  - Dong Chen
+  - Ming Zeng
+  - Fang Wen
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01477
+  arxiv: '2108.06693'
+method: FTCN
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Trained on all four types of fake data, cross-dataset test, video-level AUC; 3D R50-FTCN with Temporal Transformer, trained from scratch; column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 86.9
+  source: Table 4
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Trained on all four types of fake data, cross-dataset test, video-level AUC; 3D R50-FTCN with Temporal Transformer, trained from scratch; column DFDC, which the paper defines as the DeepFake Detection Challenge Preview dataset.
+  protocol_id: null
+  metric: auroc
+  value: 74.0
+  source: Table 4
+  checked: false
+  notes: The reference cited for this dataset is the paper of the full DFDC dataset, and the values of other methods in the same column are taken from LipForensics, which tests on a subset of the full DFDC test set.
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Not recorded: FaceShifter, DeeperForensics, the cross-manipulation AUC (Table 2), the values under perturbations (Figure 4, curves only) and the ablation tables (Tables 5 to 8). The paper reports no AUC on FaceForensics++ with all methods together.'

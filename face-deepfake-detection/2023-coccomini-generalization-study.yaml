@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: On the Generalization of Deep Learning Models in Video Deepfake Detection
+  authors:
+  - Davide Alessandro Coccomini
+  - Roberto Caldelli
+  - Fabrizio Falchi
+  - Claudio Gennaro
+  year: 2023
+  venue: Journal of Imaging
+  doi: 10.3390/jimaging9050089
+  arxiv: null
+method: null
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: DFDC-Preview
+  method: EfficientNet-V2-M
+  protocol_stated: Trained on ForgeryNet (ID-Remained). Cross-dataset test on the DFDC Preview test set; video-level AUC; EfficientNet-V2-M pretrained on ImageNet-21k; column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 50.0
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  method: EfficientNet-V2-M
+  protocol_stated: Trained on ForgeryNet (ID-Replaced). Cross-dataset test on the DFDC Preview test set; video-level AUC; EfficientNet-V2-M pretrained on ImageNet-21k; column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 50.1
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  method: ViT-Base
+  protocol_stated: Trained on ForgeryNet (ID-Remained). Cross-dataset test on the DFDC Preview test set; video-level AUC; ViT-Base pretrained on ImageNet-21k; column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 51.0
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  method: ViT-Base
+  protocol_stated: Trained on ForgeryNet (ID-Replaced). Cross-dataset test on the DFDC Preview test set; video-level AUC; ViT-Base pretrained on ImageNet-21k; column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 57.2
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  method: Swin-Small
+  protocol_stated: Trained on ForgeryNet (ID-Remained). Cross-dataset test on the DFDC Preview test set; video-level AUC; Swin-Small pretrained on ImageNet-21k; column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 58.7
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  method: Swin-Small
+  protocol_stated: Trained on ForgeryNet (ID-Replaced). Cross-dataset test on the DFDC Preview test set; video-level AUC; Swin-Small pretrained on ImageNet-21k; column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 71.2
+  source: Table 3
+  checked: false
+notes: Read the open-access copy of the publisher. EfficientNetV2-M, ViT-Base and Swin-Small are fine-tuned on frames of ForgeryNet subsets. The in-dataset and cross-manipulation results on ForgeryNet are accuracies shown in figures. The AUC values of other methods on DFDC Preview in Table 3 are cited and not recorded. The values of Table 4 (training on a single manipulation method of ForgeryNet) are not recorded.

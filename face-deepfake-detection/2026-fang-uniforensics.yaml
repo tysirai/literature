@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UniForensics: Face Forgery Detection via General Facial Representation'
+  authors:
+  - Ziyuan Fang
+  - Hanqing Zhao
+  - Tianyi Wei
+  - Wenbo Zhou
+  - Ming Wan
+  - Zhanyi Wang
+  - Weiming Zhang
+  - Nenghai Yu
+  year: 2026
+  venue: IEEE Transactions on Dependable and Secure Computing
+  doi: 10.1109/tdsc.2025.3627420
+  arxiv: '2407.19079'
+method: UniForensics
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (original videos and all four fake types, raw). Cross-dataset evaluation, column Celeb-DFv2. FaRL-initialised UniFormerV2-B/16, video level.
+  protocol_id: null
+  metric: auroc
+  value: 95.3
+  source: Table II
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (original videos and all four fake types, raw). Cross-dataset evaluation, column DFDC. FaRL-initialised UniFormerV2-B/16, video level.
+  protocol_id: null
+  metric: auroc
+  value: 77.2
+  source: Table II
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on uncompressed FF++. Tested on unperturbed FF++ videos, column Clean of the robustness evaluation. FaRL-initialised UniFormerV2-B/16, video level.
+  protocol_id: null
+  metric: auroc
+  value: 99.5
+  source: Table III
+  checked: false
+notes: Read arXiv v1. Also reports FaceShifter (Tables II, IV to IX), leave-one-manipulation-out AUC on FF++ (Table I), AUC under video corruptions (Table III, Fig. 3) and ablations (Tables IV to IX); these are not recorded.

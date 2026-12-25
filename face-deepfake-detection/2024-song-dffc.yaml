@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Generic Deepfake Detection with Dynamic Curriculum
+  authors:
+  - Wentang Song
+  - Yuzhen Lin
+  - Bin Li
+  year: 2024
+  venue: ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/icassp48485.2024.10448345
+  arxiv: '2410.11162'
+method: DFFC
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: Xception + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, Xception detector initialized with ImageNet weights and trained with DFFC, column CDF, version not stated (the cited reference is the CVPR 2020 Celeb-DF paper).
+  protocol_id: null
+  metric: auroc
+  value: 82.12
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: ENb4 + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, EfficientNet (ENb4) detector initialized with ImageNet weights and trained with DFFC, column CDF, version not stated (the cited reference is the CVPR 2020 Celeb-DF paper).
+  protocol_id: null
+  metric: auroc
+  value: 85.01
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: MAT + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, MAT detector initialized with ImageNet weights and trained with DFFC, column CDF, version not stated (the cited reference is the CVPR 2020 Celeb-DF paper).
+  protocol_id: null
+  metric: auroc
+  value: 84.37
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Swin + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, SwinTransformerV2 (Swin) detector initialized with ImageNet weights and trained with DFFC, column CDF, version not stated (the cited reference is the CVPR 2020 Celeb-DF paper).
+  protocol_id: null
+  metric: auroc
+  value: 92.26
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: SPSL + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, SPSL detector initialized with ImageNet weights and trained with DFFC, column CDF, version not stated (the cited reference is the CVPR 2020 Celeb-DF paper).
+  protocol_id: null
+  metric: auroc
+  value: 82.24
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: SRM + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, SRM detector initialized with ImageNet weights and trained with DFFC, column CDF, version not stated (the cited reference is the CVPR 2020 Celeb-DF paper).
+  protocol_id: null
+  metric: auroc
+  value: 81.42
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: Xception + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, Xception detector initialized with ImageNet weights and trained with DFFC, column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 81.61
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: ENb4 + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, EfficientNet (ENb4) detector initialized with ImageNet weights and trained with DFFC, column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 89.33
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: MAT + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, MAT detector initialized with ImageNet weights and trained with DFFC, column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 82.87
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: Swin + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, SwinTransformerV2 (Swin) detector initialized with ImageNet weights and trained with DFFC, column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 90.63
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: SPSL + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, SPSL detector initialized with ImageNet weights and trained with DFFC, column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 82.1
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  method: SRM + DFFC
+  protocol_stated: Trained on FF++/DF (HQ). Video-level AUC, cross-dataset, SRM detector initialized with ImageNet weights and trained with DFFC, column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 85.99
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The title of this version reads "Towards General Deepfake Detection with Dynamic Curriculum". DFFC is a training strategy applied to six detectors; only the rows with DFFC are recorded (rows without it and with DIH only are not). Also reported: WildDeepfake and DFD (Table 2), the in-manipulation column DF, cross-manipulation AUC (Table 3) and frame-level accuracy on FF++ (LQ) (Table 1).'

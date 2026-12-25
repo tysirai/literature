@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: Common Sense Reasoning for Deepfake Detection
+  authors:
+  - Yue Zhang
+  - Ben Colman
+  - Xiao Guo
+  - Ali Shahriyari
+  - Gaurav Bharaj
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-73223-2_22
+  arxiv: '2402.00126'
+method: DD-VQA enhanced deepfake detection (BLIP-TI)
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: XceptionNet (ours)
+  protocol_stated: Trained on FF++ (c40). Intra-testing, AUC, column FF++ (c40), test videos c40, XceptionNet enhanced with the BLIP-TI representation (BLIP-base, ViT-B/16, fine-tuned on DD-VQA, which is built from FF++ frames), level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 92.24
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: XceptionNet (ours)
+  protocol_stated: Trained on FF++ (c40). Cross-testing, AUC, column Celeb-DF, version not stated, XceptionNet enhanced with the BLIP-TI representation (BLIP-base, ViT-B/16, fine-tuned on DD-VQA, which is built from FF++ frames), level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 64.3
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: HiFi-Net (ours)
+  protocol_stated: Trained on FF++ (c40). Intra-testing, AUC, column FF++ (c40), test videos c40, HiFi-Net enhanced with the BLIP-TI representation (BLIP-base, ViT-B/16, fine-tuned on DD-VQA, which is built from FF++ frames), level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 95.14
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: HiFi-Net (ours)
+  protocol_stated: Trained on FF++ (c40). Cross-testing, AUC, column Celeb-DF, version not stated, HiFi-Net enhanced with the BLIP-TI representation (BLIP-base, ViT-B/16, fine-tuned on DD-VQA, which is built from FF++ frames), level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 71.0
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: SBIs (ours)
+  protocol_stated: Trained on FF++ (raw), real images only. Intra-testing, AUC, column FF++ (c40), test videos c40, SBIs enhanced with the BLIP-TI representation (BLIP-base, ViT-B/16, fine-tuned on DD-VQA, which is built from FF++ frames), level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 99.67
+  source: Table 3
+  checked: false
+  notes: The SBIs rows print no ACC; the baseline values 99.64 and 93.18 of this block are not recorded.
+- dataset: Celeb-DF-v2
+  method: SBIs (ours)
+  protocol_stated: Trained on FF++ (raw), real images only. Cross-testing, AUC, column Celeb-DF, version not stated, SBIs enhanced with the BLIP-TI representation (BLIP-base, ViT-B/16, fine-tuned on DD-VQA, which is built from FF++ frames), level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 93.98
+  source: Table 3
+  checked: false
+  notes: The SBIs rows print no ACC; the baseline values 99.64 and 93.18 of this block are not recorded.
+- dataset: FaceForensics++
+  method: RECCE (ours)
+  protocol_stated: Trained on FF++ (c40). Intra-testing, AUC, column FF++ (c40), test videos c40, RECCE enhanced with the BLIP-TI representation (BLIP-base, ViT-B/16, fine-tuned on DD-VQA, which is built from FF++ frames), level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 95.36
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: RECCE (ours)
+  protocol_stated: Trained on FF++ (c40). Cross-testing, AUC, column Celeb-DF, version not stated, RECCE enhanced with the BLIP-TI representation (BLIP-base, ViT-B/16, fine-tuned on DD-VQA, which is built from FF++ frames), level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 70.21
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The paper builds the DD-VQA dataset (question and answer pairs on FF++ frames) and adds the representation of BLIP fine-tuned on it to four detectors; the printed link https://github.com/Reality-Defender/Research-DD-VQA is given for the dataset. Also reported and not recorded: WildDeepfake AUC, ACC and EER (Table 3), the baseline and RECCE-BLIP rows of Table 3, and accuracy, F1 and text generation measures on DD-VQA and SeqDeepfake (Tables 2, 4, 5 and 6). The text says SBIs is trained on real images of FF++ (raw), while the section states training on c40 for the models.'
