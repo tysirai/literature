@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Unsupervised CNN for Single View Depth Estimation: Geometry to the Rescue'
+  authors:
+  - Ravi Garg
+  - Vijay Kumar BG
+  - Gustavo Carneiro
+  - Ian Reid
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1603.04992'
+method: Unsupervised CNN for single view depth estimation
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/Ravi-Garg/Unsupervised_Depth_Estimation
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 50 m. Self-supervised. Ratio. 697 test images, stereo pairs, weights initialized randomly (FCN on AlexNet layers), augmentation 8x, cropped region of Eigen et al., predicted depths clamped to 1 to 50 m. Row Ours L12, Aug 8x.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.169
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 50 m. Self-supervised. Unit not stated. 697 test images, stereo pairs, weights initialized randomly (FCN on AlexNet layers), augmentation 8x, cropped region of Eigen et al., predicted depths clamped to 1 to 50 m. Row Ours L12, Aug 8x.
+  protocol_id: null
+  metric: rmse
+  value: 5.104
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The cap is stated as clamping the predicted depths between 1 and 50 m for the evaluation. Also reported and not recorded: RMSE log, squared relative error, threshold accuracies, intermediate stages (Table 1) and supervised CNN and stereo baselines (Table 3).'

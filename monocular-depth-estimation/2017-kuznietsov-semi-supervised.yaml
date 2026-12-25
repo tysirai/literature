@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: Semi-Supervised Deep Learning for Monocular Depth Map Prediction
+  authors:
+  - Yevhen Kuznietsov
+  - Jörg Stückler
+  - Bastian Leibe
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1702.02706'
+method: Semi-supervised deep learning
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: 'Eigen split. Cap 80 m. Supervised. Ratio. Semi-supervised: lidar ground truth and stereo image alignment. ResNet-50 encoder pretrained on ImageNet, raw lidar ground truth, Eigen crop, predicted depth capped at 80 m. Row Ours, 0 - 80 m.'
+  protocol_id: null
+  metric: abs_rel
+  value: 0.113
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: 'Eigen split. Cap 80 m. Supervised. Unit m. Semi-supervised: lidar ground truth and stereo image alignment. ResNet-50 encoder pretrained on ImageNet, raw lidar ground truth, Eigen crop, predicted depth capped at 80 m. Row Ours, 0 - 80 m.'
+  protocol_id: null
+  metric: rmse
+  value: 4.621
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The unit of RMSE comes from the text on the results (differences given in metres). Also reported and not recorded: the 1 to 50 m protocol of Garg et al. (Table 2; only the 80 m cap is recorded), the supervised-only and unsupervised-only ablation rows, RMSE log, squared relative error, threshold accuracies, variants evaluated without crop and cap (Table 3) and Make3D results.'

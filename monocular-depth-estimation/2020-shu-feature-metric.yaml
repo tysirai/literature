@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Feature-metric Loss for Self-supervised Learning of Depth and Egomotion
+  authors:
+  - Chang Shu
+  - Kun Yu
+  - Zhixiang Duan
+  - Kuiyuan Yang
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.10603'
+method: Feature-metric loss
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video (M), ResNet-50 DepthNet, input 320x1024, median scaling, Ours row.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.104
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video (M), ResNet-50 DepthNet, input 320x1024, median scaling, Ours row.
+  protocol_id: null
+  metric: rmse
+  value: 4.481
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular and stereo video (MS), ResNet-50 DepthNet, input 320x1024, Ours row.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.099
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular and stereo video (MS), ResNet-50 DepthNet, input 320x1024, Ours row.
+  protocol_id: null
+  metric: rmse
+  value: 4.427
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper gives the method no name; feature-metric loss is its term. Not recorded: the rows with online refinement (M* and MS*), where the network keeps training at test time on the test image and its two adjacent frames; squared relative error, RMSE log, threshold accuracies, the odometry results, the ablation of Table 4.'

@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Predicting Depth, Surface Normals and Semantic Labels with a Common Multi-Scale Convolutional Architecture
+  authors:
+  - David Eigen
+  - Rob Fergus
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1411.4734'
+  coverage: partial
+method: Multi-scale convolutional network
+taxonomy:
+  task: monocular-depth-estimation
+code: http://cs.nyu.edu/~deigen/dnl/
+weights: http://cs.nyu.edu/~deigen/dnl/
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: Multi-scale convolutional network (AlexNet)
+  protocol_stated: Test set. Supervised. Ratio. ImageNet-trained AlexNet initialization of scale 1, trained on the NYU Depth v2 raw data with the official scene split, evaluated on the common distribution depth maps with filled-in areas inside the valid projection rectangle. Column Ours(A).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.198
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Multi-scale convolutional network (AlexNet)
+  protocol_stated: Test set. Supervised. Unit not stated. ImageNet-trained AlexNet initialization of scale 1, trained on the NYU Depth v2 raw data with the official scene split, evaluated on the common distribution depth maps with filled-in areas inside the valid projection rectangle. Column Ours(A).
+  protocol_id: null
+  metric: rmse
+  value: 0.753
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Multi-scale convolutional network (VGG)
+  protocol_stated: Test set. Supervised. Ratio. ImageNet-trained VGG initialization of scale 1, trained on the NYU Depth v2 raw data with the official scene split, evaluated on the common distribution depth maps with filled-in areas inside the valid projection rectangle. Column Ours(VGG).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.158
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Multi-scale convolutional network (VGG)
+  protocol_stated: Test set. Supervised. Unit not stated. ImageNet-trained VGG initialization of scale 1, trained on the NYU Depth v2 raw data with the official scene split, evaluated on the common distribution depth maps with filled-in areas inside the valid projection rectangle. Column Ours(VGG).
+  protocol_id: null
+  metric: rmse
+  value: 0.641
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v4. The paper covers depth, surface normals and semantic labelling; only the depth results are on this topic. The number of test images (654) is not printed; the paper names the official train/test scene split and the common distribution depth maps. Also reported and not recorded: threshold accuracies, squared relative error, RMSE log, scale-invariant error, surface normal and segmentation results, and an ablation over the network scales (Table 6).'

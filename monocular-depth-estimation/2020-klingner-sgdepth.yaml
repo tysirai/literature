@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Self-Supervised Monocular Depth Estimation: Solving the Dynamic Object Problem by Semantic Guidance'
+  authors:
+  - Marvin Klingner
+  - Jan-Aike Termöhlen
+  - Jonas Mikolajczyk
+  - Tim Fingscheidt
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.06936'
+method: SGDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/ifnspaml/SGDepth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: SGDepth full
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, ResNet-18 encoder pretrained on ImageNet, semantic segmentation branch trained with labels on Cityscapes ((CS) + K), input 1280x384, median scaling, Eigen crop.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.107
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SGDepth full
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video, ResNet-18 encoder pretrained on ImageNet, semantic segmentation branch trained with labels on Cityscapes ((CS) + K), input 1280x384, median scaling, Eigen crop.
+  protocol_id: null
+  metric: rmse
+  value: 4.468
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SGDepth full, ResNet50
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, ResNet-50 encoder, semantic segmentation branch trained with labels on Cityscapes ((CS) + K), input 640x192, median scaling, Eigen crop.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.112
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SGDepth full, ResNet50
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video, ResNet-50 encoder, semantic segmentation branch trained with labels on Cityscapes ((CS) + K), input 640x192, median scaling, Eigen crop.
+  protocol_id: null
+  metric: rmse
+  value: 4.688
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. No depth cap is stated. SGDepth full is recorded at its highest resolution; its rows at 416x128 and 640x192 are not recorded. The paper calls the ResNet50 model out of competition. Not recorded: SGDepth only depth and other ablations, the KITTI depth prediction benchmark split (Table 2), the KITTI split of Table 3 (not the Eigen split), the ablation on the Eigen split (Table 5), squared relative error, RMSE log, threshold accuracies, segmentation and pose results.'

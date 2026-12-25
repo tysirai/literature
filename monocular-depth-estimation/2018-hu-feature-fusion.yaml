@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Revisiting Single Image Depth Estimation: Toward Higher Resolution Maps with Accurate Object Boundaries'
+  authors:
+  - Junjie Hu
+  - Mete Ozay
+  - Yan Zhang
+  - Takayuki Okatani
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1803.08673'
+method: Multi-scale feature fusion and refinement network
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: Feature fusion network (ResNet-50)
+  protocol_stated: Test set. Supervised. Ratio. 654 samples. ResNet-50 encoder pretrained on ImageNet, multi-scale feature fusion, losses on depth, gradient and normals, 50K training samples. Row Ours (ResNet-50).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.126
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Feature fusion network (ResNet-50)
+  protocol_stated: Test set. Supervised. Unit not stated. 654 samples. ResNet-50 encoder pretrained on ImageNet, multi-scale feature fusion, losses on depth, gradient and normals, 50K training samples. Row Ours (ResNet-50).
+  protocol_id: null
+  metric: rmse
+  value: 0.555
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Feature fusion network (DenseNet-161)
+  protocol_stated: Test set. Supervised. Ratio. 654 samples. DenseNet-161 encoder pretrained on ImageNet, multi-scale feature fusion, losses on depth, gradient and normals, 50K training samples. Row Ours (DenseNet-161).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.123
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Feature fusion network (DenseNet-161)
+  protocol_stated: Test set. Supervised. Unit not stated. 654 samples. DenseNet-161 encoder pretrained on ImageNet, multi-scale feature fusion, losses on depth, gradient and normals, 50K training samples. Row Ours (DenseNet-161).
+  protocol_id: null
+  metric: rmse
+  value: 0.544
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Feature fusion network (SENet-154)
+  protocol_stated: Test set. Supervised. Ratio. 654 samples. SENet-154 encoder pretrained on ImageNet, multi-scale feature fusion, losses on depth, gradient and normals, 50K training samples. Row Ours (SENet-154).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.115
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Feature fusion network (SENet-154)
+  protocol_stated: Test set. Supervised. Unit not stated. 654 samples. SENet-154 encoder pretrained on ImageNet, multi-scale feature fusion, losses on depth, gradient and normals, 50K training samples. Row Ours (SENet-154).
+  protocol_id: null
+  metric: rmse
+  value: 0.53
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The paper gives its network no name. Also reported and not recorded: threshold accuracies, log10 error, edge accuracy (Table 3) and an ablation of the loss functions (Table 4).'

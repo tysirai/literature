@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HR-Depth: High Resolution Self-Supervised Monocular Depth Estimation'
+  authors:
+  - Xiaoyang Lyu
+  - Liang Liu
+  - Mengmeng Wang
+  - Xin Kong
+  - Lina Liu
+  - Yong Liu
+  - Xinxin Chen
+  - Yi Yuan
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2012.07356'
+method: HR-Depth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/shawLyu/HR-Depth
+weights: https://github.com/shawLyu/HR-Depth
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: HR-Depth
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video (M), ResNet-18 encoder, KITTI only (K), input 1280x384, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.104
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: HR-Depth
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video (M), ResNet-18 encoder, KITTI only (K), input 1280x384, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 4.41
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: HR-Depth
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular and stereo (MS), ResNet-18 encoder, KITTI only (K), input 1024x320, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.101
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: HR-Depth
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular and stereo (MS), ResNet-18 encoder, KITTI only (K), input 1024x320, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 4.395
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Lite-HR-Depth
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular training guided by a teacher network (T), MobileNetV3 encoder, input 1280x384, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.104
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: Lite-HR-Depth
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular training guided by a teacher network (T), MobileNetV3 encoder, input 1280x384, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 4.349
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. One row is recorded per named model and kind of self-supervision, the one at the highest input resolution (for HR-Depth MS 1024x320 the row trained on K). Not recorded: the other resolutions and the CS + K rows of Tables 2 and 3, the ablation of Table 4, squared relative error, RMSE log, threshold accuracies.'

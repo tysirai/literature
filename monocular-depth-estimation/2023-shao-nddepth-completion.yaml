@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NDDepth: Normal-Distance Assisted Monocular Depth Estimation and Completion'
+  authors:
+  - Shuwei Shao
+  - Zhongcai Pei
+  - Weihai Chen
+  - Peter C. Y. Chen
+  - Zhengguo Li
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2311.07166'
+  coverage: partial
+method: NDDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/ShuweiShao/NDDepth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio.  Swin-L encoder, training 1120x352 and testing 1216x352.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.05
+  source: Table IV
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated.  Swin-L encoder, training 1120x352 and testing 1216x352.
+  protocol_id: null
+  metric: rmse
+  value: 2.025
+  source: Table IV
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio.  Swin-L encoder, 640x480, 36253 training images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.087
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated.  Swin-L encoder, 640x480, 36253 training images.
+  protocol_id: null
+  metric: rmse
+  value: 0.311
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Extended version of a conference paper (ICCV 2023) that also covers depth completion. The code link is announced with the words will be available. Also reported and not recorded: squared relative error, log10, RMSE log and threshold accuracies, the 0 to 50 m range on the Eigen split (Table IV), the official KITTI split scored by the online server (Table III), zero-shot results on SUN RGB-D (Table V), surface normals (Table II), ablations (Table VI) and depth completion (Tables VII to X).'

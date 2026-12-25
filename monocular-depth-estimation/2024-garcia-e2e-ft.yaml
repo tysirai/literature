@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fine-Tuning Image-Conditional Diffusion Models is Easier than You Think
+  authors:
+  - Gonzalo Martin Garcia
+  - Karim Knaebel
+  - Christian Schmidt
+  - Daan de Geus
+  - Alexander Hermans
+  - Bastian Leibe
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.11355'
+  coverage: partial
+method: E2E FT
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: Marigold + E2E FT
+  protocol_stated: Test set. Zero-shot. Percent. Marigold checkpoint (Stable Diffusion) fine-tuned end to end, trained on Hypersim and Virtual KITTI 2, single step. Scale and shift alignment. Official NYUv2 test split, 654 images.
+  protocol_id: null
+  metric: abs_rel
+  value: 5.2
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Marigold + E2E FT
+  protocol_stated: Eigen split. Cap not stated. Zero-shot. Percent. Marigold checkpoint (Stable Diffusion) fine-tuned end to end, trained on Hypersim and Virtual KITTI 2, single step. Scale and shift alignment. Eigen test split, 652 images.
+  protocol_id: null
+  metric: abs_rel
+  value: 9.6
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Stable Diffusion + E2E FT
+  protocol_stated: Test set. Zero-shot. Percent. Stable Diffusion fine-tuned end to end, trained on Hypersim and Virtual KITTI 2, single step. Scale and shift alignment. Official NYUv2 test split, 654 images.
+  protocol_id: null
+  metric: abs_rel
+  value: 5.4
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Stable Diffusion + E2E FT
+  protocol_stated: Eigen split. Cap not stated. Zero-shot. Percent. Stable Diffusion fine-tuned end to end, trained on Hypersim and Virtual KITTI 2, single step. Scale and shift alignment. Eigen test split, 652 images.
+  protocol_id: null
+  metric: abs_rel
+  value: 9.6
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: GeoWizard + E2E FT
+  protocol_stated: Test set. Zero-shot. Percent. GeoWizard fine-tuned end to end for depth and normals, single step. Scale and shift alignment. Official NYUv2 test split, 654 images.
+  protocol_id: null
+  metric: abs_rel
+  value: 5.6
+  source: Table A-3
+  checked: false
+- dataset: KITTI-Eigen
+  method: GeoWizard + E2E FT
+  protocol_stated: Eigen split. Cap not stated. Zero-shot. Percent. GeoWizard fine-tuned end to end for depth and normals, single step. Scale and shift alignment. Eigen test split, 652 images.
+  protocol_id: null
+  metric: abs_rel
+  value: 9.8
+  source: Table A-3
+  checked: false
+notes: 'Read arXiv v2. Table 5 repeats the Marigold + E2E FT and Stable Diffusion + E2E FT values of Table 1. Also reported and not recorded: the single-step DDIM fix without retraining (Marigold + DDIM fix, GeoWizard + DDIM fix), ablations on the noise type and the VAE decoder, delta 1, inference time, AbsRel on ETH3D, ScanNet and DIODE, surface normal estimation on NYUv2, ScanNet, iBims-1 and Sintel. RMSE is not reported.'

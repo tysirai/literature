@@ -1,0 +1,127 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Big to Small: Multi-Scale Local Planar Guidance for Monocular Depth Estimation'
+  authors:
+  - Jin Han Lee
+  - Myung-Kyu Han
+  - Dong Wook Ko
+  - Il Hong Suh
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1907.10326'
+method: Local planar guidance
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: Local planar guidance (ResNet-101)
+  protocol_stated: Test set. Supervised. Ratio. 654 images. ResNet-101 backbone pretrained on ILSVRC, local planar guidance layers, 24231 training pairs. Row Ours-ResNet.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.113
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Local planar guidance (ResNet-101)
+  protocol_stated: Test set. Supervised. Unit not stated. 654 images. ResNet-101 backbone pretrained on ILSVRC, local planar guidance layers, 24231 training pairs. Row Ours-ResNet.
+  protocol_id: null
+  metric: rmse
+  value: 0.407
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Local planar guidance (ResNext-101)
+  protocol_stated: Test set. Supervised. Ratio. 654 images. ResNext-101 backbone pretrained on ILSVRC, local planar guidance layers, 24231 training pairs. Row Ours-ResNext.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.111
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Local planar guidance (ResNext-101)
+  protocol_stated: Test set. Supervised. Unit not stated. 654 images. ResNext-101 backbone pretrained on ILSVRC, local planar guidance layers, 24231 training pairs. Row Ours-ResNext.
+  protocol_id: null
+  metric: rmse
+  value: 0.41
+  source: Table 1
+  checked: false
+  notes: Table 5 gives 0.399 for this model.
+- dataset: NYU-Depth-v2
+  method: Local planar guidance (ResNext-101)
+  protocol_stated: Test set. Supervised. Unit not stated. 654 images. ResNext-101 backbone pretrained on ILSVRC, local planar guidance layers. Table of base networks.
+  protocol_id: null
+  metric: rmse
+  value: 0.399
+  source: Table 5
+  checked: false
+  notes: Table 1 gives 0.410 for this model (Ours-ResNext); the paper says the two are identical.
+- dataset: NYU-Depth-v2
+  method: Local planar guidance (DenseNet-161)
+  protocol_stated: Test set. Supervised. Ratio. 654 images. DenseNet-161 backbone pretrained on ILSVRC, local planar guidance layers, 24231 training pairs. Row Ours-DenseNet.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.11
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Local planar guidance (DenseNet-161)
+  protocol_stated: Test set. Supervised. Unit not stated. 654 images. DenseNet-161 backbone pretrained on ILSVRC, local planar guidance layers, 24231 training pairs. Row Ours-DenseNet.
+  protocol_id: null
+  metric: rmse
+  value: 0.392
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Local planar guidance (ResNet-101)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. 697 test images, 23488 training images. ResNet-101 backbone pretrained on ILSVRC, local planar guidance layers. Row Ours-ResNet.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.061
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Local planar guidance (ResNet-101)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. 697 test images, 23488 training images. ResNet-101 backbone pretrained on ILSVRC, local planar guidance layers. Row Ours-ResNet.
+  protocol_id: null
+  metric: rmse
+  value: 2.834
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Local planar guidance (DenseNet-161)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. 697 test images, 23488 training images. DenseNet-161 backbone pretrained on ILSVRC, local planar guidance layers. Row Ours-DenseNet.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.06
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Local planar guidance (DenseNet-161)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. 697 test images, 23488 training images. DenseNet-161 backbone pretrained on ILSVRC, local planar guidance layers. Row Ours-DenseNet.
+  protocol_id: null
+  metric: rmse
+  value: 2.798
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Local planar guidance (ResNext-101)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. 697 test images, 23488 training images. ResNext-101 backbone pretrained on ILSVRC, local planar guidance layers. Row Ours-ResNext.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.059
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Local planar guidance (ResNext-101)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. 697 test images, 23488 training images. ResNext-101 backbone pretrained on ILSVRC, local planar guidance layers. Row Ours-ResNext.
+  protocol_id: null
+  metric: rmse
+  value: 2.756
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v6. NYU RMSE of the ResNext-101 model is 0.410 in Table 1 and 0.399 in Table 5, which the paper says is the same model; both are recorded. Also reported and not recorded: the 0 to 50 m cap (only 80 m is recorded), threshold accuracies, squared relative error, RMSE log, log10 error, the online KITTI benchmark (Table 3), ablations (Table 4) and other base networks (Tables 5 and 6).'
