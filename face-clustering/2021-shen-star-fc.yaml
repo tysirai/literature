@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: Structure-Aware Face Clustering on a Large-Scale Graph with 107Nodes
+  authors:
+  - Shuai Shen
+  - Wanhua Li
+  - Zheng Zhu
+  - Guan Huang
+  - Dalong Du
+  - Jiwen Lu
+  - Jie Zhou
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR46437.2021.00897
+  arxiv: '2103.13225'
+method: STAR-FC
+taxonomy:
+  task: face-clustering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MS1M-Clustering
+  protocol_stated: 584K images. Pairwise F-score. Percent. MS1M, supervised, trained on part0_train and tested on part1_test (0.5M images), 80 neighbours, column FP.
+  protocol_id: null
+  metric: f1
+  value: 91.97
+  source: Table 4
+  checked: false
+  notes: The paper names this part part1_test and gives its size as 0.5M images, not as 584K.
+- dataset: MS1M-Clustering
+  protocol_stated: 1.74M images. Pairwise F-score. Percent. MS1M, supervised, trained on part0_train (0.5M images), 80 neighbours, column FP.
+  protocol_id: null
+  metric: f1
+  value: 88.28
+  source: Table 3
+  checked: false
+- dataset: MS1M-Clustering
+  protocol_stated: 1.74M images. BCubed F-score. Percent. MS1M, supervised, trained on part0_train (0.5M images), 80 neighbours, column FB.
+  protocol_id: null
+  metric: f1
+  value: 86.26
+  source: Table 3
+  checked: false
+- dataset: MS1M-Clustering
+  protocol_stated: 2.89M images. Pairwise F-score. Percent. MS1M, supervised, trained on part0_train (0.5M images), 80 neighbours, column FP.
+  protocol_id: null
+  metric: f1
+  value: 86.17
+  source: Table 3
+  checked: false
+- dataset: MS1M-Clustering
+  protocol_stated: 2.89M images. BCubed F-score. Percent. MS1M, supervised, trained on part0_train (0.5M images), 80 neighbours, column FB.
+  protocol_id: null
+  metric: f1
+  value: 84.13
+  source: Table 3
+  checked: false
+- dataset: MS1M-Clustering
+  protocol_stated: 4.05M images. Pairwise F-score. Percent. MS1M, supervised, trained on part0_train (0.5M images), 80 neighbours, column FP.
+  protocol_id: null
+  metric: f1
+  value: 84.7
+  source: Table 3
+  checked: false
+- dataset: MS1M-Clustering
+  protocol_stated: 4.05M images. BCubed F-score. Percent. MS1M, supervised, trained on part0_train (0.5M images), 80 neighbours, column FB.
+  protocol_id: null
+  metric: f1
+  value: 82.63
+  source: Table 3
+  checked: false
+- dataset: MS1M-Clustering
+  protocol_stated: 5.21M images. Pairwise F-score. Percent. MS1M, supervised, trained on part0_train (0.5M images), 80 neighbours, column FP.
+  protocol_id: null
+  metric: f1
+  value: 83.46
+  source: Table 3
+  checked: false
+- dataset: MS1M-Clustering
+  protocol_stated: 5.21M images. BCubed F-score. Percent. MS1M, supervised, trained on part0_train (0.5M images), 80 neighbours, column FB.
+  protocol_id: null
+  metric: f1
+  value: 81.47
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The paper states that code is available at its project page https://sstzal.github.io/STAR-FC/. MS1M is cleaned to about 5.82M images of 85K identities and split into 10 parts. The BCubed F-score of the full method on part1_test (90.21) appears only in the ablation of Table 2 and is not recorded. Also reported and not recorded: precision, recall and inference time (Table 4), ablations (Tables 1 and 2, Figure 5), WebFace42M clustering, training on up to 20M images, MegaFace identification after training with pseudo labels.'

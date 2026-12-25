@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: Linkage Based Face Clustering via Graph Convolution Network
+  authors:
+  - Zhongdao Wang
+  - Liang Zheng
+  - Yali Li
+  - Shengjin Wang
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2019.00121
+  arxiv: '1903.11306'
+method: Linkage-based GCN
+taxonomy:
+  task: face-clustering
+code: https://github.com/Zhongdao/gcn_clustering
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B-Clustering
+  method: GCN-M
+  protocol_stated: 512 identities. BCubed F-score. Ratio. ArcFace features, supervised linkage prediction with a graph convolution network trained on a CASIA subset of 5k identities, column F.
+  protocol_id: null
+  metric: f1
+  value: 0.821
+  source: Table 2
+  checked: false
+- dataset: IJB-B-Clustering
+  method: GCN-M
+  protocol_stated: 1024 identities. BCubed F-score. Ratio. ArcFace features, supervised linkage prediction with a graph convolution network trained on a CASIA subset of 5k identities, column F.
+  protocol_id: null
+  metric: f1
+  value: 0.819
+  source: Table 2
+  checked: false
+- dataset: IJB-B-Clustering
+  method: GCN-M
+  protocol_stated: 1845 identities. BCubed F-score. Ratio. ArcFace features, supervised linkage prediction with a graph convolution network trained on a CASIA subset of 5k identities, column F.
+  protocol_id: null
+  metric: f1
+  value: 0.81
+  source: Table 2
+  checked: false
+- dataset: IJB-B-Clustering
+  method: GCN-A
+  protocol_stated: 512 identities. BCubed F-score. Ratio. ArcFace features, supervised linkage prediction with a graph convolution network trained on a CASIA subset of 5k identities, column F.
+  protocol_id: null
+  metric: f1
+  value: 0.833
+  source: Table 2
+  checked: false
+- dataset: IJB-B-Clustering
+  method: GCN-A
+  protocol_stated: 1024 identities. BCubed F-score. Ratio. ArcFace features, supervised linkage prediction with a graph convolution network trained on a CASIA subset of 5k identities, column F.
+  protocol_id: null
+  metric: f1
+  value: 0.833
+  source: Table 2
+  checked: false
+- dataset: IJB-B-Clustering
+  method: GCN-A
+  protocol_stated: 1845 identities. BCubed F-score. Ratio. ArcFace features, supervised linkage prediction with a graph convolution network trained on a CASIA subset of 5k identities, column F.
+  protocol_id: null
+  metric: f1
+  value: 0.814
+  source: Table 2
+  checked: false
+- dataset: IJB-B-Clustering
+  method: GCN-M
+  protocol_stated: 512 identities. BCubed F-score. Ratio. ResNet-50 features trained with softmax loss on MS1M, supervised linkage prediction with a graph convolution network, row Ours, column F.
+  protocol_id: null
+  metric: f1
+  value: 0.736
+  source: Table 3
+  checked: false
+  notes: The row is labelled Ours; the text before the table says that mean aggregation is used in the following experiments.
+- dataset: IJB-B-Clustering
+  method: GCN-M
+  protocol_stated: 1024 identities. BCubed F-score. Ratio. ResNet-50 features trained with softmax loss on MS1M, supervised linkage prediction with a graph convolution network, row Ours, column F.
+  protocol_id: null
+  metric: f1
+  value: 0.733
+  source: Table 3
+  checked: false
+  notes: The row is labelled Ours; the text before the table says that mean aggregation is used in the following experiments.
+- dataset: IJB-B-Clustering
+  method: GCN-M
+  protocol_stated: 1845 identities. BCubed F-score. Ratio. ResNet-50 features trained with softmax loss on MS1M, supervised linkage prediction with a graph convolution network, row Ours, column F.
+  protocol_id: null
+  metric: f1
+  value: 0.726
+  source: Table 3
+  checked: false
+  notes: The row is labelled Ours; the text before the table says that mean aggregation is used in the following experiments.
+notes: 'Read arXiv v3. GCN-M (mean aggregation) is the variant that the paper uses in its later experiments and GCN-A (attention aggregation) has the highest F-measure in Table 2; the weighted aggregation variant GCN-W is also reported in Table 2 and is not recorded. Figure 6 labels the proposed method Ours-A. Also reported and not recorded: NMI (Tables 2 and 3); IJB-B-1845 with 1 million distractor images (Table 4); face and audio clustering on VoxCeleb2 (Tables 5 and 6); an upper bound on IJB-B (Table 1); parameter and singleton curves (figures). The IJB-B-512 subset is given with 18,171 images.'

@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning to Cluster Faces on an Affinity Graph
+  authors:
+  - Lei Yang
+  - Xiaohang Zhan
+  - Dapeng Chen
+  - Junjie Yan
+  - Chen Change Loy
+  - Dahua Lin
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2019.00240
+  arxiv: '1904.02749'
+method: GCN-D + GCN-S
+taxonomy:
+  task: face-clustering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MS1M-Clustering
+  method: GCN-D
+  protocol_stated: 584K images. Pairwise F-score. Percent. Supervised clustering trained on one of ten parts of the cleaned MS-Celeb-1M, evaluated on one other part that the paper gives as 580K images of 8,573 identities, column F-score.
+  protocol_id: null
+  metric: f1
+  value: 84.99
+  source: Table 1
+  checked: false
+- dataset: MS1M-Clustering
+  method: GCN-D + GCN-S
+  protocol_stated: 584K images. Pairwise F-score. Percent. Supervised clustering trained on one of ten parts of the cleaned MS-Celeb-1M, evaluated on one other part that the paper gives as 580K images of 8,573 identities, column F-score.
+  protocol_id: null
+  metric: f1
+  value: 85.66
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. GCN-D is the detection module alone and GCN-D + GCN-S the two-stage method. The paper gives the test part as 580K images of 8,573 identities. Also reported and not recorded: pairwise precision and recall, the number of clusters and the run time (Table 1); clustering on YouTube Faces (Table 2); face recognition on MegaFace and IJB-A with pseudo labels (Figure 5); ablations of the network design, proposals and post-processing (Table 3 and figures).'
