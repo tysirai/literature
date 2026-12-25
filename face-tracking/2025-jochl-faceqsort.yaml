@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FaceQSORT: a Multi-Face Tracking Method based on Biometric and Appearance Features'
+  authors:
+  - Robert Jöchl
+  - Andreas Uhl
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2501.11741'
+method: FaceQSORT
+taxonomy:
+  task: face-tracking
+code: https://gitlab.cosy.sbg.ac.at/wavelab/faceqsort
+weights: null
+tysirai_model: null
+results:
+- dataset: ChokePoint
+  protocol_stated: All sequences. Six ChokePoint sequences with multiple persons, annotations of the authors, yolov8 face detector (confidence threshold 0.4), BIO-SF01 (SFace) and ResNet-18 ImageNet appearance features, lambda 0.1, threshold 0.2. Column IDF1, row FaceQSORT, printed as 0.8771.
+  protocol_id: null
+  metric: idf1
+  value: 87.71
+  source: Table 6
+  checked: false
+  notes: Table 6 prints 0.8771 and Table 3 prints 0.8783 for the same setting (BIO-SF01, lambda 0.1, threshold 0.2 in the text).
+- dataset: ChokePoint
+  protocol_stated: All sequences. Six ChokePoint sequences with multiple persons, annotations of the authors, yolov8 face detector (confidence threshold 0.4), BIO-SF01 (SFace) and ResNet-18 ImageNet appearance features, lambda 0.1 (selected as best in the parameter evaluation). Column IDF1, row BIO-SF01, printed as 0.8783.
+  protocol_id: null
+  metric: idf1
+  value: 87.83
+  source: Table 3
+  checked: false
+  notes: Table 6 prints 0.8771 and Table 3 prints 0.8783 for the same setting (BIO-SF01, lambda 0.1, threshold 0.2 in the text).
+- dataset: Music-Video-Dataset
+  protocol_stated: All videos. MusicVideo dataset of 8 music videos, yolov8 face detector (confidence threshold 0.4), BIO-SF01 (SFace) and ResNet-18 ImageNet appearance features, lambda 0.1, threshold 0.2. Column IDF1, row FaceQSORT, printed as 0.0918.
+  protocol_id: null
+  metric: idf1
+  value: 9.18
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v4, marked on its first page as a preliminary version under review. Recorded values use lambda 0.1 and association threshold 0.2 with SFace features. MOTA is defined in the paper but no MOTA value is reported. Also reported and not recorded: AssA, HOTA and ID switches on ChokePoint and MusicVideo; results on the PLUSFiaQ dataset of the authors (Tables 2, 5 and 6); values for other face recognition models and parameter settings (Tables 2 to 5, among them a ChokePoint IDF1 of 0.9075 for BIO-SF01 with tuned parameters in Table 5); other trackers and ablations (Table 6). The row labels of Table 5 list BIO-SF01 twice.'
