@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Depth from Single Monocular Images Using Deep Convolutional Neural Fields
+  authors:
+  - Fayao Liu
+  - Chunhua Shen
+  - Guosheng Lin
+  - Ian Reid
+  year: 2016
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2015.2505283
+  arxiv: '1502.07411'
+method: DCNF-FCSP
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. 654 images, standard training and test split (795 training images). VGG-16 layers pretrained on ImageNet, superpixel pooling and continuous CRF, fine-tuned.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.213
+  source: Table 5
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. 654 images, standard training and test split (795 training images). VGG-16 layers pretrained on ImageNet, superpixel pooling and continuous CRF, fine-tuned.
+  protocol_id: null
+  metric: rmse
+  value: 0.759
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. 697 test images, 700 training images, VGG-16 layers pretrained on ImageNet, fine-tuned.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.217
+  source: Table 7
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. 697 test images, 700 training images, VGG-16 layers pretrained on ImageNet, fine-tuned.
+  protocol_id: null
+  metric: rmse
+  value: 7.046
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v6. The values are of DCNF-FCSP (fine-tune), the model of the state-of-the-art comparisons. Not recorded: the pre-train rows, the smaller AlexNet-based DCNF and DCNF-FCSP models of the baseline comparisons (Tables 1 and 3), log10 error, threshold accuracies and Make3D results. The paper does not state a depth cap on KITTI.'

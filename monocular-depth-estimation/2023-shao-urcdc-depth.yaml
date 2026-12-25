@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'URCDC-Depth: Uncertainty Rectified Cross-Distillation with CutFlip for Monocular Depth Estimation'
+  authors:
+  - Shuwei Shao
+  - Zhongcai Pei
+  - Weihai Chen
+  - Ran Li
+  - Zhong Liu
+  - Zhengguo Li
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2302.08149'
+method: URCDC-Depth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/ShuweiShao/URCDC-Depth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio.  Swin-Large backbone at inference, cross-distillation training with CutFlip. 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.05
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated.  Swin-Large backbone at inference, cross-distillation training with CutFlip. 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.032
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio.  Swin Transformer encoder, cross-distillation training with CutFlip, 24231 training images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.088
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated.  Swin Transformer encoder, cross-distillation training with CutFlip, 24231 training images.
+  protocol_id: null
+  metric: rmse
+  value: 0.316
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: squared relative error, RMSE log, log10 and threshold accuracies, the 0 to 50 m range on the Eigen split, the official KITTI split scored by the online server (Table 2), ablations (Tables 4 to 6) and SUN RGB-D.'

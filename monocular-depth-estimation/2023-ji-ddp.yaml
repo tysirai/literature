@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DDP: Diffusion Model for Dense Visual Prediction'
+  authors:
+  - Yuanfeng Ji
+  - Zhe Chen
+  - Enze Xie
+  - Lanqing Hong
+  - Xihui Liu
+  - Zhaoqiang Liu
+  - Tong Lu
+  - Zhenguo Li
+  - Ping Luo
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2303.17559'
+  coverage: partial
+method: DDP
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/JiYuanFeng/DDP
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: DDP (Swin-L)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio.  Swin-L backbone, 3 diffusion steps, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.05
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: DDP (Swin-L)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated.  Swin-L backbone, 3 diffusion steps, 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.072
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: DDP (Swin-B)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio.  Swin-B backbone, 3 diffusion steps, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.051
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: DDP (Swin-B)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated.  Swin-B backbone, 3 diffusion steps, 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.119
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: DDP (Swin-S)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio.  Swin-S backbone, 3 diffusion steps, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.053
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: DDP (Swin-S)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated.  Swin-S backbone, 3 diffusion steps, 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.171
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Depth estimation is one of three tasks of the paper (with semantic segmentation and BEV map segmentation). The caption of Table 4 calls the test data the KITTI val set; the text names the Eigen split with 697 test images. The cap of 80 m is given as the depth range of the dataset. A fourth model, DDP (Swin-T), is not recorded (limit of three). NYU Depth v2 (Table 7: REL 0.094, RMSE 0.329) is not recorded: the text says the model is evaluated on 652 images (with the center crop of Eigen et al.), which is not the official test set of 654 images. Also reported and not recorded: threshold accuracies, squared relative error, RMSE log, log10 and zero-shot results on SUN RGB-D.'

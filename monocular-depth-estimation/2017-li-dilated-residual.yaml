@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Single image depth estimation by dilated deep residual convolutional neural network and soft-weight-sum inference
+  authors:
+  - Bo Li
+  - Yuchao Dai
+  - Huahui Chen
+  - Mingyi He
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1705.00534'
+method: Dilated deep residual CNN with soft-weight-sum inference
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. ResNet-152 pretrained weights, dilated convolution, 200 depth bins, about 48k augmented training pairs from about 12k images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.125
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. ResNet-152 pretrained weights, dilated convolution, 200 depth bins, about 48k augmented training pairs from about 12k images.
+  protocol_id: null
+  metric: rmse
+  value: 0.519
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper names the official split of 249 training and 215 test scenes and does not print the number of test images. Also reported and not recorded: threshold accuracies, log10 error, ablations (Table 3).'

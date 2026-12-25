@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Revealing the Dark Secrets of Masked Image Modeling
+  authors:
+  - Zhenda Xie
+  - Zigang Geng
+  - Jingcheng Hu
+  - Zheng Zhang
+  - Han Hu
+  - Yue Cao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.13543'
+  coverage: partial
+method: null
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: SwinV2-B 1K-SUP
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. SwinV2-B backbone, supervised ImageNet-1K pretraining, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 2.313
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SwinV2-B 1K-SUP
+  protocol_stated: Test set. Supervised. Unit not stated. SwinV2-B backbone, supervised ImageNet-1K pretraining, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 0.352
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: SwinV2-B 22K-SUP
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. SwinV2-B backbone, supervised ImageNet-22K pretraining, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 2.24
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SwinV2-B 22K-SUP
+  protocol_stated: Test set. Supervised. Unit not stated. SwinV2-B backbone, supervised ImageNet-22K pretraining, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 0.335
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: SwinV2-B 1K-MIM
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. SwinV2-B backbone, masked image modeling pretraining on ImageNet-1K, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 2.05
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SwinV2-B 1K-MIM
+  protocol_stated: Test set. Supervised. Unit not stated. SwinV2-B backbone, masked image modeling pretraining on ImageNet-1K, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 0.304
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: SwinV2-L 22K-SUP
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. SwinV2-L backbone, supervised ImageNet-22K pretraining, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 2.15
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SwinV2-L 22K-SUP
+  protocol_stated: Test set. Supervised. Unit not stated. SwinV2-L backbone, supervised ImageNet-22K pretraining, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 0.334
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: SwinV2-L 1K-MIM
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. SwinV2-L backbone, masked image modeling pretraining on ImageNet-1K, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 1.966
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: SwinV2-L 1K-MIM
+  protocol_stated: Test set. Supervised. Unit not stated. SwinV2-L backbone, masked image modeling pretraining on ImageNet-1K, deconvolution head, flip testing and sliding window test.
+  protocol_id: null
+  metric: rmse
+  value: 0.287
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. A study that compares masked image modeling pretraining with supervised pretraining; the five backbone and pretraining combinations run by the paper are recorded. Depth is reported with RMSE only. The rows of representative methods (HRFormer, BinsFormer, MixFormer) are cited and not recorded. Other tasks: classification, detection, segmentation, pose estimation, video object tracking.'
