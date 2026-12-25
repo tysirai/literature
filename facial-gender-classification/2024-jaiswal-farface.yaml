@@ -18,5 +18,29 @@ taxonomy:
 code: null
 weights: null
 tysirai_model: null
-results: []
-notes: 'Read arXiv v2. The paper introduces the FARFACE dataset of sports players from eight countries, audits three commercial and two open-source gender classifiers on it and mitigates bias in the Deepface model by few-shot fine-tuning and contrastive learning. Reported and not recorded: gender accuracy on FARFACE (also with adversarial image variants) and on CelebSET, CFD-USA, CFD-India, CFD-MR and FairFace, gender disparities, and country prediction. No result on Adience.'
+results:
+- dataset: FairFace-Gender
+  method: AWS
+  protocol_stated: Split not stated. Not trained on FairFace. AWS Rekognition, commercial system.
+  protocol_id: null
+  metric: accuracy
+  value: 92.11
+  source: Table 4
+  checked: false
+- dataset: FairFace-Gender
+  method: FPP
+  protocol_stated: Split not stated. Not trained on FairFace. Face++, commercial system.
+  protocol_id: null
+  metric: accuracy
+  value: 90.83
+  source: Table 4
+  checked: false
+- dataset: FairFace-Gender
+  method: DPFC-FT
+  protocol_stated: Split not stated. Not trained on FairFace. Deepface with 2-shot fine-tuning on the FARFace dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 84.62
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. The paper introduces the FARFACE dataset of sports players from eight countries, audits three commercial and two open-source gender classifiers on it and mitigates bias in the Deepface model by few-shot fine-tuning and contrastive learning. Reported and not recorded: gender accuracy on FARFACE (also with adversarial image variants) and on CelebSET, CFD-USA, CFD-India and CFD-MR, the FairFace accuracy of the other audited classifiers (MSFT, LIBFC, DPFC), gender disparities, and country prediction. No result on Adience.'

@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FaceXFormer: A Unified Transformer for Facial Analysis'
+  authors:
+  - Kartik Narayan
+  - Vibashan VS
+  - Rama Chellappa
+  - Vishal M. Patel
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.12960'
+  coverage: partial
+method: FaceXFormer
+taxonomy:
+  task: facial-gender-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FairFace-Gender
+  protocol_stated: Split not stated. Trained on FairFace. Multi-task co-training with other face datasets including UTKFace, ImageNet pretrained backbone, input of 224 x 224, column Average.
+  protocol_id: null
+  metric: accuracy
+  value: 95.22
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v3. Unified model for ten face analysis tasks; only gender estimation is on the task. The FairFace value is in the column headed Average of Table 8, next to the White and Non-white columns; the paper does not define this column, and it is not the plain mean of the two. Section 4.1 lists FairFace among the test sets, while Appendix F.5 names FFHQ for cross-dataset testing of age, gender and race. Also reported and not recorded: gender accuracy per race group on FairFace, age accuracy on FairFace, and gender accuracy of 92.74 percent on LFWA (Table D.1).'
