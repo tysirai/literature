@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Space Alignments Towards Universal LiDAR Segmentation
+  authors:
+  - Youquan Liu
+  - Lingdong Kong
+  - Xiaoyang Wu
+  - Runnan Chen
+  - Xin Li
+  - Liang Pan
+  - Ziwei Liu
+  - Yuexin Ma
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01388
+  arxiv: '2405.01538'
+  coverage: partial
+method: M3Net
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/youquanl/M3Net
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Validation set. Lidar. PTv2+ backbone, trained jointly on SemanticKITTI, nuScenes and Waymo Open, camera images and a frozen vision-language image encoder used for feature and label alignment in training, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 72.0
+  source: Table 4
+  checked: false
+  notes: The backbone is not named at Table 4; the validation values equal those of M3Net with PTv2+ in Table 1.
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. PTv2+ backbone, trained jointly on SemanticKITTI, nuScenes and Waymo Open, camera images and a frozen vision-language image encoder used for feature and label alignment in training, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 75.1
+  source: Table 4
+  checked: false
+  notes: The backbone is not named at Table 4; the validation values equal those of M3Net with PTv2+ in Table 1.
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. PTv2+ backbone, trained jointly on SemanticKITTI, nuScenes and Waymo Open, camera images and a frozen vision-language image encoder used for feature and label alignment in training, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 80.9
+  source: Table 4
+  checked: false
+  notes: The backbone is not named at Table 4; the validation values equal those of M3Net with PTv2+ in Table 1.
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar. PTv2+ backbone, trained jointly on SemanticKITTI, nuScenes and Waymo Open, camera images and a frozen vision-language image encoder used for feature and label alignment in training, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 83.1
+  source: Table 4
+  checked: false
+  notes: The backbone is not named at Table 4; the validation values equal those of M3Net with PTv2+ in Table 1.
+notes: 'Read arXiv v1. Test-time augmentation is stated in Appendix C.5. Also reported and not recorded: Waymo Open, panoptic segmentation, RELLIS-3D, SemanticPOSS, SemanticSTF, SynLiDAR, DAPS-3D, SemanticKITTI-C and nuScenes-C, IoU per class, and the ablation of Table 1, which also gives M3Net with a MinkUNet backbone.'

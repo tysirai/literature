@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sonata: Self-Supervised Learning of Reliable Point Representations'
+  authors:
+  - Xiaoyang Wu
+  - Daniel DeTone
+  - Duncan Frost
+  - Tianwei Shen
+  - Chris Xie
+  - Nan Yang
+  - Jakob Engel
+  - Richard Newcombe
+  - Hengshuang Zhao
+  - Julian Straub
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52734.2025.02067
+  arxiv: '2503.16429'
+  coverage: partial
+method: Sonata
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/facebookresearch/sonata
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Validation set. Lidar. Point Transformer V3 backbone (point), self-supervised pretraining (Sonata) with joint training on nuScenes, Waymo and SemanticKITTI, full fine-tuning.
+  protocol_id: null
+  metric: miou
+  value: 72.6
+  source: Table 8
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Point Transformer V3 backbone (point), self-supervised pretraining (Sonata) with joint training on nuScenes, Waymo and SemanticKITTI, full fine-tuning.
+  protocol_id: null
+  metric: miou
+  value: 81.7
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v1. Values are those of the row Sonata (full). Also reported and not recorded: linear probing (nuScenes 66.1, SemanticKITTI 62.0) and decoder probing with a frozen encoder (nuScenes 77.3, SemanticKITTI 68.4), mAcc and allAcc, Waymo, indoor semantic and instance segmentation.'

@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DOS: Distilling Observable Softmaps of Zipfian Prototypes for Self-Supervised Point Representation'
+  authors:
+  - Mohamed Abdelsamad
+  - Michael Ulrich
+  - Bin Yang
+  - Miao Zhang
+  - Yakov Miron
+  - Abhinav Valada
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2512.11465'
+  coverage: partial
+method: DOS
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes-lidarseg
+  method: DOS
+  protocol_stated: Validation set. Lidar. PTv3 backbone, self-supervised DOS pretraining without additional data, then fine-tuned.
+  protocol_id: null
+  metric: miou
+  value: 81.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: DOS
+  protocol_stated: Validation set. Lidar. PTv3 backbone, self-supervised DOS pretraining without additional data, then fine-tuned. Label-efficiency table, 100% of the annotated data.
+  protocol_id: null
+  metric: miou
+  value: 81.8
+  source: Table 6
+  checked: false
+  notes: Table 1 gives 81.5 for DOS and 81.8 for DOS* (additional data) on the nuScenes validation set.
+- dataset: nuScenes-lidarseg
+  method: DOS*
+  protocol_stated: Validation set. Lidar. PTv3 backbone, self-supervised DOS pretraining with additional data, then fine-tuned.
+  protocol_id: null
+  metric: miou
+  value: 81.8
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: DOS
+  protocol_stated: Validation set. Lidar. PTv3 backbone, self-supervised DOS pretraining without additional data, then fine-tuned.
+  protocol_id: null
+  metric: miou
+  value: 73.1
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: DOS*
+  protocol_stated: Validation set. Lidar. PTv3 backbone, self-supervised DOS pretraining with additional data, then fine-tuned.
+  protocol_id: null
+  metric: miou
+  value: 73.5
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. DOS is a self-supervised pretraining method. Recorded are the fine-tuned (FT) results with all labels; the FT block of Table 1 is the lower block and carries no header of its own. Also reported and not recorded: linear probing results, mean accuracy, Waymo Open, ScanNet, ScanNet200, S3DIS and ParisLuco3D segmentation, nuScenes object detection, cross-domain and label-limited settings, and ablations. Table 12 gives fine-tuned nuScenes values (SPUNet with DOS 80.2, PTv3 with DOS 81.8) without naming the split.'

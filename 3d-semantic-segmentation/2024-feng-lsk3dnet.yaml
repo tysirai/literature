@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LSK3DNet: Towards Effective and Efficient 3D Perception with Large Sparse Kernels'
+  authors:
+  - Tuo Feng
+  - Wenguan Wang
+  - Fan Ma
+  - Yi Yang
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01413
+  arxiv: '2403.15173'
+  coverage: partial
+method: LSK3DNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/FengZicai/LSK3DNet
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Point-voxel representation, single scan, instance CutMix, extra training epochs, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 75.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Point-voxel representation.
+  protocol_id: null
+  metric: miou
+  value: 80.1
+  source: Table S4
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: SemanticKITTI multi-scan (25 classes), ScanNet v2 and ScanNet200, 3D object detection on KITTI, IoU per class, and ablations on the SemanticKITTI validation set (LSK3DNet mIoU 70.2 in Table 6).'

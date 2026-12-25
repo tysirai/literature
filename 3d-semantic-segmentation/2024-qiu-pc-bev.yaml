@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PC-BEV: An Efficient Polar-Cartesian BEV Fusion Framework for LiDAR Semantic Segmentation'
+  authors:
+  - Shoumeng Qiu
+  - Xinrun Li
+  - XiangYang Xue
+  - Jian Pu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.14821'
+method: PC-BEV
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/skyshoumeng/PC-BEV
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Validation set. Lidar. Bird's-eye view, fusion of Polar and Cartesian partitions.
+  protocol_id: null
+  metric: miou
+  value: 66.4
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Bird's-eye view, fusion of Polar and Cartesian partitions.
+  protocol_id: null
+  metric: miou
+  value: 67.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Bird's-eye view, fusion of Polar and Cartesian partitions.
+  protocol_id: null
+  metric: miou
+  value: 78.8
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1 (its first page prints an AAAI 2025 copyright line). Also reported and not recorded: per-class IoU, latency, ablations including the single Polar and Cartesian branches. The text says PC-BEV is 2.2% mIoU above RPVNet on nuScenes, while Table 3 gives 78.8 against 77.6. The paper does not state test-time augmentation or the number of scans.'

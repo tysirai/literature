@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CMDFusion: Bidirectional Fusion Network With Cross-Modality Knowledge Distillation for LiDAR Semantic Segmentation'
+  authors:
+  - Jun Cen
+  - Shiwei Zhang
+  - Yixuan Pei
+  - Kun Li
+  - Hang Zheng
+  - Maochun Luo
+  - Yingya Zhang
+  - Qifeng Chen
+  year: 2024
+  venue: IEEE Robotics and Automation Letters
+  doi: 10.1109/LRA.2023.3335771
+  arxiv: '2307.04091'
+method: CMDFusion
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/Jun-CEN/CMDFusion
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. SPVCNN backbones, 2D knowledge distilled from a camera branch (ResNet101 pretrained on Cityscapes), images not read at test time, without instance-level augmentation and without the validation set in training.
+  protocol_id: null
+  metric: miou
+  value: 68.6
+  source: Table II
+  checked: false
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. SPVCNN backbones, 2D knowledge distilled from a camera branch (ResNet101 pretrained on Cityscapes), images not read at test time, with instance-level data augmentation.
+  protocol_id: null
+  metric: miou
+  value: 71.6
+  source: Table II
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar. SPVCNN backbones, 2D knowledge distilled from a camera branch (ResNet101 pretrained on Cityscapes), images not read at test time.
+  protocol_id: null
+  metric: miou
+  value: 80.8
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: per-class IoU, fwIoU on nuScenes (90.3), runtime, the SemanticKITTI-O subset (points in the camera field of view, Tables I and V, with an ablation of test-time augmentation). Table IV (runtime) gives 77.7 mIoU on nuScenes without naming the split. The text says Table III shows a gain of 2.0 mIoU over 2DPASS, while the table gives 80.8 against 77.8. The paper does not state test-time augmentation for the benchmark tables.'

@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: Frozen CLIP Transformer Is an Efficient Point Cloud Encoder
+  authors:
+  - Xiaoshui Huang
+  - Zhou Huang
+  - Sheng Li
+  - Wentao Qu
+  - Tong He
+  - Yuenan Hou
+  - Yifan Zuo
+  - Wanli Ouyang
+  year: 2024
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v38i3.28013
+  arxiv: '2212.04098'
+  coverage: partial
+method: EPCL
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/XiaoshuiHuang/EPCL
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Validation set. Lidar. Frozen CLIP transformer encoder, point input, no test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 72.4
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. The abstract and the introduction give a gain of 1.2 mIoU on SemanticKITTI over pretrained models; Table 3 has 72.4 for EPCL and 69.6 for RangeFormer, the method that the text calls pretrained. Also reported and not recorded: S3DIS, ScanNet V2 detection, ModelNet40 and ScanObjectNN classification, and few-shot learning.'

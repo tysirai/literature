@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: Point-to-Voxel Knowledge Distillation for LiDAR Semantic Segmentation
+  authors:
+  - Yuenan Hou
+  - Xinge Zhu
+  - Yuexin Ma
+  - Chen Change Loy
+  - Yikang Li
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.00829
+  arxiv: '2206.02099'
+method: PVD
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/cardwing/Codes-for-PVKD
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: Cylinder3D 0.5× + PVD
+  protocol_stated: Test set. Lidar. Cylindrical voxels, Cylinder3D pruned by 50% of channels, point-to-voxel knowledge distillation from the unpruned model.
+  protocol_id: null
+  metric: miou
+  value: 68.9
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: Cylinder3D 0.5× + PVD
+  protocol_stated: Test set. Lidar. Cylindrical voxels, Cylinder3D pruned by 50% of channels, point-to-voxel knowledge distillation from the unpruned model. Finetuning and flip and rotation test ensemble.
+  protocol_id: null
+  metric: miou
+  value: 71.2
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: SPVNAS 0.5× + PVD
+  protocol_stated: Validation set. Lidar. SPVNAS (manually designed architecture) with 50% channels, point-to-voxel knowledge distillation.
+  protocol_id: null
+  metric: miou
+  value: 63.8
+  source: Table 3
+  checked: false
+- dataset: SemanticKITTI
+  method: MinkowskiNet 0.5× + PVD
+  protocol_stated: Validation set. Lidar. MinkowskiNet with 50% channels, point-to-voxel knowledge distillation.
+  protocol_id: null
+  metric: miou
+  value: 61.8
+  source: Table 3
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: Cylinder3D 0.5× + PVD
+  protocol_stated: Validation set. Lidar. Cylindrical voxels, Cylinder3D pruned by 50% of channels, point-to-voxel knowledge distillation from the unpruned model.
+  protocol_id: null
+  metric: miou
+  value: 76.0
+  source: Table 2
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Also reported and not recorded: IoU per class, latency, MACs, a multi-scan SemanticKITTI result (rank and gain only), and ablations on the SemanticKITTI validation set (Cylinder3D 0.5× + PVD with 66.4 mIoU in Tables 5 and 7). Table 6 repeats the values of Table 3. The paper states that the distillation runs load pretrained weights to shorten training. The text says that the model is 3.8% higher than SPVNAS in mIoU on the test set, while Table 1 gives 68.9 against 66.4. The paper also calls the method PV-KD (Point-Voxel-KD).'

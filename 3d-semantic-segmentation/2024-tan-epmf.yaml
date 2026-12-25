@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EPMF: Efficient Perception-Aware Multi-Sensor Fusion for 3D Semantic Segmentation'
+  authors:
+  - Mingkui Tan
+  - Zhuangwei Zhuang
+  - Sitao Chen
+  - Rong Li
+  - Kui Jia
+  - Qicheng Wang
+  - Yuanqing Li
+  year: 2024
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2024.3402232
+  arxiv: '2106.15277'
+method: EPMF
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/ICEORY/PMF
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar and camera. Perspective projection, ResNet-34 camera stream pretrained on ImageNet and SalsaNext lidar stream, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 80.6
+  source: Table 4
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar and camera. Perspective projection, ResNet-34 camera stream pretrained on ImageNet and SalsaNext lidar stream, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 79.2
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v5. The SemanticKITTI experiments use SemanticKITTI-FV, a subset with only the points that fall in the front-view camera image, for training and for the validation on sequence 08 (EPMF mIoU 65.9, Tables 3 and 10); they are not recorded. Also reported and not recorded: IoU per class, A2D2 results, PMF and PMF-R50 (the earlier version of the method), mIoU at day and night and by distance, inference time and ablations. The paper extends the earlier conference paper on PMF.'

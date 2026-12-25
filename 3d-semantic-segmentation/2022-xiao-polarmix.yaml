@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PolarMix: A General Data Augmentation Technique for LiDAR Point Clouds'
+  authors:
+  - Aoran Xiao
+  - Jiaxing Huang
+  - Dayan Guan
+  - Kaiwen Cui
+  - Shijian Lu
+  - Ling Shao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2208.00223'
+  coverage: partial
+method: PolarMix
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: MinkNet + PolarMix
+  protocol_stated: Validation set. Lidar. MinkNet, sparse voxels, with PolarMix augmentation on top of random scaling and rotation.
+  protocol_id: null
+  metric: miou
+  value: 65.0
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: SPVCNN + PolarMix
+  protocol_stated: Validation set. Lidar. SPVCNN, point and sparse voxels, with PolarMix augmentation on top of random scaling and rotation.
+  protocol_id: null
+  metric: miou
+  value: 66.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: MinkNet + PolarMix
+  protocol_stated: Validation set. Lidar. MinkNet, sparse voxels, with PolarMix augmentation on top of random scaling and rotation.
+  protocol_id: null
+  metric: miou
+  value: 72.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: SPVCNN + PolarMix
+  protocol_stated: Validation set. Lidar. SPVCNN, point and sparse voxels, with PolarMix augmentation on top of random scaling and rotation.
+  protocol_id: null
+  metric: miou
+  value: 72.1
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, SemanticPOSS, RandLA-Net and Cylinder3D trained on a 10% subsample of SemanticKITTI (Table 3), nuScenes object detection, domain adaptation from SynLiDAR, and an ablation trained on sequence 00 only (Table 6). The text of the ablation says that scene-level swapping improves the mIoU by 1.4%, while Table 6 gives +1.9.'

@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TASeg: Temporal Aggregation Network for LiDAR Semantic Segmentation'
+  authors:
+  - Xiaopei Wu
+  - Yuenan Hou
+  - Xiaoshui Huang
+  - Binbin Lin
+  - Tong He
+  - Xinge Zhu
+  - Yuexin Ma
+  - Boxi Wu
+  - Haifeng Liu
+  - Deng Cai
+  - Wanli Ouyang
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01450
+  arxiv: '2407.09751'
+method: TASeg
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/LittlePey/TASeg
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: TASeg
+  protocol_stated: Test set. Lidar and camera. Single-scan task (19 classes). Voxel backbone (MinkowskiNet), temporal LiDAR point window of 16 frames, temporal images (step 12, window 48).
+  protocol_id: null
+  metric: miou
+  value: 76.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: TASeg
+  protocol_stated: Test set. Lidar and camera. Voxel backbone (MinkowskiNet), temporal LiDAR point window of 16 frames, temporal images (step 12, window 48).
+  protocol_id: null
+  metric: miou
+  value: 84.6
+  source: Table 3
+  checked: false
+- dataset: SemanticKITTI
+  method: TASeg
+  protocol_stated: Validation set. Lidar and camera. Voxel backbone (MinkowskiNet), temporal LiDAR point window of 16 frames, temporal images (step 12, window 48).
+  protocol_id: null
+  metric: miou
+  value: 72.7
+  source: Table 11
+  checked: false
+- dataset: SemanticKITTI
+  method: TASeg wo/ TIAF
+  protocol_stated: Validation set. Lidar. Voxel backbone (MinkowskiNet), temporal LiDAR point window of 16 frames, without the temporal image module (TIAF).
+  protocol_id: null
+  metric: miou
+  value: 71.8
+  source: Table 11
+  checked: false
+- dataset: SemanticKITTI
+  method: TASeg x0.75
+  protocol_stated: Validation set. Lidar and camera. Voxel backbone (MinkowskiNet), temporal LiDAR point window of 16 frames, temporal images (step 12, window 48). Model parameters reduced (TASeg x0.75).
+  protocol_id: null
+  metric: miou
+  value: 72.5
+  source: Table 11
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Also reported and not recorded: per-class IoU, latency, memory and parameters, the SemanticKITTI multi-scan task (65.7 on the test set, Table 2), ablations (Tables 4 to 9) and the method applied to Cylinder3D and SPVNAS (Table 10, ablation). Table 7 (ablation) gives 72.8 with seven temporal images on the baseline, while Table 11 gives 72.7 for TASeg. The paper does not state test-time augmentation.'

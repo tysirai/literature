@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MSeg3D: Multi-Modal 3D Semantic Segmentation for Autonomous Driving'
+  authors:
+  - Jiale Li
+  - Hang Dai
+  - Hao Han
+  - Yong Ding
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.02078
+  arxiv: '2303.08600'
+method: MSeg3D
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/jialeli1/lidarseg3d
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar and camera. HRNet-w48 image backbone, sparse voxel point cloud backbone.
+  protocol_id: null
+  metric: miou
+  value: 81.14
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Table 4 gives 66.7 mIoU on the SemanticKITTI validation set, computed only on the points inside the front camera field of view, not recorded. On the nuScenes validation set the values appear only in ablation and robustness tables (80.00 in Tables 6, 7 and 9), not recorded; Table 8 gives 81.12 with camera and 25 LiDAR frames. Also reported: the Waymo Open Dataset (testing and validation sets), FW mIoU and IoU per class.'

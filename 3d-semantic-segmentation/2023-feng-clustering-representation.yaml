@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Clustering based Point Cloud Representation Learning for 3D Analysis
+  authors:
+  - Tuo Feng
+  - Wenguan Wang
+  - Xiaohan Wang
+  - Yi Yang
+  - Qinghua Zheng
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00761
+  arxiv: '2307.14605'
+  coverage: partial
+method: Clustering based representation learning
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/FengZicai/Cluster3Dseg
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: KPConv + Ours
+  protocol_stated: Test set. Lidar. Point-based KPConv with the clustering based training scheme.
+  protocol_id: null
+  metric: miou
+  value: 61.0
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: SPVNAS10.8M + Ours
+  protocol_stated: Test set. Lidar. Sparse point-voxel SPVNAS10.8M with the clustering based training scheme, trained on sequences 00 to 10.
+  protocol_id: null
+  metric: miou
+  value: 64.3
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: Cylinder3D + Ours
+  protocol_stated: Test set. Lidar. Voxel-based Cylinder3D with the clustering based training scheme.
+  protocol_id: null
+  metric: miou
+  value: 70.4
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The part on the task is SemanticKITTI single-scan segmentation; the paper also reports S3DIS, the 25-class multi-scan task of SemanticKITTI and 3D detection on KITTI, which are not recorded, nor are IoU per class and mAcc. The paper does not state test-time augmentation for the test results. The main text gives sequences 00 to 10 for training with 08 left for validation; the supplementary material says that SPVNAS10.8M with and without the method is trained on sequences 00 to 10 and evaluated on 11 to 21.

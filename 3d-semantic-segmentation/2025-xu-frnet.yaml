@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FRNet: Frustum-Range Networks for Scalable LiDAR Segmentation'
+  authors:
+  - Xiang Xu
+  - Lingdong Kong
+  - Hui Shuai
+  - Qingshan Liu
+  year: 2025
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/TIP.2025.3550011
+  arxiv: '2312.04484'
+method: FRNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/Xiangxu-0103/FRNet
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: FRNet
+  protocol_stated: Validation set. Lidar. Frustum-range representation (range view with per-point features), FrustumMix and RangeInterpolation augmentation. Test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 68.7
+  source: Table I
+  checked: false
+  notes: 'Test-time augmentation is read from Table IV: its full configuration with TTA gives the same value.'
+- dataset: SemanticKITTI
+  method: FRNet
+  protocol_stated: Test set. Lidar. Frustum-range representation (range view with per-point features), FrustumMix and RangeInterpolation augmentation.
+  protocol_id: null
+  metric: miou
+  value: 73.3
+  source: Table I
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: FRNet
+  protocol_stated: Validation set. Lidar. Frustum-range representation (range view with per-point features), FrustumMix and RangeInterpolation augmentation. Test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 79.0
+  source: Table I
+  checked: false
+  notes: 'Test-time augmentation is read from Table IV: its full configuration with TTA gives the same value.'
+- dataset: nuScenes-lidarseg
+  method: FRNet
+  protocol_stated: Test set. Lidar. Frustum-range representation (range view with per-point features), FrustumMix and RangeInterpolation augmentation.
+  protocol_id: null
+  metric: miou
+  value: 82.5
+  source: Table I
+  checked: false
+- dataset: SemanticKITTI
+  method: Fast-FRNet
+  protocol_stated: Validation set. Lidar. Frustum-range representation (range view with per-point features), FrustumMix and RangeInterpolation augmentation.
+  protocol_id: null
+  metric: miou
+  value: 67.1
+  source: Table I
+  checked: false
+- dataset: SemanticKITTI
+  method: Fast-FRNet
+  protocol_stated: Test set. Lidar. Frustum-range representation (range view with per-point features), FrustumMix and RangeInterpolation augmentation.
+  protocol_id: null
+  metric: miou
+  value: 72.5
+  source: Table I
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: Fast-FRNet
+  protocol_stated: Validation set. Lidar. Frustum-range representation (range view with per-point features), FrustumMix and RangeInterpolation augmentation.
+  protocol_id: null
+  metric: miou
+  value: 78.8
+  source: Table I
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: Fast-FRNet
+  protocol_stated: Test set. Lidar. Frustum-range representation (range view with per-point features), FrustumMix and RangeInterpolation augmentation.
+  protocol_id: null
+  metric: miou
+  value: 82.1
+  source: Table I
+  checked: false
+notes: 'Read arXiv v3. The paper does not state whether the test values and the Fast-FRNet values use test-time augmentation. Also reported and not recorded: semi-supervised settings, ScribbleKITTI, SemanticPOSS, SemanticKITTI-C and nuScenes-C, mAcc, FPS, IoU per class, ablations (without TTA FRNet has 67.6 on SemanticKITTI and 77.7 on nuScenes validation in Table IV), multi-dataset training of Fast-FRNet (Table VIII, with PPT 68.2 and 79.3 on the SemanticKITTI and nuScenes validation sets), zero-shot segmentation.'

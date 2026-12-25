@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Point-Based Approach to Efficient LiDAR Multi-Task Perception
+  authors:
+  - Christopher Lang
+  - Alexander Braun
+  - Lars Schillingmann
+  - Abhinav Valada
+  year: 2024
+  venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+  doi: 10.1109/IROS58592.2024.10802240
+  arxiv: '2404.12798'
+  coverage: partial
+method: PAttFormer
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes-lidarseg
+  method: PAttFormer
+  protocol_stated: Validation set. Lidar. Point representation, TARL self-supervised pretraining on the training set, single sweep at evaluation, single-task.
+  protocol_id: null
+  metric: miou
+  value: 78.0
+  source: Table III
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: PAttFormer
+  protocol_stated: Test set. Lidar. Point representation, TARL self-supervised pretraining on the training set, single sweep at evaluation, single-task.
+  protocol_id: null
+  metric: miou
+  value: 76.9
+  source: Table III
+  checked: false
+- dataset: SemanticKITTI
+  method: PAttFormer
+  protocol_stated: Validation set. Lidar. Point representation, TARL self-supervised pretraining on the training set, single sweep at evaluation, single-task.
+  protocol_id: null
+  metric: miou
+  value: 68.4
+  source: Table III
+  checked: false
+- dataset: SemanticKITTI
+  method: PAttFormer
+  protocol_stated: Test set. Lidar. Point representation, TARL self-supervised pretraining on the training set, single sweep at evaluation, single-task.
+  protocol_id: null
+  metric: miou
+  value: 67.3
+  source: Table III
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: PAttFormerMTL
+  protocol_stated: Validation set. Lidar. Point representation, TARL self-supervised pretraining on the training set, single sweep at evaluation, trained jointly with 3D object detection on accumulated clouds of three scans.
+  protocol_id: null
+  metric: miou
+  value: 79.8
+  source: Table III
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: PAttFormerMTL
+  protocol_stated: Test set. Lidar. Point representation, TARL self-supervised pretraining on the training set, single sweep at evaluation, trained jointly with 3D object detection on accumulated clouds of three scans.
+  protocol_id: null
+  metric: miou
+  value: 78.7
+  source: Table III
+  checked: false
+- dataset: SemanticKITTI
+  method: PAttFormerMTL
+  protocol_stated: Validation set. Lidar. Point representation, TARL self-supervised pretraining on the training set, single sweep at evaluation, trained jointly with 3D object detection on accumulated clouds of three scans.
+  protocol_id: null
+  metric: miou
+  value: 69.8
+  source: Table III
+  checked: false
+- dataset: SemanticKITTI
+  method: PAttFormerMTL
+  protocol_stated: Test set. Lidar. Point representation, TARL self-supervised pretraining on the training set, single sweep at evaluation, trained jointly with 3D object detection on accumulated clouds of three scans, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 69.3
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. A multi-task network; only LiDAR semantic segmentation is recorded. Also reported and not recorded: 3D object detection on nuScenes and KITTI, per-class IoU, frame rates, ablations, training with 25% and 50% of the sequences, odometry. The abstract gives a multi-task gain of +1.7% mIoU, while the text and Table VI give +1.8%.'

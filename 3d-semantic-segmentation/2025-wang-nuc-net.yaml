@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NUC-Net: Non-Uniform Cylindrical Partition Network for Efficient LiDAR Semantic Segmentation'
+  authors:
+  - Xuzhi Wang
+  - Wei Feng
+  - Lingdong Kong
+  - Liang Wan
+  year: 2025
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/TCSVT.2025.3554182
+  arxiv: '2505.24634'
+method: NUC-Net
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/alanWXZ/NUC-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Non-uniform cylindrical partition, voxel resolution 120x360x32, single current point cloud, test-time ensemble.
+  protocol_id: null
+  metric: miou
+  value: 73.6
+  source: Table I
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Non-uniform cylindrical partition, voxel resolution 120x360x32, single current point cloud, test-time ensemble.
+  protocol_id: null
+  metric: miou
+  value: 78.9
+  source: Table II
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar. Non-uniform cylindrical partition, voxel resolution 120x360x32, single current point cloud, test-time ensemble.
+  protocol_id: null
+  metric: miou
+  value: 80.2
+  source: Table III
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: IoU per class, speed and memory, SemanticKITTI validation values that appear only in ablation tables (70.3 in Tables IV, VII and VIII), the SemanticKITTI multi-scan task, panoptic segmentation, ScribbleKITTI and SemanticKITTI-C.'

@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Cenet: Toward Concise and Efficient Lidar Semantic Segmentation for Autonomous Driving'
+  authors:
+  - Hui-Xian Cheng
+  - Xian-Feng Han
+  - Guo-Qiang Xiao
+  year: 2022
+  venue: IEEE International Conference on Multimedia and Expo (ICME)
+  doi: 10.1109/ICME52920.2022.9859693
+  arxiv: '2207.12691'
+method: CENet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/huixiancheng/CENet
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: CENet (64×512)
+  protocol_stated: Test set. Lidar. Range view, input size 64×512.
+  protocol_id: null
+  metric: miou
+  value: 60.7
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: CENet (64×1024)
+  protocol_stated: Test set. Lidar. Range view, input size 64×1024.
+  protocol_id: null
+  metric: miou
+  value: 62.3
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: CENet (64×2048)
+  protocol_stated: Test set. Lidar. Range view, input size 64×2048.
+  protocol_id: null
+  metric: miou
+  value: 64.7
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, speed, SemanticPOSS, and ablations on the SemanticKITTI validation set, where the accuracy is evaluated on the projected range image and not on the 3D points.'

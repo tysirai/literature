@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HARP-NeXt: High-Speed and Accurate Range-Point Fusion Network for 3D LiDAR Semantic Segmentation'
+  authors:
+  - Samir Abou Haidar
+  - Alexandre Chariot
+  - Mehdi Darouich
+  - Cyril Joly
+  - Jean-Emmanuel Deschaud
+  year: 2025
+  venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+  doi: 10.1109/IROS60139.2025.11246557
+  arxiv: '2510.06876'
+method: HARP-NeXt
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/SamirAbouHaidar/HARP-NeXt
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Range-point fusion network, no additional training data, no test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 77.1
+  source: Table I
+  checked: false
+- dataset: SemanticKITTI
+  protocol_stated: Validation set. Lidar. Range-point fusion network, no additional training data, no test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 65.1
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: runtime, parameters, operations and memory, IoU per class on nuScenes (Table II), and ablations of blocks, stages and fusion (Table III).'

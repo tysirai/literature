@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Point Transformer V3: Simpler, Faster, Stronger'
+  authors:
+  - Xiaoyang Wu
+  - Li Jiang
+  - Peng-Shuai Wang
+  - Zhijian Liu
+  - Xihui Liu
+  - Yu Qiao
+  - Wanli Ouyang
+  - Tong He
+  - Hengshuang Zhao
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.00463
+  arxiv: '2312.10035'
+  coverage: partial
+method: Point Transformer V3
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/Pointcept/PointTransformerV3
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: PTv3
+  protocol_stated: Validation set. Lidar. Point transformer backbone, trained from scratch.
+  protocol_id: null
+  metric: miou
+  value: 70.8
+  source: Table 7
+  checked: false
+- dataset: SemanticKITTI
+  method: PTv3
+  protocol_stated: Test set. Lidar. Point transformer backbone, trained from scratch.
+  protocol_id: null
+  metric: miou
+  value: 74.2
+  source: Table 7
+  checked: false
+- dataset: SemanticKITTI
+  method: PTv3 + PPT
+  protocol_stated: Validation set. Lidar. Point transformer backbone, multi-dataset joint training with PPT on nuScenes, SemanticKITTI and Waymo.
+  protocol_id: null
+  metric: miou
+  value: 72.3
+  source: Table 7
+  checked: false
+- dataset: SemanticKITTI
+  method: PTv3 + PPT
+  protocol_stated: Test set. Lidar. Point transformer backbone, multi-dataset joint training with PPT on nuScenes, SemanticKITTI and Waymo.
+  protocol_id: null
+  metric: miou
+  value: 75.5
+  source: Table 7
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: PTv3
+  protocol_stated: Validation set. Lidar. Point transformer backbone, trained from scratch.
+  protocol_id: null
+  metric: miou
+  value: 80.4
+  source: Table 7
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: PTv3
+  protocol_stated: Test set. Lidar. Point transformer backbone, trained from scratch.
+  protocol_id: null
+  metric: miou
+  value: 82.7
+  source: Table 7
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: PTv3 + PPT
+  protocol_stated: Validation set. Lidar. Point transformer backbone, multi-dataset joint training with PPT on nuScenes, SemanticKITTI and Waymo.
+  protocol_id: null
+  metric: miou
+  value: 81.2
+  source: Table 7
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: PTv3 + PPT
+  protocol_stated: Test set. Lidar. Point transformer backbone, multi-dataset joint training with PPT on nuScenes, SemanticKITTI and Waymo.
+  protocol_id: null
+  metric: miou
+  value: 83.0
+  source: Table 7
+  checked: false
+notes: Read arXiv v2. The part on the task is outdoor semantic segmentation on SemanticKITTI and nuScenes; indoor semantic and instance segmentation, data efficiency, Waymo segmentation and detection, and efficiency are not recorded. Tables 21 and 22 repeat the values of Table 7 and add rows with M3Net pretraining (SemanticKITTI 72.0 and 75.1, nuScenes 80.9 and 83.1 for validation and test), attributed to another paper and not recorded. The paper says that it presents the highest results obtained for each benchmark; it does not state test-time augmentation or training on the validation set for the test values.

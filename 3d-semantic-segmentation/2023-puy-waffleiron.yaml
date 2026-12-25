@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: Using a Waffle Iron for Automotive Point Cloud Semantic Segmentation
+  authors:
+  - Gilles Puy
+  - Alexandre Boulch
+  - Renaud Marlet
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00313
+  arxiv: '2301.10100'
+method: WaffleIron
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/valeoai/WaffleIron
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Point-based WaffleIron backbone (MLPs and dense 2D convolutions). WaffleIron-48-256, trained on the training and validation splits, test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 70.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Point-based WaffleIron backbone (MLPs and dense 2D convolutions). WaffleIron-48-384, no model ensemble. One of the two rows that the paper gives with and without test-time augmentation; the mark of the row was not read.
+  protocol_id: null
+  metric: miou
+  value: 77.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Point-based WaffleIron backbone (MLPs and dense 2D convolutions). WaffleIron-48-384, no model ensemble. One of the two rows that the paper gives with and without test-time augmentation; the mark of the row was not read.
+  protocol_id: null
+  metric: miou
+  value: 79.1
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: IoU per class, inference time, and ablation values on the validation sets (the text gives a best mIoU of 68.0 on the SemanticKITTI validation set in the ablation study of Section 4.5, not in a comparison table). The test-time augmentation mark of Table 2 is lost in the text extraction; the second WaffleIron row (79.1) is read as the one with test-time augmentation.'

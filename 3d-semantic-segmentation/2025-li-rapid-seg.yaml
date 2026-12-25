@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RAPiD-Seg: Range-Aware Pointwise Distance Distribution Networks for 3D LiDAR Segmentation'
+  authors:
+  - Li Li
+  - Hubert P. H. Shum
+  - Toby P. Breckon
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-72667-5_13
+  arxiv: '2407.10159'
+method: RAPiD-Seg
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/l1997i/rapid_seg
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Point-voxel backbone based on MinkowskiUNet34 with RAPiD features.
+  protocol_id: null
+  metric: miou
+  value: 76.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar. Point-voxel backbone based on MinkowskiUNet34 with RAPiD features.
+  protocol_id: null
+  metric: miou
+  value: 83.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The paper does not state test-time augmentation or whether the validation set is used in training for the test submission. It describes two variants, R-RAPiD-Seg and C-RAPiD-Seg, and names the row of the comparison tables RAPiD-Seg. Also reported and not recorded: IoU per class and ablations on the SemanticKITTI validation set.'

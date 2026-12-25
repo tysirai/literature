@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UniPAD: A Universal Pre-Training Paradigm for Autonomous Driving'
+  authors:
+  - Honghui Yang
+  - Sha Zhang
+  - Di Huang
+  - Xiaoyang Wu
+  - Haoyi Zhu
+  - Tong He
+  - Shixiang Tang
+  - Hengshuang Zhao
+  - Qibo Qiu
+  - Binbin Lin
+  - Xiaofei He
+  - Wanli Ouyang
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01443
+  arxiv: '2310.08370'
+  coverage: partial
+method: UniPAD
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes-lidarseg
+  method: SpUNet+UniPAD
+  protocol_stated: Validation set. Lidar. SpUNet sparse convolution backbone with UniPAD self-supervised pretraining by rendering, single model.
+  protocol_id: null
+  metric: miou
+  value: 79.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: SpUNet+UniPAD
+  protocol_stated: Test set. Lidar. SpUNet sparse convolution backbone with UniPAD self-supervised pretraining by rendering, single model.
+  protocol_id: null
+  metric: miou
+  value: 81.1
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The paper does not state test-time augmentation for the segmentation results (the statement that none is used is made for 3D object detection). Also reported and not recorded: 3D object detection on nuScenes, comparisons of pretraining methods and ablations.'

@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LinK: Linear Kernel for LiDAR-based 3D Perception'
+  authors:
+  - Tao Lu
+  - Xiang Ding
+  - Haisong Liu
+  - Gangshan Wu
+  - Limin Wang
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.00113
+  arxiv: '2303.16094'
+  coverage: partial
+method: LinK
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/MCG-NJU/LinK
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Voxel network (MinkowskiNet with a LinK-based encoder), voxel size 0.05 m. No instance-level augmentation.
+  protocol_id: null
+  metric: miou
+  value: 70.7
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  protocol_stated: Validation set. Lidar. Voxel network (MinkowskiNet with a LinK-based encoder), voxel size 0.05 m.
+  protocol_id: null
+  metric: miou
+  value: 67.5
+  source: Table 4
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Voxel network with a LinK-based encoder, 64 channels, voxel size 10 cm, 80 epochs.
+  protocol_id: null
+  metric: miou
+  value: 76.4
+  source: Table 13
+  checked: false
+notes: Read arXiv v1. The part on the task is semantic segmentation; the paper also reports 3D object detection on nuScenes, Waymo and KITTI, which is not recorded, nor are IoU per class, mAcc, overall accuracy, parameters and runtime. The paper says that it reports direct inference and test-time augmentation results, but the segmentation tables give one value each and do not say which. Table 10 gives 67.5 without test-time augmentation for the kernel setting 3 x 5 on the SemanticKITTI validation set, while the implementation details name r = 2, s = 3 for segmentation. An ablation (Table 14) gives 67.8 with BatchNorm.

@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GFNet: Geometric Flow Network for 3D Point Cloud Semantic Segmentation'
+  authors:
+  - Haibo Qiu
+  - Baosheng Yu
+  - Dacheng Tao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.02605'
+method: GFNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/haibo-qiu/GFNet
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Range view and bird's-eye view with geometric flow module, ResNet-34 backbones initialized with ImageNet weights, KPConv point head. Trained on the training and validation sequences.
+  protocol_id: null
+  metric: miou
+  value: 65.4
+  source: Table 3
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar. Range view and bird's-eye view with geometric flow module, ResNet-34 backbones initialized with ImageNet weights, KPConv point head.
+  protocol_id: null
+  metric: miou
+  value: 76.1
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. The paper prints that it is published in Transactions on Machine Learning Research (09/2022). Also reported and not recorded: IoU per class, accuracy, speed, frequency weighted IoU, and ablations on the SemanticKITTI validation set (GFNet with 63.0 mIoU in Table 1, 63.2 with a larger scale factor in Table 2). The paper does not say whether the nuScenes test submission was trained with the validation set.'

@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PCSCNet: Fast 3D Semantic Segmentation of LiDAR Point Cloud for Autonomous Car using Point Convolution and Sparse Convolution Network'
+  authors:
+  - Jaehyun Park
+  - Chansoo Kim
+  - Kichun Jo
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2202.10047'
+method: PCSCNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Voxels of size 0.1 m, point convolution and sparse convolution.
+  protocol_id: null
+  metric: miou
+  value: 62.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Voxels of size 0.1 m, point convolution and sparse convolution.
+  protocol_id: null
+  metric: miou
+  value: 72.0
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, speed, and ablations on the SemanticKITTI validation set (voxel size in Table 3, loss function in Table 4). The voxel size of 0.1 m is from the implementation details. The text about Figure 7 calls sequence 08 the test sequence, while the setup uses it for hyperparameter selection.'

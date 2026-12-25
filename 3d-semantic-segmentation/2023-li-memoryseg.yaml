@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MemorySeg: Online LiDAR Semantic Segmentation with a Latent Memory'
+  authors:
+  - Enxu Li
+  - Sergio Casas
+  - Raquel Urtasun
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00075
+  arxiv: '2311.01556'
+method: MemorySeg
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Point and voxel encoder with a recurrent 3D latent memory of the past scans, one scan read per step. Instance CutMix, test-time augmentation of 10 passes, single model.
+  protocol_id: null
+  metric: miou
+  value: 71.3
+  source: Table 6
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar. Point and voxel encoder with a recurrent 3D latent memory of the past scans, one scan read per step. Test-time augmentation of 10 passes, single model.
+  protocol_id: null
+  metric: miou
+  value: 80.6
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: MemorySeg
+  protocol_stated: Validation set. Lidar. Point and voxel encoder with a recurrent 3D latent memory of the past scans, one scan read per step. No test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 70.8
+  source: Table 7
+  checked: false
+- dataset: SemanticKITTI
+  method: MemorySeg + TTA
+  protocol_stated: Validation set. Lidar. Point and voxel encoder with a recurrent 3D latent memory of the past scans, one scan read per step. Test-time augmentation of 10 passes.
+  protocol_id: null
+  metric: miou
+  value: 71.5
+  source: Table 7
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Point and voxel encoder with a recurrent 3D latent memory of the past scans, one scan read per step. Test-time augmentation of 10 passes, single model.
+  protocol_id: null
+  metric: miou
+  value: 81.1
+  source: Table 9
+  checked: false
+  notes: Table 9 has no separate row for test-time augmentation; the implementation details say that it is applied during evaluation.
+notes: 'Read arXiv v1. Also reported and not recorded: the 25-class multi-scan task of SemanticKITTI (test 58.3, validation in Table 8), PandaSet, IoU per class, FW mIoU, runtime and ablation tables (Table 5 gives 76.7 on the nuScenes validation set for the model with the regularizer, the value of the single frame baseline in Table 9).'

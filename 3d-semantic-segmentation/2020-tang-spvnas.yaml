@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Searching Efficient 3D Architectures with Sparse Point-Voxel Convolution
+  authors:
+  - Haotian Tang
+  - Zhijian Liu
+  - Shengyu Zhao
+  - Yujun Lin
+  - Ji Lin
+  - Hanrui Wang
+  - Song Han
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.16100'
+  coverage: partial
+method: SPVNAS
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: SPVNAS (12.5M)
+  protocol_stated: Test set. Lidar. Sparse point-voxel convolution, single scan, searched with 3D-NAS, trained on the entire training set.
+  protocol_id: null
+  metric: miou
+  value: 66.4
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: SPVNAS (2.6M)
+  protocol_stated: Test set. Lidar. Sparse point-voxel convolution, single scan, searched with 3D-NAS, trained on the entire training set.
+  protocol_id: null
+  metric: miou
+  value: 63.7
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: SPVNAS (1.1M)
+  protocol_stated: Test set. Lidar. Sparse point-voxel convolution, single scan, searched with 3D-NAS, trained on the entire training set, smaller backbone without decoder layers.
+  protocol_id: null
+  metric: miou
+  value: 60.3
+  source: Table 3
+  checked: false
+- dataset: SemanticKITTI
+  method: SPVNAS (10.8M)
+  protocol_stated: Validation set. Lidar. Sparse point-voxel convolution, architecture search run on sequences 00-07 and 09 with sequence 10 as mini-validation set.
+  protocol_id: null
+  metric: miou
+  value: 64.7
+  source: Table 7
+  checked: false
+- dataset: SemanticKITTI
+  method: SPVNAS (7.0M)
+  protocol_stated: Validation set. Lidar. Sparse point-voxel convolution, architecture search run on sequences 00-07 and 09 with sequence 10 as mini-validation set.
+  protocol_id: null
+  metric: miou
+  value: 63.5
+  source: Table 7
+  checked: false
+- dataset: SemanticKITTI
+  method: SPVNAS (4.5M)
+  protocol_stated: Validation set. Lidar. Sparse point-voxel convolution, architecture search run on sequences 00-07 and 09 with sequence 10 as mini-validation set.
+  protocol_id: null
+  metric: miou
+  value: 62.9
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v2. Table 6 (appendix) gives further SPVNAS sizes on the test set (63.6 at 2.6M, 64.5 at 4.2M, 65.2 at 5.1M, 66.0 at 7.5M); only the sizes of the comparison tables 2 and 3 are recorded for the test set. The 2.6M model is 63.7 in Table 2 and 63.6 in Table 6. Not recorded: the manually built SPVCNN variants (Tables 6 and 7), per class IoU, latency, and 3D object detection on KITTI.'
