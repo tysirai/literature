@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning to find eye region landmarks for remote gaze estimation in unconstrained settings
+  authors:
+  - Seonwook Park
+  - Xucong Zhang
+  - Andreas Bulling
+  - Otmar Hilliges
+  year: 2018
+  venue: Proceedings of the 2018 ACM Symposium on Eye Tracking Research & Applications
+  doi: 10.1145/3204493.3204545
+  arxiv: '1805.04771'
+method: Eye region landmark localization
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  method: SVR on landmarks
+  protocol_stated: 'Trained on UT Multiview (150k entries). Cross-dataset, person-independent, no calibration. Test on MPIIGaze+ (MPIIGaze with manually annotated eye corners), single eye images (150x90). Feature-based: SVR on eye region landmarks detected by a stacked hourglass network trained on UnityEyes. Row SVR Landmarks, column MPIIGaze+.'
+  protocol_id: null
+  metric: angular_error
+  value: 10.7
+  source: Table 3
+  checked: false
+- dataset: MPIIGaze
+  method: model-fit
+  protocol_stated: 'Trained on UT Multiview (150k entries). Cross-dataset, person-independent, no calibration. Test on MPIIGaze+ (MPIIGaze with manually annotated eye corners), single eye images (150x90). Model-based: iterative eyeball model fitting to landmarks detected by a stacked hourglass network trained only on UnityEyes. Row model-fit, column MPIIGaze+.'
+  protocol_id: null
+  metric: angular_error
+  value: 8.3
+  source: Table 3
+  checked: false
+  notes: The table caption and the text give UT Multiview as the training set; the landmark network is trained on synthetic UnityEyes images only.
+notes: 'Read arXiv v1. Not recorded: EYEDIAP, Columbia Gaze and UT Multiview results (Tables 1 and 3, Figure 8), and the person-specific results with calibration samples, including those on MPIIGaze+ (Table 2 and Figure 8). The AlexNet row of Table 3 is a baseline.'

@@ -1,0 +1,26 @@
+schema: literature/1
+paper:
+  type: method
+  title: Offset Calibration for Appearance-Based Gaze Estimation via Gaze Decomposition
+  authors:
+  - Zhaokang Chen
+  - Bertram E. Shi
+  year: 2020
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv45572.2020.9093419
+  arxiv: '1905.04451'
+method: gaze decomposition
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIGaze (15-fold leave-one-subject-out cross-validation). Calibration-free estimation on the Evaluation Subset of 3000 images per subject, half of them flipped horizontally; inputs are the face image and both eye images, gray-scale and histogram-equalized; weights of the first four convolutional layers from VGG-16 pretrained on ImageNet; row Cali.-free (Ours).
+  protocol_id: null
+  metric: angular_error
+  value: 4.5
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. The paper calls the dataset MPIIGaze; the input includes the face image. Values after single or multiple gaze point calibration and the ablation without gaze decomposition are not recorded. Also reports on EYEDIAP and a cross-dataset test from MPIIGaze to ColumbiaGaze.

@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Light-Weight Head Pose Invariant Gaze Tracking
+  authors:
+  - Rajeev Ranjan
+  - Shalini De Mello
+  - Jan Kautz
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2018.00290
+  arxiv: '1804.08572'
+method: Branched gaze network
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  method: Ours single
+  protocol_stated: Trained on MPIIGaze (leave-one-subject-out). Leave-one-subject-out over 15 subjects on the Evaluation set (45K eye images, including the images with erroneous landmarks). Eye image and head pose, AlexNet-style network initialized from Render for CNN, then trained on 1M SynthesEyes images targeted to the head pose and gaze distribution of the real data, then fine-tuned. Column Ours single, 1M Synth, row Evaluation.
+  protocol_id: null
+  metric: angular_error
+  value: 5.38
+  source: Table 5
+  checked: false
+- dataset: MPIIGaze
+  method: Ours Branched
+  protocol_stated: Trained on MPIIGaze (leave-one-subject-out). Leave-one-subject-out over 15 subjects on the Evaluation set (45K eye images, including the images with erroneous landmarks). Eye image and head pose, AlexNet-style network initialized from Render for CNN, then trained on 1M SynthesEyes images targeted to the head pose and gaze distribution of the real data, then fine-tuned. Head pose dependent branches (5 clusters). Column Ours Branched, 1M Synth, row Evaluation.
+  protocol_id: null
+  metric: angular_error
+  value: 5.48
+  source: Table 5
+  checked: false
+- dataset: MPIIGaze
+  method: Ours single
+  protocol_stated: Trained on SynthesEyes 1M. Cross-dataset, tested on the Evaluation set of MPIIGaze, un-branched AlexNet-style network with Render for CNN initialization, domain adaptation none.
+  protocol_id: null
+  metric: angular_error
+  value: 8.72
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the Annotation set of MPIIGaze (10,848 images with manual landmarks, row MPIIGaze+ of Table 5: 5.30 single and 5.42 branched), the ImageNet and RFC only columns of Table 5 (ablations), the cross-dataset values with ImageNet initialization (10.19) and with synthetic data targeted to MPIIGaze (7.74), and the results on Columbia Gaze and on synthetic data. The text rounds the Evaluation and Annotation errors of the single network to 5.4 and 5.3.'

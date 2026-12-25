@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spatio-Temporal Attention and Gaussian Processes for Personalized Video Gaze Estimation
+  authors:
+  - Swati Jindal
+  - Mohit Yadav
+  - Roberto Manduchi
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw63382.2024.00065
+  arxiv: '2404.05215'
+method: STAGE
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/jswati31/stage
+weights: https://github.com/jswati31/stage
+tysirai_model: null
+results:
+- dataset: Gaze360
+  method: Hybrid-SAM + LSTM
+  protocol_stated: Trained on Gaze360 (training subset). Within-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, full Gaze360 test set, column Full.
+  protocol_id: null
+  metric: angular_error
+  value: 10.05
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: Hybrid-SAM + LSTM
+  protocol_stated: Trained on Gaze360 (training subset). Within-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, front 180 degrees subset, column 180.
+  protocol_id: null
+  metric: angular_error
+  value: 9.84
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: Hybrid-SAM + LSTM
+  protocol_stated: Trained on Gaze360 (training subset). Within-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, front 20 degrees subset, column Front 20.
+  protocol_id: null
+  metric: angular_error
+  value: 6.92
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: Hybrid-SAM + LSTM
+  protocol_stated: Trained on EVE (training subjects). Cross-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, full Gaze360 test set, column Full.
+  protocol_id: null
+  metric: angular_error
+  value: 23.73
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  method: Hybrid-SAM + LSTM
+  protocol_stated: Trained on EVE (training subjects). Cross-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, front 180 degrees subset, column 180.
+  protocol_id: null
+  metric: angular_error
+  value: 23.13
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  method: Hybrid-SAM + Tx
+  protocol_stated: Trained on Gaze360 (training subset). Within-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, full Gaze360 test set, column Full.
+  protocol_id: null
+  metric: angular_error
+  value: 10.1
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: Hybrid-SAM + Tx
+  protocol_stated: Trained on Gaze360 (training subset). Within-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, front 180 degrees subset, column 180.
+  protocol_id: null
+  metric: angular_error
+  value: 9.9
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: Hybrid-SAM + Tx
+  protocol_stated: Trained on Gaze360 (training subset). Within-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, front 20 degrees subset, column Front 20.
+  protocol_id: null
+  metric: angular_error
+  value: 7.33
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: Hybrid-SAM + Tx
+  protocol_stated: Trained on EVE (training subjects). Cross-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, full Gaze360 test set, column Full.
+  protocol_id: null
+  metric: angular_error
+  value: 23.77
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  method: Hybrid-SAM + Tx
+  protocol_stated: Trained on EVE (training subjects). Cross-dataset, video of 30 full-face frames of 128 x 128 pixels, ResNet-18 initialized with GazeCLR weights, front 180 degrees subset, column 180.
+  protocol_id: null
+  metric: angular_error
+  value: 23.17
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported: EVE (training) and EyeDiap, including the person-specific Gaussian process adaptation on EyeDiap, which is not recorded. Recorded are the two Hybrid-SAM models of the comparison of Table 3; the other SAM variants of Tables 1 and 2 are not recorded, and some of them have a lower cross-dataset error on Gaze360 (Cross-SAM + Tx: 22.57 full, 22.01 on 180). Table 3 repeats the within-dataset values of Table 1.'

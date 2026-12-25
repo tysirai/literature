@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'MPIIGaze: Real-World Dataset and Deep Appearance-Based Gaze Estimation'
+  authors:
+  - Xucong Zhang
+  - Yusuke Sugano
+  - Mario Fritz
+  - Andreas Bulling
+  year: 2019
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2017.2778103
+  arxiv: '1711.09017'
+method: null
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  method: GazeNet
+  protocol_stated: Trained on UT Multiview. Cross-dataset evaluation, 64,000 eye images of UT Multiview, tested on the 45,000 eye images of MPIIGaze (15 participants, detected facial landmarks). Eye image and head angle input, VGG-16 pretrained on ImageNet.
+  protocol_id: null
+  metric: angular_error
+  value: 10.8
+  source: Section 5.1.1
+  checked: false
+- dataset: MPIIGaze
+  method: GazeNet+
+  protocol_stated: Trained on UT Multiview. Cross-dataset evaluation, 64,000 eye images of UT Multiview, tested on the 45,000 eye images of MPIIGaze+ (same subset with manual facial landmark annotations). Eye image and head angle input.
+  protocol_id: null
+  metric: angular_error
+  value: 9.8
+  source: Section 5.1.1
+  checked: false
+- dataset: MPIIGaze
+  method: GazeNet+ (syn)
+  protocol_stated: Trained on SynthesEyes (pre-training) and UT Multiview (fine-tuning). Cross-dataset evaluation on MPIIGaze+ (manual facial landmark annotations), eye image input.
+  protocol_id: null
+  metric: angular_error
+  value: 9.1
+  source: Section 5.1.1
+  checked: false
+- dataset: MPIIGaze
+  method: MnistNet
+  protocol_stated: Trained on UT Multiview. Cross-dataset evaluation, 64,000 eye images of UT Multiview, tested on the 45,000 eye images of MPIIGaze (15 participants, detected facial landmarks). Baseline, the previous state of the art [15].
+  protocol_id: null
+  metric: angular_error
+  value: 13.9
+  source: Abstract
+  checked: false
+  notes: The abstract and the introduction give 13.9 degrees as the previous state of the art without naming the model; Section 5.1.1 names it as the method of [15] (MnistNet).
+- dataset: MPIIGaze
+  method: GazeNet
+  protocol_stated: Trained on MPIIGaze (leave-one-person-out). Cross-person evaluation, eye image and head angle input, VGG-16 pretrained on ImageNet, 45,000 eye images.
+  protocol_id: null
+  metric: angular_error
+  value: 5.5
+  source: Section 5.1.2
+  checked: false
+- dataset: MPIIGaze
+  method: GazeNet+
+  protocol_stated: Trained on MPIIGaze (leave-one-person-out). Cross-person evaluation, eye image and head angle input, VGG-16 pretrained on ImageNet, MPIIGaze+ (manual facial landmark annotations).
+  protocol_id: null
+  metric: angular_error
+  value: 5.4
+  source: Section 5.3.4
+  checked: false
+notes: 'Read arXiv v1. Values are taken from the running text only: the paper has no result table. Figures 11 and 12 print further numbers for SVR, ALR, kNN, RF, MnistNet and the pupil position baseline (cross-dataset and leave-one-person-out, also on EYEDIAP), which are not recorded. Also not recorded: EYEDIAP and UT Multiview values, person-specific evaluation, training subsets matched to the gaze range of MPIIGaze+, image resolution, two-eye fusion, head pose and pupil centre studies, detection rates. The error of EyeTab (47.1), a shape-based method that fails on 7% of the images, is not recorded.'

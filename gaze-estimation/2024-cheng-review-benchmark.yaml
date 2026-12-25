@@ -1,0 +1,113 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Appearance-Based Gaze Estimation With Deep Learning: A Review and Benchmark'
+  authors:
+  - Yihua Cheng
+  - Haofei Wang
+  - Yiwei Bao
+  - Feng Lu
+  year: 2024
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2024.3393571
+  arxiv: '2104.12668'
+method: null
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  method: Mnist
+  protocol_stated: Trained on MPIIGaze (within-dataset evaluation). Training and test set divided by subjects, no overlap; eye images obtained from MPIIGaze, gaze origin at the eye centre. Column MPIIGaze of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 6.27
+  source: Table 5
+  checked: false
+- dataset: MPIIFaceGaze
+  method: Mnist
+  protocol_stated: Trained on MPIIFaceGaze (within-dataset evaluation). Training and test set divided by subjects, no overlap; face and eye images obtained from MPIIFaceGaze, gaze origin at the face centre. Column MPIIFaceGaze of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 6.39
+  source: Table 5
+  checked: false
+  notes: The model takes eye images and its estimate is converted to the face-centre gaze definition of the column.
+- dataset: MPIIGaze
+  method: GazeNet
+  protocol_stated: Trained on MPIIGaze (within-dataset evaluation). Training and test set divided by subjects, no overlap; eye images obtained from MPIIGaze, gaze origin at the eye centre. Column MPIIGaze of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 5.7
+  source: Table 5
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GazeNet
+  protocol_stated: Trained on MPIIFaceGaze (within-dataset evaluation). Training and test set divided by subjects, no overlap; face and eye images obtained from MPIIFaceGaze, gaze origin at the face centre. Column MPIIFaceGaze of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 5.76
+  source: Table 5
+  checked: false
+  notes: The model takes eye images and its estimate is converted to the face-centre gaze definition of the column.
+- dataset: MPIIGaze
+  method: Dilated-Net
+  protocol_stated: Trained on MPIIGaze (within-dataset evaluation). Training and test set divided by subjects, no overlap; face-image model, gaze origin converted to the eye centre. Column MPIIGaze of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 4.39
+  source: Table 5
+  checked: false
+  notes: The model takes face images and its estimate is converted to the eye-centre gaze definition of the column.
+- dataset: MPIIFaceGaze
+  method: Dilated-Net
+  protocol_stated: Trained on MPIIFaceGaze (within-dataset evaluation). Training and test set divided by subjects, no overlap; face and eye images obtained from MPIIFaceGaze, gaze origin at the face centre. Column MPIIFaceGaze of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 4.42
+  source: Table 5
+  checked: false
+- dataset: Gaze360
+  method: Dilated-Net
+  protocol_stated: Trained on Gaze360 (within-dataset evaluation). Training and test set divided by subjects, no overlap; face and eye images, part of the test set not stated. Column Gaze360 of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 13.73
+  source: Table 5
+  checked: false
+- dataset: MPIIFaceGaze
+  method: RCNN
+  protocol_stated: Trained on MPIIFaceGaze (within-dataset evaluation). Training and test set divided by subjects, no overlap; face and eye images obtained from MPIIFaceGaze, gaze origin at the face centre. Column MPIIFaceGaze of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 4.1
+  source: Table 5
+  checked: false
+- dataset: Gaze360
+  method: RCNN
+  protocol_stated: Trained on Gaze360 (within-dataset evaluation). Training and test set divided by subjects, no overlap; face and eye images, part of the test set not stated. Column Gaze360 of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 11.23
+  source: Table 5
+  checked: false
+- dataset: MPIIGaze
+  method: Itracker
+  protocol_stated: Trained on MPIIGaze (within-dataset evaluation). Training and test set divided by subjects, no overlap; face-image model, gaze origin converted to the eye centre. Column MPIIGaze of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 7.25
+  source: Table 5
+  checked: false
+  notes: The model takes face images and its estimate is converted to the eye-centre gaze definition of the column.
+- dataset: MPIIFaceGaze
+  method: Itracker
+  protocol_stated: Trained on MPIIFaceGaze (within-dataset evaluation). Training and test set divided by subjects, no overlap; face and eye images obtained from MPIIFaceGaze, gaze origin at the face centre. Column MPIIFaceGaze of the benchmark, re-implemented by the authors (dagger).
+  protocol_id: null
+  metric: angular_error
+  value: 7.33
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v2. A review of appearance-based gaze estimation with deep learning that also builds benchmarks. Recorded are only the rows of Table 5 marked with a dagger (re-implemented by the authors). The unmarked rows of Table 5 (Gaze360, RT-Gene, FullFace, CA-Net, GazeTR-Pure, GazeTR-Hybird, AFF-Net) are not recorded: the caption of Table 5 says the authors use the provided source codes or re-implement the methods, while Section 4.5 says the unmarked methods are reported from their manuscripts. The cross-domain values of Table 6 carry no re-implementation mark and are not recorded. Table 7 (2D point of gaze, centimetres) is not recorded. EyeDiap, UT Multiview and RT-Gene results are not recorded.'

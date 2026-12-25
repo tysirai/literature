@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Gaze from Origin: Learning for Generalized Gaze Estimation by Embedding the Gaze Frontalization Process'
+  authors:
+  - Mingjie Xu
+  - Feng Lu
+  year: 2024
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v38i6.28452
+  arxiv: null
+method: GFAL
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: GFAL (Res-18)
+  protocol_stated: 'Trained on ETH-XGaze (75 subjects for training, 5 for validation, 713,646 training images). Tested on MPIIGaze (45,000 images), domain generalization without target data. Input: face image of 224 x 224. ResNet-18. Column DE to DM.'
+  protocol_id: null
+  metric: angular_error
+  value: 5.72
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GFAL (Res-18)
+  protocol_stated: 'Trained on Gaze360 (training set of 84,902 front-looking samples). Tested on MPIIGaze (45,000 images), domain generalization without target data. Input: face image of 224 x 224. ResNet-18. Column DG to DM.'
+  protocol_id: null
+  metric: angular_error
+  value: 7.18
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GFAL (Res-50)
+  protocol_stated: 'Trained on ETH-XGaze (75 subjects for training, 5 for validation, 713,646 training images). Tested on MPIIGaze (45,000 images), domain generalization without target data. Input: face image of 224 x 224. ResNet-50. Column DE to DM.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.09
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GFAL (Res-50)
+  protocol_stated: 'Trained on Gaze360 (training set of 84,902 front-looking samples). Tested on MPIIGaze (45,000 images), domain generalization without target data. Input: face image of 224 x 224. ResNet-50. Column DG to DM.'
+  protocol_id: null
+  metric: angular_error
+  value: 7.23
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GFAL (Res-18) with data augmentation
+  protocol_stated: 'Trained on ETH-XGaze (75 subjects for training, 5 for validation, 713,646 training images). Tested on MPIIGaze (45,000 images), domain generalization without target data. Input: face image of 224 x 224. ResNet-18, with random color field and grayscale augmentation. Column DE to DM.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.47
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GFAL (Res-18) with data augmentation
+  protocol_stated: 'Trained on Gaze360 (training set of 84,902 front-looking samples). Tested on MPIIGaze (45,000 images), domain generalization without target data. Input: face image of 224 x 224. ResNet-18, with random color field and grayscale augmentation. Column DG to DM.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.98
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GFAL (Res-50) with data augmentation
+  protocol_stated: 'Trained on ETH-XGaze (75 subjects for training, 5 for validation, 713,646 training images). Tested on MPIIGaze (45,000 images), domain generalization without target data. Input: face image of 224 x 224. ResNet-50, with random color field and grayscale augmentation. Column DE to DM.'
+  protocol_id: null
+  metric: angular_error
+  value: 5.68
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: GFAL (Res-50) with data augmentation
+  protocol_stated: 'Trained on Gaze360 (training set of 84,902 front-looking samples). Tested on MPIIGaze (45,000 images), domain generalization without target data. Input: face image of 224 x 224. ResNet-50, with random color field and grayscale augmentation. Column DG to DM.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.29
+  source: Table 1
+  checked: false
+notes: Read the open-access copy of the publisher. The paper writes MPIIGaze; the input is a single face image and 45,000 evaluation images, so the values are recorded as MPIIFaceGaze. Also reports EyeDiap as target (not recorded). Tables 2 to 4 are redirection comparisons and ablation studies (not recorded).

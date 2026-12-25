@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: Weakly-Supervised Physically Unconstrained Gaze Estimation
+  authors:
+  - Rakshit Kothari
+  - Shalini De Mello
+  - Umar Iqbal
+  - Wonmin Byeon
+  - Seonwook Park
+  - Jan Kautz
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00985
+  arxiv: '2105.09803'
+method: LAEO weakly-supervised gaze estimation
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/NVlabs/weakly-supervised-gaze
+weights: null
+tysirai_model: null
+results:
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360 (training split) with gaze labels and AVA-LAEO with LAEO labels (semi-supervised). Within dataset, test partition of Gaze360, frontal face crops only (column Frontal face crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row Gaze360 + AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 10.2
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360 (training split) with gaze labels and AVA-LAEO with LAEO labels (semi-supervised). Within dataset, test partition of Gaze360, all head crops, including large profile faces (column All head crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row Gaze360 + AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 13.2
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on GazeCapture with gaze labels and AVA-LAEO with LAEO labels. Cross dataset, test partition of Gaze360, frontal face crops only (column Frontal face crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row GazeCapture + AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 19.5
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on GazeCapture with gaze labels and AVA-LAEO with LAEO labels. Cross dataset, test partition of Gaze360, all head crops, including large profile faces (column All head crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row GazeCapture + AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 27.2
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on ETH-XGaze with gaze labels and AVA-LAEO with LAEO labels. Cross dataset, test partition of Gaze360, frontal face crops only (column Frontal face crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row ETH-XGaze + AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 16.9
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on ETH-XGaze with gaze labels and AVA-LAEO with LAEO labels. Cross dataset, test partition of Gaze360, all head crops, including large profile faces (column All head crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row ETH-XGaze + AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 25.0
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on AVA-LAEO (LAEO labels only, no gaze labels). Cross dataset, LAEO labels, test partition of Gaze360, frontal face crops only (column Frontal face crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 29.0
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on AVA-LAEO (LAEO labels only, no gaze labels). Cross dataset, LAEO labels, test partition of Gaze360, all head crops, including large profile faces (column All head crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 26.3
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on CMU Panoptic (LAEO labels only, no gaze labels). Cross dataset, LAEO labels, test partition of Gaze360, frontal face crops only (column Frontal face crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row CMU Panoptic.
+  protocol_id: null
+  metric: angular_error
+  value: 26.0
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on CMU Panoptic (LAEO labels only, no gaze labels). Cross dataset, LAEO labels, test partition of Gaze360, all head crops, including large profile faces (column All head crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row CMU Panoptic.
+  protocol_id: null
+  metric: angular_error
+  value: 25.9
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on CMU Panoptic and AVA-LAEO (LAEO labels only, no gaze labels). Cross dataset, LAEO labels, test partition of Gaze360, frontal face crops only (column Frontal face crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row CMU Panoptic + AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 22.5
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on CMU Panoptic and AVA-LAEO (LAEO labels only, no gaze labels). Cross dataset, LAEO labels, test partition of Gaze360, all head crops, including large profile faces (column All head crops). Temporal model (7 frames, ResNet-18 pretrained on ImageNet and two bidirectional LSTM layers), input head crops. Row CMU Panoptic + AVA.
+  protocol_id: null
+  metric: angular_error
+  value: 24.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The method name is a short description, the paper gives none. Not recorded: the rows of Table 2 without LAEO data (the authors'' network trained on Gaze360, GazeCapture or ETH-XGaze alone) and the cited rows; ablations (Tables 1 and 4); the curve of Figure 4; visual target prediction on VideoAttentionTarget in the appendix (Table 3). The text says that adding AVA-LAEO improves the frontal face error by 7.4 degrees for GazeCapture, while the Table 2 values (29.2 and 19.5) differ by 9.7. For the AVA row Table 2 prints a larger error on frontal face crops (29.0) than on all head crops (26.3).'

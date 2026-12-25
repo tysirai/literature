@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SLYKLatent: A Learning Framework for Gaze Estimation Using Deep Facial Feature Learning'
+  authors:
+  - Samuel Adebayo
+  - Joost C. Dessing
+  - Seán McLoone
+  year: 2025
+  venue: IEEE Transactions on Human-Machine Systems
+  doi: 10.1109/thms.2025.3553404
+  arxiv: '2402.01555'
+  coverage: partial
+method: SLYKLatent
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/exponentialR/SLYKLatent
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-person-out). Leave-one-person-out cross validation over 15 participants. Inception-ResNet-V2 global branch pretrained on ImageNet, self-supervised pretraining on AffectNet, full face and eye patches. Column MP.
+  protocol_id: null
+  metric: angular_error
+  value: 3.77
+  source: Table II
+  checked: false
+- dataset: Gaze360
+  protocol_stated: 'Trained on Gaze360 (full range, 180 degrees). Column G360 (180 degrees), the full Gaze360 dataset. Inception-ResNet-V2 global branch pretrained on ImageNet, self-supervised pretraining on AffectNet, full face and eye patches. '
+  protocol_id: null
+  metric: angular_error
+  value: 10.7
+  source: Table II
+  checked: false
+- dataset: Gaze360
+  protocol_stated: 'Trained on Gaze360 (full range, 180 degrees). Column G360 (90 degrees), tested on the front 180 degrees samples. Inception-ResNet-V2 global branch pretrained on ImageNet, self-supervised pretraining on AffectNet, full face and eye patches. '
+  protocol_id: null
+  metric: angular_error
+  value: 10.34
+  source: Table II
+  checked: false
+- dataset: Gaze360
+  protocol_stated: 'Trained on Gaze360 (full range, 180 degrees). Column G360 (20 degrees), tested on the front 40 degrees samples. Inception-ResNet-V2 global branch pretrained on ImageNet, self-supervised pretraining on AffectNet, full face and eye patches. '
+  protocol_id: null
+  metric: angular_error
+  value: 8.03
+  source: Table II
+  checked: false
+notes: 'Read arXiv v2. Also reports facial expression recognition accuracy on RAF-DB and AffectNet. Ablations (Table III), low-illumination subsets of MPIIFaceGaze (Table IV) and rotated images (Figure 6) are not recorded. The global backbone is named Inception-ResNet-V2 in Section III, InceptionResNet-V1 in the ablation text and Inception-V1 in Table II. The abstract states improvements of 10.98% on Gaze360 and 11.59% on the ETH-XGaze subset. The ETH-XGaze value of Table II (3.89) is not recorded: it is on a 10% split, made by the authors, of the images with detected eye patches.'

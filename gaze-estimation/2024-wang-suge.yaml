@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Suppressing Uncertainty in Gaze Estimation
+  authors:
+  - Shijing Wang
+  - Yaping Huang
+  year: 2024
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v38i6.28368
+  arxiv: '2412.12890'
+method: SUGE
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: SUGE (Gaze360)
+  protocol_stated: Trained on MPIIFaceGaze (partitioning and preprocessing as in Cheng et al. 2021; the fold protocol is not restated). Gaze360 baseline network, CNN pretrained on ImageNet. Column MPII.
+  protocol_id: null
+  metric: angular_error
+  value: 4.07
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: SUGE (Gaze360)
+  protocol_stated: Trained on Gaze360 (training set). Partitioning and preprocessing as in Cheng et al. 2021; the part of the test set is not restated. Gaze360 baseline network, CNN pretrained on ImageNet. Column Gaze360.
+  protocol_id: null
+  metric: angular_error
+  value: 10.52
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  method: SUGE (GazeTR)
+  protocol_stated: Trained on MPIIFaceGaze (partitioning and preprocessing as in Cheng et al. 2021; the fold protocol is not restated). GazeTR network, Transformer pretrained on ETH-XGaze. Column MPII.
+  protocol_id: null
+  metric: angular_error
+  value: 4.01
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  method: SUGE (GazeTR)
+  protocol_stated: Trained on Gaze360 (training set). Partitioning and preprocessing as in Cheng et al. 2021; the part of the test set is not restated. GazeTR network, Transformer pretrained on ETH-XGaze. Column Gaze360.
+  protocol_id: null
+  metric: angular_error
+  value: 10.51
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Also reports EyeDiap (not recorded). Tables 2 to 4 are comparisons of noisy-label strategies, ablations and parameter studies (not recorded; Table 2 repeats 10.52 on Gaze360).

@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: Appearance-based gaze estimation in the wild
+  authors:
+  - Xucong Zhang
+  - Yusuke Sugano
+  - Mario Fritz
+  - Andreas Bulling
+  year: 2015
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2015.7299081
+  arxiv: '1504.02863'
+method: null
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  method: multimodal CNN
+  protocol_stated: 'Trained on UT Multiview (UT). Cross-dataset evaluation with training data from the UT Multiview dataset, tested on MPIIGaze (random subset of 1,500 left and 1,500 right eye samples from each person). Input: 60x36 grey-scale eye image and 2D head angle. Multimodal CNN (LeNet architecture).'
+  protocol_id: null
+  metric: angular_error
+  value: 13.9
+  source: Section 5.1
+  checked: false
+- dataset: MPIIGaze
+  method: multimodal CNN
+  protocol_stated: 'Trained on MPIIGaze (leave-one-person-out). Within-dataset leave-one-person-out evaluation on the MPIIGaze dataset (random subset of 1,500 left and 1,500 right eye samples from each person). Input: 60x36 grey-scale eye image and 2D head angle. Multimodal CNN (LeNet architecture).'
+  protocol_id: null
+  metric: angular_error
+  value: 6.3
+  source: Section 5.2
+  checked: false
+notes: 'Read arXiv v1. Introduces MPIIGaze (213,659 images, 15 participants) and a multimodal CNN. Not recorded: errors on Eyediap (10.5 degrees, cross-dataset) and on UT Multiview (5.9 degrees), person-specific models, the naive predictor baselines (34.2 degrees on MPIIGaze cross-dataset, 13.9 degrees with the within-MPIIGaze gaze distribution), and the RF, kNN, ALR, SVR and pupil position baselines on MPIIGaze, which are given only in figures (Figures 7 and 8). The EyeTab error comes with a stated 7% misdetection rate. The error of EyeTab (47.1), a shape-based method that fails on 7% of the images, is not recorded.'

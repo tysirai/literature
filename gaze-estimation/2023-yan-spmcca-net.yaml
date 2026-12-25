@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Gaze Estimation via Strip Pooling and Multi-Criss-Cross Attention Networks
+  authors:
+  - Chao Yan
+  - Weiguo Pan
+  - Cheng Xu
+  - Songyin Dai
+  - Xuewei Li
+  year: 2023
+  venue: Applied Sciences
+  doi: 10.3390/app13105901
+  arxiv: null
+method: SPMCCA-Net
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Gaze360
+  protocol_stated: 'Trained on Gaze360. Evaluation criteria of the Gaze360 paper, column "Front 180". Input: 448x448 face image, normalized; ResNet-50 pretrained on ImageNet; regression coefficient 2.'
+  protocol_id: null
+  metric: angular_error
+  value: 10.13
+  source: Table 1
+  checked: false
+- dataset: Gaze360
+  protocol_stated: 'Trained on Gaze360. Evaluation criteria of the Gaze360 paper, column "Front Facing". Input: 448x448 face image, normalized; ResNet-50 pretrained on ImageNet; regression coefficient 2. Front facing is defined as within 20 degrees.'
+  protocol_id: null
+  metric: angular_error
+  value: 8.4
+  source: Table 1
+  checked: false
+notes: Read the open-access copy of the publisher. Also reports RT-Gene. Table 1 also gives the regression coefficient 1 variant (10.16 front 180, 8.62 front facing), not recorded; the abstract and text give the coefficient 2 values as the result. Lower input resolutions (Table 4) and ablations (Tables 5 to 7) are not recorded. The paper does not state separately which part of Gaze360 is used for training.

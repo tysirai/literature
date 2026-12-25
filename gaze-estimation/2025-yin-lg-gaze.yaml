@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LG-Gaze: Learning Geometry-Aware Continuous Prompts for Language-Guided Gaze Estimation'
+  authors:
+  - Pengwei Yin
+  - Jingjing Wang
+  - Guanzhong Zeng
+  - Di Xie
+  - Jiang Zhu
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-73010-8_1
+  arxiv: '2411.08606'
+method: LG-Gaze
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze. Cross-domain (domain generalization) test on MPIIFaceGaze, ResNet-18, images at 224x224, language-guided training with a CLIP text encoder. Column "DE to DM".
+  protocol_id: null
+  metric: angular_error
+  value: 6.45
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on Gaze360. Cross-domain (domain generalization) test on MPIIFaceGaze, ResNet-18, images at 224x224, language-guided training with a CLIP text encoder. Column "DG to DM".
+  protocol_id: null
+  metric: angular_error
+  value: 6.83
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. EyeDiap is also reported (not recorded). The same values appear in Tables 2 to 6; ablation rows are not recorded.

@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Appearance debiased gaze estimation via stochastic subject-wise adversarial learning
+  authors:
+  - Suneung Kim
+  - Woo-Jeoung Nam
+  - Seong-Whan Lee
+  year: 2024
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2024.110441
+  arxiv: '2401.13865'
+method: SAZE
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIGaze (leave-one-out over 15 subjects). Face images (224x224) only; adversarial training with stochastic subject selection (SAZE). Row SAZE (ours), column MPIIGaze.
+  protocol_id: null
+  metric: angular_error
+  value: 3.89
+  source: Table 1
+  checked: false
+  notes: Table 2 gives this value for 8 training subjects and 2 adapting subjects per step, with the adversarial loss.
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze (80 subjects). Cross-dataset test on the MPIIGaze face images of Zhang et al. 2017 (DM), without the PnP-GA adaptation. Column SAZE (ours), ResNet18. Row DE to DM.
+  protocol_id: null
+  metric: angular_error
+  value: 8.01
+  source: Table 4
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on Gaze360 (close-up head images cropped to faces, 100,933 images). Cross-dataset test on the MPIIGaze face images of Zhang et al. 2017 (DM), without the PnP-GA adaptation. Column SAZE (ours), ResNet18. Row DG to DM.
+  protocol_id: null
+  metric: angular_error
+  value: 9.89
+  source: Table 4
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on GazeCapture (1,176 participants, normalized gaze annotation). Cross-dataset test on the MPIIGaze face images of Zhang et al. 2017 (DM), without the PnP-GA adaptation. Column SAZE (ours), ResNet18. Row DGC to DM.
+  protocol_id: null
+  metric: angular_error
+  value: 4.32
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. The paper calls the within-dataset set MPIIGaze; it describes 3,000 face images of each of 15 subjects, and reference [16] is the full-face paper of Zhang et al. 2017, so the values are recorded as MPIIFaceGaze. Also reports EyeDiap (within-dataset and cross-dataset), variances on generated face images and the SAZE + PnP-GA values (adaptation with target samples); none is recorded. Table 2 gives the best EyeDiap value of 4.42 with 5 training subjects and the best MPIIGaze value with 8. Section 4.2 names SWCNN as the baseline model the method is applied to, and Section 5.6 states that ResNet18 is used.

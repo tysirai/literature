@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CLIP-Gaze: Towards General Gaze Estimation via Visual-Linguistic Model'
+  authors:
+  - Pengwei Yin
+  - Guanzhong Zeng
+  - Jingjing Wang
+  - Di Xie
+  year: 2024
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v38i7.28496
+  arxiv: '2403.05124'
+method: CLIP-Gaze
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze. Cross-domain evaluation without target domain data, tested on MPIIFaceGaze, face images resized to 224 x 224, ResNet-18 backbone, column DE to DM.
+  protocol_id: null
+  metric: angular_error
+  value: 6.41
+  source: Table 1
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on Gaze360. Cross-domain evaluation without target domain data, tested on MPIIFaceGaze, face images resized to 224 x 224, ResNet-18 backbone, column DG to DM.
+  protocol_id: null
+  metric: angular_error
+  value: 6.89
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported: cross-domain tests on EyeDiap. Not recorded: CLIP-Gaze- (without the PCO module and feature rank loss), the CLIP-Gaze model fine-tuned on 100 labelled target samples, and the ablations of Tables 2 to 4. Gaze360 and ETH-XGaze are used for training only.'

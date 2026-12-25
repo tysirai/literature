@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ELF-UA: Efficient Label-Free User Adaptation in Gaze Estimation'
+  authors:
+  - Yong Wu
+  - Yang Wang
+  - Sanqing Qu
+  - Zhijun Li
+  - Guang Chen
+  year: 2024
+  venue: Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence
+  doi: 10.24963/ijcai.2024/161
+  arxiv: '2406.09481'
+method: ELF-UA
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze (labeled source data without person IDs) and the GazeCapture training split (993 persons, unlabeled). Cross-dataset test on the MPIIGaze dataset (15 subjects), face images at 224x224, ResNet backbone (ResNet-18 baseline), no adaptation at test time. Row "Ours (w/o adaptation)".
+  protocol_id: null
+  metric: angular_error
+  value: 7.16
+  source: Table 2 and Table 3
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on Gaze360 (labeled source data without person IDs) and the GazeCapture training split (993 persons, unlabeled). Cross-dataset test on the MPIIGaze dataset (15 subjects), face images at 224x224, ResNet backbone (ResNet-18 baseline), no adaptation at test time. Row "Ours (w/o adaptation)".
+  protocol_id: null
+  metric: angular_error
+  value: 7.89
+  source: Table 2 and Table 3
+  checked: false
+notes: Read arXiv v1. The paper calls the test set MPIIGaze; it is recorded as MPIIFaceGaze because the input is the face image. The ELF-UA rows with adaptation (6.79 and 7.38 on the MPIIGaze dataset) use 5 unlabeled images of the test person and are not recorded, nor are the oracle, the hyperparameter ablation (Table 4) and the per-subject values (Table 5). The paper also reports the GazeCapture test split (not recorded).

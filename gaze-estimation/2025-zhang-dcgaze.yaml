@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Differential Contrastive Training for Gaze Estimation
+  authors:
+  - Lin Zhang
+  - Yi Tian
+  - Xiyun Wang
+  - Wanru Xu
+  - Yi Jin
+  - Yaping Huang
+  year: 2025
+  venue: Proceedings of the 33rd ACM International Conference on Multimedia
+  doi: 10.1145/3746027.3755096
+  arxiv: '2502.20128'
+method: DCGaze
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/LinZhang-bjtu/DCGaze
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: DCGaze-Base
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-person-out). Within-domain evaluation on face images (224 x 224); ResNet18 with a 6-layer Transformer; DCGaze-Base, the model without AFU.
+  protocol_id: null
+  metric: angular_error
+  value: 3.76
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  method: DCGaze-Base
+  protocol_stated: 'Trained on Gaze360 (training set). Within-domain evaluation after removing images without frontal faces: 84,902 images of 54 subjects for training and 16,000 images of 15 subjects for testing; face images (224 x 224); ResNet18 with a 6-layer Transformer; DCGaze-Base, the model without AFU.'
+  protocol_id: null
+  metric: angular_error
+  value: 10.58
+  source: Table 2
+  checked: false
+- dataset: MPIIFaceGaze
+  method: DCGaze-AFU
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-person-out). Within-domain evaluation on face images (224 x 224); ResNet18 with a 6-layer Transformer; DCGaze-AFU, the full model with a CLIP RN50 image encoder in the Adaptive Feature-refinement Unit.
+  protocol_id: null
+  metric: angular_error
+  value: 3.71
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  method: DCGaze-AFU
+  protocol_stated: 'Trained on Gaze360 (training set). Within-domain evaluation after removing images without frontal faces: 84,902 images of 54 subjects for training and 16,000 images of 15 subjects for testing; face images (224 x 224); ResNet18 with a 6-layer Transformer; DCGaze-AFU, the full model with a CLIP RN50 image encoder in the Adaptive Feature-refinement Unit.'
+  protocol_id: null
+  metric: angular_error
+  value: 10.54
+  source: Table 2
+  checked: false
+notes: Read arXiv v3. Also reports on EyeDiap (not recorded). The cross-domain values (Tables 3, 5 and 7, S-4) use samples of the target domain for adaptation (UDA and SDA) and are not recorded. Table 9 prints 4.79 for the full model on EyeDiap, while Tables 2, 6 and 8 print 4.97. Table S-2 gives 11.10 on MPIIFaceGaze for a preliminary zero-shot CLIP attempt, which is not the proposed method.

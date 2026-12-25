@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BoT2L-Net: Appearance-Based Gaze Estimation Using Bottleneck Transformer Block and Two Identical Losses in Unconstrained Environments'
+  authors:
+  - Xiaohan Wang
+  - Jian Zhou
+  - Lin Wang
+  - Yong Yin
+  - Yu Wang
+  - Zhongjun Ding
+  year: 2023
+  venue: Electronics
+  doi: 10.3390/electronics12071704
+  arxiv: null
+method: BoT2L-Net
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-out cross-validation over 15 subjects). Normalized face images at 224x224, 3,000 face images per subject. Table 3 caption, the abstract and Section 4.1.2 call the set MPIIGaze.
+  protocol_id: null
+  metric: angular_error
+  value: 3.97
+  source: Table 2
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360 (training set). Images without a face detection result removed (80,942 training and 16,031 testing images), face images at 224x224, BoTNet-based network. Test set, front 180 degrees. Column Front 180.
+  protocol_id: null
+  metric: angular_error
+  value: 11.53
+  source: Table 3
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360 (training set). Images without a face detection result removed (80,942 training and 16,031 testing images), face images at 224x224, BoTNet-based network. Test set, front facing (within 20 degrees). Column Front Facing.
+  protocol_id: null
+  metric: angular_error
+  value: 9.59
+  source: Table 3
+  checked: false
+notes: 'Read the open-access copy of the publisher. The captions of Tables 2 and 3 are exchanged relative to their content: Table 2 is captioned as Gaze360 and holds the MPIIFaceGaze column, Table 3 is captioned as MPIIGaze and holds the Gaze360 columns. The dataset section also describes ETH-XGaze, but no result on it is reported.'

@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CrossGaze: A Strong Method for 3D Gaze Estimation in the Wild'
+  authors:
+  - Andy Catruna
+  - Adrian Cosma
+  - Emilian Radoi
+  year: 2024
+  venue: IEEE 18th International Conference on Automatic Face and Gesture Recognition (FG)
+  doi: 10.1109/fg59268.2024.10581977
+  arxiv: '2402.08316'
+method: CrossGaze
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Gaze360
+  method: CrossGaze (Random Init)
+  protocol_stated: 'Trained on Gaze360 (training images). Front 180 subset (gaze angles below 90 degrees). Input: face image and both eye crops; Inception ResNet face encoder, randomly initialized; ResNet-18 eye encoder, cross-attention. Mean of 3 runs. Column Front 180.'
+  protocol_id: null
+  metric: angular_error
+  value: 10.65
+  source: Table I
+  checked: false
+- dataset: Gaze360
+  method: CrossGaze (Random Init)
+  protocol_stated: 'Trained on Gaze360 (training images). Front Facing subset (gaze angles below 20 degrees). Input: face image and both eye crops; Inception ResNet face encoder, randomly initialized; ResNet-18 eye encoder, cross-attention. Mean of 3 runs. Column Front Facing.'
+  protocol_id: null
+  metric: angular_error
+  value: 7.84
+  source: Table I
+  checked: false
+- dataset: Gaze360
+  method: CrossGaze (Pretrained)
+  protocol_stated: 'Trained on Gaze360 (training images). Front 180 subset (gaze angles below 90 degrees). Input: face image and both eye crops; Inception ResNet face encoder, pretrained on VGGFace2; ResNet-18 eye encoder, cross-attention. Mean of 3 runs. Column Front 180.'
+  protocol_id: null
+  metric: angular_error
+  value: 9.94
+  source: Table I
+  checked: false
+- dataset: Gaze360
+  method: CrossGaze (Pretrained)
+  protocol_stated: 'Trained on Gaze360 (training images). Front Facing subset (gaze angles below 20 degrees). Input: face image and both eye crops; Inception ResNet face encoder, pretrained on VGGFace2; ResNet-18 eye encoder, cross-attention. Mean of 3 runs. Column Front Facing.'
+  protocol_id: null
+  metric: angular_error
+  value: 7.17
+  source: Table I
+  checked: false
+notes: Read arXiv v1. Table I prints the standard deviation over 3 runs (0.03, 0.27, 0.06, 0.04). Tables II to IV are ablation studies on the Front 180 subset (not recorded). The text says Front 180 has about 85k training and 16k test images.

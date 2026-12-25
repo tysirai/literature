@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Source-Free Adaptive Gaze Estimation by Uncertainty Reduction
+  authors:
+  - Xin Cai
+  - Jiabei Zeng
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.02110
+  arxiv: null
+method: UnReGA
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/caixin1998/UnReGA
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  method: EnhanceFace
+  protocol_stated: 'Trained on ETH-XGaze. Cross-domain task DE to DM, variant EnhanceFace: face enhancer and averaged ResNet-18 estimators of the last 10 epochs, without adaptation. Target: 3000 face images from each of the 15 subjects.'
+  protocol_id: null
+  metric: angular_error
+  value: 5.92
+  source: Table 1
+  checked: false
+  notes: Row of the component table; the value equals UnReGA w/o adaptation in Table 4.
+- dataset: MPIIFaceGaze
+  method: EnhanceFace
+  protocol_stated: 'Trained on Gaze360. Cross-domain task DG to DM, variant EnhanceFace: face enhancer and averaged ResNet-18 estimators of the last 10 epochs, without adaptation. Target: 3000 face images from each of the 15 subjects.'
+  protocol_id: null
+  metric: angular_error
+  value: 6.52
+  source: Table 1
+  checked: false
+  notes: Row of the component table; the value equals UnReGA w/o adaptation in Table 4.
+notes: Read the open-access copy of the publisher. UnReGA and UnReGA- adapt to unlabelled samples of the target domain, so their values (Tables 1 and 2) are not recorded. EnhanceFace is the part of UnReGA without adaptation. Gaze360 as source is the set of 84900 images with frontal faces. The paper writes MPIIGaze for the target and describes 3000 face images per subject of MPIIFaceGaze. Targets EyeDiap and GazeCapture are not recorded.

@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FreeGaze: A Framework for 3D Gaze Estimation Using Appearance Cues from a Facial Video'
+  authors:
+  - Shang Tian
+  - Haiyan Tu
+  - Ling He
+  - Yue Ivan Wu
+  - Xiujuan Zheng
+  year: 2023
+  venue: Sensors
+  doi: 10.3390/s23239604
+  arxiv: null
+method: FreeGaze
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIGaze (ten-fold cross-validation). Input normalized face images (224x224) and eye crops (160x48), own normalization with orthogonal matrices and 468 face landmarks (full face), error computed in the normalized space, dual-branch network FG-Net. Column MPIIGaze.
+  protocol_id: null
+  metric: angular_error
+  value: 3.11
+  source: Table 2
+  checked: false
+notes: Read the open-access copy of the publisher. The paper names the set MPIIGaze; the input is the face and the data availability statement links MPIIFaceGaze. It does not say whether the ten folds separate participants. Also reports on EyeDiap (not recorded). Tables 3 to 5 are ablations and are not recorded; among them the dual branch with 166 landmarks reaches 3.06 on MPIIGaze.

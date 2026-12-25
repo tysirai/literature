@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CapStARE: Capsule-based Sequential Architecture for Robust and Efficient Gaze Estimation'
+  authors:
+  - Miren Samaniego Alonso
+  - Elena Lazkano
+  - Igor Rodriguez Rodriguez
+  year: 2026
+  venue: null
+  doi: 10.2139/ssrn.6963251
+  arxiv: '2509.19936'
+method: CapStARE
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/toukapy/capsStare
+weights: null
+tysirai_model: null
+results:
+- dataset: ETH-XGaze
+  protocol_stated: Trained on ETH-XGaze (training split). Within-dataset evaluation under the subject-independent protocol, described as the official subject-disjoint protocol with 65/16/15 subjects for training, validation and testing. Input full-face images, ordered windows of nine observations (gaze predicted for the central one), frozen ImageNet-pretrained ConvNeXt-Base.
+  protocol_id: null
+  metric: angular_error
+  value: 3.36
+  source: Table 8
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on ETH-XGaze (training split). Cross-dataset zero-shot evaluation, tested on MPIIFaceGaze without retraining or target-domain fine-tuning. Input full-face images, ordered windows of nine observations (gaze predicted for the central one), frozen ImageNet-pretrained ConvNeXt-Base.
+  protocol_id: null
+  metric: angular_error
+  value: 2.65
+  source: Table 9
+  checked: false
+- dataset: Gaze360
+  protocol_stated: Trained on ETH-XGaze (training split). Cross-dataset zero-shot evaluation, tested on Gaze360 without retraining or target-domain fine-tuning. Input full-face images, ordered windows of nine observations (gaze predicted for the central one), frozen ImageNet-pretrained ConvNeXt-Base. Part of the Gaze360 test set not stated.
+  protocol_id: null
+  metric: angular_error
+  value: 9.06
+  source: Table 9
+  checked: false
+notes: Read arXiv v2. CapStARE predicts 2D gaze coordinates that are converted into 3D direction vectors for the angular error. The subject counts 65/16/15 are those printed in Section 4.1; the paper does not say whether the ETH-XGaze test values come from the benchmark server. Table 2 gives 3.32 for a configuration with 128D capsules and 256D hidden layers, which is not the selected 64D/128D configuration (3.36). Weight sharing between decoders gives 6.14 in the text and 6.41 in Table 6. The other ETH-XGaze values in Tables 1 to 7 are ablations and are not recorded. The cross-dataset error on MPIIFaceGaze (2.65) is lower than the within-dataset error on ETH-XGaze (3.36) and than the other rows of Table 9; it is recorded as printed.

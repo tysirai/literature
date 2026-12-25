@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Appearance-Based Gaze Estimation Using Dilated-Convolutions
+  authors:
+  - Zhaokang Chen
+  - Bertram E. Shi
+  year: 2019
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-20876-9_20
+  arxiv: '1903.07296'
+method: Dilated-Net
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  method: Dilated-Net (single)
+  protocol_stated: Trained on MPIIGaze (leave-one-person-out). Leave-one-subject-out on the Evaluation Subset, errors in normalized space with the eye centre as origin, left eye and estimated head pose input, ImageNet pretraining. Column MPIIGaze (automatically detected landmarks).
+  protocol_id: null
+  metric: angular_error
+  value: 5.21
+  source: Table 2
+  checked: false
+- dataset: MPIIGaze
+  method: Dilated-Net (single)
+  protocol_stated: Trained on MPIIGaze (leave-one-person-out). Leave-one-subject-out on the Evaluation Subset, errors in normalized space with the eye centre as origin, left eye and estimated head pose input, ImageNet pretraining. Column MPIIGaze+ (manually annotated landmarks).
+  protocol_id: null
+  metric: angular_error
+  value: 5.12
+  source: Table 2
+  checked: false
+  notes: Same model and dataset as the MPIIGaze column, with manual instead of detected facial landmarks.
+- dataset: MPIIFaceGaze
+  method: Dilated-Net (multi)
+  protocol_stated: Trained on MPIIGaze+ (leave-one-person-out). Two eyes and face input, errors in original space with the face centre as origin, ImageNet pretraining. Column MPIIGaze+ (manually annotated landmarks).
+  protocol_id: null
+  metric: angular_error
+  value: 4.8
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Also reports on the Columbia Gaze dataset (eye contact detection, and angular errors in Section 4.4), not recorded. The CNN (single) and CNN (multi) rows (the same networks without dilated convolutions) and the landmark disturbance study are not recorded.

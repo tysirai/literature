@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LiteGaze: Neural architecture search for efficient gaze estimation'
+  authors:
+  - Xinwei Guo
+  - Yong Wu
+  - Jingjing Miao
+  - Yang Chen
+  year: 2023
+  venue: PLOS ONE
+  doi: 10.1371/journal.pone.0284814
+  arxiv: null
+method: LiteGaze
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ETH-XGaze
+  method: LiteGaze-XS
+  protocol_stated: Trained on ETH-XGaze. Test split not stated. Images resized to 128x128, sub-network searched from a MobileNetV3-space supernet, 55.88M FLOPs, without fine-tuning after the search.
+  protocol_id: null
+  metric: angular_error
+  value: 14.66
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: LiteGaze-S
+  protocol_stated: Trained on ETH-XGaze. Test split not stated. Images resized to 128x128, sub-network searched from a MobileNetV3-space supernet, 84.12M FLOPs, without fine-tuning after the search.
+  protocol_id: null
+  metric: angular_error
+  value: 11.54
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: LiteGaze-M
+  protocol_stated: Trained on ETH-XGaze. Test split not stated. Images resized to 128x128, sub-network searched from a MobileNetV3-space supernet, 112.45M FLOPs, without fine-tuning after the search.
+  protocol_id: null
+  metric: angular_error
+  value: 10.03
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: LiteGaze-L
+  protocol_stated: Trained on ETH-XGaze. Test split not stated. Images resized to 128x128, sub-network searched from a MobileNetV3-space supernet, 139.59M FLOPs, without fine-tuning after the search.
+  protocol_id: null
+  metric: angular_error
+  value: 9.47
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: LiteGaze-XS*
+  protocol_stated: Trained on ETH-XGaze. Test split not stated. Images resized to 128x128, sub-network searched from a MobileNetV3-space supernet, 55.88M FLOPs, sub-network fine-tuned after the search (marked * in the paper).
+  protocol_id: null
+  metric: angular_error
+  value: 6.93
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: LiteGaze-S*
+  protocol_stated: Trained on ETH-XGaze. Test split not stated. Images resized to 128x128, sub-network searched from a MobileNetV3-space supernet, 84.12M FLOPs, sub-network fine-tuned after the search (marked * in the paper).
+  protocol_id: null
+  metric: angular_error
+  value: 6.82
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: LiteGaze-M*
+  protocol_stated: Trained on ETH-XGaze. Test split not stated. Images resized to 128x128, sub-network searched from a MobileNetV3-space supernet, 112.45M FLOPs, sub-network fine-tuned after the search (marked * in the paper).
+  protocol_id: null
+  metric: angular_error
+  value: 7.83
+  source: Table 1
+  checked: false
+- dataset: ETH-XGaze
+  method: LiteGaze-L*
+  protocol_stated: Trained on ETH-XGaze. Test split not stated. Images resized to 128x128, sub-network searched from a MobileNetV3-space supernet, 139.59M FLOPs, sub-network fine-tuned after the search (marked * in the paper).
+  protocol_id: null
+  metric: angular_error
+  value: 7.63
+  source: Table 1
+  checked: false
+notes: Read the open-access copy of the publisher. The paper does not say which part of ETH-XGaze is the test set. Also reports on GazeCapture (not recorded) and FLOPs; the Resnet18, EfficientNet, MobileNetV2 and TinyNet rows are compared methods and are not recorded.

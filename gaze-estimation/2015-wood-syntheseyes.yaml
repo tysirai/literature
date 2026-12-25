@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rendering of Eyes for Eye-Shape Registration and Gaze Estimation
+  authors:
+  - Erroll Wood
+  - Tadas Baltruaitis
+  - Xucong Zhang
+  - Yusuke Sugano
+  - Peter Robinson
+  - Andreas Bulling
+  year: 2015
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2015.428
+  arxiv: '1505.05916'
+method: SynthesEyes
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIGaze
+  protocol_stated: 'Trained on SynthesEyes and UT (fine-tuning). Cross-dataset: the CNN model of Zhang et al. trained on the generic SynthesEyes dataset and fine-tuned on the UT dataset, tested on MPIIGaze (untargeted setting). Input: eye image and head pose.'
+  protocol_id: null
+  metric: angular_error
+  value: 11.12
+  source: Section V-B
+  checked: false
+notes: 'Read arXiv v1. SynthesEyes is a synthesis method for eye-region training images; gaze is estimated with the multimodal CNN of Zhang et al. (2015). Inconsistency: the text of Section V-B gives 13.91 degrees for the CNN trained on generic SynthesEyes and 13.55 for the one trained on UT, while the labels of Figure 12 give 13.91 for UT and 13.55 for SynthesEyes; neither is recorded. Figure 12 also labels 8.94 (targeted SynthesEyes), 9.68 (UT subset) and 7.90 (targeted SynthesEyes and UT subset); 8.94 is printed only as a figure label, and the UT subset is re-sampled to the gaze and head pose distribution of MPIIGaze, so these are not recorded. Also reported: eyelid and iris registration errors (300-W, MPIIGaze subset) and per-eye-model person-independent errors on MPIIGaze (Figure 13, no numbers).'

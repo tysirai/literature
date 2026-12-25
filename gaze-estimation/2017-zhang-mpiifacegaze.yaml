@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'It’s Written All Over Your Face: Full-Face Appearance-Based Gaze Estimation'
+  authors:
+  - Xucong Zhang
+  - Yusuke Sugano
+  - Mario Fritz
+  - Andreas Bulling
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2017.284
+  arxiv: '1611.08860'
+method: Spatial weights CNN
+taxonomy:
+  task: gaze-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIGaze (leave-one-person-out). Person-independent 3D gaze estimation over all 15 participants, full face image only (448x448), face images corresponding to the MPIIGaze evaluation set, AlexNet with spatial weights, convolutional layers pretrained on ImageNet (LSVRC-2010), dataset-provided landmarks refined by manual annotation of six landmarks.
+  protocol_id: null
+  metric: angular_error
+  value: 4.8
+  source: Section 1
+  checked: false
+notes: 'Read arXiv v4. The paper calls the benchmark MPIIGaze; the input is the full face. The 3D error is printed as a number in the text (Sections 1 and 6) and as bar labels in Figure 5. Not recorded: EYEDIAP (3D error 6.0), 2D on-screen errors in millimetres on both datasets, and the baseline and single face models. Section 5.2 writes "paired t-test: p > 0.01" for the 3D improvement, while Section 5.1 writes p < 0.01 for the 2D one.'

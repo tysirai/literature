@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: Lightweight Gaze Estimation Model Via Fusion Global Information
+  authors:
+  - Zhang Cheng
+  - Yanxia Wang
+  year: 2024
+  venue: International Joint Conference on Neural Networks (IJCNN)
+  doi: 10.1109/ijcnn60899.2024.10651446
+  arxiv: '2411.18064'
+method: FGI-Net
+taxonomy:
+  task: gaze-estimation
+code: https://github.com/CZ178/FGI-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: Gaze360
+  protocol_stated: Trained on Gaze360. Pre-trained on ETH-XGaze; 224x224x3 input; part of the Gaze360 test set not stated. Column "G".
+  protocol_id: null
+  metric: angular_error
+  value: 10.5
+  source: Table II
+  checked: false
+- dataset: MPIIFaceGaze
+  protocol_stated: Trained on MPIIFaceGaze (leave-one-out cross-validation). Pre-trained on ETH-XGaze; 224x224x3 input. Column "M".
+  protocol_id: null
+  metric: angular_error
+  value: 3.74
+  source: Table II and Table III
+  checked: false
+notes: Read arXiv v2. EyeDiap and RT-Gene are also reported (not recorded). The abstract says the angle error is smaller than that of GazeCaps, while Table II gives GazeCaps a lower error on Gaze360 than FGI-Net. Ablation rows (Table V) are not recorded.
