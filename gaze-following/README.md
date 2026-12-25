@@ -1,6 +1,6 @@
 # Gaze following
 
-Papers on gaze following (gaze target detection), where a model finds the point of the scene that a person in the image looks at, and the results they report: 42 works (37 method papers, 2 comparative studies, 3 dataset papers) and 125 values (44 on GazeFollow, 81 on VideoAttentionTarget). 27 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
+Papers on gaze following (gaze target detection), where a model finds the point of the scene that a person in the image looks at, and the results they report: 45 works (40 method papers, 2 comparative studies, 3 dataset papers) and 129 values (45 on GazeFollow, 84 on VideoAttentionTarget). 28 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
 
 Two datasets and two metrics are recorded, on the test sets.
 
@@ -11,7 +11,7 @@ Two datasets and two metrics are recorded, on the test sets.
 
 Not recorded: the distance errors (average, minimum and L2 distance), the angular error, other datasets (ChildPlay, GOO, VideoCoAtt), the measures of joint head and gaze detection. The estimation of the gaze direction without a scene target is the topic `gaze-estimation`. A method paper has the values of its final models only, at most three per dataset; each result names its model in `method` when there are several.
 
-The works are the most cited candidates of two abstract searches on arXiv (2026-12-25, citation counts of Semantic Scholar), so papers without an arXiv copy are missing. For a paper with an arXiv id, the arXiv copy was read, which can differ from the published version; the notes of each file name the version.
+The works are the most cited candidates of two abstract searches on arXiv (2026-12-25, citation counts of Semantic Scholar), and a list of known papers matched by their title on arXiv, so papers without an arXiv copy are missing. For a paper with an arXiv id, the arXiv copy was read, which can differ from the published version; the notes of each file name the version.
 
 | File | Type | Authors | Year | Method | Values | GazeFollow | VideoAttentionTarget |
 |---|---|---|---|---|---|---|---|
@@ -19,6 +19,7 @@ The works are the most cited candidates of two abstract searches on arXiv (2026-
 | [`2019-lian-gaze-direction-fields`](2019-lian-gaze-direction-fields.yaml) | method | Lian et al. | 2019 | Two-stage solution with multi-scale gaze direction fields | 1 | 1 |  |
 | [`2019-masse-extended-gaze-following`](2019-masse-extended-gaze-following.yaml) | method | Masse et al. | 2019 | Extended gaze following with top-view heat-maps | 0 |  |  |
 | [`2020-chong-video-attention-target`](2020-chong-video-attention-target.yaml) | method | Chong et al. | 2020 | Spatiotemporal gaze target model | 3 | 1 | 2 |
+| [`2020-sumer-attention-flow`](2020-sumer-attention-flow.yaml) | method | Sumer et al. | 2020 | Attention Flow | 0 |  |  |
 | [`2021-tomas-goo`](2021-tomas-goo.yaml) | dataset | Tomas et al. | 2021 |  | 3 | 3 |  |
 | [`2022-gupta-modular-multimodal`](2022-gupta-modular-multimodal.yaml) | method | Gupta et al. | 2022 | Modular multimodal gaze target prediction architecture | 9 | 3 | 6 |
 | [`2022-tonini-multimodal-across-domains`](2022-tonini-multimodal-across-domains.yaml) | method | Tonini et al. | 2022 | Multimodal network across domains | 2 | 1 | 1 |
@@ -26,6 +27,7 @@ The works are the most cited candidates of two abstract searches on arXiv (2026-
 | [`2022-wang-gatector`](2022-wang-gatector.yaml) | method | Wang et al. | 2022 | GaTector | 0 |  |  |
 | [`2023-miao-pdp`](2023-miao-pdp.yaml) | method | Miao et al. | 2023 | Patch Distribution Prediction (PDP) | 6 | 2 | 4 |
 | [`2023-tafasca-childplay`](2023-tafasca-childplay.yaml) | dataset | Tafasca et al. | 2023 |  | 8 | 2 | 6 |
+| [`2023-tafasca-sharingan`](2023-tafasca-sharingan.yaml) | method | Tafasca et al. | 2023 | Sharingan | 4 | 1 | 3 |
 | [`2023-tonini-object-aware`](2023-tonini-object-aware.yaml) | method | Tonini et al. | 2023 | Object-aware gaze target detector | 6 | 2 | 4 |
 | [`2023-tu-gtr`](2023-tu-gtr.yaml) | method | Tu et al. | 2023 | GTR (Gaze following detection TRansformer) | 12 | 4 | 8 |
 | [`2024-gupta-mtgs`](2024-gupta-mtgs.yaml) | method | Gupta et al. | 2024 | MTGS | 4 | 1 | 3 |
@@ -36,6 +38,7 @@ The works are the most cited candidates of two abstract searches on arXiv (2026-
 | [`2024-miao-gcdr`](2024-miao-gcdr.yaml) | method | Miao et al. | 2024 | GCDR | 0 |  |  |
 | [`2024-song-vitgaze`](2024-song-vitgaze.yaml) | method | Song et al. | 2024 | ViTGaze | 3 | 1 | 2 |
 | [`2024-toaiari-upper-body-pose`](2024-toaiari-upper-body-pose.yaml) | method | Toaiari et al. | 2024 | Upper-body pose-based 3D gaze target detection | 0 |  |  |
+| [`2024-tonini-al-gtd`](2024-tonini-al-gtd.yaml) | method | Tonini et al. | 2024 | AL-GTD | 0 |  |  |
 | [`2024-wang-transgop`](2024-wang-transgop.yaml) | method | Wang et al. | 2024 | TransGOP | 0 |  |  |
 | [`2025-belen-gazedetr`](2025-belen-gazedetr.yaml) | method | Belen et al. | 2025 | GazeDETR | 3 | 1 | 2 |
 | [`2025-deng-sacf`](2025-deng-sacf.yaml) | method | Deng et al. | 2025 | SACF | 0 |  |  |
