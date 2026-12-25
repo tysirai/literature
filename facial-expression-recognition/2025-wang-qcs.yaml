@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: QCS:Feature Refining from Quadruplet Cross Similarity for Facial Expression Recognition
+  authors:
+  - Chengpeng Wang
+  - Li Chen
+  - Lili Wang
+  - Zhaofan Li
+  - Xuebin Lv
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i7.32814
+  arxiv: '2411.01988'
+method: QCS
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/birdwcp/QCS
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: DCS
+  protocol_stated: 7 classes. Row DCS(Ours), column RAF-DB. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported.
+  protocol_id: null
+  metric: accuracy
+  value: 92.57
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  method: DCS
+  protocol_stated: 8 classes. Row DCS(Ours), column FERPlus. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported.
+  protocol_id: null
+  metric: accuracy
+  value: 91.41
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: DCS
+  protocol_stated: 7 classes. Row DCS(Ours), column AffectNet-7. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported. 3,500 validation images.
+  protocol_id: null
+  metric: accuracy
+  value: 67.66
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: DCS
+  protocol_stated: 8 classes. Row DCS(Ours), column AffectNet-8. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported. 4,000 validation images.
+  protocol_id: null
+  metric: accuracy
+  value: 64.4
+  source: Table 3
+  checked: false
+- dataset: RAF-DB
+  method: QCS
+  protocol_stated: 7 classes. Row QCS(Ours), column RAF-DB. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported.
+  protocol_id: null
+  metric: accuracy
+  value: 92.5
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  method: QCS
+  protocol_stated: 8 classes. Row QCS(Ours), column FERPlus. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported.
+  protocol_id: null
+  metric: accuracy
+  value: 91.41
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: QCS
+  protocol_stated: 7 classes. Row QCS(Ours), column AffectNet-7. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported. 3,500 validation images.
+  protocol_id: null
+  metric: accuracy
+  value: 67.94
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: QCS
+  protocol_stated: 8 classes. Row QCS(Ours), column AffectNet-8. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported. 4,000 validation images.
+  protocol_id: null
+  metric: accuracy
+  value: 64.3
+  source: Table 3
+  checked: false
+- dataset: RAF-DB
+  method: QCS (pre-trained on AffectNet-8)
+  protocol_stated: 7 classes. Row QCS(Ours)‡, column RAF-DB. Model fine-tuned from the QCS model pre-trained on AffectNet-8. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported.
+  protocol_id: null
+  metric: accuracy
+  value: 93.02
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  method: QCS (pre-trained on AffectNet-8)
+  protocol_stated: 8 classes. Row QCS(Ours)‡, column FERPlus. Model fine-tuned from the QCS model pre-trained on AffectNet-8. IR50 pretrained on MS-Celeb-1M, POSTER++ without the landmark branch as baseline, 224x224, only the base classifier at inference. Each experiment is repeated five times and the maximum accuracy is reported.
+  protocol_id: null
+  metric: accuracy
+  value: 91.85
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v5. DCS (dual cross similarity) and QCS (quadruplet cross similarity) are both marked as the models of the authors in Table 3. The mark on the last row means pre-trained on AffectNet-8. Not recorded: the ablations on RAF-DB and FERPlus (Tables 1 and 2, different training settings, for example 92.57 and 92.47 on RAF-DB); Table 4 repeats the QCS values of Table 3.'

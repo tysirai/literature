@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'AffectNet+: A Database for Enhancing Facial Expression Recognition With Soft-Labels'
+  authors:
+  - Ali Pourramezan Fard
+  - Mohammad Mehdi Hosseini
+  - Timothy D. Sweeny
+  - Mohammad H. Mahoor
+  year: 2026
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2025.3634523
+  arxiv: '2410.22506'
+method: null
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet
+  method: ResNet-50 (Hard-FER baseline)
+  protocol_stated: 8 classes. ResNet-50 backbone trained with the hard labels of the human annotators on the AffectNet+ training set, evaluated on the AffectNet+ validation set (same images and hard labels as AffectNet). Input size not stated for this baseline. Column All, row Acc (%).
+  protocol_id: null
+  metric: accuracy
+  value: 52.06
+  source: Table 8
+  checked: false
+- dataset: AffectNet
+  method: EfficientNet-B3 (Hard-FER secondary baseline)
+  protocol_stated: 8 classes. EfficientNet-B3 backbone trained with the hard labels of the human annotators on the AffectNet+ training set, evaluated on the AffectNet+ validation set (same images and hard labels as AffectNet). Given in the Supplementary Materials. Column All, row Acc (%).
+  protocol_id: null
+  metric: accuracy
+  value: 55.17
+  source: Supplementary Table IV
+  checked: false
+notes: 'Read arXiv v1. AffectNet+ adds soft labels, Easy, Challenging and Difficult subsets and metadata to AffectNet. Not recorded: the per-subset accuracies and the average accuracy of the Hard-FER baselines, per-class precision, recall and F1 (Table 9), the one-vs-rest ensemble of binary classifiers and the AU-based classifier on test-MAS (800 images, Tables 6 and 7, per-class binary accuracy), and the Soft-FER errors (W-MAE, W-FR). The Supplementary text gives 41.36% for the Difficult (Hard) subset of EfficientNet-B3 while Supplementary Table IV gives 41.25.'

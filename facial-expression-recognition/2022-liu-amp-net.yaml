@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Multilayer Perceptual Attention Network for Facial Expression Recognition
+  authors:
+  - Hanwei Liu
+  - Huiling Cai
+  - Qingcheng Lin
+  - Xuefeng Li
+  - Hui Xiao
+  year: 2022
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2022.3165321
+  arxiv: null
+method: AMP-Net
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/liuhw01/AMP-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: AMP-Net*
+  protocol_stated: 7 classes. Single-label basic emotions, 12,271 training and 3,068 test images. ResNet-18 backbone (conv1 to conv3) with GP, LP and AP modules, pretrained on VGGFace2 and fine-tuned, RetinaFace face crop at 224x224, random flip, translation and colour augmentation in training. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 88.84
+  source: Table IV
+  checked: false
+- dataset: AffectNet
+  method: AMP-Net*
+  protocol_stated: 7 classes. Validation set, 3,500 images, data balance processing of the training samples. ResNet-18 backbone (conv1 to conv3) with GP, LP and AP modules, pretrained on VGGFace2 and fine-tuned, RetinaFace face crop at 224x224, random flip, translation and colour augmentation in training. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 64.32
+  source: Table V
+  checked: false
+- dataset: AffectNet
+  method: AMP-Net*
+  protocol_stated: 8 classes. Validation set with contempt, 4,000 images, data balance processing of the training samples. ResNet-18 backbone (conv1 to conv3) with GP, LP and AP modules, pretrained on VGGFace2 and fine-tuned, RetinaFace face crop at 224x224, random flip, translation and colour augmentation in training. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 61.39
+  source: Table V
+  checked: false
+- dataset: RAF-DB
+  method: AMP-Net
+  protocol_stated: 7 classes. Single-label basic emotions, 12,271 training and 3,068 test images. ResNet-34 backbone (conv1 to conv3) with GP, LP and AP modules, pretrained on VGGFace2 and fine-tuned, RetinaFace face crop at 224x224, random flip, translation and colour augmentation in training. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 89.25
+  source: Table IV
+  checked: false
+- dataset: AffectNet
+  method: AMP-Net
+  protocol_stated: 7 classes. Validation set, 3,500 images, data balance processing of the training samples. ResNet-34 backbone (conv1 to conv3) with GP, LP and AP modules, pretrained on VGGFace2 and fine-tuned, RetinaFace face crop at 224x224, random flip, translation and colour augmentation in training. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 64.54
+  source: Table V
+  checked: false
+- dataset: AffectNet
+  method: AMP-Net
+  protocol_stated: 8 classes. Validation set with contempt, 4,000 images, data balance processing of the training samples. ResNet-34 backbone (conv1 to conv3) with GP, LP and AP modules, pretrained on VGGFace2 and fine-tuned, RetinaFace face crop at 224x224, random flip, translation and colour augmentation in training. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 61.74
+  source: Table V
+  checked: false
+notes: 'Read the open-access copy of the publisher. AMP-Net* is the ResNet-18 variant and AMP-Net the ResNet-34 variant. FER-2013 is not recorded: Table VII gives 74.48, but Section IV-A states that the 3,589 public test set images are used for evaluation. Also reported and not recorded: SFEW 2.0 (61.17), FED-RO (71.75), occlusion and pose subsets of RAF-DB, AffectNet and FERPlus (Tables IX to XI), and ablations without pretraining (Tables I to III). Section IV-D says the 7-class AffectNet result is 0.52% better than LAENet-SA (61.22%), while Table V lists 61.22 as the 8-class value of LAENet-SA and 64.09 as its 7-class value.'

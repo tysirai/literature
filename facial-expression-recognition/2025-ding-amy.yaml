@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Uncertainty-Aware Label Refinement on Hypergraphs for Personalized Federated Facial Expression Recognition
+  authors:
+  - Hu Ding
+  - Yan Yan
+  - Yang Lu
+  - Jing-Hao Xue
+  - Hanzi Wang
+  year: 2025
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2024.3513973
+  arxiv: '2501.01816'
+method: AMY
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/mobei1006/AMY
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: AMY
+  protocol_stated: 7 classes. Centralized learning (not the federated setting), only the UE and EC blocks, ResNet-18, without a pretrained model, 12,271 training and 3,068 test images, inputs resized to 256 x 256 and cropped to 224 x 224, column RAF-DB.
+  protocol_id: null
+  metric: accuracy
+  value: 78.98
+  source: Table X
+  checked: false
+- dataset: RAF-DB
+  method: AMY (pretrain)
+  protocol_stated: 7 classes. Centralized learning (not the federated setting), only the UE and EC blocks, ResNet-18, with a pretrained face model, 12,271 training and 3,068 test images, inputs resized to 256 x 256 and cropped to 224 x 224, column RAF-DB (pretrain).
+  protocol_id: null
+  metric: accuracy
+  value: 87.54
+  source: Table X
+  checked: false
+notes: 'Read arXiv v1. The main results are in personalized federated learning (Table II, RAF-DB and FERPlus, 10 clients, five values of the Dirichlet parameter): they are an average recognition accuracy of the client models, not the accuracy of one model on the test set, and are not recorded. Ablations (Tables I and III to IX) are not recorded. The code link is announced as to be released.'

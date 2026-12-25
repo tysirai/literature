@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: Disentangling Identity and Pose for Facial Expression Recognition
+  authors:
+  - Jing Jiang
+  - Weihong Deng
+  year: 2022
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2022.3197761
+  arxiv: '2208.08106'
+method: IPD-FER
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. 12,271 training and 3,068 test samples. IPD-FER with ResNet-18 encoders pre-trained on CASIA-WebFace, identity encoder fixed; faces detected by MTCNN, aligned and resized to 112x112; best of 4 runs with different random seeds. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 88.89
+  source: Table 3
+  checked: false
+  notes: 'Table 3 prints 88.89 (88.67±0.15): the best and the average over 4 runs. Table 8 and Table 9 repeat 88.89.'
+- dataset: FERPlus
+  protocol_stated: 8 classes. Split not stated (the paper speaks of the best and average validation performance). IPD-FER with ResNet-18 encoders pre-trained on CASIA-WebFace, identity encoder fixed; faces detected by MTCNN, aligned and resized to 112x112; best of 4 runs with different random seeds. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 88.42
+  source: Table 4
+  checked: false
+  notes: 'Table 4 prints 88.42 (88.32±0.09): the best and the average over 4 runs.'
+- dataset: AffectNet
+  protocol_stated: 7 classes. About 280,000 training images and the validation set of 3,500 images (500 per category). IPD-FER with ResNet-18 encoders pre-trained on CASIA-WebFace, identity encoder fixed; faces detected by MTCNN, aligned and resized to 112x112; best of 4 runs with different random seeds. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 62.23
+  source: Table 5
+  checked: false
+  notes: 'Table 5 prints 62.23 (61.98±0.19): the best and the average over 4 runs.'
+notes: Read arXiv v1. Also reports CK+ (6 and 7 expression settings, Table 2), SFEW 2.0 (validation set, Table 6) and RAF-DB subsets by yaw angle (Table 8), not recorded.

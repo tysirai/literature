@@ -1,0 +1,26 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MixAugment & Mixup: Augmentation Methods for Facial Expression Recognition'
+  authors:
+  - Andreas Psaroudakis
+  - Dimitrios Kollias
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw56347.2022.00264
+  arxiv: '2205.04442'
+method: MixAugment
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Single-label subset, test set. ResNet50 pretrained on ImageNet, further pretrained on AffectNet, then trained with MixAugment and flipping, public release of the aligned faces (dlib) at 100x100. Row pre-train, MixAugment + Flipping, column Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 87.54
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v1. Section 4.2 states that the metrics are monitored on the test set for early stopping. Values without the AffectNet pretraining (ImageNet only) are in Table 6 and not recorded: MixAugment 85.04, MixAugment + Flipping 86.06. Also reported and not recorded: average accuracy, macro F1, per-class measures and the Mixup and dropout ablations (Tables 2 to 6).'

@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dynamic adaptive threshold based learning for noisy annotations robust facial expression recognition
+  authors:
+  - Darshan Gera
+  - Bobbili Veerendra Raj Kumar
+  - Naveen Siva Kumar Badveeti
+  - S Balasubramanian
+  year: 2023
+  venue: Multimedia Tools and Applications
+  doi: 10.1007/s11042-023-17510-3
+  arxiv: '2208.10221'
+method: DNFER
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/1980x/DNFER
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Basic emotion subset, 12271 training and 3068 test images. Backbone ResNet-18 pretrained on MS-Celeb-1M, images detected with MTCNN and resized to 224x224, random horizontal flip and random crop as weak and RandAugment as strong augmentation, column Accuracy (%), overall test accuracy, experiments run three times with different seeds for the mean.
+  protocol_id: null
+  metric: accuracy
+  value: 90.41
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. With contempt, 28709 training, 3589 validation and 3589 test images, majority voting. Backbone ResNet-18 pretrained on MS-Celeb-1M, images detected with MTCNN and resized to 224x224, random horizontal flip and random crop as weak and RandAugment as strong augmentation, column Accuracy (%), overall test accuracy, experiments run three times with different seeds for the mean.
+  protocol_id: null
+  metric: accuracy
+  value: 89.32
+  source: Table 5
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. AffectNet-7 (without contempt), 283901 manually annotated training images, 3500 validation images used for reporting, oversampling. Backbone ResNet-18 pretrained on MS-Celeb-1M, images detected with MTCNN and resized to 224x224, random horizontal flip and random crop as weak and RandAugment as strong augmentation, column Accuracy (%), overall test accuracy, experiments run three times with different seeds for the mean.
+  protocol_id: null
+  metric: accuracy
+  value: 65.22
+  source: Table 6
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 8 classes. AffectNet-8, 287568 manually annotated training images, 4000 validation images used for reporting, oversampling. Backbone ResNet-18 pretrained on MS-Celeb-1M, images detected with MTCNN and resized to 224x224, random horizontal flip and random crop as weak and RandAugment as strong augmentation, column Accuracy (%), overall test accuracy, experiments run three times with different seeds for the mean.
+  protocol_id: null
+  metric: accuracy
+  value: 61.67
+  source: Table 7
+  checked: false
+  notes: The text of Section 4.6 gives 61.6.
+notes: 'Read arXiv v1. Not recorded: SFEW validation accuracy (57.77, Table 4) and the results with 10, 20 and 30 percent synthetic label noise on RAF-DB, FERPlus and AffectNet-8 (Table 1). Table 2 gives 57.65 on AffectNet with 7 classes for training on the automatically annotated subset; it is not recorded.'

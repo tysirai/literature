@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Generalizable Facial Expression Recognition
+  authors:
+  - Yuhang Zhang
+  - Xiuqi Zheng
+  - Chenyi Liang
+  - Jiani Hu
+  - Weihong Deng
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-72630-9_14
+  arxiv: '2408.10614'
+method: CAFE
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/zyh-uaiaaaa/Generalizable-FER
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: '7 classes. 12,271 training and 3,068 testing images. Test accuracy, CAFE trained and tested on this dataset: ResNet-18 backbone with sigmoid masks learned on fixed CLIP ViT-B/32 face features, Adam, learning rate 0.0002.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.72
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: '7 classes. The seven basic expressions of AffectNet. Test accuracy, CAFE trained and tested on this dataset: ResNet-18 backbone with sigmoid masks learned on fixed CLIP ViT-B/32 face features, Adam, learning rate 0.0002.'
+  protocol_id: null
+  metric: accuracy
+  value: 64.87
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. The focus is zero-shot generalization across datasets. Not recorded: the cross-dataset results of Table 1, SFEW2.0, MMA, the ablations of Tables 2 to 5 (Table 3 gives 89.05 on RAF-DB with a ResNet-50 backbone) and the FERPlus value of Table 1 (89.51), which uses only the seven basic expressions (a subset of the eight FERPlus classes).'

@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Pyramid With Super Resolution for In-the-Wild Facial Expression Recognition
+  authors:
+  - Thanh-Hung Vo
+  - Guee-Sang Lee
+  - Hyung-Jeong Yang
+  - Soo-Hyung Kim
+  year: 2020
+  venue: IEEE Access
+  doi: 10.1109/access.2020.3010018
+  arxiv: null
+method: PSR
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. PSR (pyramid with super-resolution) with VGG16 base network and spatial transformer block, EDSR super-resolution layers from a pre-trained model, prior distribution label smoothing loss, test time augmentation with eight rotated and zoomed images. Single-label subset, 12,271 training and 3,068 test images; original input size 100 pixels. Column WA (weighted accuracy, correct answers divided by the number of test samples).
+  protocol_id: null
+  metric: accuracy
+  value: 88.98
+  source: Table 4
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. PSR (pyramid with super-resolution) with VGG16 base network and spatial transformer block, EDSR super-resolution layers from a pre-trained model, prior distribution label smoothing loss, test time augmentation with eight rotated and zoomed images. FER+ test set. Column Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 89.75
+  source: Table 5
+  checked: false
+  notes: Table 5 prints "89.75 (89.56 ± 0.03)"; the value outside the parentheses is recorded.
+- dataset: AffectNet
+  protocol_stated: 8 classes. PSR (pyramid with super-resolution) with VGG16 base network and spatial transformer block, EDSR super-resolution layers from a pre-trained model, prior distribution label smoothing loss, test time augmentation with eight rotated and zoomed images. Validation set used as the test set. Column 8 classes.
+  protocol_id: null
+  metric: accuracy
+  value: 60.68
+  source: Table 6
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. PSR (pyramid with super-resolution) with VGG16 base network and spatial transformer block, EDSR super-resolution layers from a pre-trained model, prior distribution label smoothing loss, test time augmentation with eight rotated and zoomed images. Validation set used as the test set. Column 7 classes.
+  protocol_id: null
+  metric: accuracy
+  value: 63.77
+  source: Table 6
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: the unweighted accuracy (UA) on RAF-DB (80.78), the average accuracy (69.54) and macro F1 (74.88) on FER+, and the ablation rows of Tables 7 and 8. The paper does not say what the parenthetical value in Table 5 is.'

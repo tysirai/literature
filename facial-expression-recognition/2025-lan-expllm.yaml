@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ExpLLM: Towards Chain of Thought for Facial Expression Recognition'
+  authors:
+  - Xing Lan
+  - Jian Xue
+  - Ji Qi
+  - Dongmei Jiang
+  - Ke Lu
+  - Tat-Seng Chua
+  year: 2025
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2025.3557704
+  arxiv: '2409.02828'
+method: ExpLLM
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Accuracy, 12,271 training and 3,068 test images, original face box, ViT-L/14 visual encoder pre-trained with DINOv2 weights, Vicuna-7B language model, LoRA, input 224x224, chain-of-thought instruction data from the Exp-CoT Engine.
+  protocol_id: null
+  metric: accuracy
+  value: 91.03
+  source: Table I
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. Column AffectNet-7, 3,500 test images, SCRFD face box, training on a subset of 37,553 images sourced from Kaggle, ViT-L/14 visual encoder pre-trained with DINOv2 weights, Vicuna-7B language model, LoRA, input 224x224, chain-of-thought instruction data from the Exp-CoT Engine.
+  protocol_id: null
+  metric: accuracy
+  value: 65.93
+  source: Table I
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 8 classes. Column AffectNet-8, 4,000 testing samples, SCRFD face box, training on a subset of 37,553 images sourced from Kaggle, ViT-L/14 visual encoder pre-trained with DINOv2 weights, Vicuna-7B language model, LoRA, input 224x224, chain-of-thought instruction data from the Exp-CoT Engine.
+  protocol_id: null
+  metric: accuracy
+  value: 62.86
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: cross-dataset results from RAF-DB to ExpW and AffectNet-7 (Table II), the Exp-CoT score of the generated descriptions and ablations. The paper prints only a project page link.'

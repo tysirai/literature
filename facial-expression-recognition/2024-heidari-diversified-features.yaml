@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Diversified Feature Representations for Facial Expression Recognition in the Wild
+  authors:
+  - Negar Heidari
+  - Alexandros Iosifidis
+  year: 2024
+  venue: IEEE 34th International Workshop on Machine Learning for Signal Processing (MLSP)
+  doi: 10.1109/mlsp58920.2024.10734790
+  arxiv: '2210.09381'
+method: Diversified feature learning (ESR and MA-Net)
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/negarhdr/Diversified-Facial-Expression-Recognition
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet
+  method: ESR-9*
+  protocol_stated: 8 classes. Validation set (4,000 images, called test data in the paper), 287,568 training images. Ensemble (ESR) with 9 branches with CBAM attention and spatial and channel diversity loss, trained from scratch on AffectNet. Column Acc.(%).
+  protocol_id: null
+  metric: accuracy
+  value: 59.3
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  method: ESR-15*
+  protocol_stated: 8 classes. Validation set (4,000 images, called test data in the paper), 287,568 training images. Ensemble (ESR) with 15 branches with CBAM attention and spatial and channel diversity loss, trained from scratch on AffectNet. Column Acc.(%).
+  protocol_id: null
+  metric: accuracy
+  value: 60.0
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  method: MA-Net*
+  protocol_stated: 8 classes. Validation set (4,000 images, called test data in the paper), 287,568 training images. MA-Net (ResNet-18 based) with patch and branch diversity, pretrained on MS-Celeb-1M and finetuned. Column Acc.(%).
+  protocol_id: null
+  metric: accuracy
+  value: 60.02
+  source: Table 2
+  checked: false
+- dataset: FERPlus
+  method: ESR-9*
+  protocol_stated: 8 classes. Test set. Ensemble (ESR) with 9 branches with CBAM attention and spatial and channel diversity loss, pretrained on AffectNet and finetuned. Column Acc.(%).
+  protocol_id: null
+  metric: accuracy
+  value: 89.15
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  method: ESR-15*
+  protocol_stated: 8 classes. Test set. Ensemble (ESR) with 15 branches with CBAM attention and spatial and channel diversity loss, pretrained on AffectNet and finetuned. Column Acc.(%).
+  protocol_id: null
+  metric: accuracy
+  value: 89.34
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  method: MA-Net*
+  protocol_stated: 8 classes. Test set. MA-Net (ResNet-18 based) with patch and branch diversity, pretrained on MS-Celeb-1M and finetuned. Column Acc.(%).
+  protocol_id: null
+  metric: accuracy
+  value: 88.34
+  source: Table 3
+  checked: false
+  notes: Printed as MAN-Net* in Table 3.
+- dataset: RAF-DB
+  method: ESR-9*
+  protocol_stated: 7 classes. Basic expressions, 12,271 training and 3,068 test images. Ensemble (ESR) with 9 branches with CBAM attention and spatial and channel diversity loss, pretrained on AffectNet and finetuned. Column Acc.(%).
+  protocol_id: null
+  metric: accuracy
+  value: 82.95
+  source: Table 4
+  checked: false
+- dataset: RAF-DB
+  method: ESR-15*
+  protocol_stated: 7 classes. Basic expressions, 12,271 training and 3,068 test images. Ensemble (ESR) with 15 branches with CBAM attention and spatial and channel diversity loss, pretrained on AffectNet and finetuned. Column Acc.(%).
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 4
+  checked: false
+- dataset: RAF-DB
+  method: MA-Net*
+  protocol_stated: 7 classes. Basic expressions, 12,271 training and 3,068 test images. MA-Net (ResNet-18 based) with patch and branch diversity, pretrained on MS-Celeb-1M and finetuned. Column Acc.(%).
+  protocol_id: null
+  metric: accuracy
+  value: 89.99
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. The asterisk marks the versions proposed by the paper. The rows without attention or without one of the diversity terms (Table 1) and the reproduced ESR and MA-Net baselines are not recorded. The paper also spells MA-Net as MAN-Net.

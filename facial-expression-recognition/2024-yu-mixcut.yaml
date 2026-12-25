@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: MixCut:A Data Augmentation Method for Facial Expression Recognition
+  authors:
+  - Jiaxiang Yu
+  - Yiyang Liu
+  - Ruiyang Fan
+  - Guobing Sun
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.10489'
+method: MixCut
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FERPlus
+  protocol_stated: 8 classes. Improved VGG19 (batch normalization, dropout, one fully connected layer) trained with MixCut augmentation; average of five runs; pretraining not stated. Majority-vote single label, images labeled unknown or NF removed (28,389 training, 3,553 validation, 3,546 test images), random 44 x 44 crop in training, ten-crop test. Column Test Acc(%).
+  protocol_id: null
+  metric: accuracy
+  value: 85.63
+  source: Table 2
+  checked: false
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Improved VGG19 (batch normalization, dropout, one fully connected layer) trained with MixCut augmentation; average of five runs; pretraining not stated. Single-label subset, 12,271 training and 3,068 test images, random 92 x 92 crop in training. Column Test Acc(%).
+  protocol_id: null
+  metric: accuracy
+  value: 87.88
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The Baseline, Cutout, Mixup and CutMix rows and the hyperparameter studies (Tables 4 to 6) are not recorded. The gain over the baseline on FER+ is +1.27% in Section 3.1 and +1.05% in the conclusion.

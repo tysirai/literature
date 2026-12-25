@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Expression Recognition Using Residual Masking Network
+  authors:
+  - Luan Pham
+  - The Huynh Vu
+  - Tuan Anh Tran
+  year: 2021
+  venue: 25th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr48806.2021.9411919
+  arxiv: '2603.05937'
+method: Residual Masking Network
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/phamquiluan/ResidualMaskingNetwork
+weights: null
+tysirai_model: null
+results:
+- dataset: FER2013
+  method: Residual Masking Network
+  protocol_stated: 7 classes. Residual Masking Network (ResNet-34 backbone with Unet-like masking blocks), single model, ImageNet pretrained, grey 48x48 images scaled to 224x224 and converted to RGB, flip and rotation augmentation, 3589 testing images. Column WE (%), without ensemble.
+  protocol_id: null
+  metric: accuracy
+  value: 74.14
+  source: Table III
+  checked: false
+- dataset: FER2013
+  method: Residual Masking Network ensemble
+  protocol_stated: 7 classes. Unweighted sum average ensemble of the Residual Masking Network with other CNNs, models ImageNet pretrained, grey 48x48 images scaled to 224x224 and converted to RGB, flip and rotation augmentation, 3589 testing images. Column E (%), ensemble.
+  protocol_id: null
+  metric: accuracy
+  value: 76.82
+  source: Table III
+  checked: false
+  notes: The method section says the ensemble fuses 7 different CNNs; the results section says the Residual Masking Network is ensembled with 6 CNNs.
+notes: Read arXiv v1. Table II prints the same 74.14 for the single model. Also reports the private VEMO dataset (65.94%, Table IV), not recorded. The paper gives 3859 validation images in the dataset section, next to 3589 testing images. Rows of other networks are not recorded.

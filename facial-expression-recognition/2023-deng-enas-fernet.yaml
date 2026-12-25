@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Evolutionary Neural Architecture Search for Facial Expression Recognition
+  authors:
+  - Shuchao Deng
+  - Zeqiong Lv
+  - Edgar Galván
+  - Yanan Sun
+  year: 2023
+  venue: IEEE Transactions on Emerging Topics in Computational Intelligence
+  doi: 10.1109/tetci.2023.3289974
+  arxiv: null
+method: ENAS-FERNet
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: ENAS-FERNet (ConvBlock)
+  protocol_stated: Number of classes not stated. Images with basic emotions only, 12271 training and 3068 test images. Trained from scratch without extra data, architecture found by evolutionary search, images resized to 48x48, SGD, 100 epochs, results from five runs. Column RAF-DB (%).
+  protocol_id: null
+  metric: accuracy
+  value: 83.87
+  source: Table IV
+  checked: false
+- dataset: AffectNet
+  method: ENAS-FERNet (ConvBlock)
+  protocol_stated: 8 classes. Validation set with 500 samples per category, on which the paper says it reports mean class accuracy (equal to overall accuracy on a balanced set). Trained from scratch without extra data, architecture found by evolutionary search, images resized to 48x48, SGD, 100 epochs, results from five runs. Column AffectNet (%).
+  protocol_id: null
+  metric: accuracy
+  value: 53.15
+  source: Table IV
+  checked: false
+- dataset: RAF-DB
+  method: ENAS-FERNet (ResBlock)
+  protocol_stated: Number of classes not stated. Images with basic emotions only, 12271 training and 3068 test images. Trained from scratch without extra data, architecture found by evolutionary search, images resized to 48x48, SGD, 100 epochs, results from five runs. Column RAF-DB (%).
+  protocol_id: null
+  metric: accuracy
+  value: 83.41
+  source: Table IV
+  checked: false
+- dataset: AffectNet
+  method: ENAS-FERNet (ResBlock)
+  protocol_stated: 8 classes. Validation set with 500 samples per category, on which the paper says it reports mean class accuracy (equal to overall accuracy on a balanced set). Trained from scratch without extra data, architecture found by evolutionary search, images resized to 48x48, SGD, 100 epochs, results from five runs. Column AffectNet (%).
+  protocol_id: null
+  metric: accuracy
+  value: 50.05
+  source: Table IV
+  checked: false
+notes: 'Read the publisher copy. Section V-A says that mean class accuracy is reported on the AffectNet validation set, which has 500 samples per category, so it equals the overall accuracy; the tables call it accuracy. The eight classes are those of the dataset description; no AffectNet-7 or AffectNet-8 label is printed. The number of RAF-DB classes is not stated. Not recorded: CK+ (99.49 ConvBlock, 100.00 ResBlock) and JAFFE (97.14, 95.71), and RAF-DB with 10 and 20 percent synthetic label noise (Table V).'

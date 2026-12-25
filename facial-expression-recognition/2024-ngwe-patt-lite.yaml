@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PAtt-Lite: Lightweight Patch and Attention MobileNet for Challenging Facial Expression Recognition'
+  authors:
+  - Jia Le Ngwe
+  - Kian Ming Lim
+  - Chin Poo Lee
+  - Thian Song Ong
+  - Ali Alqahtani
+  year: 2024
+  venue: IEEE Access
+  doi: 10.1109/access.2024.3407108
+  arxiv: '2306.09626'
+method: PAtt-Lite
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Basic expression subset, 12,271 training and 3,068 testing images. Truncated MobileNetV1 pretrained on ImageNet with a patch extraction block and an attention classifier, fine-tuned, images resized to 224x224, random horizontal flip and random contrast augmentation. Column RAF-DB, described as overall accuracy in the text.
+  protocol_id: null
+  metric: accuracy
+  value: 95.05
+  source: Table 8
+  checked: false
+- dataset: FER2013
+  protocol_stated: 7 classes. Table 3 lists 28,659 training, 3,584 validation and 3,582 testing images. Truncated MobileNetV1 pretrained on ImageNet with a patch extraction block and an attention classifier, fine-tuned, images resized to 224x224, random horizontal flip and random contrast augmentation. Column Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 92.5
+  source: Table 10
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. Table 3 lists 28,558 training, 3,579 validation and 3,573 testing images. Truncated MobileNetV1 pretrained on ImageNet with a patch extraction block and an attention classifier, fine-tuned, images resized to 224x224, random horizontal flip and random contrast augmentation. Column FERPlus, described as overall accuracy in the text.
+  protocol_id: null
+  metric: accuracy
+  value: 95.55
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v2. Not recorded: CK+ (100.00, 10-fold cross-validation, 7 classes), the occlusion and pose subsets of RAF-DB and FERPlus (Table 11), per-class accuracy and the average (mean class) accuracy of 90.38 on RAF-DB (Table 9). The FER2013 split sizes in Table 3 (3,584 validation, 3,582 testing) differ from the 3,589 images of each of the public and private test sets of the challenge.'

@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LA-Net: Landmark-Aware Learning for Reliable Facial Expression Recognition under Label Noise'
+  authors:
+  - Zhiyu Wu
+  - Jinshi Cui
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.01892
+  arxiv: '2307.09023'
+method: LA-Net
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: LA-Net (ResNet-18)
+  protocol_stated: 7 classes. ResNet-18 backbone pretrained on MS-Celeb-1M, input 224x224, overall accuracy of the testing set. Six basic expressions and neutral, 12,271 training and 3,068 testing images. Original dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 90.81
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: LA-Net (ResNet-18)
+  protocol_stated: 7 classes. ResNet-18 backbone pretrained on MS-Celeb-1M, input 224x224, overall accuracy of the testing set. Column AffectNet (7 classes).
+  protocol_id: null
+  metric: accuracy
+  value: 67.09
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: LA-Net (ResNet-18)
+  protocol_stated: 8 classes. ResNet-18 backbone pretrained on MS-Celeb-1M, input 224x224, overall accuracy of the testing set. Column AffectNet (8 classes), about 4,000 testing images.
+  protocol_id: null
+  metric: accuracy
+  value: 64.24
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  method: LA-Net (ResNet-18)
+  protocol_stated: 8 classes. ResNet-18 backbone pretrained on MS-Celeb-1M, input 224x224, overall accuracy of the testing set. 28,709/3,589/3,589 training/validation/testing images, majority vote label.
+  protocol_id: null
+  metric: accuracy
+  value: 91.39
+  source: Table 3
+  checked: false
+- dataset: RAF-DB
+  method: LA-Net (ResNet-50)
+  protocol_stated: 7 classes. ResNet-50 backbone pretrained on MS-Celeb-1M, input 224x224, overall accuracy of the testing set. Six basic expressions and neutral, 12,271 training and 3,068 testing images. Original dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 91.56
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: LA-Net (ResNet-50)
+  protocol_stated: 7 classes. ResNet-50 backbone pretrained on MS-Celeb-1M, input 224x224, overall accuracy of the testing set. Column AffectNet (7 classes).
+  protocol_id: null
+  metric: accuracy
+  value: 67.6
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: LA-Net (ResNet-50)
+  protocol_stated: 8 classes. ResNet-50 backbone pretrained on MS-Celeb-1M, input 224x224, overall accuracy of the testing set. Column AffectNet (8 classes), about 4,000 testing images.
+  protocol_id: null
+  metric: accuracy
+  value: 64.54
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  method: LA-Net (ResNet-50)
+  protocol_stated: 8 classes. ResNet-50 backbone pretrained on MS-Celeb-1M, input 224x224, overall accuracy of the testing set. 28,709/3,589/3,589 training/validation/testing images, majority vote label.
+  protocol_id: null
+  metric: accuracy
+  value: 91.78
+  source: Table 3
+  checked: false
+- dataset: RAF-DB
+  method: LA-Net
+  protocol_stated: 7 classes. Trained on a mixed set of the RAF-DB and AffectNet training samples (inconsistent labels experiment) and evaluated on the testing set of both, with 7-class AffectNet. Backbone not restated for this table (default of Section 4.2 is ResNet-18 pretrained on MS-Celeb-1M). Column RAF-DB.
+  protocol_id: null
+  metric: accuracy
+  value: 88.1
+  source: Table 4
+  checked: false
+- dataset: AffectNet
+  method: LA-Net
+  protocol_stated: 7 classes. Trained on a mixed set of the RAF-DB and AffectNet training samples (inconsistent labels experiment) and evaluated on the testing set of both, with 7-class AffectNet. Backbone not restated for this table (default of Section 4.2 is ResNet-18 pretrained on MS-Celeb-1M). Column AffectNet (7 classes).
+  protocol_id: null
+  metric: accuracy
+  value: 65.43
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v3. Not recorded: results under synthetic symmetric noise (Table 1) and asymmetric noise (appendix), and the ablation on original and noisy RAF-DB (Table 2). The dataset section says AffectNet is used with 8 classes by default.'

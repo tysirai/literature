@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Dive into Ambiguity: Latent Distribution Mining and Pairwise Uncertainty Estimation for Facial Expression Recognition'
+  authors:
+  - Jiahui She
+  - Yibo Hu
+  - Hailin Shi
+  - Jun Wang
+  - Qiu Shen
+  - Tao Mei
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00618
+  arxiv: '2104.00232'
+method: DMUE
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet
+  method: DMUE (Res-18)
+  protocol_stated: 8 classes. ResNet-18 backbone pretrained on MS-Celeb-1M, 280K training and 4K testing images with eight basic expressions, faces aligned and cropped with three landmarks, input 224x224. Column Acc..
+  protocol_id: null
+  metric: accuracy
+  value: 62.84
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: DMUE (Res-50IBN)
+  protocol_stated: 8 classes. ResNet-50IBN backbone pretrained on MS-Celeb-1M, 280K training and 4K testing images with eight basic expressions, faces aligned and cropped with three landmarks, input 224x224. Column Acc..
+  protocol_id: null
+  metric: accuracy
+  value: 63.11
+  source: Table 3
+  checked: false
+- dataset: RAF-DB
+  method: DMUE (Res-18)
+  protocol_stated: 7 classes. ResNet-18 backbone pretrained on MS-Celeb-1M, 12,271 training and 3,068 testing images of the basic expressions, faces aligned and cropped with three landmarks, input 224x224. Column Acc..
+  protocol_id: null
+  metric: accuracy
+  value: 88.76
+  source: Table 3
+  checked: false
+- dataset: RAF-DB
+  method: DMUE (Res-50IBN)
+  protocol_stated: 7 classes. ResNet-50IBN backbone pretrained on MS-Celeb-1M, 12,271 training and 3,068 testing images of the basic expressions, faces aligned and cropped with three landmarks, input 224x224. Column Acc..
+  protocol_id: null
+  metric: accuracy
+  value: 89.42
+  source: Table 3
+  checked: false
+  notes: Table 6 prints 89.51 for DMUE with ResNet50-IBN on RAF-DB.
+- dataset: RAF-DB
+  method: DMUE (Res-50IBN)
+  protocol_stated: 7 classes. ResNet-50IBN backbone pretrained on MS-Celeb-1M, 12,271 training and 3,068 testing images of the basic expressions, faces aligned and cropped with three landmarks, input 224x224. Column RAF-DB.
+  protocol_id: null
+  metric: accuracy
+  value: 89.51
+  source: Table 6
+  checked: false
+  notes: Table 6 (backbone study) value; Table 3 and the introduction print 89.42 for the same backbone.
+- dataset: FERPlus
+  method: DMUE (Res-18)
+  protocol_stated: 8 classes. ResNet-18 backbone pretrained on MS-Celeb-1M, 28,709 training and 3,589 testing images, most voted category as label, faces aligned and cropped with three landmarks, input 224x224. Column Acc..
+  protocol_id: null
+  metric: accuracy
+  value: 88.64
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  method: DMUE (Res-50IBN)
+  protocol_stated: 8 classes. ResNet-50IBN backbone pretrained on MS-Celeb-1M, 28,709 training and 3,589 testing images, most voted category as label, faces aligned and cropped with three landmarks, input 224x224. Column Acc..
+  protocol_id: null
+  metric: accuracy
+  value: 89.51
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. SFEW is also reported (57.12% Res-18, 58.34% Res-50IBN). Table 6 gives 89.51 for ResNet50-IBN with DMUE on RAF-DB while Table 3 gives 89.42; both are recorded. Accuracies with synthetic label noise (Table 1), without MS-Celeb-1M pretraining (Table 7), with other backbones (Table 6) and ablation rows are not recorded. The paper states that it reports the overall accuracy on the testing set. No AffectNet result of DMUE carries the mark for training and testing with 7 classes.

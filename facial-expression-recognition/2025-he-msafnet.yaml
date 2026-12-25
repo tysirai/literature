@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MSAFNet: a novel approach to facial expression recognition in embodied AI systems'
+  authors:
+  - Huifang He
+  - Runbin Liao
+  - Yating Li
+  year: 2025
+  venue: Intelligence & Robotics
+  doi: 10.20517/ir.2025.16
+  arxiv: null
+method: MSAFNet
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/SCNU-RISLAB/MSAFNet
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Column Accuracy (%), 12,271 training and 3,069 test images. ResNet-18 pretrained on MS-Celeb-1M in the local branch with a transformer global branch; faces detected with MTCNN, 256x256, random crop to 224x224 and flip in training.
+  protocol_id: null
+  metric: accuracy
+  value: 90.06
+  source: Table 1
+  checked: false
+  notes: The text of Section 4.3.1 gives 89.77 for the same setting; Tables 1, 7 and 9 give 90.06.
+- dataset: FER2013
+  protocol_stated: 7 classes. Column Accuracy (%), 3,589 images for testing, apart from the 3,589 validation images. ResNet-18 pretrained on MS-Celeb-1M in the local branch with a transformer global branch; faces detected with MTCNN, 256x256, random crop to 224x224 and flip in training.
+  protocol_id: null
+  metric: accuracy
+  value: 73.25
+  source: Table 2
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. Column Accuracy (%), overall sample accuracy on the test set with eight categories. ResNet-18 pretrained on MS-Celeb-1M in the local branch with a transformer global branch; faces detected with MTCNN, 256x256, random crop to 224x224 and flip in training.
+  protocol_id: null
+  metric: accuracy
+  value: 89.82
+  source: Table 3
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: the occlusion and pose subsets of RAF-DB and FERPlus (Tables 4 and 5) and the ablations on RAF-DB (Tables 6 to 9). Inconsistencies: the text gives 89.77 on RAF-DB against 90.06 in the tables; the number of RAF-DB test images is printed as 3,069.'

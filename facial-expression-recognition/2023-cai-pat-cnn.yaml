@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Probabilistic Attribute Tree Structured Convolutional Neural Networks for Facial Expression Recognition in the Wild
+  authors:
+  - Jie Cai
+  - Zibo Meng
+  - Ahmed Shehab Khan
+  - Zhiyuan Li
+  - James O’Reilly
+  - Yan Tong
+  year: 2023
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2022.3156920
+  arxiv: '1812.07067'
+method: PAT-CNN
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: PAT-VGG-(gender, race)
+  protocol_stated: '7 classes. VGG-Face CNN backbone, pre-trained. Face alignment, resized to 256x256, random 224x224 crops, rotation and flip; single-label subset with 12,271 training and 3,068 testing images; regular accuracy. Training used RAF-DB attribute labels (gender, race); footnote 2 says 752 training images with unknown gender were discarded. '
+  protocol_id: null
+  metric: accuracy
+  value: 83.83
+  source: Table 1
+  checked: false
+- dataset: RAF-DB
+  method: PAT-ResNet-(gender, race)
+  protocol_stated: '7 classes. ResNet-34 backbone pre-trained on ImageNet. Face alignment, resized to 256x256, random 224x224 crops, rotation and flip; single-label subset with 12,271 training and 3,068 testing images; regular accuracy. Training used RAF-DB attribute labels (gender, race); footnote 2 says 752 training images with unknown gender were discarded. '
+  protocol_id: null
+  metric: accuracy
+  value: 84.19
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1 (titled ''Probabilistic Attribute Tree in Convolutional Neural Networks for Facial Expression Recognition''). Not recorded: the other PAT-VGG variants, the baselines and attribute-specific networks in Table 1, the study of the share of attribute-labeled images (Figure 4), and results on BU-3DFE, CK+, MMI and SFEW.'

@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Context Transformer and Adaptive Method with Visual Transformer for Robust Facial Expression Recognition
+  authors:
+  - Lingxin Xiong
+  - Jicun Zhang
+  - Xiaojia Zheng
+  - Yuxin Wang
+  year: 2024
+  venue: Applied Sciences
+  doi: 10.3390/app14041535
+  arxiv: null
+method: CoT_AdaptiveViT
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: '7 classes. CoT_AdaptiveViT: IRNet-50 (first three blocks) with pre-trained weights (source data not stated), CoT module and ViT-small encoder with adaptive token selection; 12,271 training and 3068 test images, faces detected and cropped, resized to 112x112, random flip and rotation. Column Acc (%).'
+  protocol_id: null
+  metric: accuracy
+  value: 91.07
+  source: Table 6
+  checked: false
+- dataset: FERPlus
+  protocol_stated: '8 classes. CoT_AdaptiveViT: IRNet-50 (first three blocks) with pre-trained weights (source data not stated), CoT module and ViT-small encoder with adaptive token selection; 28,557 training and 3578 test images, faces detected and cropped, resized to 112x112, random flip and rotation. Column Acc (%).'
+  protocol_id: null
+  metric: accuracy
+  value: 90.57
+  source: Table 8
+  checked: false
+notes: Read the open-access copy of the publisher. The paper also reports CK+ and Oulu-CASIA (near-infrared and visible light) with 10-fold cross-validation. The method is written CoT_AdaViT in the abstract and CoT_AdaptiveViT elsewhere. Table 4 gives 89.74 for Oulu-CASIA NIR dark, where Table 2 and the abstract give 87.94. The text gives a gain of 1.501% on RAF-DB over the base model, where Table 3 gives 89.7 and 91.07.

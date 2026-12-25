@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Static to Dynamic: Adapting Landmark-Aware Image Models for Facial Expression Recognition in Videos'
+  authors:
+  - Yin Chen
+  - Jia Li
+  - Shiguang Shan
+  - Meng Wang
+  - Richang Hong
+  year: 2025
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2024.3453443
+  arxiv: '2312.05447'
+method: S2D
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/MSA-LMC/S2D
+weights: https://github.com/MSA-LMC/S2D
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: S2D w/o TMA
+  protocol_stated: 7 classes. 3,068 test images. Accuracy (overall). SFER model (S2D without TMA and SDL), ViT-B/16 with MCP on MobileFaceNet landmark features, pre-trained on AffectNet and fine-tuned on the target dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 92.21
+  source: Table VIII
+  checked: false
+- dataset: RAF-DB
+  method: S2D w/o TMA ‡
+  protocol_stated: '7 classes. 3,068 test images. Accuracy (overall). SFER model (S2D without TMA and SDL), ViT-B/16 with MCP on MobileFaceNet landmark features, marked double dagger: S2D pre-trained on the AffectNet-8 dataset.'
+  protocol_id: null
+  metric: accuracy
+  value: 92.57
+  source: Table VIII
+  checked: false
+- dataset: AffectNet
+  method: S2D w/o TMA
+  protocol_stated: 7 classes. AffectNet-7, 3,500 testing images. Accuracy (overall). SFER model (S2D without TMA and SDL), ViT-B/16 with MCP on MobileFaceNet landmark features, pre-trained on AffectNet and fine-tuned on the target dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 66.42
+  source: Table VIII
+  checked: false
+- dataset: AffectNet
+  method: S2D w/o TMA ‡
+  protocol_stated: '7 classes. AffectNet-7, 3,500 testing images. Accuracy (overall). SFER model (S2D without TMA and SDL), ViT-B/16 with MCP on MobileFaceNet landmark features, marked double dagger: S2D pre-trained on the AffectNet-8 dataset.'
+  protocol_id: null
+  metric: accuracy
+  value: 67.62
+  source: Table VIII
+  checked: false
+- dataset: AffectNet
+  method: S2D w/o TMA
+  protocol_stated: 8 classes. AffectNet-8, 4,000 testing images. Accuracy (overall). SFER model (S2D without TMA and SDL), ViT-B/16 with MCP on MobileFaceNet landmark features, pre-trained on AffectNet and fine-tuned on the target dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 63.76
+  source: Table VIII
+  checked: false
+- dataset: AffectNet
+  method: S2D w/o TMA ‡
+  protocol_stated: '8 classes. AffectNet-8, 4,000 testing images. Accuracy (overall). SFER model (S2D without TMA and SDL), ViT-B/16 with MCP on MobileFaceNet landmark features, marked double dagger: S2D pre-trained on the AffectNet-8 dataset.'
+  protocol_id: null
+  metric: accuracy
+  value: 63.06
+  source: Table VIII
+  checked: false
+- dataset: FERPlus
+  method: S2D w/o TMA
+  protocol_stated: Number of classes not stated. 3,589 testing images. Accuracy (overall). SFER model (S2D without TMA and SDL), ViT-B/16 with MCP on MobileFaceNet landmark features, pre-trained on AffectNet and fine-tuned on the target dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 91.01
+  source: Table VIII
+  checked: false
+- dataset: FERPlus
+  method: S2D w/o TMA ‡
+  protocol_stated: 'Number of classes not stated. 3,589 testing images. Accuracy (overall). SFER model (S2D without TMA and SDL), ViT-B/16 with MCP on MobileFaceNet landmark features, marked double dagger: S2D pre-trained on the AffectNet-8 dataset.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.17
+  source: Table VIII
+  checked: false
+notes: 'Read arXiv v2. The static (SFER) model S2D w/o TMA is recorded, in the two variants of Table VIII; the double dagger marks pre-training on AffectNet-8. The number of classes used on FERPlus is not stated. Also reported and not recorded: DFEW, FERV39K and MAFW (UAR and WAR, video model S2D) and the cross-dataset results of Table I.'

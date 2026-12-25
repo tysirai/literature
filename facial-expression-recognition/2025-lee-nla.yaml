@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Navigating Label Ambiguity for Facial Expression Recognition in the Wild
+  authors:
+  - JunGyu Lee
+  - Yeji Choi
+  - Haksub Kim
+  - Ig-Jae Kim
+  - Gi Pyo Nam
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i4.32476
+  arxiv: '2502.09993'
+method: NLA
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Column Overall; 12,271 training and 3,068 test images. ResNet-18 pretrained on MS-Celeb-1M, faces aligned and cropped with three landmarks, 224x224.
+  protocol_id: null
+  metric: accuracy
+  value: 89.93
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. Column Overall(=Mean); 7 basic classes, 283,901 training and 3,500 test images, class-balanced test set. ResNet-18 pretrained on MS-Celeb-1M, faces aligned and cropped with three landmarks, 224x224.
+  protocol_id: null
+  metric: accuracy
+  value: 67.06
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper calls the 3,500 AffectNet images the test set. Also printed and not recorded: mean class accuracy (83.87 on RAF-DB), per-class accuracies, noisy-label experiments on RAF-DB, AffectNet and FERPlus with 7 classes (Table 3), class-imbalance experiments on RAF-DB (Table 4) and ablations (Table 5). No result on FERPlus with original labels.'

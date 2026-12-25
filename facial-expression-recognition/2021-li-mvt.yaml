@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MVT: Mask Vision Transformer for Facial Expression Recognition in the wild'
+  authors:
+  - Hanting Li
+  - Mingzhe Sui
+  - Feng Zhao
+  - Zhengjun Zha
+  - Feng Wu
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.04520'
+method: MVT
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. DeiT-S pretrained on ImageNet, mask generation network, input 224x224, no extra face alignment, dynamic relabeling, 12271 training and 3068 testing images, overall accuracy. Column Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 88.62
+  source: Table 4(a)
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. DeiT-S pretrained on ImageNet, mask generation network, input 224x224, no extra face alignment, dynamic relabeling, majority voting labels, 3,589 test images. Column Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 89.22
+  source: Table 4(b)
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. DeiT-S pretrained on ImageNet, mask generation network, input 224x224, no extra face alignment, oversampling, no dynamic relabeling, 283,901 training and 3,500 testing images. The paper says it mainly presents the mean class accuracy on the AffectNet test set, which it describes as balanced. Column Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 64.57
+  source: Table 4(c)
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 8 classes. DeiT-S pretrained on ImageNet, mask generation network, input 224x224, no extra face alignment, oversampling, no dynamic relabeling, 287,568 training and 4,000 test images. The paper says it mainly presents the mean class accuracy on the AffectNet test set, which it describes as balanced. Column Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 61.4
+  source: Table 4(c)
+  checked: false
+notes: Read arXiv v2. For AffectNet the paper words the measure as mean class accuracy; on a test set with equal class counts it equals the overall accuracy, so the values are recorded. Occlusion and pose subsets of RAF-DB (Table 5) and ablation rows (Tables 1 to 3) are not recorded. The captions of Figure 6(b) and 6(c) name CVT while the figure caption says the matrices are of the proposed method.

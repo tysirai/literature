@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Lightweight Attention-based Deep Network via Multi-Scale Feature Fusion for Multi-View Facial Expression Recognition
+  authors:
+  - Ali Ezati
+  - Mohammadreza Dezyani
+  - Rajib Rana
+  - Roozbeh Rajabi
+  - Ahmad Ayatollahi
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.14318'
+method: LANMSFF
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/AE-1129/LANMSFF
+weights: null
+tysirai_model: null
+results:
+- dataset: FER2013
+  protocol_stated: 7 classes. LANMSFF, lightweight attention network with multi-scale feature fusion, input 64x64, min-max normalization, augmentation by cropping, rotation and flipping; pretraining not stated. "The entire FER-2013 test set", split not stated (the paper says 28,709 training and 7,178 test samples, "equally divided between validation and test sets"). Column "Acc (%)".
+  protocol_id: null
+  metric: accuracy
+  value: 70.44
+  source: Table VI
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. LANMSFF, lightweight attention network with multi-scale feature fusion, input 64x64, min-max normalization, augmentation by cropping, rotation and flipping; pretraining not stated. FERPlus with the majority label, 25,371 training, 3,225 validation and 3,160 private test images. Column "Acc (%)".
+  protocol_id: null
+  metric: accuracy
+  value: 86.96
+  source: Table IX
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-24. Also reported and not recorded: KDEF (90.77, 5-fold cross-validation, multi-view), the subsets of FER-2013 and FERPlus with head poses above 30 and 45 degrees, accuracy per class, confusion matrices, the accuracy variance across poses and the information density. Tables IV and VII give the same whole-test values as Tables VI and IX. The text calls 70.44 an "average accuracy"; it differs from the mean of the diagonal of the confusion matrix in Table V, so it is read as the overall accuracy.'

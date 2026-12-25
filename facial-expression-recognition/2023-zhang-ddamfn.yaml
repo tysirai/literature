@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Dual-Direction Attention Mixed Feature Network for Facial Expression Recognition
+  authors:
+  - Saining Zhang
+  - Yuhang Zhang
+  - Ye Zhang
+  - Yufei Wang
+  - Zhigang Song
+  year: 2023
+  venue: Electronics
+  doi: 10.3390/electronics12173595
+  arxiv: null
+method: DDAMFN
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet
+  protocol_stated: 7 classes. AffectNet-7, 3500 test images. MFN backbone (MobileFaceNet based) pretrained on MS-Celeb-1M, with dual-direction attention network (2 heads); faces detected and aligned with RetinaFace to 112x112; 40 epochs; average accuracy of 5 trainings. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 67.03
+  source: Table 6
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 8 classes. AffectNet-8, 4000 test images. MFN backbone (MobileFaceNet based) pretrained on MS-Celeb-1M, with dual-direction attention network (2 heads); faces detected and aligned with RetinaFace to 112x112; 40 epochs; average accuracy of 5 trainings. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 64.25
+  source: Table 7
+  checked: false
+  notes: Table 7 and the introduction print 64.25; the text of Section 3.4 and the conclusions print 64.24.
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Seven basic emotion labels, 12,271 training and 3068 testing samples. MFN backbone (MobileFaceNet based) pretrained on MS-Celeb-1M, with dual-direction attention network (2 heads); faces detected and aligned with RetinaFace to 112x112; 40 epochs; average accuracy of 5 trainings. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 91.35
+  source: Table 8
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. FERPlus with neutral, happy, sad, surprise, fear, angry, disgust and contempt. MFN backbone (MobileFaceNet based) pretrained on MS-Celeb-1M, with dual-direction attention network (2 heads); faces detected and aligned with RetinaFace to 112x112; 40 epochs; average accuracy of 5 trainings. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 90.74
+  source: Table 9
+  checked: false
+  notes: Section 3.1 lists 28,709 training and 3589 validation images for FERPlus and does not name the test split.
+notes: 'Read the open-access copy of the publisher. Not recorded: 10-fold cross-validation on the training data of RAF-DB (90.635) and FERPlus (90.48) (Table 10), cross-dataset results (Table 12), ablations (Tables 2 to 5) and a noise perturbation study (Table 11).'

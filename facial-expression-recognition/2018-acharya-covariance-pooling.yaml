@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: Covariance Pooling for Facial Expression Recognition
+  authors:
+  - Dinesh Acharya
+  - Zhiwu Huang
+  - Danda Pani Paudel
+  - Luc Van Gool
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2018.00077
+  arxiv: '1805.04855'
+method: covariance pooling
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/d-acharya/CovPoolFER
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Column RAF, Total Accuracy (the authors report total accuracy, not the per class average). Set called the validation set of RAF (3068 images; 12271 for training; seven basic emotion categories). Image-based problem, Model-2 (covariance pooling and SPD manifold layers after the final convolutional layer of the baseline model of its reference [16]), trained end-to-end with center loss; MTCNN face alignment; augmentation by random crop, random rotate and random flip; pretraining data for this model not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 87.0
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Table 3 gives Model-1 to Model-4; only Model-2 (87.0 on RAF, the value of the abstract) is recorded, the other variants (86.3, 85.0, 85.4) are not. The baseline model has 84.5 on RAF in Table 1 and 84.7 in Table 3. The paper also reports SFEW 2.0 validation (Tables 1 and 3; 58.14 with Model-4) and AFEW for video (Table 5). The paper says the code will be released at the printed link.

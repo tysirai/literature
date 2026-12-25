@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Expression Recognition Methods in the Wild Based on Fusion Feature of Attention Mechanism and LBP
+  authors:
+  - Jun Liao
+  - Yuanchang Lin
+  - Tengyun Ma
+  - Songxiying He
+  - Xiaofang Liu
+  - Guotian He
+  year: 2023
+  venue: Sensors
+  doi: 10.3390/s23094204
+  arxiv: null
+method: RCL-Net
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. ResNet18-based CBAM and LBP branches. No model pre-training and no extra data; faces cropped with Dlib and resized to 100x100; random crops, flips, masking and mixup in training. Single-label subset, 12,271 training and 3,068 test images.
+  protocol_id: null
+  metric: accuracy
+  value: 88.2
+  source: Table 4
+  checked: false
+- dataset: FER2013
+  protocol_stated: 7 classes. ResNet18-based CBAM and LBP branches. No model pre-training and no extra data; faces cropped with Dlib and resized to 100x100; random crops, flips, masking and mixup in training. Test set, split not stated (public or private).
+  protocol_id: null
+  metric: accuracy
+  value: 74.23
+  source: Table 1
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. ResNet18-based CBAM and LBP branches. No model pre-training and no extra data; faces cropped with Dlib and resized to 100x100; random crops, flips, masking and mixup in training. Majority label, unknown and non-face classes removed; 25,060 training, 3,199 validation and 3,153 test images.
+  protocol_id: null
+  metric: accuracy
+  value: 89.53
+  source: Table 2
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: CK+ results and the ablation (Table 5). The conclusion gives 89.50% for FERPlus, while Table 2 gives 89.53. The dataset section lists contempt among the seven FER2013 emotions and does not list disgust.'

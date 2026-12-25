@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Perception CNN for Facial Expression Recognition
+  authors:
+  - Chunwei Tian
+  - Jingyuan Xie
+  - Lingjun Li
+  - Wangmeng Zuo
+  - Yanning Zhang
+  - David Zhang
+  year: 2025
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2025.3637715
+  arxiv: '2512.06422'
+method: PCNN
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/hellloxiaotian/PCNN
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Single expression sub-set, 12,271 training and 3,068 test images. ResNet-18 backbone pre-trained on MS-Celeb-1M, inputs reshaped to 224 x 224, column Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 89.31
+  source: Table VII
+  checked: false
+- dataset: FERPlus
+  protocol_stated: Number of classes not stated. 28559 training and 3,573 testing images after removing the NF, unknown and none classes. ResNet-18 backbone pre-trained on MS-Celeb-1M, inputs reshaped to 224 x 224, column Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 85.59
+  source: Table VI
+  checked: false
+- dataset: FER2013
+  protocol_stated: Number of classes not stated. 28,709 public training and 3,589 public test images combined for training, 3,589 private images as test set. ResNet-18 backbone pre-trained on MS-Celeb-1M, inputs reshaped to 224 x 224, column Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table V
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: CK+, JAFFE, the occlusion and pose variation subsets of RAF-DB and FERPlus (Tables VIII and IX), and ablations (Tables I and II).'

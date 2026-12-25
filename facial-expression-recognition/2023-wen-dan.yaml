@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Distract Your Attention: Multi-Head Cross Attention Network for Facial Expression Recognition'
+  authors:
+  - Zhengyao Wen
+  - Wenzhong Lin
+  - Tao Wang
+  - Ge Xu
+  year: 2023
+  venue: Biomimetics
+  doi: 10.3390/biomimetics8020199
+  arxiv: '2109.07270'
+method: DAN
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/yaoing/DAN
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet
+  protocol_stated: 8 classes. AffectNet-8, 287,568 training and 4,000 test samples; official aligned images, balanced sampling in training; ResNet-18 backbone pre-trained on MS-Celeb-1M, input 224 x 224, column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 62.09
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. AffectNet-7, 283,901 training and 3,500 testing samples; official aligned images, balanced sampling in training; ResNet-18 backbone pre-trained on MS-Celeb-1M, input 224 x 224, column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 65.69
+  source: Table 2
+  checked: false
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Seven basic emotions, 12,271 training and 3,068 testing images, official aligned images; ResNet-18 backbone pre-trained on MS-Celeb-1M, input 224 x 224, column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 89.7
+  source: Table 3
+  checked: false
+notes: Read arXiv v6. The paper also reports SFEW 2.0 (53.18).

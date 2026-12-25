@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Latent-OFER: Detect, Mask, and Reconstruct with Latent Vectors for Occluded Facial Expression Recognition'
+  authors:
+  - Isack Lee
+  - Eungi Lee
+  - Seok Bong Yoo
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00148
+  arxiv: '2307.11404'
+method: Latent-OFER
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/leeisack/Latent-OFER
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. ResNet-18 FER network pretrained on MS-Celeb-1M, with ViT latent vectors from the deocclusion modules. Seven basic expressions, 12,271 training and 3,068 testing images. Column RAF DB, original (not synthetically occluded) data.
+  protocol_id: null
+  metric: accuracy
+  value: 89.6
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. ResNet-18 FER network pretrained on MS-Celeb-1M, with ViT latent vectors from the deocclusion modules. AffectNet (C7), about 287,568 training and 3,500 testing images. Column Affect Net, original data.
+  protocol_id: null
+  metric: accuracy
+  value: 63.9
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Not recorded: Syn-AffectNet, Syn-RAF-DB, Syn-KDEF, Occlusion-AffectNet, Occlusion-RAF-DB, FED-RO and KDEF results, and occlusion detection and reconstruction measures. Table 7 repeats 63.9 and 89.6. For Occlusion-AffectNet the text gives 66.5% and Table 5 gives 66.1.'

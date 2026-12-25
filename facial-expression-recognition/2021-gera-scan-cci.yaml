@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Landmark guidance independent spatio-channel attention and complementary context information based facial expression recognition
+  authors:
+  - Darshan Gera
+  - S Balasubramanian
+  year: 2021
+  venue: Pattern Recognition Letters
+  doi: 10.1016/j.patrec.2021.01.029
+  arxiv: '2007.10298'
+method: SCAN-CCI
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/1980x/SCAN-CCI-FER
+weights: null
+tysirai_model: null
+results:
+- dataset: FERPlus
+  protocol_stated: 8 classes. Overall accuracy. ResNet-50 pretrained on VGGFace2 with SCAN and CCI branches, faces aligned with MTCNN, input 224x224. 28558 training, 3589 validation and 3589 test images, majority voting for the label. Best run (Max in Table 1), column FERPlus.
+  protocol_id: null
+  metric: accuracy
+  value: 89.42
+  source: Table 2
+  checked: false
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Overall accuracy. ResNet-50 pretrained on VGGFace2 with SCAN and CCI branches, faces aligned with MTCNN, input 224x224. Basic emotions only, 12271 training and 3068 test images. Best run (Max in Table 1), column RAF-DB. The seven classes are named in the confusion matrix of Figure 5.
+  protocol_id: null
+  metric: accuracy
+  value: 89.02
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. Overall accuracy. ResNet-50 pretrained on VGGFace2 with SCAN and CCI branches, faces aligned with MTCNN, input 224x224. AffectNet-7, at most 20000 training images per expression, oversampling, test set of 3500 images. Best run (Max in Table 1).
+  protocol_id: null
+  metric: accuracy
+  value: 65.14
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 8 classes. Overall accuracy. ResNet-50 pretrained on VGGFace2 with SCAN and CCI branches, faces aligned with MTCNN, input 224x224. AffectNet-8, at most 20000 training images per expression, oversampling, test set of 4000 images. Best performance, column AffectNet-8.
+  protocol_id: null
+  metric: accuracy
+  value: 61.73
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: SFEW, CK+, Oulu-CASIA, JAFFE (cross-dataset), FED-RO, the occlusion and pose subsets, the synthetic masked RAF-DB and FERPlus, the mean and standard deviation over runs of Table 1 (FERPlus 89.13, RAF-DB 88.50, AffectNet-7 64.7) and the ablations. Section 6.9 states in the text that other values of the loss weight reach 65.3 on AffectNet-7 and 61.93 on AffectNet-8; the reported tables use the weight 0.2. The paper gives the whole method no single name; SCAN-CCI follows the name of its code repository.'

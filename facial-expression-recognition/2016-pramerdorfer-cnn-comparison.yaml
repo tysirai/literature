@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Facial Expression Recognition using Convolutional Neural Networks: State of the Art'
+  authors:
+  - Christopher Pramerdorfer
+  - Martin Kampel
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1612.02903'
+method: null
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FER2013
+  method: VGG
+  protocol_stated: 7 classes. FER2013 official test set; trained on the official training set only, model chosen on the validation set; 48x48 face crops with histogram equalization, no face registration, no auxiliary data; ten-crop test. Column printed as Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 72.7
+  source: Table IV
+  checked: false
+- dataset: FER2013
+  method: Inception
+  protocol_stated: 7 classes. FER2013 official test set; trained on the official training set only, model chosen on the validation set; 48x48 face crops with histogram equalization, no face registration, no auxiliary data; ten-crop test. Column printed as Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 71.6
+  source: Table IV
+  checked: false
+- dataset: FER2013
+  method: ResNet
+  protocol_stated: 7 classes. FER2013 official test set; trained on the official training set only, model chosen on the validation set; 48x48 face crops with histogram equalization, no face registration, no auxiliary data; ten-crop test. Column printed as Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 72.4
+  source: Table IV
+  checked: false
+- dataset: FER2013
+  method: ensemble of 8 CNNs
+  protocol_stated: 7 classes. FER2013 official test set; trained on the official training set only, model chosen on the validation set; 48x48 face crops with histogram equalization, no face registration, no auxiliary data; ten-crop test. Ensemble of up to 8 of the deep CNNs, chosen on validation accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Section IV-B
+  checked: false
+notes: Read arXiv v1. Reviews six CNN-based methods on FER2013 and trains their architectures and three deeper ones itself. The accuracies reported by the six reviewed works (Fig. 3) are cited values, and the results of the retrained architectures of those works are given only as bars (Fig. 4); neither is recorded.

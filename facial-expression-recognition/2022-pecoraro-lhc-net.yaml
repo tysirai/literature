@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Local Multi-Head Channel Self-Attention for Facial Expression Recognition
+  authors:
+  - Roberto Pecoraro
+  - Valerio Basile
+  - Viviana Bono
+  year: 2022
+  venue: Information
+  doi: 10.3390/info13090419
+  arxiv: '2111.07224'
+method: LHC-Net
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/Bodhis4ttva/LHC_Net
+weights: null
+tysirai_model: null
+results:
+- dataset: FER2013
+  method: LHC-Net
+  protocol_stated: 7 classes. Private test set of 3,589 images, public test set used for validation. ResNet34v2 pretrained on ImageNet with five LHC modules, 48x48 images rescaled to 224x224 in RGB. Column Accuracy, without test time augmentation (TTA no).
+  protocol_id: null
+  metric: accuracy
+  value: 73.39
+  source: Unnumbered model comparison table, Section 3 Results
+  checked: false
+- dataset: FER2013
+  method: LHC-NetC
+  protocol_stated: 7 classes. Private test set of 3,589 images, public test set used for validation. ResNet34v2 pretrained on ImageNet with five LHC modules, 48x48 images rescaled to 224x224 in RGB. Column Accuracy, without test time augmentation (TTA no).
+  protocol_id: null
+  metric: accuracy
+  value: 73.53
+  source: Unnumbered model comparison table, Section 3 Results
+  checked: false
+- dataset: FER2013
+  method: LHC-Net
+  protocol_stated: 7 classes. Private test set of 3,589 images, public test set used for validation. ResNet34v2 pretrained on ImageNet with five LHC modules, 48x48 images rescaled to 224x224 in RGB. Column Accuracy, with test time augmentation (TTA yes).
+  protocol_id: null
+  metric: accuracy
+  value: 74.42
+  source: Unnumbered model comparison table, Section 3 Results
+  checked: false
+- dataset: FER2013
+  method: LHC-NetC
+  protocol_stated: 7 classes. Private test set of 3,589 images, public test set used for validation. ResNet34v2 pretrained on ImageNet with five LHC modules, 48x48 images rescaled to 224x224 in RGB. Column Accuracy, with test time augmentation (TTA yes).
+  protocol_id: null
+  metric: accuracy
+  value: 74.28
+  source: Unnumbered model comparison table, Section 3 Results
+  checked: false
+notes: Read arXiv v2. LHC-NetC is a variant of LHC-Net with five weights on the residual sums. The paper also prints averages over the best 40% and 25% of its training runs; the recorded values are those of the comparison table (best runs).

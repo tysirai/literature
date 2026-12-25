@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SimFLE: Simple Facial Landmark Encoding for Self-Supervised Facial Expression Recognition in the Wild'
+  authors:
+  - Jiyong Moon
+  - Hyeryung Jang
+  - Seongsik Park
+  year: 2025
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2024.3470980
+  arxiv: '2303.07648'
+method: SimFLE
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/jymoon0613/simfle
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet
+  method: SimFLE ResNet-50
+  protocol_stated: 8 classes. ResNet-50 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. Fine-tuning on the AffectNet labelled set with oversampling; evaluated on the validation images. Column AN-8.
+  protocol_id: null
+  metric: accuracy
+  value: 59.21
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  method: SimFLE ResNet-50
+  protocol_stated: 7 classes. ResNet-50 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. Fine-tuning on the AffectNet labelled set with oversampling; evaluated on the validation images. Column AN-7. Contempt excluded.
+  protocol_id: null
+  metric: accuracy
+  value: 62.97
+  source: Table 2
+  checked: false
+- dataset: RAF-DB
+  method: SimFLE ResNet-50
+  protocol_stated: '7 classes. ResNet-50 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. Transfer learning: linear classifier added to the pretrained backbone, as the paper describes it. Column RAF-DB. 3,068 test images.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.53
+  source: Table 2
+  checked: false
+- dataset: FERPlus
+  method: SimFLE ResNet-50
+  protocol_stated: 'Number of classes not stated. ResNet-50 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. Transfer learning: linear classifier added to the pretrained backbone, as the paper describes it. Column FER+. 3,137 test images.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.11
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  method: SimFLE ResNet-50
+  protocol_stated: 8 classes. ResNet-50 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. End-to-end fine-tuning on the full AffectNet labelled set (oversampling not mentioned for this table); evaluated on the validation images. Column fine-tuning AN-8.
+  protocol_id: null
+  metric: accuracy
+  value: 52.61
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  method: SimFLE ResNet-50
+  protocol_stated: 7 classes. ResNet-50 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. End-to-end fine-tuning on the full AffectNet labelled set (oversampling not mentioned for this table); evaluated on the validation images. Column fine-tuning AN-7. Contempt excluded.
+  protocol_id: null
+  metric: accuracy
+  value: 59.14
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  method: SimFLE ResNet-101
+  protocol_stated: 8 classes. ResNet-101 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. Fine-tuning on the AffectNet labelled set with oversampling; evaluated on the validation images. Column AN-8.
+  protocol_id: null
+  metric: accuracy
+  value: 60.14
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  method: SimFLE ResNet-101
+  protocol_stated: 7 classes. ResNet-101 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. Fine-tuning on the AffectNet labelled set with oversampling; evaluated on the validation images. Column AN-7. Contempt excluded.
+  protocol_id: null
+  metric: accuracy
+  value: 63.54
+  source: Table 2
+  checked: false
+- dataset: RAF-DB
+  method: SimFLE ResNet-101
+  protocol_stated: '7 classes. ResNet-101 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. Transfer learning: linear classifier added to the pretrained backbone, as the paper describes it. Column RAF-DB. 3,068 test images.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.41
+  source: Table 2
+  checked: false
+- dataset: FERPlus
+  method: SimFLE ResNet-101
+  protocol_stated: 'Number of classes not stated. ResNet-101 backbone, SimFLE self-supervised pretraining for 100 epochs on the AffectNet training set (ResNet-50 described in Section 4.1), input 224x224. Transfer learning: linear classifier added to the pretrained backbone, as the paper describes it. Column FER+. 3,137 test images.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.94
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Also reports SFEW (validation images used as test) and, on AffectNet-8 and AffectNet-7, the linear evaluation protocol and training with 1% and 10% of the labels (Table 1), and ablations (Tables 3 and 4, Figure 5); these are not recorded. Table 1 (fine-tuning) and Table 2 give different AffectNet values for ResNet-50; Table 2 states oversampling. RAF-DB and FER+ values of ResNet-50 are the same in both tables. The pretraining setup of the ResNet-101 backbone is not described separately in the text read.

@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fine-Tuning Swin Transformer and Multiple Weights Optimality-Seeking for Facial Expression Recognition
+  authors:
+  - Hongqi Feng
+  - Weikai Huang
+  - Denghui Zhang
+  - Bangze Zhang
+  year: 2023
+  venue: IEEE Access
+  doi: 10.1109/access.2023.3237817
+  arxiv: null
+method: FST-MWOS
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: '7 classes. Single-label subset, 12271 training and 3068 test images. FST-MWOS: Swin-L pretrained on ImageNet22K, fine-tuned in 15 configurations, weights averaged by local and global greedy strategies chosen on validation accuracy, MTCNN face crops, 224 x 224 input with center crop at test. Table columns Accuracy (%).'
+  protocol_id: null
+  metric: accuracy
+  value: 90.38
+  source: Table 2
+  checked: false
+- dataset: FERPlus
+  protocol_stated: '8 classes. Majority voting labels, unknown and non-face images removed. FST-MWOS: Swin-L pretrained on ImageNet22K, fine-tuned in 15 configurations, weights averaged by local and global greedy strategies chosen on validation accuracy, MTCNN face crops, 224 x 224 input with center crop at test. Table columns Accuracy (%).'
+  protocol_id: null
+  metric: accuracy
+  value: 90.41
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  protocol_stated: '8 classes. 286621 training and 4000 test images, oversampling of the training set. FST-MWOS: Swin-L pretrained on ImageNet22K, fine-tuned in 15 configurations, weights averaged by local and global greedy strategies chosen on validation accuracy, MTCNN face crops, 224 x 224 input with center crop at test. Table columns Accuracy (%).'
+  protocol_id: null
+  metric: accuracy
+  value: 63.33
+  source: Table 2
+  checked: false
+notes: 'Read the open-access copy of the publisher. Also reported and not recorded: confusion matrices and ablation studies (Tables 3 to 6). The paper does not describe a validation split separate from the test images, and does not call the 4,000 AffectNet test images the validation set. Section IV.A.2 describes FERPlus with 28,709 training and 3,589 test images.'

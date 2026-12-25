@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: Training deep networks for facial expression recognition with crowd-sourced label distribution
+  authors:
+  - Emad Barsoum
+  - Cha Zhang
+  - Cristian Canton Ferrer
+  - Zhengyou Zhang
+  year: 2016
+  venue: Proceedings of the 18th ACM International Conference on Multimodal Interaction
+  doi: 10.1145/2993148.2993165
+  arxiv: '1608.01041'
+method: null
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FERPlus
+  method: VGG13 MV
+  protocol_stated: 8 classes. FER+ with the split of the original FER between training, validation and testing; custom VGG13 trained from scratch on grayscale 64x64 input with affine data augmentation; the majority emotion of 10 taggers is the test label; column printed as Accuracy, mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.852
+  source: Table 1
+  checked: false
+  notes: 'Training scheme: majority voting. Printed as 83.852 ± 0.631 %.'
+- dataset: FERPlus
+  method: VGG13 ML
+  protocol_stated: 8 classes. FER+ with the split of the original FER between training, validation and testing; custom VGG13 trained from scratch on grayscale 64x64 input with affine data augmentation; the majority emotion of 10 taggers is the test label; column printed as Accuracy, mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.966
+  source: Table 1
+  checked: false
+  notes: 'Training scheme: multi-label learning. Printed as 83.966 ± 0.362 %.'
+- dataset: FERPlus
+  method: VGG13 PLD
+  protocol_stated: 8 classes. FER+ with the split of the original FER between training, validation and testing; custom VGG13 trained from scratch on grayscale 64x64 input with affine data augmentation; the majority emotion of 10 taggers is the test label; column printed as Accuracy, mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.986
+  source: Table 1
+  checked: false
+  notes: 'Training scheme: probabilistic label drawing. Printed as 84.986 ± 0.366 %.'
+- dataset: FERPlus
+  method: VGG13 CEL
+  protocol_stated: 8 classes. FER+ with the split of the original FER between training, validation and testing; custom VGG13 trained from scratch on grayscale 64x64 input with affine data augmentation; the majority emotion of 10 taggers is the test label; column printed as Accuracy, mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.716
+  source: Table 1
+  checked: false
+  notes: 'Training scheme: cross-entropy loss. Printed as 84.716 ± 0.239 %.'
+notes: Read arXiv v2. Introduces the FER+ labels (10 taggers per FER image) and compares four training schemes. The accuracies of the single trials are in Table 1 and are not recorded. The text says that PLD and CEL are both over 1% better than MV; the means in Table 1 differ by 1.13 (PLD) and 0.86 (CEL). The link printed in the paper (https://github.com/Microsoft/FERPlus) is given for the FER+ data set.
