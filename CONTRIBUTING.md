@@ -46,6 +46,9 @@ A paper that proposes a method and also compares it with values cited from other
       | `nme` | in `facial-landmark-localization`: the normalized mean error, the mean distance between the predicted and the reference points divided by a reference length (the distance between the outer eye corners, the distance between the pupils, the size of the face box or its diagonal); `protocol_stated` names the reference length; lower is better | percent |
       | `failure_rate` | in `facial-landmark-localization`: the share of test images whose normalized error is above a threshold (often 10%, or 8% on 300W), named in `protocol_stated`; lower is better | percent |
       | `ced_auc` | in `facial-landmark-localization`: the area under the cumulative error distribution curve up to a threshold of the normalized error, named in `protocol_stated`, which papers write AUC | percent |
+      | `mota` | in `face-tracking`: the multiple object tracking accuracy, which counts the missed faces, the false tracks and the identity switches against the number of annotated faces; it can be negative | percent |
+      | `idf1` | in `face-tracking`: the identity F1 score, the F1 of the detections that keep the right identity over the video | percent |
+      | `success_auc` | in `face-tracking`: the area under the success plot of a single-face tracker, the share of frames whose overlap with the reference box is above a threshold, for thresholds from 0 to 1 | percent |
       | `accuracy_one_off` | in `facial-age-estimation`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 
