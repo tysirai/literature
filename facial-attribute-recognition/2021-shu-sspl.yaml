@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Spatial-Semantic Relationship for Facial Attribute Recognition with Limited Labeled Data
+  authors:
+  - Ying Shu
+  - Yan Yan
+  - Si Chen
+  - Jing-Hao Xue
+  - Chunhua Shen
+  - Hanzi Wang
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01174
+  arxiv: null
+method: SSPL
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). 100% of the labels (162,770 images), 19,962 test images; ResNet-50 without external pretraining, pre-trained on the unlabeled training set with three auxiliary tasks (SSPL) and fine-tuned on the labels. Column CelebA 100%, mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.77
+  source: Table 2
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on LFWA (training set). 100% of the labels (6,263 images), 4,080 test images; ResNet-50 without external pretraining, pre-trained on the unlabeled training set with three auxiliary tasks (SSPL) and fine-tuned on the labels. Column LFWA 100%, mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.53
+  source: Table 2
+  checked: false
+notes: Read the open-access copy of the publisher. Recorded are the values with 100% of the labeled training data (Table 2); the same two values appear for SSPL in the ablation of Table 1. The values with 0.2% to 2% of the CelebA labels and 5% to 50% of the LFWA labels are printed and not recorded. The metric is not stated to be a mean over all 40 attributes in the caption; the FAR network has 40 output nodes. The patch segmentation and classification pretext tasks use proxy labels from an externally trained face parsing model (BiSeNet).

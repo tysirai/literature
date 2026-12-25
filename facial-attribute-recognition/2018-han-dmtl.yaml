@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Heterogeneous Face Attribute Estimation: A Deep Multi-Task Learning Approach'
+  authors:
+  - Hu Han
+  - Anil K. Jain
+  - Fang Wang
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2018
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2017.2738004
+  arxiv: '1706.00906'
+  coverage: partial
+method: DMTL
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). Protocol of Liu et al. Column "Avg. accuracy of 40 attributes". DMTL with a modified AlexNet, pretrained on CASIA-WebFace and fine-tuned on the training set; faces normalized to 256 x 256 from five landmarks.
+  protocol_id: null
+  metric: accuracy
+  value: 93.0
+  source: Table 6
+  checked: false
+  notes: The caption of Table 4 prints 93% for the same model; Table 1 prints 92.1% (recorded separately).
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). Table 1 lists CelebA (180K; 20K) images (training; testing). Printed as "CelebA 92.1% (Avg. of 40 attributes)". DMTL with a modified AlexNet, pretrained on CASIA-WebFace and fine-tuned on the training set; faces normalized to 256 x 256 from five landmarks.
+  protocol_id: null
+  metric: accuracy
+  value: 92.1
+  source: Table 1
+  checked: false
+  notes: Differs from the 93.0 of Table 6 and of the caption of Table 4 for the same setting; the paper gives no reason.
+- dataset: LFWA
+  protocol_stated: Trained on LFWA (training set). Protocol of Liu et al.; Table 1 lists LFWA (6,263; 6,970) images (training; testing). Column "Avg. accuracy of 40 attributes". DMTL with a modified AlexNet, pretrained on CASIA-WebFace and fine-tuned on the training set; faces normalized to 256 x 256 from five landmarks.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 6
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on CelebA (training set). Cross-database testing on LFWA. Column "Avg. accuracy of 40 attributes". DMTL with a modified AlexNet, pretrained on CASIA-WebFace and fine-tuned on the training set; faces normalized to 256 x 256 from five landmarks.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 6
+  checked: false
+  notes: Cross-database setting.
+- dataset: CelebA
+  protocol_stated: Trained on LFWA (training set). Cross-database testing on CelebA. Column "Avg. accuracy of 40 attributes". DMTL with a modified AlexNet, pretrained on CASIA-WebFace and fine-tuned on the training set; faces normalized to 256 x 256 from five landmarks.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table 6
+  checked: false
+  notes: Cross-database setting.
+notes: 'Read arXiv v3. CelebA: Table 6 and the caption of Table 4 give 93 %, Table 1 gives 92.1 %, and Section 4.2 gives 91.98 % for AlexNet (the chosen network) and 92.05 % for GoogLeNet in the text only (not recorded). Table 1 gives 6,970 LFWA test images, while the usual split has 6,880. Not recorded: age, gender and race on MORPH II and LFW+, accessory, smile and gender on FotW, apparent age on LAP2015, and the average over the 40 attributes on LFWA+ (LFWA with age and race of LFW+, five-fold protocol of the authors, 83 %). The other parts of the work are these age, gender, race and accessory tasks.'

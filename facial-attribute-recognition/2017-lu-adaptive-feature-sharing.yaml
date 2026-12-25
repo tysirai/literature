@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fully-Adaptive Feature Sharing in Multi-Task Networks with Applications in Person Attribute Classification
+  authors:
+  - Yongxi Lu
+  - Abhishek Kumar
+  - Shuangfei Zhai
+  - Yu Cheng
+  - Tara Javidi
+  - Rogerio Feris
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2017.126
+  arxiv: '1611.05377'
+  coverage: partial
+method: Fully-adaptive feature sharing
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  method: Branch-32-1.0
+  protocol_stated: Trained on CelebA (training set). CelebA test set. Model Branch-32-1.0. Thin model initialized by SOMP from a VGG-16 pretrained on IMDB-WIKI gender classification. Column Accuracy (%), the average over all attribute classes.
+  protocol_id: null
+  metric: accuracy
+  value: 90.74
+  source: Table 1
+  checked: false
+- dataset: CelebA
+  method: Branch-32-2.0
+  protocol_stated: Trained on CelebA (training set). CelebA test set. Model Branch-32-2.0. Thin model initialized by SOMP from a VGG-16 pretrained on IMDB-WIKI gender classification. Column Accuracy (%), the average over all attribute classes.
+  protocol_id: null
+  metric: accuracy
+  value: 90.9
+  source: Table 1
+  checked: false
+- dataset: CelebA
+  method: Branch-64-1.0
+  protocol_stated: Trained on CelebA (training set). CelebA test set. Model Branch-64-1.0. Thin model initialized by SOMP from a VGG-16 pretrained on IMDB-WIKI gender classification. Column Accuracy (%), the average over all attribute classes.
+  protocol_id: null
+  metric: accuracy
+  value: 91.26
+  source: Table 1
+  checked: false
+- dataset: CelebA
+  method: Joint Branch-32-2.0
+  protocol_stated: Trained on CelebA and DeepFashion (union of the two training sets). CelebA test set. Joint facial and clothing attribute model Branch-32-2.0, with predictions of the VGG-16 baselines as soft targets for the missing labels; thin model initialized from a VGG-16 pretrained on IMDB-WIKI gender classification. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 90.4
+  source: Table 1
+  checked: false
+- dataset: CelebA
+  method: Joint Branch-64-2.0
+  protocol_stated: Trained on CelebA and DeepFashion (union of the two training sets). CelebA test set. Joint facial and clothing attribute model Branch-64-2.0, with predictions of the VGG-16 baselines as soft targets for the missing labels; thin model initialized from a VGG-16 pretrained on IMDB-WIKI gender classification. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 91.02
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Table 1 also lists the authors' baselines, which are not recorded (VGG-16 91.44, low-rank 90.88, thin-32 89.96), cited values of LNet+ANet, Walk and Learn and MOON, and top-10 recall. The row of the second joint model is printed as "Out Joint Branch-64-2.0". The abstract and introduction round the CelebA accuracy to 90 %. The other part of the work is clothing category recognition on DeepFashion (Table 2). LFWA is not evaluated.

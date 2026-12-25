@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Imbalanced Learning for Face Recognition and Attribute Prediction
+  authors:
+  - Chen Huang
+  - Yining Li
+  - Chen Change Loy
+  - Xiaoou Tang
+  year: 2020
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2019.2914680
+  arxiv: '1806.00194'
+  coverage: partial
+method: CLMLE
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). First 162,770 images for training (10k images for validation), remaining 19,962 images for testing; images aligned with the 5 key points to 55x47 pixels; CNN architecture of [41] as in ANet, one extra 64-d FC layer per attribute, k-nearest-cluster classification. Row 'Average classification acc.' over the 40 binary attributes, column 'CLMLE'.
+  protocol_id: null
+  metric: accuracy
+  value: 91.13
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v2. Only a part of the paper is on this task (the other part is face recognition on LFW, YTF and MegaFace). The main attribute measure is the class-balanced accuracy, not recorded: 88.78 on CelebA (Tables 5 and 6), per attribute in Table 5, ablations in Table 7 (88.23 and 87.46). The classification accuracies of AttCNN and SSP in Table 6 are cited from those papers.'

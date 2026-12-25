@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Novel Multi-task Tensor Correlation Neural Network for Facial Attribute Prediction
+  authors:
+  - Mingxing Duan
+  - Kenli Li
+  - Keqin Li
+  - Qi Tian
+  year: 2021
+  venue: ACM Transactions on Intelligent Systems and Technology
+  doi: 10.1145/3418285
+  arxiv: '1804.02810'
+method: MTCN
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). Test set (about 20,000 images as stated); 224x224 crops of images resized to 256x256, one subnetwork per attribute with shared low layers, random initialization, NTCCA trained on one third of the training set. Average of the 40 attributes, mean of four runs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.97
+  source: Table 3
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on LFWA (training set). 6,263 training, 2,800 validation and 4,080 test images, training set augmented to over 75,000 images; random initialization, NTCCA. Average of the 40 attributes, mean of four runs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.96
+  source: Table 3
+  checked: false
+notes: Read arXiv v1 (dated 2018); the journal version of 2021 was not read. Recorded is MTCN with NTCCA; MTCN without NTCCA (91.95 on CelebA, 86.81 on LFWA, caption of Table 3) is an ablation and is not recorded. Tables 4 and 5 give means over three groups of attributes, not recorded.

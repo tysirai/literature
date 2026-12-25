@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face Attribute Estimation Using Multi-Task Convolutional Neural Network
+  authors:
+  - Hiroya Kawai
+  - Koichi Ito
+  - Takafumi Aoki
+  year: 2022
+  venue: Journal of Imaging
+  doi: 10.3390/jimaging8040105
+  arxiv: null
+method: MM-CNN
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  method: MM-CNN (Concat, c = 4, CPR)
+  protocol_stated: Trained on CelebA (training set). CelebA test set of 19,962 images, the other 182,637 images used for training, 10% of the training data used for validation, aligned face images resized to 227 x 227. Column Ave. over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 91.5
+  source: Table 8
+  checked: false
+  notes: 'Table 5 prints this model with two decimals: 91.50.'
+- dataset: CelebA
+  method: MM-CNN (Mean, c = 60, CPR)
+  protocol_stated: Trained on CelebA (training set). CelebA test set of 19,962 images, the other 182,637 images used for training, 10% of the training data used for validation, aligned face images resized to 227 x 227. Column Ave. over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 91.7
+  source: Table 8
+  checked: false
+  notes: 'Table 5 prints this model with two decimals: 91.68.'
+- dataset: CelebA
+  method: MM-CNN (Mean, c = 30, CPR)
+  protocol_stated: Trained on CelebA (training set). CelebA test set of 19,962 images, the other 182,637 images used for training, 10% of the training data used for validation, aligned face images resized to 227 x 227. Column Ave. over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 91.6
+  source: Table 8
+  checked: false
+  notes: 'Table 5 prints this model with two decimals: 91.60.'
+- dataset: CelebA
+  method: MM-CNN (Mean, c = 10, CPR)
+  protocol_stated: Trained on CelebA (training set). CelebA test set of 19,962 images, the other 182,637 images used for training, 10% of the training data used for validation, aligned face images resized to 227 x 227. Column Ave. over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 91.3
+  source: Table 8
+  checked: false
+  notes: 'Table 5 prints this model with two decimals: 91.30.'
+- dataset: LFWA
+  method: MM-CNN (Concat, c = 4, CPR)
+  protocol_stated: Trained on LFW-a (training set). LFW-a split of 6,263 training and 6,880 test images, 10% of the training data used for validation, aligned face images resized to 227 x 227. Column Ave. over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 9
+  checked: false
+  notes: 'Table 5 prints this model with two decimals: 86.33.'
+- dataset: LFWA
+  method: MM-CNN (Mean, c = 60, CPR)
+  protocol_stated: Trained on LFW-a (training set). LFW-a split of 6,263 training and 6,880 test images, 10% of the training data used for validation, aligned face images resized to 227 x 227. Column Ave. over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 9
+  checked: false
+  notes: 'Table 5 prints this model with two decimals: 85.54.'
+- dataset: LFWA
+  method: MM-CNN (Mean, c = 30, CPR)
+  protocol_stated: Trained on LFW-a (training set). LFW-a split of 6,263 training and 6,880 test images, 10% of the training data used for validation, aligned face images resized to 227 x 227. Column Ave. over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 9
+  checked: false
+  notes: 'Table 5 prints this model with two decimals: 85.10.'
+- dataset: LFWA
+  method: MM-CNN (Mean, c = 10, CPR)
+  protocol_stated: Trained on LFW-a (training set). LFW-a split of 6,263 training and 6,880 test images, 10% of the training data used for validation, aligned face images resized to 227 x 227. Column Ave. over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 9
+  checked: false
+  notes: 'Table 5 prints this model with two decimals: 84.48.'
+notes: 'Read the open-access copy of the publisher. The paper calls the LFWA attribute set LFW-a and describes it as 13,233 images, while the stated split has 6,263 training and 6,880 test images. The Ave. values of Tables 8 and 9 have one decimal. Other variants of MM-CNN (Tables 5 to 7: merging functions, values of c, with and without CPR, number of parallel networks) and per-attribute accuracies are not recorded.'

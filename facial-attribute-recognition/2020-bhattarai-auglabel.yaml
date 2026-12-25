@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Auglabel: Exploiting Word Representations to Augment Labels for Face Attribute Classification'
+  authors:
+  - Binod Bhattarai
+  - Rumeysa Bodur
+  - Tae-Kyun Kim
+  year: 2020
+  venue: ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/icassp40776.2020.9054252
+  arxiv: '1907.06757'
+method: AugLabel
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). VGG16 initialised with vgg-face parameters, geometric augmentation, dropout and AugLabel; mean accuracy over the 40 attributes; images frontalised and cropped to 256x256, then 224x224. Splits of 160K training, 20K validation and 20K testing images. Row 'Proposed (Geo. Aug. + Dropout + AugLabel)', column 'Mean Acc.'.
+  protocol_id: null
+  metric: accuracy
+  value: 91.2
+  source: Table 2
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on LFWA (training set). VGG16 initialised with vgg-face parameters, geometric augmentation, dropout and AugLabel; mean accuracy over the 40 attributes; images frontalised and cropped to 256x256, then 224x224. Split into two equal halves as training and testing set. Row 'Baseline II + Baseline III + AugLabel' (Geo. Aug. + Dropout + AugLabel), column 'Mean Acc.'.
+  protocol_id: null
+  metric: accuracy
+  value: 86.9
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the other LFWA rows of Table 1 (AugLabel without augmentation 85.8, with geometric augmentation 86.7, with DisturbLabel 86.8) and the baselines, which are ablations or other methods; the CelebA values with 10%, 20% and 50% of the training data (Figure 2 and the text of Section 4.5). The paper does not say whether the LFWA model starts from weights trained on CelebA.'

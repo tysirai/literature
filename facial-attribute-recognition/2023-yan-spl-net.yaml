@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SPL-Net: Spatial-Semantic Patch Learning Network for Facial Attribute Recognition with Limited Labeled Data'
+  authors:
+  - Yan Yan
+  - Ying Shu
+  - Si Chen
+  - Jing-Hao Xue
+  - Chunhua Shen
+  - Hanzi Wang
+  year: 2023
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-023-01787-w
+  arxiv: null
+method: SPL-Net
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). Default test set (19,962 images), 162,770 training images. PreAct ResNet-18 based multi-branch network (backbone without pre-training), auxiliary tasks pre-trained on the unlabeled default training set, then fine-tuned with 100% of the labeled training data; average over 10 runs; column 100%.
+  protocol_id: null
+  metric: accuracy
+  value: 91.78
+  source: Table 6
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on LFWA (training set). Training set of 6,263 images and test set of 6,880 images. PreAct ResNet-18 based multi-branch network (backbone without pre-training), auxiliary tasks pre-trained on the unlabeled default training set, then fine-tuned with 100% of the labeled training data; average over 10 runs; column 100%.
+  protocol_id: null
+  metric: accuracy
+  value: 86.77
+  source: Table 7
+  checked: false
+notes: 'Read an author manuscript (first page: "Noname manuscript No."), not the typeset publisher version. The same full-label values are in Tables 3 and 4 (row SPL-Net). Not recorded: values with a part of the training labels (Tables 3, 4, 6, 7 and the per-attribute Table 9), ablation variants, and results on MAAD (Tables 5 and 8). Table 9 (0.2% of the CelebA training labels) gives an average of 87.14 for SPL-Net, while Tables 3 and 6 give 87.02 for that share.'
