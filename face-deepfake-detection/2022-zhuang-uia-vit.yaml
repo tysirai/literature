@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UIA-ViT: Unsupervised Inconsistency-Aware Method Based on Vision Transformer for Face Forgery Detection'
+  authors:
+  - Wanyi Zhuang
+  - Qi Chu
+  - Zhentao Tan
+  - Qiankun Liu
+  - Haojie Yuan
+  - Changtao Miao
+  - Zixiang Luo
+  - Nenghai Yu
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-20065-6_23
+  arxiv: '2210.12752'
+method: UIA-ViT
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ), all four manipulation types. Test on FaceForensics++ (high quality), video-level AUC, 110 frames per test video. Backbone ViT-Base, column FF++.HQ.
+  protocol_id: null
+  metric: auroc
+  value: 99.33
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ), all four manipulation types. Cross-dataset test, frame-level AUC. Backbone ViT-Base, column Celeb-DF-v2.
+  protocol_id: null
+  metric: auroc
+  value: 82.41
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ), all four manipulation types. Cross-dataset test on the DFDC preview test set of 780 videos, frame-level AUC. Backbone ViT-Base, column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 75.8
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: DFD and Celeb-DF-v1 results, the cross-manipulation results of Table 2 (accuracy and AUC) and the ablation tables.'

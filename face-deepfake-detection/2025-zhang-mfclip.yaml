@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MFCLIP: Multi-Modal Fine-Grained CLIP for Generalizable Diffusion Face Forgery Detection'
+  authors:
+  - Yaning Zhang
+  - Tianyi Wang
+  - Zitong Yu
+  - Zan Gao
+  - Linlin Shen
+  - Shengyong Chen
+  year: 2025
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2025.3576577
+  arxiv: '2409.09724'
+method: MFCLIP
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/Jenine-321/MFCLIP
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Table V cross-dataset generalization, in-dataset test on FF++ (HQ), column FF++ AUC; official splits, 20 frames per video, level not stated; MFCLIP trained from scratch.
+  protocol_id: null
+  metric: auroc
+  value: 99.63
+  source: Table V
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Table V cross-dataset generalization, test on Celeb-DF (590 real and 5,639 deepfake videos), column Celeb-DF AUC; official splits, 20 frames per video, level not stated; MFCLIP trained from scratch.
+  protocol_id: null
+  metric: auroc
+  value: 83.46
+  source: Table V
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Table V cross-dataset generalization, test on DFDC, column DFDC AUC; official splits, 20 frames per video, level not stated; MFCLIP trained from scratch.
+  protocol_id: null
+  metric: auroc
+  value: 86.08
+  source: Table V
+  checked: false
+notes: 'Read arXiv v3. Also printed, not recorded: ACC, DF-1.0 AUC (Table V), and the cross-forgery, cross-generator and robustness results on GenFace and other generated face images (Tables I to IV, VI to XIV, Figure 6). The abstract says the code "will be available" at the recorded link.'

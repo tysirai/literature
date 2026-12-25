@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: Noise Based Deepfake Detection via Multi-Head Relative-Interaction
+  authors:
+  - Tianyi Wang
+  - Kam Pui Chow
+  year: 2023
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v37i12.26701
+  arxiv: null
+method: NoiseDF
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c23). Frame level AUC on video keyframes; NoiseDF with enhanced pre-trained RIDNet in a Siamese architecture on face and background squares. FF++ testing set; the c23 version is named for the training data, the test compression is not stated separately. Column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 93.99
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23). Frame level AUC on video keyframes; NoiseDF with enhanced pre-trained RIDNet in a Siamese architecture on face and background squares. Cross-dataset test, column DFDC; full or preview version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 63.89
+  source: Table 1
+  checked: false
+  notes: The cited reference is the preview dataset paper, while the text describes DFDC as containing 8 manipulation techniques.
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Frame level AUC on video keyframes; NoiseDF with enhanced pre-trained RIDNet in a Siamese architecture on face and background squares. Cross-dataset test, column Celeb-DF (Li et al. 2020).
+  protocol_id: null
+  metric: auroc
+  value: 75.89
+  source: Table 1
+  checked: false
+notes: Read the open-access copy of the publisher. Also reports DeeperForensics-1.0 (DF-1.0) and accuracy. Table 2 is an ablation over denoisers. Image pairs where the face and background squares overlap are omitted from the experiments.

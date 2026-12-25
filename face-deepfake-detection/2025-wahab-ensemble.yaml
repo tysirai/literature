@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Ensemble-Based Deepfake Detection using State-of-the-Art Models with Robust Cross-Dataset Generalisation
+  authors:
+  - Haroon Wahab
+  - Hassan Ugail
+  - Lujain Jaleel
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.05996'
+method: null
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: MesoInception
+  protocol_stated: Trained on FaceForensics++. Cross-dataset evaluation, column AUROC (Celeb-DF-v2), pretrained weights of DeepfakeBench; DLIB face crops at 256x256; compression not stated; level not stated; printed as 0.650.
+  protocol_id: null
+  metric: auroc
+  value: 65.0
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Xception
+  protocol_stated: Trained on FaceForensics++. Cross-dataset evaluation, column AUROC (Celeb-DF-v2), pretrained weights of DeepfakeBench; DLIB face crops at 256x256; compression not stated; level not stated; printed as 0.740.
+  protocol_id: null
+  metric: auroc
+  value: 74.0
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Core
+  protocol_stated: Trained on FaceForensics++. Cross-dataset evaluation, column AUROC (Celeb-DF-v2), pretrained weights of DeepfakeBench; DLIB face crops at 256x256; compression not stated; level not stated; printed as 0.741.
+  protocol_id: null
+  metric: auroc
+  value: 74.1
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: FFD
+  protocol_stated: Trained on FaceForensics++. Cross-dataset evaluation, column AUROC (Celeb-DF-v2), pretrained weights of DeepfakeBench; DLIB face crops at 256x256; compression not stated; level not stated; printed as 0.687.
+  protocol_id: null
+  metric: auroc
+  value: 68.7
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: SRM
+  protocol_stated: Trained on FaceForensics++. Cross-dataset evaluation, column AUROC (Celeb-DF-v2), pretrained weights of DeepfakeBench; DLIB face crops at 256x256; compression not stated; level not stated; printed as 0.760.
+  protocol_id: null
+  metric: auroc
+  value: 76.0
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: UCF
+  protocol_stated: Trained on FaceForensics++. Cross-dataset evaluation, column AUROC (Celeb-DF-v2), pretrained weights of DeepfakeBench; DLIB face crops at 256x256; compression not stated; level not stated; printed as 0.772.
+  protocol_id: null
+  metric: auroc
+  value: 77.2
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Ensemble-Avg
+  protocol_stated: Trained on FaceForensics++. Cross-dataset evaluation, column AUROC (Celeb-DF-v2), probability-level ensemble of the six detectors; DLIB face crops at 256x256; compression not stated; level not stated; printed as 0.768.
+  protocol_id: null
+  metric: auroc
+  value: 76.8
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Ensemble-Weighted
+  protocol_stated: Trained on FaceForensics++. Cross-dataset evaluation, column AUROC (Celeb-DF-v2), probability-level ensemble of the six detectors; DLIB face crops at 256x256; compression not stated; level not stated; printed as 0.769.
+  protocol_id: null
+  metric: auroc
+  value: 76.9
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. The six single detectors are run with the implementations and pretrained weights of the DeepfakeBench study, and two probability ensembles of them are added. Not recorded: AUROC on UADFV and AUPRC on both test sets.'

@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving the Efficiency and Robustness of Deepfakes Detection through Precise Geometric Features
+  authors:
+  - Zekun Sun
+  - Yujie Han
+  - Zeyu Hua
+  - Na Ruan
+  - Weijia Jia
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00361
+  arxiv: '2104.04480'
+method: LRNet
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/frederickszk/LRNet
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: 'Trained on FaceForensics++ (raw). Tested on FF++ raw videos, column FF++ (Table 2, column raw). LRNet: two-stream bidirectional GRU on 68 facial landmarks (Dlib) with landmark calibration. Video clips of 60 frames; level of the AUC not stated (the method section describes video-level prediction aggregated from clips).'
+  protocol_id: null
+  metric: auroc
+  value: 99.9
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: 'Trained on FaceForensics++ (raw). Tested on FF++ c23 videos, column c23. LRNet: two-stream bidirectional GRU on 68 facial landmarks (Dlib) with landmark calibration. Video clips of 60 frames; level of the AUC not stated (the method section describes video-level prediction aggregated from clips).'
+  protocol_id: null
+  metric: auroc
+  value: 97.3
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: 'Trained on FaceForensics++ (raw). Tested on FF++ c40 videos, column c40. LRNet: two-stream bidirectional GRU on 68 facial landmarks (Dlib) with landmark calibration. Video clips of 60 frames; level of the AUC not stated (the method section describes video-level prediction aggregated from clips).'
+  protocol_id: null
+  metric: auroc
+  value: 95.7
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: 'Trained on FaceForensics++ (raw). Cross-dataset test, column Celeb-DF (Table 2, column raw). LRNet: two-stream bidirectional GRU on 68 facial landmarks (Dlib) with landmark calibration. Video clips of 60 frames; level of the AUC not stated (the method section describes video-level prediction aggregated from clips).'
+  protocol_id: null
+  metric: auroc
+  value: 56.9
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: AUC on UADFV (Table 1), AUC on Celeb-DF videos compressed to c23 and c40 (Table 2), accuracy and AUC 99.2 on DeeperForensics-1.0 (Table 3 and its text), ablations on FF++ (Tables 5 and 6, Figures 5 and 7). The paper does not name the FF++ manipulation methods of its test set. It gives 540 real and 5639 fake videos for Celeb-DF. The split is stated as 80% for training and 20% for testing.'

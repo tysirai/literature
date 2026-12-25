@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: Decoupling Forgery Semantics for Generalizable Deepfake Detection
+  authors:
+  - Wei Ye
+  - Xinan He
+  - Feng Ding
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.09739'
+method: Decoupling forgery semantics
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/leaffeall/DFS-GDD
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (FF++). Column FF++, AUC(%); level not stated, compression not stated. FF++ with the five methods DF, F2F, FS, NT and FaceShifter.
+  protocol_id: null
+  metric: auroc
+  value: 98.58
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (FF++). Column Celeb-DF, AUC(%); level not stated, compression not stated. Cross-dataset test.
+  protocol_id: null
+  metric: auroc
+  value: 76.94
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (FF++). Column DFDC, AUC(%); level not stated, compression not stated. Cross-dataset test.
+  protocol_id: null
+  metric: auroc
+  value: 62.55
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The paper gives its method no name (the code repository is DFS-GDD). The Celeb-DF version is not stated in words (the reference is the CVPR 2020 paper) and the DFDC reference is the Kaggle challenge page. Not recorded: DFD (Tables 2 and 3); the AUC per manipulation method on F2F, FS, NT, DF and FST (Table 1); the ablation of Table 3, whose full model row repeats the values of Table 2.'

@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Combining EfficientNet and Vision Transformers for Video Deepfake Detection
+  authors:
+  - Davide Alessandro Coccomini
+  - Nicola Messina
+  - Claudio Gennaro
+  - Fabrizio Falchi
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-06433-3_19
+  arxiv: '2107.02612'
+method: Convolutional Cross ViT
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/davide-coccomini/Combining-EfficientNet-and-Vision-Transformers-for-Video-Deepfake-Detection
+weights: null
+tysirai_model: null
+results:
+- dataset: DFDC
+  method: Efficient ViT
+  protocol_stated: Trained on DFDC training set and FaceForensics++ training videos. DFDC test set (5000 videos), video level (per-face scores aggregated to the whole video); EfficientNet B0 or Wodajo CNN feature extractor, pretrained; row 'Efficient ViT (our)'; printed as 0.919.
+  protocol_id: null
+  metric: auroc
+  value: 91.9
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  method: Conv. Cross ViT Wodajo CNN
+  protocol_stated: Trained on DFDC training set and FaceForensics++ training videos. DFDC test set (5000 videos), video level (per-face scores aggregated to the whole video); EfficientNet B0 or Wodajo CNN feature extractor, pretrained; row 'Conv. Cross ViT Wodajo CNN (our)'; printed as 0.925.
+  protocol_id: null
+  metric: auroc
+  value: 92.5
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  method: Conv. Cross ViT Eff.Net B0
+  protocol_stated: Trained on DFDC training set and FaceForensics++ training videos. DFDC test set (5000 videos), video level (per-face scores aggregated to the whole video), voting inference; EfficientNet B0 or Wodajo CNN feature extractor, pretrained; row 'Conv. Cross ViT Eff.Net B0 - Voting (our)'; printed as 0.951.
+  protocol_id: null
+  metric: auroc
+  value: 95.1
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. The paper proposes two architectures, Efficient ViT and Convolutional Cross ViT. Table 1 also prints 0.947 for Conv. Cross ViT Eff.Net B0 with a plain average of the face scores (not recorded, inference ablation) and F1 scores. FaceForensics++ is reported only as accuracy per manipulation method (Table 2). The paper does not say which inference procedure the Efficient ViT and Wodajo CNN rows use.

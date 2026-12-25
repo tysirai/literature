@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Transcending Forgery Specificity with Latent Space Augmentation for Generalizable Deepfake Detection
+  authors:
+  - Zhiyuan Yan
+  - Yuhao Luo
+  - Siwei Lyu
+  - Qingshan Liu
+  - Baoyuan Wu
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00858
+  arxiv: '2311.11278'
+method: LSDA
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation in DeepfakeBench, frame-level AUC, backbone EfficientNet-B4 with ImageNet pretraining and an ArcFace real encoder, row EFNB4 + LSDA, column CDF-v2, printed as 0.830.
+  protocol_id: null
+  metric: auroc
+  value: 83.0
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation in DeepfakeBench, frame-level AUC, backbone EfficientNet-B4 with ImageNet pretraining and an ArcFace real encoder, row EFNB4 + LSDA, column DFDC, printed as 0.736.
+  protocol_id: null
+  metric: auroc
+  value: 73.6
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation in DeepfakeBench, frame-level AUC, backbone EfficientNet-B4 with ImageNet pretraining and an ArcFace real encoder, row EFNB4 + LSDA, column DFDCP, printed as 0.815.
+  protocol_id: null
+  metric: auroc
+  value: 81.5
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation, video-level AUC, backbone EfficientNet-B4, row Ours, column CDF-v2, printed as 0.911.
+  protocol_id: null
+  metric: auroc
+  value: 91.1
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset evaluation, video-level AUC, backbone EfficientNet-B4, row Ours, column DFDC, printed as 0.770.
+  protocol_id: null
+  metric: auroc
+  value: 77.0
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: Celeb-DF v1 and DFD (Table 1), GAN and diffusion generated images (Table 3), robustness to perturbations (Figure 3, curves), ablations with AUC, AP and EER (Tables 4 and 5). The average of the full model is printed as 0.826 in Table 1, 0.825 in Table 4 and 0.812 in Table 5. The supplementary material is not part of the version read.'

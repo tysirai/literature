@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Face Forgery Detection by 3D Decomposition
+  authors:
+  - Xiangyu Zhu
+  - Hao Wang
+  - Hongyan Fei
+  - Zhen Lei
+  - Stan Z. Li
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00295
+  arxiv: '2011.09737'
+method: FD2Net
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: 'Trained on FaceForensics++ (c23). Tested on the FFpp test set (c23, 140 original videos and their DF, F2F, FS and NT versions), column FFpp AUC, row with image and detail attention. FD2Net: two-stream XceptionNet on face image and facial detail, halfway fusion, detail-guided attention on both streams. 100 frames sampled per video; level of the AUC not stated.'
+  protocol_id: null
+  metric: auroc
+  value: 98.76
+  source: Table 3
+  checked: false
+  notes: The same value is the last row of Table 4. Both are ablation tables, and this row is the full model; rows of reduced variants with higher values are not recorded.
+- dataset: DFDC
+  protocol_stated: 'Trained on FaceForensics++ (c23). Cross-data evaluation, column DFDC AUC. FD2Net: two-stream XceptionNet on face image and facial detail, halfway fusion, detail-guided attention on both streams. 100 frames sampled per video; level of the AUC not stated.'
+  protocol_id: null
+  metric: auroc
+  value: 67.7
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Not recorded: DFD results (Tables 2 to 5), AP and EER, ablations of inputs and variants (Tables 1 to 4), and accuracy of training on F2F and testing on F2F and FS (Table 6).'

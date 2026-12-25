@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: Assessment framework for deepfake detection in real-world situations
+  authors:
+  - Yuhang Lu
+  - Touradj Ebrahimi
+  year: 2024
+  venue: EURASIP Journal on Image and Video Processing
+  doi: 10.1186/s13640-024-00621-8
+  arxiv: '2304.06125'
+method: SDAug
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: CapsuleNet + SDAug
+  protocol_stated: Trained on FaceForensics++ (FFpp-Raw, uncompressed), with the stochastic degradation-based augmentation (SDAug). Tested on the unaltered uncompressed (raw) FFpp test set, level not stated. Capsule-Forensics trained from scratch. Column Unaltered.
+  protocol_id: null
+  metric: auroc
+  value: 98.16
+  source: Table 4
+  checked: false
+  notes: Table 6 prints 97.82 for the same augmentation and detector in its FFpp column.
+- dataset: FaceForensics++
+  method: CapsuleNet + SDAug
+  protocol_stated: Trained on FaceForensics++ (FFpp-Raw, uncompressed), with the stochastic degradation-based augmentation (SDAug). FFpp column of the cross-dataset table, tested on uncompressed FFpp, level not stated. Capsule-Forensics trained from scratch.
+  protocol_id: null
+  metric: auroc
+  value: 97.82
+  source: Table 6
+  checked: false
+  notes: Table 4 prints 98.16 for the same augmentation and detector on unaltered FFpp.
+- dataset: FaceForensics++
+  method: XceptionNet + SDAug
+  protocol_stated: Trained on FaceForensics++ (FFpp-Raw, uncompressed), with the stochastic degradation-based augmentation (SDAug). Tested on the unaltered uncompressed (raw) FFpp test set, level not stated. XceptionNet pretrained on ImageNet. Column Unaltered (Table 6, column FFpp, prints the same value).
+  protocol_id: null
+  metric: auroc
+  value: 98.44
+  source: Table 4
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CapsuleNet + SDAug
+  protocol_stated: Trained on FaceForensics++ (FFpp-Raw, uncompressed), with the stochastic degradation-based augmentation (SDAug). Cross-dataset evaluation on the Celeb-DFv2 test set, frame-level AUC. Capsule-Forensics trained from scratch. Column Celeb-DFv2.
+  protocol_id: null
+  metric: auroc
+  value: 71.86
+  source: Table 6
+  checked: false
+- dataset: Celeb-DF-v2
+  method: XceptionNet + SDAug
+  protocol_stated: Trained on FaceForensics++ (FFpp-Raw, uncompressed), with the stochastic degradation-based augmentation (SDAug). Cross-dataset evaluation on the Celeb-DFv2 test set, frame-level AUC. XceptionNet pretrained on ImageNet. Column Celeb-DFv2.
+  protocol_id: null
+  metric: auroc
+  value: 73.88
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. The paper proposes an assessment framework and the augmentation SDAug; the recorded rows are the two detectors trained with SDAug. Not recorded: detectors without the augmentation or with AugMix or the non-stochastic DAug, the values of Table 2 (models without the augmentation, also trained and tested on Celeb-DFv2), and all values on processed or distorted test data (Tables 2 to 5, Figures 4 to 7), including the SBIs rows of Table 5, which has no unaltered column. The training set of the SDAug models is taken from the row name FFpp-SDAug, the legend Raw+SDAug of Figures 6 and 7 and Section 5.2.'

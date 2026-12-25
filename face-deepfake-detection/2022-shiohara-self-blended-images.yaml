@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Detecting Deepfakes with Self-Blended Images
+  authors:
+  - Kaede Shiohara
+  - Toshihiko Yamasaki
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01816
+  arxiv: '2204.08376'
+method: Self-blended images (SBIs)
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/mapooon/SelfBlendedImages
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++, real videos only. FF++ test videos in the raw version, all of DF, F2F, FS and NT (140 real, 560 fake), column FF++, EfficientNet-b4 pretrained on ImageNet, video-level AUC. The table is titled cross-manipulation evaluation.
+  protocol_id: null
+  metric: auroc
+  value: 99.64
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++, real videos only. Cross-dataset test, column CDF, EfficientNet-b4 pretrained on ImageNet, video-level AUC.
+  protocol_id: null
+  metric: auroc
+  value: 93.18
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++, real videos only. Cross-dataset test on the DFDC public test set (2500 real, 2500 fake), column DFDC, EfficientNet-b4 pretrained on ImageNet, video-level AUC.
+  protocol_id: null
+  metric: auroc
+  value: 72.42
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++, real videos only. Cross-dataset test, column DFDCP, EfficientNet-b4 pretrained on ImageNet, video-level AUC.
+  protocol_id: null
+  metric: auroc
+  value: 86.15
+  source: Table 1
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Also reports DFD, FFIW, FaceShifter and DeeperForensics-1.0 and a FFHQ and StyleGAN image set, not recorded, and average precision (Table 9), not recorded. A subset of DFDC used by LipForensics (76.78, in the text) is not recorded. Not recorded: Xception + SBIs (Table 3, FF++ 99.22) and ResNet-34 + SBIs (Table 4) in comparisons of synthetic training data with other backbones, the ablations of Tables 5 to 8, including the training on real videos of other datasets (Table 6), and the values per manipulation method. The compression of the FF++ training videos for the cross-dataset test is not stated.'

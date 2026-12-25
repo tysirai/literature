@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Inclusion 2024 Global Multimedia Deepfake Detection Challenge: Towards Multi-dimensional Face Forgery Detection'
+  authors:
+  - Yi Zhang
+  - Weize Gao
+  - Changtao Miao
+  - Man Luo
+  - Jianshu Li
+  - Wenzhong Deng
+  - Zhe Li
+  - Bingyu Hu
+  - Weibin Yao
+  - Yunfeng Diao
+  - Wenbo Zhou
+  - Tao Gong
+  - Qi Chu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.20833'
+  coverage: partial
+method: null
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/inclusionConf/DeepFakeDefenders/
+weights: null
+tysirai_model: null
+results:
+- dataset: DFDC
+  method: DFDC-1st-place
+  protocol_stated: Training set not stated. Champion solution of the 2019 DFDC competition, included as a reference, level not stated, column DFDC, printed as 0.8130.
+  protocol_id: null
+  metric: auroc
+  value: 81.3
+  source: Table 3
+  checked: false
+  notes: The paper does not say whether it ran this solution on FaceForensics++ training data; the sentence on retraining names all methods and then adds this one.
+- dataset: DFDC
+  method: SBI
+  protocol_stated: Trained on FaceForensics++ training set. Cross-dataset, level and FF++ compression not stated, retrained by the team, row SBI, column DFDC, printed as 0.8251.
+  protocol_id: null
+  metric: auroc
+  value: 82.51
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  method: RECEE
+  protocol_stated: Trained on FaceForensics++ training set. Cross-dataset, level and FF++ compression not stated, retrained by the team, row RECEE, column DFDC, printed as 0.6690.
+  protocol_id: null
+  metric: auroc
+  value: 66.9
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  method: CFM
+  protocol_stated: Trained on FaceForensics++ training set. Cross-dataset, level and FF++ compression not stated, retrained by the team, row CFM, column DFDC, printed as 0.8022.
+  protocol_id: null
+  metric: auroc
+  value: 80.22
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  method: Baseline (EN-B4)
+  protocol_stated: Trained on FaceForensics++ training set. Cross-dataset, level and FF++ compression not stated, retrained by the team, row Baseline (EN-B4), column DFDC, printed as 0.7863.
+  protocol_id: null
+  metric: auroc
+  value: 78.63
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  method: JTGroup (EN-B4)
+  protocol_stated: Trained on FaceForensics++ training set. Cross-dataset, level and FF++ compression not stated, retrained by the team, row Ours (EN-B4), column DFDC, printed as 0.8292.
+  protocol_id: null
+  metric: auroc
+  value: 82.92
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Report of the Inclusion 2024 Global Multimedia Deepfake Detection Challenge (image and audio-video tracks), with the MultiFF dataset. The DFDC values come from the experiments of the first-place team of the image track (Table 3); RECCE is printed as RECEE. Not recorded: the per-manipulation AUC on FaceForensics++ and the DFD column of Table 3, AUC on MultiFFI (Table 4), recall of the third-place solution on collected data (Table 6), and TPR at fixed FPR on MultiFFV (Table 7).'

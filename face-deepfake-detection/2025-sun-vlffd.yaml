@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards General Visual-Linguistic Face Forgery Detection
+  authors:
+  - Ke Sun
+  - Shen Chen
+  - Taiping Yao
+  - Ziyin Zhou
+  - Jiayi Ji
+  - Xiaoshuai Sun
+  - Chia-Wen Lin
+  - Rongrong Ji
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.01823
+  arxiv: '2307.16545'
+method: VLFFD
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, CLIP ViT-L image encoder (VLFFD), input 224 x 224, column FF++, intra-domain test on FF++ (HQ).
+  protocol_id: null
+  metric: auroc
+  value: 99.23
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, CLIP ViT-L image encoder (VLFFD), input 224 x 224, column DFDC-P, unseen domain.
+  protocol_id: null
+  metric: auroc
+  value: 84.74
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, CLIP ViT-L image encoder (VLFFD), input 224 x 224, column Celeb-DF, unseen domain, version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 84.8
+  source: Table 1
+  checked: false
+notes: Read arXiv v2, whose author list differs from that of the published paper. Also reports AUC on DFD and WildDeepfake and EER on all test sets (not recorded), cross-manipulation AUC in Table 2 and multi-source manipulation results in Table 6 (not recorded), and ablations in Tables 3, 4, 5 and 7. The caption of Table 1 writes DFDC while its column, the dataset description and Table 3 write DFDC-P; Figure 1 labels the value 84.74% as DFDC.

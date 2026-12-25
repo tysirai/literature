@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'DF40: Toward Next-Generation Deepfake Detection'
+  authors:
+  - Zhiyuan Yan
+  - Taiping Yao
+  - Shen Chen
+  - Yandan Zhao
+  - Xinghe Fu
+  - Junwei Zhu
+  - Donghao Luo
+  - Chengjie Wang
+  - Shouhong Ding
+  - Yunsheng Wu
+  - Li Yuan
+  year: 2024
+  venue: Advances in Neural Information Processing Systems 37
+  doi: 10.52202/079017-0925
+  arxiv: '2406.13495'
+method: null
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/YZY-stack/DF40
+weights: https://github.com/YZY-stack/DF40
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: I3D
+  protocol_stated: Trained on FS (FF) of DF40, face-swapping fakes of DF40 in the FF domain, with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), video-level AUC, printed as 0.863.
+  protocol_id: null
+  metric: auroc
+  value: 86.3
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: I3D
+  protocol_stated: Trained on FR (FF) of DF40, face-reenactment fakes of DF40 in the FF domain, with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), video-level AUC, printed as 0.684.
+  protocol_id: null
+  metric: auroc
+  value: 68.4
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: I3D
+  protocol_stated: Trained on FS (FF) + FR (FF) of DF40, face-swapping and face-reenactment fakes of DF40 in the FF domain, with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), video-level AUC, printed as 0.764.
+  protocol_id: null
+  metric: auroc
+  value: 76.4
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CLIP-base
+  protocol_stated: Trained on FS (FF) of DF40, face-swapping fakes of DF40 in the FF domain, with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), frame-level AUC, CLIP pretrained weights of OpenAI, printed as 0.823.
+  protocol_id: null
+  metric: auroc
+  value: 82.3
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CLIP-base
+  protocol_stated: Trained on FR (FF) of DF40, face-reenactment fakes of DF40 in the FF domain, with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), frame-level AUC, CLIP pretrained weights of OpenAI, printed as 0.649.
+  protocol_id: null
+  metric: auroc
+  value: 64.9
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CLIP-base
+  protocol_stated: Trained on EFS (FF) of DF40, entire face synthesis fakes of DF40 in the FF domain, with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), frame-level AUC, CLIP pretrained weights of OpenAI, printed as 0.553.
+  protocol_id: null
+  metric: auroc
+  value: 55.3
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CLIP-base
+  protocol_stated: Trained on DF40 (FF) of DF40, the combination of FS (FF), FR (FF) and EFS (FF), with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), frame-level AUC, CLIP pretrained weights of OpenAI, printed as 0.799.
+  protocol_id: null
+  metric: auroc
+  value: 79.9
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CLIP-large
+  protocol_stated: Trained on FS (FF) of DF40, face-swapping fakes of DF40 in the FF domain, with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), frame-level AUC, CLIP pretrained weights of OpenAI, printed as 0.905.
+  protocol_id: null
+  metric: auroc
+  value: 90.5
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CLIP-large
+  protocol_stated: Trained on FR (FF) of DF40, face-reenactment fakes of DF40 in the FF domain, with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), frame-level AUC, CLIP pretrained weights of OpenAI, printed as 0.698.
+  protocol_id: null
+  metric: auroc
+  value: 69.8
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CLIP-large
+  protocol_stated: Trained on EFS (FF) of DF40, entire face synthesis fakes of DF40 in the FF domain, with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), frame-level AUC, CLIP pretrained weights of OpenAI, printed as 0.616.
+  protocol_id: null
+  metric: auroc
+  value: 61.6
+  source: Table 18
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CLIP-large
+  protocol_stated: Trained on DF40 (FF) of DF40, the combination of FS (FF), FR (FF) and EFS (FF), with real videos of FaceForensics++ (c23). Tested on the previous dataset CDF-v2 (518 testing videos), frame-level AUC, CLIP pretrained weights of OpenAI, printed as 0.891.
+  protocol_id: null
+  metric: auroc
+  value: 89.1
+  source: Table 18
+  checked: false
+notes: 'Read arXiv v2. A dataset and benchmark of 40 generation methods. Not recorded: all tests on the DF40 fake data, including those built on the FF++ and Celeb-DF domains (Tables 3 to 6, 8, 11 to 17, Figure 3), GenImage (Tables 7 and 19), the single FaceForensics++ manipulations, FaceShifter and DeeperForensics-1.0 columns of Table 18, and the bar chart of Figure 8 (existing detectors on Celeb-DF-v2, DFD and DeeperForensics-1.0, no printed numbers).'

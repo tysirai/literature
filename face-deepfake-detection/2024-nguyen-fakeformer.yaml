@@ -1,0 +1,125 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FakeFormer: Efficient Vulnerability-Driven Transformers for Generalisable Deepfake Detection'
+  authors:
+  - Dat Nguyen
+  - Marcella Astrid
+  - Enjie Ghorbel
+  - Djamila Aouada
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2410.21964'
+method: FakeFormer
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/10Ring/FakeFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: FakeFormer-S
+  protocol_stated: Trained on FaceForensics++, real videos only. Blending-based pseudo-fakes, in-dataset test, AUC (%) at video level, compression not stated, ViT-S backbone pretrained on ImageNet, 112x112 input, patch 8, column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 97.67
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: FakeFormer-S
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fakes made by blending (SBI), cross-dataset test, AUC (%) at video level, compression not stated, ViT-S backbone pretrained on ImageNet, 112x112 input, patch 8, column CDF2.
+  protocol_id: null
+  metric: auroc
+  value: 94.45
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  method: FakeFormer-S
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fakes made by blending (SBI), cross-dataset test, AUC (%) at video level, compression not stated, ViT-S backbone pretrained on ImageNet, 112x112 input, patch 8, column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 96.3
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  method: FakeFormer-S
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fakes made by blending (SBI), cross-dataset test, AUC (%) at video level, compression not stated, ViT-S backbone pretrained on ImageNet, 112x112 input, patch 8, column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 78.91
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: FakeFormer-B
+  protocol_stated: Trained on FaceForensics++, real videos only. Blending-based pseudo-fakes, in-dataset test, AUC (%) at video level, compression not stated, ViT-B backbone, 224x224 input, patch 16, column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 97.76
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: FakeFormer-B
+  protocol_stated: Trained on FaceForensics++, real videos only. Blending-based pseudo-fakes, cross-dataset test, AUC (%) at video level, compression not stated, ViT-B backbone, 224x224 input, patch 16, column CDF2.
+  protocol_id: null
+  metric: auroc
+  value: 95.21
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: FakeSwin-S
+  protocol_stated: Trained on FaceForensics++, real videos only. Blending-based pseudo-fakes, in-dataset test, AUC (%) at video level, compression not stated, Swin-S backbone, column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.89
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: FakeSwin-S
+  protocol_stated: Trained on FaceForensics++, real videos only. Blending-based pseudo-fakes, cross-dataset test, AUC (%) at video level, compression not stated, Swin-S backbone, column CDF2.
+  protocol_id: null
+  metric: auroc
+  value: 94.48
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: FakeSwin-B
+  protocol_stated: Trained on FaceForensics++, real videos only. Blending-based pseudo-fakes, in-dataset test, AUC (%) at video level, compression not stated, Swin-B backbone, column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.94
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: FakeSwin-B
+  protocol_stated: Trained on FaceForensics++, real videos only. Blending-based pseudo-fakes, cross-dataset test, AUC (%) at video level, compression not stated, Swin-B backbone, column CDF2.
+  protocol_id: null
+  metric: auroc
+  value: 95.44
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: FakeFormer+BI
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fakes made by blending (BI), cross-dataset test, AUC (%) at video level, compression not stated, FakeFormer trained with Blending-Images (BI), column CDF2.
+  protocol_id: null
+  metric: auroc
+  value: 90.34
+  source: Table 4
+  checked: false
+- dataset: DFDC-Preview
+  method: FakeFormer+BI
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fakes made by blending (BI), cross-dataset test, AUC (%) at video level, compression not stated, FakeFormer trained with Blending-Images (BI), column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 78.71
+  source: Table 4
+  checked: false
+- dataset: DFDC
+  method: FakeFormer+BI
+  protocol_stated: Trained on FaceForensics++, real videos only. Pseudo-fakes made by blending (BI), cross-dataset test, AUC (%) at video level, compression not stated, FakeFormer trained with Blending-Images (BI), column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 76.84
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. FakeFormer without a suffix in Tables 3 to 5 is FakeFormer-S with SBI (the default of the paper). Not recorded: AP, Celeb-DF v1, WildDeepfake and DFD values, robustness to perturbations (Table 6), and the ablation and patch size tables (Tables 1 and 7 to 11), where FakeSwin also has DFDC 77.47 (Tables 7 and 8) and a 224x224, patch 8 setting has FF++ 99.93, CDF2 96.84, DFDCP 96.99 and DFDC 79.01 (Table 11). The paper prints a code link and says in the appendix that code and weights will be released.'

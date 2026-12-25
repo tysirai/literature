@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection'
+  authors:
+  - Dat NGUYEN
+  - Nesryne MEJRI
+  - Inder Pal SINGH
+  - Polina KULESHOVA
+  - Marcella ASTRID
+  - Anis KACEM
+  - Enjie GHORBEL
+  - Djamila AOUADA
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.01647
+  arxiv: '2401.13856'
+method: LAA-Net
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/10Ring/LAA-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: LAA-Net (w/ BI)
+  protocol_stated: Trained on FaceForensics++, real videos only. In-dataset evaluation, video-level AUC, compression of the FaceForensics++ videos not stated, backbone EfficientNet-B4 (EFNB4) with ImageNet pretraining, pseudo-fakes by Blended Images (BI), row Ours (w/ BI), column FF++ AUC (%).
+  protocol_id: null
+  metric: auroc
+  value: 99.95
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: LAA-Net (w/ BI)
+  protocol_stated: Trained on FaceForensics++, real videos only. Cross-dataset evaluation, video-level AUC, compression of the FaceForensics++ videos not stated, backbone EfficientNet-B4 (EFNB4) with ImageNet pretraining, pseudo-fakes by Blended Images (BI), row Ours (w/ BI), column CDF2 AUC (%).
+  protocol_id: null
+  metric: auroc
+  value: 86.28
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  method: LAA-Net (w/ BI)
+  protocol_stated: Trained on FaceForensics++, real videos only. Cross-dataset evaluation, video-level AUC, compression of the FaceForensics++ videos not stated, backbone EfficientNet-B4 (EFNB4) with ImageNet pretraining, pseudo-fakes by Blended Images (BI), row Ours (w/ BI), column DFDC AUC (%). The reference cited for DFDC is the DFDC preview dataset paper.
+  protocol_id: null
+  metric: auroc
+  value: 69.69
+  source: Table 1
+  checked: false
+  notes: Printed as DFDC; recorded as the preview version because reference [13] is the DFDC preview dataset.
+- dataset: FaceForensics++
+  method: LAA-Net (w/ SBI)
+  protocol_stated: Trained on FaceForensics++, real videos only. In-dataset evaluation, video-level AUC, compression of the FaceForensics++ videos not stated, backbone EfficientNet-B4 (EFNB4) with ImageNet pretraining, pseudo-fakes by Self-Blended Images (SBI), row Ours (w/ SBI), column FF++ AUC (%).
+  protocol_id: null
+  metric: auroc
+  value: 99.96
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: LAA-Net (w/ SBI)
+  protocol_stated: Trained on FaceForensics++, real videos only. Cross-dataset evaluation, video-level AUC, compression of the FaceForensics++ videos not stated, backbone EfficientNet-B4 (EFNB4) with ImageNet pretraining, pseudo-fakes by Self-Blended Images (SBI), row Ours (w/ SBI), column CDF2 AUC (%).
+  protocol_id: null
+  metric: auroc
+  value: 95.4
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  method: LAA-Net (w/ SBI)
+  protocol_stated: Trained on FaceForensics++, real videos only. Cross-dataset evaluation, video-level AUC, compression of the FaceForensics++ videos not stated, backbone EfficientNet-B4 (EFNB4) with ImageNet pretraining, pseudo-fakes by Self-Blended Images (SBI), row Ours (w/ SBI), column DFDC AUC (%). The reference cited for DFDC is the DFDC preview dataset paper.
+  protocol_id: null
+  metric: auroc
+  value: 86.94
+  source: Table 1
+  checked: false
+  notes: Printed as DFDC; recorded as the preview version because reference [13] is the DFDC preview dataset.
+- dataset: FaceForensics++
+  method: LAA-Net
+  protocol_stated: Trained on FaceForensics++, real videos only. Test on the c23 version of FF++ (Section 8.3, Robustness to Compression), overall AUC, level not stated in that section.
+  protocol_id: null
+  metric: auroc
+  value: 89.3
+  source: Section 8.3
+  checked: false
+  notes: The section does not say which variant (w/ BI or w/ SBI) gives this value.
+notes: 'Read arXiv v2. Also reported and not recorded: DFD and Wild Deepfake (Tables 1 and 7), AP, AR, mF1 and ACC, robustness to perturbations on FF++ (Table 2), ablations and sensitivity (Tables 3 to 5).'

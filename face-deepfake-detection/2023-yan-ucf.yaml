@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UCF: Uncovering Common Features for Generalizable Deepfake Detection'
+  authors:
+  - Zhiyuan Yan
+  - Yong Zhang
+  - Yanbo Fan
+  - Baoyuan Wu
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.02048
+  arxiv: '2304.13949'
+method: UCF
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ, c23), FF-ALL, all four forgeries. Cross-dataset test, column FF-ALL DFDC. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.805.
+  protocol_id: null
+  metric: auroc
+  value: 80.5
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ, c23), FF-ALL, all four forgeries. Cross-dataset test, column FF-ALL CelebDF. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.824. version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 82.4
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ, c23) without DF (FF-wo-DF). Cross-dataset test, column FF-wo-DF DFDC. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.767.
+  protocol_id: null
+  metric: auroc
+  value: 76.7
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ, c23) without DF (FF-wo-DF). Cross-dataset test, column FF-wo-DF CelebDF. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.749. version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 74.9
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ, c23) without F2F (FF-wo-F2F). Cross-dataset test, column FF-wo-F2F DFDC. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.765.
+  protocol_id: null
+  metric: auroc
+  value: 76.5
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ, c23) without F2F (FF-wo-F2F). Cross-dataset test, column FF-wo-F2F CelebDF. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.782. version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 78.2
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ, c23) without FS (FF-wo-FS). Cross-dataset test, column FF-wo-FS DFDC. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.711.
+  protocol_id: null
+  metric: auroc
+  value: 71.1
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ, c23) without FS (FF-wo-FS). Cross-dataset test, column FF-wo-FS CelebDF. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.800. version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 80.0
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ, c23) without NT (FF-wo-NT). Cross-dataset test, column FF-wo-NT DFDC. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.800.
+  protocol_id: null
+  metric: auroc
+  value: 80.0
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ, c23) without NT (FF-wo-NT). Cross-dataset test, column FF-wo-NT CelebDF. UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.808. version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 80.8
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. In-dataset test, column FF++; HQ (c23) is the default of the paper. Row Xception + D + M + C (the full model). UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.996.
+  protocol_id: null
+  metric: auroc
+  value: 99.6
+  source: Table 4
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. Test on FF++(LQ), c40; the compression of the training videos is not stated separately (HQ is the default of the paper). UCF with a modified Xception backbone pretrained on ImageNet, faces aligned with DLIB at 256 x 256, level not stated (the paper says it focuses on detecting image forgery). Printed as 0.833.
+  protocol_id: null
+  metric: auroc
+  value: 83.3
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Cross-dataset AUC on DFD is printed and not recorded. Table 2 repeats the FF-ALL values on CelebDF and DFDC. Table 7 also gives UCF with a ConvNeXt backbone as a backbone ablation (FF++(LQ) 0.845, CelebDF 0.869, DFDC 0.802); these are not recorded. The FF-wo values are cross-dataset tests of the model trained on three of the four FF++ forgeries. The paper does not state the version of CelebDF. The paper says other measures (ACC, AP, EER) are in its supplementary material.

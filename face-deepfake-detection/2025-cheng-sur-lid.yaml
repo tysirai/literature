@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Stacking Brick by Brick: Aligned Feature Isolation for Incremental Face Forgery Detection'
+  authors:
+  - Jikang Cheng
+  - Zhiyuan Yan
+  - Ying Zhang
+  - Li Hao
+  - Jiaxin Ai
+  - Qin Zou
+  - Chen Li
+  - Zhongyuan Wang
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.01300
+  arxiv: '2411.11396'
+method: SUR-LID
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/beautyremain/SUR-LID
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on SDv21, FF++, DFDCP, CDF. Incremental Protocol 1 (dataset incremental, in this order, replay size 500), row T4 (after the last task), tested on the column FF++; frame-level AUC; EfficientNet-B4; compression of FaceForensics++ not stated; printed as 0.8479.
+  protocol_id: null
+  metric: auroc
+  value: 84.79
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on SDv21, FF++, DFDCP, CDF. Incremental Protocol 1 (dataset incremental, in this order, replay size 500), row T4 (after the last task), tested on the column DFDCP; frame-level AUC; EfficientNet-B4; compression of FaceForensics++ not stated; printed as 0.9067.
+  protocol_id: null
+  metric: auroc
+  value: 90.67
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on SDv21, FF++, DFDCP, CDF. Incremental Protocol 1 (dataset incremental, in this order, replay size 500), row T4 (after the last task), tested on the column CDF; frame-level AUC; EfficientNet-B4; compression of FaceForensics++ not stated; printed as 0.9744.
+  protocol_id: null
+  metric: auroc
+  value: 97.44
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: 'Trained on FF++, MCNet, BlendFace, StyleGAN3. Incremental Protocol 2 (forgery type incremental: Hybrid (FF++), FR (MCNet), FS (BlendFace), EFS (StyleGAN3); replay size 500), row T4 (after the last task), tested on the column Hybrid (FaceForensics++); frame-level AUC; EfficientNet-B4; compression not stated; printed as 0.8790.'
+  protocol_id: null
+  metric: auroc
+  value: 87.9
+  source: Table 1
+  checked: false
+notes: Read arXiv v3. Incremental face forgery detection. Recorded values are those of the final model (row T4) of Table 1; the intermediate stages T1 to T3 are not recorded. SDv21, MCNet, BlendFace and StyleGAN3 columns are not recorded. Table 4 (Protocol 3) is captioned as accuracy, Table 5 is a forgetting rate, Table 6 reports DFD, UniFace, SDv1.5 and FakeAVCeleb, Table 7 other backbones (Xception, ResNet); none recorded.

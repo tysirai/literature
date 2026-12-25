@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Forgery-Aware Adaptive Learning With Vision Transformer for Generalized Face Forgery Detection
+  authors:
+  - Anwei Luo
+  - Rizhao Cai
+  - Chenqi Kong
+  - Yakun Ju
+  - Xiangui Kang
+  - Jiwu Huang
+  - Alex C. Kot
+  year: 2025
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2024.3522091
+  arxiv: '2309.11092'
+method: FA-ViT
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/LoveSiameseCat/FAViT
+weights: https://github.com/LoveSiameseCat/FAViT
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (C23). Intra-dataset, tested on FaceForensics++ C23. Video-level AUC (predictions averaged over the frames of a video). ViT-Base pretrained on ImageNet-21K.
+  protocol_id: null
+  metric: auroc
+  value: 99.6
+  source: Table II
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (C40). Intra-dataset, tested on FaceForensics++ C40. Video-level AUC (predictions averaged over the frames of a video). ViT-Base pretrained on ImageNet-21K.
+  protocol_id: null
+  metric: auroc
+  value: 96.64
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, column CDF. Video-level AUC (predictions averaged over the frames of a video). ViT-Base pretrained on ImageNet-21K.
+  protocol_id: null
+  metric: auroc
+  value: 93.83
+  source: Table III
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, column DFDC-P. Video-level AUC (predictions averaged over the frames of a video). ViT-Base pretrained on ImageNet-21K.
+  protocol_id: null
+  metric: auroc
+  value: 85.41
+  source: Table III
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, column DFDC. Video-level AUC (predictions averaged over the frames of a video). ViT-Base pretrained on ImageNet-21K.
+  protocol_id: null
+  metric: auroc
+  value: 78.32
+  source: Table III
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: WildDeepfake, DFD, DeeperForensics-1.0 and FFIW AUC (Table III), accuracy, cross-manipulation results (Table IV), perturbed DeeperForensics-1.0 (Table V), ablations (Tables VI to XIII, Figure 7). The text of Section IV-B gives 92.17% C40 accuracy where Table II gives 92.71%.'

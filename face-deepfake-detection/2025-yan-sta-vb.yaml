@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Generalizing Deepfake Video Detection with Plug-and-Play: Video-Level Blending and Spatiotemporal Adapter Tuning'
+  authors:
+  - Zhiyuan Yan
+  - Yandan Zhao
+  - Shen Chen
+  - Mingyi Guo
+  - Xinghe Fu
+  - Taiping Yao
+  - Shouhong Ding
+  - Yunsheng Wu
+  - Li Yuan
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.01177
+  arxiv: '2408.17065'
+method: StA + VB
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, video-level AUC (printed as 0.947), column CDF-v2, CLIP ViT-L/14 with spatiotemporal adapters and video-level blending, 8-frame clips.
+  protocol_id: null
+  metric: auroc
+  value: 94.7
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, video-level AUC (printed as 0.843), column DFDC, CLIP ViT-L/14 with spatiotemporal adapters and video-level blending, 8-frame clips.
+  protocol_id: null
+  metric: auroc
+  value: 84.3
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, video-level AUC (printed as 0.909), column DFDCP, CLIP ViT-L/14 with spatiotemporal adapters and video-level blending, 8-frame clips.
+  protocol_id: null
+  metric: auroc
+  value: 90.9
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The method is the video-level blending data (VB) with the spatiotemporal adapter (StA). Table 5 repeats the Celeb-DF v2 and DFDC values of Table 3. Also reported and not recorded: DeepFakeDetection, DeeperForensics, WildDeepfake and FFIW AUC (Table 3), DF40 forgeries (Table 4), accuracy and EER (Table 7), the other backbones with the method (Table 6) and the ablations (Tables 7 to 9, among them Fixed SBI + VB with 95.1 on Celeb-DF v2 and 84.6 on DFDC).'

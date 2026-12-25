@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Rethinking Vision-Language Model in Face Forensics: Multi-Modal Interpretable Forged Face Detector'
+  authors:
+  - Xiao Guo
+  - Xiufeng Song
+  - Yue Zhang
+  - Xiaohong Liu
+  - Xiaoming Liu
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.00019
+  arxiv: null
+method: M2F2-Det
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++ (c23). Intra-dataset, AUC, column FF++ (c23). M2F2-Det (EfficientNet-B4 deepfake encoder, CLIP ViT-L/14-336), level not stated (the detector takes a single frame as input).
+  protocol_id: null
+  metric: auroc
+  value: 99.34
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++ (c40). Intra-dataset, AUC, column FF++ (c40). M2F2-Det (EfficientNet-B4 deepfake encoder, CLIP ViT-L/14-336), level not stated (the detector takes a single frame as input).
+  protocol_id: null
+  metric: auroc
+  value: 96.58
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on Celeb-DF. Intra-dataset, AUC, column Celeb-DF. M2F2-Det (EfficientNet-B4 deepfake encoder, CLIP ViT-L/14-336), level not stated (the detector takes a single frame as input).
+  protocol_id: null
+  metric: auroc
+  value: 99.92
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FF++, real and pseudo-fake images (SBI), compression not stated. Inter-dataset, AUC, column DFDC, full or preview version not stated, row M2F2-Det (w/SBI). M2F2-Det (EfficientNet-B4 deepfake encoder, CLIP ViT-L/14-336), level not stated (the detector takes a single frame as input).
+  protocol_id: null
+  metric: auroc
+  value: 87.8
+  source: Table 3
+  checked: false
+  notes: Table 1 gives 1,131 real and 4,113 fake videos for DFDC and cites the DeepFakeDetection dataset as its reference.
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++, real and pseudo-fake images (SBI), compression not stated. Inter-dataset, AUC, column Celeb-DF, row M2F2-Det (w/SBI). M2F2-Det (EfficientNet-B4 deepfake encoder, CLIP ViT-L/14-336), level not stated (the detector takes a single frame as input).
+  protocol_id: null
+  metric: auroc
+  value: 95.1
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (c40). Tested on Celeb-DF, AUC, line 7 of the ablation table (full M2F2-Det). M2F2-Det (EfficientNet-B4 deepfake encoder, CLIP ViT-L/14-336), level not stated (the detector takes a single frame as input).
+  protocol_id: null
+  metric: auroc
+  value: 74.82
+  source: Table 4
+  checked: false
+notes: 'Read the open-access copy of the publisher. Also reported and not recorded: accuracy (Table 2), WildDeepfake, FFIW and DeepFakeDetection AUC (Tables 2 and 3), judgment accuracy, F1 and explanation measures on DD-VQA (Figure 5), the ablation and prompt learning rows (Tables 4 and 5). The paper says source code is available at a link but prints no address. Table 1 cites reference [17] (the Google and Jigsaw DeepFakeDetection dataset) for DFDC, while Section 4.1 cites [14] (the DeepFake Detection Challenge dataset).'

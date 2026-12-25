@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeepFake-Adapter: Dual-Level Adapter for DeepFake Detection'
+  authors:
+  - Rui Shao
+  - Tianxing Wu
+  - Liqiang Nie
+  - Ziwei Liu
+  year: 2025
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-024-02274-6
+  arxiv: '2306.00863'
+method: DeepFake-Adapter
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/rshaojimmy/DeepFake-Adapter/
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c40). Cross-dataset test, level not stated, ViT-Base pretrained on ImageNet-21K (frozen) with dual-level adapters, column Celeb-DF AUC.
+  protocol_id: null
+  metric: auroc
+  value: 71.74
+  source: Table 6
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c40). Cross-dataset test, level not stated, ViT-Base pretrained on ImageNet-21K (frozen) with dual-level adapters, column DFDC AUC.
+  protocol_id: null
+  metric: auroc
+  value: 72.66
+  source: Table 6
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23), Deepfakes (DF) only. Cross-dataset test with single manipulation method training, level not stated, ViT-Base pretrained on ImageNet-21K (frozen) with dual-level adapters, column DFDC under DF.
+  protocol_id: null
+  metric: auroc
+  value: 77.6
+  source: Table 7
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23), Deepfakes (DF) only. Cross-dataset test with single manipulation method training, level not stated, ViT-Base pretrained on ImageNet-21K (frozen) with dual-level adapters, column Celeb-DF under DF.
+  protocol_id: null
+  metric: auroc
+  value: 84.7
+  source: Table 7
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23), FaceSwap (FS) only. Cross-dataset test with single manipulation method training, level not stated, ViT-Base pretrained on ImageNet-21K (frozen) with dual-level adapters, column DFDC under FS.
+  protocol_id: null
+  metric: auroc
+  value: 75.9
+  source: Table 7
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23), FaceSwap (FS) only. Cross-dataset test with single manipulation method training, level not stated, ViT-Base pretrained on ImageNet-21K (frozen) with dual-level adapters, column Celeb-DF under FS.
+  protocol_id: null
+  metric: auroc
+  value: 73.6
+  source: Table 7
+  checked: false
+notes: Read arXiv v2. Also reports intra-dataset AUC per manipulation method on FF++ c23 and c40 (Table 3, two versions of the method), cross-manipulation AUC (Tables 4, 5, 14), AUC on DeeperForensics-1.0 (Table 7), EER, ablations and comparisons of adaptation methods and pretrained weights (Tables 8 to 10, 15), robustness to corruptions (Table 12) and detection of diffusion-generated images (Table 13); none of these is recorded. The training compression of Table 6 (c40) is given in the text, not in the table.

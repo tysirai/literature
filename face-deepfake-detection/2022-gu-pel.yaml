@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploiting Fine-Grained Face Forgery Clues via Progressive Enhancement Learning
+  authors:
+  - Qiqi Gu
+  - Shen Chen
+  - Taiping Yao
+  - Yang Chen
+  - Shouhong Ding
+  - Ran Yi
+  year: 2022
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v36i1.19954
+  arxiv: '2112.13977'
+method: PEL
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). In-dataset test on FF++ (HQ), printed as 0.9932. Backbone EfficientNet-B4 (ImageNet pretrained), 50 frames per video. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 99.32
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (LQ). In-dataset test on FF++ (LQ), printed as 0.9428. Backbone EfficientNet-B4 (ImageNet pretrained), 50 frames per video. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 94.28
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (LQ). Cross-dataset test, column Celeb-DF, printed as 0.6918. Backbone EfficientNet-B4 (ImageNet pretrained), 50 frames per video. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 69.18
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (LQ). Cross-dataset test, column DFDC, printed as 0.6331. Backbone EfficientNet-B4 (ImageNet pretrained), 50 frames per video. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 63.31
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on WildDeepfake. Cross-dataset test on FF++(LQ), printed as 0.6160. Backbone EfficientNet-B4 (ImageNet pretrained), 50 frames per video. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 61.6
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on WildDeepfake. Cross-dataset test, column Celeb-DF, printed as 0.8294. Backbone EfficientNet-B4 (ImageNet pretrained), 50 frames per video. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 82.94
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on WildDeepfake. Cross-dataset test, column DFDC, printed as 0.5894. Backbone EfficientNet-B4 (ImageNet pretrained), 50 frames per video. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 58.94
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. PEL is the progressive enhancement learning framework. Not recorded: WildDeepfake and DFD results, accuracy, EER, the perturbation results of Table 3 and the ablations on FF++ (LQ) (Tables 4 and 5).'

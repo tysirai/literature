@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Exposing the Deception: Uncovering More Forgery Clues for Deepfake Detection'
+  authors:
+  - Zhongjie Ba
+  - Qingyu Liu
+  - Zhenguang Liu
+  - Shuang Wu
+  - Feng Lin
+  - Li Lu
+  - Kui Ren
+  year: 2024
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v38i2.27829
+  arxiv: '2403.01786'
+method: Information bottleneck framework with Local and Global Information Loss
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/QingyuLiu/Exposing-the-Deception
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (C23). In-dataset, AUC at the frame level, ResNet-34 backbone, pretrained, four local information blocks. Column FF++(C23), printed as 0.983.
+  protocol_id: null
+  metric: auroc
+  value: 98.3
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on Celeb-DF-V2. In-dataset, AUC at the frame level, ResNet-34 backbone, pretrained, four local information blocks. Printed as 0.999.
+  protocol_id: null
+  metric: auroc
+  value: 99.9
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on DFDC. In-dataset, AUC at the frame level, ResNet-34 backbone, pretrained, four local information blocks. Printed as 0.939.
+  protocol_id: null
+  metric: auroc
+  value: 93.9
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the frame level, ResNet-34 backbone, pretrained, four local information blocks. Column CD2, printed as 0.864.
+  protocol_id: null
+  metric: auroc
+  value: 86.4
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the frame level, ResNet-34 backbone, pretrained, four local information blocks. Column DFDC-P, printed as 0.851.
+  protocol_id: null
+  metric: auroc
+  value: 85.1
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the frame level, ResNet-34 backbone, pretrained, four local information blocks. Column DFDC, printed as 0.721.
+  protocol_id: null
+  metric: auroc
+  value: 72.1
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the video level (average AUC over frames in a video, as the paper writes it), ResNet-34 backbone, pretrained. Column CD2, printed as 0.936.
+  protocol_id: null
+  metric: auroc
+  value: 93.6
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the video level (average AUC over frames in a video, as the paper writes it), ResNet-34 backbone, pretrained. Column DFDC-P, printed as 0.902.
+  protocol_id: null
+  metric: auroc
+  value: 90.2
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (C23). Cross-dataset, AUC at the video level (average AUC over frames in a video, as the paper writes it), ResNet-34 backbone, pretrained. Column DFDC, printed as 0.754.
+  protocol_id: null
+  metric: auroc
+  value: 75.4
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: Celeb-DF-V1 (frame-level AUC 0.818), DFDC log loss (0.3379), accuracy, ablation of the two losses and of the number of local information blocks. The running text gives 0.857 as the frame-level AUC on CD2, while Table 2 gives 0.864 (0.857 is the value of ICT in the same table).'

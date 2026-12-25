@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'StegaFFD: Privacy-preserving Face Forgery Detection via Fine-grained Steganographic Domain Lifting'
+  authors:
+  - Guoqing Ma
+  - Xun Lin
+  - Hui Ma
+  - Ajian Liu
+  - Yizhong Liu
+  - Wenzhong Tang
+  - Shan Yu
+  - Chenqi Kong
+  - Yi Yu
+  year: 2026
+  venue: Machine Intelligence Research
+  doi: 10.1007/s11633-025-1612-y
+  arxiv: '2603.02886'
+method: StegaFFD
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: 'Trained on FaceForensics++ (c23). Cross-domain test, level not stated; privacy-preserving setting: faces hidden in cover images with HiDDeN steganography and detected in the steganographic domain; faces cropped with DLIB and resized to 256 x 256. Column CDFv2 of the row HiDDeN, Freq., StegaFFD.'
+  protocol_id: null
+  metric: auroc
+  value: 72.43
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: 'Trained on FaceForensics++ (c23). Cross-domain test, level not stated; privacy-preserving setting: faces hidden in cover images with HiDDeN steganography and detected in the steganographic domain; faces cropped with DLIB and resized to 256 x 256. Column DFDC of the row HiDDeN, Freq., StegaFFD.'
+  protocol_id: null
+  metric: auroc
+  value: 66.4
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: 'Trained on FaceForensics++ (c23). Cross-domain test, level not stated; privacy-preserving setting: faces hidden in cover images with HiDDeN steganography and detected in the steganographic domain; faces cropped with DLIB and resized to 256 x 256. Column DFDCP of the row HiDDeN, Freq., StegaFFD.'
+  protocol_id: null
+  metric: auroc
+  value: 71.03
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The detector sees the steganographic image, not the face image. The section on evaluation metrics says that the average of the top-3 values such as AUC is computed and that top-1 results are also reported; the caption of Table 2 does not say which the table gives. Also reported and not recorded: CDFv1, DFD, FaceShifter and UADFV (Table 2), PSNR and SSIM, and ablations with AUC, ACC, AP and EER (Tables 4 to 7). No result on FaceForensics++ as a test set.'

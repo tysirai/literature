@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Self-Consistency for Deepfake Detection
+  authors:
+  - Tianchen Zhao
+  - Xiang Xu
+  - Mingze Xu
+  - Hui Ding
+  - Yuanjun Xiong
+  - Wei Xia
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01475
+  arxiv: '2012.09311'
+method: PCL + I2G
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FF++. In-dataset, train split with real and deepfake data, plus I2G augmentation; test set of 140 real and 560 fake videos (the paper describes the raw version). Video-level AUC; ResNet-34; column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.79
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on CD2. In-dataset, train split with real and deepfake data, plus I2G augmentation. Video-level AUC; ResNet-34.
+  protocol_id: null
+  metric: auroc
+  value: 99.98
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on DFDC-P. In-dataset, train split with real and deepfake data, plus I2G augmentation. Video-level AUC; ResNet-34.
+  protocol_id: null
+  metric: auroc
+  value: 94.38
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (raw), real videos only. Cross-dataset setting, fake samples made by I2G; ResNet-34 backbone pretrained on ImageNet. Raw test set, video-level AUC; column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.11
+  source: Table 4
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (raw), real videos only. Cross-dataset test, fake samples made by I2G; ResNet-34 backbone pretrained on ImageNet. Video-level AUC; column CD2.
+  protocol_id: null
+  metric: auroc
+  value: 90.03
+  source: Table 5
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (raw), real videos only. Cross-dataset test on the DFDC public test set (2000 real, 2000 fake videos), fake samples made by I2G; ResNet-34 backbone pretrained on ImageNet. Video-level AUC; column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 67.52
+  source: Table 5
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (raw), real videos only. Cross-dataset test, fake samples made by I2G; ResNet-34 backbone pretrained on ImageNet. Video-level AUC; column DFDC-P.
+  protocol_id: null
+  metric: auroc
+  value: 74.37
+  source: Table 5
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (raw), real videos only. Cross-dataset test, fake samples made by I2G; ResNet-34 backbone pretrained on ImageNet. Frame-level AUC; column CD2.
+  protocol_id: null
+  metric: auroc
+  value: 81.8
+  source: Table 10
+  checked: false
+notes: 'Read arXiv v2. Table 9 repeats the video-level cross-dataset values of Tables 4 and 5. Not recorded: Celeb-DF v1, DFD, DeeperForensics-1.0, the values per manipulation method, AP and EER (Tables 6 and 9), and the ablation and backbone studies (Tables 7, 8 and 11, including training on DF or DFDC-P in Table 8 and the pretraining experiment in the text of Section 4.5).'

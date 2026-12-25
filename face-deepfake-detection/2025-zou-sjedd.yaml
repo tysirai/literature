@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Semantics-Oriented Multitask Learning for DeepFake Detection: A Joint Embedding Approach'
+  authors:
+  - Mian Zou
+  - Baosheng Yu
+  - Yibing Zhan
+  - Siwei Lyu
+  - Kede Ma
+  year: 2025
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2025.3572508
+  arxiv: '2408.16305'
+method: SJEDD
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on the expanded FF++ training set (slight compression level). Test set of the original FF++ (slight compression level), column FF++. Level not stated; CLIP with ViT-B/32 image encoder and GPT-2 text encoder.
+  protocol_id: null
+  metric: auroc
+  value: 99.86
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on the expanded FF++ training set (slight compression level). Cross-dataset test, column CDF. Level not stated; CLIP with ViT-B/32 image encoder and GPT-2 text encoder.
+  protocol_id: null
+  metric: auroc
+  value: 92.22
+  source: Table II
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on the expanded FF++ training set (slight compression level). Cross-dataset test, column DFDC. Level not stated; CLIP with ViT-B/32 image encoder and GPT-2 text encoder.
+  protocol_id: null
+  metric: auroc
+  value: 84.14
+  source: Table II
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FFSC. Cross-dataset test on FF++ (slight compression level), column FF++. Level not stated; CLIP with ViT-B/32 image encoder and GPT-2 text encoder.
+  protocol_id: null
+  metric: auroc
+  value: 93.81
+  source: Table V
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FFSC. Cross-dataset test, column CDF. Level not stated; CLIP with ViT-B/32 image encoder and GPT-2 text encoder.
+  protocol_id: null
+  metric: auroc
+  value: 91.28
+  source: Table V
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FFSC. Cross-dataset test, column DFDC. Level not stated; CLIP with ViT-B/32 image encoder and GPT-2 text encoder.
+  protocol_id: null
+  metric: auroc
+  value: 81.32
+  source: Table V
+  checked: false
+notes: 'Read arXiv v2. The same SJEDD values are repeated in Tables IV, VI, VII, VIII, X and XI. The Backbone column of Table II lists the backbone of SJEDD as ViT-B, the implementation details say ViT-B/32. DeeperForensics-1.0 for the model trained on FFSC is 97.60 in Tables V and VI and 97.16 in Table XI. Not recorded: FaceShifter, DeeperForensics-1.0, FFSC, DiffusionFace and DiFF (Table IX), mean AUC, cross-manipulation results (Table III), cross-attribute results (Table IV), ablations.'

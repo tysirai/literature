@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Natural Consistency Representation for Face Forgery Video Detection
+  authors:
+  - Daichi Zhang
+  - Zihao Xiao
+  - Shikun Li
+  - Fanzhao Lin
+  - Jianmin Li
+  - Shiming Ge
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-73010-8_24
+  arxiv: '2407.10550'
+method: NACO
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (raw). Intra-dataset, tested on uncompressed (raw) videos without perturbation, column Clean. Self-supervised pretraining on real videos of VoxCeleb2, then a classification head is trained with the backbone frozen. Video-level AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.9
+  source: Table 4
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, column CDF. Self-supervised pretraining on real videos of VoxCeleb2, then a classification head is trained with the backbone frozen. Video-level AUC.
+  protocol_id: null
+  metric: auroc
+  value: 89.5
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, column DFDC. Full or preview version not stated (described as a subset of the Deepfake Detection Challenge Dataset; the reference cited is the preview dataset paper). Self-supervised pretraining on real videos of VoxCeleb2, then a classification head is trained with the backbone frozen. Video-level AUC.
+  protocol_id: null
+  metric: auroc
+  value: 76.7
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: FaceShifter and DeeperForensics AUC (Tables 1 and 3), cross-manipulation AUC on FaceForensics++ (Table 2), AUC under perturbations (Table 4), the variant without pretraining NACO-scratch, and ablations (Table 5, which gives 95.4 on FaceForensics++ c40 after fine-tuning on c23, and Figure 3).'

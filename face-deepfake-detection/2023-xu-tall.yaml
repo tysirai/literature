@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TALL: Thumbnail Layout for Deepfake Video Detection'
+  authors:
+  - Yuting Xu
+  - Jian Liang
+  - Gengyun Jia
+  - Ziming Yang
+  - Yanhao Zhang
+  - Ran He
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.02071
+  arxiv: '2307.07494'
+method: TALL-Swin
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/rainy-xu/TALL4Deepfake
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Video-level AUC, TALL-Swin (Swin-B backbone, ImageNet-21K pretrained), intra-dataset evaluation on FaceForensics++ (HQ); column FF++ (HQ) AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.87
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (LQ). Video-level AUC, TALL-Swin (Swin-B backbone, ImageNet-21K pretrained), intra-dataset evaluation on FaceForensics++ (LQ); column FF++ (LQ) AUC.
+  protocol_id: null
+  metric: auroc
+  value: 94.57
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Video-level AUC, TALL-Swin (Swin-B backbone, ImageNet-21K pretrained), generalization to unseen datasets; column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 90.79
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Video-level AUC, TALL-Swin (Swin-B backbone, ImageNet-21K pretrained), generalization to unseen datasets; column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 76.78
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. The paper also reports accuracy (Table 2), AUC on FaceShifter and DeeperForensics (Table 3), robustness to corruptions (Table 4, Fig. 4) and ablations on Celeb-DF and DFDC (Tables 5 to 11). Table 1 adds TALL to ResNet50, EfficientNet-B4 and ViT-B backbones; these rows are not recorded, only TALL-Swin is in the comparisons with other methods (Tables 2 and 3). The dataset description gives 5,693 deepfake videos for Celeb-DF.

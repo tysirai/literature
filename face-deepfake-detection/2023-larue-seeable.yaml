@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SeeABLE: Soft Discrepancies and Bounded Contrastive Learning for Exposing Deepfakes'
+  authors:
+  - Nicolas Larue
+  - Ngoc-Son Vu
+  - Vitomir Struc
+  - Peter Peer
+  - Vassilis Christophides
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.01921
+  arxiv: '2211.11296'
+method: SeeABLE
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/anonymous-author-sub/seeable
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++, real videos only (raw version). Cross-dataset test, video level (average of the frame anomaly scores of 30 uniformly sampled frames), EfficientNet-b4 encoder. Column CDFv2.
+  protocol_id: null
+  metric: auroc
+  value: 87.3
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++, real videos only (raw version). Cross-dataset test, video level (average of the frame anomaly scores of 30 uniformly sampled frames), EfficientNet-b4 encoder. Column DFDC (described as the DFDC public dataset with over 128,000 videos).
+  protocol_id: null
+  metric: auroc
+  value: 75.9
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++, real videos only (raw version). Cross-dataset test, video level (average of the frame anomaly scores of 30 uniformly sampled frames), EfficientNet-b4 encoder. Column DFDCp.
+  protocol_id: null
+  metric: auroc
+  value: 86.3
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. No FaceForensics++ value is recorded: FF++ HQ is only tested per manipulation method, with the average over the four computed by the paper (98.5 in Table 3, trained on real videos of the raw version); Tables 4 to 9 are ablations. The other AUC average printed in Table 2 is over different test sets and is not recorded. The code link is the one printed in the paper.'

@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Generalizable Deepfake Detection by Primary Region Regularization
+  authors:
+  - Harry Cheng
+  - Yangyang Guo
+  - Tianyi Wang
+  - Liqiang Nie
+  - Mohan Kankanhalli
+  year: 2026
+  venue: ACM Transactions on Multimedia Computing, Communications, and Applications
+  doi: 10.1145/3777474
+  arxiv: '2307.12534'
+method: PRLE
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: DFDC
+  method: Xception + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column DFDC AUC. Xception backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 69.38
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Xception + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column Celeb-DF AUC, official testing set of 518 videos. Xception backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 65.94
+  source: Table II
+  checked: false
+- dataset: DFDC
+  method: EfficientNet + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column DFDC AUC. EfficientNet backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 69.64
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  method: EfficientNet + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column Celeb-DF AUC, official testing set of 518 videos. EfficientNet backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 70.67
+  source: Table II
+  checked: false
+- dataset: DFDC
+  method: VGG + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column DFDC AUC. VGG backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 62.54
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  method: VGG + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column Celeb-DF AUC, official testing set of 518 videos. VGG backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 68.77
+  source: Table II
+  checked: false
+- dataset: DFDC
+  method: F3-Net + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column DFDC AUC. F3-Net backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 69.47
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  method: F3-Net + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column Celeb-DF AUC, official testing set of 518 videos. F3-Net backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 68.17
+  source: Table II
+  checked: false
+- dataset: DFDC
+  method: ResNet-50 + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column DFDC AUC. ResNet-50 backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 66.02
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  method: ResNet-50 + PRLE
+  protocol_stated: Trained on FF++. Cross-dataset evaluation, column Celeb-DF AUC, official testing set of 518 videos. ResNet-50 backbone, 256x256 face images, image level.
+  protocol_id: null
+  metric: auroc
+  value: 61.26
+  source: Table II
+  checked: false
+notes: Read arXiv v2. FF++ here includes FaceShifter besides the four usual manipulations; the compression is not stated. Also reports DF-1.0 (Table II), accuracy, cross-manipulation AUC between FF++ subsets (Table III) and ablations (Tables IV to VII); these are not recorded.

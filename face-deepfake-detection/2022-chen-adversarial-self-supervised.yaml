@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Self-supervised Learning of Adversarial Example: Towards Good Generalizations for Deepfake Detection'
+  authors:
+  - Liang Chen
+  - Yong Zhang
+  - Yibing Song
+  - Lingqiao Liu
+  - Jue Wang
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01815
+  arxiv: '2203.12208'
+method: adversarial self-supervised framework
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/liangchen527/SLADD
+weights: null
+tysirai_model: null
+results:
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ), DF data only. Cross-dataset test, column DF DFDC, full or preview version not stated (described as over 1,000 real and over 4,000 fake videos), Xception backbone pretrained on ImageNet, level not stated. printed as 0.772.
+  protocol_id: null
+  metric: auroc
+  value: 77.2
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ), F2F data only. Cross-dataset test, column F2F DFDC, full or preview version not stated (described as over 1,000 real and over 4,000 fake videos), Xception backbone pretrained on ImageNet, level not stated. printed as 0.787.
+  protocol_id: null
+  metric: auroc
+  value: 78.7
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ), FS data only. Cross-dataset test, column FS DFDC, full or preview version not stated (described as over 1,000 real and over 4,000 fake videos), Xception backbone pretrained on ImageNet, level not stated. printed as 0.742.
+  protocol_id: null
+  metric: auroc
+  value: 74.2
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ), NT data only. Cross-dataset test, column NT DFDC, full or preview version not stated (described as over 1,000 real and over 4,000 fake videos), Xception backbone pretrained on ImageNet, level not stated. printed as 0.741.
+  protocol_id: null
+  metric: auroc
+  value: 74.1
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Tested on FF++ (HQ, the default of the paper), column FF++, Xception backbone pretrained on ImageNet, level not stated. printed as 0.984.
+  protocol_id: null
+  metric: auroc
+  value: 98.4
+  source: Table 4
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. The Celeb-DF values (Tables 1 and 4) are not recorded: the paper describes the test set as 408 real and 795 synthesized videos, the counts of the first version. The DFDC description (over 1,000 real and over 4,000 fake videos) is close to the size of the preview version, but the paper names DFDC and cites the challenge. Also reports DeeperForensics-1.0, not recorded, and accuracy (Table 3), not recorded. The cross-manipulation and cross-compression values (Tables 2 and 3) and the ablations (Tables 5 to 7) are not recorded.'

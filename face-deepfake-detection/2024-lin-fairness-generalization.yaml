@@ -1,0 +1,122 @@
+schema: literature/1
+paper:
+  type: method
+  title: Preserving Fairness Generalization in Deepfake Detection
+  authors:
+  - Li Lin
+  - Xinan He
+  - Yan Ju
+  - Xin Wang
+  - Feng Ding
+  - Shu Hu
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.01591
+  arxiv: '2402.17229'
+method: Fairness generalization framework
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/Purdue-M2/Fairness-Generalization
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: Ours (Xception)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, Xception backbone, row Ours. Test set of FF++ with five manipulation methods (including FaceShifter), compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 98.28
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: Ours (Xception)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, Xception backbone, row Ours. Cross-domain test.
+  protocol_id: null
+  metric: auroc
+  value: 61.47
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Ours (Xception)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, Xception backbone, row Ours. Cross-domain test, printed as Celeb-DF, version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 74.42
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: Ours (ResNet-50)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, ResNet-50 backbone, row Ours. Test set of FF++ with five manipulation methods (including FaceShifter), compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 97.72
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: Ours (ResNet-50)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, ResNet-50 backbone, row Ours. Cross-domain test.
+  protocol_id: null
+  metric: auroc
+  value: 59.76
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Ours (ResNet-50)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, ResNet-50 backbone, row Ours. Cross-domain test, printed as Celeb-DF, version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 78.55
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: Ours (EfficientNet-B3)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, EfficientNet-B3 backbone, row Ours. Test set of FF++ with five manipulation methods (including FaceShifter), compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 95.39
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  method: Ours (EfficientNet-B3)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, EfficientNet-B3 backbone, row Ours. Cross-domain test.
+  protocol_id: null
+  metric: auroc
+  value: 60.67
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Ours (EfficientNet-B3)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, EfficientNet-B3 backbone, row Ours. Cross-domain test, printed as Celeb-DF, version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 75.32
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: Ours (Xception)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, mean over 5 experimental repeats, row Ours; backbone not named in the table (the paper states Xception unless otherwise specified). Compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 98.17
+  source: Table F.1
+  checked: false
+  notes: Mean of 5 repeated runs; differs from the Xception value of Table 2.
+- dataset: DFDC
+  method: Ours (Xception)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, mean over 5 experimental repeats, row Ours; backbone not named in the table (the paper states Xception unless otherwise specified).
+  protocol_id: null
+  metric: auroc
+  value: 61.84
+  source: Table F.1
+  checked: false
+  notes: Mean of 5 repeated runs; differs from the Xception value of Table 2.
+- dataset: Celeb-DF-v2
+  method: Ours (Xception)
+  protocol_stated: Trained on FaceForensics++. AUC, level not stated, mean over 5 experimental repeats, row Ours; backbone not named in the table (the paper states Xception unless otherwise specified). Celeb-DF version not stated.
+  protocol_id: null
+  metric: auroc
+  value: 75.23
+  source: Table F.1
+  checked: false
+  notes: Mean of 5 repeated runs; differs from the Xception value of Table 2.
+notes: 'Read arXiv v1. Also reported and not recorded: AUC on DFD, AUC on the single manipulation methods of FF++ (Table 1), fairness metrics (FPR, MEO, DP, OAE), ablation variants (Table 3). The dataset table (Appendix E) counts 25,401 test samples for FF++, 22,857 for DFDC and 28,458 for Celeb-DF; the data processing and demographic annotation follow Ju et al.'

@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CAST: Cross-Attentive Spatio-Temporal feature fusion for deepfake detection'
+  authors:
+  - Aryan Thakre
+  - Omkar Nagwekar
+  - Vedang Talekar
+  - Aparna Santra Biswas
+  year: 2026
+  venue: Knowledge-Based Systems
+  doi: 10.1016/j.knosys.2026.115560
+  arxiv: '2506.21711'
+method: CAST
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: CAST-B5
+  protocol_stated: Trained on FF++ (HQ). Intra-dataset evaluation on FF++ (HQ, c23). EfficientNet-B5 backbone (ImageNet pretrained) with Transformer, 16 frames per video, video level (frame outputs averaged).
+  protocol_id: null
+  metric: auroc
+  value: 99.49
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CAST-B5
+  protocol_stated: Trained on FF++ (HQ). Cross-dataset evaluation, test set Celeb-DF (v2), column Celeb-DF. EfficientNet-B5 backbone (ImageNet pretrained) with Transformer, 16 frames per video, video level (frame outputs averaged).
+  protocol_id: null
+  metric: auroc
+  value: 74.92
+  source: Table 4
+  checked: false
+- dataset: DFDC
+  method: CAST-B5
+  protocol_stated: Trained on FF++ (HQ). Cross-dataset evaluation, column DFDC. EfficientNet-B5 backbone (ImageNet pretrained) with Transformer, 16 frames per video, video level (frame outputs averaged).
+  protocol_id: null
+  metric: auroc
+  value: 78.39
+  source: Table 4
+  checked: false
+- dataset: FaceForensics++
+  method: CAST-B0
+  protocol_stated: Trained on FF++ (HQ). Intra-dataset evaluation on FF++ (HQ, c23). EfficientNet-B0 backbone (ImageNet pretrained) with Transformer, 16 frames per video, video level (frame outputs averaged).
+  protocol_id: null
+  metric: auroc
+  value: 98.98
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: CAST-B0
+  protocol_stated: Trained on FF++ (HQ). Cross-dataset evaluation, test set Celeb-DF (v2), column Celeb-DF. EfficientNet-B0 backbone (ImageNet pretrained) with Transformer, 16 frames per video, video level (frame outputs averaged).
+  protocol_id: null
+  metric: auroc
+  value: 76.98
+  source: Table 4
+  checked: false
+- dataset: DFDC
+  method: CAST-B0
+  protocol_stated: Trained on FF++ (HQ). Cross-dataset evaluation, column DFDC. EfficientNet-B0 backbone (ImageNet pretrained) with Transformer, 16 frames per video, video level (frame outputs averaged).
+  protocol_id: null
+  metric: auroc
+  value: 81.25
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. Also reports AUC on DeepfakeDetection (DFD, Tables 4, 6 and 7), single-manipulation training on FF++ (Table 2) and multi-source cross-manipulation AUC (Table 5), and accuracy (Table 3); these are not recorded. Table 7 repeats the recorded values and Table 6 the CAST-B0 values. Section 4.1 describes separate models per manipulation type; Table 3 does not say how the intra-dataset model was trained beyond the FF++ (HQ) setting.

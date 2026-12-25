@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Convolutional Neural Network Based on Diverse Gabor Filters for Deepfake Recognition
+  authors:
+  - Ahmed H. Khalifa
+  - Nawal A. Zaher
+  - Abdallah S. Abdallah
+  - Mohamed Waleed Fakhr
+  year: 2022
+  venue: IEEE Access
+  doi: 10.1109/access.2022.3152029
+  arxiv: null
+method: DSLRFN
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: 'Trained on Celeb-DF (v2). Frame level. Images (frames) from equally separated frames of each video, image-level evaluation, faces detected with MTCNN at 224x224. DSLRFN (AGFs), no ImageNet pretraining. Test split as the paper gives it: 520 videos (179 real, 341 fake). Column AUC.'
+  protocol_id: null
+  metric: auroc
+  value: 94.16
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on DeepFake Detection Challenge Preview. Frame level. Images (frames) from equally separated frames of each video, image-level evaluation, faces detected with MTCNN at 224x224. DSLRFN (AGFs), no ImageNet pretraining. Test split of 775 videos (276 real, 499 fake). Column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 84.48
+  source: Table 4
+  checked: false
+notes: 'Read the open-access copy of the publisher. The paper does not say in one sentence that Tables 3 and 4 train and test on the same dataset; this follows from Section IV (the compared models are trained on the same data, and the three datasets are used for training). The abstract and Table 4 name the DFDC Preview set, which the text shortens to DFDC. The CD2 counts in the text (890 genuine videos, test split of 520 videos) differ from the official Celeb-DF (v2) counts (590 real videos, 518 test videos). FaceForensics++ is not recorded: Table 2 gives only per-manipulation values, and the FF++ value 95.59 of the ablation Table 5 matches the mean of the four AUC values of DSLRFN (AGFs) in Table 2. The DSLRFN variant with weighted filters (AWFs) is an ablation and is not recorded. Also not recorded: WildDeepfake (Table 6), accuracy and EER.'

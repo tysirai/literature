@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: AltFreezing for More General Video Face Forgery Detection
+  authors:
+  - Zhendong Wang
+  - Jianmin Bao
+  - Wengang Zhou
+  - Weilun Wang
+  - Houqiang Li
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.00402
+  arxiv: '2307.08317'
+method: AltFreezing
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/ZhendongWang6/AltFreezing
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Video-level AUC, 518 testing videos, generalization to unseen datasets; 3D ResNet50 trained with AltFreezing and video-level fake clip generation; column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 89.5
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The paper also reports video-level AUC on DeepFake Detection (DFD), FaceShifter and DeeperForensics (Tables 1 and 2), leave-one-out cross-manipulation on FaceForensics++ with its average (Table 3), robustness to perturbations (Fig. 3) and synthetic temporal and spatial test sets (Table 5). AUC on the FaceForensics++ test set is printed only in the ablation and backbone tables (Tables 4 and 6 to 10; for example 99.7 for the 3D R50 with video-level augmentation in Tables 7 and 8, and 99.6 for 3D R101 in Table 8) and is not recorded. The text of Section 4.3 calls the 98.6 average of the cross-manipulation table the performance on the whole FF++ test set.

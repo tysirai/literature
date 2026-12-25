@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MoE-FFD: Mixture of Experts for Generalized and Parameter-Efficient Face Forgery Detection'
+  authors:
+  - Chenqi Kong
+  - Anwei Luo
+  - Peijun Bao
+  - Yi Yu
+  - Haoliang Li
+  - Zengwei Zheng
+  - Shiqi Wang
+  - Alex C. Kot
+  year: 2026
+  venue: IEEE Transactions on Dependable and Secure Computing
+  doi: 10.1109/tdsc.2025.3604443
+  arxiv: '2404.08452'
+method: MoE-FFD
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/LoveSiameseCat/MoE-FFD
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (C23). Cross-dataset evaluation, frame level, column CDF AUC, ViT-Base backbone pretrained on ImageNet-21K with MoE LoRA and Adapter layers.
+  protocol_id: null
+  metric: auroc
+  value: 86.69
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FF++ (C23). Cross-dataset evaluation, frame level, column DFDC-P AUC, ViT-Base backbone pretrained on ImageNet-21K with MoE LoRA and Adapter layers.
+  protocol_id: null
+  metric: auroc
+  value: 80.83
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (C23). Cross-dataset evaluation, video level, column CDF AUC, ViT-Base backbone pretrained on ImageNet-21K with MoE LoRA and Adapter layers. Frame scores averaged within each video.
+  protocol_id: null
+  metric: auroc
+  value: 91.28
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FF++ (C23). Cross-dataset evaluation, video level, column DFDC-P AUC, ViT-Base backbone pretrained on ImageNet-21K with MoE LoRA and Adapter layers. Frame scores averaged within each video.
+  protocol_id: null
+  metric: auroc
+  value: 84.97
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. Not recorded: EER; WildDeepfake, DFD, DeeperForensics-1.0 and the average over datasets (Table 1); DF40 (Tables 2 and 5); cross-manipulation results (Tables 3 and 4); robustness curves under perturbations; ablations (Tables 6 and 8 to 12) and MoE-FFD on ViT-Tiny, ViT-Small and ViT-Large backbones (Table 7).'

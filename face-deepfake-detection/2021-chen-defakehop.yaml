@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DefakeHop: A Light-Weight High-Performance Deepfake Detector'
+  authors:
+  - Hong-Shuo Chen
+  - Mozhdeh Rouhsedaghat
+  - Hamza Ghani
+  - Shuowen Hu
+  - Suya You
+  - C.-C. Jay Kuo
+  year: 2021
+  venue: IEEE International Conference on Multimedia and Expo (ICME)
+  doi: 10.1109/icme51207.2021.9428361
+  arxiv: '2103.06929'
+method: DefakeHop
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: 'Trained on Celeb-DF v2. Test set of Celeb-DF v2, frame-level AUC on key frames, row DefakeHop (Frame), column Celeb-DF v2. DefakeHop: PixelHop++ features of left eye, right eye and mouth patches with XGBoost classifiers, no pretraining stated.'
+  protocol_id: null
+  metric: auroc
+  value: 87.65
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: 'Trained on Celeb-DF v2. Test set of Celeb-DF v2, video-level AUC, row DefakeHop (Video), column Celeb-DF v2. DefakeHop: PixelHop++ features of left eye, right eye and mouth patches with XGBoost classifiers, no pretraining stated.'
+  protocol_id: null
+  metric: auroc
+  value: 90.56
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Not recorded: AUC on UADFV, Celeb-DF v1 and FF++ with Deepfakes only or FaceSwap only (Tables 1 to 3), per-region values (Table 1) and the training-size curve (Figure 5). The values of other methods in Table 2 are cited from other papers.'

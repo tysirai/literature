@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-attentional Deepfake Detection
+  authors:
+  - Hanqing Zhao
+  - Tianyi Wei
+  - Wenbo Zhou
+  - Weiming Zhang
+  - Dongdong Chen
+  - Nenghai Yu
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00222
+  arxiv: '2103.02406'
+method: Multi-attentional
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/yoctta/multiple-attention
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: Ours(Xception)
+  protocol_stated: Trained on FaceForensics++ (HQ). Tested on FaceForensics++ HQ (c23). AUC, level not stated; Xception backbone; column HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 98.97
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: Ours(Xception)
+  protocol_stated: Trained on FaceForensics++ (LQ). Tested on FaceForensics++ LQ (c40), parameters initialized by those pretrained on HQ. AUC, level not stated; Xception backbone; column LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 87.26
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: Ours(Efficient-B4)
+  protocol_stated: Trained on FaceForensics++ (HQ). Tested on FaceForensics++ HQ (c23). AUC, level not stated; EfficientNet-B4 backbone; column HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.29
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: Ours(Efficient-B4)
+  protocol_stated: Trained on FaceForensics++ (LQ). Tested on FaceForensics++ LQ (c40), parameters initialized by those pretrained on HQ. AUC, level not stated; EfficientNet-B4 backbone; column LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 90.4
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  method: Ours(Efficient-B4)
+  protocol_stated: Trained on FaceForensics++. Column FF++ of the cross-dataset table, compression not stated in the table (the text says the framework is trained on FF++(HQ)). AUC, level not stated; EfficientNet-B4 backbone.
+  protocol_id: null
+  metric: auroc
+  value: 99.8
+  source: Table 4
+  checked: false
+  notes: Table 2 gives 99.29 for this backbone on FF++ HQ and 90.40 on LQ.
+- dataset: Celeb-DF-v2
+  method: Ours(Efficient-B4)
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test on Celeb-DF, frame-level AUC, 30 frames sampled per video; EfficientNet-B4 backbone.
+  protocol_id: null
+  metric: auroc
+  value: 67.44
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v3. Not recorded: accuracy on FaceForensics++, the log loss on the DFDC testing set (Table 3, no AUC on DFDC) and ablation rows (Tables 1, 5 and 6). The version of Celeb-DF is not written out; the cited reference is the CVPR 2020 Celeb-DF paper. The abstract says the models will be released at the repository given in `code`.'

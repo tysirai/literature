@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Forensics Adapter: Adapting CLIP for Generalizable Face Forgery Detection'
+  authors:
+  - Xinjie Cui
+  - Yuezun Li
+  - Ao Luo
+  - Jiaran Zhou
+  - Junyu Dong
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.01789
+  arxiv: null
+method: Forensics Adapter
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/OUC-VAS/ForensicsAdapter
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, frame-level AUC (printed as 0.900), column CDF-v2, Forensics Adapter with CLIP ViT-L/14 (pretrained) and a tiny ViT adapter, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 90.0
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, frame-level AUC (printed as 0.843), column DFDC, Forensics Adapter with CLIP ViT-L/14 (pretrained) and a tiny ViT adapter, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 84.3
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, frame-level AUC (printed as 0.890), column DFDCP, Forensics Adapter with CLIP ViT-L/14 (pretrained) and a tiny ViT adapter, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 89.0
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, video-level AUC (printed as 0.957), column CDF-v2, Forensics Adapter with CLIP ViT-L/14 (pretrained) and a tiny ViT adapter, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 95.7
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, video-level AUC (printed as 0.872), column DFDC, Forensics Adapter with CLIP ViT-L/14 (pretrained) and a tiny ViT adapter, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 87.2
+  source: Table 2
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FF++ (c23). Cross-dataset, video-level AUC (printed as 0.929), column DFDCP, Forensics Adapter with CLIP ViT-L/14 (pretrained) and a tiny ViT adapter, 32 frames per video.
+  protocol_id: null
+  metric: auroc
+  value: 92.9
+  source: Table 2
+  checked: false
+notes: 'Read the open-access copy of the publisher. Also reported and not recorded: Celeb-DF v1 and DeepFakeDetection AUC (Tables 1, 3 and others), AP and EER (Tables 4, 5 and 10), detection of GAN and diffusion generated faces (Table 10), robustness curves under perturbations (Figure 3) and ablations (Tables 4 to 9). Table 3 repeats the video-level Celeb-DF v2 and DFDC values of Table 2.'

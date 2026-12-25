@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MLLM-Enhanced Face Forgery Detection: A Vision-Language Fusion Solution'
+  authors:
+  - Siran Peng
+  - Zipei Wang
+  - Li Gao
+  - Xiangyu Zhu
+  - Tianshuo Zhang
+  - Ajian Liu
+  - Haoyuan Zhang
+  - Zhen Lei
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2505.02013'
+method: VLF-FFD
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (FF++). Video-level AUC (frame predictions averaged), intra-dataset evaluation (real and fake samples in stages 1 and 3; stage 2 uses EFF++), ConvNeXt-B external detector with LLaVA-v1.6-Mistral-7B, column FF++; compression not stated.
+  protocol_id: null
+  metric: auroc
+  value: 99.91
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (FF++). Video-level AUC (frame predictions averaged), cross-dataset evaluation with the SBI framework (real FF++ samples only in stages 1 and 3; stage 2 uses EFF++, the annotated extension of FF++), ConvNeXt-B external detector pre-trained on ImageNet-1K with LLaVA-v1.6-Mistral-7B, column CDF2.
+  protocol_id: null
+  metric: auroc
+  value: 97.29
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (FF++). Video-level AUC (frame predictions averaged), cross-dataset evaluation with the SBI framework (real FF++ samples only in stages 1 and 3; stage 2 uses EFF++, the annotated extension of FF++), ConvNeXt-B external detector pre-trained on ImageNet-1K with LLaVA-v1.6-Mistral-7B, column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 85.41
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (FF++). Video-level AUC (frame predictions averaged), cross-dataset evaluation with the SBI framework (real FF++ samples only in stages 1 and 3; stage 2 uses EFF++, the annotated extension of FF++), ConvNeXt-B external detector pre-trained on ImageNet-1K with LLaVA-v1.6-Mistral-7B, column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 92.04
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: FFIW (Table 1), the single manipulation methods DF, F2F, FS and NT (Table 2) and ablation studies (Tables 3 to 9). The compression of the FF++ videos is not stated. The limitation section says the work focuses on frame-level detection, while Section 4.1 says results are reported at the video level.'

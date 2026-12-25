@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: Constructing New Backbone Networks via Space-Frequency Interactive Convolution for Deepfake Detection
+  authors:
+  - Zhiqing Guo
+  - Zhenhong Jia
+  - Liejun Wang
+  - Dewang Wang
+  - Gaobo Yang
+  - Nikola Kasabov
+  year: 2024
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2023.3324739
+  arxiv: null
+method: SFIConv
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/EricGzq/SFIConv
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: SFIC-ResNet26 (α=0.25, β=1.00)
+  protocol_stated: Trained on FaceForensics++ HQ. level not stated (evaluated on extracted face images); trained from scratch; test FF++ HQ; column HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 96.38
+  source: Table V
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-ResNet26 (α=0.25, β=1.00)
+  protocol_stated: Trained on FaceForensics++ LQ. level not stated (evaluated on extracted face images); trained from scratch; test FF++ LQ; column LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 96.47
+  source: Table V
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-ResNet26 (α=0.25, β=1.00)
+  protocol_stated: Trained on DFDC. level not stated (evaluated on extracted face images); cross-dataset evaluation; test FF++ HQ; column Training on DFDC, FF++ HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 58.26
+  source: Table VI
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-ResNet26 (α=0.25, β=1.00)
+  protocol_stated: Trained on DFDC. level not stated (evaluated on extracted face images); cross-dataset evaluation; test FF++ LQ; column Training on DFDC, FF++ LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 58.68
+  source: Table VI
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-ResNet26 (α=0.25, β=1.00)
+  protocol_stated: Trained on FaceForensics++ HQ. level not stated (evaluated on extracted face images); cross-dataset evaluation; test FF++ LQ; column Training on FF++ HQ, FF++ LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 87.74
+  source: Table VI
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-ResNet26 (α=0.25, β=1.00)
+  protocol_stated: Trained on FaceForensics++ LQ. level not stated (evaluated on extracted face images); cross-dataset evaluation; test FF++ HQ; column Training on FF++ LQ, FF++ HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 89.83
+  source: Table VI
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-VGGNet13 (α=0.50, β=1.00)
+  protocol_stated: Trained on FaceForensics++ HQ. level not stated (evaluated on extracted face images); trained from scratch; test FF++ HQ; column HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 98.46
+  source: Table V
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-VGGNet13 (α=0.50, β=1.00)
+  protocol_stated: Trained on FaceForensics++ LQ. level not stated (evaluated on extracted face images); trained from scratch; test FF++ LQ; column LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 95.9
+  source: Table V
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-VGGNet13 (α=0.50, β=1.00)
+  protocol_stated: Trained on DFDC. level not stated (evaluated on extracted face images); cross-dataset evaluation; test FF++ HQ; column Training on DFDC, FF++ HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 58.58
+  source: Table VI
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-VGGNet13 (α=0.50, β=1.00)
+  protocol_stated: Trained on DFDC. level not stated (evaluated on extracted face images); cross-dataset evaluation; test FF++ LQ; column Training on DFDC, FF++ LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 57.01
+  source: Table VI
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-VGGNet13 (α=0.50, β=1.00)
+  protocol_stated: Trained on FaceForensics++ HQ. level not stated (evaluated on extracted face images); cross-dataset evaluation; test FF++ LQ; column Training on FF++ HQ, FF++ LQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 76.99
+  source: Table VI
+  checked: false
+- dataset: FaceForensics++
+  method: SFIC-VGGNet13 (α=0.50, β=1.00)
+  protocol_stated: Trained on FaceForensics++ LQ. level not stated (evaluated on extracted face images); cross-dataset evaluation; test FF++ HQ; column Training on FF++ LQ, FF++ HQ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 83.49
+  source: Table VI
+  checked: false
+notes: 'Read the author''s accepted version of the article (IEEE early access). Recorded are SFIC-ResNet26 (α=0.25, β=1.00) and SFIC-VGGNet13 (α=0.50, β=1.00) from Tables V and VI, and the two models of the comparison in Table IX. Tables V and VI also give SFIC-ResNet26 (α=0.50, β=1.00) and SFIC-VGGNet13 (α=0.25, β=0.75 and α=0.75, β=0.75). The paper writes DFDC and more than 100k videos, but cites the paper of the DFDC preview dataset. Also reported and not recorded: the HFF image dataset, balanced accuracy, cross-manipulation results (Table IV) and ablations (Tables II, III, VII, VIII). The Celeb-DF and DFDC values (Tables V, VI and IX) are not recorded: the test set is a split or a sample made by the authors, not the test set of the dataset.'

@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unlocking the Capabilities of Large Vision-Language Models for Generalizable and Explainable Deepfake Detection
+  authors:
+  - Peipeng Yu
+  - Jianwei Fei
+  - Hui Gao
+  - Xuan Feng
+  - Zhihua Xia
+  - Chip Hong Chang
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.14853'
+method: LVLM-based framework with Knowledge-guided Forgery Detector
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: KFD
+  protocol_stated: Trained on FaceForensics++, real videos only. Fake samples are simulated from the real images (blending). Video-level AUC, compression of FaceForensics++ not stated, ImageBind-Huge encoders. Output of the Knowledge-guided Forgery Detector (KFD), intra-dataset, row Ours, column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 99.53
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: KFD
+  protocol_stated: Trained on FaceForensics++, real videos only. Fake samples are simulated from the real images (blending). Video-level AUC, compression of FaceForensics++ not stated, ImageBind-Huge encoders. Output of the Knowledge-guided Forgery Detector (KFD), cross-dataset, row Ours, column CDF2.
+  protocol_id: null
+  metric: auroc
+  value: 94.71
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  method: KFD
+  protocol_stated: Trained on FaceForensics++, real videos only. Fake samples are simulated from the real images (blending). Video-level AUC, compression of FaceForensics++ not stated, ImageBind-Huge encoders. Output of the Knowledge-guided Forgery Detector (KFD), cross-dataset, row Ours, column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 79.12
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  method: KFD
+  protocol_stated: Trained on FaceForensics++, real videos only. Fake samples are simulated from the real images (blending). Video-level AUC, compression of FaceForensics++ not stated, ImageBind-Huge encoders. Output of the Knowledge-guided Forgery Detector (KFD), cross-dataset, row Ours, column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 91.81
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: LVLM
+  protocol_stated: Trained on FaceForensics++, real videos only. Fake samples are simulated from the real images (blending). Video-level AUC, compression of FaceForensics++ not stated, ImageBind-Huge encoders. AUC from the yes or no text output of the Vicuna-7B LLM over 32 frames per video, row Ours-LVLM, column FF++.
+  protocol_id: null
+  metric: auroc
+  value: 97.11
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: LVLM
+  protocol_stated: Trained on FaceForensics++, real videos only. Fake samples are simulated from the real images (blending). Video-level AUC, compression of FaceForensics++ not stated, ImageBind-Huge encoders. AUC from the yes or no text output of the Vicuna-7B LLM over 32 frames per video, row Ours-LVLM, column CDF2.
+  protocol_id: null
+  metric: auroc
+  value: 89.9
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  method: LVLM
+  protocol_stated: Trained on FaceForensics++, real videos only. Fake samples are simulated from the real images (blending). Video-level AUC, compression of FaceForensics++ not stated, ImageBind-Huge encoders. AUC from the yes or no text output of the Vicuna-7B LLM over 32 frames per video, row Ours-LVLM, column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 86.7
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The paper gives the framework no name; KFD is the detector output and LVLM the text output of the language model. Also reported and not recorded: Celeb-DF v1, DFD, DF40 cross-manipulation (Table 2), AP, perturbed FaceForensics++ (Table 9), studies of the number of training images (Table 4), training datasets (Table 6, also with real videos of CDF2 or DFDCP), LLM architectures (Table 7) and ablations (Tables 5 and 8). The AUC of the LVLM on DFDC is printed only in those studies and differs between them: 68.77 (Table 5, full configuration) and 67.65 (Table 7, Vicuna-7B; Table 5 gives 67.65 for the configuration without LoRA). The LVLM AUC on DFD is 92.26 in Table 3 and 84.26 in Table 7.'

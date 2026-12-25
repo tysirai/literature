@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Beyond Spatial Frequency: Pixel-Wise Temporal Frequency-Based Deepfake Video Detection'
+  authors:
+  - Taehoon Kim
+  - Jongwook Choi
+  - Yonghyun Jeong
+  - Haeun Noh
+  - Jaejun Yoo
+  - Seungryul Baek
+  - Jongwon Choi
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.01042
+  arxiv: '2507.02398'
+method: Pixel-wise Temporal Frequency
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++. Video-level AUC, cross-dataset test; compression of FF++ not stated. 3D ResNet-50 and temporal transformer encoder pre-trained weights of FTCN, 2D ResNet50 pre-trained on ImageNet, clips of 32 frames. Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 89.7
+  source: Table 2
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++. Video-level AUC, cross-dataset test; compression of FF++ not stated. 3D ResNet-50 and temporal transformer encoder pre-trained weights of FTCN, 2D ResNet50 pre-trained on ImageNet, clips of 32 frames. Column DFDC (the paper names DFDC-V2, 3,215 test videos).
+  protocol_id: null
+  metric: auroc
+  value: 75.2
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2 (ICCV 2025 preprint). Not recorded: FaceShifter, DeeperForensics-1.0, DFD and KoDF results (Tables 2 and 3), cross-manipulation results (Tables 1, 4, 5, A), perturbation robustness (Figure 4, Table F), equal error rate (Table 6) and ablations (Tables 7 to 9, C to E). Table B prints 99.4 for FaceShifter where Table 2 prints 99.3. The FaceForensics++ value 99.6 appears only as the reference number of the supplementary Table B; it is not recorded.'

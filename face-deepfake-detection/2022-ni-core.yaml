@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CORE: Consistent Representation Learning for Face Forgery Detection'
+  authors:
+  - Yunsheng Ni
+  - Depu Meng
+  - Changqian Yu
+  - Chengbin Quan
+  - Dongchun Ren
+  - Youjian Zhao
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw56347.2022.00011
+  arxiv: '2206.02749'
+method: CORE
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/niyunsheng/CORE
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (RAW). In-dataset test on FF++ RAW, Table 9, backbone Xception (ImageNet pretrained), RaAug data augmentation. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 100.0
+  source: Table 9
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). In-dataset test on FF++ HQ, Table 9, backbone Xception (ImageNet pretrained), RaAug data augmentation. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 99.66
+  source: Table 9
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (LQ). In-dataset test on FF++ LQ, Table 9, backbone Xception (ImageNet pretrained), RaAug data augmentation. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 90.61
+  source: Table 9
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on Celeb-DF. In-dataset comparison, Table 10, backbone Xception (ImageNet pretrained), 3 frames per second per video. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 99.97
+  source: Table 10
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on DFDC-P. In-dataset comparison, Table 12, backbone Xception (ImageNet pretrained), 50 random frames per video. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 92.31
+  source: Table 12
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test, Table 13 column DFDC-P, backbone Xception (ImageNet pretrained), DFDC selim data augmentation. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 75.74
+  source: Table 13
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test, Table 13 column Celeb-DF, backbone Xception (ImageNet pretrained), DFDC selim data augmentation. AUC, level not stated.
+  protocol_id: null
+  metric: auroc
+  value: 79.45
+  source: Table 13
+  checked: false
+notes: 'Read arXiv v1. Not recorded: DFD and DFFD results, accuracy, TDR at 0.1% and 0.01%, ablation tables (Tables 1 to 8, including Celeb-DF and DFDC-P ablations) and the AUC in the caption of Figure 4. The text of Section 4.5 gives 91.17 accuracy on Celeb-DF while Table 10 gives 99.17. The paper writes 5,939 manipulated videos for Celeb-DF; with 590 real videos this matches the second version (5,639), recorded as Celeb-DF-v2.'

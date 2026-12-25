@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: DeepFake Detection Based on Discrepancies Between Faces and Their Context
+  authors:
+  - Yuval Nirkin
+  - Lior Wolf
+  - Yosi Keller
+  - Tal Hassner
+  year: 2022
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2021.3093446
+  arxiv: '2008.12262'
+method: face and context discrepancy detector
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++. Frame level, on all frames in which faces were detected; identity networks trained on VGGFace2, manipulation networks on FaceForensics++ (C23 and C40); Xception backbones; row 'Ours', column 'Celeb-DF-v2'.
+  protocol_id: null
+  metric: auroc
+  value: 66.0
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 2 also prints AUC on FF-DF (pristine and Deepfakes videos of FaceForensics++ only, not recorded). Table 3 gives image accuracy on FaceForensics++, Table 4 and Fig. 6 test FaceForensics++ videos with two further swapping methods. The abstract and Sec. 5.1 name DFDC (preview, 5,244 videos) among the benchmarks, but this version prints no DFDC value.

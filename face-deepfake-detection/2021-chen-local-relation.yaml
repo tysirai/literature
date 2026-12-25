@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Local Relation Learning for Face Forgery Detection
+  authors:
+  - Shen Chen
+  - Taiping Yao
+  - Yang Chen
+  - Shouhong Ding
+  - Jilin Li
+  - Rongrong Ji
+  year: 2021
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v35i2.16193
+  arxiv: '2105.02577'
+method: Local Relation Learning
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. Intra-dataset test on FaceForensics++ raw (c0), level not stated, split of 720 training, 140 validation and 140 test videos, input 299 x 299, column AUC (Raw), row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 99.92
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. Intra-dataset test on FaceForensics++ HQ, level not stated, split of 720 training, 140 validation and 140 test videos, input 299 x 299, column AUC (HQ), row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 99.46
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++. Intra-dataset test on FaceForensics++ LQ, level not stated, split of 720 training, 140 validation and 140 test videos, input 299 x 299, column AUC (LQ), row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 95.21
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++. Cross-dataset test, level not stated, compression of the FF++ training videos not stated, column Celeb-DF AUC, row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 78.26
+  source: Table 3
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FF++. Cross-dataset test, level not stated, compression of the FF++ training videos not stated, column DFDC AUC, row Ours. Full or preview version not stated (the paper writes DFDC and cites the DFDC preview dataset paper).
+  protocol_id: null
+  metric: auroc
+  value: 76.53
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: accuracy and EER, accuracy per manipulation method on FaceForensics++ LQ (Table 2), the ablation on FaceForensics++ LQ (Table 4), and DeepfakeDetection (DFD) in Table 3. The paper calls DFDC the Deepfake Detection Challenge dataset but cites the preview dataset paper.'

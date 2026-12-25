@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MINTIME: Multi-Identity Size-Invariant Video Deepfake Detection'
+  authors:
+  - Davide Alessandro Coccomini
+  - Giorgos Kordopatis Zilos
+  - Giuseppe Amato
+  - Roberto Caldelli
+  - Fabrizio Falchi
+  - Symeon Papadopoulos
+  - Claudio Gennaro
+  year: 2024
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2024.3409054
+  arxiv: '2211.10996'
+method: MINTIME
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/davide-coccomini/MINTIME-Multi-Identity-size-iNvariant-TIMEsformer-for-Video-Deepfake-Detection
+weights: null
+tysirai_model: null
+results:
+- dataset: DFDC-Preview
+  method: MINTIME-EF
+  protocol_stated: Trained on ForgeryNet. Cross-dataset test on the DFDC Preview test set, video-level AUC (classification of the entire video), 2 identities considered at inference. EfficientNet-B0 feature extractor.
+  protocol_id: null
+  metric: auroc
+  value: 68.57
+  source: Table 5
+  checked: false
+  notes: Section 4.3 says MINTIME-EF was trained on the DFDC dataset, while Table 5 gives ForgeryNet as its training set.
+- dataset: DFDC-Preview
+  method: MINTIME-XC
+  protocol_stated: Trained on ForgeryNet. Cross-dataset test on the DFDC Preview test set, video-level AUC (classification of the entire video), 2 identities considered at inference. XceptionNet feature extractor.
+  protocol_id: null
+  metric: auroc
+  value: 77.92
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v2. Not recorded: results on the ForgeryNet validation set (video-level, multi-identity, per forgery method and cross-forgery; Tables 1 to 4 and 7 to 9, Figure 6) and accuracy. Table 5 compares with methods trained on FaceForensics++, while the MINTIME models are trained on ForgeryNet.'

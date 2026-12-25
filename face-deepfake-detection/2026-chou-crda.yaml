@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Deepfake Detection with Reinforcement Learning-Based Adaptive Data Augmentation
+  authors:
+  - Yuxuan Chou
+  - Tao Yu
+  - Wen Huang
+  - ZhangYuHeng
+  - Tao Dai
+  - Shu-Tao Xia
+  year: 2026
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v40i5.37334
+  arxiv: '2511.07051'
+method: CRDA
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c23). In-dataset, column FF++. EfficientNetB4 backbone, frame level.
+  protocol_id: null
+  metric: auroc
+  value: 93.74
+  source: Table 1
+  checked: false
+  notes: Printed as 0.9374.
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, column CDFv2. EfficientNetB4 backbone, frame level.
+  protocol_id: null
+  metric: auroc
+  value: 85.36
+  source: Table 1
+  checked: false
+  notes: Printed as 0.8536.
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, column DFDC. EfficientNetB4 backbone, frame level.
+  protocol_id: null
+  metric: auroc
+  value: 74.29
+  source: Table 1
+  checked: false
+  notes: Printed as 0.7429.
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, column DFDCP. EfficientNetB4 backbone, frame level.
+  protocol_id: null
+  metric: auroc
+  value: 79.73
+  source: Table 1
+  checked: false
+  notes: Printed as 0.7973.
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, column CDFv2. EfficientNetB4 backbone, video level (frame predictions averaged).
+  protocol_id: null
+  metric: auroc
+  value: 95.22
+  source: Table 4
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset, column DFDC. EfficientNetB4 backbone, video level (frame predictions averaged).
+  protocol_id: null
+  metric: auroc
+  value: 82.64
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. The arXiv version prints the first author as Yuxuan Zhou. Also reports CDFv1 and UADFV; these are not recorded. Table 2 gives frame-level AUC of CRDA on other backbones (ResNet50, Xception, Swin-Transformer) as a backbone study, and Tables 3 and 5 are ablations; these rows are not recorded.

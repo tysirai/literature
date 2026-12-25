@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Second Order Local Anomaly for General Face Forgery Detection
+  authors:
+  - Jianwei Fei
+  - Yunshu Dai
+  - Peipeng Yu
+  - Tianrun Shen
+  - Zhihua Xia
+  - Jian Weng
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01963
+  arxiv: '2209.15490'
+method: SOLA
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: SOLA -weakly sup
+  protocol_stated: Trained on DF(c23). Frame-level AUC, cross-domain evaluation on CD2, compression of the training set c23 (test compression not stated), ResNet18 backbone initialized with ImageNet weights, SOLA -weakly sup, image level labels only. Column CD2.
+  protocol_id: null
+  metric: auroc
+  value: 72.47
+  source: Table 4
+  checked: false
+- dataset: Celeb-DF-v2
+  method: SOLA -sup
+  protocol_stated: Trained on DF(c23). Frame-level AUC, cross-domain evaluation on CD2, compression of the training set c23 (test compression not stated), ResNet18 backbone initialized with ImageNet weights, SOLA -sup, with pixel level annotations. Column CD2.
+  protocol_id: null
+  metric: auroc
+  value: 76.02
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Not recorded: FaceForensics++ results per manipulation method (Tables 1, 2 and 5; training on DF, F2F, FS, NT, Celeb-DF v2 or DFD), FaceShifter (Table 3), and the ablation tables (Table 6 with Celeb-DF v2 and DFD, Table 7 with DF, FaceShifter and DFD, Table 8 with FaceForensics++ c0 and c23 and Celeb-DF v2 for ResNet backbones; its ResNet18 row gives 99.84, 98.10 and 68.33). The overall AUCs of 85.98 and 81.46 in the text are for training on CD2 and DFD with testing on the FaceForensics++ manipulations. The text says 76.02 is 3.55 higher than Two-Branch, which Table 4 lists at 73.41.'

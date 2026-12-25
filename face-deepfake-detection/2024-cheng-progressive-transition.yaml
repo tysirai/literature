@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: Can We Leave Deepfake Data Behind in Training Deepfake Detector?
+  authors:
+  - Jikang Cheng
+  - Zhiyuan Yan
+  - Ying Zhang
+  - Yuhao Luo
+  - Zhongyuan Wang
+  - Chen Li
+  year: 2024
+  venue: Advances in Neural Information Processing Systems 37
+  doi: 10.52202/079017-0691
+  arxiv: '2408.17052'
+method: Hybrid training with latent-space progressive transition
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Real videos plus deepfake and blendfake (SBI, CBI) samples, EfficientNetB4 backbone, DeepfakeBench settings, 32 frames per video. Frame-level AUC, column FF++ (in-dataset), FF++ HQ. Printed as 0.9591.
+  protocol_id: null
+  metric: auroc
+  value: 95.91
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Real videos plus deepfake and blendfake (SBI, CBI) samples, EfficientNetB4 backbone, DeepfakeBench settings, 32 frames per video. Frame-level AUC, cross-dataset, column CDFv2. Printed as 0.8448.
+  protocol_id: null
+  metric: auroc
+  value: 84.48
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Real videos plus deepfake and blendfake (SBI, CBI) samples, EfficientNetB4 backbone, DeepfakeBench settings, 32 frames per video. Frame-level AUC, cross-dataset, column DFDCP. Printed as 0.8116.
+  protocol_id: null
+  metric: auroc
+  value: 81.16
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Real videos plus deepfake and blendfake (SBI, CBI) samples, EfficientNetB4 backbone, DeepfakeBench settings, 32 frames per video. Frame-level AUC, cross-dataset, column DFDC. Printed as 0.7240.
+  protocol_id: null
+  metric: auroc
+  value: 72.4
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Real videos plus deepfake and blendfake (SBI, CBI) samples, EfficientNetB4 backbone, DeepfakeBench settings, 32 frames per video. Video-level AUC, cross-dataset, column Celeb-DF-v2. Printed as 0.925.
+  protocol_id: null
+  metric: auroc
+  value: 92.5
+  source: Table 5
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Real videos plus deepfake and blendfake (SBI, CBI) samples, EfficientNetB4 backbone, DeepfakeBench settings, 32 frames per video. Video-level AUC, cross-dataset, column DFDC. Printed as 0.770.
+  protocol_id: null
+  metric: auroc
+  value: 77.0
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: Celeb-DF v1, the cross-dataset average, EER, ablations (Tables 2 to 4), DFD, DeeperForensics-1.0, FakeAVCeleb, WildDeepfake, DiffSwap, UniFace, E4S, BlendFace and MobileSwap (Table 6) and results under perturbations (Table 7). The paper gives the method no short name.'

@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Deepfake Detection using Spatiotemporal Convolutional Networks
+  authors:
+  - Oscar de Lima
+  - Sean Franklin
+  - Shreshtha Basu
+  - Blake Karwoski
+  - Annet George
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.14749'
+method: null
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/oidelima/Deepfake-Detection
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  method: RCN
+  protocol_stated: Trained on Celeb-DF. Celeb-DF V2 test, level not stated, faces cropped with RetinaFace. CNN and LSTM with a pretrained VGG-11 encoder, 10 random sequential frames per video. Column ROC-AUC % (best test ROC-AUC).
+  protocol_id: null
+  metric: auroc
+  value: 74.87
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: R2Plus1D
+  protocol_stated: Trained on Celeb-DF. Celeb-DF V2 test, level not stated, faces cropped with RetinaFace. 18 layers, pretrained on Kinetics. Column ROC-AUC % (best test ROC-AUC).
+  protocol_id: null
+  metric: auroc
+  value: 99.43
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: I3D
+  protocol_stated: Trained on Celeb-DF. Celeb-DF V2 test, level not stated, faces cropped with RetinaFace. Inception-V1 base, RGB stream only; Section 3.7 names Charades as pretraining data. Column ROC-AUC % (best test ROC-AUC).
+  protocol_id: null
+  metric: auroc
+  value: 97.59
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: MC3
+  protocol_stated: Trained on Celeb-DF. Celeb-DF V2 test, level not stated, faces cropped with RetinaFace. 18 layers, pretrained on Kinetics, clips of 16 frames at 112x112. Column ROC-AUC % (best test ROC-AUC).
+  protocol_id: null
+  metric: auroc
+  value: 99.3
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: R3D
+  protocol_stated: Trained on Celeb-DF. Celeb-DF V2 test, level not stated, faces cropped with RetinaFace. 18 layers, pretrained on Kinetics, 16 frames at 112x112. Column ROC-AUC % (best test ROC-AUC).
+  protocol_id: null
+  metric: auroc
+  value: 99.73
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  method: DFT
+  protocol_stated: Trained on Celeb-DF. Celeb-DF, level not stated. Linear classifier on azimuthally averaged Fourier spectrum features of frames, re-implemented from Durall et al. Column ROC-AUC %.
+  protocol_id: null
+  metric: auroc
+  value: 66.8
+  source: Table 1
+  checked: false
+  notes: Table 1 prints 66.8 as ROC-AUC, while the text of Section 4.2 calls 66.8% an accuracy.
+notes: Read arXiv v1. The paper runs existing networks on Celeb-DF v2 (590 real and 5639 synthesised videos) and prints accuracy next to the AUC (Table 2), which is not recorded. The other rows of Table 1 are values cited from Li et al. (models not trained on Celeb-DF) and from Kumar and Bhavsar (Xception with metric learning, 99.2), which are not recorded. The test split is not described. The reported AUC is the best test value over training of more than 25 epochs. Section 2 says that all networks except RCN were pretrained on Kinetics, while Section 3.7 gives Charades for I3D.

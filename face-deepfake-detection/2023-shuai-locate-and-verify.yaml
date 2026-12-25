@@ -1,0 +1,98 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Locate and Verify: A Two-Stream Network for Improved Deepfake Detection'
+  authors:
+  - Chao Shuai
+  - Jieming Zhong
+  - Shuang Wu
+  - Feng Lin
+  - Zhibo Wang
+  - Zhongjie Ba
+  - Zhenguang Liu
+  - Lorenzo Cavallaro
+  - Kui Ren
+  year: 2023
+  venue: Proceedings of the 31st ACM International Conference on Multimedia
+  doi: 10.1145/3581783.3612386
+  arxiv: '2309.11131'
+method: Locate and Verify
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/sccsok/Locate-and-Verify
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: Ours
+  protocol_stated: Trained on FaceForensics++ (c23). In-dataset test on c23, level not stated, column FF++, printed as 0.998. Two-stream Xception backbone with pretrained weights.
+  protocol_id: null
+  metric: auroc
+  value: 99.8
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Ours
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame level, column CD2, printed as 0.860. Two-stream Xception backbone with pretrained weights.
+  protocol_id: null
+  metric: auroc
+  value: 86.0
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Ours
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, video level, column CD2, printed as 0.922. Two-stream Xception backbone with pretrained weights.
+  protocol_id: null
+  metric: auroc
+  value: 92.2
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  method: Ours
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame level, column DFDC_P, printed as 0.835. Two-stream Xception backbone with pretrained weights.
+  protocol_id: null
+  metric: auroc
+  value: 83.5
+  source: Table 3
+  checked: false
+- dataset: DFDC-Preview
+  method: Ours
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, video level, column DFDC_P, printed as 0.897. Two-stream Xception backbone with pretrained weights.
+  protocol_id: null
+  metric: auroc
+  value: 89.7
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: Ours-semi
+  protocol_stated: Trained on FaceForensics++ (c23). In-dataset test on c23, level not stated, column FF++, printed as 0.997. Semi-supervised patch similarity learning (forgery location annotations estimated). Two-stream Xception backbone with pretrained weights.
+  protocol_id: null
+  metric: auroc
+  value: 99.7
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Ours-semi
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame level, column CD2, printed as 0.837. Semi-supervised patch similarity learning (forgery location annotations estimated). Two-stream Xception backbone with pretrained weights.
+  protocol_id: null
+  metric: auroc
+  value: 83.7
+  source: Table 4
+  checked: false
+- dataset: Celeb-DF-v2
+  method: Ours-semi
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, video level, column CD2, printed as 0.893. Semi-supervised patch similarity learning (forgery location annotations estimated). Two-stream Xception backbone with pretrained weights.
+  protocol_id: null
+  metric: auroc
+  value: 89.3
+  source: Table 4
+  checked: false
+- dataset: DFDC-Preview
+  method: Ours-semi
+  protocol_stated: Trained on FaceForensics++ (c23). Cross-dataset test, frame level, column DFDC_P, printed as 0.819. Semi-supervised patch similarity learning (forgery location annotations estimated). Two-stream Xception backbone with pretrained weights.
+  protocol_id: null
+  metric: auroc
+  value: 81.9
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Ours-semi is the variant trained with estimated forgery annotations. Not recorded: per manipulation and average FF++ values (Tables 1 and 2), Celeb-DF v1, DeepFakeDetection and DeeperForensics-1.0 AUC, accuracy (last row of Table 3), ablations (Tables 5 and 6). The running text gives 0.799 for the frame-level DFDC_P value of Luo et al., where Table 3 has 0.797.'

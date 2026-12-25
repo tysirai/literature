@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dual Contrastive Learning for General Face Forgery Detection
+  authors:
+  - Ke Sun
+  - Taiping Yao
+  - Shen Chen
+  - Shouhong Ding
+  - Jilin Li
+  - Rongrong Ji
+  year: 2022
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v36i2.20130
+  arxiv: '2112.13522'
+method: Dual Contrastive Learning (DCL)
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Intra-dataset, FaceForensics++ (HQ, c23) test; level not stated (50 frames randomly selected from each video); EfficientNet-b4 pretrained on ImageNet; row 'Ours', column 'FF++'.
+  protocol_id: null
+  metric: auroc
+  value: 99.3
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset; level not stated (50 frames randomly selected from each video); EfficientNet-b4 pretrained on ImageNet; row 'Ours', column 'Celeb-DF'.
+  protocol_id: null
+  metric: auroc
+  value: 82.3
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset, full or preview version not stated (described as 1133 real and 4080 fake videos); level not stated (50 frames randomly selected from each video); EfficientNet-b4 pretrained on ImageNet; row 'Ours', column 'DFDC'.
+  protocol_id: null
+  metric: auroc
+  value: 76.71
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (LQ). Cross-dataset; level not stated (50 frames randomly selected from each video); EfficientNet-b4 pretrained on ImageNet; row 'Ours', column 'Celeb-DF'.
+  protocol_id: null
+  metric: auroc
+  value: 81.0
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Also reports on DFD and Wild Deepfake (Table 1) and prints EER. The FF++ column of Table 2 is the Deepfakes class only, and Tables 3 and 4 are cross-manipulation tests; none of these is recorded. Table 5 is an ablation. The paper describes DFDC with 1133 real and 4080 fake videos and cites the paper of the full dataset.

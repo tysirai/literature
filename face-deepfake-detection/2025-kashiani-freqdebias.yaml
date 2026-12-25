@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FreqDebias: Towards Generalizable Deepfake Detection via Consistency-Driven Frequency Debiasing'
+  authors:
+  - Hossein Kashiani
+  - Niloufar Alipour Talemi
+  - Fatemeh Afghah
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.00820
+  arxiv: '2509.22412'
+method: FreqDebias
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, ResNet-34 pretrained on ImageNet, 256 x 256, 32 frames per video, in-domain, column FF++ (HQ test).
+  protocol_id: null
+  metric: auroc
+  value: 97.5
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, ResNet-34 pretrained on ImageNet, 256 x 256, 32 frames per video, cross-domain, column CDFv2.
+  protocol_id: null
+  metric: auroc
+  value: 83.6
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, ResNet-34 pretrained on ImageNet, 256 x 256, 32 frames per video, cross-domain, column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 82.4
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, ResNet-34 pretrained on ImageNet, 256 x 256, 32 frames per video, cross-domain, column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 74.1
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Also reports AUC on Celeb-DF-v1 and DFD (not recorded), cross-manipulation video-level AUC on FF++ (Table 2), robustness to corruptions (Table 3) and ablations, including ResNet-50 and ConvNeXt backbones (Tables 4 and 5). The text mentions video-level cross-domain and in-domain results in the supplementary material, which is not part of the copy read. The text lists the gains over the runner-up for DFDC and DFDCP in the opposite order to Table 1.

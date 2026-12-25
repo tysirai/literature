@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Convolutional Pooling Transformer for Deepfake Detection
+  authors:
+  - Tianyi Wang
+  - Harry Cheng
+  - Kam Pui Chow
+  - Liqiang Nie
+  year: 2023
+  venue: ACM Transactions on Multimedia Computing, Communications, and Applications
+  doi: 10.1145/3588574
+  arxiv: '2209.05299'
+method: Deep Convolutional Pooling Transformer
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c23). Frame-level AUC on the FF++ official test split (c23), deep convolutional pooling Transformer (Our Approach), trained with keyframe and normal frame faces; column FF++ AUC.
+  protocol_id: null
+  metric: auroc
+  value: 97.66
+  source: Table II
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c23). Frame-level AUC on the official Celeb-DF testing set of 518 videos (cross-dataset), deep convolutional pooling Transformer (Our Approach), trained with keyframe and normal frame faces; column Celeb-DF AUC.
+  protocol_id: null
+  metric: auroc
+  value: 72.43
+  source: Table II
+  checked: false
+notes: Read arXiv v4. The paper also reports accuracy and results on DeeperForensics-1.0. The DFDC value in Table II (73.68 AUC) is on a random 10% of the whole DFDC dataset and is not recorded. Ablations on keyframes, training settings, components and model depth (Tables III to VII) are not recorded; Table VII prints other values for a deeper model ([10, 10, 12]).

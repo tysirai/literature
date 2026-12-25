@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ED4: Explicit Data-Level Debiasing for Deepfake Detection'
+  authors:
+  - Jikang Cheng
+  - Ying Zhang
+  - Qin Zou
+  - Zhiyuan Yan
+  - Chao Liang
+  - Zhongyuan Wang
+  - Chen Li
+  year: 2025
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2025.3588323
+  arxiv: '2408.06779'
+method: ED4
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/beautyremain/ED4
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, Xception backbone pre-trained on ImageNet, DeepfakeBench preprocessing (Protocol 1), column FF++; all methods are trained on FF++ (HQ), the compression of the FF++ test videos is not stated separately; printed as 0.9806.
+  protocol_id: null
+  metric: auroc
+  value: 98.06
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, Xception backbone pre-trained on ImageNet, DeepfakeBench preprocessing (Protocol 1), column CDFv2; printed as 0.8394.
+  protocol_id: null
+  metric: auroc
+  value: 83.94
+  source: Table I
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, Xception backbone pre-trained on ImageNet, DeepfakeBench preprocessing (Protocol 1), column DFDC; printed as 0.7427.
+  protocol_id: null
+  metric: auroc
+  value: 74.27
+  source: Table I
+  checked: false
+notes: 'Read arXiv v2. Values are printed as fractions. Also reported and not recorded: Celeb-DF v1 and DFD (Table I), WildDeepfake, FakeAVCeleb, DF40 subsets and DiffusionFace subsets (Table II), EER (Tables III to VII), and ED4 added to EfficientNetB4, Capsule and SPSL (Table VIII, DFD, Celeb-DF-v2 and DFDC), a plug-and-play study outside the comparison with the state of the art. Tables III and VII repeat the Celeb-DF-v2 and DFDC values of Table I.'

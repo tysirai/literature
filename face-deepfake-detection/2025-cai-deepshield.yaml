@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeepShield: Fortifying Deepfake Video Detection with Local and Global Forgery Analysis'
+  authors:
+  - Yinqi Cai
+  - Jichang Li
+  - Zhaolun Li
+  - Weikai Chen
+  - Rushi Lan
+  - Xi Xie
+  - Xiaonan Luo
+  - Guanbin Li
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.01164
+  arxiv: '2510.25237'
+method: DeepShield
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/lijichang/DeepShield
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). In-dataset test on FF++ (HQ), column FF++. Video-level AUC; four clips of 12 frames per video; backbone CLIP ViT-B/16 with ST-Adapter.
+  protocol_id: null
+  metric: auroc
+  value: 99.2
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test on CelebDF v2, column CDF. Video-level AUC; four clips of 12 frames per video; backbone CLIP ViT-B/16 with ST-Adapter.
+  protocol_id: null
+  metric: auroc
+  value: 92.2
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test on DFDC Preview, column DFDCP. Video-level AUC; four clips of 12 frames per video; backbone CLIP ViT-B/16 with ST-Adapter.
+  protocol_id: null
+  metric: auroc
+  value: 93.2
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test on DFDC, column DFDC. Video-level AUC; four clips of 12 frames per video; backbone CLIP ViT-B/16 with ST-Adapter.
+  protocol_id: null
+  metric: auroc
+  value: 82.8
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The supplementary Table 1 and the full-model rows of Tables 3 and 4 repeat the same values. Not recorded: DFD (Table 1), cross-manipulation results on FF++ (Table 2), ablations (Tables 3 and 4 and supplementary Tables 3 to 5), the DF40 subset (supplementary Table 2), the CLIP-ViT variants of supplementary Table 1.'

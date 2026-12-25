@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: Two-Branch Recurrent Network for Isolating Deepfakes in Videos
+  authors:
+  - Iacopo Masi
+  - Aditya Killekar
+  - Royston Marian Mascarenhas
+  - Shenoy Pratik Gurudatt
+  - Wael AbdAlmageed
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58571-6_39
+  arxiv: '2008.03412'
+method: Two-branch Recurrent Network
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c23). Frame-level AUC. Test videos HQ (c23), four manipulations, column Frame Level (70K samples). DenseNet-based two-branch backbone with bi-directional LSTM, pre-trained on ImageNet; sequences of 10 aligned face frames.
+  protocol_id: null
+  metric: auroc
+  value: 98.7
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c23). Video-level AUC. Test videos HQ (c23), four manipulations, column Video Level (700 samples), frame scores averaged per video. DenseNet-based two-branch backbone with bi-directional LSTM, pre-trained on ImageNet; sequences of 10 aligned face frames.
+  protocol_id: null
+  metric: auroc
+  value: 99.12
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c40). Frame-level AUC. Test videos LQ (c40), four manipulations, column Frame Level (70K samples). DenseNet-based two-branch backbone with bi-directional LSTM, pre-trained on ImageNet; sequences of 10 aligned face frames.
+  protocol_id: null
+  metric: auroc
+  value: 86.59
+  source: Table 2
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (c40). Video-level AUC. Test videos LQ (c40), four manipulations, column Video Level (700 samples), frame scores averaged per video. DenseNet-based two-branch backbone with bi-directional LSTM, pre-trained on ImageNet; sequences of 10 aligned face frames.
+  protocol_id: null
+  metric: auroc
+  value: 91.1
+  source: Table 2
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c40). Frame-level AUC. Cross-dataset test on the 518 test videos of Celeb-DF; the training uses real faces and four manipulation types. DenseNet-based two-branch backbone with bi-directional LSTM, pre-trained on ImageNet; sequences of 10 aligned face frames.
+  protocol_id: null
+  metric: auroc
+  value: 73.41
+  source: Table 3
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (c40). Video-level AUC. Cross-dataset test on the 518 test videos of Celeb-DF; the training uses real faces and four manipulation types. Frame scores averaged per video. DenseNet-based two-branch backbone with bi-directional LSTM, pre-trained on ImageNet; sequences of 10 aligned face frames.
+  protocol_id: null
+  metric: auroc
+  value: 76.65
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. FaceForensics++ is tested with the four manipulations Deepfakes, FaceSwap, Face2Face and NeuralTextures and the natural videos (Table 2). Table 3(b) repeats the Celeb-DF value 73.41 and gives 93.18 on the Deepfakes class only of FaceForensics++, which is not recorded. On the DFDC preview set only log weighted precision at fixed recall is reported (Table 4b), with no AUC. Also printed and not recorded: pAUC, tAUC and TAR at 10 percent false alarm rate, FaceForensics++ accuracy (Table 4a) and ablations on the Deepfakes subset (Table 1). The text of Section 4.2 names the Celeb-DF test set of 518 videos; Section 2 gives the size of Celeb-DF as 5,369 videos.'

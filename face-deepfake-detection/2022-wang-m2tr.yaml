@@ -1,0 +1,162 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'M2TR: Multi-modal Multi-scale Transformers for Deepfake Detection'
+  authors:
+  - Junke Wang
+  - Zuxuan Wu
+  - Wenhao Ouyang
+  - Xintong Han
+  - Jingjing Chen
+  - Yu-Gang Jiang
+  - Ser-Nam Li
+  year: 2022
+  venue: Proceedings of the 2022 International Conference on Multimedia Retrieval
+  doi: 10.1145/3512527.3531415
+  arxiv: '2104.09770'
+method: M2TR
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: M2TR (Xception)
+  protocol_stated: Trained on FaceForensics++ (LQ). Frame-level AUC, FF++ test videos in LQ, Xception backbone, row M2TR (Xception).
+  protocol_id: null
+  metric: auroc
+  value: 94.25
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR (Xception)
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, FF++ test videos in HQ, Xception backbone, row M2TR (Xception).
+  protocol_id: null
+  metric: auroc
+  value: 99.05
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR (Xception)
+  protocol_stated: Trained on FaceForensics++ (RAW). Frame-level AUC, FF++ test videos in RAW, Xception backbone, row M2TR (Xception).
+  protocol_id: null
+  metric: auroc
+  value: 99.24
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR
+  protocol_stated: Trained on FaceForensics++ (LQ). Frame-level AUC, FF++ test videos in LQ, EfficientNet-b4 backbone pretrained on ImageNet, row M2TR (Ours).
+  protocol_id: null
+  metric: auroc
+  value: 95.31
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR
+  protocol_stated: Trained on FaceForensics++ (HQ). Frame-level AUC, FF++ test videos in HQ, EfficientNet-b4 backbone pretrained on ImageNet, row M2TR (Ours).
+  protocol_id: null
+  metric: auroc
+  value: 99.51
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR
+  protocol_stated: Trained on FaceForensics++ (RAW). Frame-level AUC, FF++ test videos in RAW, EfficientNet-b4 backbone pretrained on ImageNet, row M2TR (Ours).
+  protocol_id: null
+  metric: auroc
+  value: 99.92
+  source: Table 3
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR mean
+  protocol_stated: Trained on FaceForensics++ (RAW). Video-level AUC, FF++ test videos in RAW, EfficientNet-b4 backbone, row M2TR mean (frame features averaged).
+  protocol_id: null
+  metric: auroc
+  value: 99.06
+  source: Table 6
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR mean
+  protocol_stated: Trained on FaceForensics++ (HQ). Video-level AUC, FF++ test videos in HQ, EfficientNet-b4 backbone, row M2TR mean (frame features averaged).
+  protocol_id: null
+  metric: auroc
+  value: 98.23
+  source: Table 6
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR mean
+  protocol_stated: Trained on FaceForensics++ (LQ). Video-level AUC, FF++ test videos in LQ, EfficientNet-b4 backbone, row M2TR mean (frame features averaged).
+  protocol_id: null
+  metric: auroc
+  value: 93.95
+  source: Table 6
+  checked: false
+- dataset: FaceForensics++
+  method: ST-M2TR
+  protocol_stated: Trained on FaceForensics++ (RAW). Video-level AUC, FF++ test videos in RAW, EfficientNet-b4 backbone, row ST-M2TR (temporal transformer).
+  protocol_id: null
+  metric: auroc
+  value: 99.87
+  source: Table 6
+  checked: false
+- dataset: FaceForensics++
+  method: ST-M2TR
+  protocol_stated: Trained on FaceForensics++ (HQ). Video-level AUC, FF++ test videos in HQ, EfficientNet-b4 backbone, row ST-M2TR (temporal transformer).
+  protocol_id: null
+  metric: auroc
+  value: 99.42
+  source: Table 6
+  checked: false
+- dataset: FaceForensics++
+  method: ST-M2TR
+  protocol_stated: Trained on FaceForensics++ (LQ). Video-level AUC, FF++ test videos in LQ, EfficientNet-b4 backbone, row ST-M2TR (temporal transformer).
+  protocol_id: null
+  metric: auroc
+  value: 95.31
+  source: Table 6
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR
+  protocol_stated: Trained on FaceForensics++ (HQ). Tested on FF++, 30 frames per video, frame-level AUC, EfficientNet-b4 backbone, column Ours.
+  protocol_id: null
+  metric: auroc
+  value: 99.5
+  source: Table 7
+  checked: false
+  notes: Table 3 gives 99.51 for the HQ setting.
+- dataset: Celeb-DF-v2
+  method: M2TR
+  protocol_stated: Trained on Celeb-DF. Frame-level AUC, EfficientNet-b4 backbone, column Celeb-DF, row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 99.8
+  source: Table 4
+  checked: false
+  notes: The text of Section 5.3 says 99.9.
+- dataset: Celeb-DF-v2
+  method: M2TR
+  protocol_stated: Trained on FaceForensics++ (HQ). Cross-dataset test, 30 frames per video, frame-level AUC, EfficientNet-b4 backbone, column Ours.
+  protocol_id: null
+  metric: auroc
+  value: 68.2
+  source: Table 7
+  checked: false
+- dataset: FaceForensics++
+  method: M2TR
+  protocol_stated: Trained on SR-DF. Cross-dataset test on FF++ (compression of the test videos not stated), 30 frames per video, frame-level AUC, EfficientNet-b4 backbone, column Ours.
+  protocol_id: null
+  metric: auroc
+  value: 79.7
+  source: Table 7
+  checked: false
+- dataset: Celeb-DF-v2
+  method: M2TR
+  protocol_stated: Trained on SR-DF. Cross-dataset test, 30 frames per video, frame-level AUC, EfficientNet-b4 backbone, column Ours.
+  protocol_id: null
+  metric: auroc
+  value: 82.1
+  source: Table 7
+  checked: false
+notes: Read arXiv v3. Also reports the SR-DF dataset that the paper introduces and ForgeryNet, not recorded, and accuracy, not recorded. SR-DF is built on the real videos of FF++. The text of Section 5.3 gives 99.9 on Celeb-DF and 90.5 on SR-DF, Table 4 gives 99.8 and 91.2. Ablation rows (Tables 8 to 10) are not recorded.

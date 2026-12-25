@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FSBI: Deepfakes Detection with Frequency Enhanced Self-Blended Images'
+  authors:
+  - Ahmed Abul Hasanaath
+  - Hamzah Luqman
+  - RAED  FAROUQ KATIB
+  - Saeed Anwar
+  year: 2024
+  venue: null
+  doi: 10.2139/ssrn.4869258
+  arxiv: '2406.08625'
+method: FSBI
+taxonomy:
+  task: face-deepfake-detection
+code: https://github.com/gufranSabri/FSBI
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on Celeb-DF (version 2). FSBI, EfficientNet-B5 pretrained on ImageNet, trained on frequency enhanced self-blended images, video level (mean over 32 frames). Within-dataset.
+  protocol_id: null
+  metric: auroc
+  value: 95.4
+  source: Table I
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FF++ (c23). FSBI, EfficientNet-B5 pretrained on ImageNet, trained on frequency enhanced self-blended images, video level (mean over 32 frames). Cross-dataset; the paper writes the compressed c23 version (FF++(LQ)).
+  protocol_id: null
+  metric: auroc
+  value: 95.49
+  source: Table I
+  checked: false
+  notes: Tables II to VI give the same number.
+notes: Read arXiv v2. The FF++ values of Table I (95.13 within-dataset, also in Table II, and 89.47 trained on Celeb-DF) are averages of the four per-manipulation AUCs and are not recorded. The paper calls the c23 version of FF++ LQ. Ablations are in Tables III to VI.

@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-supervised Transformer for Deepfake Detection
+  authors:
+  - Hanqing Zhao
+  - Wenbo Zhou
+  - Dongdong Chen
+  - Weiming Zhang
+  - Nenghai Yu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.01265'
+method: self-supervised transformer with audio-visual contrastive pre-training
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (Raw). Video level. Self-supervised audio-visual contrastive pre-training on VoxCeleb2 and part of AVSpeech, ResNet18 frontend and 6-layer transformer backend, mouth region crops, 1-second clips. Tested on FF++ Raw. Column Video-level AUC Raw.
+  protocol_id: null
+  metric: auroc
+  value: 99.9
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Video level. Self-supervised audio-visual contrastive pre-training on VoxCeleb2 and part of AVSpeech, ResNet18 frontend and 6-layer transformer backend, mouth region crops, 1-second clips. Tested on FF++ HQ. Column Video-level AUC HQ.
+  protocol_id: null
+  metric: auroc
+  value: 99.6
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (LQ). Video level. Self-supervised audio-visual contrastive pre-training on VoxCeleb2 and part of AVSpeech, ResNet18 frontend and 6-layer transformer backend, mouth region crops, 1-second clips. Tested on FF++ LQ. Column Video-level AUC LQ.
+  protocol_id: null
+  metric: auroc
+  value: 96.7
+  source: Table 1
+  checked: false
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (DF, F2F, FS, NT; compression of the training videos not stated). Video level. Self-supervised audio-visual contrastive pre-training on VoxCeleb2 and part of AVSpeech, ResNet18 frontend and 6-layer transformer backend, mouth region crops, 1-second clips. Test set of Celeb-DF v2 (518 videos). Column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 84.2
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. DFDC is not recorded: the value of Table 3 (74.5) is on 3000 videos selected from the DFDC test set, without extremely corrupted videos, so it is on a subset. Real videos from the pre-training data are added to the FF++ training set to balance it. Table 4 (FF++ HQ 99.6, LQ 96.7 for the chosen architecture) is an ablation and repeats Table 1. Not recorded: FaceShifter, DeeperForensics, the average over test sets, cross-manipulation values (Table 2), accuracy, robustness curves (Figure 4).'

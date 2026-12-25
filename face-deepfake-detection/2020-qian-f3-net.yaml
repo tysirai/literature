@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Thinking in Frequency: Face Forgery Detection by Mining Frequency-Aware Clues'
+  authors:
+  - Yuyang Qian
+  - Guojun Yin
+  - Lu Sheng
+  - Zixuan Chen
+  - Jing Shao
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58610-2_6
+  arxiv: '2007.09355'
+method: F3-Net
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FaceForensics++
+  method: F3-Net (Xception)
+  protocol_stated: Trained on FaceForensics++. Column AUC (LQ), low quality, heavy compression; 720 training and 140 test videos. For single-frame methods the paper averages the AUC scores of each frame in a video. Xception backbone pretrained on ImageNet. Printed as 0.933.
+  protocol_id: null
+  metric: auroc
+  value: 93.3
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: F3-Net (Xception)
+  protocol_stated: Trained on FaceForensics++. Column AUC (HQ), high quality, light compression; 720 training and 140 test videos. For single-frame methods the paper averages the AUC scores of each frame in a video. Xception backbone pretrained on ImageNet. Printed as 0.981.
+  protocol_id: null
+  metric: auroc
+  value: 98.1
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: F3-Net (Xception)
+  protocol_stated: Trained on FaceForensics++. Column AUC (RAW), raw videos without compression; 720 training and 140 test videos. For single-frame methods the paper averages the AUC scores of each frame in a video. Xception backbone pretrained on ImageNet. Printed as 0.998.
+  protocol_id: null
+  metric: auroc
+  value: 99.8
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: F3-Net(Slowfast)
+  protocol_stated: Trained on FaceForensics++. Column AUC (LQ), low quality, heavy compression; 720 training and 140 test videos. Video-based method; level of the AUC not stated. Slowfast-R101 backbone pretrained on Kinetics-400, video input. Printed as 0.958.
+  protocol_id: null
+  metric: auroc
+  value: 95.8
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: F3-Net(Slowfast)
+  protocol_stated: Trained on FaceForensics++. Column AUC (HQ), high quality, light compression; 720 training and 140 test videos. Video-based method; level of the AUC not stated. Slowfast-R101 backbone pretrained on Kinetics-400, video input. Printed as 0.993.
+  protocol_id: null
+  metric: auroc
+  value: 99.3
+  source: Table 1
+  checked: false
+- dataset: FaceForensics++
+  method: F3-Net(Slowfast)
+  protocol_stated: Trained on FaceForensics++. Column AUC (RAW), raw videos without compression; 720 training and 140 test videos. Video-based method; level of the AUC not stated. Slowfast-R101 backbone pretrained on Kinetics-400, video input. Printed as 0.999.
+  protocol_id: null
+  metric: auroc
+  value: 99.9
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. All experiments are on FaceForensics++. Not recorded: accuracy (Tables 1, 2 and 5 to 8), values per manipulation method, and the ablation studies (Figure 7, Tables 3, 4, 9 and 10).'

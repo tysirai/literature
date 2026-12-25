@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Delving into Sequential Patches for Deepfake Detection
+  authors:
+  - Jiazhi Guan
+  - Hang Zhou
+  - Zhibin Hong
+  - Errui Ding
+  - Jingdong Wang
+  - Chengbin Quan
+  - Youjian Zhao
+  year: 2022
+  venue: Advances in Neural Information Processing Systems 35
+  doi: 10.52202/068431-0326
+  arxiv: '2207.02803'
+method: LTTD
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (HQ). Video level AUC. Cross-dataset test on CelebDF-V2, column CelebDF. 16-frame clips of the first 128 frames.
+  protocol_id: null
+  metric: auroc
+  value: 89.3
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (HQ). Video level AUC. Cross-dataset test on DFDC, column DFDC; more than 3000 videos in the private test set. 16-frame clips of the first 128 frames.
+  protocol_id: null
+  metric: auroc
+  value: 80.4
+  source: Table 1
+  checked: false
+  notes: Table 3 prints 80.39 for the same model.
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Video level AUC. Test on the unperturbed FaceForensics++ videos, column Clean.
+  protocol_id: null
+  metric: auroc
+  value: 99.4
+  source: Table 2
+  checked: false
+  notes: Table 3 prints 99.52.
+- dataset: FaceForensics++
+  protocol_stated: Trained on FaceForensics++ (HQ). Level not stated. In-dataset result, column FF++ AUC% of the module table, row LTTD (full model).
+  protocol_id: null
+  metric: auroc
+  value: 99.52
+  source: Table 3
+  checked: false
+  notes: Table 2 prints 99.4 (column Clean, video level); Table 4 also prints 99.52 for 16 frames.
+notes: Read arXiv v3. FaceShifter (FaceSh) and DeeperForensics (DeepFo) results, the average over the four unseen datasets, accuracy (Table 3), perturbed test sets (Table 2, Figure 2) and ablation rows (Tables 3 and 4) are not recorded. Section 4.1 says that more than 3000 videos of the DFDC private test set are used.

@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'WMamba: Wavelet-based Mamba for Face Forgery Detection'
+  authors:
+  - Siran Peng
+  - Tianshuo Zhang
+  - Li Gao
+  - Xiangyu Zhu
+  - Haoyuan Zhang
+  - Kai Pang
+  - Zhen Lei
+  year: 2025
+  venue: Proceedings of the 33rd ACM International Conference on Multimedia
+  doi: 10.1145/3746027.3755592
+  arxiv: '2501.09617'
+method: WMamba
+taxonomy:
+  task: face-deepfake-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Celeb-DF-v2
+  protocol_stated: Trained on FaceForensics++ (FF++), real videos only. Self-blended samples (SBI); VMamba-S pretrained on ImageNet-1K; video-level AUC (predictions averaged over the frames, 32 frames per video); compression not stated; Table 1, column CDF.
+  protocol_id: null
+  metric: auroc
+  value: 96.29
+  source: Table 1
+  checked: false
+- dataset: DFDC
+  protocol_stated: Trained on FaceForensics++ (FF++), real videos only. Self-blended samples (SBI); VMamba-S pretrained on ImageNet-1K; video-level AUC (predictions averaged over the frames, 32 frames per video); compression not stated; Table 1, column DFDC.
+  protocol_id: null
+  metric: auroc
+  value: 82.97
+  source: Table 1
+  checked: false
+- dataset: DFDC-Preview
+  protocol_stated: Trained on FaceForensics++ (FF++), real videos only. Self-blended samples (SBI); VMamba-S pretrained on ImageNet-1K; video-level AUC (predictions averaged over the frames, 32 frames per video); compression not stated; Table 1, column DFDCP.
+  protocol_id: null
+  metric: auroc
+  value: 89.62
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Also reports FFIW, not recorded. Table 2 gives the single manipulations DF, F2F, FS and NT (not recorded) and a column FF++, which is recorded; it equals the mean of the four values, and the paper does not say how it is computed. Tables 3 to 12 are ablations, backbones, robustness to degradations and vessel segmentation on DRIVE. The FaceForensics++ value 99.70 of Table 2 equals the mean of the values per manipulation method, and the paper does not say how it is computed; it is not recorded.
