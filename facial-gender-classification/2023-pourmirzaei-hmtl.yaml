@@ -17,5 +17,29 @@ taxonomy:
 code: null
 weights: null
 tysirai_model: null
-results: []
-notes: Read the arXiv copy downloaded on 2026-12-25. The main subject is facial expression recognition. The part on the task is gender classification with EfficientNet-B0 on FairFace (Table 13), which is not recorded. No result on Adience.
+results:
+- dataset: FairFace-Gender
+  method: SL + SSL 3×3 puzzling
+  protocol_stated: Validation set. Trained on FairFace. EfficientNet-B0, no augmentation, hybrid multi-task learning with an auxiliary self-supervised task, 35 epochs. Standard deviation over three runs 0.01.
+  protocol_id: null
+  metric: accuracy
+  value: 92.41
+  source: Table 13
+  checked: false
+- dataset: FairFace-Gender
+  method: SL + SSL in-painting-pl
+  protocol_stated: Validation set. Trained on FairFace. EfficientNet-B0, no augmentation, hybrid multi-task learning with an auxiliary self-supervised task. Standard deviation over three runs 0.01.
+  protocol_id: null
+  metric: accuracy
+  value: 92.12
+  source: Table 13
+  checked: false
+- dataset: FairFace-Gender
+  method: SL + SSL 2×2 puzzling
+  protocol_stated: Validation set. Trained on FairFace. EfficientNet-B0, no augmentation, hybrid multi-task learning with an auxiliary self-supervised task, 25 epochs. Standard deviation over three runs 0.01.
+  protocol_id: null
+  metric: accuracy
+  value: 91.98
+  source: Table 13
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-25. The main subject is facial expression recognition. The part on the task is gender classification with EfficientNet-B0 on FairFace (Table 13). The baselines without the auxiliary self-supervised task in that table are not recorded. No result on Adience.

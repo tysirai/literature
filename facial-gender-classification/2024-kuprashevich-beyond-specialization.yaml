@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Beyond Specialization: Assessing the Capabilities of MLLMs in Age and Gender Estimation'
+  authors:
+  - Maksim Kuprashevich
+  - Grigorii Alekseenko
+  - Irina Tolstykh
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.02302'
+  coverage: partial
+method: null
+taxonomy:
+  task: facial-gender-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Adience-Gender
+  method: MiVOLO384
+  protocol_stated: Split not stated. Not trained on Adience. MiVOLO, trained on LAGENDAext, 384x384 input, body and face crops. Column Gender Acc, %.
+  protocol_id: null
+  metric: accuracy
+  value: 97.39
+  source: Table 7
+  checked: false
+  notes: The paper does not state that Adience is left out of the training data; the training sets it names are LAGENDA sets.
+- dataset: Adience-Gender
+  method: ShareGPT4V 7B FT Face
+  protocol_stated: Split not stated. Not trained on Adience. Fine-tuned ShareGPT4V 7B, face crop. Column Gender Acc, %.
+  protocol_id: null
+  metric: accuracy
+  value: 96.63
+  source: Table 7
+  checked: false
+  notes: The paper does not state that Adience is left out of the training data; the training sets it names are LAGENDA sets.
+- dataset: Adience-Gender
+  method: ShareGPT4V 7B FT Body
+  protocol_stated: Split not stated. Not trained on Adience. Fine-tuned ShareGPT4V 7B, body crop. Column Gender Acc, %.
+  protocol_id: null
+  metric: accuracy
+  value: 95.65
+  source: Table 7
+  checked: false
+  notes: The paper does not state that Adience is left out of the training data; the training sets it names are LAGENDA sets.
+- dataset: FairFace-Gender
+  method: MiVOLO384
+  protocol_stated: Validation set. Not trained on FairFace. MiVOLO, trained on LAGENDAext, 384x384 input, face and body mode, validation margin125 split. Column Gender Acc, %.
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v4. Only the gender estimation part is on the topic; the paper also estimates age. Not recorded: age results; gender accuracy on IMDB-clean, LAGENDA, NanoLAGENDA and Wild104; the MiVOLO224 rows of Tables 5 and 7, which carry the citation of the earlier MiVOLO paper (reference 14). The paper does not state the Adience split or whether its open-source supplementary training data includes Adience or FairFace. Table 7 does not include the vanilla multimodal models, although the text of section 4.1 announces a comparison with multimodal approaches.'
