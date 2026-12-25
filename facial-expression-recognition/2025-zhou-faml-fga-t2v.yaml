@@ -1,0 +1,101 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-loss, feature fusion and improved top-two-voting ensemble for facial expression recognition in the wild
+  authors:
+  - Guangyao Zhou
+  - Yuanlun Xie
+  - Yiqin Fu
+  - Zhaokun Wang
+  year: 2025
+  venue: Neural Networks
+  doi: 10.1016/j.neunet.2024.106937
+  arxiv: '2311.03478'
+method: R18+FAML-FGA-T2V
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: R18+FAML
+  protocol_stated: 7 classes. 12271 training and 3068 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Single network.
+  protocol_id: null
+  metric: accuracy
+  value: 90.32
+  source: Table 5
+  checked: false
+- dataset: AffectNet
+  method: R18+FAML
+  protocol_stated: 8 classes. AffectNet-8, 4000 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Single network.
+  protocol_id: null
+  metric: accuracy
+  value: 62.17
+  source: Table 5
+  checked: false
+- dataset: AffectNet
+  method: R18+FAML
+  protocol_stated: 7 classes. AffectNet-7, 3500 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Single network.
+  protocol_id: null
+  metric: accuracy
+  value: 65.83
+  source: Table 5
+  checked: false
+- dataset: RAF-DB
+  method: R18+FAML-FGA
+  protocol_stated: 7 classes. 12271 training and 3068 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Single network with genetic feature fusion among networks.
+  protocol_id: null
+  metric: accuracy
+  value: 90.51
+  source: Table 5
+  checked: false
+- dataset: AffectNet
+  method: R18+FAML-FGA
+  protocol_stated: 8 classes. AffectNet-8, 4000 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Single network with genetic feature fusion among networks.
+  protocol_id: null
+  metric: accuracy
+  value: 62.29
+  source: Table 5
+  checked: false
+- dataset: AffectNet
+  method: R18+FAML-FGA
+  protocol_stated: 7 classes. AffectNet-7, 3500 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Single network with genetic feature fusion among networks.
+  protocol_id: null
+  metric: accuracy
+  value: 65.89
+  source: Table 5
+  checked: false
+- dataset: RAF-DB
+  method: R18+FAML-FGA-T2V(6)
+  protocol_stated: 7 classes. 12271 training and 3068 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Top Two Voting ensemble of 6 networks.
+  protocol_id: null
+  metric: accuracy
+  value: 91.59
+  source: Table 5
+  checked: false
+- dataset: AffectNet
+  method: R18+FAML-FGA-T2V(6)
+  protocol_stated: 8 classes. AffectNet-8, 4000 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Top Two Voting ensemble of 6 networks.
+  protocol_id: null
+  metric: accuracy
+  value: 63.27
+  source: Table 5
+  checked: false
+- dataset: AffectNet
+  method: R18+FAML-FGA-T2V(6)
+  protocol_stated: 7 classes. AffectNet-7, 3500 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Top Two Voting ensemble of 6 networks.
+  protocol_id: null
+  metric: accuracy
+  value: 66.63
+  source: Table 5
+  checked: false
+- dataset: RAF-DB
+  method: R18+FAML-FGA-T2V(8)
+  protocol_stated: 7 classes. 12271 training and 3068 test images. ResNet-18 pre-trained on Ms-Celeb-1M, aligned inputs of 224 x 224. Top Two Voting ensemble of 8 networks.
+  protocol_id: null
+  metric: accuracy
+  value: 91.75
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v2. Table 5 writes the models without the R18+ prefix (FAML, FAML-FGA, FAML-FGA-T2V(6), FAML-FGA-T2V(8)). The paper calls the AffectNet evaluation images test data. Not recorded: ablations (Tables 1, 2 and 4) and Top Two Voting on other backbones (Table 6). Table 1 gives 85.33 for the first rank of RI18 while the text gives 85.53.'

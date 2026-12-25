@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Occlusion-Adaptive Deep Network for Robust Facial Expression Recognition
+  authors:
+  - Hui Ding
+  - Peng Zhou
+  - Rama Chellappa
+  year: 2020
+  venue: IEEE International Joint Conference on Biometrics (IJCB)
+  doi: 10.1109/ijcb48548.2020.9304923
+  arxiv: '2005.06040'
+method: OADN
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. OADN, ResNet50 backbone with landmark-guided attention branch and facial region branch, aligned 224 x 224 input, single test image, scores of the two branches averaged. Seven basic expressions, 12,271 training and 3,068 test images. Pre-trained on ImageNet. Column Average Accuracy; the text calls it total accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 87.16
+  source: Table 1
+  checked: false
+- dataset: RAF-DB
+  protocol_stated: 7 classes. OADN, ResNet50 backbone with landmark-guided attention branch and facial region branch, aligned 224 x 224 input, single test image, scores of the two branches averaged. Seven basic expressions, 12,271 training and 3,068 test images. Pre-trained on the VGGFace2 face recognition dataset. Column Average Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 89.83
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. OADN, ResNet50 backbone with landmark-guided attention branch and facial region branch, aligned 224 x 224 input, single test image, scores of the two branches averaged. Neutral and six basic emotions, 280,000 training images and 3,500 validation images used for testing. Pre-trained on ImageNet. Column Average Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 61.89
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. OADN, ResNet50 backbone with landmark-guided attention branch and facial region branch, aligned 224 x 224 input, single test image, scores of the two branches averaged. Neutral and six basic emotions, 280,000 training images and 3,500 validation images used for testing. Pre-trained on the VGGFace2 face recognition dataset. Column Average Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 64.06
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Tables 1 and 2 head the column "Average Accuracy", while Section 4.2 says the total accuracy metric is adopted and Section 4.3 calls 87.16 the total accuracy. Each table lists OADN twice; the text ties the higher value to pre-training on VGGFace2. Not recorded: Occlusion-AffectNet, Pose-AffectNet, Occlusion-FERPlus, Pose-FERPlus (subsets) and FED-RO.'

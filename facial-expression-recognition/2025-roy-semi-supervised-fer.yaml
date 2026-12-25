@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Exploring the Boundaries of Semi-Supervised Facial Expression Recognition Using In-Distribution, Out-of-Distribution, and Unconstrained Data
+  authors:
+  - Shuvendu Roy
+  - Ali Etemad
+  year: 2025
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2024.3424882
+  arxiv: '2306.01229'
+method: null
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/ShuvenduRoy/SSL_FER_OOD
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: Supervised ResNet-50
+  protocol_stated: Number of classes not stated. ResNet-50. Supervised training only, all training labels; column Supervised All data. RAF-DB with about 12K training and 3K test images.
+  protocol_id: null
+  metric: accuracy
+  value: 80.47
+  source: Table 2
+  checked: false
+- dataset: RAF-DB
+  method: Best semi-supervised method (not named)
+  protocol_stated: Number of classes not stated. ResNet-50. All labelled data with in-distribution unlabelled data (the remaining samples of the same dataset); column Semi-sup. (best) All data. RAF-DB with about 12K training and 3K test images.
+  protocol_id: null
+  metric: accuracy
+  value: 81.75
+  source: Table 2
+  checked: false
+- dataset: RAF-DB
+  method: Best semi-supervised method (not named)
+  protocol_stated: Number of classes not stated. ResNet-50. All labelled data with out-of-distribution unlabelled data (the AffectNet training set without labels); column OOD/All. RAF-DB with about 12K training and 3K test images.
+  protocol_id: null
+  metric: accuracy
+  value: 83.73
+  source: Table 4
+  checked: false
+- dataset: RAF-DB
+  method: Best semi-supervised method (not named)
+  protocol_stated: Number of classes not stated. ResNet-50. All labelled data with unconstrained unlabelled data (the AffectNet training set without labels, Section 4.5.1); column Unc./All. RAF-DB with about 12K training and 3K test images.
+  protocol_id: null
+  metric: accuracy
+  value: 82.75
+  source: Table 6
+  checked: false
+- dataset: AffectNet
+  method: Supervised ResNet-50
+  protocol_stated: 8 classes. ResNet-50. Supervised training only, all training labels; column Supervised All data. AffectNet validation set; the paper describes AffectNet with 8 emotions (Section 4.1) but also gives 1750 labelled images for 250 per class (Section 4.3.4).
+  protocol_id: null
+  metric: accuracy
+  value: 54.91
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  method: Best semi-supervised method (not named)
+  protocol_stated: 8 classes. ResNet-50. All labelled data with in-distribution unlabelled data (the remaining samples of the same dataset); column Semi-sup. (best) All data. AffectNet validation set; the paper describes AffectNet with 8 emotions (Section 4.1) but also gives 1750 labelled images for 250 per class (Section 4.3.4).
+  protocol_id: null
+  metric: accuracy
+  value: 55.56
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  method: Best semi-supervised method (not named)
+  protocol_stated: 8 classes. ResNet-50. All labelled data with unconstrained unlabelled data (the AffectNet training set without labels, Section 4.5.1); column Unc./All. AffectNet validation set; the paper describes AffectNet with 8 emotions (Section 4.1) but also gives 1750 labelled images for 250 per class (Section 4.3.4).
+  protocol_id: null
+  metric: accuracy
+  value: 57.65
+  source: Table 6
+  checked: false
+notes: Read arXiv v2. Compares 11 semi-supervised methods with in-distribution, out-of-distribution and unconstrained unlabelled data. FER13 values are not recorded because the paper states that accuracy is measured on a validation set (Sections 3, 4.4.1 and 4.5.1). The paper also uses the term validation set for RAF-DB, for which it describes only training and test images. KDEF and DDCF results (Table 7), the sensitivity studies (Figures 5 to 8) and the labelled-percentage curves (Figure 9) are not recorded. Table 8 covers FER13 only. Section 4.1 says CelebA is used for the unconstrained experiments, while Section 4.5.1 names the AffectNet training set as the unlabelled data. The number of AffectNet classes is described as 8 (Section 4.1), but 1750 labelled images for 250 per class (Section 4.3.4) corresponds to 7. Values obtained with a part of the training labels (semi-supervised settings) or without training on the dataset (zero-shot) are not recorded.

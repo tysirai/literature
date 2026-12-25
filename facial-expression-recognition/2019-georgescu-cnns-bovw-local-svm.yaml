@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Local Learning With Deep and Handcrafted Features for Facial Expression Recognition
+  authors:
+  - Mariana-Iuliana Georgescu
+  - Radu Tudor Ionescu
+  - Marius Popescu
+  year: 2019
+  venue: IEEE Access
+  doi: 10.1109/access.2019.2917266
+  arxiv: '1804.10892'
+method: CNNs and BOVW + local SVM
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FER2013
+  protocol_stated: 7 classes. Combination of BOVW features and deep features of pre-trained VGG-face, fine-tuned VGG-face, fine-tuned VGG-f and VGG-13, local SVM on 200 nearest neighbors. Private test set of 3589 images, without horizontal flip augmentation. Column FER.
+  protocol_id: null
+  metric: accuracy
+  value: 74.92
+  source: Table 1
+  checked: false
+- dataset: FER2013
+  protocol_stated: 7 classes. Combination of BOVW features and deep features of pre-trained VGG-face, fine-tuned VGG-face, fine-tuned VGG-f and VGG-13, local SVM on 200 nearest neighbors. Private test set of 3589 images, with horizontal flip augmentation. Column FER (aug.).
+  protocol_id: null
+  metric: accuracy
+  value: 75.42
+  source: Table 1
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. Combination of BOVW features and deep features of pre-trained VGG-face, fine-tuned VGG-face, fine-tuned VGG-f and VGG-13, local SVM on 200 nearest neighbors. Test set of 3137 images, without horizontal flip augmentation. Column FER+.
+  protocol_id: null
+  metric: accuracy
+  value: 87.76
+  source: Table 1
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. Combination of BOVW features and deep features of pre-trained VGG-face, fine-tuned VGG-face, fine-tuned VGG-f and VGG-13, local SVM on 200 nearest neighbors. Test set of 3137 images, with horizontal flip augmentation. Column FER+ (aug.).
+  protocol_id: null
+  metric: accuracy
+  value: 87.25
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 8 classes. Combination of BOVW features and deep features of pre-trained VGG-face, fine-tuned VGG-face, fine-tuned VGG-f and VGG-13, local SVM on 200 nearest neighbors. Validation set, training down-sampled to 88021 images, without horizontal flip augmentation. Column AffectNet 8-way.
+  protocol_id: null
+  metric: accuracy
+  value: 59.45
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 8 classes. Combination of BOVW features and deep features of pre-trained VGG-face, fine-tuned VGG-face, fine-tuned VGG-f and VGG-13, local SVM on 200 nearest neighbors. Validation set, training down-sampled to 88021 images, with horizontal flip augmentation. Column AffectNet 8-way (aug.).
+  protocol_id: null
+  metric: accuracy
+  value: 59.58
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. Combination of BOVW features and deep features of pre-trained VGG-face, fine-tuned VGG-face, fine-tuned VGG-f and VGG-13, local SVM on 200 nearest neighbors. Validation set without the 500 contempt images, training down-sampled, without horizontal flip augmentation. Column AffectNet 7-way.
+  protocol_id: null
+  metric: accuracy
+  value: 62.94
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. Combination of BOVW features and deep features of pre-trained VGG-face, fine-tuned VGG-face, fine-tuned VGG-f and VGG-13, local SVM on 200 nearest neighbors. Validation set without the 500 contempt images, training down-sampled, with horizontal flip augmentation. Column AffectNet 7-way (aug.).
+  protocol_id: null
+  metric: accuracy
+  value: 63.31
+  source: Table 1
+  checked: false
+notes: Read arXiv v7. Recorded are the local SVM rows, with and without augmentation by horizontal flips. The combination with a global SVM (73.34, 73.25 on FER2013; 86.68, 86.96 on FER+; 59.20, 59.30 on AffectNet 8-way; 63.20, 62.91 on AffectNet 7-way, without and with augmentation) and the single components (Table 2) are comparison and ablation rows and are not recorded.

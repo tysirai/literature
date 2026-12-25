@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Uncertain Facial Expression Recognition via Multi-Task Assisted Correction
+  authors:
+  - Yang Liu
+  - Xingming Zhang
+  - Janne Kauttonen
+  - Guoying Zhao
+  year: 2024
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2023.3301209
+  arxiv: '2212.07144'
+method: MTAC
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: MTAC (ResNet-18)
+  protocol_stated: 7 classes. Six basic emotions and neutral, 12,271 training and 3,368 test samples. ResNet-18 backbone pretrained on MS-Celeb-1M, input 224x224, pseudo AU labels from OpenFace 2.0, VA branch disabled. Table VI, column RAF-DB.
+  protocol_id: null
+  metric: accuracy
+  value: 88.45
+  source: Table VI
+  checked: false
+  notes: Tables I to III, which appear to use ResNet-18, give 89.31 for the full framework; Table II gives 88.45 for the setting without class-oriented weight.
+- dataset: RAF-DB
+  method: MTAC (DenseNet)
+  protocol_stated: 7 classes. Six basic emotions and neutral, 12,271 training and 3,368 test samples. DenseNet backbone pretrained on MS-Celeb-1M, input 224x224, pseudo AU labels from OpenFace 2.0, VA branch disabled. Table VI, column RAF-DB.
+  protocol_id: null
+  metric: accuracy
+  value: 89.31
+  source: Table VI
+  checked: false
+- dataset: AffectNet
+  method: MTAC (ResNet-18)
+  protocol_stated: 8 classes. Table VI, column AffectNet with the mark for 8-category classification. ResNet-18 backbone pretrained on MS-Celeb-1M, input 224x224, auxiliary valence-arousal and action unit (pseudo labels from OpenFace 2.0) tasks.
+  protocol_id: null
+  metric: accuracy
+  value: 61.58
+  source: Table VI
+  checked: false
+- dataset: AffectNet
+  method: MTAC (DenseNet)
+  protocol_stated: 8 classes. Table VI, column AffectNet with the mark for 8-category classification. DenseNet backbone pretrained on MS-Celeb-1M, input 224x224, auxiliary valence-arousal and action unit (pseudo labels from OpenFace 2.0) tasks.
+  protocol_id: null
+  metric: accuracy
+  value: 61.9
+  source: Table VI
+  checked: false
+- dataset: AffectNet
+  method: MTAC (ResNet-18)
+  protocol_stated: 7 classes. Six basic emotions and neutral, 283,901 training and 3,500 test images. ResNet-18 backbone pretrained on MS-Celeb-1M, input 224x224, auxiliary valence-arousal and action unit (pseudo labels from OpenFace 2.0) tasks. Table VII, multi-task comparison, column Category.
+  protocol_id: null
+  metric: accuracy
+  value: 65.09
+  source: Table VII
+  checked: false
+- dataset: AffectNet
+  method: MTAC (DenseNet)
+  protocol_stated: 7 classes. Six basic emotions and neutral, 283,901 training and 3,500 test images. DenseNet backbone pretrained on MS-Celeb-1M, input 224x224, auxiliary valence-arousal and action unit (pseudo labels from OpenFace 2.0) tasks. Table VII, multi-task comparison, column Category.
+  protocol_id: null
+  metric: accuracy
+  value: 65.8
+  source: Table VII
+  checked: false
+notes: 'Read arXiv v1. Not recorded: Aff-Wild2 (7 classes, subset of the multi-task challenge), valence and arousal CCC, the ablation tables (I to III), the synthetic label noise results (Table IV), and training on automatically labelled AffectNet data (Table V). The RAF-DB test set is given as 3,368 samples, which with 12,271 training samples does not add up to the stated 15,339 images. Table VI reports 8-category AffectNet results, while Section IV-A states that six basic emotions and neutral are selected and Table VII gives higher AffectNet values without the 8-category mark.'

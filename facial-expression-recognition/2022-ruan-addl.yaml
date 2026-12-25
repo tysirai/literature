@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Deep Disturbance-Disentangled Learning for Facial Expression Recognition
+  authors:
+  - Delian Ruan
+  - Rongyun Mo
+  - Yan Yan
+  - Si Chen
+  - Jing-Hao Xue
+  - Hanzi Wang
+  year: 2022
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-021-01556-7
+  arxiv: null
+method: ADDL
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/delian11/ADDL
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. 12,271 training and 3,068 test images. ADDL with ResNet-18 pretrained on MS-Celeb-1M, disturbance feature extraction model trained on Multi-PIE and RAF-DB; face cropped by eye positions, resized to 256x256 and cropped to 224x224. Column RAF-DB under Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 89.34
+  source: Table 9
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. 283,901 training images and 3,500 validation images used for testing. ADDL with ResNet-18 pretrained on MS-Celeb-1M, disturbance feature extraction model trained on Multi-PIE and RAF-DB; face cropped by eye positions, resized to 256x256 and cropped to 224x224. Column Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 66.2
+  source: Table 11
+  checked: false
+notes: Read the open-access copy of the publisher. Also reports CK+, MMI and Oulu-CASIA (ten-fold, Table 8), SFEW (Table 9), Aff-Wild2 validation set (F1, accuracy and overall score, Table 10) and valence and arousal estimation on AffectNet, not recorded. Tables 3, 5, 6 and 7 are ablations.

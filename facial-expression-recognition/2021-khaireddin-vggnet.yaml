@@ -1,0 +1,27 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Facial Emotion Recognition: State of the Art Performance on FER2013'
+  authors:
+  - Yousif Khaireddin
+  - Zhuofa Chen
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2105.03588'
+method: VGGNet
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FER2013
+  protocol_stated: 7 classes. VGGNet variant (4 convolutional stages, 3 fully connected layers), no extra training data, final 50 epochs of tuning with cosine annealing on the combined official training and validation sets, augmentation with ten crops of size 40x40, standard ten-crop averaging at test. Column Testing Accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 73.28
+  source: Table 1
+  checked: false
+  notes: The text says the official test set is left unaltered; the captions of Table 2 and Figure 4 call it the public test set.
+notes: Read the arXiv copy downloaded on 2026-12-24. The value before the extra tuning is 73.06% (Table 1, training set only); the other rows of Table 1 are tuning variants and are not recorded. Validation accuracies are reported in the text and figures. The captions of Table 2 and Figure 4 name the public test set, while the text describes training on the official training set, validation on the validation set and testing on the test set, and the final model is trained with the validation set added to the training data.

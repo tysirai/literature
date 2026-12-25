@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Ada-DF: An Adaptive Label Distribution Fusion Network For Facial Expression Recognition'
+  authors:
+  - Shu Liu
+  - Yan Xu
+  - Tongming Wan
+  - Xiaoyan Kui
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.15714'
+method: Ada-DF
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/taylor-xy0827/Ada-DF
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: Ada-DF (ResNet18)
+  protocol_stated: 7 classes. Ada-DF with ResNet18 backbone pre-trained on MS-Celeb-1M, faces detected and aligned with MTCNN, input 100x100, RandAugment, random horizontal flipping and random erasing. Single-label subset, 12271 training and 2478 test images. Column "RAF-DB" of total accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 90.04
+  source: Table 3
+  checked: false
+- dataset: RAF-DB
+  method: Ada-DF (ResNet50)
+  protocol_stated: 7 classes. Ada-DF with ResNet50 backbone pre-trained on MS-Celeb-1M, faces detected and aligned with MTCNN, input 100x100, RandAugment, random horizontal flipping and random erasing. Single-label subset, 12271 training and 2478 test images. Column "RAF-DB" of total accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 90.35
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: Ada-DF (ResNet18)
+  protocol_stated: 7 classes. Ada-DF with ResNet18 backbone pre-trained on MS-Celeb-1M, faces detected and aligned with MTCNN, input 100x100, RandAugment, random horizontal flipping and random erasing. Only the 7 basic expression labels (contempt removed); the paper says the test set has 3999 images. Column "AffectNet" of total accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 65.34
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  method: Ada-DF (ResNet50)
+  protocol_stated: 7 classes. Ada-DF with ResNet50 backbone pre-trained on MS-Celeb-1M, faces detected and aligned with MTCNN, input 100x100, RandAugment, random horizontal flipping and random erasing. Only the 7 basic expression labels (contempt removed); the paper says the test set has 3999 images. Column "AffectNet" of total accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 65.68
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: the SFEW validation set, ablations of hyperparameters and distributions (Tables 1 and 2) and RAF-DB with synthetic label noise (Table 4). The AffectNet description mentions 8 labeled expressions and a test set of 3999 images, while the evaluation uses 7 classes. The text states "ResNet18 by default" for the backbone; Table 3 gives both ResNet18 and ResNet50.'

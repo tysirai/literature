@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Facial Emotion Recognition (FER) Through Custom Lightweight CNN Model: Performance Evaluation in Public Datasets'
+  authors:
+  - Mustafa Can Gursesli
+  - Sara Lombardi
+  - Mirko Duradoni
+  - Leonardo Bocchi
+  - Andrea Guazzini
+  - Antonio Lanata
+  year: 2024
+  venue: IEEE Access
+  doi: 10.1109/access.2024.3380847
+  arxiv: null
+method: CLCM
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FER2013
+  protocol_stated: '7 classes. FER-2013, test set kept at its original number (3589 test images in the dataset description); split not stated (public or private test). CLCM: MobileNetV2 transfer learning with the first bottleneck block frozen and a new fully connected classifier; input converted to grayscale and resized to 224x224; augmentation with rotation, horizontal flip, shear, zoom and shifts; validation set of 20% of the original train set. Column Overall Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 63
+  source: Table 4
+  checked: false
+- dataset: RAF-DB
+  protocol_stated: '7 classes. Seven basic emotions of RAF-DB (train 12,271, test 3,068). CLCM: MobileNetV2 transfer learning with the first bottleneck block frozen and a new fully connected classifier; input converted to grayscale and resized to 224x224; augmentation with rotation, horizontal flip, shear, zoom and shifts; validation set of 20% of the original train set. Column Overall Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 84
+  source: Table 4
+  checked: false
+- dataset: AffectNet
+  protocol_stated: '7 classes. AffectNet-7, manually annotated; the original validation set used as test set (test 3,500). CLCM: MobileNetV2 transfer learning with the first bottleneck block frozen and a new fully connected classifier; input converted to grayscale and resized to 224x224; augmentation with rotation, horizontal flip, shear, zoom and shifts; validation set of 20% of the original train set. Column Overall Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 54
+  source: Table 4
+  checked: false
+notes: Read the open-access copy of the publisher. The copy is the accepted author version (IEEE Access, not fully edited). The MobileNetV2 and ShuffleNetV2 comparison rows are not recorded. Also reports CK+ as a cross-dataset test of models trained on FER-2013, RAF-DB and AffectNet (not recorded), per-class accuracies and confusion matrices. The discussion gives 83% for CLCM on RAF-DB, while Table 4 and the abstract give 84%. Section V.A gives 3,995 train and 958 test images for FER-2013, while Section III gives 28709 train and 3589 test images.

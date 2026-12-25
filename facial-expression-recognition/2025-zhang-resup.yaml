@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ReSup: Reliable Label Noise Suppression for Facial Expression Recognition'
+  authors:
+  - Xiang Zhang
+  - Yan Lu
+  - Huan Yan
+  - Jinyang Huang
+  - Yu Gu
+  - Yusheng Ji
+  - Zhi Liu
+  - Bin Liu
+  year: 2025
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2025.3549017
+  arxiv: '2305.17895'
+method: ReSup
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/purpleleaves007/FERDenoise
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. ReSup, column RAF-DB, Table 3 (original labels). Two ResNet-18 networks trained jointly, one pretrained on MS-Celeb-1M and one on ImageNet, only the first used at test; images aligned and cropped with three landmarks, 224x224. 12,271 training and 3,068 test images.
+  protocol_id: null
+  metric: accuracy
+  value: 89.7
+  source: Table 3
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. ReSup, column FERPlus, Table 3 (original labels). Two ResNet-18 networks trained jointly, one pretrained on MS-Celeb-1M and one on ImageNet, only the first used at test; images aligned and cropped with three landmarks, 224x224.
+  protocol_id: null
+  metric: accuracy
+  value: 88.85
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. ReSup, column AffectNet, Table 3 (original labels). Two ResNet-18 networks trained jointly, one pretrained on MS-Celeb-1M and one on ImageNet, only the first used at test; images aligned and cropped with three landmarks, 224x224. Approximately 280,000 training and 3,500 test images, the classes are the same as RAF-DB.
+  protocol_id: null
+  metric: accuracy
+  value: 65.46
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the results with 10%, 20% and 30% synthetic noise in the training labels (Table 1), the ablations (Table 2), other backbones (Table 4), ExpW and the cross-dataset test from ExpW to RAF-DB, and CIFAR-10. Table 3 names no metric for its columns. The paper says the code will be released after acceptance and prints the repository link in the abstract.'

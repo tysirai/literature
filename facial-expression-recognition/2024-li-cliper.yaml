@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CLIPER: A Unified Vision-Language Framework for In-the-Wild Facial Expression Recognition'
+  authors:
+  - Hanting Li
+  - Hongjing Niu
+  - Zhaoqing Zhu
+  - Feng Zhao
+  year: 2024
+  venue: IEEE International Conference on Multimedia and Expo (ICME)
+  doi: 10.1109/icme57554.2024.10687508
+  arxiv: '2303.00193'
+method: CLIPER
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: '7 classes. CLIPER: CLIP ViT-B/16 backbone, multiple expression text descriptors and two-stage training; input 224x224; accuracy (weighted average recall). Seven basic expressions (12,271 training and 3,068 test images). Column RAF-DB (%).'
+  protocol_id: null
+  metric: accuracy
+  value: 91.61
+  source: Table IV
+  checked: false
+- dataset: AffectNet
+  protocol_stated: '7 classes. CLIPER: CLIP ViT-B/16 backbone, multiple expression text descriptors and two-stage training; input 224x224; accuracy (weighted average recall). Training and testing without contempt; oversampling of the training set. Column AffectNet-7/8 (%), first number.'
+  protocol_id: null
+  metric: accuracy
+  value: 66.29
+  source: Table IV
+  checked: false
+- dataset: AffectNet
+  protocol_stated: '8 classes. CLIPER: CLIP ViT-B/16 backbone, multiple expression text descriptors and two-stage training; input 224x224; accuracy (weighted average recall). Training and testing with contempt; oversampling of the training set. Column AffectNet-7/8 (%), second number.'
+  protocol_id: null
+  metric: accuracy
+  value: 61.98
+  source: Table IV
+  checked: false
+notes: Read arXiv v1. Also reports UAR and WAR on DFEW, AFEW and FERV39K (Table V), not recorded. Tables I to III are prompt learning, fine-tuning and hyperparameter ablations on RAF-DB and FERV39K, not recorded. The dataset section describes the AffectNet training set as 283,901 images of seven expressions but names eight including contempt, with 4,000 test images (500 per expression).

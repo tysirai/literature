@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Learn from All: Erasing Attention Consistency for Noisy Label Facial Expression Recognition'
+  authors:
+  - Yuhang Zhang
+  - Chengrui Wang
+  - Xu Ling
+  - Weihong Deng
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-19809-0_24
+  arxiv: '2207.10299'
+method: Erasing Attention Consistency (EAC)
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/zyh-uaiaaaa/Erasing-Attention-Consistency
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. 12,271 training and 3,068 test images. ResNet-18 pre-trained on MS-Celeb-1M, faces aligned and cropped with three landmarks, resized to 224 x 224, horizontal flip and random erasing. Column Acc. (%).
+  protocol_id: null
+  metric: accuracy
+  value: 89.99
+  source: Table 6
+  checked: false
+- dataset: FERPlus
+  protocol_stated: Number of classes not stated. Most voting category as annotation, 28,709 training and 3,589 test images. ResNet-18 pre-trained on MS-Celeb-1M, faces aligned and cropped with three landmarks, resized to 224 x 224, horizontal flip and random erasing. Column Acc. (%).
+  protocol_id: null
+  metric: accuracy
+  value: 89.64
+  source: Table 6
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. Test with 7 classes on AffectNet (mark on the EAC row). ResNet-18 pre-trained on MS-Celeb-1M, faces aligned and cropped with three landmarks, resized to 224 x 224, horizontal flip and random erasing. Column Acc. (%).
+  protocol_id: null
+  metric: accuracy
+  value: 65.32
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v2. Not recorded: noisy label experiments on RAF-DB, FERPlus and AffectNet (Table 1, mean of the last 5 epochs), backbone study on RAF-DB (Table 2, which gives ResNet-50 + EAC 90.35 without noise), ablations (Tables 3 and 4), CIFAR100 and Tiny-ImageNet (Table 5). The dataset description of AffectNet says 4,000 test images labeled with eight classes, while the value of Table 6 is marked as a test with 7 classes.'

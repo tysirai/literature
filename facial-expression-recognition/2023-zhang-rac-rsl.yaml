@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Leave No Stone Unturned: Mine Extra Knowledge for Imbalanced Facial Expression Recognition'
+  authors:
+  - Yuhang Zhang
+  - Yaqi Li
+  - Lixiong Qin
+  - Xuannan Liu
+  - Weihong Deng
+  year: 2023
+  venue: Advances in Neural Information Processing Systems 36
+  doi: 10.52202/075280-0634
+  arxiv: '2310.19636'
+method: re-balanced attention consistency and re-balanced smooth labels
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/zyh-uaiaaaa
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: ResNet-18+Ours
+  protocol_stated: 7 classes. ResNet-18 pretrained on MS-Celeb-1M. 7 basic expressions, 12,271 training and 3,068 test images; faces detected and aligned with MTCNN, input 224x224. Column Overall, last epoch accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 89.77
+  source: Table 1
+  checked: false
+- dataset: RAF-DB
+  method: MobileNet+Ours
+  protocol_stated: 7 classes. Backbone MobileNet (pretraining of this backbone not stated in Section 4.5). 7 basic expressions, 12,271 training and 3,068 test images; faces detected and aligned with MTCNN, input 224x224. Column Overall.
+  protocol_id: null
+  metric: accuracy
+  value: 86.15
+  source: Table 5
+  checked: false
+- dataset: RAF-DB
+  method: ResNet-50+Ours
+  protocol_stated: 7 classes. Backbone ResNet-50 (pretraining of this backbone not stated in Section 4.5). 7 basic expressions, 12,271 training and 3,068 test images; faces detected and aligned with MTCNN, input 224x224. Column Overall.
+  protocol_id: null
+  metric: accuracy
+  value: 90.29
+  source: Table 5
+  checked: false
+- dataset: RAF-DB
+  method: Swin-T+Ours
+  protocol_stated: 7 classes. Backbone Tiny Swin Transformer (pretraining of this backbone not stated in Section 4.5). 7 basic expressions, 12,271 training and 3,068 test images; faces detected and aligned with MTCNN, input 224x224. Column Overall.
+  protocol_id: null
+  metric: accuracy
+  value: 92.31
+  source: Table 5
+  checked: false
+- dataset: AffectNet
+  method: ResNet-18+Ours
+  protocol_stated: 7 classes. ResNet-18 pretrained on MS-Celeb-1M, faces aligned with MTCNN, input 224x224. Column Mean; the paper states that the test set of AffectNet is balanced (4,000 test images), so the mean accuracy is the same as the overall accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 65.73
+  source: Table 2
+  checked: false
+- dataset: AffectNet
+  method: ResNet-18+Ours
+  protocol_stated: 8 classes. ResNet-18 pretrained on MS-Celeb-1M, faces aligned with MTCNN, input 224x224. Column Mean; the paper states that the test set of AffectNet is balanced (4,000 test images), so the mean accuracy is the same as the overall accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 62.16
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The method has no acronym in the paper (rows Ours). Table 1 also prints Ours (best), 89.80 overall on RAF-DB (best epoch), not recorded. Mean class accuracy is printed for RAF-DB and not recorded. FERPlus is evaluated only with 7 classes and artificially imbalanced training sets (imbalance factors 50, 100, 150; Table 4), and RAF-DB also with such sets (Table 3); these rows and the ablations (Tables 6 and 7) are not recorded. The code link printed in the abstract is the account page of an author, not a repository.

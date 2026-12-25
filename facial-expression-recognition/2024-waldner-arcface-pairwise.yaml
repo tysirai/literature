@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Pairwise Discernment of AffectNet Expressions with ArcFace
+  authors:
+  - Dylan Waldner
+  - Shyamal Mitra
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.01860'
+method: ArcFace fine-tuned with pairwise discernment
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet
+  method: ArcFace, trained on artificially balanced dataset
+  protocol_stated: 8 classes. ArcFace ResNet100 pretrained on MS1MV2, fine-tuned on AffectNet, input 112 x 112. Trained on an artificially balanced training set (weighted random sampler). Balanced test set of 3,999 images (500 per class, 499 contempt; the paper notes that the official test set is withheld). Column Balanced Test Data Set, Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 44.0
+  source: Table 4
+  checked: false
+  notes: Printed as 44.
+- dataset: AffectNet
+  method: ArcFace, trained on naturally skewed dataset
+  protocol_stated: 8 classes. ArcFace ResNet100 pretrained on MS1MV2, fine-tuned on AffectNet, input 112 x 112. Trained on the naturally skewed training set. Balanced test set of 3,999 images (500 per class, 499 contempt; the paper notes that the official test set is withheld). Column Balanced Test Data Set, Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 40.8
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. The paper calls the balanced set the AffectNet test set; its class counts are given in Table 3. Not recorded: the accuracies on the skewed subset of that set (Table 4: 67.4 and 74.7), the training and validation metrics on the skewed data (Table 2, validation accuracy 74.226), the accuracies on pairs of classes (Tables 5 and 6), and the approximate validation accuracies of ResNeXt and EfficientNet given in the text.'

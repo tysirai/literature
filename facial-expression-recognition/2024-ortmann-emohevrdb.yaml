@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'EmojiHeroVR: A Study on Facial Expression Recognition Under Partial Occlusion from Head-Mounted Displays'
+  authors:
+  - Thorben Ortmann
+  - Qi Wang
+  - Larissa Putzar
+  year: 2024
+  venue: 12th International Conference on Affective Computing and Intelligent Interaction (ACII)
+  doi: 10.1109/acii63134.2024.00014
+  arxiv: '2410.03331'
+method: null
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/thorbenortmann/emoji-hero-vr-database
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet
+  method: EfficientNet-B0
+  protocol_stated: 7 classes. AffectNet-7 (contempt images removed from the 8-class AffectNet), predefined validation set of 500 images per class used as the test set, validation set split from the training data. EfficientNet-B0 pre-trained on ImageNet and fine-tuned, 224x224, augmentation, class-weighted loss, no occlusion. Column Accuracy, %, 7 classes.
+  protocol_id: null
+  metric: accuracy
+  value: 64.31
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. The paper introduces the EmoHeVRDB database of faces occluded by a head-mounted display. Not recorded: EmoHeVRDB (69.84, and 74.74 with AffectNet-7-occl added to training), KDEF-SHR, the artificially occluded AffectNet-7-occl (52.57) and KDEF-SHR-occl, and cross-dataset results. The game model based on Poster++ was trained on a mix of datasets with artificial occlusion and is reported only with a validation accuracy of 61%.'

@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: Region Attention Networks for Pose and Occlusion Robust Facial Expression Recognition
+  authors:
+  - Kai Wang
+  - Xiaojiang Peng
+  - Jianfei Yang
+  - Debin Meng
+  - Yu Qiao
+  year: 2020
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2019.2956143
+  arxiv: '1905.04075'
+method: RAN
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: FERPlus
+  method: RAN-ResNet18
+  protocol_stated: 8 classes. ResNet-18 pre-trained on MS-Celeb-1M. Input 224x224, faces aligned with Dlib, original face and five fixed-position crops, region biased loss. Column Performance.
+  protocol_id: null
+  metric: accuracy
+  value: 88.55
+  source: Table VI
+  checked: false
+- dataset: FERPlus
+  method: RAN-VGG16
+  protocol_stated: 8 classes. VGG16 pre-trained on VGGFace (VGG Face), trained with label distribution as supervision. Input 224x224, faces aligned with Dlib, original face and five fixed-position crops, region biased loss. Column Performance.
+  protocol_id: null
+  metric: accuracy
+  value: 89.16
+  source: Table VI
+  checked: false
+- dataset: AffectNet
+  method: RAN-ResNet18
+  protocol_stated: 8 classes. Validation set of AffectNet, without oversampling. ResNet-18 pre-trained on MS-Celeb-1M. Input 224x224, faces aligned with Dlib, original face and five fixed-position crops, region biased loss. Column Performance.
+  protocol_id: null
+  metric: accuracy
+  value: 52.97
+  source: Table VII
+  checked: false
+- dataset: AffectNet
+  method: RAN-ResNet18+
+  protocol_stated: 8 classes. Validation set of AffectNet, with oversampling. ResNet-18 pre-trained on MS-Celeb-1M. Input 224x224, faces aligned with Dlib, original face and five fixed-position crops, region biased loss. Column Performance.
+  protocol_id: null
+  metric: accuracy
+  value: 59.5
+  source: Table VII
+  checked: false
+- dataset: RAF-DB
+  method: RAN-ResNet18
+  protocol_stated: Number of classes not stated. Only images with basic emotions, 12,271 training and 3,068 test images; overall accuracy. ResNet-18 pre-trained on MS-Celeb-1M, default setting. Input 224x224, faces aligned with Dlib, original face and five fixed-position crops, region biased loss. Column Performance.
+  protocol_id: null
+  metric: accuracy
+  value: 86.9
+  source: Table IX
+  checked: false
+notes: Read arXiv v2. Also reports SFEW (54.19% with ResNet-18, 56.4% with the fusion of ResNet-18 and VGG16), FED-RO and the occlusion and pose subsets of FERPlus, AffectNet and RAF-DB, which are not recorded, as are the ablation tables. The paper gives a link for its test subsets and no link to code.

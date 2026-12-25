@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'POSTER++: A simpler and stronger facial expression recognition network'
+  authors:
+  - Jiawei Mao
+  - Rui Xu
+  - Xuesong Yin
+  - Yuanqi Chang
+  - Binling Nie
+  - Aibin Huang
+  - Yigang Wang
+  year: 2025
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2024.110951
+  arxiv: '2301.12149'
+method: POSTER++
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. 12,271 training and 3,068 test images, backbone ir50 pre-trained on Ms-Celeb-1M, MobileFaceNet with frozen weights as facial landmark detector, random horizontal flipping and random erasing.
+  protocol_id: null
+  metric: accuracy
+  value: 92.21
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. Column AffectNet (7 cls), 3,500 validation images (500 per category), backbone ir50 pre-trained on Ms-Celeb-1M, MobileFaceNet with frozen weights as facial landmark detector, random horizontal flipping and random erasing.
+  protocol_id: null
+  metric: accuracy
+  value: 67.49
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 8 classes. Column AffectNet (8 cls), 4,000 validation images (500 per category), backbone ir50 pre-trained on Ms-Celeb-1M, MobileFaceNet with frozen weights as facial landmark detector, random horizontal flipping and random erasing.
+  protocol_id: null
+  metric: accuracy
+  value: 63.77
+  source: Table 3
+  checked: false
+  notes: The mean Acc column of Table 4 gives 63.76 for the same model.
+notes: 'Read arXiv v2, which is titled "POSTER V2: A simpler and stronger facial expression recognition network". Also reported and not recorded: CAER-S (Table 5 prints 93.00, the text 92.98) and the class-wise and mean class accuracy of Table 4 (RAF-DB mean 85.97). The appendix says that POSTER V2 reaches its highest accuracy on AffectNet (7 cls) early on the training and test sets and that training is therefore stopped early, and the same for AffectNet (8 cls).'

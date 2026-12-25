@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Ad-Corre: Adaptive Correlation-Based Loss for Facial Expression Recognition in the Wild'
+  authors:
+  - Ali Pourramezan Fard
+  - Mohammad H. Mahoor
+  year: 2022
+  venue: IEEE Access
+  doi: 10.1109/access.2022.3156598
+  arxiv: null
+method: Ad-Corre
+taxonomy:
+  task: facial-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet
+  protocol_stated: 7 classes. Contempt excluded, validation set with 500 images per class. Xception backbone with 7 embedded feature vectors, Ad-Corre loss with cross-entropy, faces cropped with the provided bounding boxes and scaled to 224 x 224, augmentation by rotation, crop, contrast and brightness. Row Accuracy (%).
+  protocol_id: null
+  metric: accuracy
+  value: 63.36
+  source: Table 2
+  checked: false
+- dataset: RAF-DB
+  protocol_stated: 7 classes. 12,271 training and 3,068 test images of the basic emotions and neutral. Xception backbone with 7 embedded feature vectors, Ad-Corre loss with cross-entropy, faces cropped with the provided bounding boxes and scaled to 224 x 224, augmentation by rotation, crop, contrast and brightness. Column Accuracy(%).
+  protocol_id: null
+  metric: accuracy
+  value: 86.96
+  source: Table 3
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: the FER2013 value 72.03 (Table 4), measured on the combination of the validation and test sets; the RAF-DB average accuracy 79.01 (mean of the diagonal of the confusion matrix); precision, recall and F1 (Tables 5 to 7); ablations on AffectNet (Tables 8 and 9); ResNet50 with the Ad-Corre loss (Table 10: 71.48 on FER-2013, 85.93 on RAF-DB, 62.78 on AffectNet). The paper says that the code and pretrained models are on Github but the text read prints no URL.'

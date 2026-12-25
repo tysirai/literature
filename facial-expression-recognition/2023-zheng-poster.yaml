@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'POSTER: A Pyramid Cross-Fusion Transformer Network for Facial Expression Recognition'
+  authors:
+  - Ce Zheng
+  - Matias Mendieta
+  - Chen Chen
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)
+  doi: 10.1109/iccvw60793.2023.00339
+  arxiv: '2204.04083'
+method: POSTER
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/zczcwh/POSTER
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  protocol_stated: 7 classes. 12,271 training and 3,068 testing images; IR50 image backbone pre-trained on MS-Celeb-1M and frozen MobileFaceNet landmark detector, column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 92.05
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. IR50 image backbone pre-trained on MS-Celeb-1M and frozen MobileFaceNet landmark detector, column Acc (7 cls).
+  protocol_id: null
+  metric: accuracy
+  value: 67.31
+  source: Table 1
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 8 classes. IR50 image backbone pre-trained on MS-Celeb-1M and frozen MobileFaceNet landmark detector, column Acc (8 cls).
+  protocol_id: null
+  metric: accuracy
+  value: 63.34
+  source: Table 1
+  checked: false
+- dataset: FERPlus
+  protocol_stated: 8 classes. Overall accuracy on the test set; IR50 image backbone pre-trained on MS-Celeb-1M and frozen MobileFaceNet landmark detector, column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 91.62
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Mean class accuracy is also printed (86.03 on RAF-DB, and per dataset in Table 2). The mean class accuracy of Table 2 on AffectNet 7 classes is 67.23, against an accuracy of 67.31 in Table 1. The smaller versions POSTER-T and POSTER-S appear only in the complexity comparison (Tables 7 and 8: 91.36 and 91.54 on RAF-DB, 66.86 and 67.13 on AffectNet 7 classes).'

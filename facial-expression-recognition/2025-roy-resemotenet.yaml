@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ResEmoteNet: Bridging Accuracy and Loss Reduction in Facial Emotion Recognition'
+  authors:
+  - Arnab Kumar Roy
+  - Hemant Kumar Kathania
+  - Adhitiya Sharma
+  - Abhishek Dey
+  - Md. Sarfaraj Alam Ansari
+  year: 2025
+  venue: IEEE Signal Processing Letters
+  doi: 10.1109/lsp.2024.3521321
+  arxiv: '2409.10545'
+method: ResEmoteNet
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/ArnabKumarRoy02/ResEmoteNet
+weights: null
+tysirai_model: null
+results:
+- dataset: FER2013
+  protocol_stated: 7 classes. Test Accuracy (%), split not stated (28,709 train and 3,589 test images), input 48x48, SGD, batch size 16, 80 epochs, class-weighted cross-entropy, random horizontal flip.
+  protocol_id: null
+  metric: accuracy
+  value: 79.79
+  source: Table III
+  checked: false
+- dataset: RAF-DB
+  protocol_stated: 7 classes. Test Accuracy (%), 12,271 train and 3,068 test images, image size 100x100, SGD, batch size 16, 80 epochs, class-weighted cross-entropy, random horizontal flip.
+  protocol_id: null
+  metric: accuracy
+  value: 94.76
+  source: Table III
+  checked: false
+- dataset: AffectNet
+  protocol_stated: 7 classes. Test Accuracy (%), AffectNet-7, 283,901 train and 3,500 test images (500 per class), input 224x224, SGD, batch size 16, 80 epochs, class-weighted cross-entropy, random horizontal flip.
+  protocol_id: null
+  metric: accuracy
+  value: 72.93
+  source: Table III
+  checked: false
+  notes: The abstract prints 72.39; Table III and the text of Section IV give 72.93.
+notes: 'Read arXiv v2. The abstract gives 72.39 for AffectNet-7 while Table III and Section IV give 72.93. The paper does not say whether the FER2013 test images are the public or the private test set. Also reported and not recorded: ExpW and the ablation on RAF-DB (Table IV).'

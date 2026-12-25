@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Uncertainty-aware Label Distribution Learning for Facial Expression Recognition
+  authors:
+  - Nhat Le
+  - Khanh Nguyen
+  - Quang Tran
+  - Erman Tjiputra
+  - Bac Le
+  - Anh Nguyen
+  year: 2023
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv56688.2023.00603
+  arxiv: '2209.10448'
+method: LDLVA
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/minhnhatvt/label-distribution-learning-fer-tf
+weights: https://github.com/minhnhatvt/label-distribution-learning-fer-tf
+tysirai_model: null
+results:
+- dataset: AffectNet
+  protocol_stated: 7 classes. Six basic emotions and neutral, about 280,000 training and 3,500 test images. ResNet-50 backbone, pretrained (data not named); aligned faces, random horizontal flip and 224x224 random crop in training, central crop at test; 30 epochs. Column Accuracy (%). Original datasets.
+  protocol_id: null
+  metric: accuracy
+  value: 66.23
+  source: Table 3
+  checked: false
+- dataset: RAF-DB
+  protocol_stated: 7 classes. ResNet-50 backbone, pretrained (data not named); aligned faces, random horizontal flip and 224x224 random crop in training, central crop at test; 30 epochs. Column Accuracy (%). Original datasets.
+  protocol_id: null
+  metric: accuracy
+  value: 90.51
+  source: Table 3
+  checked: false
+- dataset: AffectNet
+  protocol_stated: '7 classes. Six basic emotions and neutral, 3,500 test images. ResNet-50 backbone, pretrained (data not named); aligned faces, random horizontal flip and 224x224 random crop in training, central crop at test; 30 epochs. Column Accuracy (%). Inconsistent labels setting (called cross-dataset protocol): trained on the joint training set of RAF-DB and AffectNet, tested on each.'
+  protocol_id: null
+  metric: accuracy
+  value: 62.89
+  source: Table 2
+  checked: false
+- dataset: RAF-DB
+  protocol_stated: '7 classes. ResNet-50 backbone, pretrained (data not named); aligned faces, random horizontal flip and 224x224 random crop in training, central crop at test; 30 epochs. Column Accuracy (%). Inconsistent labels setting (called cross-dataset protocol): trained on the joint training set of RAF-DB and AffectNet, tested on each.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.26
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The number of RAF-DB classes comes from the seven labels named in the caption of Figure 1. The paper states that it uses the overall accuracy. Not recorded: SFEW, results with synthetic label noise on AffectNet, RAF-DB and SFEW (Table 1) and the ablation on RAF-DB (Table 4).'

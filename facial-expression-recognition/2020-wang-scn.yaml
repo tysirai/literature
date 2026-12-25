@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Suppressing Uncertainties for Large-Scale Facial Expression Recognition
+  authors:
+  - Kai Wang
+  - Xiaojiang Peng
+  - Jianfei Yang
+  - Shijian Lu
+  - Yu Qiao
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00693
+  arxiv: '2002.10392'
+method: SCN
+taxonomy:
+  task: facial-expression-recognition
+code: https://github.com/kaiwang960112/Self-Cure-Network
+weights: null
+tysirai_model: null
+results:
+- dataset: RAF-DB
+  method: SCN (ResNet18)
+  protocol_stated: 7 classes. ResNet-18 pre-trained on MS-Celeb-1M, trained on RAF-DB. Input 224x224, faces detected and aligned with MTCNN. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 87.03
+  source: Table 7
+  checked: false
+- dataset: RAF-DB
+  method: SCN (ResNet18)
+  protocol_stated: 7 classes. ResNet-18 pre-trained on MS-Celeb-1M, RAF-DB and AffectNet jointly used for training. Input 224x224, faces detected and aligned with MTCNN. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 88.14
+  source: Table 7
+  checked: false
+- dataset: FERPlus
+  method: SCN (ResNet18)
+  protocol_stated: 8 classes. ResNet-18 pre-trained on MS-Celeb-1M. Input 224x224, faces detected and aligned with MTCNN. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 88.01
+  source: Table 7
+  checked: false
+- dataset: FERPlus
+  method: SCN (IR50)
+  protocol_stated: 8 classes. IR50 backbone. Input 224x224, faces detected and aligned with MTCNN. Column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 89.35
+  source: Table 7
+  checked: false
+notes: Read arXiv v2. The AffectNet results are printed as mean class accuracy on the validation set (60.23% in Table 7, column mean Acc.; 47.28% and 58.45% in other tables), which is not recorded; the paper describes this validation set as balanced. Tables 3 and 4 give further values of SCN without pretraining and with WebEmotion pretraining, and Tables 2, 5 and 6 noise and ablation studies; these are not recorded.
