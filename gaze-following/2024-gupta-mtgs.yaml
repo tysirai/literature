@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Novel Framework for Multi-Person Temporal Gaze Following and Social Gaze Prediction
+  authors:
+  - Anshul Gupta
+  - Samy Tafasca
+  - Arya Farkhondeh
+  - Pierre Vuillecard
+  - Jean-Marc Odobez
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.10511'
+method: MTGS
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. MultiMAE ViT-base scene encoder, ResNet-18 gaze backbone pretrained on Gaze360, head crops given as input, static multi-person model (Ours-static), column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.929
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow. MultiMAE ViT-base scene encoder, ResNet-18 gaze backbone pretrained on Gaze360, head crops given as input, temporal model trained jointly on VSGaze without fine-tuning on VideoAttentionTarget alone (Ours), column AP IO.
+  protocol_id: null
+  metric: ap
+  value: 0.845
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow. MultiMAE ViT-base scene encoder, ResNet-18 gaze backbone pretrained on Gaze360, head crops given as input, temporal model fine-tuned on VideoAttentionTarget from the GazeFollow weights (Ours), column AP IO.
+  protocol_id: null
+  metric: ap
+  value: 0.869
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow. MultiMAE ViT-base scene encoder, ResNet-18 gaze backbone pretrained on Gaze360, head crops given as input, temporal model fine-tuned on VideoAttentionTarget from the VSGaze weights (Ours with dagger), column AP IO.
+  protocol_id: null
+  metric: ap
+  value: 0.869
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The paper does not report AUC on VideoAttentionTarget. The text says the model outperforms the multi-person model of Jin on GazeFollow and VideoAttentionTarget, while Table 3 gives that model a higher AP on VideoAttentionTarget (0.880 against 0.869). Also reported and not recorded: distances, social gaze measures (looking at humans, looking at each other, shared attention), results on ChildPlay, VideoCoAtt, UCO-LAEO and the combined VSGaze set, the post-processing and reduced variants (Ours-PP, Ours-noSoc, Ours-noGF) and ablations.'

@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TextGaze: Prompting Gaze Target Estimation with Textual Scene Cues'
+  authors:
+  - Junhui She
+  - Fei Wang
+  - Kun Li
+  - Yiqi Nie
+  - Yuxin Liu
+  - Zhangling Duan
+  - Xun Yang
+  year: 2026
+  venue: Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence
+  doi: 10.24963/ijcai.2026/177
+  arxiv: '2607.10130'
+method: TextGaze
+taxonomy:
+  task: gaze-following
+code: https://github.com/idremo/TextGaze-IJCAI2026
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: TextGaze (DINOv2 ViT-B)
+  protocol_stated: Test set. Ratio. Head bounding box given, frozen DINOv2 ViT-B scene encoder, text cues from Qwen2.5-VL-7B-Instruct encoded with BERT.
+  protocol_id: null
+  metric: auroc
+  value: 0.953
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: TextGaze (DINOv2 ViT-B)
+  protocol_stated: Test set. Ratio. Head bounding box given, frozen DINOv2 ViT-B scene encoder, text cues from Qwen2.5-VL-7B-Instruct encoded with BERT.
+  protocol_id: null
+  metric: auroc
+  value: 0.932
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: TextGaze (DINOv2 ViT-B)
+  protocol_stated: Test set. Ratio. Head bounding box given, frozen DINOv2 ViT-B scene encoder, text cues from Qwen2.5-VL-7B-Instruct encoded with BERT.
+  protocol_id: null
+  metric: ap
+  value: 0.879
+  source: Table 1
+  checked: false
+- dataset: GazeFollow
+  method: TextGaze (DINOv2 ViT-L)
+  protocol_stated: Test set. Ratio. Head bounding box given, frozen DINOv2 ViT-L scene encoder, text cues from Qwen2.5-VL-7B-Instruct encoded with BERT.
+  protocol_id: null
+  metric: auroc
+  value: 0.956
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: TextGaze (DINOv2 ViT-L)
+  protocol_stated: Test set. Ratio. Head bounding box given, frozen DINOv2 ViT-L scene encoder, text cues from Qwen2.5-VL-7B-Instruct encoded with BERT.
+  protocol_id: null
+  metric: auroc
+  value: 0.941
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: TextGaze (DINOv2 ViT-L)
+  protocol_stated: Test set. Ratio. Head bounding box given, frozen DINOv2 ViT-L scene encoder, text cues from Qwen2.5-VL-7B-Instruct encoded with BERT.
+  protocol_id: null
+  metric: ap
+  value: 0.911
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The caption of Figure 3 calls the VideoAttentionTarget model fine-tuned; the text does not say on what it was pretrained. Also reported and not recorded: average and minimum L2 on GazeFollow, L2 on VideoAttentionTarget, cross-dataset results on GOO-Real and ChildPlay (Tables 2 and 3), and ablations.'

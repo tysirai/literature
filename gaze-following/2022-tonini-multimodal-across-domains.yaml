@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multimodal Across Domains Gaze Target Detection
+  authors:
+  - Francesco Tonini
+  - Cigdem Beyan
+  - Elisa Ricci
+  year: 2022
+  venue: Proceedings of the 2022 International Conference on Multimodal Interaction
+  doi: 10.1145/3536221.3556624
+  arxiv: '2208.10822'
+method: Multimodal network across domains
+taxonomy:
+  task: gaze-following
+code: https://github.com/francescotonini/multimodal-across-domains-gaze-target-detection
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Percent. Head location mask and head crop of the person given, scene, depth and head ResNet-50 networks, scene and depth backbones pretrained on Places, head backbone on Eyediap, no domain adaptation, column Ours.
+  protocol_id: null
+  metric: auroc
+  value: 92.7
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Percent. Head location mask and head crop of the person given, scene, depth and head ResNet-50 networks, scene and depth backbones pretrained on Places, head backbone on Eyediap, no domain adaptation, column Ours. Pretrained on GazeFollow (fine-tuned from it).
+  protocol_id: null
+  metric: auroc
+  value: 94.0
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper states that the in-frame or out-of-frame decision is not evaluated, so there is no AP. Also reported and not recorded: average distance, GOO-Real results, cross-dataset and domain adaptation results (Tables 3 and 4) and ablations (Table 1).'

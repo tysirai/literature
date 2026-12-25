@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Detecting Attended Visual Targets in Video
+  authors:
+  - Eunji Chong
+  - Yongxin Wang
+  - Nataniel Ruiz
+  - James M. Rehg
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2003.02501'
+method: Spatiotemporal gaze target model
+taxonomy:
+  task: gaze-following
+code: https://github.com/ejcgt/attention-target-detection
+weights: https://github.com/ejcgt/attention-target-detection
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. Spatial module only, ResNet-50 head and scene branches initialized from gaze estimation and scene recognition networks, head position given, trained on GazeFollow only, column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.921
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Full model with Conv-LSTM, pretrained on GazeFollow, head track given, column AUC under spatial.
+  protocol_id: null
+  metric: auroc
+  value: 0.86
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Full model with Conv-LSTM, pretrained on GazeFollow, head track given, column AP under out of frame.
+  protocol_id: null
+  metric: ap
+  value: 0.853
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The paper also introduces the VideoAttentionTarget dataset; its test split holds out 10 shows. Also reported and not recorded: distance errors (Tables 1 and 2), baselines and ablations (Table 2), gaze shift detection on a toddler dataset (Table 3), shared attention on VideoCoAtt (Table 4).'

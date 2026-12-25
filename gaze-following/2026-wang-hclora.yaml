@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: Enhancing Gaze Reasoning in Vision Foundation Models for Gaze Following
+  authors:
+  - Shijing Wang
+  - Yaping Huang
+  - Chaoqun Cui
+  - David Wong
+  - Yihua Cheng
+  - Alexandros Neophytou
+  - Hyung Jin Chang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.22607'
+method: HCLoRA
+taxonomy:
+  task: gaze-following
+code: https://github.com/shijing-wang/HCloRA
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: HCLoRA (ViT-B)
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv2 ViT-B backbone, built on Gaze-LLE, RGB input only.
+  protocol_id: null
+  metric: auroc
+  value: 0.958
+  source: Table 5
+  checked: false
+- dataset: VideoAttentionTarget
+  method: HCLoRA (ViT-B)
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv2 ViT-B backbone, built on Gaze-LLE, RGB input only. Initialized from the GazeFollow-trained model and fine-tuned.
+  protocol_id: null
+  metric: auroc
+  value: 0.935
+  source: Table 5
+  checked: false
+- dataset: VideoAttentionTarget
+  method: HCLoRA (ViT-B)
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv2 ViT-B backbone, built on Gaze-LLE, RGB input only. Initialized from the GazeFollow-trained model and fine-tuned.
+  protocol_id: null
+  metric: ap
+  value: 0.899
+  source: Table 5
+  checked: false
+- dataset: GazeFollow
+  method: HCLoRA (ViT-L)
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv2 ViT-L backbone, built on Gaze-LLE, RGB input only.
+  protocol_id: null
+  metric: auroc
+  value: 0.96
+  source: Table 5
+  checked: false
+- dataset: VideoAttentionTarget
+  method: HCLoRA (ViT-L)
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv2 ViT-L backbone, built on Gaze-LLE, RGB input only. Initialized from the GazeFollow-trained model and fine-tuned.
+  protocol_id: null
+  metric: auroc
+  value: 0.939
+  source: Table 5
+  checked: false
+- dataset: VideoAttentionTarget
+  method: HCLoRA (ViT-L)
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv2 ViT-L backbone, built on Gaze-LLE, RGB input only. Initialized from the GazeFollow-trained model and fine-tuned.
+  protocol_id: null
+  metric: ap
+  value: 0.907
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v2. The method is head-conditioned local LoRA (HCLoRA) with an out-of-cone penalty; the tables call it Ours. Table 2 prints the full-set VideoAttentionTarget results with four decimals. The paper says that code will be available at the recorded link. Also reported and not recorded: average and minimum L2 and angular errors, results on the consistent and inconsistent subsets that the authors define (Tables 1 and 2), and ablations.'

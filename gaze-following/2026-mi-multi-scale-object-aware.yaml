@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-scale Object-Aware Gaze Estimation via Geometric Reasoning
+  authors:
+  - Jiajie Mi
+  - Xinyu Liu
+  - Mengke Song
+  - Chenglizhao Chen
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2606.29334'
+method: multi-scale object-aware framework
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. Frozen DINOv3 ViT-L/16 backbone, head crop and eye position as inputs, object masks from YOLO11x and SAM2.
+  protocol_id: null
+  metric: auroc
+  value: 0.961
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Frozen DINOv3 ViT-L/16 backbone, head crop and eye position as inputs, object masks from YOLO11x and SAM2.
+  protocol_id: null
+  metric: auroc
+  value: 0.948
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Frozen DINOv3 ViT-L/16 backbone, head crop and eye position as inputs, object masks from YOLO11x and SAM2.
+  protocol_id: null
+  metric: ap
+  value: 0.923
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: average and minimum L2 on GazeFollow, L2 on VideoAttentionTarget, ChildPlay (AUC, L2, AP), GOO-Real (AUC, L2), and ablations. The paper does not state whether the head position is annotated or detected, or whether the model was pretrained on GazeFollow for VideoAttentionTarget.'

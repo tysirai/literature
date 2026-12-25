@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploring the Zero-Shot Capabilities of Vision-Language Models for Improving Gaze Following
+  authors:
+  - Anshul Gupta
+  - Pierre Vuillecard
+  - Arya Farkhondeh
+  - Jean-Marc Odobez
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/CVPRW63382.2024.00066
+  arxiv: '2406.03907'
+method: Text-Improved Gaze Following
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: MTGS + AVA + CP
+  protocol_stated: Test set. Ratio. Static MTGS model with VLM contextual cues (AVA and ChildPlay classes) from BLIP-2 added to the person tokens, trained on GazeFollow, head crops given as input, column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.936
+  source: Table 2
+  checked: false
+- dataset: GazeFollow
+  method: MTGS + HICO
+  protocol_stated: Test set. Ratio. Static MTGS model with VLM contextual cues (HICO classes) from BLIP-2 added to the person tokens, trained on GazeFollow, head crops given as input, column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.934
+  source: Table 2
+  checked: false
+- dataset: GazeFollow
+  method: MTGS + SWIG
+  protocol_stated: Test set. Ratio. Static MTGS model with VLM contextual cues (SWIG classes) from BLIP-2 added to the person tokens, trained on GazeFollow, head crops given as input, column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.933
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. MTGS without the cues is the baseline and is not recorded. Also reported and not recorded: average and minimum distance and F1 of looking at humans on GazeFollow, cross-dataset results on ChildPlay (Table 3), the early versus multi-stage fusion ablation (Table 4, its early fusion row repeats the AVA + CP value), and zero-shot cue recognition by vision-language models.'

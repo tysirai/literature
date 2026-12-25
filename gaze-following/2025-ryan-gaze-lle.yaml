@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Gaze-LLE: Gaze Target Estimation via Large-Scale Learned Encoders'
+  authors:
+  - Fiona Ryan
+  - Ajay Bati
+  - Sangmin Lee
+  - Daniel Bolya
+  - Judy Hoffman
+  - James M. Rehg
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52734.2025.02689
+  arxiv: '2412.09586'
+method: Gaze-LLE
+taxonomy:
+  task: gaze-following
+code: http://github.com/fkryan/gazelle
+weights: http://github.com/fkryan/gazelle
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: Gaze-LLE (ViT-B)
+  protocol_stated: Test set. Ratio. Ground-truth head boxes, frozen DINOv2 ViT-B backbone. Image only.
+  protocol_id: null
+  metric: auroc
+  value: 0.956
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Gaze-LLE (ViT-B)
+  protocol_stated: Test set. Ratio. Ground-truth head boxes, frozen DINOv2 ViT-B backbone. Pretrained on GazeFollow, gaze decoder fine-tuned.
+  protocol_id: null
+  metric: auroc
+  value: 0.933
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Gaze-LLE (ViT-B)
+  protocol_stated: Test set. Ratio. Ground-truth head boxes, frozen DINOv2 ViT-B backbone. Pretrained on GazeFollow, gaze decoder fine-tuned.
+  protocol_id: null
+  metric: ap
+  value: 0.897
+  source: Table 3
+  checked: false
+- dataset: GazeFollow
+  method: Gaze-LLE (ViT-L)
+  protocol_stated: Test set. Ratio. Ground-truth head boxes, frozen DINOv2 ViT-L backbone. Image only.
+  protocol_id: null
+  metric: auroc
+  value: 0.958
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Gaze-LLE (ViT-L)
+  protocol_stated: Test set. Ratio. Ground-truth head boxes, frozen DINOv2 ViT-L backbone. Pretrained on GazeFollow, gaze decoder fine-tuned.
+  protocol_id: null
+  metric: auroc
+  value: 0.937
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Gaze-LLE (ViT-L)
+  protocol_stated: Test set. Ratio. Ground-truth head boxes, frozen DINOv2 ViT-L backbone. Pretrained on GazeFollow, gaze decoder fine-tuned.
+  protocol_id: null
+  metric: ap
+  value: 0.903
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Not recorded: L2 distances; ChildPlay (Table 4) and GOO-Real (Table 5); DINOv2 inside earlier architectures (Tables 9 to 12); detected head boxes from YOLOv5 on GazeFollow (Table 15: AUC 0.955 for ViT-B, 0.958 for ViT-L); LoRA-tuned backbones (Tables 18 and 19); ablations (Tables 2, 6 to 8, 17). The values on VideoAttentionTarget of models trained without its training set (cross-dataset setting) are not recorded.'

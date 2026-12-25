@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GazeDETR: Gaze Detection using Disentangled Head and Gaze Representations'
+  authors:
+  - Ryan Anthony Jalova de Belen
+  - Gelareh Mohammadi
+  - Arcot Sowmya
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2508.12966'
+method: GazeDETR
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. Heads detected by the model (end-to-end), ResNet-50 image feature extractor. Trained from scratch on GazeFollow.
+  protocol_id: null
+  metric: auroc
+  value: 0.952
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow. Heads detected by the model (end-to-end), ResNet-50 image feature extractor.
+  protocol_id: null
+  metric: auroc
+  value: 0.907
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow. Heads detected by the model (end-to-end), ResNet-50 image feature extractor.
+  protocol_id: null
+  metric: ap
+  value: 0.897
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: average, minimum and L2 distance, joint head and gaze mAP, ChildPlay results (Table 2), ablations on GazeFollow (Tables 3 to 5) and a ResNet-101 variant in the text (AUC 0.953).'
