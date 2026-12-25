@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scene Text Recognition from Two-Dimensional Perspective
+  authors:
+  - Minghui Liao
+  - Jian Zhang
+  - Zhaoyi Wan
+  - Fengming Xie
+  - Jiajun Liang
+  - Pengyuan Lyu
+  - Cong Yao
+  - Xiang Bai
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1809.06508'
+method: CA-FCN
+taxonomy:
+  task: scene-text-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IIIT5K-STR
+  method: CA-FCN
+  protocol_stated: 3,000 images. Synthetic training data. SynthText with character-level annotations, VGG-16 backbone, 38 classes.
+  protocol_id: null
+  metric: accuracy
+  value: 92.0
+  source: Table 1
+  checked: false
+- dataset: SVT-STR
+  method: CA-FCN
+  protocol_stated: 647 images. Synthetic training data. SynthText with character-level annotations, VGG-16 backbone, 38 classes.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 1
+  checked: false
+- dataset: IC13-STR
+  method: CA-FCN
+  protocol_stated: 1,015 images. Synthetic training data. SynthText with character-level annotations, VGG-16 backbone, 38 classes.
+  protocol_id: null
+  metric: accuracy
+  value: 91.4
+  source: Table 1
+  checked: false
+- dataset: CUTE80-STR
+  method: CA-FCN
+  protocol_stated: 288 images. Synthetic training data. SynthText with character-level annotations, VGG-16 backbone, 38 classes.
+  protocol_id: null
+  metric: accuracy
+  value: 78.1
+  source: Table 1
+  checked: false
+- dataset: IIIT5K-STR
+  method: CA-FCN+data
+  protocol_stated: 3,000 images. Synthetic training data. SynthText with character-level annotations, VGG-16 backbone, 38 classes. Fine-tuned on 4 million extra synthetic images.
+  protocol_id: null
+  metric: accuracy
+  value: 91.9
+  source: Table 1
+  checked: false
+- dataset: SVT-STR
+  method: CA-FCN+data
+  protocol_stated: 647 images. Synthetic training data. SynthText with character-level annotations, VGG-16 backbone, 38 classes. Fine-tuned on 4 million extra synthetic images.
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table 1
+  checked: false
+- dataset: IC13-STR
+  method: CA-FCN+data
+  protocol_stated: 1,015 images. Synthetic training data. SynthText with character-level annotations, VGG-16 backbone, 38 classes. Fine-tuned on 4 million extra synthetic images.
+  protocol_id: null
+  metric: accuracy
+  value: 91.5
+  source: Table 1
+  checked: false
+- dataset: CUTE80-STR
+  method: CA-FCN+data
+  protocol_stated: 288 images. Synthetic training data. SynthText with character-level annotations, VGG-16 backbone, 38 classes. Fine-tuned on 4 million extra synthetic images.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 1
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. CA-FCN and CA-FCN+data are the rows Ours and Ours+data of Table 1. Also reported and not recorded: results with lexicons, the expanded and padded versions of IIIT5K and IC13 and the ablation variants of Table 2, and the speed. For IC13 the paper states 1015 images and also says that it removes images with non-alphanumeric characters or fewer than three characters. The text gives the IIIT5K gain over earlier methods as 3.7 points and the CUTE80 gain as 3.1 points; the CUTE80 gain matches the row Ours+data.'

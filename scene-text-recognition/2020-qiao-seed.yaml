@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SEED: Semantics Enhanced Encoder-Decoder Framework for Scene Text Recognition'
+  authors:
+  - Zhi Qiao
+  - Yu Zhou
+  - Dongbao Yang
+  - Yucan Zhou
+  - Weiping Wang
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2005.10977'
+method: SEED
+taxonomy:
+  task: scene-text-recognition
+code: https://github.com/Pay20Y/SEED
+weights: null
+tysirai_model: null
+results:
+- dataset: IIIT5K-STR
+  method: SE-ASTER
+  protocol_stated: 3,000 images. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, 97 symbols with case-sensitive letters, punctuation and special tokens, ResNet-45 backbone, 64x256 images.
+  protocol_id: null
+  metric: accuracy
+  value: 93.8
+  source: Table 5
+  checked: false
+- dataset: SVT-STR
+  method: SE-ASTER
+  protocol_stated: 647 images. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, 97 symbols with case-sensitive letters, punctuation and special tokens, ResNet-45 backbone, 64x256 images.
+  protocol_id: null
+  metric: accuracy
+  value: 89.6
+  source: Table 5
+  checked: false
+- dataset: IC13-STR
+  method: SE-ASTER
+  protocol_stated: 1,015 images. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, 97 symbols with case-sensitive letters, punctuation and special tokens, ResNet-45 backbone, 64x256 images.
+  protocol_id: null
+  metric: accuracy
+  value: 92.8
+  source: Table 5
+  checked: false
+- dataset: IC15-STR
+  method: SE-ASTER
+  protocol_stated: Number of images not stated. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, 97 symbols with case-sensitive letters, punctuation and special tokens, ResNet-45 backbone, 64x256 images.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 5
+  checked: false
+- dataset: SVTP-STR
+  method: SE-ASTER
+  protocol_stated: 645 images. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, 97 symbols with case-sensitive letters, punctuation and special tokens, ResNet-45 backbone, 64x256 images.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 5
+  checked: false
+- dataset: CUTE80-STR
+  method: SE-ASTER
+  protocol_stated: 288 images. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, 97 symbols with case-sensitive letters, punctuation and special tokens, ResNet-45 backbone, 64x256 images.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 5
+  checked: false
+- dataset: IC13-STR
+  method: SE-SAR
+  protocol_stated: 1,015 images. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, SAR recognizer.
+  protocol_id: null
+  metric: accuracy
+  value: 90.9
+  source: Table 4
+  checked: false
+- dataset: IC15-STR
+  method: SE-SAR
+  protocol_stated: Number of images not stated. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, SAR recognizer.
+  protocol_id: null
+  metric: accuracy
+  value: 73.4
+  source: Table 4
+  checked: false
+- dataset: SVT-STR
+  method: SE-SAR
+  protocol_stated: 647 images. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, SAR recognizer.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 4
+  checked: false
+- dataset: SVTP-STR
+  method: SE-SAR
+  protocol_stated: 645 images. Synthetic training data. Synth90K and SynthText, pretrained FastText language model as supervision, SAR recognizer.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. SEED is a framework applied to two recognizers, ASTER (SE-ASTER) and SAR (SE-SAR). The number of IC15 test images is not stated. Not recorded: baselines, ablation of the two steps of the semantic module, and results on the cropped IC13-sr and IC15-sr sets.'

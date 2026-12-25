@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CDistNet: Perceiving Multi-domain Character Distance for Robust Text Recognition'
+  authors:
+  - Tianlun Zheng
+  - Zhineng Chen
+  - Shancheng Fang
+  - Hongtao Xie
+  - Yu-Gang Jiang
+  year: 2024
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-023-01880-0
+  arxiv: '2111.11011'
+method: CDistNet
+taxonomy:
+  task: scene-text-recognition
+code: https://github.com/simplify23/CDistNet
+weights: null
+tysirai_model: null
+results:
+- dataset: IC13-STR
+  protocol_stated: 857 images. Synthetic training data. MJSynth and SynthText, TPS, ResNet-45 and Transformer encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 97.4
+  source: Table 3
+  checked: false
+- dataset: SVT-STR
+  protocol_stated: 647 images. Synthetic training data. MJSynth and SynthText, TPS, ResNet-45 and Transformer encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 93.5
+  source: Table 3
+  checked: false
+- dataset: IIIT5K-STR
+  protocol_stated: 3,000 images. Synthetic training data. MJSynth and SynthText, TPS, ResNet-45 and Transformer encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 96.4
+  source: Table 3
+  checked: false
+- dataset: IC15-STR
+  protocol_stated: 1,811 images. Synthetic training data. MJSynth and SynthText, TPS, ResNet-45 and Transformer encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 3
+  checked: false
+- dataset: SVTP-STR
+  protocol_stated: 645 images. Synthetic training data. MJSynth and SynthText, TPS, ResNet-45 and Transformer encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 88.7
+  source: Table 3
+  checked: false
+- dataset: CUTE80-STR
+  protocol_stated: 288 images. Synthetic training data. MJSynth and SynthText, TPS, ResNet-45 and Transformer encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 93.4
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v5. Table 3 also has CDistNet without the TPS block (IC13 97.4, SVT 93.6, IIIT5K 96.7, IC15 85.2, SVTP 88.8, CUTE80 92.0), a variant with one component removed, not recorded. The ablation in Table 2 gives 93.66 on SVT and 85.92 on IC15 for three decoder modules, with a shorter training schedule. Not recorded: ArT, Uber-Text, MLT17, MLT19, the augmented sets HA-IC13 and CA-IC13, and the speed.'

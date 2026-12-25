@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Synthetic Data and Artificial Neural Networks for Natural Scene Text Recognition
+  authors:
+  - Max Jaderberg
+  - Karen Simonyan
+  - Andrea Vedaldi
+  - Andrew Zisserman
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1406.2227'
+method: Whole-word CNNs trained on synthetic data
+taxonomy:
+  task: scene-text-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SVT-STR
+  method: CHAR+2
+  protocol_stated: 647 images. Synthetic training data. Synth data of the authors, character sequence model, 36 characters, no lexicon or language model.
+  protocol_id: null
+  metric: accuracy
+  value: 68.0
+  source: Table 2
+  checked: false
+- dataset: IC13-STR
+  method: CHAR+2
+  protocol_stated: 1,015 images. Synthetic training data. Synth data of the authors, character sequence model, 36 characters, no lexicon or language model. Case-insensitive.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 2
+  checked: false
+notes: Read arXiv v4. DICT+2-90k has no per-image lexicon, but its classes are the words of a 90k dictionary. The synthetic images are blended with crops of the ICDAR 2003 and SVT training images. Also reports IC03, lexicon results (IC03, SVT, IIIT5k) and smaller variants (DICT-50k, DICT-90k, CHAR, NGRAM); IIIT5k is reported only with lexicons. The DICT+2-90k model can only output words of a 90k dictionary that contains the test words, so its values (Table 2) are not recorded as lexicon-free.

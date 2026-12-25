@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NRTR: A No-Recurrence Sequence-to-Sequence Model for Scene Text Recognition'
+  authors:
+  - Fenfen Sheng
+  - Zhineng Chen
+  - Bo Xu
+  year: 2019
+  venue: International Conference on Document Analysis and Recognition (ICDAR)
+  doi: 10.1109/ICDAR.2019.00130
+  arxiv: '1806.00926'
+method: NRTR
+taxonomy:
+  task: scene-text-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IIIT5K-STR
+  method: NRTR
+  protocol_stated: 3,000 images. Synthetic training data. Synth90k, 38 classes (26 lowercase letters, 10 digits, space, end-of-sequence).
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table II
+  checked: false
+- dataset: SVT-STR
+  method: NRTR
+  protocol_stated: 647 images. Synthetic training data. Synth90k, 38 classes (26 lowercase letters, 10 digits, space, end-of-sequence).
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table II
+  checked: false
+- dataset: IC13-STR
+  method: NRTR
+  protocol_stated: 1,015 images. Synthetic training data. Synth90k, 38 classes (26 lowercase letters, 10 digits, space, end-of-sequence).
+  protocol_id: null
+  metric: accuracy
+  value: 94.7
+  source: Table II
+  checked: false
+- dataset: IIIT5K-STR
+  method: NRTR*
+  protocol_stated: 3,000 images. Synthetic training data. Synth90k and SynthText, 38 classes (26 lowercase letters, 10 digits, space, end-of-sequence).
+  protocol_id: null
+  metric: accuracy
+  value: 90.1
+  source: Table II
+  checked: false
+- dataset: SVT-STR
+  method: NRTR*
+  protocol_stated: 647 images. Synthetic training data. Synth90k and SynthText, 38 classes (26 lowercase letters, 10 digits, space, end-of-sequence).
+  protocol_id: null
+  metric: accuracy
+  value: 91.5
+  source: Table II
+  checked: false
+- dataset: IC13-STR
+  method: NRTR*
+  protocol_stated: 1,015 images. Synthetic training data. Synth90k and SynthText, 38 classes (26 lowercase letters, 10 digits, space, end-of-sequence).
+  protocol_id: null
+  metric: accuracy
+  value: 95.8
+  source: Table II
+  checked: false
+- dataset: IC15-STR
+  method: NRTR*
+  protocol_stated: 1,922 images. Synthetic training data. Synth90k and SynthText, 38 classes (26 lowercase letters, 10 digits, space, end-of-sequence).
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table III
+  checked: false
+- dataset: SVTP-STR
+  method: NRTR*
+  protocol_stated: 645 images. Synthetic training data. Synth90k and SynthText, 38 classes (26 lowercase letters, 10 digits, space, end-of-sequence).
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table III
+  checked: false
+- dataset: CUTE80-STR
+  method: NRTR*
+  protocol_stated: 287 images. Synthetic training data. Synth90k and SynthText, 38 classes (26 lowercase letters, 10 digits, space, end-of-sequence).
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table III
+  checked: false
+notes: 'Read arXiv v2. NRTR is the model trained on Synth90k and NRTR* the model trained on Synth90k and SynthText, as marked in Tables II and III. The character set is the one stated for the model in Section IV.B. IC15 is used with 1,922 images and CUTE80 with 287 images, as Section IV.A states. Also reported and not recorded: IC03, results with lexicons, training time per epoch, inference time and the ablation of Table I.'
