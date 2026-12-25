@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Face Clustering: Representation and Pairwise Constraints'
+  authors:
+  - Yichun Shi
+  - Charles Otto
+  - Anil K. Jain
+  year: 2018
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/TIFS.2018.2796999
+  arxiv: '1706.05067'
+method: ConPaC
+taxonomy:
+  task: face-clustering
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IJB-B-Clustering
+  protocol_stated: 512 identities. BCubed F-score. Ratio. 50-layer ResNet features (10-crop) trained on VGGFace and CASIA-Webface, unsupervised ConPaC clustering with a similarity threshold of 0.7, column BCubed F-measure.
+  protocol_id: null
+  metric: f1
+  value: 0.656
+  source: Table III
+  checked: false
+- dataset: IJB-B-Clustering
+  protocol_stated: 1024 identities. BCubed F-score. Ratio. 50-layer ResNet features (10-crop) trained on VGGFace and CASIA-Webface, unsupervised ConPaC clustering with a similarity threshold of 0.7, column BCubed F-measure.
+  protocol_id: null
+  metric: f1
+  value: 0.641
+  source: Table III
+  checked: false
+- dataset: IJB-B-Clustering
+  protocol_stated: 1845 identities. BCubed F-score. Ratio. 50-layer ResNet features (10-crop) trained on VGGFace and CASIA-Webface, unsupervised ConPaC clustering with a similarity threshold of 0.7, column BCubed F-measure.
+  protocol_id: null
+  metric: f1
+  value: 0.634
+  source: Table III
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: pairwise F-measure on all IJB-B subsets, the number of clusters and the run time (Table III); the subsets with 32, 64, 128 and 256 identities (Table III); pairwise and BCubed F-measure on LFW (Table II); the k-NN variant, with pairwise F-measure only, on LFW and IJB-B-1024 with and without 1 million distractor images (Table IV); semi-supervised clustering with pairwise constraints and threshold curves (figures); verification on the BLUFR protocol (Table I). The IJB-B-512 subset is given with 18,251 images. Table IV gives a pairwise F-measure of 0.668 for the full graph on IJB-B-1024 while Table III gives 0.667, and its cluster counts and run times for the full graph and the k-d tree rows do not agree with the row of Table III.'
