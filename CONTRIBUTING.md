@@ -52,8 +52,8 @@ A paper that proposes a method and also compares it with values cited from other
       | `nds` | in `3d-object-detection`: the nuScenes detection score, a weighted sum of the mean average precision and of five error terms (translation, scale, orientation, velocity, attribute) | percent |
       | `map` | in `3d-object-detection`: the mean average precision over the classes of nuScenes, with matching by the distance between the box centres | percent |
       | `aph` | in `3d-object-detection`: the average precision weighted by the heading accuracy, on the Waymo Open Dataset | percent |
-      | `rmse` | in `depth-completion`: the root mean squared error of the depth | the unit that `protocol_stated` names (millimetres on KITTI, metres on NYU Depth v2) |
-      | `abs_rel` | in `depth-completion`: the mean absolute relative error of the depth | ratio, or percent when `protocol_stated` says so |
+      | `rmse` | in `depth-completion` and `monocular-depth-estimation`: the root mean squared error of the depth | the unit that `protocol_stated` names (millimetres on the KITTI depth completion benchmark, metres elsewhere) |
+      | `abs_rel` | in `depth-completion` and `monocular-depth-estimation`: the mean absolute relative error of the depth | ratio, or percent when `protocol_stated` says so |
       | `angular_error` | in `gaze-estimation`: the mean angle between the predicted and the reference gaze direction | degrees |
       | `wer` | in `lip-reading`: the word error rate of the recognized sentences (lower is better) | percent |
       | `accuracy_one_off` | in `facial-age-estimation`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |

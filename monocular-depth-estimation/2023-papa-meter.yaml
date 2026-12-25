@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'METER: A Mobile Vision Transformer Architecture for Monocular Depth Estimation'
+  authors:
+  - Lorenzo Papa
+  - Paolo Russo
+  - Irene Amerini
+  year: 2023
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/TCSVT.2023.3260310
+  arxiv: '2403.08368'
+method: METER
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/lorenzopapa5/METER
+weights: https://github.com/lorenzopapa5/METER
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: METER S
+  protocol_stated: Test set. Supervised. Ratio. lightweight vision transformer trained from scratch, 50K training subset, 256x192 input, REL column.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.134
+  source: Table II
+  checked: false
+- dataset: NYU-Depth-v2
+  method: METER S
+  protocol_stated: Test set. Supervised. Unit m. lightweight vision transformer trained from scratch, 50K training subset, 256x192 input.
+  protocol_id: null
+  metric: rmse
+  value: 0.471
+  source: Table II
+  checked: false
+- dataset: KITTI-Eigen
+  method: METER S
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. lightweight vision transformer trained from scratch, 636x192 input, evaluation in the cropped area with point cloud measurements.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.126
+  source: Table II
+  checked: false
+- dataset: KITTI-Eigen
+  method: METER S
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit m. lightweight vision transformer trained from scratch, 636x192 input, evaluation in the cropped area with point cloud measurements.
+  protocol_id: null
+  metric: rmse
+  value: 4.603
+  source: Table II
+  checked: false
+- dataset: NYU-Depth-v2
+  method: METER XS
+  protocol_stated: Test set. Supervised. Ratio. lightweight vision transformer trained from scratch, 50K training subset, 256x192 input, REL column.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.154
+  source: Table II
+  checked: false
+- dataset: NYU-Depth-v2
+  method: METER XS
+  protocol_stated: Test set. Supervised. Unit m. lightweight vision transformer trained from scratch, 50K training subset, 256x192 input.
+  protocol_id: null
+  metric: rmse
+  value: 0.522
+  source: Table II
+  checked: false
+- dataset: KITTI-Eigen
+  method: METER XS
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. lightweight vision transformer trained from scratch, 636x192 input, evaluation in the cropped area with point cloud measurements.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.128
+  source: Table II
+  checked: false
+- dataset: KITTI-Eigen
+  method: METER XS
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit m. lightweight vision transformer trained from scratch, 636x192 input, evaluation in the cropped area with point cloud measurements.
+  protocol_id: null
+  metric: rmse
+  value: 4.671
+  source: Table II
+  checked: false
+- dataset: NYU-Depth-v2
+  method: METER XXS
+  protocol_stated: Test set. Supervised. Ratio. lightweight vision transformer trained from scratch, 50K training subset, 256x192 input, REL column.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.174
+  source: Table II
+  checked: false
+- dataset: NYU-Depth-v2
+  method: METER XXS
+  protocol_stated: Test set. Supervised. Unit m. lightweight vision transformer trained from scratch, 50K training subset, 256x192 input.
+  protocol_id: null
+  metric: rmse
+  value: 0.58
+  source: Table II
+  checked: false
+- dataset: KITTI-Eigen
+  method: METER XXS
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. lightweight vision transformer trained from scratch, 636x192 input, evaluation in the cropped area with point cloud measurements.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.156
+  source: Table II
+  checked: false
+- dataset: KITTI-Eigen
+  method: METER XXS
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit m. lightweight vision transformer trained from scratch, 636x192 input, evaluation in the cropped area with point cloud measurements.
+  protocol_id: null
+  metric: rmse
+  value: 5.157
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. The paper gives 80 m as the maximum distance of the KITTI depth maps and states no evaluation cap. The text says the NYUv2 input is 256x192 and the KITTI input 636x192. The paper says code and pretrained weights are in the GitHub repository. Also reported and not recorded: threshold accuracy, speed, multiply-accumulate operations, ablations of encoder, decoder, loss and augmentation.'

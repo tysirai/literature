@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SelfOcc: Self-Supervised Vision-Based 3D Occupancy Prediction'
+  authors:
+  - Yuanhui Huang
+  - Wenzhao Zheng
+  - Borui Zhang
+  - Jie Zhou
+  - Jiwen Lu
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01885
+  arxiv: '2311.12754'
+  coverage: partial
+method: SelfOcc
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/huang-yh/SelfOcc
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: SelfOcc (TPV), M
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Trained on monocular video. ResNet50 backbone pretrained on ImageNet, TPV, LiDAR ground truth, 320x1024 input, evaluated at 1:2 resolution, scale method Pose GT (no median scaling). Printed as KITTI-2015.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.103
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: SelfOcc (TPV), M
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Trained on monocular video. ResNet50 backbone pretrained on ImageNet, TPV, LiDAR ground truth, 320x1024 input, evaluated at 1:2 resolution, scale method Pose GT (no median scaling). Printed as KITTI-2015.
+  protocol_id: null
+  metric: rmse
+  value: 4.673
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: SelfOcc (TPV), MS
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Trained on monocular video and stereo. ResNet50 backbone pretrained on ImageNet, TPV, LiDAR ground truth, 320x1024 input, evaluated at 1:2 resolution, scale method Pose GT (no median scaling). Printed as KITTI-2015.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.099
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: SelfOcc (TPV), MS
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Trained on monocular video and stereo. ResNet50 backbone pretrained on ImageNet, TPV, LiDAR ground truth, 320x1024 input, evaluated at 1:2 resolution, scale method Pose GT (no median scaling). Printed as KITTI-2015.
+  protocol_id: null
+  metric: rmse
+  value: 4.586
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Only the depth estimation on KITTI is on this topic; the main task is 3D occupancy prediction. The Eigen split is named in the dataset description of the appendix, not in Table 4, which prints KITTI-2015. Also reported and not recorded: Sq Rel, RMSE log, threshold accuracies, 3D occupancy on Occ3D-nuScenes and SemanticKITTI, novel depth synthesis, surround-view depth on nuScenes, ablations on KITTI-2015 trained for half of the epochs (Table 7).'

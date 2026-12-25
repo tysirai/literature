@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: Bilateral Cyclic Constraint and Adaptive Regularization for Unsupervised Monocular Depth Prediction
+  authors:
+  - Alex Wong
+  - Stefano Soatto
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2019.00579
+  arxiv: '1903.07309'
+method: Bilateral cyclic constraint and adaptive regularization
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/alexklwong/adareg-monodispnet
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Full Model
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo self-supervision, trained on KITTI, velodyne ground truth, Garg crop, input 512 x 256, column name Ours (Full Model).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.135
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Full Model
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo self-supervision, trained on KITTI, velodyne ground truth, Garg crop, input 512 x 256, column name Ours (Full Model).
+  protocol_id: null
+  metric: rmse
+  value: 5.556
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Full Model, 2 branch decoder
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo self-supervision, trained on KITTI, velodyne ground truth, Garg crop, input 512 x 256, column name Ours (Full Model)*, two-branch decoder.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.133
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Full Model, 2 branch decoder
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo self-supervision, trained on KITTI, velodyne ground truth, Garg crop, input 512 x 256, column name Ours (Full Model)*, two-branch decoder.
+  protocol_id: null
+  metric: rmse
+  value: 5.515
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Full Model, 2 branch decoder
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo self-supervision, pretrained on Cityscapes and finetuned on KITTI, velodyne ground truth, Garg crop, input 512 x 256, column name Ours (Full Model)* CS+K, two-branch decoder.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.118
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: Full Model, 2 branch decoder
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo self-supervision, pretrained on Cityscapes and finetuned on KITTI, velodyne ground truth, Garg crop, input 512 x 256, column name Ours (Full Model)* CS+K, two-branch decoder.
+  protocol_id: null
+  metric: rmse
+  value: 5.134
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The paper gives the method no name. Also reported and not recorded: the 50 m cap, squared relative error, RMSE log, threshold accuracies, KITTI 2015 split (Table 3), Make3d, the ablation on the Eigen split in the supplement (Table 4).'

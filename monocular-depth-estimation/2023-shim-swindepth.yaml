@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SwinDepth: Unsupervised Depth Estimation using Monocular Sequences via Swin Transformer and Densely Cascaded Network'
+  authors:
+  - Dongseok Shim
+  - H. Jin Kim
+  year: 2023
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA48891.2023.10160657
+  arxiv: '2301.06715'
+method: SwinDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Swin transformer encoder with DCMNet decoder, monocular video, ImageNet pretraining, per-image median scaling, 640x192, no post-processing.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.106
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Swin transformer encoder with DCMNet decoder, monocular video, ImageNet pretraining, per-image median scaling, 640x192, no post-processing.
+  protocol_id: null
+  metric: rmse
+  value: 4.51
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. The paper does not say whether the KITTI ground truth is raw or improved. Also reported and not recorded: Make3D, ablations, squared relative error, RMSE log and threshold accuracies.'

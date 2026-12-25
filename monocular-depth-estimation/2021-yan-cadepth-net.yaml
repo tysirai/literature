@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: Channel-Wise Attention-Based Network for Self-Supervised Monocular Depth Estimation
+  authors:
+  - Jiaxing Yan
+  - Hong Zhao
+  - Penghui Bu
+  - YuSheng Jin
+  year: 2021
+  venue: International Conference on 3D Vision (3DV)
+  doi: 10.1109/3DV53792.2021.00056
+  arxiv: '2112.13047'
+method: CADepth-Net
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. CADepth-Net, ResNet50 encoder pretrained on ImageNet, monocular video (M), input 1280x384, raw lidar ground truth, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.102
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. CADepth-Net, ResNet50 encoder pretrained on ImageNet, monocular video (M), input 1280x384, raw lidar ground truth, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 4.312
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. CADepth-Net, ResNet50 encoder pretrained on ImageNet, monocular video and stereo (MS), input 1024x320, raw lidar ground truth, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.096
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. CADepth-Net, ResNet50 encoder pretrained on ImageNet, monocular video and stereo (MS), input 1024x320, raw lidar ground truth, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 4.264
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. CADepth-Net, ResNet50 encoder pretrained on ImageNet, improved ground truth (652 test images), monocular video (M), input 1280x384, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.076
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. CADepth-Net, ResNet50 encoder pretrained on ImageNet, improved ground truth (652 test images), monocular video (M), input 1280x384, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 3.28
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. CADepth-Net, ResNet50 encoder pretrained on ImageNet, improved ground truth (652 test images), monocular video and stereo (MS), input 1024x320, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.07
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. CADepth-Net, ResNet50 encoder pretrained on ImageNet, improved ground truth (652 test images), monocular video and stereo (MS), input 1024x320, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 3.168
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Only the best resolution of the monocular (M) and of the monocular and stereo (MS) training is recorded; Tables 1 and 5 also give other input resolutions. Table 5 does not restate the cap; the supplement says it uses the same evaluation strategy as the main paper. Also reported and not recorded: squared relative error, RMSE log, threshold accuracies, Make3D (Table 3), the KITTI online depth prediction benchmark (Table 6), ablations and backbone comparisons (Tables 2 and 7), speed.'

@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unsupervised Learning of Depth and Ego-Motion from Video
+  authors:
+  - Tinghui Zhou
+  - Matthew Brown
+  - Noah Snavely
+  - David G. Lowe
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2017.700
+  arxiv: '1704.07813'
+method: SfMLearner
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/tinghuiz/SfMLearner
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: SfMLearner (CS + K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, pretrained on Cityscapes and fine-tuned on KITTI, median scaling with the ground truth, 697 test images. Row Ours CS + K.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.198
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SfMLearner (CS + K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video, pretrained on Cityscapes and fine-tuned on KITTI, median scaling with the ground truth, 697 test images. Row Ours CS + K.
+  protocol_id: null
+  metric: rmse
+  value: 6.565
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SfMLearner (K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video, trained on KITTI, median scaling with the ground truth, 697 test images. Row Ours K.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.208
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SfMLearner (K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video, trained on KITTI, median scaling with the ground truth, 697 test images. Row Ours K.
+  protocol_id: null
+  metric: rmse
+  value: 6.856
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SfMLearner (CS)
+  protocol_stated: Eigen split. Cap not stated. Zero-shot. Ratio. Monocular video, trained on Cityscapes only, median scaling with the ground truth, 697 test images. Row Ours CS.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.267
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: SfMLearner (CS)
+  protocol_stated: Eigen split. Cap not stated. Zero-shot. Unit not stated. Monocular video, trained on Cityscapes only, median scaling with the ground truth, 697 test images. Row Ours CS.
+  protocol_id: null
+  metric: rmse
+  value: 7.58
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The paper gives the method no name; SfMLearner is the name of its code repository. No depth cap is stated for the rows without the 50 m label. Not recorded: rows capped at 50 m, rows without explainability mask (ablation), Make3D (Table 2), pose estimation, squared relative error, logarithmic RMSE and threshold accuracies.'

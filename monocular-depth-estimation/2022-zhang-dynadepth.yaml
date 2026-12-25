@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Scale-Aware, Robust, and Generalizable Unsupervised Monocular Depth Estimation by Integrating IMU Motion Dynamics
+  authors:
+  - Sen Zhang
+  - Jing Zhang
+  - Dacheng Tao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.04680'
+method: DynaDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: DynaDepth R18
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video with IMU in training, ResNet18 encoder, per-image median scaling, raw lidar for scaling, input 640x192.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.111
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: DynaDepth R18
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video with IMU in training, ResNet18 encoder, per-image median scaling, raw lidar for scaling, input 640x192.
+  protocol_id: null
+  metric: rmse
+  value: 4.777
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: DynaDepth R50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video with IMU in training, ResNet50 encoder, per-image median scaling, raw lidar for scaling, input 640x192.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.108
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: DynaDepth R50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video with IMU in training, ResNet50 encoder, per-image median scaling, raw lidar for scaling, input 640x192.
+  protocol_id: null
+  metric: rmse
+  value: 4.608
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: DynaDepth R50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video with IMU in training, ResNet50 encoder, no rescaling (unscaled), input 640x192.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.109
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: DynaDepth R50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video with IMU in training, ResNet50 encoder, no rescaling (unscaled), input 640x192.
+  protocol_id: null
+  metric: rmse
+  value: 4.705
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: squared relative error, RMSE log, threshold accuracies and scaling ratios; Make3D generalization; ablations of the IMU losses and the EKF module; robustness to illumination change and moving objects. The paper says that code and models will be released and prints no link.'

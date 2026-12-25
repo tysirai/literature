@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unsupervised Scale-consistent Depth and Ego-motion Learning from Monocular Video
+  authors:
+  - Jia-Wang Bian
+  - Zhichao Li
+  - Naiyan Wang
+  - Huangying Zhan
+  - Chunhua Shen
+  - Ming-Ming Cheng
+  - Ian Reid
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1908.10553'
+method: Geometry consistency loss with self-discovered mask
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Ours (K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video. Trained on KITTI. Column 'Ours (K)'.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.137
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video. Trained on KITTI. Column 'Ours (K)'.
+  protocol_id: null
+  metric: rmse
+  value: 5.439
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (CS+K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video. Pretrained on Cityscapes, finetuned on KITTI. Column 'Ours (CS+K)'.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.128
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours (CS+K)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video. Pretrained on Cityscapes, finetuned on KITTI. Column 'Ours (CS+K)'.
+  protocol_id: null
+  metric: rmse
+  value: 5.234
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The text gives two input resolutions (416x128 and 832x256); the Table 1 values for the K model equal the DispResNet 832x256 row of Table 5. Also reported and not recorded: squared relative error, RMSE log, threshold accuracies, KITTI odometry, Make3D (Table 9), ablations (Tables 3 to 5), run time.'

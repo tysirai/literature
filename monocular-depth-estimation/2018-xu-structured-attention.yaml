@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Structured Attention Guided Convolutional Neural Fields for Monocular Depth Estimation
+  authors:
+  - Dan Xu
+  - Wei Wang
+  - Hao Tang
+  - Hong Liu
+  - Nicu Sebe
+  - Elisa Ricci
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1803.11029'
+method: Structured attention guided convolutional neural fields
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/danxuhk/StructuredAttentionDepthEstimation
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. ResNet-50 front-end, ImageNet pretrained. 795 training images, no extra training data.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.125
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. ResNet-50 front-end, ImageNet pretrained. 795 training images, no extra training data.
+  protocol_id: null
+  metric: rmse
+  value: 0.593
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. ResNet-50 front-end, ImageNet pretrained. Monocular setting, 22,600 training images, 697 test images, evaluation crop of Eigen et al., images at half resolution.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.122
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. ResNet-50 front-end, ImageNet pretrained. Monocular setting, 22,600 training images, 697 test images, evaluation crop of Eigen et al., images at half resolution.
+  protocol_id: null
+  metric: rmse
+  value: 4.677
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper gives the method no short name. Also reported and not recorded: threshold accuracies, squared relative error, log10, running time, ablation on KITTI (Table 3).'

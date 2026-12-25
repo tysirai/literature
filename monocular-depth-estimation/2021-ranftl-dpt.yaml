@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Vision Transformers for Dense Prediction
+  authors:
+  - Rene Ranftl
+  - Alexey Bochkovskiy
+  - Vladlen Koltun
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV48922.2021.01196
+  arxiv: '2103.13413'
+  coverage: partial
+method: DPT
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/intel-isl/DPT
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. DPT-Hybrid, ImageNet-pretrained encoder, pretrained on the MIX 6 meta-dataset for relative depth and fine-tuned on this dataset.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.062
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. DPT-Hybrid, ImageNet-pretrained encoder, pretrained on the MIX 6 meta-dataset for relative depth and fine-tuned on this dataset.
+  protocol_id: null
+  metric: rmse
+  value: 2.573
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The part on the task is the depth estimation of DPT; semantic segmentation is the other part. The paper does not state the NYUv2 test set size, the depth cap or crop on KITTI. The zero-shot results of DPT-Large and DPT-Hybrid (Table 1) give only threshold errors on KITTI and NYUv2 and are not recorded. Also not recorded: threshold accuracies, log errors, DIW, ETH3D, Sintel, TUM, ablations. The paper does not name the test images of NYU Depth v2 for its table, so the values on NYU Depth v2 are not recorded.'

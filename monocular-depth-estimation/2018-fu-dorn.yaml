@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Ordinal Regression Network for Monocular Depth Estimation
+  authors:
+  - Huan Fu
+  - Mingming Gong
+  - Chaohui Wang
+  - Kayhan Batmanghelich
+  - Dacheng Tao
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1806.02446'
+method: DORN
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/hufu6371/DORN
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: DORN (VGG)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. VGG-16 backbone, ImageNet pretrained. 697 test images, center crop following Eigen et al., input crop 385 x 513.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.081
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: DORN (VGG)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. VGG-16 backbone, ImageNet pretrained. 697 test images, center crop following Eigen et al., input crop 385 x 513.
+  protocol_id: null
+  metric: rmse
+  value: 3.056
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: DORN (ResNet)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. ResNet-101 backbone, ImageNet pretrained. 697 test images, center crop following Eigen et al., input crop 385 x 513.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.072
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: DORN (ResNet)
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. ResNet-101 backbone, ImageNet pretrained. 697 test images, center crop following Eigen et al., input crop 385 x 513.
+  protocol_id: null
+  metric: rmse
+  value: 2.727
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DORN (ResNet)
+  protocol_stated: Test set. Supervised. Ratio. ResNet-101 backbone, ImageNet pretrained. About 120K training images. The paper calls the test set a 694-image test set following previous works; center crop by Eigen.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.115
+  source: Table 5
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DORN (ResNet)
+  protocol_stated: Test set. Supervised. Unit not stated. ResNet-101 backbone, ImageNet pretrained. About 120K training images. The paper calls the test set a 694-image test set following previous works; center crop by Eigen.
+  protocol_id: null
+  metric: rmse
+  value: 0.509
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Section 4.1 gives the NYU Depth v2 test set as 694 images following previous works; the official test set has 654 images. In Table 5 the method is printed as DORN with a dagger (ResNet based model). Also reported and not recorded: threshold accuracies, squared relative error, RMSE log and log10, KITTI with cap 50 m, Make3D, the online KITTI depth prediction and ScanNet servers, ablations.'

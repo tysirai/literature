@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'iDisc: Internal Discretization for Monocular Depth Estimation'
+  authors:
+  - Luigi Piccinelli
+  - Christos Sakaridis
+  - Fisher Yu
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.02057
+  arxiv: '2304.06334'
+method: iDisc
+taxonomy:
+  task: monocular-depth-estimation
+code: http://vis.xyz/pub/idisc
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: iDisc SwinL
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-Large backbone with ImageNet-22k pretraining. Corrected depth ground truth, Garg evaluation crop, 652 test images. No test-time augmentation.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.05
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: iDisc SwinL
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-Large backbone with ImageNet-22k pretraining. Corrected depth ground truth, Garg evaluation crop, 652 test images. No test-time augmentation.
+  protocol_id: null
+  metric: rmse
+  value: 2.067
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: iDisc SwinB
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-Base backbone with ImageNet pretraining. Corrected depth ground truth, Garg evaluation crop, 652 test images. No test-time augmentation.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.054
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: iDisc SwinB
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-Base backbone with ImageNet pretraining. Corrected depth ground truth, Garg evaluation crop, 652 test images. No test-time augmentation.
+  protocol_id: null
+  metric: rmse
+  value: 2.149
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: iDisc SwinT
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-Tiny backbone with ImageNet pretraining. Corrected depth ground truth, Garg evaluation crop, 652 test images. No test-time augmentation.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.058
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: iDisc SwinT
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-Tiny backbone with ImageNet pretraining. Corrected depth ground truth, Garg evaluation crop, 652 test images. No test-time augmentation.
+  protocol_id: null
+  metric: rmse
+  value: 2.291
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: iDisc SwinL
+  protocol_stated: Test set. Supervised. Ratio. Swin-Large backbone with ImageNet-22k pretraining. 654 test images, maximum depth 10 m. No test-time augmentation.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.086
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: iDisc SwinL
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-Large backbone with ImageNet-22k pretraining. 654 test images, maximum depth 10 m. No test-time augmentation.
+  protocol_id: null
+  metric: rmse
+  value: 0.313
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: iDisc SwinB
+  protocol_stated: Test set. Supervised. Ratio. Swin-Base backbone with ImageNet pretraining. 654 test images, maximum depth 10 m. No test-time augmentation.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.091
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: iDisc SwinB
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-Base backbone with ImageNet pretraining. 654 test images, maximum depth 10 m. No test-time augmentation.
+  protocol_id: null
+  metric: rmse
+  value: 0.327
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: iDisc EB5
+  protocol_stated: Test set. Supervised. Ratio. EfficientNet-B5 backbone with ImageNet pretraining. 654 test images, maximum depth 10 m. No test-time augmentation.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.104
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: iDisc EB5
+  protocol_stated: Test set. Supervised. Unit not stated. EfficientNet-B5 backbone with ImageNet pretraining. 654 test images, maximum depth 10 m. No test-time augmentation.
+  protocol_id: null
+  metric: rmse
+  value: 0.369
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Other iDisc encoders in the comparison tables and not recorded: ResNet-101, EfficientNet-B5 (KITTI) and ResNet-101, Swin-Tiny (NYU). Also reported and not recorded: threshold accuracies, RMSE log, log10, Sq Rel, SIlog, the official KITTI benchmark, zero-shot tests on SUN-RGBD, Diode Indoor, Argoverse and DDAD, Argoverse and DDAD splits, surface normals on NYU, ablations, 3D metrics on NYU, latency. The code link printed in the abstract is http://vis.xyz/pub/idisc.'

@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Hybrid-Grained Feature Aggregation with Coarse-to-Fine Language Guidance for Self-Supervised Monocular Depth Estimation
+  authors:
+  - Wenyao Zhang
+  - Hongsi Liu
+  - Bohan Li
+  - Jiawei He
+  - Zekun Qi
+  - Yunnan Wang
+  - Shengyang Zhao
+  - Xinqiang Yu
+  - Wenjun Zeng
+  - Xin Jin
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51701.2025.00629
+  arxiv: '2510.09320'
+method: Hybrid-depth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/Zhangwenyao1/Hybrid-depth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Monodepth2 w/ Hybrid-depth
+  protocol_stated: 'Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video (column Train: M). ResNet-50-based CLIP and DINOv2 encoders, coarse stage trained with lane labels. Input 640 x 192. Post-processed.'
+  protocol_id: null
+  metric: abs_rel
+  value: 0.093
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Monodepth2 w/ Hybrid-depth
+  protocol_stated: 'Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video (column Train: M). ResNet-50-based CLIP and DINOv2 encoders, coarse stage trained with lane labels. Input 640 x 192. Post-processed.'
+  protocol_id: null
+  metric: rmse
+  value: 4.113
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Mono-ViFI w/ Hybrid-depth
+  protocol_stated: 'Eigen split. Cap not stated. Self-supervised. Ratio. Monocular video (column Train: M). ResNet-50-based CLIP and DINOv2 encoders, coarse stage trained with lane labels. Input 640 x 192. Post-processed.'
+  protocol_id: null
+  metric: abs_rel
+  value: 0.094
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Mono-ViFI w/ Hybrid-depth
+  protocol_stated: 'Eigen split. Cap not stated. Self-supervised. Unit not stated. Monocular video (column Train: M). ResNet-50-based CLIP and DINOv2 encoders, coarse stage trained with lane labels. Input 640 x 192. Post-processed.'
+  protocol_id: null
+  metric: rmse
+  value: 4.168
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Hybrid-depth is a depth encoder added to existing self-supervised methods. The ManyDepth w/ Hybrid-depth row of Table 1 is not recorded, because the paper describes ManyDepth as using multiple frames at test time. The maximum depth of the KITTI evaluation and the unit of RMSE are not stated. Also reported and not recorded: Sq Rel, RMSE log, threshold accuracies, ablations (Tables 3 to 7), 3D object detection on nuScenes (Table 8).'

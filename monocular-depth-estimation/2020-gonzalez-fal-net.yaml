@@ -1,0 +1,115 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Forget About the LiDAR: Self-Supervised Depth Estimators with MED Probability Volumes'
+  authors:
+  - Juan Luis Gonzalez
+  - Munchurl Kim
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2008.03633'
+method: FAL-net
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: FAL-netB49 with post-processing (K+CS)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Original Eigen test split (697 images). Stereo self-supervision, trained concurrently on KITTI and CityScapes, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.088
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB49 with post-processing (K+CS)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Original Eigen test split (697 images). Stereo self-supervision, trained concurrently on KITTI and CityScapes, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: rmse
+  value: 4.004
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB49 with post-processing (K+CS)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Improved Eigen test split (652 images). Stereo self-supervision, trained concurrently on KITTI and CityScapes, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.068
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB49 with post-processing (K+CS)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Improved Eigen test split (652 images). Stereo self-supervision, trained concurrently on KITTI and CityScapes, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: rmse
+  value: 2.906
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB49 with post-processing (K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Original Eigen test split (697 images). Stereo self-supervision, trained on KITTI, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.093
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB49 with post-processing (K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Original Eigen test split (697 images). Stereo self-supervision, trained on KITTI, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: rmse
+  value: 3.973
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB49 with post-processing (K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Improved Eigen test split (652 images). Stereo self-supervision, trained on KITTI, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.071
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB49 with post-processing (K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Improved Eigen test split (652 images). Stereo self-supervision, trained on KITTI, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: rmse
+  value: 2.912
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB33 with post-processing (K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Original Eigen test split (697 images). Stereo self-supervision, trained on KITTI, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.094
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB33 with post-processing (K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Original Eigen test split (697 images). Stereo self-supervision, trained on KITTI, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: rmse
+  value: 4.005
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB33 with post-processing (K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Improved Eigen test split (652 images). Stereo self-supervision, trained on KITTI, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.071
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: FAL-netB33 with post-processing (K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Improved Eigen test split (652 images). Stereo self-supervision, trained on KITTI, multi-scale post-processing (PP), evaluated at 384x1280.
+  protocol_id: null
+  metric: rmse
+  value: 2.859
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Three variants with post-processing are recorded, which have rows on both test splits. Not recorded because of the limit of three: FAL-netB49 K+CS without post-processing (Abs Rel 0.091 on the original split, above FAL-netB49 K with post-processing), the other rows without post-processing and FAL-netA33. Also reported and not recorded: Sq Rel, RMSE log, threshold accuracies, the model trained on CityScapes only, Make3D (Table 3), ablation (Table 1). The VGG19 pretrained on ImageNet is used in the reconstruction loss.'

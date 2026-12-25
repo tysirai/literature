@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'IEBins: Iterative Elastic Bins for Monocular Depth Estimation'
+  authors:
+  - Shuwei Shao
+  - Zhongcai Pei
+  - Xingming Wu
+  - Zhong Liu
+  - Weihai Chen
+  - Zhengguo Li
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2309.14137'
+method: IEBins
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/ShuweiShao/IEBins
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: IEBins Swin-Large
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-Large backbone pretrained on ImageNet-22K. 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.05
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: IEBins Swin-Large
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-Large backbone pretrained on ImageNet-22K. 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.011
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: IEBins Swin-Tiny
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-Tiny backbone. 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.056
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: IEBins Swin-Tiny
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-Tiny backbone. 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 2.205
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: IEBins Swin-Large
+  protocol_stated: Test set. Supervised. Ratio. Swin-Large backbone pretrained on ImageNet-22K. 654 test images, 36253 training images, maximum depth 10 m.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.087
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: IEBins Swin-Large
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-Large backbone pretrained on ImageNet-22K. 654 test images, 36253 training images, maximum depth 10 m.
+  protocol_id: null
+  metric: rmse
+  value: 0.314
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: IEBins Swin-Tiny
+  protocol_stated: Test set. Supervised. Ratio. Swin-Tiny backbone. 654 test images, 36253 training images, maximum depth 10 m.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.108
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: IEBins Swin-Tiny
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-Tiny backbone. 654 test images, 36253 training images, maximum depth 10 m.
+  protocol_id: null
+  metric: rmse
+  value: 0.375
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: threshold accuracies, RMSE log, log10, Sq Rel, the official KITTI split (validation and online test), zero-shot tests on SUN RGB-D, ablations, parameters and inference time, visual odometry on KITTI.'

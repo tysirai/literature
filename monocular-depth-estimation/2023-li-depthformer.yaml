@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DepthFormer: Exploiting Long-range Correlation and Local Information for Accurate Monocular Depth Estimation'
+  authors:
+  - Zhenyu Li
+  - Zehui Chen
+  - Xianming Liu
+  - Junjun Jiang
+  year: 2023
+  venue: Machine Intelligence Research
+  doi: 10.1007/s11633-023-1458-0
+  arxiv: '2203.14211'
+method: DepthFormer
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/zhyever/Monocular-Depth-Estimation-Toolbox
+weights: https://github.com/zhyever/Monocular-Depth-Estimation-Toolbox
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. Swin-L and ResNet-50 first block, ImageNet-22K pretraining, 50K training pairs, depth upper bound 10 m, Eigen centre crop. Columns REL and RMS.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.096
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-L and ResNet-50 first block, ImageNet-22K pretraining, 50K training pairs, depth upper bound 10 m, Eigen centre crop. Columns REL and RMS.
+  protocol_id: null
+  metric: rmse
+  value: 0.339
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-L+R-50-C1 backbone, ImageNet pretraining, about 26K training images, Garg crop. Columns REL and RMS.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.052
+  source: Table 3
+  checked: false
+  notes: The caption of Table 3 says KITTI validation dataset; the text says Table 3 is evaluated on the Eigen split.
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-L+R-50-C1 backbone, ImageNet pretraining, about 26K training images, Garg crop. Columns REL and RMS.
+  protocol_id: null
+  metric: rmse
+  value: 2.143
+  source: Table 3
+  checked: false
+  notes: The caption of Table 3 says KITTI validation dataset; the text says Table 3 is evaluated on the Eigen split.
+notes: 'Read arXiv v1. Not recorded: the online KITTI depth prediction benchmark (Table 4), cross-dataset test on SUN RGB-D (Table 5), pilot study and ablations (Tables 1, 6, 7, 8), threshold accuracies, squared relative error, RMSE log and log10.'

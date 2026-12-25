@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MonoIndoor: Towards Good Practice of Self-Supervised Monocular Depth Estimation for Indoor Environments'
+  authors:
+  - Pan Ji
+  - Runze Li
+  - Bir Bhanu
+  - Yi Xu
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV48922.2021.01255
+  arxiv: '2107.12429'
+method: MonoIndoor
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Self-supervised. Ratio. MonoIndoor, monocular video, about 20K training images, input 320x256.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.134
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Self-supervised. Unit not stated. MonoIndoor, monocular video, about 20K training images, input 320x256.
+  protocol_id: null
+  metric: rmse
+  value: 0.526
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. No test time scaling and no unit of RMSE are stated for the depth results. Table 4 prints AbsRel as a ratio while the text writes it as 13.4%. Also reported and not recorded: threshold accuracies, EuRoC MAV (Tables 1 and 2), RGB-D 7-Scenes (Table 5), ablations (Table 3), odometry (Table 7).'

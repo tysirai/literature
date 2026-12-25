@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DCDepth: Progressive Monocular Depth Estimation in Discrete Cosine Domain'
+  authors:
+  - Kun Wang
+  - Zhiqiang Yan
+  - Junkai Fan
+  - Wanlu Zhu
+  - Xiang Li
+  - Jun Li
+  - Jian Yang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2410.14980'
+method: DCDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/w2kun/DCDepth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Ratio. Swin-Large backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.051
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Supervised. Unit not stated. Swin-Large backbone pretrained on ImageNet.
+  protocol_id: null
+  metric: rmse
+  value: 2.044
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. Swin-Large backbone pretrained on ImageNet. Depth capped at 10 m.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.085
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-Large backbone pretrained on ImageNet. Depth capped at 10 m.
+  protocol_id: null
+  metric: rmse
+  value: 0.304
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: Sq Rel, RMSE log, log10, threshold accuracies, TOFDC (Table 2), the official KITTI split (Table 4), efficiency (Table 5), ablations (Tables 6 and 7). The text on KITTI says that Semantic-SAM pretrained weights initialize the encoder, next to the sentence on the official split, while the implementation section names a Swin Transformer pretrained on ImageNet.'

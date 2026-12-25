@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'WorDepth: Variational Language Prior for Monocular Depth Estimation'
+  authors:
+  - Ziyao Zeng
+  - Daniel Wang
+  - Fengyu Yang
+  - Hyoungseob Park
+  - Stefano Soatto
+  - Dong Lao
+  - Alex Wong
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.00927
+  arxiv: '2404.03635'
+method: WorDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/Adonis-galaxy/WorDepth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. Swin-L backbone pretrained on ImageNet, language prior from captions generated from the image. 652 test images with valid ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.049
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. Swin-L backbone pretrained on ImageNet, language prior from captions generated from the image. 652 test images with valid ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 2.039
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. Swin-L backbone pretrained on ImageNet, language prior from captions generated from the image.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.088
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. Swin-L backbone pretrained on ImageNet, language prior from captions generated from the image.
+  protocol_id: null
+  metric: rmse
+  value: 0.317
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v4. Also reported and not recorded: log10, RMSE log, threshold accuracies, zero-shot generalization to SUN RGB-D (Table 4), ablations on NYUv2 (Tables 3 and 6), and the baseline without the language prior. The cap of 80 m is taken from the depth range given in the dataset description.'

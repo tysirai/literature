@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: Lightweight Monocular Depth Estimation through Guided Decoding
+  authors:
+  - Michael Rudolph
+  - Youssef Dawoud
+  - Ronja Güldenring
+  - Lazaros Nalpantidis
+  - Vasileios Belagiannis
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.04206'
+method: GuideDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/mic-rud/GuidedDecoding
+weights: https://github.com/mic-rud/GuidedDecoding
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: GuideDepth
+  protocol_stated: Test set. Supervised. Ratio. DDRNet-23-slim encoder, test crop of Eigen, average over test images and flipped test images, TensorRT float16. 50,688 training images, input 240x320. Column rel.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.138
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: GuideDepth
+  protocol_stated: Test set. Supervised. Unit not stated. DDRNet-23-slim encoder, test crop of Eigen, average over test images and flipped test images, TensorRT float16. 50,688 training images, input 240x320. Column rel.
+  protocol_id: null
+  metric: rmse
+  value: 0.501
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: GuideDepth-S
+  protocol_stated: Test set. Supervised. Ratio. DDRNet-23-slim encoder, test crop of Eigen, average over test images and flipped test images, TensorRT float16. 50,688 training images, input 240x320. Column rel.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.144
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: GuideDepth-S
+  protocol_stated: Test set. Supervised. Unit not stated. DDRNet-23-slim encoder, test crop of Eigen, average over test images and flipped test images, TensorRT float16. 50,688 training images, input 240x320. Column rel.
+  protocol_id: null
+  metric: rmse
+  value: 0.514
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: GuideDepth
+  protocol_stated: Test set. Supervised. Ratio. DDRNet-23-slim encoder, test crop of Eigen, average over test images and flipped test images, TensorRT float16. 50,688 training images, input 480x640. Column rel.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.128
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: GuideDepth
+  protocol_stated: Test set. Supervised. Unit not stated. DDRNet-23-slim encoder, test crop of Eigen, average over test images and flipped test images, TensorRT float16. 50,688 training images, input 480x640. Column rel.
+  protocol_id: null
+  metric: rmse
+  value: 0.478
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: GuideDepth-S
+  protocol_stated: Test set. Supervised. Ratio. DDRNet-23-slim encoder, test crop of Eigen, average over test images and flipped test images, TensorRT float16. 50,688 training images, input 480x640. Column rel.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.131
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: GuideDepth-S
+  protocol_stated: Test set. Supervised. Unit not stated. DDRNet-23-slim encoder, test crop of Eigen, average over test images and flipped test images, TensorRT float16. 50,688 training images, input 480x640. Column rel.
+  protocol_id: null
+  metric: rmse
+  value: 0.491
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: log10, threshold accuracies, parameters, MACs and frames per second on Jetson devices; FastDepth and TuMDE retrained by the authors; ablations of the guidance branch and of the encoder on NYU Depth V2 (Tables III and IV). The paper describes the KITTI dataset as 23,158 images and states no maximum depth. The ground truth of KITTI is filled by colorization in this paper, which is not the usual evaluation on the Eigen split, so the values on KITTI are not recorded.'

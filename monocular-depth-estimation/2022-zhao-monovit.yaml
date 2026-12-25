@@ -1,0 +1,90 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MonoViT: Self-Supervised Monocular Depth Estimation with a Vision Transformer'
+  authors:
+  - Chaoqiang Zhao
+  - Youmin Zhang
+  - Matteo Poggi
+  - Fabio Tosi
+  - Xianda Guo
+  - Zheng Zhu
+  - Guan Huang
+  - Yang Tang
+  - Stefano Mattoccia
+  year: 2022
+  venue: International Conference on 3D Vision (3DV)
+  doi: 10.1109/3DV57658.2022.00077
+  arxiv: '2208.03543'
+method: MonoViT
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/zxcqlf/MonoViT
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: MonoViT (MS, 1024x320)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. MPViT encoder pretrained on ImageNet, stereo video (MS), 1024x320, raw LiDAR ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.093
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: MonoViT (MS, 1024x320)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. MPViT encoder pretrained on ImageNet, stereo video (MS), 1024x320, raw LiDAR ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 4.202
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: MonoViT (M, 1280x384)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. MPViT encoder pretrained on ImageNet, monocular video (M), 1280x384, median scaling, raw LiDAR ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.094
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: MonoViT (M, 1280x384)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. MPViT encoder pretrained on ImageNet, monocular video (M), 1280x384, median scaling, raw LiDAR ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 4.2
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: MonoViT (M, 1024x320)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. MPViT encoder pretrained on ImageNet, monocular video (M), 1024x320, median scaling, raw LiDAR ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.096
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: MonoViT (M, 1024x320)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. MPViT encoder pretrained on ImageNet, monocular video (M), 1024x320, median scaling, raw LiDAR ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 4.292
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: MonoViT (M, 1280x384)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Ratio. MPViT encoder pretrained on ImageNet, monocular video (M), 1280x384, median scaling, improved ground truth (652 images).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.067
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: MonoViT (M, 1280x384)
+  protocol_stated: Eigen split. Cap not stated. Self-supervised. Unit not stated. MPViT encoder pretrained on ImageNet, monocular video (M), 1280x384, median scaling, improved ground truth (652 images).
+  protocol_id: null
+  metric: rmse
+  value: 3.108
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Table 1 has two more MonoViT rows at 640x192 (M and MS), and Table 2 has one more (M, 640x192); only the three variants with the best abs_rel of Table 1 are recorded. Also reported and not recorded: threshold accuracies, Sq Rel, RMSE log, Make3D (Table 3), DrivingStereo (Table 4) and the ablation (Table 5). The evaluation cap is not stated.'

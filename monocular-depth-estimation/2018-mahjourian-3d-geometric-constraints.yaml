@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unsupervised Learning of Depth and Ego-Motion from Monocular Video Using 3D Geometric Constraints
+  authors:
+  - Reza Mahjourian
+  - Martin Wicke
+  - Anelia Angelova
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1802.05522'
+method: 3D geometric constraints
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, trained on KITTI. Crop of Garg et al., input 128 x 416, 697 test frames.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.163
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, trained on KITTI. Crop of Garg et al., input 128 x 416, 697 test frames.
+  protocol_id: null
+  metric: rmse
+  value: 6.22
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video, pretrained on Cityscapes and fine-tuned on KITTI. Crop of Garg et al., input 128 x 416, 697 test frames.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.159
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video, pretrained on Cityscapes and fine-tuned on KITTI. Crop of Garg et al., input 128 x 416, 697 test frames.
+  protocol_id: null
+  metric: rmse
+  value: 5.912
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The paper gives the method no name. It prints a project page for code and data (http://sites.google.com/view/vid2depth). Also reported and not recorded: threshold accuracies, squared relative error, RMSE log, KITTI with cap 50 m, ablations and models trained on the Bike videos (Table 3), camera trajectory error on KITTI odometry.'

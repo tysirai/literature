@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Supervised Monocular Depth Hints
+  authors:
+  - Jamie Watson
+  - Michael Firman
+  - Gabriel Brostow
+  - Daniyar Turmukhambetov
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV.2019.00225
+  arxiv: '1909.09051'
+method: Depth Hints
+taxonomy:
+  task: monocular-depth-estimation
+code: https://www.github.com/nianticlabs/depth-hints
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Ours HR Resnet50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo, ResNet-50, 320x1024, ImageNet pretraining, Depth Hints, post-processing, Garg crop, lidar ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.096
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours HR Resnet50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo, ResNet-50, 320x1024, ImageNet pretraining, Depth Hints, post-processing, Garg crop, lidar ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 4.393
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours HR
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo, ResNet-18, 320x1024, ImageNet pretraining, Depth Hints, post-processing, Garg crop, lidar ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.099
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours HR
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo, ResNet-18, 320x1024, ImageNet pretraining, Depth Hints, post-processing, Garg crop, lidar ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 4.445
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours HR (MS)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Monocular video and stereo, ResNet-18, 320x1024, ImageNet pretraining, Depth Hints, post-processing, Garg crop, lidar ground truth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.098
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours HR (MS)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Monocular video and stereo, ResNet-18, 320x1024, ImageNet pretraining, Depth Hints, post-processing, Garg crop, lidar ground truth.
+  protocol_id: null
+  metric: rmse
+  value: 4.398
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Table 3 has further variants not recorded (stereo: Ours, Ours Resnet50 and two without pretraining; monocular video and stereo: Ours at 192x640). The row recorded as ''Ours HR (MS)'' is printed as ''Ours HR'' with data MS. Also reported and not recorded: Depth Hints added to other methods, including a depth-supervised one (Table 2), ablations (Table 1), FlyingThings3D, squared relative error, RMSE log and threshold accuracies. The text mentions results on the improved ground truth in supplementary material, which is not part of the copy read.'

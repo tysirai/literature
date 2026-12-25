@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fine-grained Semantics-aware Representation Enhancement for Self-supervised Monocular Depth Estimation
+  authors:
+  - Hyunyoung Jung
+  - Eunhyeok Park
+  - Sungjoo Yoo
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV48922.2021.01241
+  arxiv: '2108.08829'
+method: FSRE-Depth
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/hyBlue/FSRE-Depth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Ours ResNet50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet-50 backbone, monocular video, semantic pseudo-labels in training, input 192x640, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.102
+  source: Table 1a
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours ResNet50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet-50 backbone, monocular video, semantic pseudo-labels in training, input 192x640, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 4.393
+  source: Table 1a
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours ResNet18
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. ResNet-18 backbone pretrained on ImageNet, monocular video, semantic pseudo-labels in training, input 192x640, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.105
+  source: Table 1a
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours ResNet18
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. ResNet-18 backbone pretrained on ImageNet, monocular video, semantic pseudo-labels in training, input 192x640, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 4.547
+  source: Table 1a
+  checked: false
+notes: 'Read arXiv v1. The paper calls the method Ours; the name FSRE-Depth is that of its code repository. The last row of the ablation Table 1b (high resolution 320x1024, RMS 4.366, AbsRel 0.102) is not recorded. Also reported and not recorded: squared relative error, RMS log, threshold accuracies, ablations (Tables 1b, 3 and 4), semantic segmentation on KITTI 2015.'

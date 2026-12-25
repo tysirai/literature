@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scalable Autoregressive Monocular Depth Estimation
+  authors:
+  - Jinhong Wang
+  - Jian Liu
+  - Dongqi Tang
+  - Weiqiang Wang
+  - Wentong Li
+  - Danny Chen
+  - Jintai Chen
+  - Jian Wu
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52734.2025.00587
+  arxiv: '2411.11361'
+method: DAR
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: DAR-Small
+  protocol_stated: Test set. Supervised. Ratio. ViT-L image encoder, the same as Depth Anything. Model size 440M. 654 test images, 24,231 training images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.059
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DAR-Small
+  protocol_stated: Test set. Supervised. Unit not stated. ViT-L image encoder, the same as Depth Anything. Model size 440M. 654 test images, 24,231 training images.
+  protocol_id: null
+  metric: rmse
+  value: 0.217
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DAR-Base
+  protocol_stated: Test set. Supervised. Ratio. ViT-L image encoder, the same as Depth Anything. Model size 1.0B. 654 test images, 24,231 training images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.058
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DAR-Base
+  protocol_stated: Test set. Supervised. Unit not stated. ViT-L image encoder, the same as Depth Anything. Model size 1.0B. 654 test images, 24,231 training images.
+  protocol_id: null
+  metric: rmse
+  value: 0.214
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DAR-Large
+  protocol_stated: Test set. Supervised. Ratio. ViT-L image encoder, the same as Depth Anything. Model size 2.0B. 654 test images, 24,231 training images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.056
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DAR-Large
+  protocol_stated: Test set. Supervised. Unit not stated. ViT-L image encoder, the same as Depth Anything. Model size 2.0B. 654 test images, 24,231 training images.
+  protocol_id: null
+  metric: rmse
+  value: 0.205
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. KITTI results (Table 3) are not recorded: the paper does not name the Eigen split, and its dataset description gives a split of 42,949 training, 1,000 validation and 500 test images. Also reported and not recorded: Sq Rel, log10, RMSE log, threshold accuracies, zero-shot results on SUN RGB-D from models trained on NYU Depth V2, ablations on NYU Depth V2.'

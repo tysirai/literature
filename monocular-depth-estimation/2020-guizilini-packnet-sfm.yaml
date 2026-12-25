@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 3D Packing for Self-Supervised Monocular Depth Estimation
+  authors:
+  - Vitor Guizilini
+  - Rares Ambrus
+  - Sudeep Pillai
+  - Allan Raventos
+  - Adrien Gaidon
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00256
+  arxiv: '1905.02693'
+method: PackNet-SfM
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/TRI-ML/packnet-sfm
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M+v, 1280x384, CS+K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Raw lidar depth maps (Original). Monocular video with velocity supervision, PackNet, CityScapes pretraining (CS+K), no ImageNet pretraining, no median scaling, input 1280x384.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.103
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M+v, 1280x384, CS+K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Raw lidar depth maps (Original). Monocular video with velocity supervision, PackNet, CityScapes pretraining (CS+K), no ImageNet pretraining, no median scaling, input 1280x384.
+  protocol_id: null
+  metric: rmse
+  value: 4.404
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M+v, 1280x384, CS+K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Improved ground truth (652 images). Monocular video with velocity supervision, PackNet, CityScapes pretraining (CS+K), no ImageNet pretraining, no median scaling, input 1280x384.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.075
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M+v, 1280x384, CS+K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Improved ground truth (652 images). Monocular video with velocity supervision, PackNet, CityScapes pretraining (CS+K), no ImageNet pretraining, no median scaling, input 1280x384.
+  protocol_id: null
+  metric: rmse
+  value: 3.293
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M, 1280x384, CS+K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Raw lidar depth maps (Original). Monocular video, PackNet, CityScapes pretraining (CS+K), no ImageNet pretraining, median scaling, input 1280x384.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.104
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M, 1280x384, CS+K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Raw lidar depth maps (Original). Monocular video, PackNet, CityScapes pretraining (CS+K), no ImageNet pretraining, median scaling, input 1280x384.
+  protocol_id: null
+  metric: rmse
+  value: 4.386
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M, 1280x384, CS+K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Improved ground truth (652 images). Monocular video, PackNet, CityScapes pretraining (CS+K), no ImageNet pretraining, median scaling, input 1280x384.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.071
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M, 1280x384, CS+K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Improved ground truth (652 images). Monocular video, PackNet, CityScapes pretraining (CS+K), no ImageNet pretraining, median scaling, input 1280x384.
+  protocol_id: null
+  metric: rmse
+  value: 3.153
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M, 1280x384, K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Raw lidar depth maps (Original). Monocular video, PackNet, KITTI only, no ImageNet pretraining, median scaling, input 1280x384.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.107
+  source: Table 3
+  checked: false
+- dataset: KITTI-Eigen
+  method: PackNet-SfM (M, 1280x384, K)
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Raw lidar depth maps (Original). Monocular video, PackNet, KITTI only, no ImageNet pretraining, median scaling, input 1280x384.
+  protocol_id: null
+  metric: rmse
+  value: 4.538
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v4. Table 3 has further PackNet-SfM configurations (640x192 and M+v 1280x384 on KITTI only, among others) that are not recorded because of the limit of three variants; three are kept by Abs Rel on the raw lidar depth maps, with M+v 1280x384 K tying M 1280x384 K at 0.107. The M 1280x384 K variant has no row on the improved ground truth. The 640x192 K model on the improved ground truth is in Table 3 and not recorded. Also reported and not recorded: Sq Rel, RMSE log, threshold accuracies, DDAD (Table 2), NuScenes generalization (Table 5), KITTI odometry pose (Table 6), ablation (Table 4).'

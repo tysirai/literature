@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: Attention-based context aggregation network for monocular depth estimation
+  authors:
+  - Yuru Chen
+  - Haitao Zhao
+  - Zhengwei Hu
+  - Jingchao Peng
+  year: 2021
+  venue: International Journal of Machine Learning and Cybernetics
+  doi: 10.1007/s13042-020-01251-y
+  arxiv: '1901.10137'
+method: ACAN
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/miraiaroha/ACAN
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: ACAN (ResNet-101)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. ResNet-101 encoder pretrained on ImageNet, input 160x512, soft ordinal inference.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.083
+  source: Table V
+  checked: false
+- dataset: KITTI-Eigen
+  method: ACAN (ResNet-101)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. ResNet-101 encoder pretrained on ImageNet, input 160x512, soft ordinal inference.
+  protocol_id: null
+  metric: rmse
+  value: 3.599
+  source: Table V
+  checked: false
+- dataset: NYU-Depth-v2
+  method: ACAN (ResNet-101)
+  protocol_stated: Test set. Supervised. Ratio. ResNet-101 encoder pretrained on ImageNet, about 12k training images, center crop of Eigen, soft ordinal inference.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.138
+  source: Table IV
+  checked: false
+- dataset: NYU-Depth-v2
+  method: ACAN (ResNet-101)
+  protocol_stated: Test set. Supervised. Unit not stated. ResNet-101 encoder pretrained on ImageNet, about 12k training images, center crop of Eigen, soft ordinal inference.
+  protocol_id: null
+  metric: rmse
+  value: 0.496
+  source: Table IV
+  checked: false
+- dataset: KITTI-Eigen
+  method: ACAN (ResNet-50)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Ratio. ResNet-50 encoder pretrained on ImageNet, input 160x512, soft ordinal inference.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.085
+  source: Table V
+  checked: false
+- dataset: KITTI-Eigen
+  method: ACAN (ResNet-50)
+  protocol_stated: Eigen split. Cap not stated. Supervised. Unit not stated. ResNet-50 encoder pretrained on ImageNet, input 160x512, soft ordinal inference.
+  protocol_id: null
+  metric: rmse
+  value: 3.637
+  source: Table V
+  checked: false
+- dataset: NYU-Depth-v2
+  method: ACAN (ResNet-50)
+  protocol_stated: Test set. Supervised. Ratio. ResNet-50 encoder pretrained on ImageNet, about 12k training images, center crop of Eigen, soft ordinal inference.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.144
+  source: Table IV
+  checked: false
+  notes: Table III prints ARE 0.143 for the ResNet-50 model with the same RMSE.
+- dataset: NYU-Depth-v2
+  method: ACAN (ResNet-50)
+  protocol_stated: Test set. Supervised. Unit not stated. ResNet-50 encoder pretrained on ImageNet, about 12k training images, center crop of Eigen, soft ordinal inference.
+  protocol_id: null
+  metric: rmse
+  value: 0.518
+  source: Table IV
+  checked: false
+notes: 'Read arXiv v1. On KITTI the paper names the split through a citation: following Eigen et al., with 697 test images; the words Eigen split are not printed. No KITTI depth cap is stated (the text sets the depth intervals to 80). RMSE has no unit in the paper. Table III gives ARE 0.143 for the ResNet-50 model on NYUv2 and Table IV gives 0.144. Also reported and not recorded: threshold accuracies, RMSE log, squared relative error, ablations (Tables I to III).'

@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Refine and Distill: Exploiting Cycle-Inconsistency and Knowledge Distillation for Unsupervised Monocular Depth Estimation'
+  authors:
+  - Andrea Pilzer
+  - Stéphane Lathuilière
+  - Nicu Sebe
+  - Elisa Ricci
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2019.01000
+  arxiv: '1903.04202'
+method: Refine and Distill
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Ours Teacher
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo self-supervision, trained on KITTI, Garg crop, input 512 x 256, column name Ours Teacher.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.0983
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours Teacher
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo self-supervision, trained on KITTI, Garg crop, input 512 x 256, column name Ours Teacher.
+  protocol_id: null
+  metric: rmse
+  value: 4.656
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours Student
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo self-supervision, trained on KITTI, Garg crop, input 512 x 256, column name Ours Student.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.1424
+  source: Table 4
+  checked: false
+- dataset: KITTI-Eigen
+  method: Ours Student
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo self-supervision, trained on KITTI, Garg crop, input 512 x 256, column name Ours Student.
+  protocol_id: null
+  metric: rmse
+  value: 5.785
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Teacher and student are the two final networks of Table 4; their values equal the T disp and S disp rows with the L1 loss of [12] in Table 1. Also reported and not recorded: squared relative error, RMSE log, threshold accuracies, ablations (Tables 1 and 2), Cityscapes (Table 3).'

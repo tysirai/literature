@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning monocular depth estimation with unsupervised trinocular assumptions
+  authors:
+  - Matteo Poggi
+  - Fabio Tosi
+  - Stefano Mattoccia
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1808.01606'
+method: 3Net
+taxonomy:
+  task: monocular-depth-estimation
+code: https://github.com/mattpoggi/3net
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: 3Net ResNet50 + pp
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo pairs, ResNet50 encoder, pretrained on Cityscapes and fine-tuned on the Eigen split (CS+E). With post-processing, two forwards. Velodyne ground truth, input 256 x 512, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.111
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: 3Net ResNet50 + pp
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo pairs, ResNet50 encoder, pretrained on Cityscapes and fine-tuned on the Eigen split (CS+E). With post-processing, two forwards. Velodyne ground truth, input 256 x 512, 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 4.822
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: 3Net ResNet50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo pairs, ResNet50 encoder, pretrained on Cityscapes and fine-tuned on the Eigen split (CS+E). Velodyne ground truth, input 256 x 512, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.113
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: 3Net ResNet50
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo pairs, ResNet50 encoder, pretrained on Cityscapes and fine-tuned on the Eigen split (CS+E). Velodyne ground truth, input 256 x 512, 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 4.898
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: 3Net
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo pairs, VGG encoder, pretrained on Cityscapes and fine-tuned on the Eigen split (CS+E). Velodyne ground truth, input 256 x 512, 697 test images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.117
+  source: Table 2
+  checked: false
+- dataset: KITTI-Eigen
+  method: 3Net
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo pairs, VGG encoder, pretrained on Cityscapes and fine-tuned on the Eigen split (CS+E). Velodyne ground truth, input 256 x 512, 697 test images.
+  protocol_id: null
+  metric: rmse
+  value: 4.982
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Table 2 also gives 3Net, 3Net ResNet50 and 3Net ResNet50 + pp trained on the Eigen split only (E), with higher abs rel than the three recorded CS+E rows. Also reported and not recorded: the KITTI 2015 split (Table 1), the Eigen split with cap 50 m (Table 3 of the supplementary material), threshold accuracies, squared relative error, RMSE log, run time.'

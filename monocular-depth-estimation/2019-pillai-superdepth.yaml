@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SuperDepth: Self-Supervised, Super-Resolved Monocular Depth Estimation'
+  authors:
+  - Sudeep Pillai
+  - Rares Ambrus
+  - Adrien Gaidon
+  year: 2019
+  venue: International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA.2019.8793621
+  arxiv: '1810.01849'
+method: SuperDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stereo self-supervision, trained on KITTI from scratch, input 1024 x 384, column name Ours-SP+FA (sub-pixel convolution and differentiable flip augmentation).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.112
+  source: Table I
+  checked: false
+- dataset: KITTI-Eigen
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stereo self-supervision, trained on KITTI from scratch, input 1024 x 384, column name Ours-SP+FA (sub-pixel convolution and differentiable flip augmentation).
+  protocol_id: null
+  metric: rmse
+  value: 4.958
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: squared relative error, RMSE log, threshold accuracies, the ablation variants Ours, Ours-SP and Ours-FA, the effect of input resolution (Fig. 3), pose estimation on KITTI odometry. The text says flip augmentation leaves Abs Rel unchanged, while Table I prints 0.116 for Ours and 0.115 for Ours-FA.'

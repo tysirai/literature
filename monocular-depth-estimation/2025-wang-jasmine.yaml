@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Jasmine: Harnessing Diffusion Prior for Self-supervised Depth Estimation'
+  authors:
+  - Jiyuan Wang
+  - Chunyu Lin
+  - Cheng Guan
+  - Lang Nie
+  - Jing He
+  - Haodong Li
+  - Kang Liao
+  - Yao Zhao
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.15905'
+method: Jasmine
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Eigen
+  method: Jasmine
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stable Diffusion v2 backbone, monocular video, Hypersim images for image reconstruction, MonoViT pseudo labels, input 1024x320, raw lidar ground truth, Eigen crop, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.09
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Jasmine
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stable Diffusion v2 backbone, monocular video, Hypersim images for image reconstruction, MonoViT pseudo labels, input 1024x320, raw lidar ground truth, Eigen crop, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 3.944
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Jasmine
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stable Diffusion v2 backbone, monocular video, Hypersim images for image reconstruction, MonoViT pseudo labels, input 1024x320, improved ground truth, median scaling.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.061
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  method: Jasmine
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stable Diffusion v2 backbone, monocular video, Hypersim images for image reconstruction, MonoViT pseudo labels, input 1024x320, improved ground truth, median scaling.
+  protocol_id: null
+  metric: rmse
+  value: 2.765
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  method: Jasmine*
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stable Diffusion v2 backbone, monocular video, Hypersim images for image reconstruction, MonoViT pseudo labels, input 1024x320, raw lidar ground truth, Eigen crop, least squares scale and shift alignment.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.102
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Jasmine*
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stable Diffusion v2 backbone, monocular video, Hypersim images for image reconstruction, MonoViT pseudo labels, input 1024x320, raw lidar ground truth, Eigen crop, least squares scale and shift alignment.
+  protocol_id: null
+  metric: rmse
+  value: 3.728
+  source: Table 1
+  checked: false
+- dataset: KITTI-Eigen
+  method: Jasmine*
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Ratio. Stable Diffusion v2 backbone, monocular video, Hypersim images for image reconstruction, MonoViT pseudo labels, input 1024x320, improved ground truth, least squares scale and shift alignment.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.064
+  source: Table 5
+  checked: false
+- dataset: KITTI-Eigen
+  method: Jasmine*
+  protocol_stated: Eigen split. Cap 80 m. Self-supervised. Unit not stated. Stable Diffusion v2 backbone, monocular video, Hypersim images for image reconstruction, MonoViT pseudo labels, input 1024x320, improved ground truth, least squares scale and shift alignment.
+  protocol_id: null
+  metric: rmse
+  value: 2.982
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v3. Jasmine and Jasmine* are one model evaluated with median alignment and with least squares alignment. The text about Table 1 says Jasmine achieves the best performance across all metrics on KITTI, while Jasmine* has a lower Sq Rel and RMSE there. Also reported and not recorded: Sq Rel, RMSE log and threshold accuracies, zero-shot results on DrivingStereo and Cityscapes (Table 2), ablations (Table 3).'

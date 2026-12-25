@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ECoDepth: Effective Conditioning of Diffusion Models for Monocular Depth Estimation'
+  authors:
+  - Suraj Patni
+  - Aradhye Agarwal
+  - Chetan Arora
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.02672
+  arxiv: '2403.18807'
+method: ECoDepth
+taxonomy:
+  task: monocular-depth-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Ratio. Diffusion backbone conditioned on ViT embeddings, depth capped at 10 m.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.059
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Supervised. Unit not stated. Diffusion backbone conditioned on ViT embeddings, depth capped at 10 m.
+  protocol_id: null
+  metric: rmse
+  value: 0.218
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v4. KITTI results (Table 2, Abs Rel and RMSE of the method) are not recorded because the paper does not name the Eigen split or any other split for KITTI. Also reported and not recorded: log10, Sq Rel, RMSE log, threshold accuracies, zero-shot transfer from NYUv2 to SUN RGB-D, iBims-1, DIODE and HyperSim (Table 3), ablations on NYUv2. The code link is the hyperlink behind the words "this link" in the abstract.'
