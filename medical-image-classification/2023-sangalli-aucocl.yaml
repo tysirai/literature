@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Expert load matters: operating networks at high accuracy and low manual effort'
+  authors:
+  - Sara Sangalli
+  - Ertunc Erdil
+  - Ender Konukoglu
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2308.05035'
+  coverage: partial
+method: AUCOCLoss
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/salusanga/aucoc_loss
+weights: null
+tysirai_model: null
+results:
+- dataset: DermaMNIST
+  method: CE+AUCOCL
+  protocol_stated: Official split. Size not stated. Training not stated. ResNet-50 trained with the loss for 100 epochs, training procedure of the MedMNIST paper, mean of three runs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 2
+  checked: false
+- dataset: RetinaMNIST
+  method: CE+AUCOCL
+  protocol_stated: Official split. Size not stated. Training not stated. ResNet-50 trained with the loss for 100 epochs, training procedure of the MedMNIST paper, mean of three runs.
+  protocol_id: null
+  metric: accuracy
+  value: 53.1
+  source: Table 2
+  checked: false
+- dataset: DermaMNIST
+  method: FL+AUCOCL
+  protocol_stated: Official split. Size not stated. Training not stated. ResNet-50 trained with the loss for 100 epochs, training procedure of the MedMNIST paper, mean of three runs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 2
+  checked: false
+- dataset: RetinaMNIST
+  method: FL+AUCOCL
+  protocol_stated: Official split. Size not stated. Training not stated. ResNet-50 trained with the loss for 100 epochs, training procedure of the MedMNIST paper, mean of three runs.
+  protocol_id: null
+  metric: accuracy
+  value: 53.58
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The paper proposes a training loss (AUCOCL) used together with cross-entropy (CE) or focal loss (FL); the values are printed with decimal commas. Also reported and not recorded: the metrics AUCOC and tau0 (not AUROC), calibration errors (Table 3), a batch size study on DermaMNIST (Table 9), and results on CIFAR100, Tiny-ImageNet and CIFAR100-LT with out-of-distribution detection. TissueMNIST (Table 5) is not recorded: its values under Acc. (79.75 to 84.54) are all higher than those under AUCOC (62.42 to 67.16), unlike the order in the other medical tables.'

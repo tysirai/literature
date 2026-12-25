@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: A knowledge-based learning framework for self-supervised pre-training towards enhanced recognition of biomedical microscopy images
+  authors:
+  - Wei Chen
+  - Chen Li
+  - Dan Chen
+  - Xin Luo
+  year: 2023
+  venue: Neural Networks
+  doi: 10.1016/j.neunet.2023.09.001
+  arxiv: '2211.14715'
+  coverage: partial
+method: TOWER
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/lichen14/TOWER
+weights: https://github.com/lichen14/TOWER
+tysirai_model: null
+results:
+- dataset: RetinaMNIST
+  protocol_stated: Split not stated. Size 28. Pretrained. MedMNIST v1. ResNet50 encoder with the self-supervised TOWER pre-training, then fine-tuned; mean of ten trials.
+  protocol_id: null
+  metric: auroc
+  value: 73.01
+  source: Table 2
+  checked: false
+- dataset: PathMNIST
+  protocol_stated: Split not stated. Size 28. Pretrained. MedMNIST v1. ResNet50 encoder with the self-supervised TOWER pre-training, then fine-tuned; mean of ten trials.
+  protocol_id: null
+  metric: auroc
+  value: 98.49
+  source: Table 2
+  checked: false
+- dataset: DermaMNIST
+  protocol_stated: Split not stated. Size 28. Pretrained. MedMNIST v1. ResNet50 encoder with the self-supervised TOWER pre-training, then fine-tuned; mean of ten trials.
+  protocol_id: null
+  metric: auroc
+  value: 91.78
+  source: Table 2
+  checked: false
+- dataset: BreastMNIST
+  protocol_stated: Split not stated. Size 28. Pretrained. MedMNIST v1. ResNet50 encoder with the self-supervised TOWER pre-training, then fine-tuned; mean of ten trials.
+  protocol_id: null
+  metric: auroc
+  value: 88.4
+  source: Table 5
+  checked: false
+- dataset: OrganAMNIST
+  protocol_stated: Split not stated. Size 28. Pretrained. MedMNIST v1. ResNet50 encoder with the self-supervised TOWER pre-training, then fine-tuned; mean of ten trials.
+  protocol_id: null
+  metric: auroc
+  value: 99.6
+  source: Table 5
+  checked: false
+  notes: The paper names the set OrganMNIST (column OCC) with 58,851 images and no view; the count matches the axial set.
+notes: 'Read arXiv v2. The pre-training framework is evaluated on classification and on segmentation; the classification values on MedMNIST are taken from the rows of the full framework in the component tables (Tables 2 and 5). The data used for the pre-training before the MedMNIST fine-tuning is not stated. Also reported and not recorded: Dice on DRIVE, LiTS and Montgomery, AUC on Shenzhen and CheXpert, and semi-supervised AUC at different label fractions, shown as curves.'

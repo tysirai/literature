@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: CAViT -- Channel-Aware Vision Transformer for Dynamic Feature Fusion
+  authors:
+  - Aon Safdar
+  - Mohamed Saadeldin
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2602.05598'
+  coverage: partial
+method: CAViT
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/aonsafdar/CAVit
+weights: null
+tysirai_model: null
+results:
+- dataset: PneumoniaMNIST
+  protocol_stated: Split not stated. Size 224. Trained from scratch. CAViT-Tiny, images resized to 224; best test accuracy over 100 training epochs; column CAViTtiny, row Pneumonia.
+  protocol_id: null
+  metric: accuracy
+  value: 96.75
+  source: Table 2
+  checked: false
+- dataset: BreastMNIST
+  protocol_stated: Split not stated. Size 224. Trained from scratch. CAViT-Tiny, images resized to 224; best test accuracy over 100 training epochs; column CAViTtiny, row Breast Ultrasound.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: the ViT-tiny baseline, CIFAR-10, Cats vs Dogs and Malaria, ablations (Table 3), parameters and FLOPs. The reported number is the best test accuracy over the training epochs. The paper names no pretrained weights. The parameter count of CAViT is 3.91M in the caption of Table 2 and 3.1M in Table 3.'

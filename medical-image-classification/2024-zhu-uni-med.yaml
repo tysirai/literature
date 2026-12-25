@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Uni-Med: A Unified Medical Generalist Foundation Model For Multi-Task Learning Via Connector-MoE'
+  authors:
+  - Xun Zhu
+  - Ying Hu
+  - Fanbin Mo
+  - Miao Li
+  - Ji Wu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.17508'
+  coverage: partial
+method: Uni-Med
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/tsinghua-msiip/Uni-Med
+weights: null
+tysirai_model: null
+results:
+- dataset: DermaMNIST
+  protocol_stated: Official split. Size 224. Pretrained. EVA-CLIP ViT-G/14 visual encoder kept frozen, LLaMA2-Chat 7B fine-tuned with LoRA (rank 8), joint multi-task training.
+  protocol_id: null
+  metric: accuracy
+  value: 76.96
+  source: Table 3
+  checked: false
+- dataset: OrganSMNIST
+  protocol_stated: Official split. Size 224. Pretrained. EVA-CLIP ViT-G/14 visual encoder kept frozen, LLaMA2-Chat 7B fine-tuned with LoRA (rank 8), joint multi-task training. Row printed as OrganMNIST.
+  protocol_id: null
+  metric: accuracy
+  value: 78.07
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Table 3 prints the second classification row as OrganMNIST; Table 7, Table 2 and the appendix name the set OrganSMNIST. Table 7 repeats the two values. Also reported and not recorded: ablations (Table 2 and the appendix), the LLaVA-Med comparisons, visual question answering, report generation and referring expression tasks. Table 3 says that the Uni-Med mean and deviation come from several runs of 300k iterations, while the implementation details give 100k iterations.'

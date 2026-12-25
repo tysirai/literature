@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Evaluating image upsampling strategies for downstream microscopy image classification
+  authors:
+  - Sakib Mohammad
+  - Aalvee Asad Kausani
+  - Md Noumil Tousif
+  year: 2026
+  venue: null
+  doi: 10.64898/2026.02.13.705844
+  arxiv: null
+method: null
+taxonomy:
+  task: medical-image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BloodMNIST
+  method: ResNet-50
+  protocol_stated: Split not stated. Size 224. Pretrained. ImageNet weights, ResNet-50 fine-tuned for 5 epochs; native 224 x 224 BloodMNIST images (row Ground Truth).
+  protocol_id: null
+  metric: accuracy
+  value: 96.4
+  source: Table II
+  checked: false
+- dataset: BloodMNIST
+  method: ViT-B
+  protocol_stated: Split not stated. Size 224. Pretrained. ImageNet weights, ViT-B with 16 x 16 patches, fine-tuned for 5 epochs; native 224 x 224 BloodMNIST images (row Ground Truth).
+  protocol_id: null
+  metric: accuracy
+  value: 89.01
+  source: Table II
+  checked: false
+notes: 'Read the bioRxiv copy (posted 16 February 2026). The study compares upsampling strategies before classification with ResNet-50 and ViT-B. Only the runs on the native 224 x 224 images are recorded. Also reported and not recorded: accuracy on images upsampled to 224 from the 64 x 64 version by bicubic interpolation, SwinIR Classical and SwinIR RealGAN (Table II), macro F1, AUPR Success, SSIM and PSNR. The paper says that all variants share the same train, validation and test split and does not say that it is the official one.'

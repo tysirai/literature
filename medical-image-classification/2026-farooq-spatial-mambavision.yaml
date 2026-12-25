@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: Trading Parameters for Accuracy in MambaVision for Chest Radiograph Classification
+  authors:
+  - Qaiser Farooq
+  - Tehseen Zia
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.20103'
+method: Spatial-MambaVision
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/qaiserfarooq/Spatial-MambaVision
+weights: null
+tysirai_model: null
+results:
+- dataset: ChestMNIST
+  method: Spatial-MambaVision-T
+  protocol_stated: Official split. Size 224. Pretrained. ImageNet-1K MambaVision weights for stages 1 to 3 and ImageNet-1K Spatial-Mamba weights for stage 4, chestmnist_224 of MedMNIST+, mean of 10 seeds, printed as Macro-AUC.
+  protocol_id: null
+  metric: auroc
+  value: 81.1
+  source: Table V
+  checked: false
+- dataset: ChestMNIST
+  method: Spatial-MambaVision-S
+  protocol_stated: Official split. Size 224. Pretrained. ImageNet-1K MambaVision weights for stages 1 to 3 and ImageNet-1K Spatial-Mamba weights for stage 4, chestmnist_224 of MedMNIST+, mean of 10 seeds, printed as Macro-AUC.
+  protocol_id: null
+  metric: auroc
+  value: 81.7
+  source: Table V
+  checked: false
+- dataset: ChestMNIST
+  method: Spatial-MambaVision-B
+  protocol_stated: Official split. Size 224. Pretrained. ImageNet-1K MambaVision weights for stages 1 to 3 and ImageNet-1K Spatial-Mamba weights for stage 4, chestmnist_224 of MedMNIST+, mean of 10 seeds, printed as Macro-AUC.
+  protocol_id: null
+  metric: auroc
+  value: 81.8
+  source: Table V
+  checked: false
+notes: 'Read arXiv v1. Recorded: the undistilled models on ChestMNIST. Also reported and not recorded: the models with knowledge distillation from a MambaVision-B teacher (Ours+KD, for Tiny 81.4 in Table VI), the MambaVision and external baselines, mean average precision, per-class AUC and sensitivity at 90% specificity (Table VII), results on a subset of NIH ChestX-ray14 and on Indiana Open-i at 224 and 512 pixels, and the stage 4 ablations (Table IX). The loss is a class-weighted binary cross-entropy.'

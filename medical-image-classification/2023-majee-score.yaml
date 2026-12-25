@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SCoRe: Submodular Combinatorial Representation Learning'
+  authors:
+  - Anay Majee
+  - Suraj Kothawade
+  - Krishnateja Killamsetty
+  - Rishabh Iyer
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2310.00165'
+  coverage: partial
+method: SCoRe
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/amajee11us/SCoRe
+weights: null
+tysirai_model: null
+results:
+- dataset: OrganAMNIST
+  method: SCoRe-GC [Cf]
+  protocol_stated: Official split. Size 28. Training not stated. ResNet-50, objective trained on the MedMNIST training set for 500 epochs, then a classifier on the frozen features.
+  protocol_id: null
+  metric: accuracy
+  value: 87.57
+  source: Table 5
+  checked: false
+  notes: The data description counts only the training and validation images of the set; the text says that the standard train and test splits are used for the evaluation.
+- dataset: DermaMNIST
+  method: SCoRe-GC [Cf]
+  protocol_stated: Official split. Size 28. Training not stated. ResNet-50, objective trained on the MedMNIST training set for 500 epochs, then a classifier on the frozen features.
+  protocol_id: null
+  metric: accuracy
+  value: 72.82
+  source: Table 5
+  checked: false
+  notes: The data description counts only the training and validation images of the set; the text says that the standard train and test splits are used for the evaluation.
+- dataset: OrganAMNIST
+  method: SCoRe-LogDet [Cf]
+  protocol_stated: Official split. Size 28. Training not stated. ResNet-50, objective trained on the MedMNIST training set for 500 epochs, then a classifier on the frozen features.
+  protocol_id: null
+  metric: accuracy
+  value: 87.0
+  source: Table 5
+  checked: false
+  notes: The data description counts only the training and validation images of the set; the text says that the standard train and test splits are used for the evaluation.
+- dataset: DermaMNIST
+  method: SCoRe-LogDet [Cf]
+  protocol_stated: Official split. Size 28. Training not stated. ResNet-50, objective trained on the MedMNIST training set for 500 epochs, then a classifier on the frozen features.
+  protocol_id: null
+  metric: accuracy
+  value: 72.04
+  source: Table 5
+  checked: false
+  notes: The data description counts only the training and validation images of the set; the text says that the standard train and test splits are used for the evaluation.
+- dataset: OrganAMNIST
+  method: SCoRe-FL
+  protocol_stated: Official split. Size 28. Training not stated. ResNet-50, objective trained on the MedMNIST training set for 500 epochs, then a classifier on the frozen features.
+  protocol_id: null
+  metric: accuracy
+  value: 87.22
+  source: Table 5
+  checked: false
+  notes: The data description counts only the training and validation images of the set; the text says that the standard train and test splits are used for the evaluation.
+- dataset: DermaMNIST
+  method: SCoRe-FL
+  protocol_stated: Official split. Size 28. Training not stated. ResNet-50, objective trained on the MedMNIST training set for 500 epochs, then a classifier on the frozen features.
+  protocol_id: null
+  metric: accuracy
+  value: 73.77
+  source: Table 5
+  checked: false
+  notes: The data description counts only the training and validation images of the set; the text says that the standard train and test splits are used for the evaluation.
+notes: 'Read arXiv v2. The paper proposes training objectives for long-tail recognition; the MedMNIST part is OrganAMNIST and DermaMNIST (Table 5). Other objectives that the paper marks as its own exist in Table 5 (Submod-Triplet, Submod-SNN, SupCon-Var, SCoRe-GC [Sf]) and are not recorded. Also reported and not recorded: CIFAR-10-LT, CIFAR-100-LT and ImageNet-LT classification and object detection on IDD and LVIS.'

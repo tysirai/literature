@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Comparative Analysis of CNN Performance in Keras, PyTorch and JAX on PathMNIST
+  authors:
+  - Anida Nezović
+  - Jalal Romano
+  - Nada Marić
+  - Medina Kapo
+  - Amila Akagić
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.12248'
+method: null
+taxonomy:
+  task: medical-image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PathMNIST
+  method: CNN (Keras)
+  protocol_stated: Official split. Size not stated. Trained from scratch. Dataset pre-divided into 89996 training, 10004 validation and 7180 test images; same CNN of convolution and dense layers in each framework, 20 epochs, average over 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 90
+  source: Table 2
+  checked: false
+  notes: The text gives 90% average test accuracy.
+- dataset: PathMNIST
+  method: CNN (PyTorch)
+  protocol_stated: Official split. Size not stated. Trained from scratch. Dataset pre-divided into 89996 training, 10004 validation and 7180 test images; same CNN of convolution and dense layers in each framework, 20 epochs, average over 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 86
+  source: Table 2
+  checked: false
+  notes: The text gives 86.48% for the same result.
+- dataset: PathMNIST
+  method: CNN (JAX)
+  protocol_stated: Official split. Size not stated. Trained from scratch. Dataset pre-divided into 89996 training, 10004 validation and 7180 test images; same CNN of convolution and dense layers in each framework, 20 epochs, average over 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76
+  source: Table 2
+  checked: false
+  notes: The text gives 76.54% for the same result.
+notes: 'Read arXiv v1. A comparison of one CNN implemented in Keras, PyTorch and JAX. Also reported and not recorded: per-class precision, recall and F1, training and inference time. The last layer in Table 1 has 5 outputs, while PathMNIST has nine classes.'

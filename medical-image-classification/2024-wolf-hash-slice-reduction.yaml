@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Less is More: Selective reduction of CT data for self-supervised pre-training of deep learning models with contrastive learning improves downstream classification performance'
+  authors:
+  - Daniel Wolf
+  - Tristan Payer
+  - Catharina Silvia Lisson
+  - Christoph Gerhard Lisson
+  - Meinrad Beer
+  - Michael Götz
+  - Timo Ropinski
+  year: 2024
+  venue: Computers in Biology and Medicine
+  doi: 10.1016/j.compbiomed.2024.109242
+  arxiv: '2410.14524'
+  coverage: partial
+method: HASH-6 dataset reduction
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/Wolfda95/Less_is_More
+weights: null
+tysirai_model: null
+results:
+- dataset: OrganSMNIST
+  method: HASH-6, SwAV on LIDC
+  protocol_stated: Official split. Size 224. Pretrained. ResNet50, self-supervised pre-training with SwAV on the reduced LIDC CT slices, then fine-tuning; mean of five runs; column OrgMNIST.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table E.15
+  checked: false
+- dataset: OrganSMNIST
+  method: HASH-6, SwAV on LIDC
+  protocol_stated: Official split. Size 224. Pretrained. ResNet50, self-supervised pre-training with SwAV on the reduced LIDC CT slices, then fine-tuning; mean of five runs; column OrgMNIST.
+  protocol_id: null
+  metric: auroc
+  value: 98.2
+  source: Table 6
+  checked: false
+- dataset: OrganSMNIST
+  method: HASH-6, SwAV on PET-CT
+  protocol_stated: Official split. Size 224. Pretrained. ResNet50, self-supervised pre-training with SwAV on the reduced PET-CT slices, then fine-tuning; mean of five runs; column OrgMNIST.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table E.15
+  checked: false
+- dataset: OrganSMNIST
+  method: HASH-6, SwAV on PET-CT
+  protocol_stated: Official split. Size 224. Pretrained. ResNet50, self-supervised pre-training with SwAV on the reduced PET-CT slices, then fine-tuning; mean of five runs; column OrgMNIST.
+  protocol_id: null
+  metric: auroc
+  value: 97.8
+  source: Table 6
+  checked: false
+- dataset: OrganSMNIST
+  method: HASH-6, MoCo v2 on LIDC
+  protocol_stated: Official split. Size 224. Pretrained. ResNet50, self-supervised pre-training with MoCo version 2 on the reduced LIDC CT slices, then fine-tuning; mean of five runs; column OrgMNIST.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table E.16
+  checked: false
+- dataset: OrganSMNIST
+  method: HASH-6, MoCo v2 on LIDC
+  protocol_stated: Official split. Size 224. Pretrained. ResNet50, self-supervised pre-training with MoCo version 2 on the reduced LIDC CT slices, then fine-tuning; mean of five runs; column OrgMNIST.
+  protocol_id: null
+  metric: auroc
+  value: 98.2
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v1. The column OrgMNIST is OrganSMNIST (Section 2.3, 25,221 images of 28x28, resized to 224x224). Accuracy comes from appendix E, AUC from the main tables. Also reported and not recorded: F1, COVID-19 CT and an internal brain hemorrhage task, training without pre-training (Table 3 and E.12), pre-training with all slices or with other reduction methods and thresholds, and the SparK masked autoencoder.'

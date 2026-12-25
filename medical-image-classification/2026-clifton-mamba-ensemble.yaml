@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: Mamba-Based Ensemble Learning for White Blood Cell Classification
+  authors:
+  - Lewis Clifton
+  - Xin Tian
+  - Duangdao Palasuwan
+  - Phandee Watanaboonyongcharoen
+  - Ponlapat Rojnuckarin
+  - Nantheera Anantrasirichai
+  year: 2026
+  venue: IEEE 23rd International Symposium on Biomedical Imaging (ISBI)
+  doi: 10.1109/ISBI61048.2026.11515403
+  arxiv: '2504.11438'
+method: Mamba-based ensemble
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/LewisClifton/Mamba-WBC-Classification
+weights: null
+tysirai_model: null
+results:
+- dataset: BloodMNIST
+  protocol_stated: Official split. Size 224. Pretrained. Ensemble of ViM, VMamba, MambaVision, MedMamba (trained from scratch) and LocalMamba with an MLP meta-learner trained on a held-out part of the training set, with the imbalanced data strategy, column Acc.
+  protocol_id: null
+  metric: accuracy
+  value: 99.12
+  source: Table II
+  checked: false
+notes: Read arXiv v1. Also a new dataset, Chula-WBC-8 (Table III), not recorded, as are F1, precision and sensitivity and the single-model rows. Table II also gives the ensemble without the imbalanced data strategy (accuracy 99.24%), which is not recorded because the proposed framework includes the strategy. The paper says that BloodMNIST follows its predefined split (11,959/1712/3,421) and describes the images as resized to 28 x 28, and then that images are resized to 224 x 224. The paper implies pretrained weights for the base models except MedMamba, for which it had none.

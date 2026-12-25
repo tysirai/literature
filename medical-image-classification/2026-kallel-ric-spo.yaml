@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Do Not Imitate, Reinforce: Iterative Classification via Belief Refinement'
+  authors:
+  - Mahdi Kallel
+  - Johannes Tölle
+  - Ahmed Hendawy
+  - Carlo D'Eramo
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2604.22110'
+  coverage: partial
+method: RIC-SPO
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/kallel-mahdi/ric
+weights: null
+tysirai_model: null
+results:
+- dataset: DermaMNIST
+  protocol_stated: Split not stated. Size not stated. Training not stated. ResNet-34 backbone trained end-to-end, deterministic evaluation (RIC-det.), checkpoint selected by lowest validation loss, mean of 5 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 78.39
+  source: Table 2
+  checked: false
+  notes: Table 2 selects the checkpoint by validation loss; Table 6 gives another value with selection by validation accuracy.
+- dataset: OCTMNIST
+  protocol_stated: Split not stated. Size not stated. Training not stated. ResNet-34 backbone trained end-to-end, deterministic evaluation (RIC-det.), checkpoint selected by lowest validation loss, mean of 5 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 85.86
+  source: Table 2
+  checked: false
+  notes: Table 2 selects the checkpoint by validation loss; Table 6 gives another value with selection by validation accuracy.
+- dataset: TissueMNIST
+  protocol_stated: Split not stated. Size not stated. Training not stated. ResNet-34 backbone trained end-to-end, deterministic evaluation (RIC-det.), checkpoint selected by lowest validation loss, mean of 5 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 72.3
+  source: Table 2
+  checked: false
+  notes: Table 2 selects the checkpoint by validation loss; Table 6 gives another value with selection by validation accuracy.
+- dataset: PneumoniaMNIST
+  protocol_stated: Split not stated. Size not stated. Training not stated. ResNet-34 backbone trained end-to-end, deterministic evaluation (RIC-det.), checkpoint selected by lowest validation loss, mean of 5 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 89.65
+  source: Table 2
+  checked: false
+  notes: Table 2 selects the checkpoint by validation loss; Table 6 gives another value with selection by validation accuracy.
+notes: 'Read arXiv v2. Deterministic evaluation, which the paper treats as the default deployment setting, is recorded; stochastic evaluation (RIC-stoch.) is not. The column OrganMNIST (RIC-det. 81.23 in Table 2 and 81.03 in Table 6) is not recorded because the paper does not say which of the three organ sets it is. The split, the image size and the initial weights are not stated. Also reported and not recorded: expected calibration error, Brier score, CIFAR-10, CIFAR-10N, ImageWoof and Galaxy10. Table 6 repeats the experiment with the checkpoint chosen by the validation accuracy (78.29, 86.72, 73.16 and 91.31); these values of a variant of the selection are not recorded.'

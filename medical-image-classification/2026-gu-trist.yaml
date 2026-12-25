@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TRiST: Topology-Reinforced Swin Transformer for Medical Image Analysis'
+  authors:
+  - Pengfei Gu
+  - Huimin Li
+  - Guangyu Meng
+  - Hao Zheng
+  - Haoteng Tang
+  - Bin Fu
+  - Danny Z. Chen
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.07431'
+  coverage: partial
+method: TRiST
+taxonomy:
+  task: medical-image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RetinaMNIST
+  method: Topo-SwinV2-B w/ PI
+  protocol_stated: Official split. Size 224. Pretrained. Swin-V2-B backbone with ImageNet weights, topology modules trained from scratch, mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.92
+  source: Table 1
+  checked: false
+- dataset: RetinaMNIST
+  method: Topo-SwinV2-B w/ PI
+  protocol_stated: Official split. Size 224. Pretrained. Swin-V2-B backbone with ImageNet weights, topology modules trained from scratch, mean of 5 runs.
+  protocol_id: null
+  metric: auroc
+  value: 87.23
+  source: Table 1
+  checked: false
+- dataset: RetinaMNIST
+  method: Topo-SwinV2-B w/ PS
+  protocol_stated: Official split. Size 224. Pretrained. Swin-V2-B backbone with ImageNet weights, topology modules trained from scratch, mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.84
+  source: Table 1
+  checked: false
+- dataset: RetinaMNIST
+  method: Topo-SwinV2-B w/ PS
+  protocol_stated: Official split. Size 224. Pretrained. Swin-V2-B backbone with ImageNet weights, topology modules trained from scratch, mean of 5 runs.
+  protocol_id: null
+  metric: auroc
+  value: 87.92
+  source: Table 1
+  checked: false
+- dataset: RetinaMNIST
+  method: Topo-SwinV2-B w/ PL
+  protocol_stated: Official split. Size 224. Pretrained. Swin-V2-B backbone with ImageNet weights, topology modules trained from scratch, mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.05
+  source: Table 1
+  checked: false
+- dataset: RetinaMNIST
+  method: Topo-SwinV2-B w/ PL
+  protocol_stated: Official split. Size 224. Pretrained. Swin-V2-B backbone with ImageNet weights, topology modules trained from scratch, mean of 5 runs.
+  protocol_id: null
+  metric: auroc
+  value: 88.05
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. The part on the task with MedMNIST is RetinaMNIST, one of three classification datasets; the paper also segments Synapse and ACDC. The method is instantiated for classification as Topo-SwinV2-B with four topology descriptors (PI, BC, PS, PL) of the same model size; three are recorded: PI (used in the ablations), PS (highest RetinaMNIST accuracy) and PL (highest RetinaMNIST AUC). Not recorded: the BC variant (accuracy 70.42, AUC 87.67), ISIC 2018 (5-fold cross-validation), CBIS-DDSM, segmentation results, ablations and baselines. The paper gives 1,600 RetinaMNIST images in the dataset description and 1,480 images for the precomputation time.'

@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Heavy-Tailed Weight Spectra in Small Vision Transformers: Training Length Shapes the Spectrum, Data Shape Its Function'
+  authors:
+  - Mikhail Gritskikh
+  - Ivan Tomilov
+  - Natalia Gusarova
+  - Aleksandra Vatian
+  year: 2026
+  venue: Technologies
+  doi: 10.3390/technologies14120888
+  arxiv: null
+  coverage: partial
+method: null
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/mgrts/vision-spectra
+weights: null
+tysirai_model: null
+results:
+- dataset: PathMNIST
+  method: ViT width 192 depth 6
+  protocol_stated: Split not stated. Size 28. Trained from scratch. Vision Transformer, patch 4, AdamW, fixed 50 epochs, mean of ten seeds, 89,996 training and 7,180 test images.
+  protocol_id: null
+  metric: accuracy
+  value: 87.7
+  source: Table 2
+  checked: false
+  notes: Later run of the reference cell; Table A2 gives 87.4 for the earlier sweep.
+- dataset: BloodMNIST
+  method: ViT width 192 depth 6
+  protocol_stated: Split not stated. Size 28. Trained from scratch. Vision Transformer, patch 4, AdamW, fixed 50 epochs, mean of ten seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 93.0
+  source: Table 2
+  checked: false
+- dataset: DermaMNIST
+  method: ViT width 192 depth 6
+  protocol_stated: Split not stated. Size 28. Trained from scratch. Vision Transformer, patch 4, AdamW, fixed 50 epochs, mean of ten seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 76.3
+  source: Table 2
+  checked: false
+- dataset: PathMNIST
+  method: ViT width 192 depth 6
+  protocol_stated: Split not stated. Size 28. Trained from scratch. Vision Transformer, patch 4, AdamW, fixed 50 epochs, mean of ten seeds, 89,996 training and 7,180 test images.
+  protocol_id: null
+  metric: accuracy
+  value: 87.4
+  source: Table A2
+  checked: false
+  notes: Earlier sweep; Table 2 gives 87.7 for the later run.
+- dataset: PathMNIST
+  method: ViT width 96 depth 3
+  protocol_stated: Split not stated. Size 28. Trained from scratch. Vision Transformer, patch 4, AdamW, fixed 50 epochs, mean of ten seeds, 89,996 training and 7,180 test images.
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table A2
+  checked: false
+- dataset: PathMNIST
+  method: ViT width 32 depth 1
+  protocol_stated: Split not stated. Size 28. Trained from scratch. Vision Transformer, patch 4, AdamW, fixed 50 epochs, mean of ten seeds, 89,996 training and 7,180 test images.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table A2
+  checked: false
+notes: 'Read the open-access copy of the publisher. A study of weight spectra of small Vision Transformers. Recorded: test accuracy at the default budget of 50 epochs (Table 2, first block and BloodMNIST and DermaMNIST default rows; Table A2). Not recorded: synthetic shapes; a 1,000-image subset of PathMNIST; longer 70,000-step training on BloodMNIST (96.3) and DermaMNIST (76.3); runs without weight decay, with SGD or other learning rates; truncation and head-drop probes; adaptation of bases pretrained on other data to BloodMNIST and DermaMNIST (Table A8). Other widths and depths are shown only in Figure 4.'

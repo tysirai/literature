@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MoPET: Parameter-Efficient Mixture-of-Experts for Unified Medical Image Classification'
+  authors:
+  - Sebastian Doerrich
+  - Daniel Würtinger
+  - Francesco Di Salvo
+  - Shyam Nandan Rai
+  - Christian Ledig
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2607.29462'
+method: MoPET
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/sdoerrich97/mopet
+weights: null
+tysirai_model: null
+results:
+- dataset: BloodMNIST
+  protocol_stated: Official split. Size 256. Pretrained. MedMNIST+ 224 images resized to 256, frozen DINOv3 Base backbone with trainable LoRA and BOFT experts (MoPET), mean of three seeds, accuracy at operating point 0.5. One model trained jointly on BloodMNIST, BreastMNIST, DermaMNIST and PathMNIST.
+  protocol_id: null
+  metric: accuracy
+  value: 98.7
+  source: Table 2
+  checked: false
+- dataset: BreastMNIST
+  protocol_stated: Official split. Size 256. Pretrained. MedMNIST+ 224 images resized to 256, frozen DINOv3 Base backbone with trainable LoRA and BOFT experts (MoPET), mean of three seeds, accuracy at operating point 0.5. One model trained jointly on BloodMNIST, BreastMNIST, DermaMNIST and PathMNIST.
+  protocol_id: null
+  metric: accuracy
+  value: 90.81
+  source: Table 2
+  checked: false
+  notes: Joint training on four datasets; Table 3 gives another value with the auxiliary pool setting.
+- dataset: DermaMNIST
+  protocol_stated: Official split. Size 256. Pretrained. MedMNIST+ 224 images resized to 256, frozen DINOv3 Base backbone with trainable LoRA and BOFT experts (MoPET), mean of three seeds, accuracy at operating point 0.5. One model trained jointly on BloodMNIST, BreastMNIST, DermaMNIST and PathMNIST.
+  protocol_id: null
+  metric: accuracy
+  value: 88.46
+  source: Table 2
+  checked: false
+  notes: Joint training on four datasets; Table 3 gives another value with another auxiliary pool.
+- dataset: PathMNIST
+  protocol_stated: Official split. Size 256. Pretrained. MedMNIST+ 224 images resized to 256, frozen DINOv3 Base backbone with trainable LoRA and BOFT experts (MoPET), mean of three seeds, accuracy at operating point 0.5. One model trained jointly on BloodMNIST, BreastMNIST, DermaMNIST and PathMNIST.
+  protocol_id: null
+  metric: accuracy
+  value: 95.87
+  source: Table 2
+  checked: false
+- dataset: BreastMNIST
+  protocol_stated: Official split. Size 256. Pretrained. MedMNIST+ 224 images resized to 256, frozen DINOv3 Base backbone with trainable LoRA and BOFT experts (MoPET), mean of three seeds, accuracy at operating point 0.5. Co-trained with BloodMNIST, DermaMNIST and PathMNIST as auxiliary sets.
+  protocol_id: null
+  metric: accuracy
+  value: 92.95
+  source: Table 3
+  checked: false
+  notes: Table 2 gives 90.81 for a pool of the same four datasets in the unified setting.
+- dataset: RetinaMNIST
+  protocol_stated: Official split. Size 256. Pretrained. MedMNIST+ 224 images resized to 256, frozen DINOv3 Base backbone with trainable LoRA and BOFT experts (MoPET), mean of three seeds, accuracy at operating point 0.5. Co-trained with BloodMNIST, BreastMNIST, PathMNIST and OrganAMNIST as auxiliary sets.
+  protocol_id: null
+  metric: accuracy
+  value: 68.83
+  source: Table 3
+  checked: false
+- dataset: DermaMNIST
+  protocol_stated: Official split. Size 256. Pretrained. MedMNIST+ 224 images resized to 256, frozen DINOv3 Base backbone with trainable LoRA and BOFT experts (MoPET), mean of three seeds, accuracy at operating point 0.5. Co-trained with BloodMNIST, OCTMNIST and OrganSMNIST as auxiliary sets.
+  protocol_id: null
+  metric: accuracy
+  value: 88.96
+  source: Table 3
+  checked: false
+  notes: Table 2 gives 88.46 for the four-dataset pool.
+notes: 'Read arXiv v2. The BreastMNIST auxiliary pool of Table 3 (Blood, Derma and PathMNIST) has the same members as the four-dataset model of Table 2, but the two tables give 92.95 and 90.81. Not recorded: averages; the isolated PEFT, end-to-end and linear-probing baselines (Tables 1, 2, 3, B1, B2, the last with per-dataset values for all twelve sets); AUC, which is given only as an average over the twelve datasets for the baselines (Table B1); and the MedMNIST-C corruption study (Table E1).'

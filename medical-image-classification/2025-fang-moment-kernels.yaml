@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Moment kernels: a simple and scalable approach for equivariance to rotations and reflections in deep convolutional networks'
+  authors:
+  - Siqi Fang
+  - Zachary Schlamowitz
+  - Andrew Bennecke
+  - Daniel J. Tward
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2505.21736'
+  coverage: partial
+method: Moment kernels
+taxonomy:
+  task: medical-image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: DermaMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. 8-layer moment kernel network with 174k parameters, 1,000 epochs, checkpoint with the best validation AUC; continuous rotation augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 2
+  checked: false
+- dataset: DermaMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. 8-layer moment kernel network with 174k parameters, 1,000 epochs, checkpoint with the best validation AUC; continuous rotation augmentation.
+  protocol_id: null
+  metric: auroc
+  value: 93.3
+  source: Table 2
+  checked: false
+- dataset: BloodMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. 8-layer moment kernel network with 174k parameters, 1,000 epochs, checkpoint with the best validation AUC; no augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 96.2
+  source: Table 6
+  checked: false
+- dataset: BloodMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. 8-layer moment kernel network with 174k parameters, 1,000 epochs, checkpoint with the best validation AUC; no augmentation.
+  protocol_id: null
+  metric: auroc
+  value: 99.8
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: worst-case accuracy over 8 orientations, the other augmentation settings on DermaMNIST (none 75.4% and 0.925, discrete 76.6% and 0.932), comparison networks, tensor rank ablation, and 3D affine registration of brain MRI (ADNI). Table 6 has moment kernel results without augmentation only.'

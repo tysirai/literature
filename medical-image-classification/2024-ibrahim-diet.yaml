@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Occam''s Razor for Self Supervised Learning: What is Sufficient to Learn Good Representations?'
+  authors:
+  - Mark Ibrahim
+  - David Klindt
+  - Randall Balestriero
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.10743'
+  coverage: partial
+method: DIET
+taxonomy:
+  task: medical-image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BloodMNIST
+  method: DIET (ResNet-18)
+  protocol_stated: Split not stated. Size not stated. Frozen backbone. ResNet-18, self-supervised training from scratch on the training images without labels, then a linear probe. Column test.
+  protocol_id: null
+  metric: accuracy
+  value: 89.24
+  source: Table 4
+  checked: false
+- dataset: DermaMNIST
+  method: DIET (ResNet-18)
+  protocol_stated: Split not stated. Size not stated. Frozen backbone. ResNet-18, self-supervised training from scratch on the training images without labels, then a linear probe. Column test.
+  protocol_id: null
+  metric: accuracy
+  value: 73.92
+  source: Table 4
+  checked: false
+- dataset: PathMNIST
+  method: DIET (ResNet-18)
+  protocol_stated: Split not stated. Size not stated. Frozen backbone. ResNet-18, self-supervised training from scratch on the training images without labels, then a linear probe. Column test.
+  protocol_id: null
+  metric: accuracy
+  value: 44.53
+  source: Table 4
+  checked: false
+- dataset: BloodMNIST
+  method: DIET+ (ResNet-18)
+  protocol_stated: Split not stated. Size not stated. Frozen backbone. ResNet-18, trained for the same number of GPU hours as the other self-supervised methods, self-supervised training from scratch on the training images without labels, then a linear probe. Column test.
+  protocol_id: null
+  metric: accuracy
+  value: 90.44
+  source: Table 4
+  checked: false
+- dataset: DermaMNIST
+  method: DIET+ (ResNet-18)
+  protocol_stated: Split not stated. Size not stated. Frozen backbone. ResNet-18, trained for the same number of GPU hours as the other self-supervised methods, self-supervised training from scratch on the training images without labels, then a linear probe. Column test.
+  protocol_id: null
+  metric: accuracy
+  value: 74.21
+  source: Table 4
+  checked: false
+- dataset: PathMNIST
+  method: DIET+ (ResNet-18)
+  protocol_stated: Split not stated. Size not stated. Frozen backbone. ResNet-18, trained for the same number of GPU hours as the other self-supervised methods, self-supervised training from scratch on the training images without labels, then a linear probe. Column test.
+  protocol_id: null
+  metric: accuracy
+  value: 44.54
+  source: Table 4
+  checked: false
+- dataset: BloodMNIST
+  method: DIET (ViT-S)
+  protocol_stated: Split not stated. Size not stated. Frozen backbone. ViT-S with patch size 4, self-supervised training from scratch on the training images without labels, then a linear probe. Column test.
+  protocol_id: null
+  metric: accuracy
+  value: 81.85
+  source: Table 8
+  checked: false
+- dataset: DermaMNIST
+  method: DIET (ViT-S)
+  protocol_stated: Split not stated. Size not stated. Frozen backbone. ViT-S with patch size 4, self-supervised training from scratch on the training images without labels, then a linear probe. Column test.
+  protocol_id: null
+  metric: accuracy
+  value: 68.88
+  source: Table 8
+  checked: false
+- dataset: PathMNIST
+  method: DIET (ViT-S)
+  protocol_stated: Split not stated. Size not stated. Frozen backbone. ViT-S with patch size 4, self-supervised training from scratch on the training images without labels, then a linear probe. Column test.
+  protocol_id: null
+  metric: accuracy
+  value: 21.27
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v1. The captions of Tables 4 and 8 do not name the metric; it is taken as accuracy because Section 4.2 and Figure 10 speak of the accuracy of a linear probe. With ViT-S, weak or no augmentation gives 48.95 and 45.67 on PathMNIST (Table 7), not recorded. Also reported and not recorded: self-supervised baselines and an ImageNet-pretrained linear probe, batch size ablation on DermaMNIST (Table 6), augmentation ablation on PathMNIST (Table 7), and the natural image benchmarks that are the main part of the paper.'

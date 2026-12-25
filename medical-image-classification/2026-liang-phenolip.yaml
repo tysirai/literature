@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PhenoLIP: Integrating Phenotype Ontology Knowledge into Medical Vision-Language Pretraining'
+  authors:
+  - Cheng Liang
+  - Chaoyi Wu
+  - Weike Zhao
+  - Ya Zhang
+  - Yanfeng Wang
+  - Weidi Xie
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2602.06184'
+  coverage: partial
+method: PhenoLIP
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/MAGIC-AI4Med/PhenoLIP
+weights: null
+tysirai_model: null
+results:
+- dataset: BreastMNIST
+  protocol_stated: Split not stated. Size 224. Frozen backbone. Linear probing with 100% of the training data. Vision encoder initialized from BiomedCLIP and pretrained on PhenoKG image-text pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.54
+  source: Table 3
+  checked: false
+- dataset: DermaMNIST
+  protocol_stated: Split not stated. Size 224. Frozen backbone. Linear probing with 100% of the training data. Vision encoder initialized from BiomedCLIP and pretrained on PhenoKG image-text pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.74
+  source: Table 3
+  checked: false
+- dataset: OCTMNIST
+  protocol_stated: Split not stated. Size 224. Frozen backbone. Linear probing with 100% of the training data. Vision encoder initialized from BiomedCLIP and pretrained on PhenoKG image-text pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 3
+  checked: false
+- dataset: RetinaMNIST
+  protocol_stated: Split not stated. Size 224. Frozen backbone. Linear probing with 100% of the training data. Vision encoder initialized from BiomedCLIP and pretrained on PhenoKG image-text pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.75
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Recorded: linear probing accuracy with all training data. Not recorded: ChestMNIST linear probing (55.15 at 100% of the data; the paper reports one ACC and does not define it for the 14 labels, and the size of the number does not match the per-label accuracy of the benchmark), the 1% and 10% linear probing results, zero-shot classification (Table 1, which also covers BloodMNIST and TissueMNIST), RSNA, HAM10000, LC25000, cross-modal retrieval and ablations. The 224 input size is stated in the implementation details of the vision-language pretraining, not separately for linear probing.'
