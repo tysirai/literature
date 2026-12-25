@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GazeMoE: Perception of Gaze Target with Mixture-of-Experts'
+  authors:
+  - Zhuangzhuang Dai
+  - Zhongxi Lu
+  - Vincent G. Zakka
+  - Luis J. Manso
+  - Jose M Alcaraz Calero
+  - Chen Li
+  year: 2026
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA57385.2026.11696091
+  arxiv: '2603.06256'
+method: GazeMoE
+taxonomy:
+  task: gaze-following
+code: https://huggingface.co/zdai257/GazeMoE
+weights: https://huggingface.co/zdai257/GazeMoE
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. Frozen DINOv2 ViT-L backbone, Mixture-of-Experts decoder, head bounding boxes given as input, mean of five training runs with different seeds.
+  protocol_id: null
+  metric: auroc
+  value: 0.959
+  source: Table I
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Frozen DINOv2 ViT-L backbone, Mixture-of-Experts decoder, head bounding boxes given as input, mean of five training runs with different seeds. Pretrained on GazeFollow.
+  protocol_id: null
+  metric: auroc
+  value: 0.939
+  source: Table I
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Frozen DINOv2 ViT-L backbone, Mixture-of-Experts decoder, head bounding boxes given as input, mean of five training runs with different seeds. Pretrained on GazeFollow. Column APin/out.
+  protocol_id: null
+  metric: ap
+  value: 0.917
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Not recorded: Mean L2 distance on GazeFollow and VideoAttentionTarget, ChildPlay, GazeFollow360, EYEDIAP (zero-shot), and the ablation tables (V to VII). The abstract prints one Hugging Face link for both the code and the pre-trained models.'

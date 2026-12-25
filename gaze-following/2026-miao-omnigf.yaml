@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'OmniGF: A Dual-Branch Vision-Language Framework for Unified Gaze Following'
+  authors:
+  - Qiaomu Miao
+  - Haoyu Wu
+  - Jingyi Xu
+  - Minh Hoai
+  - Dimitris Samaras
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.26399'
+method: OmniGF
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. Qwen3-VL-4B-Instruct backbone with LoRA, RGB image only, ResNet-18 head encoder pretrained on Gaze360, head bounding boxes given as input.
+  protocol_id: null
+  metric: auroc
+  value: 0.941
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Qwen3-VL-4B-Instruct backbone with LoRA, RGB image only, ResNet-18 head encoder pretrained on Gaze360, head bounding boxes given as input. Fine-tuned from the model pretrained on GazeFollow.
+  protocol_id: null
+  metric: ap
+  value: 0.923
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Qwen3-VL-4B-Instruct backbone with LoRA, RGB image only, ResNet-18 head encoder pretrained on Gaze360, head bounding boxes given as input. Fine-tuned from the model pretrained on GazeFollow.
+  protocol_id: null
+  metric: auroc
+  value: 0.917
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v3. Not recorded: average, minimum and single distance on GazeFollow and VideoAttentionTarget, the precision of looking at heads (PLAH), ChildPlay, GOO-Real, VSGaze (social gaze), semantic gaze prediction on GazeFollow and GazeHOI, the ablation tables (3, 11, 12, 14) and the zero-shot results of other vision-language models (Table 13). The main text reports AUC only on GazeFollow; the AUC on VideoAttentionTarget is in Appendix C. The project page printed in the abstract is https://cvlab-stonybrook.github.io/omnigf. The values on VideoAttentionTarget of models trained without its training set (cross-dataset setting) are not recorded.'

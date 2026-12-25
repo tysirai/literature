@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'ChildPlay: A New Benchmark for Understanding Children’s Gaze Behaviour'
+  authors:
+  - Samy Tafasca
+  - Anshul Gupta
+  - Jean-Marc Odobez
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.01914
+  arxiv: '2307.01630'
+method: null
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: 3DFoV model (Ours)
+  protocol_stated: Test set. Ratio. Head crop and head location mask given, EfficientNet-B1 scene encoder, depth-based 3D field of view or 2D gaze cone, gaze network pretrained on Gaze360, scene encoder on ImageNet, model selected on a validation split taken from the training set. 3D field of view.
+  protocol_id: null
+  metric: auroc
+  value: 0.936
+  source: Table 4 (A)
+  checked: false
+- dataset: GazeFollow
+  method: 2D cone variant (Ours - 2D cone)
+  protocol_stated: Test set. Ratio. Head crop and head location mask given, EfficientNet-B1 scene encoder, depth-based 3D field of view or 2D gaze cone, gaze network pretrained on Gaze360, scene encoder on ImageNet, model selected on a validation split taken from the training set. 2D gaze cone.
+  protocol_id: null
+  metric: auroc
+  value: 0.939
+  source: Table 4 (A)
+  checked: false
+- dataset: VideoAttentionTarget
+  method: 3DFoV model (Ours)
+  protocol_stated: Test set. Ratio. Head crop and head location mask given, EfficientNet-B1 scene encoder, depth-based 3D field of view or 2D gaze cone, gaze network pretrained on Gaze360, scene encoder on ImageNet, model selected on a validation split taken from the training set. 3D field of view. Pretrained on GazeFollow (fine-tuned from it).
+  protocol_id: null
+  metric: auroc
+  value: 0.914
+  source: Table 4 (B)
+  checked: false
+- dataset: VideoAttentionTarget
+  method: 3DFoV model (Ours)
+  protocol_stated: Test set. Ratio. Head crop and head location mask given, EfficientNet-B1 scene encoder, depth-based 3D field of view or 2D gaze cone, gaze network pretrained on Gaze360, scene encoder on ImageNet, model selected on a validation split taken from the training set. 3D field of view. Pretrained on GazeFollow (fine-tuned from it).
+  protocol_id: null
+  metric: ap
+  value: 0.834
+  source: Table 4 (B)
+  checked: false
+- dataset: VideoAttentionTarget
+  method: 2D cone variant (Ours - 2D cone)
+  protocol_stated: Test set. Ratio. Head crop and head location mask given, EfficientNet-B1 scene encoder, depth-based 3D field of view or 2D gaze cone, gaze network pretrained on Gaze360, scene encoder on ImageNet, model selected on a validation split taken from the training set. 2D gaze cone. Pretrained on GazeFollow (fine-tuned from it).
+  protocol_id: null
+  metric: auroc
+  value: 0.909
+  source: Table 4 (B)
+  checked: false
+- dataset: VideoAttentionTarget
+  method: 2D cone variant (Ours - 2D cone)
+  protocol_stated: Test set. Ratio. Head crop and head location mask given, EfficientNet-B1 scene encoder, depth-based 3D field of view or 2D gaze cone, gaze network pretrained on Gaze360, scene encoder on ImageNet, model selected on a validation split taken from the training set. 2D gaze cone. Pretrained on GazeFollow (fine-tuned from it).
+  protocol_id: null
+  metric: ap
+  value: 0.856
+  source: Table 4 (B)
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Gupta et al. Image model
+  protocol_stated: Test set. Ratio. Image model of Gupta et al. re-trained by the authors, head crop given, model selected on a validation split taken from the training set. Pretrained on GazeFollow (fine-tuned from it).
+  protocol_id: null
+  metric: auroc
+  value: 0.897
+  source: Table 4 (B)
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Gupta et al. Image model
+  protocol_stated: Test set. Ratio. Image model of Gupta et al. re-trained by the authors, head crop given, model selected on a validation split taken from the training set. Pretrained on GazeFollow (fine-tuned from it).
+  protocol_id: null
+  metric: ap
+  value: 0.864
+  source: Table 4 (B)
+  checked: false
+notes: 'Read arXiv v1. Introduces the ChildPlay dataset and a model that uses depth to build a 3D field of view. The values are the models that the paper ran itself; rows cited from other papers are not recorded, among them the GazeFollow row of Gupta et al. Also reported and not recorded: average and minimum distance, precision of looking at heads (P.Head), results on ChildPlay (Table 3) and human performance. The values on VideoAttentionTarget of models trained without its training set (cross-dataset setting) are not recorded.'

@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ViTGaze: gaze following with interaction features in vision transformers'
+  authors:
+  - Yuehao Song
+  - Xinggang Wang
+  - Jingfeng Yao
+  - Wenyu Liu
+  - Jinglin Zhang
+  - Xiangmin Xu
+  year: 2024
+  venue: Visual Intelligence
+  doi: 10.1007/s44267-024-00064-9
+  arxiv: '2403.12778'
+method: ViTGaze
+taxonomy:
+  task: gaze-following
+code: https://github.com/hustvl/ViTGaze
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. ViT-S backbone initialized with DINOv2 weights, RGB input only, head bounding box given as input, column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.949
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow. ViT-S backbone initialized with DINOv2 weights, RGB input only, head bounding box given as input, column AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.938
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow. ViT-S backbone initialized with DINOv2 weights, RGB input only, head bounding box given as input, column AP, watching-outside prediction.
+  protocol_id: null
+  metric: ap
+  value: 0.905
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: average and minimum distance on GazeFollow, the distance on VideoAttentionTarget, parameter counts and GFLOPs, and ablations (feature levels, spatial guidance, auxiliary head, pretraining, loss weights).'

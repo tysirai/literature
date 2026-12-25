@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'GOO: A Dataset for Gaze Object Prediction in Retail Environments'
+  authors:
+  - Henri Tomas
+  - Marcus Reyes
+  - Raimarc Dionido
+  - Mark Ty
+  - Jonric Mirando
+  - Joel Casimiro
+  - Rowel Atienza
+  - Richard Guinto
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/CVPRW53098.2021.00349
+  arxiv: '2105.10793'
+method: null
+taxonomy:
+  task: gaze-following
+code: https://github.com/upeee/GOO-GAZE2021
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: Recasens et al.
+  protocol_stated: Test set. Ratio. Re-implementation by the paper, image and head location as inputs, AlexNet pathways pretrained on ImageNet and Places, column AUC under Ours.
+  protocol_id: null
+  metric: auroc
+  value: 0.87
+  source: Table 3
+  checked: false
+- dataset: GazeFollow
+  method: Lian et al.
+  protocol_stated: Test set. Ratio. Re-implementation by the paper, image and head location as inputs, ResNet-50 head module and FPN, column AUC under Ours.
+  protocol_id: null
+  metric: auroc
+  value: 0.921
+  source: Table 3
+  checked: false
+- dataset: GazeFollow
+  method: Chong et al.
+  protocol_stated: Test set. Ratio. Re-implementation by the paper, image and head location as inputs, ResNet-50 head and scene modules, temporal layer removed, column AUC under Ours.
+  protocol_id: null
+  metric: auroc
+  value: 0.918
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The paper introduces the GOO dataset (GOO-Synth and GOO-Real). The Published column of Table 3 repeats values of other papers and is not recorded. Also reported and not recorded: distance and angular errors (Table 3), results on GOO-Synth (Table 4) and on GOO-Real with and without GOO-Synth pretraining (Table 5). The random baseline is not recorded.'

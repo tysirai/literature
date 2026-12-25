@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Leveraging Multi-Modal Saliency and Fusion for Gaze Target Detection
+  authors:
+  - Athul M. Mathew
+  - Arshad Ali Khan
+  - Thariq Khalid
+  - Faroq AL-Tam
+  - Riad Souissi
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2504.19271'
+method: Multi-modal saliency and fusion
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. Head position given as input (binary mask and face crop), monocular depth, depth-infused saliency map, ResNet-50 face, scene and depth branches.
+  protocol_id: null
+  metric: auroc
+  value: 0.932
+  source: Table 2
+  checked: false
+  notes: The paper states that AUC compares the output heatmap with a binarized ground-truth heatmap.
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Pretrained on GazeFollow. Head position given as input (binary mask and face crop), monocular depth, depth-infused saliency map, ResNet-50 face, scene and depth branches. Fine-tuned on VideoAttentionTarget, row Ours.
+  protocol_id: null
+  metric: auroc
+  value: 0.964
+  source: Table 1
+  checked: false
+  notes: The paper states that AUC compares the output heatmap with a binarized ground-truth heatmap.
+notes: 'Read arXiv v1. The copy is headed NeurIPS 2023 Gaze Meets ML Workshop. Only in-frame gaze targets are treated, so no in/out AP is reported. Also reported and not recorded: distance, minimum distance, angular error, GOO-Real results and the ablation on GOO-Real (Table 3). The AUC values of the method are above the Human row of the same tables (0.924 on GazeFollow, 0.921 on VideoAttentionTarget). The GazeFollow ground truth is described as the average of the annotations of the annotators. The values on VideoAttentionTarget of models trained without its training set (cross-dataset setting) are not recorded.'
