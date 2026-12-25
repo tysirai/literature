@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Sequence-to-Sequence Contrastive Learning for Text Recognition
+  authors:
+  - Aviad Aberdam
+  - Ron Litman
+  - Shahar Tsiper
+  - Oron Anschel
+  - Ron Slossberg
+  - Shai Mazor
+  - R. Manmatha
+  - Pietro Perona
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2012.10873'
+  coverage: partial
+method: SeqCLR
+taxonomy:
+  task: scene-text-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IIIT5K-STR
+  method: SeqCLR Window-to-instance, attention decoder
+  protocol_stated: 3,000 images. Synthetic training data. SynthText, self-supervised pretraining on unlabelled images, fine-tuning on 100% of the labels, window-to-instance mapping, attention decoder, 95 character classes with case-sensitive letters, 29-layer ResNet backbone, 32x100 images.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 2
+  checked: false
+- dataset: IC13-STR
+  method: SeqCLR Window-to-instance, attention decoder
+  protocol_stated: 1,015 images. Synthetic training data. SynthText, self-supervised pretraining on unlabelled images, fine-tuning on 100% of the labels, window-to-instance mapping, attention decoder, 95 character classes with case-sensitive letters, 29-layer ResNet backbone, 32x100 images.
+  protocol_id: null
+  metric: accuracy
+  value: 87.9
+  source: Table 2
+  checked: false
+- dataset: IIIT5K-STR
+  method: SeqCLR Window-to-instance, CTC decoder
+  protocol_stated: 3,000 images. Synthetic training data. SynthText, self-supervised pretraining on unlabelled images, fine-tuning on 100% of the labels, window-to-instance mapping, CTC decoder, 95 character classes with case-sensitive letters, 29-layer ResNet backbone, 32x100 images.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 2
+  checked: false
+- dataset: IC13-STR
+  method: SeqCLR Window-to-instance, CTC decoder
+  protocol_stated: 1,015 images. Synthetic training data. SynthText, self-supervised pretraining on unlabelled images, fine-tuning on 100% of the labels, window-to-instance mapping, CTC decoder, 95 character classes with case-sensitive letters, 29-layer ResNet backbone, 32x100 images.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The work covers handwritten and scene text; only the scene text results are recorded. Not recorded: IAM, RIMES, CVL and IC03, single edit distance accuracy, the decoder evaluation with a frozen encoder (Table 1), the All-to-instance and Frame-to-instance mappings and ablation tables.'

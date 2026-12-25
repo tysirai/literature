@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Visual attention models for scene text recognition
+  authors:
+  - Suman K. Ghosh
+  - Ernest Valveny
+  - Andrew D. Bagdanov
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1706.01487'
+method: LSTM visual attention model
+taxonomy:
+  task: scene-text-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SVT-STR
+  method: Proposed (LSTM + attention model)
+  protocol_stated: 647 images. Synthetic training data. Synth90k, CNN encoder of Jaderberg et al. (DictNet), lexicon-free, no explicit language model.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 2
+  checked: false
+- dataset: SVT-STR
+  method: Proposed (LSTM + attention model + LM)
+  protocol_stated: 647 images. Synthetic training data. Synth90k, CNN encoder of Jaderberg et al. (DictNet), lexicon-free, character n-gram language model learned from the 90k-word lexicon.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Table 1 is an ablation on SVT with one million training samples and gives 68.16 without and 75.57 with the language model; Table 2 does not state the number of training samples. Also reported and not recorded: results with lexicons, the lexicon-constrained inference with the 90k-word dictionary and ICDAR 2003.'

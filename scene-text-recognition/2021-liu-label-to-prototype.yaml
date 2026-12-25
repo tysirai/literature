@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Open-Set Text Recognition via Label-to-Prototype Learning
+  authors:
+  - Chang Liu
+  - Chun Yang
+  - Hai-bo Qin
+  - Xiaobin Zhu
+  - Xu-Cheng Yin
+  year: 2021
+  venue: null
+  doi: 10.36227/techrxiv.16910062.v1
+  arxiv: '2203.05179'
+  coverage: partial
+method: Label-to-Prototype Learning
+taxonomy:
+  task: scene-text-recognition
+code: https://github.com/lancercat/OSOCR
+weights: null
+tysirai_model: null
+results:
+- dataset: IIIT5K-STR
+  method: Label-to-Prototype
+  protocol_stated: 3,000 images. Synthetic training data. MJSynth and SynthText, 5 epochs. Regular model based on DAN without RNN.
+  protocol_id: null
+  metric: accuracy
+  value: 90.4
+  source: Table 4
+  checked: false
+- dataset: SVT-STR
+  method: Label-to-Prototype
+  protocol_stated: 647 images. Synthetic training data. MJSynth and SynthText, 5 epochs. Regular model based on DAN without RNN.
+  protocol_id: null
+  metric: accuracy
+  value: 83.92
+  source: Table 4
+  checked: false
+- dataset: IC13-STR
+  method: Label-to-Prototype
+  protocol_stated: 1,015 images. Synthetic training data. MJSynth and SynthText, 5 epochs. Regular model based on DAN without RNN.
+  protocol_id: null
+  metric: accuracy
+  value: 90.24
+  source: Table 4
+  checked: false
+- dataset: CUTE80-STR
+  method: Label-to-Prototype
+  protocol_stated: 288 images. Synthetic training data. MJSynth and SynthText, 5 epochs. Regular model based on DAN without RNN.
+  protocol_id: null
+  metric: accuracy
+  value: 82.29
+  source: Table 4
+  checked: false
+- dataset: IIIT5K-STR
+  method: Label-to-Prototype Large
+  protocol_stated: 3,000 images. Synthetic training data. MJSynth and SynthText, 5 epochs. Large model, feature extractor channels expanded 1.5 times, augmented colour images, no RNN.
+  protocol_id: null
+  metric: accuracy
+  value: 92.63
+  source: Table 4
+  checked: false
+- dataset: SVT-STR
+  method: Label-to-Prototype Large
+  protocol_stated: 647 images. Synthetic training data. MJSynth and SynthText, 5 epochs. Large model, feature extractor channels expanded 1.5 times, augmented colour images, no RNN.
+  protocol_id: null
+  metric: accuracy
+  value: 88.25
+  source: Table 4
+  checked: false
+- dataset: IC13-STR
+  method: Label-to-Prototype Large
+  protocol_stated: 1,015 images. Synthetic training data. MJSynth and SynthText, 5 epochs. Large model, feature extractor channels expanded 1.5 times, augmented colour images, no RNN.
+  protocol_id: null
+  metric: accuracy
+  value: 93.79
+  source: Table 4
+  checked: false
+- dataset: CUTE80-STR
+  method: Label-to-Prototype Large
+  protocol_stated: 288 images. Synthetic training data. MJSynth and SynthText, 5 epochs. Large model, feature extractor channels expanded 1.5 times, augmented colour images, no RNN.
+  protocol_id: null
+  metric: accuracy
+  value: 86.8
+  source: Table 4
+  checked: false
+  notes: Table 9 (ablation) gives 86.60 for the full large model on CUTE.
+notes: 'Read arXiv v3. The part on the topic is the close-set scene text recognition (Section 5.3); the result names are ours for the rows Ours and Ours-Large. Also reported and not recorded: IC03, lexicon-based accuracy, speed, zero-shot Chinese character recognition and open-set text recognition. Table 4 and Table 6 give 86.80 for Ours-Large on CUTE, Table 9 gives 86.60.'

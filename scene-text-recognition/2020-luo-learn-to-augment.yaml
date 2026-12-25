@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Learn to Augment: Joint Data Augmentation and Network Optimization for Text Recognition'
+  authors:
+  - Canjie Luo
+  - Yuanzhi Zhu
+  - Lianwen Jin
+  - Yongpan Wang
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR42600.2020.01376
+  arxiv: '2003.06606'
+method: Learn to Augment
+taxonomy:
+  task: scene-text-recognition
+code: https://github.com/Canjie-Luo/Text-Image-Augmentation
+weights: null
+tysirai_model: null
+results:
+- dataset: SVTP-STR
+  protocol_stated: 645 images. Synthetic training data. ASTER recognizer with the learnable augmentation of the paper, same training datasets and settings as ASTER.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 5
+  checked: false
+- dataset: CUTE80-STR
+  protocol_stated: 288 images. Synthetic training data. ASTER recognizer with the learnable augmentation of the paper, same training datasets and settings as ASTER.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 5
+  checked: false
+- dataset: IC15-STR
+  protocol_stated: Number of images not stated. Synthetic training data. ASTER recognizer with the learnable augmentation of the paper, same training datasets and settings as ASTER.
+  protocol_id: null
+  metric: accuracy
+  value: 76.1
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. The results are the row "+ Ours" of Table 5 (ASTER with one rectification iteration and the augmentation of the paper). The paper states 645 images for SVTP and 288 for CUTE80 and gives no number of test images for IC15. Table 5 reports irregular text only. Also reported and not recorded: ablations with a reduced recognizer on small training sets (Tables 2 to 4) and handwritten text recognition on IAM and RIMES (Tables 6 and 7).'

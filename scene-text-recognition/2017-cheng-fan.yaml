@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Focusing Attention: Towards Accurate Text Recognition in Natural Images'
+  authors:
+  - Zhanzhan Cheng
+  - Fan Bai
+  - Yunlu Xu
+  - Gang Zheng
+  - Shiliang Pu
+  - Shuigeng Zhou
+  year: 2017
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV.2017.543
+  arxiv: '1709.02054'
+method: FAN
+taxonomy:
+  task: scene-text-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IIIT5K-STR
+  protocol_stated: 3,000 images. Synthetic training data. 8 million synthetic images of Jaderberg et al. and 4 million SynthText word images with character-level labels, 36 characters, ResNet-based encoder, lexicon-free.
+  protocol_id: null
+  metric: accuracy
+  value: 87.4
+  source: Table 2
+  checked: false
+- dataset: SVT-STR
+  protocol_stated: 647 images. Synthetic training data. 8 million synthetic images of Jaderberg et al. and 4 million SynthText word images with character-level labels, 36 characters, ResNet-based encoder, lexicon-free.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 2
+  checked: false
+- dataset: IC13-STR
+  protocol_stated: 1,015 images. Synthetic training data. 8 million synthetic images of Jaderberg et al. and 4 million SynthText word images with character-level labels, 36 characters, ResNet-based encoder, lexicon-free.
+  protocol_id: null
+  metric: accuracy
+  value: 93.3
+  source: Table 2
+  checked: false
+- dataset: IC15-STR
+  protocol_stated: 1,811 images. Synthetic training data. 8 million synthetic images of Jaderberg et al. and 4 million SynthText word images with character-level labels, 36 characters, ResNet-based encoder, lexicon-free.
+  protocol_id: null
+  metric: accuracy
+  value: 70.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The IC15 subset of 1,811 images discards images with non-alphanumeric characters and irregular (arbitrarily oriented, perspective or curved) text. Also reported and not recorded: results with lexicons, ICDAR 2003, total normalized edit distance, FAN with the image encoder of Shi et al. (Table 5) and ablations on the loss weight and on the share of character-level labels.'

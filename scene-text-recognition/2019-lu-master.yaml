@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MASTER: Multi-Aspect Non-local Network for Scene Text Recognition'
+  authors:
+  - Ning Lu
+  - Wenwen Yu
+  - Xianbiao Qi
+  - Yihao Chen
+  - Ping Gong
+  - Rong Xiao
+  - Xiang Bai
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1910.02562'
+method: MASTER
+taxonomy:
+  task: scene-text-recognition
+code: https://github.com/wenwenyu/MASTER-pytorch
+weights: null
+tysirai_model: null
+results:
+- dataset: IIIT5K-STR
+  protocol_stated: 3,000 images. Synthetic training data. SynthText, Synth90k and SynthAdd, 66 symbol classes (10 digits, 52 case-sensitive letters, 4 special tokens), no beam search.
+  protocol_id: null
+  metric: accuracy
+  value: 95.0
+  source: Table 2
+  checked: false
+- dataset: SVT-STR
+  protocol_stated: 647 images. Synthetic training data. SynthText, Synth90k and SynthAdd, 66 symbol classes (10 digits, 52 case-sensitive letters, 4 special tokens), no beam search.
+  protocol_id: null
+  metric: accuracy
+  value: 90.6
+  source: Table 2
+  checked: false
+- dataset: IC13-STR
+  protocol_stated: 1,015 images. Synthetic training data. SynthText, Synth90k and SynthAdd, 66 symbol classes (10 digits, 52 case-sensitive letters, 4 special tokens), no beam search.
+  protocol_id: null
+  metric: accuracy
+  value: 95.3
+  source: Table 2
+  checked: false
+- dataset: IC15-STR
+  protocol_stated: 2,077 images. Synthetic training data. SynthText, Synth90k and SynthAdd, 66 symbol classes (10 digits, 52 case-sensitive letters, 4 special tokens), no beam search.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 2
+  checked: false
+- dataset: SVTP-STR
+  protocol_stated: 645 images. Synthetic training data. SynthText, Synth90k and SynthAdd, 66 symbol classes (10 digits, 52 case-sensitive letters, 4 special tokens), no beam search.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 2
+  checked: false
+- dataset: CUTE80-STR
+  protocol_stated: 288 images. Synthetic training data. SynthText, Synth90k and SynthAdd, 66 symbol classes (10 digits, 52 case-sensitive letters, 4 special tokens), no beam search.
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The paper also links a TensorFlow implementation (https://github.com/jiangxiluning/MASTER-TF). Section 4.2.2 describes a test step that rotates images higher than wide by 90 degrees in both directions and keeps the most probable output, in the paragraph on the COCO-Text setting. Also reported and not recorded: IC03, the COCO-Text online leaderboard (with a model finetuned on real images), speed, and the ablation of Table 4.'

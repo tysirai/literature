@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FACLSTM: ConvLSTM with focused attention for scene text recognition'
+  authors:
+  - Qingqing Wang
+  - Ye Huang
+  - Wenjing Jia
+  - Xiangjian He
+  - Michael Blumenstein
+  - Shujing Lyu
+  - Yue Lu
+  year: 2020
+  venue: Science China Information Sciences
+  doi: 10.1007/s11432-019-2713-1
+  arxiv: '1904.09405'
+method: FACLSTM
+taxonomy:
+  task: scene-text-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: IIIT5K-STR
+  protocol_stated: 3,000 images. Synthetic training data. SynthText only (7 million images, with character masks), VGG-16 backbone, 39 character set.
+  protocol_id: null
+  metric: accuracy
+  value: 90.5
+  source: Table 1
+  checked: false
+- dataset: SVT-STR
+  protocol_stated: 647 images. Synthetic training data. SynthText only (7 million images, with character masks), VGG-16 backbone, 39 character set.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 1
+  checked: false
+- dataset: CUTE80-STR
+  protocol_stated: 288 images. Synthetic training data. SynthText only (7 million images, with character masks), VGG-16 backbone, 39 character set.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The character set of 39 is 26 letters, 10 digits, a start token, an end token and one token for other symbols. The text of Section 4.3 writes 83.33 for CUTE80 where Table 1 prints 83.3. Also reported and not recorded: IIIT5K with the 50 and 1k lexicons and two ablation models (FLSTM base1, FAFLSTM base2).'

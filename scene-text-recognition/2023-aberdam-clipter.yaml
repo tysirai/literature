@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CLIPTER: Looking at the Bigger Picture in Scene Text Recognition'
+  authors:
+  - Aviad Aberdam
+  - David Bensaïd
+  - Alona Golts
+  - Roy Ganz
+  - Oren Nuriel
+  - Royee Tichauer
+  - Shai Mazor
+  - Ron Litman
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.01984
+  arxiv: '2301.07464'
+method: CLIPTER
+taxonomy:
+  task: scene-text-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SVT-STR
+  method: PARSeq + CLIPTER
+  protocol_stated: 647 images. Real training data. Real data only, pretrained recognizer fine-tuned with a vision-language image encoder of the whole image, 36 characters.
+  protocol_id: null
+  metric: accuracy
+  value: 96.6
+  source: Table 1
+  checked: false
+- dataset: IC15-STR
+  method: PARSeq + CLIPTER
+  protocol_stated: 2,077 images. Real training data. Real data only, pretrained recognizer fine-tuned with a vision-language image encoder of the whole image, 36 characters.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 1
+  checked: false
+- dataset: SVT-STR
+  method: ABINet + CLIPTER
+  protocol_stated: 647 images. Real training data. Real data only, pretrained recognizer fine-tuned with a vision-language image encoder of the whole image, 36 characters.
+  protocol_id: null
+  metric: accuracy
+  value: 96.0
+  source: Table 1
+  checked: false
+- dataset: IC15-STR
+  method: ABINet + CLIPTER
+  protocol_stated: 2,077 images. Real training data. Real data only, pretrained recognizer fine-tuned with a vision-language image encoder of the whole image, 36 characters.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 1
+  checked: false
+- dataset: SVT-STR
+  method: TRBA + CLIPTER
+  protocol_stated: 647 images. Real training data. Real data only, pretrained recognizer fine-tuned with a vision-language image encoder of the whole image, 36 characters.
+  protocol_id: null
+  metric: accuracy
+  value: 95.4
+  source: Table 1
+  checked: false
+- dataset: IC15-STR
+  method: TRBA + CLIPTER
+  protocol_stated: 2,077 images. Real training data. Real data only, pretrained recognizer fine-tuned with a vision-language image encoder of the whole image, 36 characters.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 1
+  checked: false
+- dataset: SVT-STR
+  method: PARSeq + CLIPTER
+  protocol_stated: 647 images. Synthetic and real training data. Real data with MJ and ST, PARSeq recognizer, vision-language image encoder of the whole image.
+  protocol_id: null
+  metric: accuracy
+  value: 97.8
+  source: Table 10
+  checked: false
+- dataset: IC15-STR
+  method: PARSeq + CLIPTER
+  protocol_stated: 2,077 images. Synthetic and real training data. Real data with MJ and ST, PARSeq recognizer, vision-language image encoder of the whole image.
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 10
+  checked: false
+notes: 'Read arXiv v2. CLIPTER is added to existing recognizers; with real data the three best of TRBA, ViTSTR-S, ABINet-Vis, ABINet and PARSeq are recorded, and ViTSTR-S and ABINet-Vis with CLIPTER are also reported. IC13 is not recorded: the paper evaluates 757 words taken from the IC13 training set with full image annotations (Appendix B.2), not the IC13 test set. IIIT5K and CUTE80 are not evaluated. Also not recorded: COCO-Text, RCTW, Uber-Text, ArT, LSVT, ReCTS, MLT19, TextOCR, HierText, the averages, out-of-vocabulary words, end-to-end spotting, the lightweight version, limited training data and ablations.'
