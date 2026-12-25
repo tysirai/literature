@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Representation Learning and Identity Adversarial Training for Facial Behavior Understanding
+  authors:
+  - Mang Ning
+  - Albert Ali Salah
+  - Itir Onal Ertugrul
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.11243'
+  coverage: partial
+method: FMAE-IAT
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/forever208/FMAE-IAT
+weights: https://github.com/forever208/FMAE-IAT
+tysirai_model: null
+results:
+- dataset: BP4D
+  method: FMAE
+  protocol_stated: 12 AUs. Three-fold cross-validation. ViT-large pretrained as a masked autoencoder on Face9M (9 million face images), single images.
+  protocol_id: null
+  metric: f1
+  value: 66.6
+  source: Table 1
+  checked: false
+- dataset: BP4D
+  method: FMAE-IAT
+  protocol_stated: 12 AUs. Three-fold cross-validation. ViT-large pretrained as a masked autoencoder on Face9M (9 million face images), single images. Identity adversarial training.
+  protocol_id: null
+  metric: f1
+  value: 67.1
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  method: FMAE
+  protocol_stated: 8 AUs. Three-fold cross-validation. AU intensity of 2 or more is positive. ViT-large pretrained as a masked autoencoder on Face9M (9 million face images), single images.
+  protocol_id: null
+  metric: f1
+  value: 68.7
+  source: Table 3
+  checked: false
+- dataset: DISFA
+  method: FMAE-IAT
+  protocol_stated: 8 AUs. Three-fold cross-validation. AU intensity of 2 or more is positive. ViT-large pretrained as a masked autoencoder on Face9M (9 million face images), single images. Identity adversarial training.
+  protocol_id: null
+  metric: f1
+  value: 70.1
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: F1 on BP4D+, F1 of single AUs, facial expression recognition accuracy on RAF-DB and AffectNet, identity recognition by linear probing, and one-fold ablations (Tables 5 to 7). The code and model link is the one printed in the abstract.'

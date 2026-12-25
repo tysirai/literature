@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Contrastive Feature Representations for Facial Action Unit Detection
+  authors:
+  - Ziqiao Shang
+  - Bin Liu
+  - Fengmao Lv
+  - Fei Teng
+  - Tianrui Li
+  - Lan-Zhe Guo
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2402.06165'
+method: AUNCE
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/Ziqiao-Shang/AUNCE
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Swin-transformer backbone with the AU relationship-aware node feature learning module of MEGraph, pretrained with the AUNCE contrastive loss, then a linear classifier on the frozen encoder. Single images, 224x224 crop.
+  protocol_id: null
+  metric: f1
+  value: 66.1
+  source: Table 2
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Swin-transformer backbone with the AU relationship-aware node feature learning module of MEGraph, pretrained with the AUNCE contrastive loss, then a linear classifier on the frozen encoder. Single images, 224x224 crop.
+  protocol_id: null
+  metric: f1
+  value: 66.4
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v9. Also reported and not recorded: cross-dataset results on BP4D+ and between BP4D and GFT, GFT and Aff-Wild2 results, F1-micro and accuracy, AUNCE with other encoders (Table 8), ablations, and F1 of single AUs.'

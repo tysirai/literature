@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: Meta Auxiliary Learning for Facial Action Unit Detection
+  authors:
+  - Yong Li
+  - Shiguang Shan
+  year: 2023
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/TAFFC.2021.3135516
+  arxiv: '2105.06620'
+method: MAL
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Subject-independent. ResNet-34. Facial expression images of RAF-DB as auxiliary training data (meta auxiliary learning). Single image input. Pretrained on ImageNet.
+  protocol_id: null
+  metric: f1
+  value: 62.2
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Subject-independent. ResNet-34. Facial expression images of RAF-DB as auxiliary training data (meta auxiliary learning). Single image input. Initialized from the model trained on BP4D.
+  protocol_id: null
+  metric: f1
+  value: 58.0
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. About 2% of the AU training images are reserved as a validation set for the meta-test stage. Also reported and not recorded: F1 of single AUs and results on GFT (Table 3).'

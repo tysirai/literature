@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Unified Facial Action Unit Recognition Framework by Large Language Models
+  authors:
+  - Guohong Hu
+  - Xing Lan
+  - Hanyu Jiang
+  - Jiayi Lyu
+  - Jian Xue
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.08444'
+method: AU-LLaVA
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. ViT-L/14 visual encoder pretrained with DINOv2, Vicuna-7B language model, LoRA fine-tuning. Single images, 224x224 crop, with a text description as prompt.
+  protocol_id: null
+  metric: f1
+  value: 60.3
+  source: Table II
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. ViT-L/14 visual encoder pretrained with DINOv2, Vicuna-7B language model, LoRA fine-tuning. Single images, 224x224 crop, with a text description as prompt. Trained on AU levels 0 to 5; in validation levels 2 and below counted as 0 and above 2 as 1.
+  protocol_id: null
+  metric: f1
+  value: 52.5
+  source: Table III
+  checked: false
+  notes: The threshold differs from the usual DISFA rule, where intensity 2 or greater is positive.
+notes: 'Read arXiv v1. Also reported and not recorded: AU intensity MAE on FEAFA, an ablation on BP4D (Table I), and F1 of single AUs.'

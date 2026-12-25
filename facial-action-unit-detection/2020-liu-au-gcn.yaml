@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Relation Modeling with Graph Convolutional Networks for Facial Action Unit Detection
+  authors:
+  - Zhilei Liu
+  - Jiahui Dong
+  - Cuicui Zhang
+  - Longbiao Wang
+  - Jianwu Dang
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-37734-2_40
+  arxiv: '1910.10334'
+method: AU-GCN
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. AU region crops from facial landmarks with auto-encoders and a GCN, single images of 200x200. 100 positive and 200 negative frames sampled per AU and video.
+  protocol_id: null
+  metric: f1
+  value: 62.8
+  source: Table 2
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. AU region crops from facial landmarks with auto-encoders and a GCN, single images of 200x200. 800 positive and 1600 negative frames sampled per video.
+  protocol_id: null
+  metric: f1
+  value: 55.0
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The text of Section 4.1 says BP4D has 10 AUs coded, while the tables and the network use 12 AUs. The text does not say whether the frame sampling applies to the training folds only or also to the test fold. Not recorded: AUC, F1 of single AUs and the ablation variants of Table 4.'

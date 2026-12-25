@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: Action Unit Detection with Region Adaptation, Multi-labeling Learning and Optimal Temporal Fusing
+  authors:
+  - Wei Li
+  - Farnaz Abtahi
+  - Zhigang Zhu
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2017.716
+  arxiv: '1704.03067'
+method: ROI Nets
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  method: ROI Nets
+  protocol_stated: 12 AUs. Three-fold cross-validation. Folds split by subject ID. VGG pretrained model with ROI cropping layers at 20 landmark-based regions. Single images.
+  protocol_id: null
+  metric: f1
+  value: 56.4
+  source: Table 2
+  checked: false
+- dataset: BP4D
+  method: R-T1
+  protocol_stated: 12 AUs. Three-fold cross-validation. Folds split by subject ID. VGG pretrained model with ROI cropping layers at 20 landmark-based regions. One LSTM layer on sequences of 24 frames.
+  protocol_id: null
+  metric: f1
+  value: 66.1
+  source: Table 2
+  checked: false
+- dataset: BP4D
+  method: R-T2
+  protocol_stated: 12 AUs. Three-fold cross-validation. Folds split by subject ID. VGG pretrained model with ROI cropping layers at 20 landmark-based regions. Two LSTM layers on sequences of 24 frames.
+  protocol_id: null
+  metric: f1
+  value: 61.4
+  source: Table 2
+  checked: false
+- dataset: DISFA
+  method: ROI Nets
+  protocol_stated: 8 AUs. Three-fold cross-validation. Features from the model trained on BP4D. Multi-label linear regression on single images.
+  protocol_id: null
+  metric: f1
+  value: 48.5
+  source: Table 3
+  checked: false
+- dataset: DISFA
+  method: R-T1
+  protocol_stated: 8 AUs. Three-fold cross-validation. Features from the model trained on BP4D. One-layer LSTM trained on DISFA.
+  protocol_id: null
+  metric: f1
+  value: 51.3
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: F1 of single AUs, and the comparisons of single-label with multi-label training and of LSTM depths (figures). The text speaks of a 25 percent improvement on DISFA and gives 26 subjects for DISFA.'

@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LibreFace: An Open-Source Toolkit for Deep Facial Expression Analysis'
+  authors:
+  - Di Chang
+  - Yufeng Yin
+  - Zongjian Li
+  - Minh Tran
+  - Mohammad Soleymani
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV57701.2024.00802
+  arxiv: '2308.10713'
+  coverage: partial
+method: LibreFace
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/ihp-lab/LibreFace
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. ResNet-18 distilled from a ViT-base masked autoencoder teacher; pretraining on EmotioNet, AffectNet and FFHQ; folds as in Shao et al. and Luo et al.
+  protocol_id: null
+  metric: f1
+  value: 62.0
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: AU intensity estimation on DISFA (Pearson correlation, five-fold cross-validation), facial expression recognition accuracy on AffectNet and RAF-DB, F1 of single AUs and efficiency. Table 4 also lists the MAE ViT-base teacher with a higher average F1 (63.2) than the final model; it is an ablation row and is not recorded. The paper says the code will be released at the given link.'

@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FG-Net: Facial Action Unit Detection with Generalizable Pyramidal Features'
+  authors:
+  - Yufeng Yin
+  - Di Chang
+  - Guoxian Song
+  - Shen Sang
+  - Tiancheng Zhi
+  - Jing Liu
+  - Linjie Luo
+  - Mohammad Soleymani
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV57701.2024.00599
+  arxiv: '2308.12380'
+method: FG-Net
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/ihp-lab/FG-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. StyleGAN2 encoder (pSp) and generator pretrained on FFHQ, fine-tuned, with a pyramid CNN interpreter for heatmaps; single images of 128x128.
+  protocol_id: null
+  metric: f1
+  value: 64.3
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. StyleGAN2 encoder (pSp) and generator pretrained on FFHQ, fine-tuned, with a pyramid CNN interpreter for heatmaps; single images of 128x128. AU intensity greater than 1 is positive.
+  protocol_id: null
+  metric: f1
+  value: 65.4
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: cross-dataset tests between BP4D and DISFA, training with 100 to 10000 samples, and ablations. The ablation in Table 3 gives other within-dataset values for FG-Net (DISFA 68.9, BP4D 63.6), over a subset of AUs.'

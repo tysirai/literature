@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: Variable-state latent conditional random fields for facial expression recognition and action unit detection
+  authors:
+  - Robert Walecki
+  - Ognjen Rudovic
+  - Vladimir Pavlovic
+  - Maja Pantic
+  year: 2015
+  venue: 11th IEEE International Conference and Workshops on Automatic Face and Gesture Recognition (FG)
+  doi: 10.1109/FG.2015.7163137
+  arxiv: '1510.03909'
+  coverage: partial
+method: VSL-CRF
+taxonomy:
+  task: facial-action-unit-detection
+code: http://ibug.doc.ic.ac.uk/resources/DOC-Toolbox/
+weights: null
+tysirai_model: null
+results:
+- dataset: DISFA
+  protocol_stated: 12 AUs. Other split. 10-fold subject-independent cross-validation. Frame-based F1 with the VSLem learning strategy, sliding window with a window size cross-validated per AU. Features from 49 tracked facial points with PCA. AU intensity above 0 as positive.
+  protocol_id: null
+  metric: f1
+  value: 67.6
+  source: Table 2
+  checked: false
+  notes: The table prints 67.6 (*69.1) and the paper does not explain the second number for this table.
+notes: 'Read arXiv v1. Also reported and not recorded: sequence-based F1 on pre-segmented DISFA sequences (Table 1), sequence-based and frame-based F1 on GEMEP-FERA, cross-database tests between GEMEP-FERA and DISFA, and expression recognition on CK+. The section on the datasets says 32 sequences from 27 subjects for DISFA.'

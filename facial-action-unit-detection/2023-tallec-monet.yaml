@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Order Networks for Action Unit Detection
+  authors:
+  - Gauthier Tallec
+  - Arnaud Dapogny
+  - Kévin Bailly
+  year: 2023
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/TAFFC.2022.3178524
+  arxiv: '2202.00446'
+  coverage: partial
+method: MONET
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Multi-Order Network (MONET) with recurrent cells for the AUs. InceptionV3 pretrained on ImageNet. Fold repartition publicly available from JAA-Net.
+  protocol_id: null
+  metric: f1
+  value: 64.5
+  source: Table 4
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Multi-Order Network (MONET) with recurrent cells for the AUs. Inception-ResNet v1 pretrained on VGGFace2.
+  protocol_id: null
+  metric: f1
+  value: 63.9
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: F1 of single AUs, the multi-task baselines VMNS, VMNC and MRNN, a toy dataset and facial attribute detection on CelebA. The text says that intensity scores higher than 2 are positive on DISFA.'

@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EAC-Net: A Region-based Deep Enhancing and Cropping Approach for Facial Action Unit Detection'
+  authors:
+  - Wei Li
+  - Farnaz Abtahi
+  - Zhigang Zhu
+  - Lijun Yin
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1702.02925'
+method: EAC-Net
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Folds split by subject. Pretrained VGG-19 with enhancing and cropping layers. Single images without face alignment, facial landmarks for the attention map.
+  protocol_id: null
+  metric: f1
+  value: 55.9
+  source: Table III
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Features from the model trained on BP4D, with linear regression on DISFA.
+  protocol_id: null
+  metric: f1
+  value: 48.5
+  source: Table VI
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: the E-Net alone (average F1 52.1 on BP4D, 44.4 on DISFA), accuracy (Tables IV and VII) and aligned against non-aligned faces on a random subset of BP4D (Table V). In Table VI the AU 9 value of the EAC column (80.5) does not agree with the printed column average of 48.5. Section IV.A says that all DISFA samples are used for testing, while the DISFA section describes a 3-fold split of the 27 subjects.'

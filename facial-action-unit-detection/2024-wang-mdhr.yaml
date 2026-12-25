@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Scale Dynamic and Hierarchical Relationship Modeling for Facial Action Units Recognition
+  authors:
+  - Zihan Wang
+  - Siyang Song
+  - Cheng Luo
+  - Songhe Deng
+  - Weicheng Xie
+  - Linlin Shen
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.00127
+  arxiv: '2404.06443'
+method: MDHR
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/CVI-SZU/MDHR
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  method: MDHR (ResNet-50)
+  protocol_stated: 12 AUs. Three-fold cross-validation. MDHR with ResNet-50 backbone pretrained on ImageNet; video input (the frame with its neighbouring frames); 224x224 face crops.
+  protocol_id: null
+  metric: f1
+  value: 66.6
+  source: Table 1
+  checked: false
+- dataset: BP4D
+  method: MDHR (Swin-B)
+  protocol_stated: 12 AUs. Three-fold cross-validation. MDHR with Swin-B backbone pretrained on ImageNet; video input (the frame with its neighbouring frames); 224x224 face crops.
+  protocol_id: null
+  metric: f1
+  value: 66.1
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  method: MDHR (ResNet-50)
+  protocol_stated: 8 AUs. Three-fold cross-validation. MDHR with ResNet-50 backbone pretrained on ImageNet; video input (the frame with its neighbouring frames); 224x224 face crops.
+  protocol_id: null
+  metric: f1
+  value: 64.9
+  source: Table 2
+  checked: false
+- dataset: DISFA
+  method: MDHR (Swin-B)
+  protocol_stated: 8 AUs. Three-fold cross-validation. MDHR with Swin-B backbone pretrained on ImageNet; video input (the frame with its neighbouring frames); 224x224 face crops.
+  protocol_id: null
+  metric: f1
+  value: 66.2
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: F1 of single AUs and ablations on BP4D (Tables 3 to 5).'

@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Adaptive Attention for Joint Facial Action Unit Detection and Face Alignment
+  authors:
+  - Zhiwen Shao
+  - Zhilei Liu
+  - Jianfei Cai
+  - Lizhuang Ma
+  year: 2018
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-01261-8_43
+  arxiv: '1803.05588'
+method: JAA-Net
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Single frame, 176x176 crop of the aligned face, trained jointly with face alignment (49 landmarks).
+  protocol_id: null
+  metric: f1
+  value: 60.0
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Fine-tuned from the model trained on BP4D. Single frame, 176x176 crop of the aligned face, trained jointly with face alignment (49 landmarks). Positive when the intensity is 2 or more.
+  protocol_id: null
+  metric: f1
+  value: 56.0
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: accuracy, F1 and accuracy of single AUs, ablation variants on BP4D and face alignment errors (mean error and failure rate).'

@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'JÂA-Net: Joint Facial Action Unit Detection and Face Alignment Via Adaptive Attention'
+  authors:
+  - Zhiwen Shao
+  - Zhilei Liu
+  - Jianfei Cai
+  - Lizhuang Ma
+  year: 2021
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-020-01378-z
+  arxiv: '2003.08834'
+method: JÂA-Net
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/ZhiwenShao/PyTorch-JAANet
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Own hierarchical and multi-scale region network with joint face alignment (trained with facial landmarks), single frame, aligned face 200x200 cropped to 176x176.
+  protocol_id: null
+  metric: f1
+  value: 62.4
+  source: Table 2
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Initialized with the parameters of the model trained on BP4D. Own hierarchical and multi-scale region network with joint face alignment (trained with facial landmarks), single frame, aligned face 200x200 cropped to 176x176.
+  protocol_id: null
+  metric: f1
+  value: 63.5
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: F1 of single AUs and accuracy on BP4D and DISFA, results on GFT and BP4D+ (trained on BP4D), FERA 2017 with nine poses, partially occluded BP4D faces, ablation tables and face alignment results. The paper extends an earlier conference version (ECCV 2018).'

@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Structure Inference Network for Facial Action Unit Recognition
+  authors:
+  - Ciprian A. Corneanu
+  - Meysam Madadi
+  - Sergio Escalera
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1803.05873'
+method: DSIN
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  method: DSIN
+  protocol_stated: 12 AUs. Three-fold cross-validation. Patch and face CNNs trained from random initialization, 224x224 aligned face with five 56x56 patches, single frame.
+  protocol_id: null
+  metric: f1
+  value: 58.9
+  source: Table 5
+  checked: false
+- dataset: BP4D
+  method: DSINtt
+  protocol_stated: 12 AUs. Three-fold cross-validation. Patch and face CNNs trained from random initialization, 224x224 aligned face with five 56x56 patches, single frame. Decision threshold tuned per AU.
+  protocol_id: null
+  metric: f1
+  value: 61.7
+  source: Table 5
+  checked: false
+  notes: Tuned on the validation set according to Table 3.
+- dataset: DISFA
+  method: DSIN
+  protocol_stated: 8 AUs. Three-fold cross-validation. Patch CNNs from the BP4D model with fixed convolutional filters, fully connected layers retrained. Intensity above 3 taken as active.
+  protocol_id: null
+  metric: f1
+  value: 53.6
+  source: Table 6
+  checked: false
+- dataset: DISFA
+  method: DSINtt
+  protocol_stated: 8 AUs. Three-fold cross-validation. Patch CNNs from the BP4D model with fixed convolutional filters, fully connected layers retrained. Intensity above 3 taken as active. Decision threshold tuned per AU.
+  protocol_id: null
+  metric: f1
+  value: 56.7
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: F1 of single AUs, patch prediction, fusion and structure inference ablations on both datasets, and a VGG-Face baseline on BP4D. The text states that DISFA labels with intensity greater than 3 are taken as active.'
