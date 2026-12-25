@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UniTR: A Unified and Efficient Multi-Modal Transformer for Bird’s-Eye-View Representation'
+  authors:
+  - Haiyang Wang
+  - Hao Tang
+  - Shaoshuai Shi
+  - Aoxue Li
+  - Zhenguo Li
+  - Bernt Schiele
+  - Liwei Wang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00625
+  arxiv: '2308.07732'
+  coverage: partial
+method: UniTR
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/Haiyang-W/UniTR
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: UniTR
+  protocol_stated: Validation set. Lidar and camera. Unified transformer backbone pretrained on ImageNet and nuImages, camera images 256x704, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 70.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniTR
+  protocol_stated: Validation set. Lidar and camera. Unified transformer backbone pretrained on ImageNet and nuImages, camera images 256x704, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 73.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniTR
+  protocol_stated: Test set. Lidar and camera. Unified transformer backbone pretrained on ImageNet and nuImages, camera images 256x704, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 70.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniTR
+  protocol_stated: Test set. Lidar and camera. Unified transformer backbone pretrained on ImageNet and nuImages, camera images 256x704, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 74.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniTR w/ LSS
+  protocol_stated: Validation set. Lidar and camera. Unified transformer backbone pretrained on ImageNet and nuImages, camera images 256x704, additional LSS-based BEV fusion, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 70.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniTR w/ LSS
+  protocol_stated: Validation set. Lidar and camera. Unified transformer backbone pretrained on ImageNet and nuImages, camera images 256x704, additional LSS-based BEV fusion, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 73.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniTR w/ LSS
+  protocol_stated: Test set. Lidar and camera. Unified transformer backbone pretrained on ImageNet and nuImages, camera images 256x704, additional LSS-based BEV fusion, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 70.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniTR w/ LSS
+  protocol_stated: Test set. Lidar and camera. Unified transformer backbone pretrained on ImageNet and nuImages, camera images 256x704, additional LSS-based BEV fusion, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 74.5
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The paper says that the code will be available at the printed link. It also reports BEV map segmentation (Table 2, not recorded), latency, robustness to sensor failures and ablation studies with camera-only and lidar-only variants on the validation set, which are not recorded.

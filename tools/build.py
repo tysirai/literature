@@ -26,13 +26,13 @@ NOT_TOPICS = {"schema", "tools", "build"}
 OLD_NAMES = {"facial-age-estimation": "age", "visual-question-answering": "vlm"}
 TOLERANCE = 0.05  # mae: relative to the reported value
 TOLERANCE_POINTS = 1.0  # cs@N, accuracy and f1: percentage points (5 % of 90 would be 4.5 points)
-PERCENT = ("cs@", "accuracy", "f1", "anls", "miou", "acer", "apcer", "bpcer", "hter", "eer", "auroc", "ap", "nme", "failure_rate", "ced_auc", "tar@far", "mota", "idf1", "success_auc")  # the metrics that the paper files store in percent and the boards as a share
+PERCENT = ("cs@", "accuracy", "f1", "anls", "miou", "acer", "apcer", "bpcer", "hter", "eer", "auroc", "ap", "nme", "failure_rate", "ced_auc", "tar@far", "mota", "idf1", "success_auc", "nds", "map")  # the metrics that the paper files store in percent and the boards as a share
 # Per topic, the metric card of a metric that is named differently here. In `facial-age-estimation`, papers call the accuracy
 # over age groups accuracy, and the metric cards and the boards name the computation. In another topic,
 # `accuracy` is the card `accuracy`.
 # The metrics recorded here that have no metric card in TysirAI yet: a score that papers report and that
 # no scorer of the framework computes. tools/check_metrics.py skips them, and no board value is joined with them.
-NO_CARD = {"mme_score", "anls", "judge_score", "cider", "miou", "acer", "apcer", "bpcer", "hter", "nme", "failure_rate", "ced_auc", "tar@far1e-4", "mota", "idf1", "success_auc"}
+NO_CARD = {"mme_score", "anls", "judge_score", "cider", "miou", "acer", "apcer", "bpcer", "hter", "nme", "failure_rate", "ced_auc", "tar@far1e-4", "mota", "idf1", "success_auc", "nds", "map", "aph"}
 CARD_OF = {
     "facial-age-estimation": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"},
     "brain-tumor-classification": {"f1": "f1_macro"},

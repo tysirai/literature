@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SparseDet: A Simple and Effective Framework for Fully Sparse LiDAR-Based 3-D Object Detection'
+  authors:
+  - Lin Liu
+  - Ziying Song
+  - Qiming Xia
+  - Feiyang Jia
+  - Caiyan Jia
+  - Lei Yang
+  - Yan Gong
+  - Hongyu Pan
+  year: 2024
+  venue: IEEE Transactions on Geoscience and Remote Sensing
+  doi: 10.1109/TGRS.2024.3468394
+  arxiv: '2406.10907'
+method: SparseDet
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar. VoxelNeXt-based fully sparse detector.
+  protocol_id: null
+  metric: nds
+  value: 71.9
+  source: Table I
+  checked: false
+  notes: The running text gives 71.3% NDS; Table I and Table V give 71.9.
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar. VoxelNeXt-based fully sparse detector.
+  protocol_id: null
+  metric: map
+  value: 66.7
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar. VoxelNeXt-based fully sparse detector. Full training set.
+  protocol_id: null
+  metric: nds
+  value: 70.3
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar. VoxelNeXt-based fully sparse detector. Full training set.
+  protocol_id: null
+  metric: map
+  value: 65.3
+  source: Table II
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Lidar. R40. VoxelNeXt-based, trained on 5,985 samples (80% of the 7,481 training samples), evaluated on the KITTI server.
+  protocol_id: null
+  metric: ap@easy
+  value: 90.79
+  source: Table III
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Lidar. R40. VoxelNeXt-based, trained on 5,985 samples (80% of the 7,481 training samples), evaluated on the KITTI server.
+  protocol_id: null
+  metric: ap@medium
+  value: 81.17
+  source: Table III
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Lidar. R40. VoxelNeXt-based, trained on 5,985 samples (80% of the 7,481 training samples), evaluated on the KITTI server.
+  protocol_id: null
+  metric: ap@hard
+  value: 78.11
+  source: Table III
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar. R40. VoxelNeXt-based. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@easy
+  value: 93.81
+  source: Table IV
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar. R40. VoxelNeXt-based. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@medium
+  value: 84.78
+  source: Table IV
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar. R40. VoxelNeXt-based. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@hard
+  value: 84.33
+  source: Table IV
+  checked: false
+notes: Read arXiv v1. Also reports KITTI bird's-eye-view AP, Pedestrian and Cyclist, per-class nuScenes AP, results with 1/4 and 1/8 of the data in Table II, runtime and ablations (not recorded). The running text gives 71.3% NDS and a gain of 1.3% on the nuScenes test set, while Table I gives 71.9 and +1.9.

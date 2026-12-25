@@ -1,0 +1,106 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HENet: Hybrid Encoding for End-to-end Multi-task 3D Perception from Multi-view Cameras'
+  authors:
+  - Zhongyu Xia
+  - ZhiWei Lin
+  - Xinhao Wang
+  - Yongtao Wang
+  - Yun Xing
+  - Shengxiang Qi
+  - Nan Dong
+  - Ming-Hsuan Yang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.02517'
+  coverage: partial
+method: HENet
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: HENet (V2-99 & ResNet50, single task)
+  protocol_stated: Validation set. Camera. Single-task 3D detection model, trained for 12 epochs with CBGS. V2-99 and ResNet50 backbones, images 640x1152 and 256x704, perspective pre-training, two or more temporal frames.
+  protocol_id: null
+  metric: nds
+  value: 59.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: HENet (V2-99 & ResNet50, single task)
+  protocol_stated: Validation set. Camera. Single-task 3D detection model, trained for 12 epochs with CBGS. V2-99 and ResNet50 backbones, images 640x1152 and 256x704, perspective pre-training, two or more temporal frames.
+  protocol_id: null
+  metric: map
+  value: 50.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: HENet (V2-99 & ResNet50, multi-task, 2 & 7 frames)
+  protocol_stated: Validation set. Camera. End-to-end multi-task model (3D detection and BEV segmentation), trained for 60 epochs without CBGS. V2-99 and ResNet50 backbones, images 640x1152 and 256x704, 2 & 7 frames.
+  protocol_id: null
+  metric: nds
+  value: 59.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: HENet (V2-99 & ResNet50, multi-task, 2 & 7 frames)
+  protocol_stated: Validation set. Camera. End-to-end multi-task model (3D detection and BEV segmentation), trained for 60 epochs without CBGS. V2-99 and ResNet50 backbones, images 640x1152 and 256x704, 2 & 7 frames.
+  protocol_id: null
+  metric: map
+  value: 49.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: HENet (V2-99 & ResNet50, multi-task, 2 frames)
+  protocol_stated: Validation set. Camera. End-to-end multi-task model (3D detection and BEV segmentation), trained for 60 epochs without CBGS. V2-99 and ResNet50 backbones, images 640x1152 and 256x704, 2 frames.
+  protocol_id: null
+  metric: nds
+  value: 58.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: HENet (V2-99 & ResNet50, multi-task, 2 frames)
+  protocol_stated: Validation set. Camera. End-to-end multi-task model (3D detection and BEV segmentation), trained for 60 epochs without CBGS. V2-99 and ResNet50 backbones, images 640x1152 and 256x704, 2 frames.
+  protocol_id: null
+  metric: map
+  value: 48.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: HENet (ResNet101 & ResNet50, multi-task, 2 & 3 frames)
+  protocol_stated: Validation set. Camera. End-to-end multi-task model (3D detection and BEV segmentation), trained for 60 epochs without CBGS. ResNet101 and ResNet50 backbones, images 640x1152 and 256x704, 2 & 3 frames.
+  protocol_id: null
+  metric: nds
+  value: 56.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: HENet (ResNet101 & ResNet50, multi-task, 2 & 3 frames)
+  protocol_stated: Validation set. Camera. End-to-end multi-task model (3D detection and BEV segmentation), trained for 60 epochs without CBGS. ResNet101 and ResNet50 backbones, images 640x1152 and 256x704, 2 & 3 frames.
+  protocol_id: null
+  metric: map
+  value: 47.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: HENet (V2-99 & ResNet50, single task)
+  protocol_stated: Test set. Camera. Single-task 3D detection model. V2-99 and ResNet50 backbones, images 640x1152 and 256x704.
+  protocol_id: null
+  metric: nds
+  value: 63.8
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: HENet (V2-99 & ResNet50, single task)
+  protocol_stated: Test set. Camera. Single-task 3D detection model. V2-99 and ResNet50 backbones, images 640x1152 and 256x704.
+  protocol_id: null
+  metric: map
+  value: 57.5
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. Only a part of the paper is on 3D object detection; it also reports BEV semantic segmentation on nuScenes, alone and in a multi-task model. Table 2 also has a single-task ResNet50 model at 256x704 on the validation set (NDS 55.4, mAP 43.7), left out under the limit of four variants. Section 4.1 gives 896x1600 as the image size of the large encoder, while the result tables give 640x1152.

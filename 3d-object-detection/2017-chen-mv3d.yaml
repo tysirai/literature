@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-view 3D Object Detection Network for Autonomous Driving
+  authors:
+  - Xiaozhi Chen
+  - Huimin Ma
+  - Ji Wan
+  - Bo Li
+  - Tian Xia
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2017.691
+  arxiv: '1611.07759'
+method: MV3D
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  method: MV3D (BV+FV)
+  protocol_stated: Validation set. Car. Lidar. Recall positions not stated. Validation split of roughly half of the training data. VGG-16 based network with half of the channels, pretrained on ImageNet. Bird's eye view and front view of the point cloud.
+  protocol_id: null
+  metric: ap@easy
+  value: 71.19
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MV3D (BV+FV)
+  protocol_stated: Validation set. Car. Lidar. Recall positions not stated. Validation split of roughly half of the training data. VGG-16 based network with half of the channels, pretrained on ImageNet. Bird's eye view and front view of the point cloud.
+  protocol_id: null
+  metric: ap@medium
+  value: 56.6
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MV3D (BV+FV)
+  protocol_stated: Validation set. Car. Lidar. Recall positions not stated. Validation split of roughly half of the training data. VGG-16 based network with half of the channels, pretrained on ImageNet. Bird's eye view and front view of the point cloud.
+  protocol_id: null
+  metric: ap@hard
+  value: 55.3
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MV3D (BV+FV+RGB)
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Validation split of roughly half of the training data. VGG-16 based network with half of the channels, pretrained on ImageNet.
+  protocol_id: null
+  metric: ap@easy
+  value: 71.29
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MV3D (BV+FV+RGB)
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Validation split of roughly half of the training data. VGG-16 based network with half of the channels, pretrained on ImageNet.
+  protocol_id: null
+  metric: ap@medium
+  value: 62.68
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MV3D (BV+FV+RGB)
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Validation split of roughly half of the training data. VGG-16 based network with half of the channels, pretrained on ImageNet.
+  protocol_id: null
+  metric: ap@hard
+  value: 56.56
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. No 3D AP on the test set: the paper states that the test server only evaluated 2D detection. Also reports 3D box proposal recall, bird''s eye view AP, 3D AP at IoU 0.25 and 0.5, 2D AP on the test set, and ablations of fusion schemes and input views.'

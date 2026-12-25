@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVDistill: Cross-Modal BEV Distillation for Multi-View 3D Object Detection'
+  authors:
+  - Zehui Chen
+  - Zhenyu Li
+  - Shiquan Zhang
+  - Liangji Fang
+  - Qinhong Jiang
+  - Feng Zhao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2211.09386'
+method: BEVDistill
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/zehuichen123/BEVDistill
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVDepth + BEVDistill
+  protocol_stated: Test set. Camera. BEVDepth with ConvNeXt-base, image size 640x1600, distilled from a lidar teacher, 20 epochs with CBGS, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 59.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth + BEVDistill
+  protocol_stated: Test set. Camera. BEVDepth with ConvNeXt-base, image size 640x1600, distilled from a lidar teacher, 20 epochs with CBGS, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 49.8
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer + BEVDistill
+  protocol_stated: Validation set. Camera. ResNet-50, distilled from a lidar teacher.
+  protocol_id: null
+  metric: nds
+  value: 45.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer + BEVDistill
+  protocol_stated: Validation set. Camera. ResNet-50, distilled from a lidar teacher.
+  protocol_id: null
+  metric: map
+  value: 38.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer-T + BEVDistill
+  protocol_stated: Validation set. Camera. ResNet-50, distilled from a lidar teacher.
+  protocol_id: null
+  metric: nds
+  value: 51.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer-T + BEVDistill
+  protocol_stated: Validation set. Camera. ResNet-50, distilled from a lidar teacher.
+  protocol_id: null
+  metric: map
+  value: 40.7
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: appendix Tables 8 and 9 (other image backbones on the validation set; ResNet-101 DCN with BEVFormer-T gives 52.4 NDS and 41.7 mAP), because the text does not say clearly whether they use the full training set (Table 8 keeps the settings of the ablation section, whose default is half of the training set); Table 10 (half of the training set); the ablations; Table 11 (Waymo, LET-3D-AP metrics, camera only, every fifth frame for training). Section 4.3 states gains of 3.4/2.3 mAP, while Table 1 prints +3.4 and +2.4 for mAP.'

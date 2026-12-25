@@ -1,0 +1,141 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TransFusion: Robust LiDAR-Camera Fusion for 3D Object Detection with Transformers'
+  authors:
+  - Xuyang Bai
+  - Zeyu Hu
+  - Xinge Zhu
+  - Qingqiu Huang
+  - Yilun Chen
+  - Hangbo Fu
+  - Chiew-Lan Tai
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.00116
+  arxiv: '2203.11496'
+  coverage: partial
+method: TransFusion
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: TransFusion
+  protocol_stated: Test set. Lidar and camera. DLA34 image backbone of a pretrained CenterNet with frozen weights, image size 448x800, VoxelNet 3D backbone, voxel size (0.075, 0.075, 0.2) m, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 71.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: TransFusion
+  protocol_stated: Test set. Lidar and camera. DLA34 image backbone of a pretrained CenterNet with frozen weights, image size 448x800, VoxelNet 3D backbone, voxel size (0.075, 0.075, 0.2) m, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 68.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: TransFusion-L
+  protocol_stated: Test set. Lidar. VoxelNet 3D backbone, voxel size (0.075, 0.075, 0.2) m, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 70.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: TransFusion-L
+  protocol_stated: Test set. Lidar. VoxelNet 3D backbone, voxel size (0.075, 0.075, 0.2) m, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 65.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: TransFusion
+  protocol_stated: Validation set. Lidar and camera. VoxelNet 3D backbone, supplementary Table 11.
+  protocol_id: null
+  metric: nds
+  value: 71.3
+  source: Table 11
+  checked: false
+  notes: Table 7 (ablation) gives mAP 65.6 and NDS 69.7 for TransFusion on the validation set.
+- dataset: nuScenes
+  method: TransFusion
+  protocol_stated: Validation set. Lidar and camera. VoxelNet 3D backbone, supplementary Table 11.
+  protocol_id: null
+  metric: map
+  value: 67.5
+  source: Table 11
+  checked: false
+  notes: Table 7 (ablation) gives mAP 65.6 and NDS 69.7 for TransFusion on the validation set.
+- dataset: nuScenes
+  method: TransFusion-L
+  protocol_stated: Validation set. Lidar. VoxelNet 3D backbone, supplementary Table 11.
+  protocol_id: null
+  metric: nds
+  value: 70.1
+  source: Table 11
+  checked: false
+  notes: Table 7 (ablation) gives mAP 60.0 and NDS 66.8 for TransFusion-L on the validation set.
+- dataset: nuScenes
+  method: TransFusion-L
+  protocol_stated: Validation set. Lidar. VoxelNet 3D backbone, supplementary Table 11.
+  protocol_id: null
+  metric: map
+  value: 65.1
+  source: Table 11
+  checked: false
+  notes: Table 7 (ablation) gives mAP 60.0 and NDS 66.8 for TransFusion-L on the validation set.
+- dataset: nuScenes
+  method: TransFusion (PointPillars)
+  protocol_stated: Validation set. Lidar and camera. PointPillars 3D backbone, voxel size (0.2, 0.2) m.
+  protocol_id: null
+  metric: nds
+  value: 64.5
+  source: Table 11
+  checked: false
+- dataset: nuScenes
+  method: TransFusion (PointPillars)
+  protocol_stated: Validation set. Lidar and camera. PointPillars 3D backbone, voxel size (0.2, 0.2) m.
+  protocol_id: null
+  metric: map
+  value: 58.3
+  source: Table 11
+  checked: false
+- dataset: nuScenes
+  method: TransFusion-L (PointPillars)
+  protocol_stated: Validation set. Lidar. PointPillars 3D backbone, voxel size (0.2, 0.2) m.
+  protocol_id: null
+  metric: nds
+  value: 62.7
+  source: Table 11
+  checked: false
+- dataset: nuScenes
+  method: TransFusion-L (PointPillars)
+  protocol_stated: Validation set. Lidar. PointPillars 3D backbone, voxel size (0.2, 0.2) m.
+  protocol_id: null
+  metric: map
+  value: 54.5
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: TransFusion
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar and camera.
+  protocol_id: null
+  metric: aph
+  value: 65.1
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  method: TransFusion-L
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar.
+  protocol_id: null
+  metric: aph
+  value: 65.1
+  source: Table 2
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Also reported and not recorded: AP per class on nuScenes, Pedestrian, Cyclist and overall Level 2 mAPH on Waymo, nuScenes tracking, mAP by daytime and nighttime, with dropped images and by distance, and ablation tables. Tables 7 and 10 give other validation values (for TransFusion mAP 65.6, NDS 69.7) than Table 11 (mAP 67.5, NDS 71.3 with VoxelNet).'

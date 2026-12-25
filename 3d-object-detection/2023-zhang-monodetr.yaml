@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MonoDETR: Depth-guided Transformer for Monocular 3D Object Detection'
+  authors:
+  - Renrui Zhang
+  - Han Qiu
+  - Tai Wang
+  - Ziyu Guo
+  - Ziteng Cui
+  - Yu Qiao
+  - Hongsheng Li
+  - Peng Gao
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00840
+  arxiv: '2203.13310'
+method: MonoDETR
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/ZrrSkywalker/MonoDETR
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  method: MonoDETR
+  protocol_stated: Test set. Car. Camera. R40. ResNet-50, no extra data.
+  protocol_id: null
+  metric: ap@easy
+  value: 25.0
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoDETR
+  protocol_stated: Test set. Car. Camera. R40. ResNet-50, no extra data.
+  protocol_id: null
+  metric: ap@medium
+  value: 16.47
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoDETR
+  protocol_stated: Test set. Car. Camera. R40. ResNet-50, no extra data.
+  protocol_id: null
+  metric: ap@hard
+  value: 13.58
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoDETR
+  protocol_stated: Validation set. Car. Camera. R40. ResNet-50, no extra data, 3,769 validation images split from the training set.
+  protocol_id: null
+  metric: ap@easy
+  value: 28.84
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoDETR
+  protocol_stated: Validation set. Car. Camera. R40. ResNet-50, no extra data, 3,769 validation images split from the training set.
+  protocol_id: null
+  metric: ap@medium
+  value: 20.61
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoDETR
+  protocol_stated: Validation set. Car. Camera. R40. ResNet-50, no extra data, 3,769 validation images split from the training set.
+  protocol_id: null
+  metric: ap@hard
+  value: 16.38
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 + depth-guided transformer
+  protocol_stated: Validation set. Camera. Image size 800x320, no test-time augmentation, printed as 0.508 (NDS) and 0.410 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 50.8
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 + depth-guided transformer
+  protocol_stated: Validation set. Camera. Image size 800x320, no test-time augmentation, printed as 0.508 (NDS) and 0.410 (mAP).
+  protocol_id: null
+  metric: map
+  value: 41.0
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer + depth-guided transformer
+  protocol_stated: Validation set. Camera. Image size 1600x900, no test-time augmentation, printed as 0.526 (NDS) and 0.423 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 52.6
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer + depth-guided transformer
+  protocol_stated: Validation set. Camera. Image size 1600x900, no test-time augmentation, printed as 0.526 (NDS) and 0.423 (mAP).
+  protocol_id: null
+  metric: map
+  value: 42.3
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v5. The depth-guided transformer of the monocular detector MonoDETR is also added to the multi-view detectors PETRv2 and BEVFormer on nuScenes (Table 4, printed as fractions, the row label is printed as "+ Depth-gudied"). Not recorded: KITTI BEV AP and the ablation studies (Tables 5 to 9). The footnote markers of Table 4 denote test-time augmentation and CBGS training for some rows of other methods; Section 4.4 states that no test-time augmentation and no CBGS is applied to the added rows.'

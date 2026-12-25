@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CRN: Camera Radar Net for Accurate, Robust, Efficient 3D Perception'
+  authors:
+  - Youngseok Kim
+  - Juyeb Shin
+  - Sanmin Kim
+  - In-Jae Lee
+  - Jun Won Choi
+  - Dongsuk Kum
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.01615
+  arxiv: '2304.00670'
+  coverage: partial
+method: CRN
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: CRN (R18, 256x704)
+  protocol_stated: Validation set. Camera and radar. R18, image size 256x704, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: nds
+  value: 54.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRN (R18, 256x704)
+  protocol_stated: Validation set. Camera and radar. R18, image size 256x704, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: map
+  value: 44.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRN (R50, 256x704)
+  protocol_stated: Validation set. Camera and radar. R50, image size 256x704, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: nds
+  value: 56.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRN (R50, 256x704)
+  protocol_stated: Validation set. Camera and radar. R50, image size 256x704, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: map
+  value: 49.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRN (R101, 512x1408)
+  protocol_stated: Validation set. Camera and radar. R101, image size 512x1408, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: nds
+  value: 59.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRN (R101, 512x1408)
+  protocol_stated: Validation set. Camera and radar. R101, image size 512x1408, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: map
+  value: 52.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRN (R101, 512x1408, TTA)
+  protocol_stated: Validation set. Camera and radar. R101, image size 512x1408, test-time augmentation, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: nds
+  value: 60.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRN (R101, 512x1408, TTA)
+  protocol_stated: Validation set. Camera and radar. R101, image size 512x1408, test-time augmentation, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: map
+  value: 54.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRN (ConvNeXt-B)
+  protocol_stated: Test set. Camera and radar. ConvNeXt-B, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: nds
+  value: 62.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CRN (ConvNeXt-B)
+  protocol_stated: Test set. Camera and radar. ConvNeXt-B, 4 frames, six radar sweeps, ImageNet-pretrained backbone.
+  protocol_id: null
+  metric: map
+  value: 57.5
+  source: Table 2
+  checked: false
+notes: Read arXiv v3. Only a part of the paper is on 3D object detection; it also reports nuScenes tracking (Table 3) and BEV segmentation (Table 4), which are not recorded, nor are the ablations, the analyses of perception range, sensor failure and weather, and the per-class AP. LiDAR depth is used in training for depth supervision following BEVDepth; the inputs at test time are camera and radar. The image size of the ConvNeXt-B test model is not stated in Table 2.

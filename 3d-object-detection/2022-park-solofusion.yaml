@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Time Will Tell: New Outlooks and A Baseline for Temporal Multi-View 3D Object Detection'
+  authors:
+  - Jinhyung Park
+  - Chenfeng Xu
+  - Shijia Yang
+  - Kurt Keutzer
+  - Kris Kitani
+  - Masayoshi Tomizuka
+  - Wei Zhan
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.02443'
+method: SOLOFusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/Divadi/SOLOFusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: SOLOFusion (ResNet50, 256x704, CBGS)
+  protocol_stated: Validation set. Camera. ResNet-50 backbone pretrained on ImageNet, 256x704 images, 16 previous timesteps, CBGS. Printed as 0.534 (NDS) and 0.427 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 53.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SOLOFusion (ResNet50, 256x704, CBGS)
+  protocol_stated: Validation set. Camera. ResNet-50 backbone pretrained on ImageNet, 256x704 images, 16 previous timesteps, CBGS. Printed as 0.534 (NDS) and 0.427 (mAP).
+  protocol_id: null
+  metric: map
+  value: 42.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SOLOFusion (ResNet101, 512x1408)
+  protocol_stated: Validation set. Camera. ResNet-101 backbone pretrained on ImageNet, 512x1408 images, 16 previous timesteps, no CBGS. Printed as 0.544 (NDS) and 0.472 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 54.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SOLOFusion (ResNet101, 512x1408)
+  protocol_stated: Validation set. Camera. ResNet-101 backbone pretrained on ImageNet, 512x1408 images, 16 previous timesteps, no CBGS. Printed as 0.544 (NDS) and 0.472 (mAP).
+  protocol_id: null
+  metric: map
+  value: 47.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SOLOFusion (ResNet101, 512x1408, CBGS)
+  protocol_stated: Validation set. Camera. ResNet-101 backbone pretrained on ImageNet, 512x1408 images, 16 previous timesteps, CBGS. Printed as 0.582 (NDS) and 0.483 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 58.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SOLOFusion (ResNet101, 512x1408, CBGS)
+  protocol_stated: Validation set. Camera. ResNet-101 backbone pretrained on ImageNet, 512x1408 images, 16 previous timesteps, CBGS. Printed as 0.582 (NDS) and 0.483 (mAP).
+  protocol_id: null
+  metric: map
+  value: 48.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SOLOFusion (ConvNeXt-B, 640x1600)
+  protocol_stated: Test set. Camera. ConvNeXt-B backbone, 640x1600 images, no extra depth data, no test-time augmentation. Printed as 0.619 (NDS) and 0.540 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 61.9
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: SOLOFusion (ConvNeXt-B, 640x1600)
+  protocol_stated: Test set. Camera. ConvNeXt-B backbone, 640x1600 images, no extra depth data, no test-time augmentation. Printed as 0.619 (NDS) and 0.540 (mAP).
+  protocol_id: null
+  metric: map
+  value: 54.0
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the nuScenes error terms and the ablations and analyses (Tables 4 to 8). Section 6.1 gives 750 training scenes. The abstract gives a gain of 3.7 NDS points over the previous best on the validation set, which the rows of Table 2 do not show directly.'

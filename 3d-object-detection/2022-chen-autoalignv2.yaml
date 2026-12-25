@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AutoAlignV2: Deformable Feature Aggregation for Dynamic Multi-Modal 3D Object Detection'
+  authors:
+  - Zehui Chen
+  - Zhenyu Li
+  - Shiquan Zhang
+  - Liangji Fang
+  - Qinhong Jiang
+  - Feng Zhao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.10316'
+method: AutoAlignV2
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/zehuichen123/AutoAlignV2
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. CenterPoint base detector, voxel size (0.075m, 0.075m, 0.2m). CSPNet image backbone pretrained on nuImages.
+  protocol_id: null
+  metric: nds
+  value: 72.4
+  source: Table 2
+  checked: false
+  method: AutoAlignV2 (CenterPoint, voxel 0.075)
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. CenterPoint base detector, voxel size (0.075m, 0.075m, 0.2m). CSPNet image backbone pretrained on nuImages.
+  protocol_id: null
+  metric: map
+  value: 68.4
+  source: Table 2
+  checked: false
+  method: AutoAlignV2 (CenterPoint, voxel 0.075)
+- dataset: nuScenes
+  method: AutoAlignV2 (CenterPoint)
+  protocol_stated: Validation set. Lidar and camera. CSPNet image backbone pretrained on nuImages. The split is printed as `nuScenes validation subset`.
+  protocol_id: null
+  metric: nds
+  value: 71.23
+  source: Table 1
+  checked: false
+  notes: The paper calls the split a validation subset.
+- dataset: nuScenes
+  method: AutoAlignV2 (CenterPoint)
+  protocol_stated: Validation set. Lidar and camera. CSPNet image backbone pretrained on nuImages. The split is printed as `nuScenes validation subset`.
+  protocol_id: null
+  metric: map
+  value: 67.05
+  source: Table 1
+  checked: false
+  notes: The paper calls the split a validation subset.
+- dataset: nuScenes
+  method: AutoAlignV2 (Object DGCNN)
+  protocol_stated: Validation set. Lidar and camera. CSPNet image backbone pretrained on nuImages. The split is printed as `nuScenes validation subset`.
+  protocol_id: null
+  metric: nds
+  value: 69.52
+  source: Table 1
+  checked: false
+  notes: The paper calls the split a validation subset.
+- dataset: nuScenes
+  method: AutoAlignV2 (Object DGCNN)
+  protocol_stated: Validation set. Lidar and camera. CSPNet image backbone pretrained on nuImages. The split is printed as `nuScenes validation subset`.
+  protocol_id: null
+  metric: map
+  value: 64.42
+  source: Table 1
+  checked: false
+  notes: The paper calls the split a validation subset.
+notes: Read arXiv v1. Table 1 calls its split the nuScenes validation subset; no smaller subset is defined, and the ablation section speaks of the validation set. The ablations (Tables 3 to 8), which the paper says use 1/8 of the training set, and the per-class AP of Table 2 are not recorded. The paper says the code will be available at the printed link.

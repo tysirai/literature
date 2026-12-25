@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RobuRCDet: Enhancing Robustness of Radar-Camera Fusion in Bird''s Eye View for 3D Object Detection'
+  authors:
+  - Jingtong Yue
+  - Zhiwei Lin
+  - Xin Lin
+  - Xiaoyu Zhou
+  - Xiangtai Li
+  - Lu Qi
+  - Yongtao Wang
+  - Ming-Hsuan Yang
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2502.13071'
+method: RobuRCDet
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/Jingtong0527/RobuRCDet
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: RobuRCDet (R18)
+  protocol_stated: Validation set. Camera and radar. ResNet-18 image backbone, 256x704 images, eight previous radar sweeps.
+  protocol_id: null
+  metric: nds
+  value: 55.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RobuRCDet (R18)
+  protocol_stated: Validation set. Camera and radar. ResNet-18 image backbone, 256x704 images, eight previous radar sweeps.
+  protocol_id: null
+  metric: map
+  value: 45.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RobuRCDet (R50)
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images, eight previous radar sweeps.
+  protocol_id: null
+  metric: nds
+  value: 56.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RobuRCDet (R50)
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images, eight previous radar sweeps.
+  protocol_id: null
+  metric: map
+  value: 51.2
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The first page states publication at ICLR 2025. Values on corrupted data (Tables 2 and 6, Figure 7), on night and rainy subsets (Table 5) and ablations (Tables 3 and 4) are not recorded. Table 6 states that the ResNet-18 model trained on noisy data reaches the same 54.4 NDS and 44.9 mAP on clean data as the model trained on clean data, while Table 1 prints 55.0 and 45.5 for the ResNet-18 model. Table 4 prints 54.8 NDS and 45.5 mAP for the clean setting with the proposed expansion module. The paper says that the code will be released at the recorded link.

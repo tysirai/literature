@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spherical Transformer for LiDAR-Based 3D Recognition
+  authors:
+  - Xin Lai
+  - Yukang Chen
+  - Fanbin Lu
+  - Jianhui Liu
+  - Jiaya Jia
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.01683
+  arxiv: '2303.12766'
+  coverage: partial
+method: SphereFormer
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/dvlab-research/SphereFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: SphereFormer
+  protocol_stated: Test set. Lidar. CenterPoint detector with the SphereFormer module.
+  protocol_id: null
+  metric: nds
+  value: 70.7
+  source: Table 8
+  checked: false
+- dataset: nuScenes
+  method: SphereFormer
+  protocol_stated: Test set. Lidar. CenterPoint detector with the SphereFormer module.
+  protocol_id: null
+  metric: map
+  value: 65.5
+  source: Table 8
+  checked: false
+- dataset: nuScenes
+  method: SphereFormer (test-time augmentation)
+  protocol_stated: Test set. Lidar. CenterPoint detector with the SphereFormer module. Flipping and rotation test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 72.8
+  source: Table 8
+  checked: false
+- dataset: nuScenes
+  method: SphereFormer (test-time augmentation)
+  protocol_stated: Test set. Lidar. CenterPoint detector with the SphereFormer module. Flipping and rotation test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 68.5
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v1. Object detection is evaluated on nuScenes only, and the paper also reports semantic segmentation on nuScenes, SemanticKITTI and Waymo, which is not recorded. Also not recorded: per-class AP.'

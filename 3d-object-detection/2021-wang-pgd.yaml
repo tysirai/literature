@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Probabilistic and Geometric Depth: Detecting Objects in Perspective'
+  authors:
+  - Tai Wang
+  - Xinge Zhu
+  - Jiangmiao Pang
+  - Dahua Lin
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2107.14160'
+method: PGD
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/open-mmlab/mmdetection3d
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. Recall positions not stated. ResNet101 backbone with FPN. Split of 3712 and 3769 samples. Column "AP3D IOU 0.7".
+  protocol_id: null
+  metric: ap@easy
+  value: 24.35
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. Recall positions not stated. ResNet101 backbone with FPN. Split of 3712 and 3769 samples. Column "AP3D IOU 0.7".
+  protocol_id: null
+  metric: ap@medium
+  value: 18.34
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. Recall positions not stated. ResNet101 backbone with FPN. Split of 3712 and 3769 samples. Column "AP3D IOU 0.7".
+  protocol_id: null
+  metric: ap@hard
+  value: 16.9
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. Recall positions not stated. ResNet101 backbone with FPN. Column "AP3D IOU 0.7".
+  protocol_id: null
+  metric: ap@easy
+  value: 19.05
+  source: Table 4
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. Recall positions not stated. ResNet101 backbone with FPN. Column "AP3D IOU 0.7".
+  protocol_id: null
+  metric: ap@medium
+  value: 11.76
+  source: Table 4
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. Recall positions not stated. ResNet101 backbone with FPN. Column "AP3D IOU 0.7".
+  protocol_id: null
+  metric: ap@hard
+  value: 9.39
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. ResNet101 backbone with FPN. Single frame. Printed as 0.386.
+  protocol_id: null
+  metric: map
+  value: 38.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. ResNet101 backbone with FPN. Single frame. Printed as 0.448.
+  protocol_id: null
+  metric: nds
+  value: 44.8
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet101 backbone with FPN. Single frame. Printed as 0.369.
+  protocol_id: null
+  metric: map
+  value: 36.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet101 backbone with FPN. Single frame. Printed as 0.428.
+  protocol_id: null
+  metric: nds
+  value: 42.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The code link is the one where the paper says code and models will be released. Not recorded: bird''s-eye-view AP, AP at IoU 0.5, nuScenes error terms and per-class AP, ablations. Section 5.3 gives 37.0% mAP and 43.2% NDS on the nuScenes test set, while Table 2 gives 0.386 and 0.448. The ablation in Table 3 gives 21.36, 16.60 and 15.60 (3D AP at IoU 0.7) for the model with all components on KITTI, which differ from the validation values of Table 1.'

@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MSMDFusion: Fusing LiDAR and Camera at Multiple Scales with Multi-Depth Seeds for 3D Object Detection'
+  authors:
+  - Yang Jiao
+  - Zequn Jie
+  - Shaoxiang Chen
+  - Jingjing Chen
+  - Lin Ma
+  - Yu-Gang Jiang
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.02073
+  arxiv: '2209.03102'
+  coverage: partial
+method: MSMDFusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/SxJyJay/MSMDFusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. ResNet-50 image backbone with FPN, VoxelNet lidar backbone, image size 448x800, virtual points, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 71.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. ResNet-50 image backbone with FPN, VoxelNet lidar backbone, image size 448x800, virtual points, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 74.0
+  source: Table 1
+  checked: false
+notes: Read arXiv v3. The paper also reports the AP per class, nuScenes tracking (Table 2, not recorded), and ablation studies on the nuScenes validation set (Tables 4 to 6, not recorded).

@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: Bridging the View Disparity Between Radar and Camera Features for Multi-Modal Fusion 3D Object Detection
+  authors:
+  - Taohua Zhou
+  - Junjie Chen
+  - Yining Shi
+  - Kun Jiang
+  - Mengmeng Yang
+  - Diange Yang
+  year: 2023
+  venue: IEEE Transactions on Intelligent Vehicles
+  doi: 10.1109/TIV.2023.3240287
+  arxiv: '2208.12079'
+method: RCBEV
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: RCBEV
+  protocol_stated: Validation set. Camera and radar. Swin-T image backbone with FPN, image size 704x256, ten radar sweeps, single image frame. printed as 0.377.
+  protocol_id: null
+  metric: map
+  value: 37.7
+  source: Table III
+  checked: false
+- dataset: nuScenes
+  method: RCBEV
+  protocol_stated: Validation set. Camera and radar. Swin-T image backbone with FPN, image size 704x256, ten radar sweeps, single image frame. printed as 0.482.
+  protocol_id: null
+  metric: nds
+  value: 48.2
+  source: Table III
+  checked: false
+- dataset: nuScenes
+  method: RCBEV4d
+  protocol_stated: Validation set. Camera and radar. Swin-T image backbone with FPN, image size 704x256, ten radar sweeps, temporal image frames. printed as 0.381.
+  protocol_id: null
+  metric: map
+  value: 38.1
+  source: Table III
+  checked: false
+- dataset: nuScenes
+  method: RCBEV4d
+  protocol_stated: Validation set. Camera and radar. Swin-T image backbone with FPN, image size 704x256, ten radar sweeps, temporal image frames. printed as 0.497.
+  protocol_id: null
+  metric: nds
+  value: 49.7
+  source: Table III
+  checked: false
+- dataset: nuScenes
+  method: RCBEV
+  protocol_stated: Test set. Camera and radar. Image size 704x256, ten radar sweeps, official evaluation server. printed as 0.406.
+  protocol_id: null
+  metric: map
+  value: 40.6
+  source: Table III
+  checked: false
+- dataset: nuScenes
+  method: RCBEV
+  protocol_stated: Test set. Camera and radar. Image size 704x256, ten radar sweeps, official evaluation server. printed as 0.486.
+  protocol_id: null
+  metric: nds
+  value: 48.6
+  source: Table III
+  checked: false
+notes: Read arXiv v2. The paper also reports the error terms, the AP per class, results by weather and lighting (Table V) and ablation studies on the validation set (Tables VI to X), among them image size 1056x384 (Table VII); none of these are recorded. The paper does not name the image backbone of the test submission.

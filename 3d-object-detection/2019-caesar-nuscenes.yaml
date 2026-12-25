@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'nuScenes: A multimodal dataset for autonomous driving'
+  authors:
+  - Holger Caesar
+  - Varun Bankiti
+  - Alex H. Lang
+  - Sourabh Vora
+  - Venice Erin Liong
+  - Qiang Xu
+  - Anush Krishnan
+  - Yu Pan
+  - Giancarlo Baldan
+  - Oscar Beijbom
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1903.11027'
+  coverage: partial
+method: null
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/nutonomy/nuscenes-devkit
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: PointPillars
+  protocol_stated: Test set. Lidar. Accumulated lidar sweeps; baseline of the dataset paper.
+  protocol_id: null
+  metric: nds
+  value: 45.3
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: PointPillars
+  protocol_stated: Test set. Lidar. Accumulated lidar sweeps; baseline of the dataset paper.
+  protocol_id: null
+  metric: map
+  value: 30.5
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: OFT
+  protocol_stated: Test set. Camera. Single image per camera, the six cameras combined by non-maximum suppression; baseline of the dataset paper. OFT with an SSD detection head.
+  protocol_id: null
+  metric: nds
+  value: 21.2
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: OFT
+  protocol_stated: Test set. Camera. Single image per camera, the six cameras combined by non-maximum suppression; baseline of the dataset paper. OFT with an SSD detection head.
+  protocol_id: null
+  metric: map
+  value: 12.6
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: SSD+3D
+  protocol_stated: Test set. Camera. Single-stage image baseline of the dataset paper.
+  protocol_id: null
+  metric: nds
+  value: 26.8
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: SSD+3D
+  protocol_stated: Test set. Camera. Single-stage image baseline of the dataset paper.
+  protocol_id: null
+  metric: map
+  value: 16.4
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v5. Recorded: the three baselines that the paper ran (PointPillars, OFT, SSD+3D) on the test set. Not recorded: the challenge submissions of others in Table 4 (MonoDIS, Megvii), the PointPillars study of lidar sweeps and pretraining on the validation set (Table 3), the error terms, AP per class (Table 7), performance on subsets and with less training data, and tracking. The code link is the nuScenes devkit.'

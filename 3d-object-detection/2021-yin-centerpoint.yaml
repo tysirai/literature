@@ -1,0 +1,133 @@
+schema: literature/1
+paper:
+  type: method
+  title: Center-based 3D Object Detection and Tracking
+  authors:
+  - Tianwei Yin
+  - Xingyi Zhou
+  - Philipp Krahenbuhl
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR46437.2021.01161
+  arxiv: '2006.11275'
+  coverage: partial
+method: CenterPoint
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/tianweiy/CenterPoint
+weights: https://github.com/tianweiy/CenterPoint
+tysirai_model: null
+results:
+- dataset: Waymo-Open
+  method: CenterPoint-Voxel
+  protocol_stated: Test set. Vehicle. Level 1. Lidar. CenterPoint-Voxel, single model.
+  protocol_id: null
+  metric: ap
+  value: 80.2
+  source: Table 1
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Voxel
+  protocol_stated: Test set. Vehicle. Level 1. Lidar. CenterPoint-Voxel, single model.
+  protocol_id: null
+  metric: aph
+  value: 79.7
+  source: Table 1
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Voxel
+  protocol_stated: Test set. Vehicle. Level 2. Lidar. CenterPoint-Voxel, single model.
+  protocol_id: null
+  metric: ap
+  value: 72.2
+  source: Table 1
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Voxel
+  protocol_stated: Test set. Vehicle. Level 2. Lidar. CenterPoint-Voxel, single model.
+  protocol_id: null
+  metric: aph
+  value: 71.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CenterPoint-Voxel
+  protocol_stated: Test set. Lidar. CenterPoint-Voxel, single model, 0.075 m grid, two deformable convolution layers in the detection head.
+  protocol_id: null
+  metric: nds
+  value: 65.5
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CenterPoint-Voxel
+  protocol_stated: Test set. Lidar. CenterPoint-Voxel, single model, 0.075 m grid, two deformable convolution layers in the detection head.
+  protocol_id: null
+  metric: map
+  value: 58.0
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Voxel
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. CenterPoint-Voxel, VoxelNet encoder.
+  protocol_id: null
+  metric: ap
+  value: 76.7
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Voxel
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. CenterPoint-Voxel, VoxelNet encoder.
+  protocol_id: null
+  metric: aph
+  value: 76.2
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Voxel
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. CenterPoint-Voxel, VoxelNet encoder.
+  protocol_id: null
+  metric: ap
+  value: 68.8
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Voxel
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. CenterPoint-Voxel, VoxelNet encoder.
+  protocol_id: null
+  metric: aph
+  value: 68.3
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Pillar
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. CenterPoint-Pillar, PointPillars encoder.
+  protocol_id: null
+  metric: ap
+  value: 76.1
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Pillar
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. CenterPoint-Pillar, PointPillars encoder.
+  protocol_id: null
+  metric: aph
+  value: 75.5
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Pillar
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. CenterPoint-Pillar, PointPillars encoder.
+  protocol_id: null
+  metric: ap
+  value: 68.0
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: CenterPoint-Pillar
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. CenterPoint-Pillar, PointPillars encoder.
+  protocol_id: null
+  metric: aph
+  value: 67.5
+  source: Table 11
+  checked: false
+notes: 'Read arXiv v2. The tracking part (Waymo and nuScenes) is not recorded. nuScenes validation values appear only in ablations and the appendix text and are not recorded: Table 6 (64.8 NDS, 56.4 mAP for the VoxelNet encoder), the appendix (64.8 to 65.4 NDS with the test-submission changes) and the challenge submission with PointPainting, test-time augmentation and a five-model ensemble (Table 14, 71.7 NDS, 68.2 mAP). Waymo validation ablations (Tables 5 and 9) give other mAPH values than Table 11. Also reported and not recorded: Pedestrian, PKL, AP per class.'

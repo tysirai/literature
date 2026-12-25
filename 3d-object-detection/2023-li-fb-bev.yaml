@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FB-BEV: BEV Representation from Forward-Backward View Transformations'
+  authors:
+  - Zhiqi Li
+  - Zhiding Yu
+  - Wenhai Wang
+  - Anima Anandkumar
+  - Tong Lu
+  - Jose M. Alvarez
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00637
+  arxiv: '2308.02236'
+method: FB-BEV
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/NVlabs/FB-BEV
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. V2-99 backbone with extra data for depth training, image size 640x1600, 9 previous keyframes, no test-time augmentation, trained 30 epochs without CBGS. printed as 0.537.
+  protocol_id: null
+  metric: map
+  value: 53.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. V2-99 backbone with extra data for depth training, image size 640x1600, 9 previous keyframes, no test-time augmentation, trained 30 epochs without CBGS. printed as 0.624.
+  protocol_id: null
+  metric: nds
+  value: 62.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet-50 backbone, image size 256x704, no temporal information, no depth supervision. printed as 0.312.
+  protocol_id: null
+  metric: map
+  value: 31.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet-50 backbone, image size 256x704, no temporal information, no depth supervision. printed as 0.406.
+  protocol_id: null
+  metric: nds
+  value: 40.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet-50 backbone, image size 256x704, temporal information (two adjacent keyframes), no depth supervision. printed as 0.350.
+  protocol_id: null
+  metric: map
+  value: 35.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet-50 backbone, image size 256x704, temporal information (two adjacent keyframes), no depth supervision. printed as 0.479.
+  protocol_id: null
+  metric: nds
+  value: 47.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet-50 backbone, image size 256x704, temporal information (two adjacent keyframes), lidar depth supervision in training. printed as 0.378.
+  protocol_id: null
+  metric: map
+  value: 37.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet-50 backbone, image size 256x704, temporal information (two adjacent keyframes), lidar depth supervision in training. printed as 0.498.
+  protocol_id: null
+  metric: nds
+  value: 49.8
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. The nuScenes error terms (mATE, mASE, mAOE, mAVE, mAAE) are also reported and not recorded. The three validation rows of FB-BEV differ in the use of temporal information and depth supervision.

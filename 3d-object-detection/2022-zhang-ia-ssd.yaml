@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Not All Points Are Equal: Learning Highly Efficient Point-based Detectors for 3D LiDAR Point Clouds'
+  authors:
+  - Yifan Zhang
+  - Qingyong Hu
+  - Guoquan Xu
+  - Yanxin Ma
+  - Jianwei Wan
+  - Yulan Guo
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.01838
+  arxiv: '2203.11139'
+method: IA-SSD
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/yifanzhang713/IA-SSD
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  method: IA-SSD (single-class)
+  protocol_stated: Test set. Car. Lidar. R40. Single-class model. Official KITTI evaluation server.
+  protocol_id: null
+  metric: ap@easy
+  value: 88.87
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: IA-SSD (single-class)
+  protocol_stated: Test set. Car. Lidar. R40. Single-class model. Official KITTI evaluation server.
+  protocol_id: null
+  metric: ap@medium
+  value: 80.32
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: IA-SSD (single-class)
+  protocol_stated: Test set. Car. Lidar. R40. Single-class model. Official KITTI evaluation server.
+  protocol_id: null
+  metric: ap@hard
+  value: 75.1
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: IA-SSD (multi-class)
+  protocol_stated: Test set. Car. Lidar. R40. Multi-class model (one model for car, pedestrian and cyclist). Official KITTI evaluation server.
+  protocol_id: null
+  metric: ap@easy
+  value: 88.34
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: IA-SSD (multi-class)
+  protocol_stated: Test set. Car. Lidar. R40. Multi-class model (one model for car, pedestrian and cyclist). Official KITTI evaluation server.
+  protocol_id: null
+  metric: ap@medium
+  value: 80.13
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: IA-SSD (multi-class)
+  protocol_stated: Test set. Car. Lidar. R40. Multi-class model (one model for car, pedestrian and cyclist). Official KITTI evaluation server.
+  protocol_id: null
+  metric: ap@hard
+  value: 75.04
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  method: IA-SSD
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar.
+  protocol_id: null
+  metric: ap
+  value: 70.53
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: IA-SSD
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar.
+  protocol_id: null
+  metric: aph
+  value: 69.67
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: IA-SSD
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar.
+  protocol_id: null
+  metric: ap
+  value: 61.55
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: IA-SSD
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar.
+  protocol_id: null
+  metric: aph
+  value: 60.8
+  source: Table 4
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Table 3 gives only the moderate level of Car; its header does not say 3D, and Table 7 gives the same value (79.57) for the multi-class model as 3D AP with 11 recall positions. Table 11 repeats this value. Not recorded: Pedestrian and Cyclist on KITTI and Waymo, the ONCE validation results, efficiency and ablations. Table 4 prints mAP and mAPH for Vehicle without the words 3D or IoU threshold. Table 3 (validation, moderate) does not say that its value is 3D AP, so it is not recorded.'

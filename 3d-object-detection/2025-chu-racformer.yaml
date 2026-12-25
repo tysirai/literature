@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RaCFormer: Towards High-Quality 3D Object Detection via Query-based Radar-Camera Fusion'
+  authors:
+  - Xiaomeng Chu
+  - Jiajun Deng
+  - Guoliang You
+  - Yifan Duan
+  - Houqiang Li
+  - Yanyong Zhang
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52734.2025.01592
+  arxiv: '2412.12725'
+method: RaCFormer
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/cxmomo/RaCFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: RaCFormer (ResNet50)
+  protocol_stated: Validation set. Camera and radar. ResNet50 backbone, images 256x704, 8 frames, nuImages pretraining.
+  protocol_id: null
+  metric: nds
+  value: 61.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RaCFormer (ResNet50)
+  protocol_stated: Validation set. Camera and radar. ResNet50 backbone, images 256x704, 8 frames, nuImages pretraining.
+  protocol_id: null
+  metric: map
+  value: 54.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RaCFormer (ResNet101)
+  protocol_stated: Validation set. Camera and radar. ResNet101 backbone, images 512x1408, 8 frames, nuImages pretraining.
+  protocol_id: null
+  metric: nds
+  value: 63.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RaCFormer (ResNet101)
+  protocol_stated: Validation set. Camera and radar. ResNet101 backbone, images 512x1408, 8 frames, nuImages pretraining.
+  protocol_id: null
+  metric: map
+  value: 57.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RaCFormer (V2-99)
+  protocol_stated: Test set. Camera and radar. V2-99 backbone pretrained on DD3D with extra data, images 640x1600, 7 historical frames.
+  protocol_id: null
+  metric: nds
+  value: 65.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: RaCFormer (V2-99)
+  protocol_stated: Test set. Camera and radar. V2-99 backbone pretrained on DD3D with extra data, images 640x1600, 7 historical frames.
+  protocol_id: null
+  metric: map
+  value: 59.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: RaCFormer (+6)
+  protocol_stated: Test set. Camera and radar. V2-99 backbone pretrained on DD3D with extra data, images 640x1600, 6 past and 6 future frames.
+  protocol_id: null
+  metric: nds
+  value: 70.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: RaCFormer (+6)
+  protocol_stated: Test set. Camera and radar. V2-99 backbone pretrained on DD3D with extra data, images 640x1600, 6 past and 6 future frames.
+  protocol_id: null
+  metric: map
+  value: 64.9
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Also reports the View-of-Delft dataset, and on nuScenes validation mAP per weather and lighting and Car AP with missing sensors. A lightweight model with 4 historical frames is given in the text only (mAP 51.0, NDS 58.8), not recorded.

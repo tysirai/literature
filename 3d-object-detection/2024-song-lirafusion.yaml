@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LiRaFusion: Deep Adaptive LiDAR-Radar Fusion for 3D Object Detection'
+  authors:
+  - Jingyu Song
+  - Lingjun Zhao
+  - Katherine A. Skinner
+  year: 2024
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA57147.2024.10611436
+  arxiv: '2402.11735'
+method: LiRaFusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/Song-Jingyu/LiRaFusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: LiRaFusion
+  protocol_stated: Validation set. Lidar and radar. VoxelNet and PointPillars backbones, TransHead detector head, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 66.69
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: LiRaFusion
+  protocol_stated: Validation set. Lidar and radar. VoxelNet and PointPillars backbones, TransHead detector head, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 60.11
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: LiRaFusion
+  protocol_stated: Test set. Lidar and radar. VoxelNet and PointPillars backbones, TransHead detector head, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 66.2
+  source: Table III
+  checked: false
+- dataset: nuScenes
+  method: LiRaFusion
+  protocol_stated: Test set. Lidar and radar. VoxelNet and PointPillars backbones, TransHead detector head, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 59.5
+  source: Table III
+  checked: false
+notes: Read arXiv v1. Table III prints the validation values of Table I rounded to one decimal (NDS 66.7, mAP 60.1). Table II reports models trained on the 7 moving classes only, with test-time augmentation (NDS 72.16, mAP 65.18), not recorded. The paper says that code will be made available at the printed link. Table IX (lidar, camera and radar) does not name its split, so its values are not recorded.

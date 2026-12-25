@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Height-Fidelity Dense Global Fusion for Multi-Modal 3D Object Detection
+  authors:
+  - Hanshi Wang
+  - Jin Gao
+  - Weiming Hu
+  - Zhipeng Zhang
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51701.2025.02475
+  arxiv: '2507.04369'
+method: MambaFusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/AutoLab-SAI-SJTU/MambaFusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: MambaFusion-Lite
+  protocol_stated: Validation set. Lidar and camera. 704x256 images, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 74.0
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: MambaFusion-Lite
+  protocol_stated: Validation set. Lidar and camera. 704x256 images, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 71.6
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: MambaFusion-Lite
+  protocol_stated: Test set. Lidar and camera. 704x256 images, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 75.0
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: MambaFusion-Lite
+  protocol_stated: Test set. Lidar and camera. 704x256 images, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 72.0
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: MambaFusion-Base
+  protocol_stated: Validation set. Lidar and camera. 704x256 images, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 75.0
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: MambaFusion-Base
+  protocol_stated: Validation set. Lidar and camera. 704x256 images, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 72.7
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: MambaFusion-Base
+  protocol_stated: Test set. Lidar and camera. 704x256 images, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 75.9
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: MambaFusion-Base
+  protocol_stated: Test set. Lidar and camera. 704x256 images, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 73.2
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Ablations on half of the dataset (Tables 4 to 7), sensor degradation (Table 8) and end-to-end planning (Table 9) are not recorded. Table 8 prints 72.7 mAP and 75.0 NDS for the clean setting, equal to MambaFusion-Base on validation. The paper mentions Waymo and map segmentation results in supplementary material that is not part of the version read.

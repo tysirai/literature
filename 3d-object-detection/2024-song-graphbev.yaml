@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GraphBEV: Towards Robust BEV Feature Alignment for Multi-Modal 3D Object Detection'
+  authors:
+  - Ziying Song
+  - Lei Yang
+  - Shaoqing Xu
+  - Lin Liu
+  - Dongyang Xu
+  - Caiyan Jia
+  - Feiyang Jia
+  - Li Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.11848'
+  coverage: partial
+method: GraphBEV
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/adept-thu/GraphBEV
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar and camera. Swin Transformer camera backbone, SECOND lidar backbone, image size 256 x 704, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 72.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar and camera. Swin Transformer camera backbone, SECOND lidar backbone, image size 256 x 704, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 70.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. Swin Transformer camera backbone, SECOND lidar backbone, image size 256 x 704, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 73.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. Swin Transformer camera backbone, SECOND lidar backbone, image size 256 x 704, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 71.7
+  source: Table 1
+  checked: false
+notes: Read arXiv v4. Also reports BEV map segmentation on nuScenes, AP per class, results on the validation set with simulated lidar and camera misalignment noise, and breakdowns by weather, ego distance and object size.

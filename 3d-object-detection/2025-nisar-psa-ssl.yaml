@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PSA-SSL: Pose and Size-aware Self-Supervised Learning on LiDAR Point Clouds'
+  authors:
+  - Barza Nisar
+  - Steven L. Waslander
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52734.2025.00625
+  arxiv: '2503.13914'
+  coverage: partial
+method: PSA-SSL
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/TRAILab/PSA-SSL
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar. R40. PSA-SC (SegContrast with PSA) self-supervised pretraining on SemanticKITTI, fine-tuned on the full KITTI train set; MinkUNet backbone; column AP50 at R40.
+  protocol_id: null
+  metric: ap@easy
+  value: 91.99
+  source: Table 6
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar. R40. PSA-SC (SegContrast with PSA) self-supervised pretraining on SemanticKITTI, fine-tuned on the full KITTI train set; MinkUNet backbone; column AP50 at R40.
+  protocol_id: null
+  metric: ap@medium
+  value: 82.23
+  source: Table 6
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar. R40. PSA-SC (SegContrast with PSA) self-supervised pretraining on SemanticKITTI, fine-tuned on the full KITTI train set; MinkUNet backbone; column AP50 at R40.
+  protocol_id: null
+  metric: ap@hard
+  value: 80.23
+  source: Table 6
+  checked: false
+notes: Read arXiv v1. Table 6 is labelled AP50; Section 4 defines the reported setting as 3D AP with 40 recall positions and IoU 0.7 for Car. Table 5 (pretraining on Waymo, fine-tuning on 1% Waymo, 5% KITTI and 5% nuScenes) uses a part of the labels and is not recorded. Table 6 also reports mAP, Pedestrian and Cyclist. The paper also covers 3D semantic segmentation on Waymo, nuScenes and SemanticKITTI. The code link is given as to be released.

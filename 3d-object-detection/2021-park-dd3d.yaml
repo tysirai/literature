@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Is Pseudo-Lidar needed for Monocular 3D Object detection?
+  authors:
+  - Dennis Park
+  - Rares Ambrus
+  - Vitor Guizilini
+  - Jie Li
+  - Adrien Gaidon
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV48922.2021.00313
+  arxiv: '2108.06417'
+method: DD3D
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/TRI-ML/dd3d
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. V2-99 FPN backbone; COCO 2D detection pretraining and dense depth pretraining on the in-house DDAD15M dataset; test-time augmentation by resizing and flipping. Column "3D AP".
+  protocol_id: null
+  metric: ap@easy
+  value: 23.22
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. V2-99 FPN backbone; COCO 2D detection pretraining and dense depth pretraining on the in-house DDAD15M dataset; test-time augmentation by resizing and flipping. Column "3D AP".
+  protocol_id: null
+  metric: ap@medium
+  value: 16.34
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. V2-99 FPN backbone; COCO 2D detection pretraining and dense depth pretraining on the in-house DDAD15M dataset; test-time augmentation by resizing and flipping. Column "3D AP".
+  protocol_id: null
+  metric: ap@hard
+  value: 14.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. V2-99 FPN backbone; COCO 2D detection pretraining and dense depth pretraining on the in-house DDAD15M dataset. Column "AP[%]".
+  protocol_id: null
+  metric: map
+  value: 41.8
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. V2-99 FPN backbone; COCO 2D detection pretraining and dense depth pretraining on the in-house DDAD15M dataset. Printed as 0.48.
+  protocol_id: null
+  metric: nds
+  value: 48.0
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Not recorded: KITTI bird''s-eye-view AP, Pedestrian and Cyclist, validation-split bird''s-eye-view AP and pretraining ablations, the pseudo-lidar reference method (PL) built by the authors, nuScenes error terms and per-class AP. The abstract gives 41.5% mAP on nuScenes, while Table 2 and Section 6.1 give 41.8%.'

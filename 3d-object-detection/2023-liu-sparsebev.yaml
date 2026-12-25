@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SparseBEV: High-Performance Sparse 3D Object Detection from Multi-Camera Videos'
+  authors:
+  - Haisong Liu
+  - Yao Teng
+  - Tao Lu
+  - Haiguang Wang
+  - Limin Wang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.01703
+  arxiv: '2308.09244'
+method: SparseBEV
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/MCG-NJU/SparseBEV
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: SparseBEV (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone pretrained on ImageNet-1k, input size 704 x 256, 8 frames, 36 epochs.
+  protocol_id: null
+  metric: nds
+  value: 54.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone pretrained on ImageNet-1k, input size 704 x 256, 8 frames, 36 epochs.
+  protocol_id: null
+  metric: map
+  value: 43.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (ResNet50, perspective pretraining)
+  protocol_stated: Validation set. Camera. ResNet50 backbone with nuImages pretraining, input size 704 x 256, 8 frames, 36 epochs, 400 queries.
+  protocol_id: null
+  metric: nds
+  value: 55.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (ResNet50, perspective pretraining)
+  protocol_stated: Validation set. Camera. ResNet50 backbone with nuImages pretraining, input size 704 x 256, 8 frames, 36 epochs, 400 queries.
+  protocol_id: null
+  metric: map
+  value: 44.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (ResNet101, perspective pretraining)
+  protocol_stated: Validation set. Camera. ResNet101 backbone with perspective pretraining, input size 1408 x 512, 8 frames, 24 epochs.
+  protocol_id: null
+  metric: nds
+  value: 59.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (ResNet101, perspective pretraining)
+  protocol_stated: Validation set. Camera. ResNet101 backbone with perspective pretraining, input size 1408 x 512, 8 frames, 24 epochs.
+  protocol_id: null
+  metric: map
+  value: 50.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained by DD3D, no future frames, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 62.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained by DD3D, no future frames, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 54.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (V2-99, dual-branch)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained by DD3D, dual-branch design, no future frames, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 63.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (V2-99, dual-branch)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained by DD3D, dual-branch design, no future frames, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 55.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (V2-99, future frames)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained by DD3D, uses future frames (offline setting).
+  protocol_id: null
+  metric: nds
+  value: 67.5
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV (V2-99, future frames)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained by DD3D, uses future frames (offline setting).
+  protocol_id: null
+  metric: map
+  value: 60.3
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: the nuScenes error terms and the ablations.'

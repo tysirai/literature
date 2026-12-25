@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVNeXt: Reviving Dense BEV Frameworks for 3D Object Detection'
+  authors:
+  - Zhenxin Li
+  - Shiyi Lan
+  - Jose M. Alvarez
+  - Zuxuan Wu
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01901
+  arxiv: '2312.01696'
+  coverage: partial
+method: BEVNeXt
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/woxihuanjiangguo/BEVNeXt
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVNeXt (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, 256x704 image. Past 8 frames and the current frame, no future frames. Printed as 0.548.
+  protocol_id: null
+  metric: nds
+  value: 54.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVNeXt (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, 256x704 image. Past 8 frames and the current frame, no future frames. Printed as 0.437.
+  protocol_id: null
+  metric: map
+  value: 43.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVNeXt* (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone with perspective pretraining, 256x704 image. Past 8 frames and the current frame, no future frames. Printed as 0.560.
+  protocol_id: null
+  metric: nds
+  value: 56.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVNeXt* (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone with perspective pretraining, 256x704 image. Past 8 frames and the current frame, no future frames. Printed as 0.456.
+  protocol_id: null
+  metric: map
+  value: 45.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVNeXt* (ResNet101)
+  protocol_stated: Validation set. Camera. ResNet101 backbone with perspective pretraining, 512x1408 image. Past 8 frames and the current frame, no future frames. Printed as 0.597.
+  protocol_id: null
+  metric: nds
+  value: 59.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVNeXt* (ResNet101)
+  protocol_stated: Validation set. Camera. ResNet101 backbone with perspective pretraining, 512x1408 image. Past 8 frames and the current frame, no future frames. Printed as 0.500.
+  protocol_id: null
+  metric: map
+  value: 50.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVNeXt (ViT-Adapter-L)
+  protocol_stated: Validation set. Camera. ViT-Adapter-L backbone pretrained on DINOv2, 320x800 image. Past 8 frames and the current frame, no future frames. Printed as 0.622.
+  protocol_id: null
+  metric: nds
+  value: 62.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVNeXt (ViT-Adapter-L)
+  protocol_stated: Validation set. Camera. ViT-Adapter-L backbone pretrained on DINOv2, 320x800 image. Past 8 frames and the current frame, no future frames. Printed as 0.535.
+  protocol_id: null
+  metric: map
+  value: 53.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVNeXt (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone initialized from DD3D, 640x1600 image. Past 8 frames and the current frame, no future frames. Printed as 0.642.
+  protocol_id: null
+  metric: nds
+  value: 64.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVNeXt (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone initialized from DD3D, 640x1600 image. Past 8 frames and the current frame, no future frames. Printed as 0.557.
+  protocol_id: null
+  metric: map
+  value: 55.7
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: the nuScenes error terms, 3D multi-object tracking (Table 3), ablations (Tables 4 to 7) and runtime (Table 8).'

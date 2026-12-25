@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AutoAlign: Pixel-Instance Feature Aggregation for Multi-Modal 3D Object Detection'
+  authors:
+  - Zehui Chen
+  - Zhenyu Li
+  - Shiquan Zhang
+  - Liangji Fang
+  - Qinghong Jiang
+  - Feng Zhao
+  - Bolei Zhou
+  - Hang Zhao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.06493'
+method: AutoAlign
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  method: PointPillar + AutoAlign
+  protocol_stated: Validation set. Car. Lidar and camera. R40. PointPillar with AutoAlign, ResNet50 image branch.
+  protocol_id: null
+  metric: ap@easy
+  value: 87.13
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: PointPillar + AutoAlign
+  protocol_stated: Validation set. Car. Lidar and camera. R40. PointPillar with AutoAlign, ResNet50 image branch.
+  protocol_id: null
+  metric: ap@medium
+  value: 75.48
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: PointPillar + AutoAlign
+  protocol_stated: Validation set. Car. Lidar and camera. R40. PointPillar with AutoAlign, ResNet50 image branch.
+  protocol_id: null
+  metric: ap@hard
+  value: 69.87
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: SECOND + AutoAlign
+  protocol_stated: Validation set. Car. Lidar and camera. R40. SECOND with AutoAlign, ResNet50 image branch.
+  protocol_id: null
+  metric: ap@easy
+  value: 88.16
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: SECOND + AutoAlign
+  protocol_stated: Validation set. Car. Lidar and camera. R40. SECOND with AutoAlign, ResNet50 image branch.
+  protocol_id: null
+  metric: ap@medium
+  value: 78.01
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: SECOND + AutoAlign
+  protocol_stated: Validation set. Car. Lidar and camera. R40. SECOND with AutoAlign, ResNet50 image branch.
+  protocol_id: null
+  metric: ap@hard
+  value: 74.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CenterPoint + AutoAlign
+  protocol_stated: Validation set. Lidar and camera. CenterPoint with AutoAlign, ResNet50 image branch, trained on the train subset.
+  protocol_id: null
+  metric: nds
+  value: 71.1
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: CenterPoint + AutoAlign
+  protocol_stated: Validation set. Lidar and camera. CenterPoint with AutoAlign, ResNet50 image branch, trained on the train subset.
+  protocol_id: null
+  metric: map
+  value: 66.6
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Also reports the Pedestrian and Cyclist classes and the mean over classes on KITTI, and BEV AP in an ablation. The text says that per-class and test leaderboard results on nuScenes are in the supplementary material, which is not in the file read. The sample counts of the KITTI split are not stated.

@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UniPAD: A Universal Pre-Training Paradigm for Autonomous Driving'
+  authors:
+  - Honghui Yang
+  - Sha Zhang
+  - Di Huang
+  - Xiaoyang Wu
+  - Haoyi Zhu
+  - Tong He
+  - Shixiang Tang
+  - Hengshuang Zhao
+  - Qibo Qiu
+  - Binbin Lin
+  - Xiaofei He
+  - Wanli Ouyang
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01443
+  arxiv: '2310.08370'
+  coverage: partial
+method: UniPAD
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: UVTR-L+UniPAD
+  protocol_stated: Validation set. Lidar. UniPAD pre-training, VoxelNet point encoder, no test-time augmentation or model ensemble, with CBGS.
+  protocol_id: null
+  metric: nds
+  value: 70.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L+UniPAD
+  protocol_stated: Validation set. Lidar. UniPAD pre-training, VoxelNet point encoder, no test-time augmentation or model ensemble, with CBGS.
+  protocol_id: null
+  metric: map
+  value: 65.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UVTR-C+UniPAD
+  protocol_stated: Validation set. Camera. UniPAD pre-training, ConvNeXt-S image encoder, 1600x900 image, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 47.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UVTR-C+UniPAD
+  protocol_stated: Validation set. Camera. UniPAD pre-training, ConvNeXt-S image encoder, 1600x900 image, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 41.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UVTR-CS+UniPAD
+  protocol_stated: Validation set. Camera. UniPAD pre-training, ConvNeXt-S image encoder, 1600x900 image, multi-frame camera input (camera sweep, CS), no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 50.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UVTR-CS+UniPAD
+  protocol_stated: Validation set. Camera. UniPAD pre-training, ConvNeXt-S image encoder, 1600x900 image, multi-frame camera input (camera sweep, CS), no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 42.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UVTR-M+UniPAD
+  protocol_stated: Validation set. Lidar and camera. UniPAD pre-training, VoxelNet point encoder and ConvNeXt-S image encoder, 1600x900 image, no test-time augmentation or model ensemble, with CBGS.
+  protocol_id: null
+  metric: nds
+  value: 73.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UVTR-M+UniPAD
+  protocol_stated: Validation set. Lidar and camera. UniPAD pre-training, VoxelNet point encoder and ConvNeXt-S image encoder, 1600x900 image, no test-time augmentation or model ensemble, with CBGS.
+  protocol_id: null
+  metric: map
+  value: 69.9
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. UniPAD is a self-supervised pre-training method, and the recorded rows are detectors with this pre-training. Table 1 also has FCOS3D+UniPAD on the validation set (NDS 40.1, mAP 33.2), not recorded because of the limit of four variants. Not recorded: ablation and pre-training comparison tables on partial data (Tables 3 to 14) and 3D semantic segmentation on nuScenes (Table 2).'

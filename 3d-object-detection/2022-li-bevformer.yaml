@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVFormer: Learning Bird''s-Eye-View Representation from Multi-Camera Images via Spatiotemporal Transformers'
+  authors:
+  - Zhiqi Li
+  - Wenhai Wang
+  - Hongyang Li
+  - Enze Xie
+  - Chonghao Sima
+  - Tong Lu
+  - Qiao Yu
+  - Jifeng Dai
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.17270'
+  coverage: partial
+method: BEVFormer
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/zhiqi-li/BEVFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVFormer (R101)
+  protocol_stated: Test set. Camera. ResNet101-DCN backbone initialized from FCOS3D. Temporal history BEV features. Printed as 0.535.
+  protocol_id: null
+  metric: nds
+  value: 53.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer (R101)
+  protocol_stated: Test set. Camera. ResNet101-DCN backbone initialized from FCOS3D. Temporal history BEV features. Printed as 0.445.
+  protocol_id: null
+  metric: map
+  value: 44.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer (V2-99)
+  protocol_stated: Test set. Camera. VoVNet-99 backbone pretrained on depth estimation with extra data. Temporal history BEV features. Printed as 0.569.
+  protocol_id: null
+  metric: nds
+  value: 56.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer (V2-99)
+  protocol_stated: Test set. Camera. VoVNet-99 backbone pretrained on depth estimation with extra data. Temporal history BEV features. Printed as 0.481.
+  protocol_id: null
+  metric: map
+  value: 48.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer (R101)
+  protocol_stated: Validation set. Camera. ResNet101-DCN backbone initialized from FCOS3D. Temporal history BEV features. Printed as 0.517.
+  protocol_id: null
+  metric: nds
+  value: 51.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer (R101)
+  protocol_stated: Validation set. Camera. ResNet101-DCN backbone initialized from FCOS3D. Temporal history BEV features. Printed as 0.416.
+  protocol_id: null
+  metric: map
+  value: 41.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The Waymo values are on labels restricted to boxes visible in the cameras. Also reported and not recorded: the static variant BEVFormer-S, joint detection and segmentation training (Table 4, NDS 0.520 and mAP 0.412 on validation), BEV map segmentation, Waymo at IoU 0.5, nuScenes metrics on Waymo, the front camera variant on Waymo, the nuScenes error terms, ablations. The Waymo values use labels without the boxes that no camera sees and training on every fifth frame, and are not recorded.'

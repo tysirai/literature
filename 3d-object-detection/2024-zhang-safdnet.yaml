@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SAFDNet: A Simple and Effective Network for Fully Sparse 3D Object Detection'
+  authors:
+  - Gang Zhang
+  - Junnan Chen
+  - Guohuan Gao
+  - Jianmin Li
+  - Si Liu
+  - Xiaolin Hu
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01372
+  arxiv: '2403.05817'
+method: SAFDNet
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/zhanggang001/HEDNet
+weights: null
+tysirai_model: null
+results:
+- dataset: Waymo-Open
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. Single frame.
+  protocol_id: null
+  metric: ap
+  value: 80.6
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. Single frame.
+  protocol_id: null
+  metric: aph
+  value: 80.1
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. Single frame.
+  protocol_id: null
+  metric: ap
+  value: 72.7
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. Single frame.
+  protocol_id: null
+  metric: aph
+  value: 72.3
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  protocol_stated: Test set. Vehicle. Level 1. Lidar. Single frame, trained on the training and validation sets.
+  protocol_id: null
+  metric: ap
+  value: 83.9
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  protocol_stated: Test set. Vehicle. Level 1. Lidar. Single frame, trained on the training and validation sets.
+  protocol_id: null
+  metric: aph
+  value: 83.5
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  protocol_stated: Test set. Vehicle. Level 2. Lidar. Single frame, trained on the training and validation sets.
+  protocol_id: null
+  metric: ap
+  value: 76.6
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  protocol_stated: Test set. Vehicle. Level 2. Lidar. Single frame, trained on the training and validation sets.
+  protocol_id: null
+  metric: aph
+  value: 76.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar.
+  protocol_id: null
+  metric: nds
+  value: 71.0
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar.
+  protocol_id: null
+  metric: map
+  value: 66.3
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar. Trained on the training and validation sets, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 72.3
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar. Trained on the training and validation sets, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 68.3
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. The code link is printed as the place where the code will be available. In Tables 2 and 3 the dagger marks a fully sparse detector. Also reports Argoverse 2, Pedestrian, Cyclist and all-class metrics on Waymo, AP per class on nuScenes, runtime and ablations.

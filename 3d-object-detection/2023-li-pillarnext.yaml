@@ -1,0 +1,148 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PillarNeXt: Rethinking Network Designs for 3D Object Detection in LiDAR Point Clouds'
+  authors:
+  - Jinyu Li
+  - Chenxu Luo
+  - Xiaodong Yang
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.01685
+  arxiv: '2305.04925'
+method: PillarNeXt
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/qcraftai/pillarnext
+weights: null
+tysirai_model: null
+results:
+- dataset: Waymo-Open
+  method: PillarNeXt-B (1 frame)
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. 1 frame, single stage.
+  protocol_id: null
+  metric: ap
+  value: 78.4
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (1 frame)
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. 1 frame, single stage.
+  protocol_id: null
+  metric: aph
+  value: 77.9
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (1 frame)
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. 1 frame, single stage.
+  protocol_id: null
+  metric: ap
+  value: 70.27
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (1 frame)
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. 1 frame, single stage.
+  protocol_id: null
+  metric: aph
+  value: 69.81
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (3 frames)
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. 3 frames, single stage.
+  protocol_id: null
+  metric: ap
+  value: 80.58
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (3 frames)
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. 3 frames, single stage.
+  protocol_id: null
+  metric: aph
+  value: 80.08
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (3 frames)
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. 3 frames, single stage.
+  protocol_id: null
+  metric: ap
+  value: 72.89
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (3 frames)
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. 3 frames, single stage.
+  protocol_id: null
+  metric: aph
+  value: 72.42
+  source: Table 4
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (3 frames)
+  protocol_stated: Test set. Vehicle. Level 1. Lidar. 3 frames, single stage, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: ap
+  value: 83.28
+  source: Table 6
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (3 frames)
+  protocol_stated: Test set. Vehicle. Level 1. Lidar. 3 frames, single stage, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: aph
+  value: 82.83
+  source: Table 6
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (3 frames)
+  protocol_stated: Test set. Vehicle. Level 2. Lidar. 3 frames, single stage, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: ap
+  value: 76.18
+  source: Table 6
+  checked: false
+- dataset: Waymo-Open
+  method: PillarNeXt-B (3 frames)
+  protocol_stated: Test set. Vehicle. Level 2. Lidar. 3 frames, single stage, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: aph
+  value: 75.76
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: PillarNeXt-B
+  protocol_stated: Validation set. Lidar. Pillar encoder, grid size 0.075, 10 frames, CBGS, no IoU score branch.
+  protocol_id: null
+  metric: nds
+  value: 68.8
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: PillarNeXt-B
+  protocol_stated: Validation set. Lidar. Pillar encoder, grid size 0.075, 10 frames, CBGS, no IoU score branch.
+  protocol_id: null
+  metric: map
+  value: 62.5
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: Voxel-B
+  protocol_stated: Validation set. Lidar. Voxel encoder, grid size 0.075, 10 frames, CBGS, no IoU score branch.
+  protocol_id: null
+  metric: nds
+  value: 68.2
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: Voxel-B
+  protocol_stated: Validation set. Lidar. Voxel encoder, grid size 0.075, 10 frames, CBGS, no IoU score branch.
+  protocol_id: null
+  metric: map
+  value: 62.4
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v1. Voxel-B is the voxel-based counterpart of the authors, printed as "Our Voxel-B" in Table 7. Not recorded: Waymo Pedestrian, Cyclist and mean over classes, the BEV metrics (Table 5), the per-class AP on nuScenes (Table 8) and the network design studies.'

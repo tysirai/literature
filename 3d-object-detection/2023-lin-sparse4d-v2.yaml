@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sparse4D v2: Recurrent Temporal Fusion with Sparse Model'
+  authors:
+  - Xuewu Lin
+  - Tianwei Lin
+  - Zixiang Pei
+  - Lichao Huang
+  - Zhizhong Su
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.14018'
+method: Sparse4Dv2
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/linxuewu/Sparse4D
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: Sparse4Dv2 ResNet50
+  protocol_stated: Validation set. Camera. ResNet50 backbone, image size 256x704, recurrent temporal fusion, lidar depth supervision in training. printed as 0.439.
+  protocol_id: null
+  metric: map
+  value: 43.9
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: Sparse4Dv2 ResNet50
+  protocol_stated: Validation set. Camera. ResNet50 backbone, image size 256x704, recurrent temporal fusion, lidar depth supervision in training. printed as 0.539.
+  protocol_id: null
+  metric: nds
+  value: 53.9
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: Sparse4Dv2 ResNet101
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512x1408, recurrent temporal fusion, lidar depth supervision in training. printed as 0.485.
+  protocol_id: null
+  metric: map
+  value: 48.5
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: Sparse4Dv2 ResNet101
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512x1408, recurrent temporal fusion, lidar depth supervision in training. printed as 0.580.
+  protocol_id: null
+  metric: nds
+  value: 58.0
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: Sparse4Dv2† ResNet101
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512x1408, recurrent temporal fusion, lidar depth supervision in training, nuImages pretrained weights. printed as 0.505.
+  protocol_id: null
+  metric: map
+  value: 50.5
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: Sparse4Dv2† ResNet101
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512x1408, recurrent temporal fusion, lidar depth supervision in training, nuImages pretrained weights. printed as 0.594.
+  protocol_id: null
+  metric: nds
+  value: 59.4
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: Sparse4Dv2†* ResNet101
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512x1408, recurrent temporal fusion, lidar depth supervision in training, nuImages pretrained weights, uses a future frame. printed as 0.521.
+  protocol_id: null
+  metric: map
+  value: 52.1
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: Sparse4Dv2†* ResNet101
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512x1408, recurrent temporal fusion, lidar depth supervision in training, nuImages pretrained weights, uses a future frame. printed as 0.608.
+  protocol_id: null
+  metric: nds
+  value: 60.8
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: Sparse4Dv2 VoVNet-99
+  protocol_stated: Test set. Camera. VoVNet-99 backbone with DD3D pretrained weights, recurrent temporal fusion, lidar depth supervision in training. printed as 0.557.
+  protocol_id: null
+  metric: map
+  value: 55.7
+  source: Table 5
+  checked: false
+- dataset: nuScenes
+  method: Sparse4Dv2 VoVNet-99
+  protocol_stated: Test set. Camera. VoVNet-99 backbone with DD3D pretrained weights, recurrent temporal fusion, lidar depth supervision in training. printed as 0.638.
+  protocol_id: null
+  metric: nds
+  value: 63.8
+  source: Table 5
+  checked: false
+notes: Read arXiv v2. The paper says that the code will be available at the printed link. It also reports the error terms, inference speed and ablation studies on the validation set (Tables 2 and 3), which are not recorded. The image size and test-time augmentation of the test result are not stated.

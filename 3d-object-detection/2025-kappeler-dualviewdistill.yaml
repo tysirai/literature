@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Bridging Perspectives: Foundation Model Guided BEV Maps for 3D Object Detection and Tracking'
+  authors:
+  - Markus Käppeler
+  - Özgün Çiçek
+  - Daniele Cattaneo
+  - Claudius Gläser
+  - Yakov Miron
+  - Abhinav Valada
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2510.10287'
+  coverage: partial
+method: DualViewDistill
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: DualViewDistill (ResNet-101)
+  protocol_stated: Validation set. Camera. ResNet-101 image backbone, 512x1408 images, temporal query memory, nuImages pretraining. Lidar used in training only. Values printed as fractions.
+  protocol_id: null
+  metric: nds
+  value: 62.5
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: DualViewDistill (ResNet-101)
+  protocol_stated: Validation set. Camera. ResNet-101 image backbone, 512x1408 images, temporal query memory, nuImages pretraining. Lidar used in training only. Values printed as fractions.
+  protocol_id: null
+  metric: map
+  value: 53.2
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: DualViewDistill (ViT-Adapter-B)
+  protocol_stated: Validation set. Camera. ViT-Adapter-B image backbone, 256x704 images, temporal query memory, DINOv2 pretraining. Lidar used in training only. Values printed as fractions.
+  protocol_id: null
+  metric: nds
+  value: 61.9
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: DualViewDistill (ViT-Adapter-B)
+  protocol_stated: Validation set. Camera. ViT-Adapter-B image backbone, 256x704 images, temporal query memory, DINOv2 pretraining. Lidar used in training only. Values printed as fractions.
+  protocol_id: null
+  metric: map
+  value: 52.7
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: DualViewDistill (VoVNet-99)
+  protocol_stated: Validation set. Camera. VoVNet-99 image backbone, 640x1600 images, temporal query memory, DD3D pretraining, marked in the table as using nuImages weights. Lidar used in training only. Values printed as fractions.
+  protocol_id: null
+  metric: nds
+  value: 66.9
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: DualViewDistill (VoVNet-99)
+  protocol_stated: Validation set. Camera. VoVNet-99 image backbone, 640x1600 images, temporal query memory, DD3D pretraining, marked in the table as using nuImages weights. Lidar used in training only. Values printed as fractions.
+  protocol_id: null
+  metric: map
+  value: 58.8
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: DualViewDistill (ViT-L)
+  protocol_stated: Test set. Camera. ViT-L image backbone, 640x1600 images, temporal query memory, EVA-02 weights further pretrained on COCO and Objects365. Lidar used in training only. Values printed as fractions.
+  protocol_id: null
+  metric: nds
+  value: 69.5
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: DualViewDistill (ViT-L)
+  protocol_stated: Test set. Camera. ViT-L image backbone, 640x1600 images, temporal query memory, EVA-02 weights further pretrained on COCO and Objects365. Lidar used in training only. Values printed as fractions.
+  protocol_id: null
+  metric: map
+  value: 62.1
+  source: Table II
+  checked: false
+notes: Read arXiv v1. Tracking, Argoverse 2, ablations, oracle settings with lidar input and the weather and night subsets are not recorded. The dagger of Table I (nuImages weights) marks the ResNet-101 and VoVNet-99 rows, while the implementation details say that VoVNet-99 is pretrained with DD3D. Section IV-D says that all ablations run without instance denoising, but the full model of Table VII prints the same 0.619 NDS and 0.527 mAP as the ViT-Adapter-B row of Table I, where instance denoising is on unless stated otherwise. The paper gives https://dualviewdistill.cs.uni-freiburg.de for code and models.

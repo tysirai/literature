@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CenterFusion: Center-based Radar and Camera Fusion for 3D Object Detection'
+  authors:
+  - Ramin Nabati
+  - Hairong Qi
+  year: 2021
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV48630.2021.00157
+  arxiv: '2011.04841'
+method: CenterFusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/mrnabati/CenterFusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Camera and radar. DLA backbone, images 800x450, 3 radar sweeps, flip test augmentation. Printed as 0.449 and 0.326.
+  protocol_id: null
+  metric: nds
+  value: 44.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera and radar. DLA backbone, images 800x450, 3 radar sweeps, flip test augmentation. Printed as 0.449 and 0.326.
+  protocol_id: null
+  metric: map
+  value: 32.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera and radar. DLA backbone, images 800x450, 3 radar sweeps, flip test augmentation. Printed as 0.453 and 0.332.
+  protocol_id: null
+  metric: nds
+  value: 45.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera and radar. DLA backbone, images 800x450, 3 radar sweeps, flip test augmentation. Printed as 0.453 and 0.332.
+  protocol_id: null
+  metric: map
+  value: 33.2
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Section 6 gives an NDS gain over CenterNet on validation as 38.1%, while Table 3 gives +37.8%. Also reported and not recorded: the five error terms, AP per class (Table 2) and ablations (Tables 3 and 4).'

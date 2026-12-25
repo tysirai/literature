@@ -1,0 +1,137 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PETRv2: A Unified Framework for 3D Perception from Multi-Camera Images'
+  authors:
+  - Yingfei Liu
+  - Junjie Yan
+  - Fan Jia
+  - Shuailin Li
+  - Aqi Gao
+  - Tiancai Wang
+  - Xiangyu Zhang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00302
+  arxiv: '2206.01256'
+  coverage: partial
+method: PETRv2
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/megvii-research/PETR
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: PETRv2 (Res-50, 800 x 320)
+  protocol_stated: Validation set. Camera. Res-50 backbone, image size 800 x 320, current and one previous frame, no test-time augmentation. Printed as 0.456.
+  protocol_id: null
+  metric: nds
+  value: 45.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (Res-50, 800 x 320)
+  protocol_stated: Validation set. Camera. Res-50 backbone, image size 800 x 320, current and one previous frame, no test-time augmentation. Printed as 0.350.
+  protocol_id: null
+  metric: map
+  value: 35.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (Res-50, 1600 x 640)
+  protocol_stated: Validation set. Camera. Res-50 backbone, image size 1600 x 640, current and one previous frame, no test-time augmentation. Printed as 0.494.
+  protocol_id: null
+  metric: nds
+  value: 49.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (Res-50, 1600 x 640)
+  protocol_stated: Validation set. Camera. Res-50 backbone, image size 1600 x 640, current and one previous frame, no test-time augmentation. Printed as 0.398.
+  protocol_id: null
+  metric: map
+  value: 39.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (Res-101, 800 x 320)
+  protocol_stated: Validation set. Camera. Res-101 backbone, image size 800 x 320, current and one previous frame, no test-time augmentation. Initialized from a FCOS3D backbone. Printed as 0.489.
+  protocol_id: null
+  metric: nds
+  value: 48.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (Res-101, 800 x 320)
+  protocol_stated: Validation set. Camera. Res-101 backbone, image size 800 x 320, current and one previous frame, no test-time augmentation. Initialized from a FCOS3D backbone. Printed as 0.375.
+  protocol_id: null
+  metric: map
+  value: 37.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (Res-101, 1600 x 640)
+  protocol_stated: Validation set. Camera. Res-101 backbone, image size 1600 x 640, current and one previous frame, no test-time augmentation. Initialized from a FCOS3D backbone. Printed as 0.524.
+  protocol_id: null
+  metric: nds
+  value: 52.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (Res-101, 1600 x 640)
+  protocol_stated: Validation set. Camera. Res-101 backbone, image size 1600 x 640, current and one previous frame, no test-time augmentation. Initialized from a FCOS3D backbone. Printed as 0.421.
+  protocol_id: null
+  metric: map
+  value: 42.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (Res-101)
+  protocol_stated: Test set. Camera. Res-101 backbone, current and one previous frame, no test-time augmentation. Printed as 0.553.
+  protocol_id: null
+  metric: nds
+  value: 55.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (Res-101)
+  protocol_stated: Test set. Camera. Res-101 backbone, current and one previous frame, no test-time augmentation. Printed as 0.456.
+  protocol_id: null
+  metric: map
+  value: 45.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone, trained with external data, current and one previous frame, no test-time augmentation. Printed as 0.582.
+  protocol_id: null
+  metric: nds
+  value: 58.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone, trained with external data, current and one previous frame, no test-time augmentation. Printed as 0.490.
+  protocol_id: null
+  metric: map
+  value: 49.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 ms (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone, trained with external data, inputs at 800 x 320 and 1600 x 640, column row "PETRv2 ms". Printed as 0.591.
+  protocol_id: null
+  metric: nds
+  value: 59.1
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: PETRv2 ms (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone, trained with external data, inputs at 800 x 320 and 1600 x 640, column row "PETRv2 ms". Printed as 0.508.
+  protocol_id: null
+  metric: map
+  value: 50.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Not recorded: the nuScenes error terms, BEV map segmentation on nuScenes, 3D lane detection on OpenLane, ablations and the robustness tests (extrinsic noise, camera loss, time delay). The image size of the single-scale test set rows is not stated in Table 2. The text says no test-time augmentation is used during inference.'

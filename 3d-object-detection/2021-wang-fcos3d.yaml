@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FCOS3D: Fully Convolutional One-Stage Monocular 3D Object Detection'
+  authors:
+  - Tai Wang
+  - Xinge Zhu
+  - Jiangmiao Pang
+  - Dahua Lin
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)
+  doi: 10.1109/ICCVW54120.2021.00107
+  arxiv: '2104.10956'
+method: FCOS3D
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/open-mmlab/mmdetection3d
+weights: https://github.com/open-mmlab/mmdetection3d
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. ResNet101 backbone. Printed as 0.428 and 0.358.
+  protocol_id: null
+  metric: nds
+  value: 42.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. ResNet101 backbone. Printed as 0.428 and 0.358.
+  protocol_id: null
+  metric: map
+  value: 35.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet101 backbone with DCN, finetuned with depth weight 1.0, test-time augmentation, more epochs and model ensemble. Printed as 0.415 and 0.343.
+  protocol_id: null
+  metric: nds
+  value: 41.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet101 backbone with DCN, finetuned with depth weight 1.0, test-time augmentation, more epochs and model ensemble. Printed as 0.415 and 0.343.
+  protocol_id: null
+  metric: map
+  value: 34.3
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. The validation row equals the last row of the ablation in Table 3 (test-time augmentation, more epochs and ensemble); the paper does not state whether the test row uses augmentation or an ensemble. Section 4.3 says the networks are trained from randomly initialized weights and Section 5.1 mentions a pre-trained backbone. Also reported and not recorded: the five error terms and AP per class (Table 2).'

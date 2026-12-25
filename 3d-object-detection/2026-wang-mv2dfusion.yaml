@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MV2DFusion: Leveraging Modality-Specific Object Semantics for Multi-Modal 3D Detection'
+  authors:
+  - Zitian Wang
+  - Zehao Huang
+  - Yulu Gao
+  - Naiyan Wang
+  - Si Liu
+  year: 2026
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2025.3609348
+  arxiv: '2408.05945'
+method: MV2DFusion
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: MV2DFusion
+  protocol_stated: Test set. Lidar and camera. ConvNeXt-L image backbone with Cascade R-CNN, FSDv2 lidar detector; trained on the train and val sets; single model; printed as 0.767.
+  protocol_id: null
+  metric: nds
+  value: 76.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: MV2DFusion
+  protocol_stated: Test set. Lidar and camera. ConvNeXt-L image backbone with Cascade R-CNN, FSDv2 lidar detector; trained on the train and val sets; single model; printed as 0.745.
+  protocol_id: null
+  metric: map
+  value: 74.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: MV2DFusion-E
+  protocol_stated: Test set. Lidar and camera. ConvNeXt-L image backbone with Cascade R-CNN, FSDv2 lidar detector; trained on the train and val sets; model ensemble and test-time augmentation; printed as 0.788.
+  protocol_id: null
+  metric: nds
+  value: 78.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: MV2DFusion-E
+  protocol_stated: Test set. Lidar and camera. ConvNeXt-L image backbone with Cascade R-CNN, FSDv2 lidar detector; trained on the train and val sets; model ensemble and test-time augmentation; printed as 0.779.
+  protocol_id: null
+  metric: map
+  value: 77.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: MV2DFusion (ResNet-50)
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone, FSDv2 lidar detector, 1600 x 640 images; printed as 0.747.
+  protocol_id: null
+  metric: nds
+  value: 74.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MV2DFusion (ResNet-50)
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone, FSDv2 lidar detector, 1600 x 640 images; printed as 0.728.
+  protocol_id: null
+  metric: map
+  value: 72.8
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MV2DFusion (ConvNeXt-L)
+  protocol_stated: Validation set. Lidar and camera. ConvNeXt-L image backbone, FSDv2 lidar detector, 1600 x 640 images; printed as 0.754.
+  protocol_id: null
+  metric: nds
+  value: 75.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MV2DFusion (ConvNeXt-L)
+  protocol_stated: Validation set. Lidar and camera. ConvNeXt-L image backbone, FSDv2 lidar detector, 1600 x 640 images; printed as 0.739.
+  protocol_id: null
+  metric: map
+  value: 73.9
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Table 1 also reports the nuScenes error terms. The paper also reports Argoverse 2 (Table 3). The text of Section 4.3 says the ensemble reached 78.8% NDS and 74.5% mAP, while Table 1 gives mAP 0.779 for MV2DFusion-E (0.745 is the single model). Table 4 (ablation of the image branch) gives NDS 0.755 and mAP 0.739 for ConvNeXt-L with Cascade R-CNN, while Table 2 gives 0.754 and 0.739 for ConvNeXt-L.

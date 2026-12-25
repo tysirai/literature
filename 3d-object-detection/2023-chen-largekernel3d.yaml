@@ -1,0 +1,135 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LargeKernel3D: Scaling up Kernels in 3D Sparse CNNs'
+  authors:
+  - Yukang Chen
+  - Jianhui Liu
+  - Xiangyu Zhang
+  - Xiaojuan Qi
+  - Jiaya Jia
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.01296
+  arxiv: '2206.10555'
+  coverage: partial
+method: LargeKernel3D
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/dvlab-research/LargeKernel3D
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: LargeKernel3D
+  protocol_stated: Test set. Lidar. CenterPoint detector, no test-time augmentation, ground-truth sampling fading (Appendix B).
+  protocol_id: null
+  metric: nds
+  value: 70.6
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: LargeKernel3D
+  protocol_stated: Test set. Lidar. CenterPoint detector, no test-time augmentation, ground-truth sampling fading (Appendix B).
+  protocol_id: null
+  metric: map
+  value: 65.4
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: LargeKernel3D (TTA)
+  protocol_stated: Test set. Lidar. CenterPoint detector, flipping and rotation test-time augmentation, ground-truth sampling fading (Appendix B).
+  protocol_id: null
+  metric: nds
+  value: 72.8
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: LargeKernel3D (TTA)
+  protocol_stated: Test set. Lidar. CenterPoint detector, flipping and rotation test-time augmentation, ground-truth sampling fading (Appendix B).
+  protocol_id: null
+  metric: map
+  value: 68.7
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: LargeKernel3D-F (TTA)
+  protocol_stated: Test set. Lidar and camera. LargeKernel3D-F, flipping and rotation test-time augmentation, ground-truth sampling fading (Appendix B).
+  protocol_id: null
+  metric: nds
+  value: 74.2
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: LargeKernel3D-F (TTA)
+  protocol_stated: Test set. Lidar and camera. LargeKernel3D-F, flipping and rotation test-time augmentation, ground-truth sampling fading (Appendix B).
+  protocol_id: null
+  metric: map
+  value: 71.2
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: LargeKernel3D
+  protocol_stated: Validation set. Lidar. CenterPoint detector.
+  protocol_id: null
+  metric: nds
+  value: 67.5
+  source: Table S-12
+  checked: false
+- dataset: nuScenes
+  method: LargeKernel3D
+  protocol_stated: Validation set. Lidar. CenterPoint detector.
+  protocol_id: null
+  metric: map
+  value: 60.3
+  source: Table S-12
+  checked: false
+- dataset: nuScenes
+  method: LargeKernel3D + GT-S Fading
+  protocol_stated: Validation set. Lidar. CenterPoint detector, ground-truth sampling fading (GT-S Fading).
+  protocol_id: null
+  metric: nds
+  value: 69.1
+  source: Table S-12
+  checked: false
+- dataset: nuScenes
+  method: LargeKernel3D + GT-S Fading
+  protocol_stated: Validation set. Lidar. CenterPoint detector, ground-truth sampling fading (GT-S Fading).
+  protocol_id: null
+  metric: map
+  value: 63.9
+  source: Table S-12
+  checked: false
+- dataset: Waymo-Open
+  method: LargeKernel3D
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. CenterPoint detector, 17x17x17 kernel, single frame, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: ap
+  value: 78.07
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: LargeKernel3D
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. CenterPoint detector, 17x17x17 kernel, single frame, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: aph
+  value: 77.61
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: LargeKernel3D
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. CenterPoint detector, 17x17x17 kernel, single frame, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: ap
+  value: 69.81
+  source: Table 11
+  checked: false
+- dataset: Waymo-Open
+  method: LargeKernel3D
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. CenterPoint detector, 17x17x17 kernel, single frame, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: aph
+  value: 69.38
+  source: Table 11
+  checked: false
+notes: 'Read arXiv v2. Only a part of the paper is on 3D object detection; it also covers 3D semantic segmentation on ScanNetv2. Not recorded: per-class AP and the ablation studies (Waymo ablations are trained on one fifth of the training set). The LiDAR-only test values without test-time augmentation and the Waymo values use CenterPoint as detector. Appendix B states that GT-S fading (removing ground-truth sampling in the last 5 epochs) is included in the test submission.'

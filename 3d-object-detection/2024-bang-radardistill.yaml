@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RadarDistill: Boosting Radar-Based Object Detection Performance via Knowledge Distillation from LiDAR Features'
+  authors:
+  - Geonho Bang
+  - Kwangjin Choi
+  - Jisong Kim
+  - Dongsuk Kum
+  - Jun Won Choi
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01467
+  arxiv: '2403.05061'
+method: RadarDistill
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Radar. PillarNet-18 (ResNet-18 backbone), trained with distillation from LiDAR features.
+  protocol_id: null
+  metric: nds
+  value: 43.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Radar. PillarNet-18 (ResNet-18 backbone), trained with distillation from LiDAR features.
+  protocol_id: null
+  metric: map
+  value: 20.5
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. The model reads radar only at test time; LiDAR is used in training for distillation. Not recorded: AP per class (Table 2); ablations on the validation set (Tables 3 to 6), for which the paper says the model was trained on 1/7 of the training set; and the camera-radar model RadarDistill-CR (Table 7, validation set, mAP 39.6, NDS 46.4), an ablation on a distillation of an existing fusion detector.'

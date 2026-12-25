@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MonoDGP: Monocular 3D Object Detection with Decoupled-Query and Geometry-Error Priors'
+  authors:
+  - Fanqi Pu
+  - Yifan Wang
+  - Jiru Deng
+  - Wenming Yang
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52734.2025.00611
+  arxiv: '2410.19590'
+method: MonoDGP
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/PuFanqi23/MonoDGP
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. ResNet50 backbone, no extra data.
+  protocol_id: null
+  metric: ap@easy
+  value: 26.35
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. ResNet50 backbone, no extra data.
+  protocol_id: null
+  metric: ap@medium
+  value: 18.72
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. ResNet50 backbone, no extra data.
+  protocol_id: null
+  metric: ap@hard
+  value: 15.97
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. R40. ResNet50 backbone, no extra data. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@easy
+  value: 30.76
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. R40. ResNet50 backbone, no extra data. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@medium
+  value: 22.34
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. R40. ResNet50 backbone, no extra data. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@hard
+  value: 19.02
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Also reports BEV AP on KITTI and Pedestrian and Cyclist results. Table 10 reports the Vehicle class on a Waymo validation set built by the DEVIANT split, which the paper describes as sampling every third frame (52,386 training and 39,848 validation images); it is not recorded as it may be a subset of the validation set (at IoU 0.7, all ranges: AP 4.28 and APH 4.23 at Level 1, AP 4.00 and APH 3.96 at Level 2).'

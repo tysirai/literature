@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LidarMultiNet: Towards a Unified Multi-Task Network for LiDAR Perception'
+  authors:
+  - Dongqiangzi Ye
+  - Zixiang Zhou
+  - Weijia Chen
+  - Yufei Xie
+  - Yu Wang
+  - Panqu Wang
+  - Hassan Foroosh
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2209.09385'
+  coverage: partial
+method: LidarMultiNet
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Waymo-Open
+  protocol_stated: Test set. Vehicle. Level 2. Lidar. 3 frames (current and two past). Single model, no test-time augmentation or ensemble. Column Veh. under mAPH L2.
+  protocol_id: null
+  metric: aph
+  value: 77.28
+  source: Table 3
+  checked: false
+- dataset: Waymo-Open
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar. 3 frames (current and two past). Column Veh. under mAPH L2.
+  protocol_id: null
+  metric: aph
+  value: 73.38
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar. Current sweep and 9 past frames. Single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 71.6
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar. Current sweep and 9 past frames. Single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 67.0
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar. Current sweep and 9 past frames. Single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 69.5
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar. Current sweep and 9 past frames. Single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 63.8
+  source: Table 7
+  checked: false
+notes: Read arXiv v2. Only a part of the paper is on 3D object detection; it also covers 3D semantic segmentation and panoptic segmentation on Waymo Open Dataset and nuScenes. On Waymo the detection model is trained with detection and segmentation as main tasks and detects vehicle, pedestrian and cyclist; mAPH L2 and the pedestrian and cyclist values are not recorded. The headers of Tables 3 and 4 name only the class for the per-class columns; they are read as Level 2 APH, the mean of the three equals the mAPH L2 column. Table 5 (ablation) reports an L2 mAPH of 75.15 for joint training.

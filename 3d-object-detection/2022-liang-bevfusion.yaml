@@ -1,0 +1,90 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVFusion: A Simple and Robust LiDAR-Camera Fusion Framework'
+  authors:
+  - Tingting Liang
+  - Hongwei Xie
+  - Kaicheng Yu
+  - Zhongyu Xia
+  - Zhiwei Lin
+  - Yongtao Wang
+  - Tao Tang
+  - Bing Wang
+  - Zhi Tang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.13790'
+method: BEVFusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/ADLab-AutoDrive/BEVFusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVFusion
+  protocol_stated: Test set. Lidar and camera. Dual-Swin-Tiny image backbone, image size 448x800, TransFusion-L LiDAR stream, no test-time augmentation. Without BEV-space data augmentation.
+  protocol_id: null
+  metric: nds
+  value: 71.8
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVFusion
+  protocol_stated: Test set. Lidar and camera. Dual-Swin-Tiny image backbone, image size 448x800, TransFusion-L LiDAR stream, no test-time augmentation. Without BEV-space data augmentation.
+  protocol_id: null
+  metric: map
+  value: 69.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVFusion*
+  protocol_stated: Test set. Lidar and camera. Dual-Swin-Tiny image backbone, image size 448x800, TransFusion-L LiDAR stream, no test-time augmentation. BEV-space data augmentation in training, printed as BEVFusion*.
+  protocol_id: null
+  metric: nds
+  value: 73.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVFusion*
+  protocol_stated: Test set. Lidar and camera. Dual-Swin-Tiny image backbone, image size 448x800, TransFusion-L LiDAR stream, no test-time augmentation. BEV-space data augmentation in training, printed as BEVFusion*.
+  protocol_id: null
+  metric: map
+  value: 71.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVFusion
+  protocol_stated: Validation set. Lidar and camera. Dual-Swin-Tiny image backbone, image size 448x800, TransFusion-L LiDAR stream, no test-time augmentation. Without BEV-space data augmentation.
+  protocol_id: null
+  metric: nds
+  value: 71.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVFusion
+  protocol_stated: Validation set. Lidar and camera. Dual-Swin-Tiny image backbone, image size 448x800, TransFusion-L LiDAR stream, no test-time augmentation. Without BEV-space data augmentation.
+  protocol_id: null
+  metric: map
+  value: 67.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVFusion*
+  protocol_stated: Validation set. Lidar and camera. Dual-Swin-Tiny image backbone, image size 448x800, TransFusion-L LiDAR stream, no test-time augmentation. BEV-space data augmentation in training, printed as BEVFusion*.
+  protocol_id: null
+  metric: nds
+  value: 72.1
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVFusion*
+  protocol_stated: Validation set. Lidar and camera. Dual-Swin-Tiny image backbone, image size 448x800, TransFusion-L LiDAR stream, no test-time augmentation. BEV-space data augmentation in training, printed as BEVFusion*.
+  protocol_id: null
+  metric: map
+  value: 69.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. The image backbone is initialized from a Mask R-CNN pretrained on nuImages (Appendix B.1). Not recorded: AP per class; Table 1, the framework on PointPillars (mAP 53.5, NDS 60.4) and CenterPoint (mAP 64.2, NDS 68.0) LiDAR streams on the validation set, next to the TransFusion-L stream (mAP 67.9, NDS 71.0); the robustness settings with LiDAR and camera malfunctions; ablations.'

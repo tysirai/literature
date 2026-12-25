@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PI-RCNN: An Efficient Multi-sensor 3D Object Detector with Point-based Attentive Cont-conv Fusion Module'
+  authors:
+  - Liang Xie
+  - Chao Xiang
+  - Zhengxu Yu
+  - Guodong Xu
+  - Zheng Yang
+  - Deng Cai
+  - Xiaofei He
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.06084'
+method: PI-RCNN
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Test set. Car. Lidar and camera. Recall positions not stated. PointRCNN detection sub-network, UNet image segmentation sub-network, no GT-AUG. Trained on the train split.
+  protocol_id: null
+  metric: ap@easy
+  value: 84.37
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Lidar and camera. Recall positions not stated. PointRCNN detection sub-network, UNet image segmentation sub-network, no GT-AUG. Trained on the train split.
+  protocol_id: null
+  metric: ap@medium
+  value: 74.82
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Lidar and camera. Recall positions not stated. PointRCNN detection sub-network, UNet image segmentation sub-network, no GT-AUG. Trained on the train split.
+  protocol_id: null
+  metric: ap@hard
+  value: 70.03
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar and camera. R40. PointRCNN detection sub-network, UNet image segmentation sub-network, no GT-AUG. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@easy
+  value: 88.27
+  source: Table 2
+  checked: false
+  notes: The recall positions come from the ablation section, which says that all evaluations on the val split use 40 recall positions; Table 2 and its caption do not repeat it.
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar and camera. R40. PointRCNN detection sub-network, UNet image segmentation sub-network, no GT-AUG. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@medium
+  value: 78.53
+  source: Table 2
+  checked: false
+  notes: The recall positions come from the ablation section, which says that all evaluations on the val split use 40 recall positions; Table 2 and its caption do not repeat it.
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar and camera. R40. PointRCNN detection sub-network, UNet image segmentation sub-network, no GT-AUG. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@hard
+  value: 77.75
+  source: Table 2
+  checked: false
+  notes: The recall positions come from the ablation section, which says that all evaluations on the val split use 40 recall positions; Table 2 and its caption do not repeat it.
+notes: 'Read arXiv v3. The values of the other methods in Table 2 are cited, and the paper does not say that they use 40 recall positions. Also reported and not recorded: ablations (Tables 3 to 7), including the PI-RCNN V2 fusion variant.'

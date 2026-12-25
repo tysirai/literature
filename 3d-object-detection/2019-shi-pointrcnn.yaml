@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PointRCNN: 3D Object Proposal Generation and Detection From Point Cloud'
+  authors:
+  - Shaoshuai Shi
+  - Xiaogang Wang
+  - Hongsheng Li
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2019.00086
+  arxiv: '1812.04244'
+method: PointRCNN
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/sshaoshuai/PointRCNN
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Test set. Car. Lidar. Recall positions not stated. IoU 0.7; official test server; trained on the train split of 3712 samples.
+  protocol_id: null
+  metric: ap@easy
+  value: 85.94
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Lidar. Recall positions not stated. IoU 0.7; official test server; trained on the train split of 3712 samples.
+  protocol_id: null
+  metric: ap@medium
+  value: 75.76
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Lidar. Recall positions not stated. IoU 0.7; official test server; trained on the train split of 3712 samples.
+  protocol_id: null
+  metric: ap@hard
+  value: 68.32
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar. Recall positions not stated. IoU 0.7; trained on the train split, split of 3712 and 3769 samples; with GT-AUG augmentation.
+  protocol_id: null
+  metric: ap@easy
+  value: 88.88
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar. Recall positions not stated. IoU 0.7; trained on the train split, split of 3712 and 3769 samples; with GT-AUG augmentation.
+  protocol_id: null
+  metric: ap@medium
+  value: 78.63
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Lidar. Recall positions not stated. IoU 0.7; trained on the train split, split of 3712 and 3769 samples; with GT-AUG augmentation.
+  protocol_id: null
+  metric: ap@hard
+  value: 77.38
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: the classes pedestrian and cyclist, proposal recall (Table 3), the row without GT-AUG in Table 2 and the ablations (Tables 4 and 5, trained without GT-AUG).'
