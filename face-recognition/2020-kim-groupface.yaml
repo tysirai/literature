@@ -1,0 +1,109 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GroupFace: Learning Latent Groups and Constructing Group-Based Representations for Face Recognition'
+  authors:
+  - Yonghyun Kim
+  - Wonpyo Park
+  - Myung-Cheol Roh
+  - Jongju Shin
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00566
+  arxiv: '2005.10497'
+method: GroupFace
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: GroupFace
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, ArcFace loss. LFW unrestricted with labelled outside data protocol, Table 2 row GroupFace (#Image 5.8M).
+  protocol_id: null
+  metric: accuracy
+  value: 99.85
+  source: Table 2
+  checked: false
+- dataset: CALFW
+  method: GroupFace
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, ArcFace loss. Table 3, column CALFW, row GroupFace.
+  protocol_id: null
+  metric: accuracy
+  value: 96.2
+  source: Table 3
+  checked: false
+- dataset: CPLFW
+  method: GroupFace
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, ArcFace loss. Table 3, column CPLFW, row GroupFace.
+  protocol_id: null
+  metric: accuracy
+  value: 93.17
+  source: Table 3
+  checked: false
+- dataset: CFP-FP
+  method: GroupFace
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, ArcFace loss. Table 3, column CFP-FP, row GroupFace.
+  protocol_id: null
+  metric: accuracy
+  value: 98.63
+  source: Table 3
+  checked: false
+- dataset: AgeDB-30
+  method: GroupFace
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, ArcFace loss. Table 3, column AgeDB-30, row GroupFace.
+  protocol_id: null
+  metric: accuracy
+  value: 98.28
+  source: Table 3
+  checked: false
+- dataset: IJB-B
+  method: GroupFace⁻
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, CosFace loss. TAR on IJB-B at FAR=1e-4, row GroupFace⁻, without test-time augmentation such as horizontal flipping, printed as 0.9453.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.53
+  source: Table 5
+  checked: false
+- dataset: IJB-B
+  method: GroupFace
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, ArcFace loss. TAR on IJB-B at FAR=1e-4, row GroupFace, without test-time augmentation such as horizontal flipping, printed as 0.9445.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.45
+  source: Table 5
+  checked: false
+- dataset: IJB-B
+  method: GroupFace†
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, ArcFace loss. TAR on IJB-B at FAR=1e-4, row GroupFace† with the group-aware similarity (Eq. 5), without test-time augmentation such as horizontal flipping, printed as 0.9493.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.93
+  source: Table 5
+  checked: false
+- dataset: IJB-C
+  method: GroupFace⁻
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, CosFace loss. TAR on IJB-C at FAR=1e-4, row GroupFace⁻, without test-time augmentation such as horizontal flipping, printed as 0.9606.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.06
+  source: Table 5
+  checked: false
+- dataset: IJB-C
+  method: GroupFace
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, ArcFace loss. TAR on IJB-C at FAR=1e-4, row GroupFace, without test-time augmentation such as horizontal flipping, printed as 0.9602.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.02
+  source: Table 5
+  checked: false
+- dataset: IJB-C
+  method: GroupFace†
+  protocol_stated: Trained on MSCeleb-1M. The refined version used by ArcFace (3.8M images, 85k identities), ResNet-100 backbone, 112x112 faces, ArcFace loss. TAR on IJB-C at FAR=1e-4, row GroupFace† with the group-aware similarity (Eq. 5), without test-time augmentation such as horizontal flipping, printed as 0.9626.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 96.26
+  source: Table 5
+  checked: false
+notes: Read arXiv v2. Also reports YTF (Table 2), MegaFace (Table 4) and TAR at FAR 1e-6 and 1e-5 on IJB-B and IJB-C (Table 5), which are not recorded. The ablation rows of Table 1 are not recorded. The implementation details give 3.8M training images, while Table 2 lists 5.8M images for GroupFace.

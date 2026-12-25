@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Data Uncertainty Learning in Face Recognition
+  authors:
+  - Jie Chang
+  - Zhonghao Lan
+  - Changmao Cheng
+  - Yichen Wei
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00575
+  arxiv: '2003.11339'
+method: DUL
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: DULcls
+  protocol_stated: Trained on MS-Celeb-1M. ResNet64 with SE blocks, AM-Softmax baseline, 3,648,176 images of 79,891 subjects, cosine similarity. Standard evaluation protocol. Column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.78
+  source: Table 2
+  checked: false
+- dataset: CFP-FP
+  method: DULcls
+  protocol_stated: Trained on MS-Celeb-1M. ResNet64 with SE blocks, AM-Softmax baseline, 3,648,176 images of 79,891 subjects, cosine similarity. Frontal-profile protocol of CFP. Column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 98.67
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  method: DULcls
+  protocol_stated: Trained on MS-Celeb-1M. ResNet64 with SE blocks, AM-Softmax baseline, 3,648,176 images of 79,891 subjects, cosine similarity. TPR at FPR=0.01%, template features by average pooling. Column 0.01% of IJB-C (TPR@FPR).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.61
+  source: Table 3
+  checked: false
+- dataset: LFW
+  method: DULrgs
+  protocol_stated: Trained on MS-Celeb-1M. ResNet64 with SE blocks, AM-Softmax baseline, 3,648,176 images of 79,891 subjects, cosine similarity. Standard evaluation protocol. Column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.83
+  source: Table 2
+  checked: false
+- dataset: CFP-FP
+  method: DULrgs
+  protocol_stated: Trained on MS-Celeb-1M. ResNet64 with SE blocks, AM-Softmax baseline, 3,648,176 images of 79,891 subjects, cosine similarity. Frontal-profile protocol of CFP. Column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 98.78
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  method: DULrgs
+  protocol_stated: Trained on MS-Celeb-1M. ResNet64 with SE blocks, AM-Softmax baseline, 3,648,176 images of 79,891 subjects, cosine similarity. TPR at FPR=0.01%, template features by average pooling. Column 0.01% of IJB-C (TPR@FPR).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.21
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: YTF and MegaFace rank-1 (Tables 1 and 2), IJB-C at FPR 0.001% and 0.1% and AUC (Tables 1 and 3). Table 1 (ResNet18 with three base losses), Table 4 (KL weight) and Table 5 (noisy training data) are comparisons with baselines and ablations and are not recorded. Only the two proposed models of the comparison with the state of the art (ResNet64) are recorded.'

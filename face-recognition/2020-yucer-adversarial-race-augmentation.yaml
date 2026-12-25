@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploring Racial Bias within Face Recognition via per-subject Adversarially-Enabled Data Augmentation
+  authors:
+  - Seyma Yucer
+  - Samet Akcay
+  - Noura Al-Moubayed
+  - Toby P. Breckon
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw50498.2020.00017
+  arxiv: '2004.08945'
+method: per-subject adversarially-enabled data augmentation
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: Softmax (VGGFace2 1200 Races)
+  protocol_stated: Trained on VGGFace2 1200 Races. Softmax loss, ResNet100 backbone with 512-D features, LFW face verification protocol, Table 1, column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 96.27
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: CosFace (VGGFace2 1200 Races)
+  protocol_stated: Trained on VGGFace2 1200 Races. CosFace loss, ResNet100 backbone with 512-D features, LFW face verification protocol, Table 1, column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 98.65
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: ArcFace (VGGFace2 1200 Races)
+  protocol_stated: Trained on VGGFace2 1200 Races. ArcFace loss, ResNet100 backbone with 512-D features, LFW face verification protocol, Table 1, column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 98.63
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: ArcFace (VGGFace2 8631 Races)
+  protocol_stated: Trained on VGGFace2 8631 Races. ArcFace loss, ResNet100 backbone with 512-D features, LFW face verification protocol, Table 2, column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.51
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The method adds CycleGAN race-transferred images of each subject to the training set; the recorded rows are the models trained on the augmented sets. The baselines trained on VGGFace2 1200 and VGGFace2 are not recorded. RFW results (Tables 1 to 3) are not recorded. The method section says ResNet100 and the captions of Tables 1 and 2 say ResNet-101.

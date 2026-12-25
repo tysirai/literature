@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: Learning Face Representation from Scratch
+  authors:
+  - Dong Yi
+  - Zhen Lei
+  - Shengcai Liao
+  - Stan Z. Li
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1411.7923'
+method: null
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: Ours A
+  protocol_stated: Trained on CASIA-WebFace. 11-layer CNN with softmax and contrastive costs, gray 100x100 input, base representation with cosine, unsupervised protocol. LFW View2, column Accuracy, single network.
+  protocol_id: null
+  metric: accuracy
+  value: 96.13
+  source: Table 3
+  checked: false
+- dataset: LFW
+  method: Ours B
+  protocol_stated: Trained on CASIA-WebFace. 11-layer CNN with softmax and contrastive costs, gray 100x100 input, PCA on CASIA-WebFace and cosine, unsupervised protocol. LFW View2, column Accuracy, single network.
+  protocol_id: null
+  metric: accuracy
+  value: 96.3
+  source: Table 3
+  checked: false
+- dataset: LFW
+  method: Ours C
+  protocol_stated: Trained on CASIA-WebFace. 11-layer CNN with softmax and contrastive costs, gray 100x100 input, Joint Bayes on CASIA-WebFace, unsupervised protocol (the paper notes that unsupervised means not trained on LFW in a supervised way). LFW View2, column Accuracy, single network.
+  protocol_id: null
+  metric: accuracy
+  value: 97.3
+  source: Table 3
+  checked: false
+- dataset: LFW
+  method: Ours D
+  protocol_stated: Trained on CASIA-WebFace. 11-layer CNN with softmax and contrastive costs, gray 100x100 input, PCA on the LFW training set and cosine, unsupervised protocol. LFW View2, column Accuracy, single network.
+  protocol_id: null
+  metric: accuracy
+  value: 96.33
+  source: Table 3
+  checked: false
+- dataset: LFW
+  method: Ours E
+  protocol_stated: Trained on CASIA-WebFace. 11-layer CNN with softmax and contrastive costs, gray 100x100 input, Joint Bayes on the LFW training set, unrestricted protocol. LFW View2, column Accuracy, single network.
+  protocol_id: null
+  metric: accuracy
+  value: 97.73
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The paper introduces the CASIA-WebFace dataset (10,575 subjects, 494,414 images) with a baseline network. Not recorded: LFW under the BLUFR protocol (Table 4) and YouTube Faces (Table 5). The DeepFace and DeepID2 rows of Table 3 are cited values.'

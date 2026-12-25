@@ -1,0 +1,132 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AdaDistill: Adaptive Knowledge Distillation for Deep Face Recognition'
+  authors:
+  - Fadi Boutros
+  - Vitomir Štruc
+  - Naser Damer
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-73001-6_10
+  arxiv: '2407.01332'
+method: AdaDistill
+taxonomy:
+  task: face-recognition
+code: https://github.com/fdbtrs/AdaDistill
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: AdaArcDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, ArcFace margin penalty, column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.58
+  source: Table 3
+  checked: false
+- dataset: LFW
+  method: AdaCosDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, CosFace margin penalty, column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 99.5
+  source: Table 3
+  checked: false
+- dataset: CFP-FP
+  method: AdaArcDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, ArcFace margin penalty, column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 95.24
+  source: Table 3
+  checked: false
+- dataset: CFP-FP
+  method: AdaCosDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, CosFace margin penalty, column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 95.07
+  source: Table 3
+  checked: false
+- dataset: AgeDB-30
+  method: AdaArcDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, ArcFace margin penalty, column AgeDB-30.
+  protocol_id: null
+  metric: accuracy
+  value: 96.78
+  source: Table 3
+  checked: false
+- dataset: AgeDB-30
+  method: AdaCosDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, CosFace margin penalty, column AgeDB-30.
+  protocol_id: null
+  metric: accuracy
+  value: 96.6
+  source: Table 3
+  checked: false
+- dataset: CALFW
+  method: AdaArcDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, ArcFace margin penalty, column CA-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 95.55
+  source: Table 3
+  checked: false
+- dataset: CALFW
+  method: AdaCosDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, CosFace margin penalty, column CA-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 95.33
+  source: Table 3
+  checked: false
+- dataset: CPLFW
+  method: AdaArcDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, ArcFace margin penalty, column CP-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 90.02
+  source: Table 3
+  checked: false
+- dataset: CPLFW
+  method: AdaCosDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, CosFace margin penalty, column CP-LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 90.02
+  source: Table 3
+  checked: false
+- dataset: IJB-C
+  method: AdaArcDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, ArcFace margin penalty, column IJB-C 1e-4. 1:1 mixed verification protocol, TAR at FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 93.27
+  source: Table 3
+  checked: false
+- dataset: IJB-C
+  method: AdaCosDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, CosFace margin penalty, column IJB-C 1e-4. 1:1 mixed verification protocol, TAR at FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 93.05
+  source: Table 3
+  checked: false
+- dataset: IJB-B
+  method: AdaArcDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, ArcFace margin penalty, column IJB-B 1e-4. 1:1 mixed verification protocol, TAR at FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 91.21
+  source: Table 3
+  checked: false
+- dataset: IJB-B
+  method: AdaCosDistill
+  protocol_stated: Trained on MS1MV2. MobileFaceNet student distilled from a ResNet50 ArcFace teacher, CosFace margin penalty, column IJB-B 1e-4. 1:1 mixed verification protocol, TAR at FAR 1e-4.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 90.93
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Table 3 compares the two AdaDistill models with knowledge distillation methods. Also reported and not recorded: TAR at FAR 1e-5 on IJB-B and IJB-C, ICCV21-MFR, MegaFace and MegaFace (R). Table 1 (ablations) and Table 2 (student trained on IDiff-Face or CASIA-WebFace) are not recorded.'

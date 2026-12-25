@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VarGFaceNet: An Efficient Variable Group Convolutional Neural Network for Lightweight Face Recognition'
+  authors:
+  - Mengjia Yan
+  - Mengao Zhao
+  - Zining Xu
+  - Qian Zhang
+  - Guoli Wang
+  - Zhizhong Su
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision Workshop (ICCVW)
+  doi: 10.1109/iccvw.2019.00323
+  arxiv: '1910.04985'
+method: VarGFaceNet
+taxonomy:
+  task: face-recognition
+code: https://github.com/zma-c-137/VarGFaceNet
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on the dataset (clean from MS1M) provided by LFR2019 (5.1M images, 93K identities). VarGFaceNet (1022M FLOPs), ArcFace loss with angular distillation from an r100 teacher, 1:1 verification; Table 4 gives the highest performance on each validation set. Column LFW, printed as 0.9985.
+  protocol_id: null
+  metric: accuracy
+  value: 99.85
+  source: Table 4
+  checked: false
+- dataset: CFP-FP
+  protocol_stated: Trained on the dataset (clean from MS1M) provided by LFR2019 (5.1M images, 93K identities). VarGFaceNet (1022M FLOPs), ArcFace loss with angular distillation from an r100 teacher, 1:1 verification; Table 4 gives the highest performance on each validation set. Column CFP-FP, printed as 0.9850.
+  protocol_id: null
+  metric: accuracy
+  value: 98.5
+  source: Table 4
+  checked: false
+- dataset: AgeDB-30
+  protocol_stated: Trained on the dataset (clean from MS1M) provided by LFR2019 (5.1M images, 93K identities). VarGFaceNet (1022M FLOPs), ArcFace loss with angular distillation from an r100 teacher, 1:1 verification; Table 4 gives the highest performance on each validation set. Column AgeDB-30, printed as 0.9815.
+  protocol_id: null
+  metric: accuracy
+  value: 98.15
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v4. Also reported and not recorded: TPR at FPR 1e-8 on the Trillionpairs test set (deepglint-light) and LFR2019 challenge standing. Table 2 gives VarGFaceNet trained from scratch within the same epoch as the compared y2 network (LFW 0.99683, CFP-FP 0.98086, AgeDB-30 0.98100). Tables 3 and 5 give teacher and recursive distillation variants (Table 5, recursive=2: LFW 0.99833, CFP-FP 0.98271, AgeDB-30 0.98050). The paper says the implementation will be released at the code link soon.'

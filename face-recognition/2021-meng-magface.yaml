@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MagFace: A Universal Representation for Face Recognition and Quality Assessment'
+  authors:
+  - Qiang Meng
+  - Shichao Zhao
+  - Zhida Huang
+  - Feng Zhou
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01400
+  arxiv: '2103.06627'
+method: MagFace
+taxonomy:
+  task: face-recognition
+code: https://github.com/IrvingMeng/MagFace
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: MagFace
+  protocol_stated: Trained on MS1M-V2. ResNet100, MagFace loss, 112x112 aligned images, cosine distance on 512-D features. Aligned images and protocols adopted by ArcFace; LFW protocol not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 99.83
+  source: Table 1
+  checked: false
+- dataset: CFP-FP
+  method: MagFace
+  protocol_stated: Trained on MS1M-V2. ResNet100, MagFace loss, 112x112 aligned images, cosine distance on 512-D features. Aligned images and protocols adopted by ArcFace; LFW protocol not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 98.46
+  source: Table 1
+  checked: false
+- dataset: AgeDB-30
+  method: MagFace
+  protocol_stated: Trained on MS1M-V2. ResNet100, MagFace loss, 112x112 aligned images, cosine distance on 512-D features. Aligned images and protocols adopted by ArcFace; LFW protocol not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 98.17
+  source: Table 1
+  checked: false
+- dataset: CALFW
+  method: MagFace
+  protocol_stated: Trained on MS1M-V2. ResNet100, MagFace loss, 112x112 aligned images, cosine distance on 512-D features. Aligned images and protocols adopted by ArcFace; LFW protocol not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 96.15
+  source: Table 1
+  checked: false
+- dataset: CPLFW
+  method: MagFace
+  protocol_stated: Trained on MS1M-V2. ResNet100, MagFace loss, 112x112 aligned images, cosine distance on 512-D features. Aligned images and protocols adopted by ArcFace; LFW protocol not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 92.87
+  source: Table 1
+  checked: false
+- dataset: IJB-B
+  method: MagFace
+  protocol_stated: Trained on MS1M-V2. ResNet100, MagFace loss, 112x112 aligned images, cosine distance on 512-D features. 1:1 verification, TAR@FAR=1e-4; template embedding from the sum of the normalized image features.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.33
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  method: MagFace
+  protocol_stated: Trained on MS1M-V2. ResNet100, MagFace loss, 112x112 aligned images, cosine distance on 512-D features. 1:1 verification, TAR@FAR=1e-4; template embedding from the sum of the normalized image features.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.81
+  source: Table 2
+  checked: false
+- dataset: IJB-B
+  method: MagFace+
+  protocol_stated: Trained on MS1M-V2. ResNet100, MagFace loss, 112x112 aligned images, cosine distance on 512-D features. 1:1 verification, TAR@FAR=1e-4; template embedding from the normalized features weighted by their magnitudes (MagFace+).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 94.51
+  source: Table 2
+  checked: false
+- dataset: IJB-C
+  method: MagFace+
+  protocol_stated: Trained on MS1M-V2. ResNet100, MagFace loss, 112x112 aligned images, cosine distance on 512-D features. 1:1 verification, TAR@FAR=1e-4; template embedding from the normalized features weighted by their magnitudes (MagFace+).
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 95.97
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v4. Also reported and not recorded: TAR at FAR=1e-6 and 1e-5 on IJB-B and IJB-C (Table 2), face quality assessment (error-versus-reject curves on LFW, CFP-FP and AgeDB-30), face clustering on IJB-B (F-score and NMI, Table 3) and ablations on margin distributions with a ResNet50 backbone (Table 4). The baselines of Tables 1 and 2 are re-implemented or quoted from other papers.'

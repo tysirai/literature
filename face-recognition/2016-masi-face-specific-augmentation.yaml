@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: Do We Really Need to Collect Millions of Faces for Effective Face Recognition?
+  authors:
+  - Iacopo Masi
+  - Anh Tuấn Trần
+  - Tal Hassner
+  - Jatuporn Toy Leksut
+  - Gérard Medioni
+  year: 2016
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-319-46454-1_35
+  arxiv: '1603.07057'
+method: Face specific data augmentation (pose, shape and expression synthesis)
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  protocol_stated: Trained on CASIA-WebFace (495K real images, 2.4M synthesized with pose, shape and expression augmentation). VGGNet with 19 layers trained on ILSVRC and fine tuned on the augmented data, PCA on the LFW training images, standard protocol for unrestricted, labeled outside data, mean classification accuracy. Row printed as Us, aug. pose, shape, expr., column Acc. (%).
+  protocol_id: null
+  metric: accuracy
+  value: 98.06
+  source: Figure 6 (b)
+  checked: false
+notes: 'Read arXiv v2. The table of the LFW values is part (b) of Figure 6. The rows without augmentation and with pose augmentation only are ablations and are not recorded. Not recorded: 100% - EER on LFW (98.00), and the verification and identification results on IJB-A and Janus CS2.'

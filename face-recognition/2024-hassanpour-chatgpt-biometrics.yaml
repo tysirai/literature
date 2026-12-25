@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Chatgpt and Biometrics: an Assessment of Face Recognition, Gender Detection, and Age Estimation Capabilities'
+  authors:
+  - Ahmad Hassanpour
+  - Yasamin Kowsari
+  - Hatef Otroshi Shahreza
+  - Bian Yang
+  - Sébastien Marcel
+  year: 2024
+  venue: IEEE International Conference on Image Processing (ICIP)
+  doi: 10.1109/icip51287.2024.10647924
+  arxiv: '2403.02965'
+  coverage: partial
+method: null
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: GPT-4
+  protocol_stated: Training set not stated. Fourth version of ChatGPT (GPT-4), not fine-tuned by the authors; prompt that states the two images were created by an AI model; the answer is classified as positive, negative or neutral by GPT-4; column LFW.
+  protocol_id: null
+  metric: accuracy
+  value: 95.15
+  source: Table 1
+  checked: false
+- dataset: AgeDB-30
+  method: GPT-4
+  protocol_stated: Training set not stated. Fourth version of ChatGPT (GPT-4), not fine-tuned by the authors; prompt that states the two images were created by an AI model; the answer is classified as positive, negative or neutral by GPT-4; column AgeDB. The paper writes AgeDB.
+  protocol_id: null
+  metric: accuracy
+  value: 78.63
+  source: Table 1
+  checked: false
+- dataset: CFP-FP
+  method: GPT-4
+  protocol_stated: Training set not stated. Fourth version of ChatGPT (GPT-4), not fine-tuned by the authors; prompt that states the two images were created by an AI model; the answer is classified as positive, negative or neutral by GPT-4; column CFP-FP.
+  protocol_id: null
+  metric: accuracy
+  value: 88.69
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Face recognition is one of three tasks; gender detection and age estimation (UTKFace and synthetic faces) and a CIFAR-10 classification are also reported and not recorded. Table 1 also gives MobileFaceNet (LFW 99.57, AgeDB 95.97, CFP-FP 91.81) with a reference; the paper does not say that the authors ran it, so it is not recorded. The number of pairs is stated for LFW only (6,000). The protocol of AgeDB (age gap) is not stated.

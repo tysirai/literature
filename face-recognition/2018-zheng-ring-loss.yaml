@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Ring Loss: Convex Feature Normalization for Face Recognition'
+  authors:
+  - Yutong Zheng
+  - Dipan K. Pal
+  - Marios Savvides
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00534
+  arxiv: '1803.00130'
+method: Ring loss
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: SM + R (0.01)
+  protocol_stated: Trained on MS-Celeb 1M. Cleaned subset (about 31,000 identities, 3.5 million images), ResNet 64, cosine distance. LFW, 6,000 defined matches. Row SM + R (0.01) (SM is Softmax, SF is SphereFace, R is Ring loss with its weight in brackets).
+  protocol_id: null
+  metric: accuracy
+  value: 99.52
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: SM + R (0.001)
+  protocol_stated: Trained on MS-Celeb 1M. Cleaned subset (about 31,000 identities, 3.5 million images), ResNet 64, cosine distance. LFW, 6,000 defined matches. Row SM + R (0.001) (SM is Softmax, SF is SphereFace, R is Ring loss with its weight in brackets).
+  protocol_id: null
+  metric: accuracy
+  value: 99.5
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: SM + R (0.0001)
+  protocol_stated: Trained on MS-Celeb 1M. Cleaned subset (about 31,000 identities, 3.5 million images), ResNet 64, cosine distance. LFW, 6,000 defined matches. Row SM + R (0.0001) (SM is Softmax, SF is SphereFace, R is Ring loss with its weight in brackets).
+  protocol_id: null
+  metric: accuracy
+  value: 99.28
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: SF + R (0.03)
+  protocol_stated: Trained on MS-Celeb 1M. Cleaned subset (about 31,000 identities, 3.5 million images), ResNet 64, cosine distance. LFW, 6,000 defined matches. Row SF + R (0.03) (SM is Softmax, SF is SphereFace, R is Ring loss with its weight in brackets).
+  protocol_id: null
+  metric: accuracy
+  value: 99.48
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: SF + R (0.01)
+  protocol_stated: Trained on MS-Celeb 1M. Cleaned subset (about 31,000 identities, 3.5 million images), ResNet 64, cosine distance. LFW, 6,000 defined matches. Row SF + R (0.01) (SM is Softmax, SF is SphereFace, R is Ring loss with its weight in brackets).
+  protocol_id: null
+  metric: accuracy
+  value: 99.43
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: SF + R (0.001)
+  protocol_stated: Trained on MS-Celeb 1M. Cleaned subset (about 31,000 identities, 3.5 million images), ResNet 64, cosine distance. LFW, 6,000 defined matches. Row SF + R (0.001) (SM is Softmax, SF is SphereFace, R is Ring loss with its weight in brackets).
+  protocol_id: null
+  metric: accuracy
+  value: 99.42
+  source: Table 1
+  checked: false
+- dataset: LFW
+  method: SF + R (0.0001)
+  protocol_stated: Trained on MS-Celeb 1M. Cleaned subset (about 31,000 identities, 3.5 million images), ResNet 64, cosine distance. LFW, 6,000 defined matches. Row SF + R (0.0001) (SM is Softmax, SF is SphereFace, R is Ring loss with its weight in brackets).
+  protocol_id: null
+  metric: accuracy
+  value: 99.5
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. All Ring loss rows of Table 1 are recorded, since the paper does not name one final loss weight. Also reports, not recorded: IJB-A verification (Table 3), Janus CS3 verification (Table 4) and low resolution curves, MegaFace identification and CFP frontal vs. profile verification rate at FAR 1e-3 (Table 2, not an accuracy).'

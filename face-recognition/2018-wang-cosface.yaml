@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CosFace: Large Margin Cosine Loss for Deep Face Recognition'
+  authors:
+  - Hao Wang
+  - Yitong Wang
+  - Zheng Zhou
+  - Xing Ji
+  - Dihong Gong
+  - Jingchao Zhou
+  - Zhifeng Li
+  - Wei Liu
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00552
+  arxiv: '1801.09414'
+method: CosFace
+taxonomy:
+  task: face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LFW
+  method: LMCL
+  protocol_stated: Trained on CASIA-WebFace. 64-layer CNN, LMCL with margin m = 0.35, original and flipped features concatenated, cosine similarity, LFW unrestricted with labeled outside data protocol, 6,000 pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 99.33
+  source: Table 2
+  checked: false
+- dataset: LFW
+  method: CosFace
+  protocol_stated: Trained on a dataset composed of several public datasets and a private face dataset, about 5M images of more than 90K identities. 64-layer CNN, LMCL with margin m = 0.35, original and flipped features concatenated, cosine similarity, LFW unrestricted with labeled outside data protocol, 6,000 pairs.
+  protocol_id: null
+  metric: accuracy
+  value: 99.73
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Also reports YTF and MegaFace (Challenges 1 and 2), not recorded. Table 1 (with and without feature normalization) is an ablation and is not recorded.
