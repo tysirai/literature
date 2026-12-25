@@ -1,0 +1,32 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SwinFace: A Multi-Task Transformer for Face Recognition, Expression Recognition, Age Estimation and Attribute Estimation'
+  authors:
+  - Lixiong Qin
+  - Mei Wang
+  - Chao Deng
+  - Ke Wang
+  - Xi Chen
+  - Jiani Hu
+  - Weihong Deng
+  year: 2024
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2023.3304724
+  arxiv: '2308.11509'
+  coverage: partial
+method: SwinFace
+taxonomy:
+  task: facial-attribute-recognition
+code: https://github.com/lxq1000/SwinFace
+weights: https://github.com/lxq1000/SwinFace
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). Multi-task training with face recognition, expression and age; gender also uses labels from IMDB+WIKI, Adience and MORPH. Testing split (19,962 images). Swin-T backbone pretrained for face recognition on MS-Celeb-1M. Face crops of 112x112 with the alignment the paper adopts for CelebA (keeps hair and neck). Column Average.
+  protocol_id: null
+  metric: accuracy
+  value: 91.32
+  source: Table VII
+  checked: false
+notes: 'Read arXiv v1. Facial attribute estimation is one part of the work, next to face recognition, expression recognition and age estimation. Not recorded: the ablation of Table X (mean accuracy on CelebA of 91.20 for the baseline and 91.38 for MLFF without channel attention), the accuracies of Smiling and Young (Table VIII), and the results on the face recognition, expression and age benchmarks. The paper says that the code and models will be made public at the printed link.'

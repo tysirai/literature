@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: Segment-Based Methods for Facial Attribute Detection from Partial Faces
+  authors:
+  - Upal Mahbub
+  - Sayantan Sarkar
+  - Rama Chellappa
+  year: 2020
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2018.2820048
+  arxiv: '1801.03546'
+method: SPLITFACE
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  method: SPLITFACE HRP
+  protocol_stated: Trained on CelebA (training set). Test on CelebA (19,962 test images; 162,770 training and 19,867 validation images). Row Mean Accuracy, column HRP.
+  protocol_id: null
+  metric: accuracy
+  value: 90.8
+  source: Table 2
+  checked: false
+- dataset: CelebA
+  method: SPLITFACE NSA Prod. Rule
+  protocol_stated: Trained on CelebA (training set). Test on CelebA (19,962 test images; 162,770 training and 19,867 validation images). Row Mean Accuracy, column NSA Prod. Rule.
+  protocol_id: null
+  metric: accuracy
+  value: 90.42
+  source: Table 2
+  checked: false
+- dataset: CelebA
+  method: SPLITFACE NSA Med. Rule
+  protocol_stated: Trained on CelebA (training set). Test on CelebA (19,962 test images; 162,770 training and 19,867 validation images). Row Mean Accuracy, column NSA Med. Rule.
+  protocol_id: null
+  metric: accuracy
+  value: 90.61
+  source: Table 2
+  checked: false
+- dataset: CelebA
+  method: SPLITFACE NSA Prod. Rule
+  protocol_stated: Trained on CelebA (training set). Test on CelebA, full faces, with optimal thresholds. Row NSA Prod rule, block With Optimal Threshold, column CelebA.
+  protocol_id: null
+  metric: accuracy
+  value: 90.39
+  source: Table 5
+  checked: false
+  notes: Table 2 prints 90.42 for the NSA product rule on CelebA; Tables 4 and 5 print 90.39.
+- dataset: CelebA
+  method: SPLITFACE NSA Prod. Rule
+  protocol_stated: Trained on LFWA (training set). Cross-dataset test on CelebA, scores normalized with the optimal threshold of the validation set before the product rule. Row LFWA, column CelebA, first of the two numbers of the proposed method.
+  protocol_id: null
+  metric: accuracy
+  value: 78.15
+  source: Table 4
+  checked: false
+- dataset: LFWA
+  method: SPLITFACE HRP
+  protocol_stated: Trained on LFWA (training set). Test on LFWA (6,263 training and 6,880 test images). Row Mean Accuracy, column HRP.
+  protocol_id: null
+  metric: accuracy
+  value: 84.36
+  source: Table 3
+  checked: false
+- dataset: LFWA
+  method: SPLITFACE NSA Prod. Rule
+  protocol_stated: Trained on LFWA (training set). Test on LFWA (6,263 training and 6,880 test images). Row Mean Accuracy, column NSA Prod. Rule.
+  protocol_id: null
+  metric: accuracy
+  value: 85.85
+  source: Table 3
+  checked: false
+- dataset: LFWA
+  method: SPLITFACE NSA Med. Rule
+  protocol_stated: Trained on LFWA (training set). Test on LFWA (6,263 training and 6,880 test images). Row Mean Accuracy, column NSA Med. Rule.
+  protocol_id: null
+  metric: accuracy
+  value: 85.82
+  source: Table 3
+  checked: false
+- dataset: LFWA
+  method: SPLITFACE NSA Prod. Rule
+  protocol_stated: Trained on LFWA (training set). Test on LFWA, full faces, with optimal thresholds. Row NSA Prod rule, block With Optimal Threshold, column LFWA.
+  protocol_id: null
+  metric: accuracy
+  value: 85.99
+  source: Table 6
+  checked: false
+  notes: Table 3 prints 85.85 for the NSA product rule on LFWA; Tables 4 and 6 print 85.99.
+- dataset: LFWA
+  method: SPLITFACE NSA Prod. Rule
+  protocol_stated: Trained on CelebA (training set). Cross-dataset test on LFWA, scores normalized with the optimal threshold of the validation set before the product rule. Row CelebA, column LFWA, first of the two numbers of the proposed method.
+  protocol_id: null
+  metric: accuracy
+  value: 79.32
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Tables 2 and 3 label the full face network (FULL), the global predictor (GP) and the committee machines (HRP, NSA with product or median rule) as proposed; all five are recorded. Not recorded: values without optimal thresholds and on partially occluded versions of CelebA and LFWA (Tables 4 to 6), the cross-dataset values of the other predictors in Tables 5 and 6, and the values of the models also trained on partial faces (Tables 7 and 8, on full faces 90.42, 90.18, 90.39, 90.52 on CelebA and 83.93, 85.46, 86.04, 85.97 on LFWA for Full, HRP, NSA product and NSA median). The running text of Section 4.4 gives the same means as Tables 2 and 3. Tables 2 and 3 also give the mean accuracy of the sub-networks FULL (90.72 on CelebA, 84.02 on LFWA) and GP (88.87, 84.36); they are not recorded.'

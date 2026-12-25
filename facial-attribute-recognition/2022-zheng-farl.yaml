@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: General Facial Representation Learning in a Visual-Linguistic Manner
+  authors:
+  - Yinglin Zheng
+  - Hao Yang
+  - Ting Zhang
+  - Jianmin Bao
+  - Dongdong Chen
+  - Yangyu Huang
+  - Lu Yuan
+  - Dong Chen
+  - Ming Zeng
+  - Fang Wen
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01814
+  arxiv: '2112.03109'
+  coverage: partial
+method: FaRL
+taxonomy:
+  task: facial-attribute-recognition
+code: https://github.com/faceperceiver/farl
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  method: FaRLft
+  protocol_stated: Trained on CelebA (training set). Test split 19,962 images of CelebA, training on 162,770 images; face images aligned with the facial landmarks delivered with the dataset. ViT-B/16 backbone, 224x224 input, pre-trained with FaRL on LAION-FACE and fully fine-tuned on the downstream task (FaRLft); column 100% (full labels), mean accuracy over all attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 91.88
+  source: Table 9
+  checked: false
+- dataset: LFWA
+  method: FaRLft
+  protocol_stated: Trained on LFWA (training set). 6,263 LFWA images for training and the rest for testing; faces detected with RetinaFace for alignment. ViT-B/16 backbone, 224x224 input, pre-trained with FaRL on LAION-FACE and fully fine-tuned on the downstream task (FaRLft); column 100% (full labels), mean accuracy over all attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 86.69
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v3. Recorded values are those of FaRLft (backbone fully fine-tuned). The values of FaRL with a frozen pre-trained backbone and a trained head (linear probe of a representation learned without attribute labels) are not recorded: 91.39 on CelebA and 85.94 on LFWA (Table 9, column 100%; 91.39 also in Tables 1 and 2). Also not recorded: the few-shot values of Table 9 (CelebA 0.2% to 2%, LFWA 5% to 50% of the training labels), the few-shot values of other pre-trained backbones (Table 2), and the ablations with frozen backbone (Tables 1, 3, 11, 12). Other benchmarks and tasks: face parsing (LaPa, CelebAMask-HQ), face alignment (AFLW-19, WFLW, 300W) and age, gender and race classification on FairFace. Only a part of the paper is on this task (face attribute recognition on CelebA and LFWA).'

@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Residual Codean Autoencoder for Facial Attribute Analysis
+  authors:
+  - Akshay Sethi
+  - Maneet Singh
+  - Richa Singh
+  - Mayank Vatsa
+  year: 2019
+  venue: Pattern Recognition Letters
+  doi: 10.1016/j.patrec.2018.03.010
+  arxiv: '1803.07386'
+method: R-Codean autoencoder
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (first 160,000 images for the autoencoders, next 20,000 for the ensemble classifier). Test on the remaining 1,000 identities (20,000 images). Detected and normalized faces, 64x64 grayscale, ten R-Codean autoencoders (nine patches and the full face), ensemble of neural network, random decision forest and SVM. Row Proposed, column CelebA.
+  protocol_id: null
+  metric: accuracy
+  value: 90.14
+  source: Table 2
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on LFWA (training partition). LFWA is divided into a training partition and a test set, sizes not stated. Same R-Codean pipeline. Row Proposed, column LFWA.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 3 gives the 40 CelebA attribute accuracies. The ablation rows of Table 4 (CelebA) and the result with 50 percent of the training data (87.83, Figure 10) are not recorded. The baselines that the authors ran (stacked autoencoder, CNN, VGG-Face and ResNet with a neural network) are not recorded. The paper gives LFWA as 13,233 images. It says the source code will be made public and prints no link.

@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Mask-guided multi-task network for face attribute recognition
+  authors:
+  - Gong Gao
+  - Zekai Wang
+  - Jian Zhao
+  - Ziqi Xie
+  - Xianhui Liu
+  - Weidong Zhao
+  year: 2026
+  venue: International Journal of Machine Learning and Cybernetics
+  doi: 10.1007/s13042-025-02900-w
+  arxiv: '2601.01408'
+method: MGMTN
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  method: MGMTN (ResNeSt50)
+  protocol_stated: Trained on CelebA (standard train split). Standard train-test split, column Accuracy/% CelebA, backbone ResNeSt50 pretrained on ImageNet, images resized to 256x256 and randomly cropped to 227x227 for training, group masks from a UNet trained on FaRL keypoint annotations.
+  protocol_id: null
+  metric: accuracy
+  value: 92.3
+  source: Table 2
+  checked: false
+- dataset: LFWA
+  method: MGMTN (ResNeSt50)
+  protocol_stated: Trained on LFWA (standard train split). Standard train-test split, column Accuracy/% LFWA, backbone ResNeSt50 pretrained on ImageNet, images resized to 256x256 and randomly cropped to 227x227 for training, group masks from a UNet trained on FaRL keypoint annotations.
+  protocol_id: null
+  metric: accuracy
+  value: 87.01
+  source: Table 2
+  checked: false
+- dataset: CelebA
+  method: MGMTN (ResNet50)
+  protocol_stated: Trained on CelebA (standard train split). Standard train-test split, column Accuracy/% CelebA, backbone ResNet50 pretrained on ImageNet, images resized to 256x256 and randomly cropped to 227x227 for training, group masks from a UNet trained on FaRL keypoint annotations.
+  protocol_id: null
+  metric: accuracy
+  value: 92.19
+  source: Table 2
+  checked: false
+- dataset: LFWA
+  method: MGMTN (ResNet50)
+  protocol_stated: Trained on LFWA (standard train split). Standard train-test split, column Accuracy/% LFWA, backbone ResNet50 pretrained on ImageNet, images resized to 256x256 and randomly cropped to 227x227 for training, group masks from a UNet trained on FaRL keypoint annotations.
+  protocol_id: null
+  metric: accuracy
+  value: 86.87
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the mA column (average class-balanced mean accuracy; 89.33 CelebA and 81.10 LFWA with ResNeSt50, 89.20 and 81.29 with ResNet50), the baseline row, the ablations (Tables 3 and 4, Figure 9) and the F1 score of the group masks. The paper does not say whether the LFWA model starts from CelebA weights, and it does not state the size of the test sets or whether aligned images are used. Section 4.5 states gains over the baseline of 1.53 (accuracy) and 1.50 (mA), while Table 3 gives 90.91 to 92.30 and 88.01 to 89.33; it states gains of 1.15 and 1.35 for the group feature alone, while the 100% row of Table 4 (91.96, 89.20) differs from the baseline by 1.05 and 1.19.'

@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Learning Face Attributes in the Wild
+  authors:
+  - Ziwei Liu
+  - Ping Luo
+  - Xiaogang Wang
+  - Xiaoou Tang
+  year: 2015
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2015.425
+  arxiv: '1411.7766'
+method: LNets+ANet
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (images of the first 8,000 identities, about 160,000 images, to pre-train and fine-tune ANet and LNet; images of another 1,000 identities, about 20,000, to train the SVMs). Tested on the images of the remaining 1,000 identities (about 20,000). ANet pre-trained on 8,000 face identities of CelebFaces, LNet pre-trained on ImageNet (ILSVRC 2012). Faces localized by LNet, no landmarks. Row LNets+ANet, column Average.
+  protocol_id: null
+  metric: accuracy
+  value: 87
+  source: Table 1
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on CelebA (LNet and ANet), linear SVMs trained on 6,263 LFWA images. Tested on the remaining LFWA images. ANet pre-trained on 8,000 face identities of CelebFaces, LNet pre-trained on ImageNet (ILSVRC 2012). Row LNets+ANet, column Average.
+  protocol_id: null
+  metric: accuracy
+  value: 84
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. The paper introduces the CelebA and LFWA attribute annotations and proposes LNets+ANet. Not recorded: rows of FaceTracer, PANDA-w, PANDA-l and [17]+ANet; the ablation LNets+ANet(w/o) (83 on CelebA, 79 on LFWA); Table 2 (19 extended attributes on LFW, mean of true positive and true negative rates); results on 30 extra attributes (LFWA+), training set size and attribute-group analyses shown only as figures; face localization results (also on MobileFaces).'

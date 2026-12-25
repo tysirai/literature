@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Deep Cascade Network for Unaligned Face Attribute Classification
+  authors:
+  - Hui Ding
+  - Hao Zhou
+  - Shaohua Zhou
+  - Rama Chellappa
+  year: 2018
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v32i1.12303
+  arxiv: '1709.03851'
+method: PaW
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  method: PaW
+  protocol_stated: Trained on CelebA (training set). Test split of 19,962 images, unaligned images (uCelebA) with detected face boxes. PaW (parts and whole network) with SNet3 subnets, face region localization network initialized from VGG-Face. Column Average.
+  protocol_id: null
+  metric: accuracy
+  value: 91.23
+  source: Table 5
+  checked: false
+- dataset: CelebA
+  method: PaW
+  protocol_stated: Trained on CelebA (training set). Test split of 19,962 images, aligned images. PaW network. Accuracy given in the running text of Classification Results.
+  protocol_id: null
+  metric: accuracy
+  value: 91.33
+  source: Section Experiments, Classification Results
+  checked: false
+  notes: Printed only in the text, not in a table.
+notes: Read arXiv v2. SNet3 on unaligned images is 90.60 in Table 3; it and the other compression variants (TNet, SNet1, SNet2) are not recorded, nor are the Part-only and Whole-only baselines of Table 5. Table 5 gives 90.46 for Part-only and 90.60 for Whole-only, while the text gives them the other way round. CUB-200-2011 results (Table 2) are on bird classification. Table 4 gives 90.89 for SNet3, the compressed whole-image network; it is not recorded.

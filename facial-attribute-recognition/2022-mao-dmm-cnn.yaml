@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Multi-Task Multi-Label CNN for Effective Facial Attribute Classification
+  authors:
+  - Longbiao Mao
+  - Yan Yan
+  - Jing-Hao Xue
+  - Hanzi Wang
+  year: 2022
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2020.2969189
+  arxiv: '2002.03683'
+method: DMM-CNN
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). CelebA test set of 19,962 images (162,770 training and 19,867 validation images). ResNet50 shared features (DMM-CNN). Column Average over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 91.7
+  source: Table 3
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on CelebA (training set), fine-tuned on LFWA. The paper states that the original and the deep funneled LFWA images are both used for training, 13,144 training and 6,571 test images. ResNet50 shared features (DMM-CNN). Column Average over 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 86.56
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Table 2 and Section 4.3 give the same two means. Per-attribute accuracies (Table 3) and ablation variants (Figures 3 and 4, Table 2) are not recorded. The stated LFWA split (13,144 training and 6,571 test images) does not add up to the 13,143 images that the paper gives for LFWA.

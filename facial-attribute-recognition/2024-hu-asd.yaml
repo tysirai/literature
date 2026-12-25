@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ASD: Towards Attribute Spatial Decomposition for Prior-Free Facial Attribute Recognition'
+  authors:
+  - Chuanfei Hu
+  - Hang Shao
+  - Bo Dong
+  - Zhe Wang
+  - Yongxiong Wang
+  year: 2024
+  venue: IEEE International Conference on Multimedia and Expo (ICME)
+  doi: 10.1109/icme57554.2024.10688212
+  arxiv: '2210.13716'
+method: ASD
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: 'Trained on CelebA (training set). Test split: the default testing set (19,962 images). Backbone ResNet50 pretrained on ImageNet, inputs scaled to 224x224, random flip. Column CelebA (%), average accuracy (%).'
+  protocol_id: null
+  metric: accuracy
+  value: 92.22
+  source: Table IV
+  checked: false
+- dataset: LFWA
+  protocol_stated: 'Trained on LFWA (training set). Test split: the default testing set (the paper states 4,080 test images, with 6,263 for training and 2,800 for validation). Backbone ResNet50 pretrained on ImageNet, inputs scaled to 224x224, random flip. Column LFWA (%), average accuracy (%).'
+  protocol_id: null
+  metric: accuracy
+  value: 87.43
+  source: Table IV
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the ablation values of Tables I, II, III and V, and the values with 0.2% to 2% of the CelebA training set (Table VI). The paper states an LFWA split of 6,263 training, 2,800 validation and 4,080 test images, not the usual 6,880 test images. The text on limited training data lists the ratios 0.1%, 0.2%, 1% and 2%, while Table VI has 0.2%, 0.5%, 1% and 2%.'

@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-task Learning of Cascaded CNN for Facial Attribute Classification
+  authors:
+  - Ni Zhuang
+  - Yan Yan
+  - Si Chen
+  - Hanzi Wang
+  year: 2018
+  venue: 24th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr.2018.8545271
+  arxiv: '1805.01290'
+method: MCFA
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: 'Trained on CelebA (training set). Test set of 19,962 images (Table I). Unaligned setting: face detection, landmark localization and attribute classification trained jointly in three cascaded sub-networks built on VGG-16 layers. Column Average of Table II, printed as an integer percentage.'
+  protocol_id: null
+  metric: accuracy
+  value: 91
+  source: Table II
+  checked: false
+- dataset: LFWA
+  protocol_stated: 'Trained on LFWA (training set). Test set of 6,571 images (Table I). Unaligned setting: face detection, landmark localization and attribute classification trained jointly in three cascaded sub-networks built on VGG-16 layers. Column Average of Table II, printed as an integer percentage.'
+  protocol_id: null
+  metric: accuracy
+  value: 84
+  source: Table II
+  checked: false
+  notes: The test set of 6,571 images is not the usual LFWA test set of 6,880 images.
+notes: Read arXiv v1. Table I lists 488,310 CelebA and 26,288 LFWA training samples for MCFA; non-face patches are cropped from CelebA. The variants of Fig. 3 are ablations shown only as bars.

@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Walk and Learn: Facial Attribute Representation Learning from Egocentric Video and Contextual Data'
+  authors:
+  - Jing Wang
+  - Yu Cheng
+  - Rogerio Schmidt Feris
+  year: 2016
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2016.252
+  arxiv: '1604.06433'
+method: Walk and Learn
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (160k images to fine-tune the network; 50% of the remaining 40k images to train a linear SVM on the fc features). Tested on the other 50%. Partition of Liu et al. GoogLeNet-style network pre-trained without identity labels on face pairs, location and weather of the Ego-Humans egocentric videos; faces cropped with an off-the-shelf detector. Row Ours, column Average.
+  protocol_id: null
+  metric: accuracy
+  value: 88
+  source: Table 3
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on CelebA (160k images to fine-tune the network), linear SVM on the fc features trained on 50% of LFWA. Tested on the other 50%. Partition of Liu et al. GoogLeNet-style network pre-trained without identity labels on face pairs, location and weather of the Ego-Humans egocentric videos; faces cropped with an off-the-shelf detector. Row Ours, column Average.
+  protocol_id: null
+  metric: accuracy
+  value: 87
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. Not recorded: rows of FaceTracer, PANDA-w, PANDA-l and LNets+ANet; results on the authors'' wearable Ego-Humans annotations (17 attributes, Table 2 and Figure 5). The caption of Table 2 names the CASIA dataset, while its rows show only random weights and id(Ego-Humans).'

@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TransFA: Transformer-based representation for face attribute evaluation'
+  authors:
+  - Decheng Liu
+  - Weijie He
+  - Chunlei Peng
+  - Nannan Wang
+  - Jie Li
+  - Xinbo Gao
+  year: 2026
+  venue: Pattern Recognition
+  doi: 10.1016/j.patcog.2025.112733
+  arxiv: '2207.05456'
+method: TransFA
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). CelebA split of 162,770 training, 19,867 validation and 19,962 test images, average accuracy of the 40 attributes, modified Swin Transformer backbone, images resized to 224x224, identity labels used in the training loss.
+  protocol_id: null
+  metric: accuracy
+  value: 91.93
+  source: Table 2 (caption) and Section 4.3
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on LFWA (training set). 6263 images for training and 6880 for testing, average accuracy of the 40 attributes, modified Swin Transformer backbone, images resized to 224x224, identity labels used in the training loss.
+  protocol_id: null
+  metric: accuracy
+  value: 86.57
+  source: Table 2 (caption) and Section 4.3
+  checked: false
+notes: 'Read arXiv v1 (2022); the published version of 2026 was not read. The mean values are printed in the caption of Table 2 and in Section 4.3, not as a column of the table. Section 4.3 attributes the LFWA result to an increased training data scale without saying what data is added, and the paper does not say whether the LFWA model starts from CelebA weights. Not recorded: the accuracy of each attribute (Table 2), the ablation (Table 3) and the Rank-1 face recognition accuracy on 100 CelebA identities (Table 4). The baseline accuracy is 91.06 without the attribute grouping and 91.50 with it (Table 3); the text calls the 91.50 model the baseline. The caption of Table 2 gives 92.60 for DMTL on CelebA, above TransFA.'

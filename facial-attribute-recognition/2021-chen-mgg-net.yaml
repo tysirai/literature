@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Facial Attribute Recognition by Group and Graph Learning
+  authors:
+  - Zhenghao Chen
+  - Shuhang Gu
+  - Feng Zhu
+  - Jing Xu
+  - Rui Zhao
+  year: 2021
+  venue: IEEE International Conference on Multimedia and Expo (ICME)
+  doi: 10.1109/icme51207.2021.9428078
+  arxiv: '2105.13825'
+method: MGG-Net
+taxonomy:
+  task: facial-attribute-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CelebA
+  protocol_stated: Trained on CelebA (training set). 162K training, 20K validation and 20K test images; cropped face images, ResNet18 pre-trained on ImageNet, input 224x224. Column CeleBA (%), mean of the 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 92.0
+  source: Table 1
+  checked: false
+- dataset: LFWA
+  protocol_stated: Trained on LFWA (training set). 6,263 training and 6,970 test images as stated; cropped face images, ResNet18 pre-trained on ImageNet, input 224x224. Column LFWA (%), mean of the 40 attributes.
+  protocol_id: null
+  metric: accuracy
+  value: 87.2
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Recorded is MGG-Net with the ResNet18 backbone (Table 1). The baseline, the ablations of Tables 3 and 4 (LFWA, other backbones and parts of the network) and the balanced accuracy on CelebA (Table 2, 89.19) are not recorded. The paper gives 13,233 images and 6,970 test images for LFWA, which differs from the usual 13,143 and 6,880.
