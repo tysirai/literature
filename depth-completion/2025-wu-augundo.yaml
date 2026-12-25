@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AugUndo: Scaling Up Augmentations for Monocular Depth Completion and Estimation'
+  authors:
+  - Yangchao Wu
+  - Tian Yu Liu
+  - Hyoungseob Park
+  - Stefano Soatto
+  - Dong Lao
+  - Alex Wong
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-73039-9_16
+  arxiv: '2310.09739'
+  coverage: partial
+method: AugUndo
+taxonomy:
+  task: depth-completion
+code: https://github.com/alexklwong/augundo
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: VOICED + AugUndo
+  protocol_stated: Validation set. Depth and image. Unit mm. Unsupervised training, trained from scratch with the AugUndo augmentations, mean of 4 independent trials.
+  protocol_id: null
+  metric: rmse
+  value: 1159.27
+  source: Table 5
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: VOICED + AugUndo
+  protocol_stated: Validation set. Depth and image. Unit mm. Unsupervised training, trained from scratch with the AugUndo augmentations, mean of 4 independent trials.
+  protocol_id: null
+  metric: mae
+  value: 295.41
+  source: Table 5
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: FusionNet + AugUndo
+  protocol_stated: Validation set. Depth and image. Unit mm. Unsupervised training, trained from scratch with the AugUndo augmentations, mean of 4 independent trials.
+  protocol_id: null
+  metric: rmse
+  value: 1157.07
+  source: Table 5
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: FusionNet + AugUndo
+  protocol_stated: Validation set. Depth and image. Unit mm. Unsupervised training, trained from scratch with the AugUndo augmentations, mean of 4 independent trials.
+  protocol_id: null
+  metric: mae
+  value: 267.69
+  source: Table 5
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: KBNet + AugUndo
+  protocol_stated: Validation set. Depth and image. Unit mm. Unsupervised training, trained from scratch with the AugUndo augmentations, mean of 4 independent trials.
+  protocol_id: null
+  metric: rmse
+  value: 1114.53
+  source: Table 5
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: KBNet + AugUndo
+  protocol_stated: Validation set. Depth and image. Unit mm. Unsupervised training, trained from scratch with the AugUndo augmentations, mean of 4 independent trials.
+  protocol_id: null
+  metric: mae
+  value: 256.37
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v3. AugUndo is an augmentation scheme applied to existing networks; the recorded rows are the networks trained with it. Values are means over 4 trials, printed with standard deviations. Also reported and not recorded: iMAE and iRMSE, VOID1500 and VOID500 (including MonDi and DesNet), zero-shot transfer to NYUv2, ScanNet and Waymo, and monocular depth estimation on VOID, KITTI (Eigen split) and Make3D.'

@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Guided Convolutional Network for Depth Completion
+  authors:
+  - Jie Tang
+  - Fei-Peng Tian
+  - Wei Feng
+  - Jian Li
+  - Ping Tan
+  year: 2021
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/TIP.2020.3040528
+  arxiv: '1908.01238'
+method: GuideNet
+taxonomy:
+  task: depth-completion
+code: https://github.com/kakaxi314/GuideNet
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained from scratch.
+  protocol_id: null
+  metric: rmse
+  value: 736.24
+  source: Table I
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained from scratch.
+  protocol_id: null
+  metric: mae
+  value: 218.83
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit not stated. Supervised, trained on 50k images of the training set.
+  protocol_id: null
+  metric: rmse
+  value: 0.101
+  source: Table III
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, trained on 50k images of the training set.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.015
+  source: Table III
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 200 samples. Depth and image. Unit not stated. Supervised, trained on 50k images of the training set.
+  protocol_id: null
+  metric: rmse
+  value: 0.142
+  source: Table III
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 200 samples. Depth and image. Ratio. Supervised, trained on 50k images of the training set.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.024
+  source: Table III
+  checked: false
+notes: Read arXiv v1. Also reports iRMSE, iMAE, threshold accuracies, ablations on the KITTI validation set (Table II), KITTI with reduced point density, Virtual KITTI, and tests on SUN RGB-D of models trained on NYUv2.

@@ -1,0 +1,148 @@
+schema: literature/1
+paper:
+  type: method
+  title: Confidence Propagation through CNNs for Guided Sparse Depth Regression
+  authors:
+  - Abdelrahman Eldesokey
+  - Michael Felsberg
+  - Fahad Shahbaz Khan
+  year: 2020
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2019.2929170
+  arxiv: '1811.01791'
+method: NConv-CNN
+taxonomy:
+  task: depth-completion
+code: https://github.com/abdo-eldesokey/nconv
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: NConv-CNN (d)
+  protocol_stated: Test set. Depth only. Unit mm. Supervised. Row NConv-CNN (d).
+  protocol_id: null
+  metric: rmse
+  value: 1268.22
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: NConv-CNN (d)
+  protocol_stated: Test set. Depth only. Unit mm. Supervised. Row NConv-CNN (d).
+  protocol_id: null
+  metric: mae
+  value: 360.28
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: EncDec-Net[EF]-L1
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised. Early fusion, L1 loss. Row EncDec-Net[EF]-L1.
+  protocol_id: null
+  metric: rmse
+  value: 965.45
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: EncDec-Net[EF]-L1
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised. Early fusion, L1 loss. Row EncDec-Net[EF]-L1.
+  protocol_id: null
+  metric: mae
+  value: 239.39
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: MS-Net[LF]-L1 (gd)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised. Late fusion, L1 loss. Row MS-Net[LF]-L1 (gd).
+  protocol_id: null
+  metric: rmse
+  value: 859.22
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: MS-Net[LF]-L1 (gd)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised. Late fusion, L1 loss. Row MS-Net[LF]-L1 (gd).
+  protocol_id: null
+  metric: mae
+  value: 207.77
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: MS-Net[LF]-L2 (gd)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised. Late fusion, L2 loss. Row MS-Net[LF]-L2 (gd).
+  protocol_id: null
+  metric: rmse
+  value: 829.98
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: MS-Net[LF]-L2 (gd)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised. Late fusion, L2 loss. Row MS-Net[LF]-L2 (gd).
+  protocol_id: null
+  metric: mae
+  value: 233.26
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: MS-Net[LF]
+  protocol_stated: Test set. 200 samples. Depth and image. Unit not stated. Uniformly sampled depth points, supervised.
+  protocol_id: null
+  metric: rmse
+  value: 0.192
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: MS-Net[LF]
+  protocol_stated: Test set. 200 samples. Depth and image. Ratio. Uniformly sampled depth points, supervised.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.03
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: EncDec-Net[EF]
+  protocol_stated: Test set. 200 samples. Depth and image. Unit not stated. Uniformly sampled depth points, supervised.
+  protocol_id: null
+  metric: rmse
+  value: 0.171
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: EncDec-Net[EF]
+  protocol_stated: Test set. 200 samples. Depth and image. Ratio. Uniformly sampled depth points, supervised.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.026
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: MS-Net[LF]
+  protocol_stated: Test set. 500 samples. Depth and image. Unit not stated. Uniformly sampled depth points, supervised.
+  protocol_id: null
+  metric: rmse
+  value: 0.129
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: MS-Net[LF]
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Uniformly sampled depth points, supervised.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.018
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: EncDec-Net[EF]
+  protocol_stated: Test set. 500 samples. Depth and image. Unit not stated. Uniformly sampled depth points, supervised.
+  protocol_id: null
+  metric: rmse
+  value: 0.123
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: EncDec-Net[EF]
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Uniformly sampled depth points, supervised.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.017
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Table 4 prints no unit for RMSE (the axis of Fig. 10, on the same dataset, is labelled RMSE [m]). Also reported and not recorded: iRMSE, iMAE, threshold accuracies, fusion schemes and ablations on the selected KITTI validation set (Tables 2, 5 and 6), other numbers of samples on NYUv2 (Fig. 10), number of parameters and runtime.'

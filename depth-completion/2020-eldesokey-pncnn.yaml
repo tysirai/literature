@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Uncertainty-Aware CNNs for Depth Completion: Uncertainty from Beginning to End'
+  authors:
+  - Abdelrahman Eldesokey
+  - Michael Felsberg
+  - Karl Holmquist
+  - Mikael Persson
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.03349'
+method: pNCNN
+taxonomy:
+  task: depth-completion
+code: https://github.com/abdo-eldesokey/pncnn
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: NCNN-Conf-L1
+  protocol_stated: Test set. Depth only. Unit mm. Unguided, normalized convolutional network, input confidence learned in a self-supervised manner. L1 loss, 330k parameters.
+  protocol_id: null
+  metric: rmse
+  value: 988.57
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: NCNN-Conf-L1
+  protocol_stated: Test set. Depth only. Unit mm. Unguided, normalized convolutional network, input confidence learned in a self-supervised manner. L1 loss, 330k parameters.
+  protocol_id: null
+  metric: mae
+  value: 228.53
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: NCNN-Conf-L2
+  protocol_stated: Test set. Depth only. Unit mm. Unguided, normalized convolutional network, input confidence learned in a self-supervised manner. L2 loss, 330k parameters.
+  protocol_id: null
+  metric: rmse
+  value: 954.34
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: NCNN-Conf-L2
+  protocol_stated: Test set. Depth only. Unit mm. Unguided, normalized convolutional network, input confidence learned in a self-supervised manner. L2 loss, 330k parameters.
+  protocol_id: null
+  metric: mae
+  value: 258.68
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: pNCNN-Exp
+  protocol_stated: Test set. Depth only. Unit mm. Unguided, normalized convolutional network, input confidence learned in a self-supervised manner. Probabilistic NCNN with the modified loss, 670k parameters.
+  protocol_id: null
+  metric: rmse
+  value: 960.05
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: pNCNN-Exp
+  protocol_stated: Test set. Depth only. Unit mm. Unguided, normalized convolutional network, input confidence learned in a self-supervised manner. Probabilistic NCNN with the modified loss, 670k parameters.
+  protocol_id: null
+  metric: mae
+  value: 251.77
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: iRMSE and iMAE, the quality of the uncertainty (AUSE), ablation and ensemble results on the selected validation set with training on a subset (Tables 2 and 3), NYUv2 with 1000 samples (RMSE and MAE in meters, test set not named), the FLAT dataset and optical flow rectification. The variant pNCNN with the unmodified loss is not in Table 1.'

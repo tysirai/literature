@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Depth Estimation from Visual-Inertial SLAM
+  authors:
+  - Kourosh Sartipi
+  - Tien Do
+  - Tong Ke
+  - Khiem Vuong
+  - Stergios I. Roumeliotis
+  year: 2020
+  venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+  doi: 10.1109/IROS45743.2020.9341448
+  arxiv: '2008.00092'
+method: VI-SLAM depth completion
+taxonomy:
+  task: depth-completion
+code: https://github.com/MARSLab-UMN/vi_depth_completion
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 200 samples. Depth and image. Unit m. Supervised, ResNet encoders, surface normals from a pretrained network as additional input, training on 25,000 pairs of the 249 training scenes. Row Ours-SD (Uniform).
+  protocol_id: null
+  metric: rmse
+  value: 0.18
+  source: Table II
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. Supervised, ResNet encoders, surface normals from a pretrained network as additional input, training on 25,000 pairs of the 249 training scenes. Depth sampled from the ground truth at 2D-to-2D feature tracks. Row Ours-SD (Feature).
+  protocol_id: null
+  metric: rmse
+  value: 0.2
+  source: Table II
+  checked: false
+notes: 'Read arXiv v2. Table II gives RMSE with two decimals and no REL. Also reported and not recorded: threshold accuracies, ScanNet, Azure Kinect (cross-dataset) and surface normal estimation.'

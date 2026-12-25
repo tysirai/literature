@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeCoTR: Enhancing Depth Completion with 2D and 3D Attentions'
+  authors:
+  - Yunxiao Shi
+  - Manish Kumar Singh
+  - Hong Cai
+  - Fatih Porikli
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01021
+  arxiv: '2403.12202'
+method: DeCoTR
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: DeCoTR
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. Supervised, 50,000 images sampled from the training set, input 304x228, S2D-TR initial network with 3D cross-attention.
+  protocol_id: null
+  metric: rmse
+  value: 0.087
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DeCoTR
+  protocol_stated: Test set. Samples not stated. Depth and image. Ratio. Supervised, 50,000 images sampled from the training set, input 304x228, S2D-TR initial network with 3D cross-attention.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.012
+  source: Table 1
+  checked: false
+  notes: The caption of Table 1 says that RMSE and REL are in meters; the value is a ratio.
+- dataset: NYU-Depth-v2
+  method: DeCoTR w/ GA
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. Supervised, 50,000 images sampled from the training set, input 304x228, S2D-TR initial network with 3D cross-attention. With global attention.
+  protocol_id: null
+  metric: rmse
+  value: 0.086
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DeCoTR w/ GA
+  protocol_stated: Test set. Samples not stated. Depth and image. Ratio. Supervised, 50,000 images sampled from the training set, input 304x228, S2D-TR initial network with 3D cross-attention. With global attention.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.012
+  source: Table 1
+  checked: false
+  notes: The caption of Table 1 says that RMSE and REL are in meters; the value is a ratio.
+- dataset: KITTI-Depth-Completion
+  method: DeCoTR
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained on KITTI-DC, S2D-TR initial network with 3D cross-attention.
+  protocol_id: null
+  metric: rmse
+  value: 717.07
+  source: Table 2
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: DeCoTR
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained on KITTI-DC, S2D-TR initial network with 3D cross-attention.
+  protocol_id: null
+  metric: mae
+  value: 195.3
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Table 2 lists one DeCoTR row on KITTI and does not say whether it uses global attention. Also reported and not recorded: iRMSE, iMAE, threshold accuracies, zero-shot tests on ScanNet-v2 and DDAD and ablations on NYU Depth v2. The number of sparse samples on NYU Depth v2 is not stated; the paper says it follows the sampling settings of earlier work.'

@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NDDepth: Normal-Distance Assisted Monocular Depth Estimation and Completion'
+  authors:
+  - Shuwei Shao
+  - Zhongcai Pei
+  - Weihai Chen
+  - Peter C. Y. Chen
+  - Zhengguo Li
+  year: 2024
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2024.3411571
+  arxiv: '2311.07166'
+  coverage: partial
+method: NDDepth
+taxonomy:
+  task: depth-completion
+code: https://github.com/ShuweiShao/NDDepth
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, encoder and decoder based on CompletionFormer.
+  protocol_id: null
+  metric: rmse
+  value: 698.71
+  source: Table VIII
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, encoder and decoder based on CompletionFormer.
+  protocol_id: null
+  metric: mae
+  value: 192.75
+  source: Table VIII
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit not stated. Supervised, encoder and decoder based on CompletionFormer.
+  protocol_id: null
+  metric: rmse
+  value: 0.081
+  source: Table VII
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, encoder and decoder based on CompletionFormer.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.01
+  source: Table VII
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 200 samples. Depth and image. Unit not stated. Supervised, encoder and decoder based on CompletionFormer, trained and tested with 200 samples.
+  protocol_id: null
+  metric: rmse
+  value: 0.118
+  source: Table IX
+  checked: false
+notes: 'Read arXiv v1. On the task: depth completion; the paper also covers monocular depth estimation. Not recorded: iRMSE, iMAE, the threshold accuracies, NYUv2 with 0 and 50 samples, KITTI with 1, 4 and 16 lines, the ablation (Table XI), and the 64 lines row of Table X (KITTI validation set, training set of 10000 images, RMSE 819.6 and MAE 209.1). Tables VII and IX give no unit for the NYUv2 RMSE. The caption of Table VII says that S2D uses 200 samples and the other methods use 500.'

@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Depth with Convolutional Spatial Propagation Network
+  authors:
+  - Xinjing Cheng
+  - Peng Wang
+  - Ruigang Yang
+  year: 2020
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2019.2947374
+  arxiv: '1810.02695'
+  coverage: partial
+method: CSPN
+taxonomy:
+  task: depth-completion
+code: https://github.com/XinJCheng/CSPN
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit not stated. ResNet encoder initialized with ImageNet pretraining, supervised, sparse samples preserved. Row MC+CSPN+ACSPF (Ours).
+  protocol_id: null
+  metric: rmse
+  value: 0.112
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. ResNet encoder initialized with ImageNet pretraining, supervised, sparse samples preserved. Row MC+CSPN+ACSPF (Ours).
+  protocol_id: null
+  metric: abs_rel
+  value: 0.015
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. Table 1 does not print a unit for RMSE. Table 3 is on the KITTI odometry dataset with 500 sampled points, not on the depth completion benchmark; the text says results were submitted to the KITTI depth completion challenge but prints no numbers for it. Also reported and not recorded: threshold accuracies, ablation rows, memory and time, stereo matching on Scene Flow and KITTI Stereo 2012 and 2015. Only the depth completion part is recorded.'

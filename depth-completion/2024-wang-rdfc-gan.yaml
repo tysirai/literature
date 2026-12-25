@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RDFC-GAN: RGB-Depth Fusion CycleGAN for Indoor Depth Completion'
+  authors:
+  - Haowen Wang
+  - Zhengping Che
+  - Yufan Yang
+  - Mingyuan Wang
+  - Zhiyuan Xu
+  - Xiuquan Qiao
+  - Mengshi Qi
+  - Feifei Feng
+  - Jian Tang
+  year: 2024
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2024.3388004
+  arxiv: '2306.03584'
+method: RDFC-GAN
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: 'Test set. 500 samples. Depth and image. Unit not stated. Setting C: the 500 samples are drawn from the reconstructed (ground truth) depth map. Trained on the training set and the unlabeled images, input 304x228, frozen pretrained PSPNet (ResNet-50) segmentation.'
+  protocol_id: null
+  metric: rmse
+  value: 0.094
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: 'Test set. 500 samples. Depth and image. Ratio. Setting C: the 500 samples are drawn from the reconstructed (ground truth) depth map. Trained on the training set and the unlabeled images, input 304x228, frozen pretrained PSPNet (ResNet-50) segmentation.'
+  protocol_id: null
+  metric: abs_rel
+  value: 0.012
+  source: Table I
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: Setting A of Table I on NYU Depth v2 (raw sensor depth map as input, RMSE 0.120, Rel 0.012), SUN RGB-D (Table II), threshold accuracies, Chamfer distance and F1 of point clouds, 3D object detection on completed depth and ablation tables. Table I has two sampled-input settings on NYU Depth v2 (B and C), both recorded and told apart in protocol_stated. Setting B of Table I (samples from the raw depth map, training against the raw depth) is a raw sensor setting and is not recorded.'

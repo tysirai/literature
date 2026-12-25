@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sparse-to-Dense: Depth Prediction from Sparse Depth Samples and a Single Image'
+  authors:
+  - Fangchang Ma
+  - Sertac Karaman
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1709.07492'
+method: Sparse-to-Dense
+taxonomy:
+  task: depth-completion
+code: https://github.com/fangchangma/sparse-to-dense
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: Sparse-to-Dense RGBd
+  protocol_stated: Test set. 200 samples. Depth and image. Unit m. ResNet encoder pretrained on ImageNet, supervised, column Ours-RGBd.
+  protocol_id: null
+  metric: rmse
+  value: 0.23
+  source: Table II
+  checked: false
+  notes: Table II prints no unit; the unit is taken from the RMSE plot axis and the text on RMSE.
+- dataset: NYU-Depth-v2
+  method: Sparse-to-Dense RGBd
+  protocol_stated: Test set. 200 samples. Depth and image. Ratio. ResNet encoder pretrained on ImageNet, supervised, column Ours-RGBd.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.044
+  source: Table II
+  checked: false
+- dataset: NYU-Depth-v2
+  method: Sparse-to-Dense sd
+  protocol_stated: Test set. 200 samples. Depth only. Unit m. ResNet encoder pretrained on ImageNet, supervised, column Ours-sd.
+  protocol_id: null
+  metric: rmse
+  value: 0.259
+  source: Table II
+  checked: false
+  notes: Table II prints no unit; the unit is taken from the RMSE plot axis and the text on RMSE.
+- dataset: NYU-Depth-v2
+  method: Sparse-to-Dense sd
+  protocol_stated: Test set. 200 samples. Depth only. Ratio. ResNet encoder pretrained on ImageNet, supervised, column Ours-sd.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.054
+  source: Table II
+  checked: false
+notes: 'Read arXiv v2. Sparse depth samples are drawn at random from the ground truth depth; the stated number is the expected number. Table II also gives 20 and 50 samples for both variants, and an RGB-only variant, not recorded. Also reported: delta accuracies, ablations with 100 samples (Table I), KITTI odometry with a random subset of 3200 test images (Table III), and applications to SLAM maps and LiDAR super-resolution.'

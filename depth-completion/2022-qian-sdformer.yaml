@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SDformer: Efficient End-to-End Transformer for Depth Completion'
+  authors:
+  - Jian Qian
+  - Miao Sun
+  - Ashley Lee
+  - Jie Li
+  - Shenglong Zhuo
+  - Patrick Yin Chiang
+  year: 2022
+  venue: International Conference on Industrial Automation, Robotics and Control Engineering (IARCE)
+  doi: 10.1109/IARCE57187.2022.00021
+  arxiv: '2409.08159'
+method: SDformer
+taxonomy:
+  task: depth-completion
+code: https://github.com/JamesQian11/SDformer-for-Depth-Completion
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Window-based transformer encoder-decoder, supervised training.
+  protocol_id: null
+  metric: rmse
+  value: 809.78
+  source: Table II
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Window-based transformer encoder-decoder, supervised training.
+  protocol_id: null
+  metric: mae
+  value: 222.32
+  source: Table II
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Samples not stated. Depth and image. Unit m. Window-based transformer encoder-decoder, supervised training.
+  protocol_id: null
+  metric: rmse
+  value: 0.097
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. Samples not stated. Depth and image. Ratio. Window-based transformer encoder-decoder, supervised training.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.013
+  source: Table I
+  checked: false
+  notes: The column header of Table I prints REL (m); the value is printed as a ratio.
+notes: 'Read arXiv v1. Not recorded: iRMSE and iMAE, threshold accuracies, parameters, FLOPs and ablations on NYUv2 (Tables III and IV). The paper does not state the number of sparse depth samples on NYUv2. The KITTI model has 1.44M parameters and the NYUv2 model 6.77M.'

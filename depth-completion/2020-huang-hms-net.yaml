@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HMS-Net: Hierarchical Multi-Scale Sparsity-Invariant Network for Sparse Depth Completion'
+  authors:
+  - Zixuan Huang
+  - Junming Fan
+  - Shenggan Cheng
+  - Shuai Yi
+  - Xiaogang Wang
+  - Hongsheng Li
+  year: 2020
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/TIP.2019.2960589
+  arxiv: '1808.08685'
+method: HMS-Net
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: HMS-Net w/o RGB
+  protocol_stated: Test set. Depth only. Unit mm. Supervised, L2 loss, no RGB guidance.
+  protocol_id: null
+  metric: rmse
+  value: 937.48
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: HMS-Net w/o RGB
+  protocol_stated: Test set. Depth only. Unit mm. Supervised, L2 loss, no RGB guidance.
+  protocol_id: null
+  metric: mae
+  value: 258.48
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: HMS-Net w/ RGB
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, L2 loss, RGB sub-network (first six blocks of ERFNet) pretrained on Cityscapes.
+  protocol_id: null
+  metric: rmse
+  value: 841.78
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: HMS-Net w/ RGB
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, L2 loss, RGB sub-network (first six blocks of ERFNet) pretrained on Cityscapes.
+  protocol_id: null
+  metric: mae
+  value: 253.47
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: HMS-Net w/o RGB
+  protocol_stated: Test set. 200 samples. Depth only. Unit not stated. Supervised, training on the 249 training scenes.
+  protocol_id: null
+  metric: rmse
+  value: 0.233
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: HMS-Net w/o RGB
+  protocol_stated: Test set. 200 samples. Depth only. Ratio. Supervised, training on the 249 training scenes.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.044
+  source: Table 4
+  checked: false
+  notes: The text says "REL in meters"; the printed values are ratios.
+- dataset: NYU-Depth-v2
+  method: HMS-Net w/ RGB
+  protocol_stated: Test set. 200 samples. Depth and image. Unit not stated. Supervised, training on the 249 training scenes. RGB sub-network pretrained on Cityscapes.
+  protocol_id: null
+  metric: rmse
+  value: 0.212
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: HMS-Net w/ RGB
+  protocol_stated: Test set. 200 samples. Depth and image. Ratio. Supervised, training on the 249 training scenes. RGB sub-network pretrained on Cityscapes.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.041
+  source: Table 4
+  checked: false
+  notes: The text says "REL in meters"; the printed values are ratios.
+notes: 'Read arXiv v2. Also reported and not recorded: iRMSE and iMAE on KITTI, NYUv2 with 20 and 50 samples, ablation and encoder-decoder structure comparisons on the KITTI validation set (Tables 2 and 3), and robustness to noise and sparsity (curves). The text gives the unit of REL on NYUv2 as meters, although REL is a relative error.'

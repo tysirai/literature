@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Bilateral Propagation Network for Depth Completion
+  authors:
+  - Jie Tang
+  - Fei-Peng Tian
+  - Boshi An
+  - Jian Li
+  - Ping Tan
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.00932
+  arxiv: '2403.11270'
+method: BP-Net
+taxonomy:
+  task: depth-completion
+code: https://github.com/kakaxi314/BP-Net
+weights: https://github.com/kakaxi314/BP-Net
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained from scratch.
+  protocol_id: null
+  metric: rmse
+  value: 684.9
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained from scratch.
+  protocol_id: null
+  metric: mae
+  value: 194.69
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, trained from scratch.
+  protocol_id: null
+  metric: rmse
+  value: 0.089
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, trained from scratch.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.012
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The REL values are ratios. The supplementary Tables 2 and 3 repeat the values of Table 1. Not recorded: iRMSE, iMAE, the threshold accuracies and the ablation studies on NYUv2.'

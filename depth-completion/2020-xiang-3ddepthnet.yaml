@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: '3dDepthNet: Point Cloud Guided Depth Completion Network for Sparse Depth and Single Color Image'
+  authors:
+  - Rui Xiang
+  - Feng Zheng
+  - Huapeng Su
+  - Zhe Zhang
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2003.09175'
+method: 3dDepthNet
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained from scratch.
+  protocol_id: null
+  metric: rmse
+  value: 798.44
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, trained from scratch.
+  protocol_id: null
+  metric: mae
+  value: 226.27
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Validation set. Depth and image. Unit mm. Supervised, trained from scratch.
+  protocol_id: null
+  metric: rmse
+  value: 693.23
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Validation set. Depth and image. Unit mm. Supervised, trained from scratch.
+  protocol_id: null
+  metric: mae
+  value: 208.96
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Also reports iRMSE, iMAE, runtime and a test on sub-sampled LiDAR input (values only in a plot). Table 4 (ablation on the validation set) repeats the values of Table 3 for the full model. The model is trained on the data of one camera and then fine-tuned on both cameras.

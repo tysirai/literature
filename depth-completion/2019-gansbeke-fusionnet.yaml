@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Sparse and Noisy LiDAR Completion with RGB Guidance and Uncertainty
+  authors:
+  - Wouter Van Gansbeke
+  - Davy Neven
+  - Bert De Brabandere
+  - Luc Van Gool
+  year: 2019
+  venue: 16th International Conference on Machine Vision Applications (MVA)
+  doi: 10.23919/MVA.2019.8757939
+  arxiv: '1902.05356'
+method: FusionNet
+taxonomy:
+  task: depth-completion
+code: https://github.com/wvangansbeke/Sparse-Depth-Completion
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: FusionNet (RGB)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, ERFNet global branch pretrained on Cityscapes, stacked hourglass local branch.
+  protocol_id: null
+  metric: rmse
+  value: 773
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: FusionNet (RGB)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, ERFNet global branch pretrained on Cityscapes, stacked hourglass local branch.
+  protocol_id: null
+  metric: mae
+  value: 215
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: FusionNet (without RGB)
+  protocol_stated: Test set. Depth only. Unit mm. Supervised. Row of FusionNet without RGB.
+  protocol_id: null
+  metric: rmse
+  value: 923
+  source: Table 3
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: FusionNet (without RGB)
+  protocol_stated: Test set. Depth only. Unit mm. Supervised. Row of FusionNet without RGB.
+  protocol_id: null
+  metric: mae
+  value: 249
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: running time, ablation on the selected KITTI validation set (Table 2). The introduction says the method does not require additional data, while the implementation section says the global network is an ERFNet pretrained on Cityscapes.'

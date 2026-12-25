@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Depth Coefficients for Depth Completion
+  authors:
+  - Saif Imran
+  - Yunfei Long
+  - Xiaoming Liu
+  - Daniel Morris
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR.2019.01273
+  arxiv: '1903.05421'
+method: Depth Coefficients
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: DC-all
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, uniform sampling, ResNet-34, 80-channel Depth Coefficients with cross-entropy loss, column Ours-all.
+  protocol_id: null
+  metric: rmse
+  value: 0.118
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DC-all
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, uniform sampling, ResNet-34, 80-channel Depth Coefficients with cross-entropy loss, column Ours-all.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.013
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DC-3coeff
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, uniform sampling, ResNet-34, 80-channel Depth Coefficients with cross-entropy loss, column Ours-3coeff.
+  protocol_id: null
+  metric: rmse
+  value: 0.131
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: DC-3coeff
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, uniform sampling, ResNet-34, 80-channel Depth Coefficients with cross-entropy loss, column Ours-3coeff.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.013
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: MAE, threshold accuracies, tMAE and tRMSE on NYUv2, KITTI with 16-row lidar on the validation set (Tables 2 and 5), KITTI with 64, 32 and 16 rows in an ablation that names no split (Table 3), NYUv2 ablation of input and loss (Table 4), 3D object detection (Table 6).'

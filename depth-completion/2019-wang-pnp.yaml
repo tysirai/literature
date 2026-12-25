@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Plug-and-Play: Improve Depth Prediction via Sparse Data Propagation'
+  authors:
+  - Tsun-Hsuan Wang
+  - Fu-En Wang
+  - Juan-Ting Lin
+  - Yi-Hsuan Tsai
+  - Wei-Chen Chiu
+  - Min Sun
+  year: 2019
+  venue: International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA.2019.8794404
+  arxiv: '1812.08350'
+method: PnP
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  method: PnP + Ma et al.
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. PnP module applied at inference to the pretrained network of Ma et al., L1 loss, 5 iterations, no retraining.
+  protocol_id: null
+  metric: rmse
+  value: 0.1782
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: PnP + Ma et al.
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. PnP module applied at inference to the pretrained network of Ma et al., L1 loss, 5 iterations, no retraining. Column MRE.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.0315
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: PnP + Jaritz et al.
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. PnP module applied at inference to the pretrained network of Jaritz et al., L1 loss, 5 iterations, no retraining.
+  protocol_id: null
+  metric: rmse
+  value: 0.1598
+  source: Table I
+  checked: false
+- dataset: NYU-Depth-v2
+  method: PnP + Jaritz et al.
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. PnP module applied at inference to the pretrained network of Jaritz et al., L1 loss, 5 iterations, no retraining. Column MRE.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.032
+  source: Table I
+  checked: false
+notes: 'Read arXiv v2. Table II has KITTI Depth Completion rows (PnP with Uhrig et al. and Chodosh et al., depth only) but the paper does not name the split, so they are not recorded. The other KITTI rows of Table II use the KITTI Odometry dataset. Also reported and not recorded: MAE and threshold accuracies on NYUv2, PnP on RGB-only depth estimators (100 samples), PnP with Uhrig et al. on NYUv2 (3466 samples), LiDAR simulations on SYNTHIA, inference time. In Table I the MAE of Ma et al. with PnP is printed as 0.0087 with a gain of 22.7 percent over 0.1125, which do not agree.'

@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Depth Completion From Sparse LiDAR Data With Depth-Normal Constraints
+  authors:
+  - Yan Xu
+  - Xinge Zhu
+  - Jianping Shi
+  - Guofeng Zhang
+  - Hujun Bao
+  - Hongsheng Li
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV.2019.00290
+  arxiv: '1910.06727'
+method: Depth completion with depth-normal constraints
+taxonomy:
+  task: depth-completion
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, U-Net with ResNet-34 variant encoder, normal and confidence branches, diffusion refinement.
+  protocol_id: null
+  metric: rmse
+  value: 777.05
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, U-Net with ResNet-34 variant encoder, normal and confidence branches, diffusion refinement.
+  protocol_id: null
+  metric: mae
+  value: 235.17
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: iRMSE, iMAE, threshold accuracies on NYUv2, ablation on the KITTI validation set (Table 2, full model RMSE 811.07), curves of Figure 7. Table 3 states millimeters for NYUv2 RMSE values such as 0.112. The text names the official data split for NYUv2 without giving the number of test images, and Figure 7 refers to NYU validation sets. The NYU Depth v2 table names only the official data split and not the test set, and its caption gives millimetres for values that look like metres, so its values are not recorded.'

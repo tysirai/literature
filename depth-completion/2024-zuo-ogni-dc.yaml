@@ -1,0 +1,115 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'OGNI-DC: Robust Depth Completion with Optimization-Guided Neural Iterations'
+  authors:
+  - Yiming Zuo
+  - Jia Deng
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.11711'
+method: OGNI-DC
+taxonomy:
+  task: depth-completion
+code: https://github.com/princeton-vl/OGNI-DC
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: OGNI-DC (L1)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, L1 loss, CompletionFormer backbone, no random masking, average over the original and flipped inputs.
+  protocol_id: null
+  metric: rmse
+  value: 747.64
+  source: Table 4
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: OGNI-DC (L1)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, L1 loss, CompletionFormer backbone, no random masking, average over the original and flipped inputs.
+  protocol_id: null
+  metric: mae
+  value: 182.29
+  source: Table 4
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: OGNI-DC (L1 + L2)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, L1 and L2 loss, CompletionFormer backbone, no random masking, average over the original and flipped inputs.
+  protocol_id: null
+  metric: rmse
+  value: 708.38
+  source: Table 4
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: OGNI-DC (L1 + L2)
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised, L1 and L2 loss, CompletionFormer backbone, no random masking, average over the original and flipped inputs.
+  protocol_id: null
+  metric: mae
+  value: 193.2
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: OGNI-DC (L1 + L2)
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, L1 and L2 loss, CompletionFormer backbone, no random masking.
+  protocol_id: null
+  metric: rmse
+  value: 0.087
+  source: Table 4
+  checked: false
+- dataset: NYU-Depth-v2
+  method: OGNI-DC (L1 + L2)
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, L1 and L2 loss, CompletionFormer backbone, no random masking.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.011
+  source: Table 4
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: OGNI-DC (with masking)
+  protocol_stated: Validation set. Depth and image. Unit mm. Supervised, CompletionFormer backbone, one model trained with random masking of the sparse depth, 64 lines.
+  protocol_id: null
+  metric: rmse
+  value: 749.8
+  source: Table 2
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: OGNI-DC (with masking)
+  protocol_stated: Validation set. Depth and image. Unit mm. Supervised, CompletionFormer backbone, one model trained with random masking of the sparse depth, 64 lines.
+  protocol_id: null
+  metric: mae
+  value: 192.9
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: OGNI-DC (with masking)
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, CompletionFormer backbone, one model trained with 500 samples and random masking of the sparse depth.
+  protocol_id: null
+  metric: rmse
+  value: 0.089
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: OGNI-DC (with masking)
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, CompletionFormer backbone, one model trained with 500 samples and random masking of the sparse depth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.012
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: OGNI-DC (with masking)
+  protocol_stated: Test set. 200 samples. Depth and image. Unit m. Supervised, CompletionFormer backbone, one model trained with 500 samples and random masking of the sparse depth.
+  protocol_id: null
+  metric: rmse
+  value: 0.124
+  source: Table 3
+  checked: false
+- dataset: NYU-Depth-v2
+  method: OGNI-DC (with masking)
+  protocol_stated: Test set. 200 samples. Depth and image. Ratio. Supervised, CompletionFormer backbone, one model trained with 500 samples and random masking of the sparse depth.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.018
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Table 4 does not name the split in its caption; the text calls it the standard NYUv2 and KITTI benchmarks and the introduction names the KITTI online benchmark. Not recorded: iRMSE, iMAE, NYUv2 with 20000, 5000, 1000, 100, 50 and 5 samples, KITTI with 32, 16 and 8 lines, the zero-shot tests on VOID and DDAD, runtime, the ablations, and the supplementary Table b (KITTI validation set, models retrained with 10000 training images, 64 lines RMSE 813.7 and MAE 205.4).'

@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: A concise but high-performing network for image guided depth completion in autonomous driving
+  authors:
+  - Moyun Liu
+  - Bing Chen
+  - Youping Chen
+  - Jingming Xie
+  - Lei Yao
+  - Yang Zhang
+  - Joey Tianyi Zhou
+  year: 2024
+  venue: Knowledge-Based Systems
+  doi: 10.1016/j.knosys.2024.111877
+  arxiv: '2401.15902'
+method: CHNet
+taxonomy:
+  task: depth-completion
+code: https://github.com/lmomoy/CHNet
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  method: CHNet-S
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised.
+  protocol_id: null
+  metric: rmse
+  value: 734.83
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: CHNet-S
+  protocol_stated: Test set. Depth and image. Unit not stated. Supervised.
+  protocol_id: null
+  metric: mae
+  value: 213.48
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: CHNet-L
+  protocol_stated: Test set. Depth and image. Unit mm. Supervised.
+  protocol_id: null
+  metric: rmse
+  value: 728.23
+  source: Table 1
+  checked: false
+- dataset: KITTI-Depth-Completion
+  method: CHNet-L
+  protocol_stated: Test set. Depth and image. Unit not stated. Supervised.
+  protocol_id: null
+  metric: mae
+  value: 209.89
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  method: CHNet-S
+  protocol_stated: Test set. 500 samples. Depth and image. Unit not stated. Supervised, trained on 50K images, input 304x228.
+  protocol_id: null
+  metric: rmse
+  value: 0.099
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  method: CHNet-S
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, trained on 50K images, input 304x228.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.016
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Only CHNet-S is reported on NYU Depth v2. Also reported and not recorded: iRMSE, iMAE, parameters, FLOPs, speed, threshold accuracies, sub-sampled lidar densities (Figure 6, plot) and ablations. The paper says the code will be available at the printed link.'

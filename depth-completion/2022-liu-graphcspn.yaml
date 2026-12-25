@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GraphCSPN: Geometry-Aware Depth Completion via Dynamic GCNs'
+  authors:
+  - Xin Liu
+  - Xiaofei Shao
+  - Bo Wang
+  - Yali Li
+  - Shengjin Wang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.10758'
+method: GraphCSPN
+taxonomy:
+  task: depth-completion
+code: https://github.com/xinliu20/GraphCSPN_ECCV2022
+weights: null
+tysirai_model: null
+results:
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. Supervised, encoder-decoder with residual network encoder, 3 propagation steps.
+  protocol_id: null
+  metric: rmse
+  value: 0.09
+  source: Table 1
+  checked: false
+  notes: Same value in Table 3. The unit is taken from the axis of Fig. 6 and the text on NYU Depth v2 RMSE.
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. Supervised, encoder-decoder with residual network encoder, 3 propagation steps.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.012
+  source: Table 1
+  checked: false
+  notes: Same value in Table 3.
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit not stated. Supervised, encoder-decoder with residual network encoder, 3 propagation steps.
+  protocol_id: null
+  metric: rmse
+  value: 738.41
+  source: Table 4
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit not stated. Supervised, encoder-decoder with residual network encoder, 3 propagation steps.
+  protocol_id: null
+  metric: mae
+  value: 199.31
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: iRMSE, iMAE, threshold accuracies, KITTI in the version of Ma and Karaman with a random subset of 3200 test sequence images (Table 2), ablation studies on NYU Depth v2 including other numbers of samples (200, 400, 600, 800; Table 8, and 800 samples in the text).'

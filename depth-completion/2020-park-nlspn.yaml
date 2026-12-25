@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Non-Local Spatial Propagation Network for Depth Completion
+  authors:
+  - Jinsun Park
+  - Kyungdon Joo
+  - Zhe Hu
+  - Chi-Kuei Liu
+  - In So Kweon
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.10042'
+method: NLSPN
+taxonomy:
+  task: depth-completion
+code: https://github.com/zzangjinsun/NLSPN_ECCV20
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. ResNet34 encoder-decoder, supervised, L1 and L2 losses.
+  protocol_id: null
+  metric: rmse
+  value: 741.68
+  source: Table 2
+  checked: false
+- dataset: KITTI-Depth-Completion
+  protocol_stated: Test set. Depth and image. Unit mm. ResNet34 encoder-decoder, supervised, L1 and L2 losses.
+  protocol_id: null
+  metric: mae
+  value: 199.59
+  source: Table 2
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Unit m. ResNet34 encoder-decoder, supervised, L1 loss, 50K training images.
+  protocol_id: null
+  metric: rmse
+  value: 0.092
+  source: Table 1
+  checked: false
+- dataset: NYU-Depth-v2
+  protocol_stated: Test set. 500 samples. Depth and image. Ratio. ResNet34 encoder-decoder, supervised, L1 loss, 50K training images.
+  protocol_id: null
+  metric: abs_rel
+  value: 0.012
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: iRMSE, iMAE and threshold accuracies, ablations on the KITTI validation set with a 10K training subset (Table 3), number of parameters.'
