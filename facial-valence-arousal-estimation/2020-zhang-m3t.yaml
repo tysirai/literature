@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: '$M^3$T: Multi-Modal Continuous Valence-Arousal Estimation in the Wild'
+  authors:
+  - Yuan-Hang Zhang
+  - Rulin Huang
+  - Jiabei Zeng
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2002.02957'
+  coverage: partial
+method: M3T
+taxonomy:
+  task: facial-valence-arousal-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Aff-Wild2
+  method: Ours, scratch + SE (V) / SE (A)
+  protocol_stated: 'Valence. Aff-Wild2 validation set of the ABAW 2020 challenge, as the paper names it (the official validation set). Input: video frames only, the visual sub-network without audio at test time. Trained from scratch on Aff-Wild2; its 2D features come from an emotion model pretrained on AffectNet, RAF-DB and private images, and from a TCAE trained on VoxCeleb1 and VoxCeleb2. Column Valence of the CCC, as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.33
+  source: Table I
+  checked: false
+- dataset: Aff-Wild2
+  method: Ours, scratch + SE (V) / SE (A)
+  protocol_stated: 'Arousal. Aff-Wild2 validation set of the ABAW 2020 challenge, as the paper names it (the official validation set). Input: video frames only, the visual sub-network without audio at test time. Trained from scratch on Aff-Wild2; its 2D features come from an emotion model pretrained on AffectNet, RAF-DB and private images, and from a TCAE trained on VoxCeleb1 and VoxCeleb2. Column Arousal of the CCC, as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.48
+  source: Table I
+  checked: false
+- dataset: Aff-Wild2
+  method: Ours, scratch + SE (V) / SE (A)
+  protocol_stated: 'Mean of valence and arousal. Aff-Wild2 validation set of the ABAW 2020 challenge, as the paper names it (the official validation set). Input: video frames only, the visual sub-network without audio at test time. Trained from scratch on Aff-Wild2; its 2D features come from an emotion model pretrained on AffectNet, RAF-DB and private images, and from a TCAE trained on VoxCeleb1 and VoxCeleb2. Column Mean of the CCC, as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.4
+  source: Table I
+  checked: false
+- dataset: Aff-Wild2
+  method: Ours, scratch + VoxCeleb2 pretrain
+  protocol_stated: 'Valence. Aff-Wild2 validation set of the ABAW 2020 challenge, as the paper names it (the official validation set). Input: video frames only, the visual sub-network without audio at test time. Its 3D backbone pretrained on VoxCeleb2, then trained on Aff-Wild2; its 2D features come from an emotion model pretrained on AffectNet, RAF-DB and private images, and from a TCAE trained on VoxCeleb1 and VoxCeleb2. Column Valence of the CCC, as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.33
+  source: Table I
+  checked: false
+- dataset: Aff-Wild2
+  method: Ours, scratch + VoxCeleb2 pretrain
+  protocol_stated: 'Arousal. Aff-Wild2 validation set of the ABAW 2020 challenge, as the paper names it (the official validation set). Input: video frames only, the visual sub-network without audio at test time. Its 3D backbone pretrained on VoxCeleb2, then trained on Aff-Wild2; its 2D features come from an emotion model pretrained on AffectNet, RAF-DB and private images, and from a TCAE trained on VoxCeleb1 and VoxCeleb2. Column Arousal of the CCC, as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.51
+  source: Table I
+  checked: false
+- dataset: Aff-Wild2
+  method: Ours, scratch + VoxCeleb2 pretrain
+  protocol_stated: 'Mean of valence and arousal. Aff-Wild2 validation set of the ABAW 2020 challenge, as the paper names it (the official validation set). Input: video frames only, the visual sub-network without audio at test time. Its 3D backbone pretrained on VoxCeleb2, then trained on Aff-Wild2; its 2D features come from an emotion model pretrained on AffectNet, RAF-DB and private images, and from a TCAE trained on VoxCeleb1 and VoxCeleb2. Column Mean of the CCC, as printed.'
+  protocol_id: null
+  metric: ccc
+  value: 0.42
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. The paper describes an audio-visual model, M3T, and reports on the official validation set of ABAW 2020 (Aff-Wild2). Recorded: the visual-only rows of its own visual network in Table I (the two rows under Ours, scratch), with the mean as printed. Not recorded: the audio-visual rows (Concat fusion, which the paper presents as its best model with a mean CCC of 0.44, and Attn. fusion), the audio row (GRU, scratch), the rows under Ours, scratch, w/o MTL (an ablation without multi-task learning), and the rows of other challenge entries (Baseline (PatchGAN), AEG-CD-ZS and SENet-50, fine-tuned), which are cited. The paper states that its audio-visual models do not use VoxCeleb2 pretraining.'

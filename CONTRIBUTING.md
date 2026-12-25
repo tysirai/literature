@@ -52,11 +52,12 @@ A paper that proposes a method and also compares it with values cited from other
       | `nds` | in `3d-object-detection`: the nuScenes detection score, a weighted sum of the mean average precision and of five error terms (translation, scale, orientation, velocity, attribute) | percent |
       | `map` | in `3d-object-detection`: the mean average precision over the classes of nuScenes, with matching by the distance between the box centres | percent |
       | `aph` | in `3d-object-detection`: the average precision weighted by the heading accuracy, on the Waymo Open Dataset | percent |
-      | `rmse` | in `depth-completion` and `monocular-depth-estimation`: the root mean squared error of the depth | the unit that `protocol_stated` names (millimetres on the KITTI depth completion benchmark, metres elsewhere) |
+      | `rmse` | in `depth-completion` and `monocular-depth-estimation`: the root mean squared error of the depth. In `facial-valence-arousal-estimation`: the root mean squared error of the valence or of the arousal | in `facial-valence-arousal-estimation` the scale of the labels, which `protocol_stated` names; else the unit that `protocol_stated` names (millimetres on the KITTI depth completion benchmark, metres elsewhere) |
       | `abs_rel` | in `depth-completion` and `monocular-depth-estimation`: the mean absolute relative error of the depth | ratio, or percent when `protocol_stated` says so |
       | `angular_error` | in `gaze-estimation`: the mean angle between the predicted and the reference gaze direction | degrees |
       | `wer` | in `lip-reading`: the word error rate of the recognized sentences (lower is better) | percent |
       | `uar` | in `facial-micro-expression-recognition`: the unweighted average recall, the mean of the recalls of the classes | percent |
+      | `ccc` | in `facial-valence-arousal-estimation`: the concordance correlation coefficient between the predicted and the reference values, for valence, for arousal or their mean; `protocol_stated` says which | a ratio from -1 to 1, as printed |
       | `accuracy_one_off` | in `facial-age-estimation`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 

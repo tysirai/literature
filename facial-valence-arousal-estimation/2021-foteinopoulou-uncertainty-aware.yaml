@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: Estimating continuous affect with label uncertainty
+  authors:
+  - Niki Maria Foteinopoulou
+  - Christos Tzelepis
+  - Ioannis Patras
+  year: 2021
+  venue: 9th International Conference on Affective Computing and Intelligent Interaction (ACII)
+  doi: 10.1109/acii52823.2021.9597425
+  arxiv: null
+method: uncertainty-aware regressor
+taxonomy:
+  task: facial-valence-arousal-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AffectNet-VA
+  method: wideResNet proposed
+  protocol_stated: Arousal. Evaluation set of AffectNet (the paper does not name it as validation or test set), single image input, networks trained on the manually annotated AffectNet samples of the eight categories (over 290,000 samples); split not stated; column Arousal RMSE; scale of the labels not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.3483
+  source: Table IV
+  checked: false
+- dataset: AffectNet-VA
+  method: wideResNet proposed
+  protocol_stated: Valence. Evaluation set of AffectNet (the paper does not name it as validation or test set), single image input, networks trained on the manually annotated AffectNet samples of the eight categories (over 290,000 samples); split not stated; column Valence RMSE; scale of the labels not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.4061
+  source: Table IV
+  checked: false
+- dataset: AffectNet-VA
+  method: VGG16 proposed
+  protocol_stated: Arousal. Evaluation set of AffectNet (the paper does not name it as validation or test set), single image input, networks trained on the manually annotated AffectNet samples of the eight categories (over 290,000 samples); split not stated; column Arousal RMSE; scale of the labels not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.343
+  source: Table IV
+  checked: false
+- dataset: AffectNet-VA
+  method: VGG16 proposed
+  protocol_stated: Valence. Evaluation set of AffectNet (the paper does not name it as validation or test set), single image input, networks trained on the manually annotated AffectNet samples of the eight categories (over 290,000 samples); split not stated; column Valence RMSE; scale of the labels not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.404
+  source: Table IV
+  checked: false
+- dataset: AffectNet-VA
+  method: ResNet18 (pretrained) proposed
+  protocol_stated: Arousal. Evaluation set of AffectNet (the paper does not name it as validation or test set), single image input, networks trained on the manually annotated AffectNet samples of the eight categories (over 290,000 samples); split not stated; column Arousal RMSE; scale of the labels not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.3449
+  source: Table IV
+  checked: false
+- dataset: AffectNet-VA
+  method: ResNet18 (pretrained) proposed
+  protocol_stated: Valence. Evaluation set of AffectNet (the paper does not name it as validation or test set), single image input, networks trained on the manually annotated AffectNet samples of the eight categories (over 290,000 samples); split not stated; column Valence RMSE; scale of the labels not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.387
+  source: Table IV
+  checked: false
+notes: Read the open-access copy of the publisher. Table IV gives, for three backbones, the arousal and valence RMSE and PCC on AffectNet; only the RMSE of the rows marked proposed is recorded. The PCC is not a metric of this round and is not recorded. The rows without the word proposed are the same networks trained without variance prediction and with an MSE loss, and are not recorded. The paper does not state the scale of the AffectNet labels. The evaluation set is split into 3,858 clean and 141 noisy samples (Table III); the paper does not name it as the validation or the test set. The AMIGOS results (Table II for the PCC of the learned variance, Table V for the video results) use video and physiological responses and are not recorded.
