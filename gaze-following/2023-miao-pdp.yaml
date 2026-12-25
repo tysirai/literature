@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: Patch-level Gaze Distribution Prediction for Gaze Following
+  authors:
+  - Qiaomu Miao
+  - Minh Hoai
+  - Dimitris Samaras
+  year: 2023
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV56688.2023.00094
+  arxiv: '2211.11062'
+method: Patch Distribution Prediction (PDP)
+taxonomy:
+  task: gaze-following
+code: https://github.com/qiaomu-miao/gazefollowing_pdp
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: PDP (Ours)
+  protocol_stated: Test set. Ratio. Head crop and binary head position mask given, ResNet-50 scene and head backbones pretrained on Places and Eyediap, with depth map input. Spatial model without temporal attention.
+  protocol_id: null
+  metric: auroc
+  value: 0.934
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PDP (Ours)
+  protocol_stated: Test set. Ratio. Head crop and binary head position mask given, ResNet-50 scene and head backbones pretrained on Places and Eyediap, with depth map input. Pretrained on GazeFollow. Full model with temporal attention.
+  protocol_id: null
+  metric: auroc
+  value: 0.917
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PDP (Ours)
+  protocol_stated: Test set. Ratio. Head crop and binary head position mask given, ResNet-50 scene and head backbones pretrained on Places and Eyediap, with depth map input. Pretrained on GazeFollow. Full model with temporal attention.
+  protocol_id: null
+  metric: ap
+  value: 0.908
+  source: Table 2
+  checked: false
+- dataset: GazeFollow
+  method: PDP without depth (Ours w.o. dep.)
+  protocol_stated: Test set. Ratio. Head crop and binary head position mask given, ResNet-50 scene and head backbones pretrained on Places and Eyediap, without depth input. Spatial model without temporal attention.
+  protocol_id: null
+  metric: auroc
+  value: 0.928
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PDP without depth (Ours w.o. dep.)
+  protocol_stated: Test set. Ratio. Head crop and binary head position mask given, ResNet-50 scene and head backbones pretrained on Places and Eyediap, without depth input. Pretrained on GazeFollow. Full model with temporal attention.
+  protocol_id: null
+  metric: auroc
+  value: 0.907
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PDP without depth (Ours w.o. dep.)
+  protocol_stated: Test set. Ratio. Head crop and binary head position mask given, ResNet-50 scene and head backbones pretrained on Places and Eyediap, without depth input. Pretrained on GazeFollow. Full model with temporal attention.
+  protocol_id: null
+  metric: ap
+  value: 0.881
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: average and minimum distance on GazeFollow, distance on VideoAttentionTarget, ablations (Tables 3, 4 and S1) and AUC by annotation variance, given only as plots.'

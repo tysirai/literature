@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Eyes on VLM: Benchmarking Gaze Following and Social Gaze Prediction in Vision Language Models'
+  authors:
+  - Hengfei Wang
+  - Anshul Gupta
+  - Pierre Vuillecard
+  - Jean-Marc Odobez
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.19859'
+  coverage: partial
+method: null
+taxonomy:
+  task: gaze-following
+code: https://github.com/idiap/EyeVLM
+weights: null
+tysirai_model: null
+results:
+- dataset: VideoAttentionTarget
+  method: Gaze-LLE (ViT-B)
+  protocol_stated: Test set. Ratio. Head bounding box given, column APin/out. Re-evaluated by the authors of this paper, trained on GazeFollow and fine-tuned on the target dataset (FTspec).
+  protocol_id: null
+  metric: ap
+  value: 0.898
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Gaze-LLE (ViT-L)
+  protocol_stated: Test set. Ratio. Head bounding box given, column APin/out. Re-evaluated by the authors of this paper, trained on GazeFollow and fine-tuned on the target dataset (FTspec).
+  protocol_id: null
+  metric: ap
+  value: 0.903
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: MTGS-DINO-static
+  protocol_stated: Test set. Ratio. Head bounding box given, column APin/out. Re-evaluated by the authors of this paper, updated version with a DINOv2 backbone, trained on GazeFollow and fine-tuned on VSGaze.
+  protocol_id: null
+  metric: ap
+  value: 0.874
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: InternVL3.5-38B
+  protocol_stated: Test set. Ratio. Head bounding box given, column APin/out. Zero-shot, PRINCONTEXT-COT prompt.
+  protocol_id: null
+  metric: ap
+  value: 0.684
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Qwen3-VL-32B-Instruct
+  protocol_stated: Test set. Ratio. Head bounding box given, column APin/out. Zero-shot, PRINCONTEXT-COT prompt.
+  protocol_id: null
+  metric: ap
+  value: 0.674
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Qwen3-VL-8B-Instruct
+  protocol_stated: Test set. Ratio. Head bounding box given, column APin/out. Zero-shot, PRINCONTEXT-COT prompt.
+  protocol_id: null
+  metric: ap
+  value: 0.674
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Qwen3-VL-8B-Instruct FTspec
+  protocol_stated: Test set. Ratio. Head bounding box given, column APin/out. LoRA fine-tuning on GazeFollow and then on the target dataset (FTspec).
+  protocol_id: null
+  metric: ap
+  value: 0.787
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Qwen3-VL-8B-Instruct AllD/GFo
+  protocol_stated: Test set. Ratio. Head bounding box given, column APin/out. LoRA fine-tuning on GazeFollow, VideoAttentionTarget and ChildPlay for gaze following (AllD/GFo).
+  protocol_id: null
+  metric: ap
+  value: 0.786
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Qwen3-VL-8B-Instruct AllD/GFo+SG
+  protocol_stated: Test set. Ratio. Head bounding box given, column APin/out. LoRA fine-tuning on the three datasets for gaze following and social gaze prediction (AllD/GFo+SG).
+  protocol_id: null
+  metric: ap
+  value: 0.812
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Gaze following and social gaze prediction with vision-language models; the social gaze part (balanced subsets of VideoAttentionTarget and ChildPlay) is outside this topic. No AUC is reported. The specialized-model rows of Table 2 without an asterisk (Tonini, Hu, Gupta, Horanyi, Miao, Tafasca) are not recorded. Also reported and not recorded: L2 and angular errors on GazeFollow and VideoAttentionTarget, F1 of the in-frame decision, ChildPlay (Table 6), cross-dataset errors, a comparison with closed models on the first 1,000 GazeFollow test samples (Table 4), and ablations.'

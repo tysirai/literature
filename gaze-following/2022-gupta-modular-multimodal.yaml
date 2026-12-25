@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'A Modular Multimodal Architecture for Gaze Target Prediction: Application to Privacy-Sensitive Settings'
+  authors:
+  - Anshul Gupta
+  - Samy Tafasca
+  - Jean-Marc Odobez
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/CVPRW56347.2022.00552
+  arxiv: '2307.05158'
+method: Modular multimodal gaze target prediction architecture
+taxonomy:
+  task: gaze-following
+code: https://github.com/idiap/multimodal_gaze_target_prediction
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: Multimodal
+  protocol_stated: Test set. Ratio. Head bounding box of the target person given as input, image, depth and pose modalities, EfficientNet-B1 image and EfficientNet-B0 depth and pose encoders, gaze subnetwork pretrained on Gaze360, scene encoders on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 0.943
+  source: Table 1
+  checked: false
+- dataset: GazeFollow
+  method: Image
+  protocol_stated: Test set. Ratio. Head bounding box of the target person given as input, image modality only, EfficientNet-B1 encoder, gaze subnetwork pretrained on Gaze360, scene encoder on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 0.933
+  source: Table 1
+  checked: false
+- dataset: GazeFollow
+  method: Multimodal-privacy
+  protocol_stated: Test set. Ratio. Head bounding box of the target person given as input, privacy setting with depth and pose modalities only and the head crop taken from the pose image, gaze subnetwork pretrained on Gaze360, scene encoders on ImageNet.
+  protocol_id: null
+  metric: auroc
+  value: 0.928
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Image
+  protocol_stated: Test set. Ratio. Head bounding box of the target person given as input, image modality only, EfficientNet-B1 encoder, gaze subnetwork pretrained on Gaze360, scene encoder on ImageNet. Pretrained on GazeFollow.
+  protocol_id: null
+  metric: auroc
+  value: 0.918
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Image
+  protocol_stated: Test set. Ratio. Head bounding box of the target person given as input, image modality only, EfficientNet-B1 encoder, gaze subnetwork pretrained on Gaze360, scene encoder on ImageNet. Pretrained on GazeFollow.
+  protocol_id: null
+  metric: ap
+  value: 0.864
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Multimodal
+  protocol_stated: Test set. Ratio. Head bounding box of the target person given as input, image, depth and pose modalities, EfficientNet-B1 image and EfficientNet-B0 depth and pose encoders, gaze subnetwork pretrained on Gaze360, scene encoders on ImageNet. Pretrained on GazeFollow.
+  protocol_id: null
+  metric: auroc
+  value: 0.913
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Multimodal
+  protocol_stated: Test set. Ratio. Head bounding box of the target person given as input, image, depth and pose modalities, EfficientNet-B1 image and EfficientNet-B0 depth and pose encoders, gaze subnetwork pretrained on Gaze360, scene encoders on ImageNet. Pretrained on GazeFollow.
+  protocol_id: null
+  metric: ap
+  value: 0.879
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Pose
+  protocol_stated: Test set. Ratio. Head bounding box of the target person given as input, pose modality only, EfficientNet-B0 encoder, gaze subnetwork pretrained on Gaze360, scene encoder on ImageNet. Pretrained on GazeFollow.
+  protocol_id: null
+  metric: auroc
+  value: 0.904
+  source: Table 2
+  checked: false
+- dataset: VideoAttentionTarget
+  method: Pose
+  protocol_stated: Test set. Ratio. Head bounding box of the target person given as input, pose modality only, EfficientNet-B0 encoder, gaze subnetwork pretrained on Gaze360, scene encoder on ImageNet. Pretrained on GazeFollow.
+  protocol_id: null
+  metric: ap
+  value: 0.866
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Other variants exist and are not recorded, because only the three with the best AUC of each dataset are kept: Depth, Depth-privacy and Pose-privacy on both datasets, Pose on GazeFollow and Multimodal-privacy on VideoAttentionTarget. Image-NoSkip, Multimodal-NoMoDrop and Multimodal-Late are ablations. Also reported and not recorded: average and minimum distance on GazeFollow and distance on VideoAttentionTarget.'

@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: End-to-End Human-Gaze-Target Detection with Transformers
+  authors:
+  - Danyang Tu
+  - Xiongkuo Min
+  - Huiyu Duan
+  - Guodong Guo
+  - Guangtao Zhai
+  - Wei Shen
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.00224
+  arxiv: '2203.10433'
+method: HGTTR
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: HGTTR (ResNet-50)
+  protocol_stated: Test set. Ratio. Heads detected by the model, ResNet-50 backbone, initialized with DETR weights trained on COCO, column Real under AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.917
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: HGTTR (ResNet-50)
+  protocol_stated: Test set. Ratio. Heads detected by the model, ResNet-50 backbone, initialized with DETR weights trained on COCO, column Real under AUC, no temporal information.
+  protocol_id: null
+  metric: auroc
+  value: 0.893
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: HGTTR (ResNet-50)
+  protocol_stated: Test set. Ratio. Heads detected by the model, ResNet-50 backbone, initialized with DETR weights trained on COCO, column Real under AP, no temporal information.
+  protocol_id: null
+  metric: ap
+  value: 0.821
+  source: Table 1
+  checked: false
+- dataset: GazeFollow
+  method: HGTTR (ResNet-101)
+  protocol_stated: Test set. Ratio. Heads detected by the model, ResNet-101 backbone, initialized with DETR weights trained on COCO, column Real under AUC.
+  protocol_id: null
+  metric: auroc
+  value: 0.905
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: HGTTR (ResNet-101)
+  protocol_stated: Test set. Ratio. Heads detected by the model, ResNet-101 backbone, initialized with DETR weights trained on COCO, column Real under AUC, no temporal information.
+  protocol_id: null
+  metric: auroc
+  value: 0.904
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  method: HGTTR (ResNet-101)
+  protocol_stated: Test set. Ratio. Heads detected by the model, ResNet-101 backbone, initialized with DETR weights trained on COCO, column Real under AP, no temporal information.
+  protocol_id: null
+  metric: ap
+  value: 0.854
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. HGTTR detects the head boxes and the gaze targets together, so its values are in the Real columns of Table 1. Also reported and not recorded: distance errors and mAP of head and target pairs (Table 1), ablations (Tables 2 and 3), a test on DL Gaze (Table 4) and shared attention on VideoCoAtt (Table 5). The paper does not state whether the VideoAttentionTarget model was pretrained on GazeFollow.'

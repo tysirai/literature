@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GazeVLM: A Vision-Language Model for Multi-Task Gaze Understanding'
+  authors:
+  - Athul M. Mathew
+  - Haithem Hermassi
+  - Thariq Khalid
+  - Arshad Ali Khan
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2511.06348'
+method: GazeVLM
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. Qwen2.5-VL-3B-Instruct fine-tuned, RGB image and HHA-encoded monocular depth, face location of the person given in the text prompt, fine-tuned with GazeFollow and VideoAttentionTarget.
+  protocol_id: null
+  metric: auroc
+  value: 0.936
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Qwen2.5-VL-3B-Instruct fine-tuned, RGB image and HHA-encoded monocular depth, face location of the person given in the text prompt, fine-tuned with GazeFollow and VideoAttentionTarget.
+  protocol_id: null
+  metric: auroc
+  value: 0.948
+  source: Table 1
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Qwen2.5-VL-3B-Instruct fine-tuned, RGB image and HHA-encoded monocular depth, face location of the person given in the text prompt, fine-tuned with GazeFollow and VideoAttentionTarget.
+  protocol_id: null
+  metric: ap
+  value: 0.898
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: distance, minimum distance, angular error, object-level APob, and the input ablation of Table 2. The text states state-of-the-art scores on all metrics, while Table 1 shows a higher GazeFollow AUC (0.939) and a higher VideoAttentionTarget AP (0.908) for other methods.'

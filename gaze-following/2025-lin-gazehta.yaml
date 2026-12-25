@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GazeHTA: End-to-End Gaze Target Detection with Head-Target Association'
+  authors:
+  - Zhi-Yi Lin
+  - Jouh Yeong Chew
+  - Jan van Gemert
+  - Xucong Zhang
+  year: 2025
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA55743.2025.11128763
+  arxiv: '2404.10718'
+method: GazeHTA
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  protocol_stated: Test set. Ratio. Heads detected by the model (end-to-end, multi-person, from the scene image only), bipartite matching in the evaluation. Stable Diffusion backbone.
+  protocol_id: null
+  metric: auroc
+  value: 0.929
+  source: Table I
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Heads detected by the model (end-to-end, multi-person, from the scene image only), bipartite matching in the evaluation. Stable Diffusion backbone.
+  protocol_id: null
+  metric: auroc
+  value: 0.957
+  source: Table I
+  checked: false
+- dataset: VideoAttentionTarget
+  protocol_stated: Test set. Ratio. Heads detected by the model (end-to-end, multi-person, from the scene image only), bipartite matching in the evaluation. Stable Diffusion backbone.
+  protocol_id: null
+  metric: ap
+  value: 1.0
+  source: Table I
+  checked: false
+notes: 'Read arXiv v3. The model detects the heads itself; the paper states that the comparison with methods that take ground-truth head boxes is not strictly fair. Pseudo head labels from a RetinaFace detector are used in training. The AP of 1.000 is printed so in Tables I and II. The paper does not state whether the VideoAttentionTarget model was pretrained on GazeFollow. Not recorded: distance errors, head-target instance mAP, ablations and the DETR backbone variant (Table II).'

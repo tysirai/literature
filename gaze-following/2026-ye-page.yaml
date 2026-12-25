@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PAGE: Towards Practical Human-level Gaze Target Estimation'
+  authors:
+  - Zhoutong Ye
+  - Chengwen Zhang
+  - Zhaibin Cui
+  - Mingze Sun
+  - Jiaqi Liu
+  - Xiangwu Li
+  - Qingyang Wan
+  - Chang Liu
+  - Xutong Wang
+  - Huan-ang Gao
+  - Yu Mei
+  - Chun Yu
+  - Yuanchun Shi
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2607.04860'
+method: PaGE
+taxonomy:
+  task: gaze-following
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: GazeFollow
+  method: PaGE ViT-H+
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv3 ViT-H+ backbones for scene and head, one set of weights trained on GazeFollow, VideoAttentionTarget and ChildPlay together.
+  protocol_id: null
+  metric: auroc
+  value: 0.966
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PaGE ViT-H+
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv3 ViT-H+ backbones for scene and head, one set of weights trained on GazeFollow, VideoAttentionTarget and ChildPlay together.
+  protocol_id: null
+  metric: auroc
+  value: 0.972
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PaGE ViT-H+
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv3 ViT-H+ backbones for scene and head, one set of weights trained on GazeFollow, VideoAttentionTarget and ChildPlay together.
+  protocol_id: null
+  metric: ap
+  value: 0.951
+  source: Table 3
+  checked: false
+- dataset: GazeFollow
+  method: PaGE ViT-B Distill
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv3 ViT-B backbones for scene and head, distilled from PaGE ViT-H+ on unlabeled MPII and OpenImages V7 images, one set of weights trained on GazeFollow, VideoAttentionTarget and ChildPlay together.
+  protocol_id: null
+  metric: auroc
+  value: 0.966
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PaGE ViT-B Distill
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv3 ViT-B backbones for scene and head, distilled from PaGE ViT-H+ on unlabeled MPII and OpenImages V7 images, one set of weights trained on GazeFollow, VideoAttentionTarget and ChildPlay together.
+  protocol_id: null
+  metric: auroc
+  value: 0.969
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PaGE ViT-B Distill
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv3 ViT-B backbones for scene and head, distilled from PaGE ViT-H+ on unlabeled MPII and OpenImages V7 images, one set of weights trained on GazeFollow, VideoAttentionTarget and ChildPlay together.
+  protocol_id: null
+  metric: ap
+  value: 0.945
+  source: Table 3
+  checked: false
+- dataset: GazeFollow
+  method: PaGE ViT-S+ Distill
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv3 ViT-S+ backbones for scene and head, distilled from PaGE ViT-H+ on unlabeled MPII and OpenImages V7 images, one set of weights trained on GazeFollow, VideoAttentionTarget and ChildPlay together.
+  protocol_id: null
+  metric: auroc
+  value: 0.965
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PaGE ViT-S+ Distill
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv3 ViT-S+ backbones for scene and head, distilled from PaGE ViT-H+ on unlabeled MPII and OpenImages V7 images, one set of weights trained on GazeFollow, VideoAttentionTarget and ChildPlay together.
+  protocol_id: null
+  metric: auroc
+  value: 0.965
+  source: Table 3
+  checked: false
+- dataset: VideoAttentionTarget
+  method: PaGE ViT-S+ Distill
+  protocol_stated: Test set. Ratio. Head bounding box given, DINOv3 ViT-S+ backbones for scene and head, distilled from PaGE ViT-H+ on unlabeled MPII and OpenImages V7 images, one set of weights trained on GazeFollow, VideoAttentionTarget and ChildPlay together.
+  protocol_id: null
+  metric: ap
+  value: 0.939
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. A fourth variant of the comparison table, PaGE ViT-S Distill, is not recorded. Tables 1, 2 and 22 print some of the same results with four decimals or again; PaGE ViT-L appears only in Table 1. Also reported and not recorded: average and minimum L2 on GazeFollow, L2 on VideoAttentionTarget, ChildPlay, GOO-Real, the benchmark of Zhang et al., a screen gaze dataset, L2 with a corrected evaluation procedure (Table 7), and ablations.'
