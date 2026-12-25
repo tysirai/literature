@@ -1,0 +1,97 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Twin: Tuning Learning Rate and Weight Decay of Deep Homogeneous Classifiers without Validation'
+  authors:
+  - Lorenzo Brigato
+  - Stavroula Mougiakakou
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.05532'
+  coverage: partial
+method: Twin
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/lorenzobrigato/twin
+weights: null
+tysirai_model: null
+results:
+- dataset: PathMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 90.0
+  source: Table 3
+  checked: false
+- dataset: DermaMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 3
+  checked: false
+- dataset: OCTMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 3
+  checked: false
+- dataset: PneumoniaMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 89.3
+  source: Table 3
+  checked: false
+- dataset: RetinaMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 47.8
+  source: Table 3
+  checked: false
+- dataset: BreastMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 3
+  checked: false
+- dataset: BloodMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 97.1
+  source: Table 3
+  checked: false
+- dataset: TissueMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 3
+  checked: false
+- dataset: OrganAMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 95.3
+  source: Table 3
+  checked: false
+- dataset: OrganCMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 93.7
+  source: Table 3
+  checked: false
+- dataset: OrganSMNIST
+  protocol_stated: Official split. Size 28. Trained from scratch. ResNet-18 of the MedMNIST benchmark, learning rate and weight decay selected by Twin without a validation set, 100 trials per dataset, FIFO scheduler, test accuracy.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2 (the pages say: published in Transactions on Machine Learning Research, 06/2026). Twin selects learning rate and weight decay without a validation set; MedMNIST v2 is one of its testbeds (11 of the 12 2D sets, ChestMNIST not used). Not recorded: the Oracle (selected on test accuracy) and SelVS (selected on the validation set) rows of Table 3, the average over the 11 sets (83.1), the early stopping averages (Table 5), and the small and natural image datasets. The paper names the validation sets of the benchmark but does not use the words official split.'

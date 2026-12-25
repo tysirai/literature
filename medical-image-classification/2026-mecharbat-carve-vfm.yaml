@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Carve VFM: Carving Specialists out of Generalists, Automatic Task-Specific Compression of Vision Foundation Models'
+  authors:
+  - Lotfi Abdelkrim Mecharbat
+  - Abdelrahman Elsayed
+  - Ibrahim Almakky
+  - Martin Takáč
+  - Mohammad Yaqub
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2610.16813'
+  coverage: partial
+method: Carve VFM
+taxonomy:
+  task: medical-image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BloodMNIST
+  method: Carve VFM (DINOv3 ViT-L/16, 200M)
+  protocol_stated: Official split. Size 224. Frozen backbone. DINOv3 ViT-L/16 (LVD-1689M) compressed to 200M parameters with 512 training examples, linear classifier trained on the full training split for 10 epochs, inputs resized to 224, mean of 3 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 96.5
+  source: Table 6
+  checked: false
+- dataset: PneumoniaMNIST
+  method: Carve VFM (DINOv3 ViT-L/16, 200M)
+  protocol_stated: Official split. Size 224. Frozen backbone. DINOv3 ViT-L/16 (LVD-1689M) compressed to 200M parameters with 512 training examples, linear classifier trained on the full training split for 10 epochs, inputs resized to 224, mean of 3 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 87.9
+  source: Table 6
+  checked: false
+- dataset: OrganAMNIST
+  method: Carve VFM (DINOv3 ViT-L/16, 200M)
+  protocol_stated: Official split. Size 224. Frozen backbone. DINOv3 ViT-L/16 (LVD-1689M) compressed to 200M parameters with 512 training examples, linear classifier trained on the full training split for 10 epochs, inputs resized to 224, mean of 3 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 93.6
+  source: Table 6
+  checked: false
+- dataset: BloodMNIST
+  method: Carve VFM (DINOv3 ViT-L/16, 150M)
+  protocol_stated: Official split. Size 224. Frozen backbone. DINOv3 ViT-L/16 (LVD-1689M) compressed to 150M parameters with 512 training examples, linear classifier trained on the full training split for 10 epochs, inputs resized to 224, mean of 3 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 95.9
+  source: Table 6
+  checked: false
+- dataset: PneumoniaMNIST
+  method: Carve VFM (DINOv3 ViT-L/16, 150M)
+  protocol_stated: Official split. Size 224. Frozen backbone. DINOv3 ViT-L/16 (LVD-1689M) compressed to 150M parameters with 512 training examples, linear classifier trained on the full training split for 10 epochs, inputs resized to 224, mean of 3 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 86.8
+  source: Table 6
+  checked: false
+- dataset: OrganAMNIST
+  method: Carve VFM (DINOv3 ViT-L/16, 150M)
+  protocol_stated: Official split. Size 224. Frozen backbone. DINOv3 ViT-L/16 (LVD-1689M) compressed to 150M parameters with 512 training examples, linear classifier trained on the full training split for 10 epochs, inputs resized to 224, mean of 3 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 93.6
+  source: Table 6
+  checked: false
+- dataset: BloodMNIST
+  method: Carve VFM (DINOv3 ViT-L/16, 100M)
+  protocol_stated: Official split. Size 224. Frozen backbone. DINOv3 ViT-L/16 (LVD-1689M) compressed to 100M parameters with 512 training examples, linear classifier trained on the full training split for 10 epochs, inputs resized to 224, mean of 3 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 92.7
+  source: Table 6
+  checked: false
+- dataset: PneumoniaMNIST
+  method: Carve VFM (DINOv3 ViT-L/16, 100M)
+  protocol_stated: Official split. Size 224. Frozen backbone. DINOv3 ViT-L/16 (LVD-1689M) compressed to 100M parameters with 512 training examples, linear classifier trained on the full training split for 10 epochs, inputs resized to 224, mean of 3 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 6
+  checked: false
+- dataset: OrganAMNIST
+  method: Carve VFM (DINOv3 ViT-L/16, 100M)
+  protocol_stated: Official split. Size 224. Frozen backbone. DINOv3 ViT-L/16 (LVD-1689M) compressed to 100M parameters with 512 training examples, linear classifier trained on the full training split for 10 epochs, inputs resized to 224, mean of 3 seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 93.1
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. The part on the task with MedMNIST is BloodMNIST, PneumoniaMNIST and OrganAMNIST, three of twelve recognition benchmarks. Recorded: the three largest compressed models (DINOv3 ViT-L/16 at 200M, 150M and 100M parameters). Carve VFM is also reported for DINOv3 ViT-S/16 (14M, 10M, 6M), DINOv3 ViT-B/16 and MetaCLIP-2 ViT-B/16 (60M, 35M, 20M) in Tables 3 to 5, and with full fine-tuning for the 14M and 10M ViT-S models (Table 10). Also not recorded: the uncompressed models, the compression baselines, the other nine benchmarks, the averages and the efficiency measurements. The split is called the standard train/test split.'

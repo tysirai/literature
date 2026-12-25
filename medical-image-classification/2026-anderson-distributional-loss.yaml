@@ -1,0 +1,27 @@
+schema: literature/1
+paper:
+  type: method
+  title: Distributional Loss for Robust Classification
+  authors:
+  - Kathleen Anderson
+  - Thomas Martinetz
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2606.13223'
+  coverage: partial
+method: Distributional loss
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/ka-anderson/distributional-classification-loss
+weights: null
+tysirai_model: null
+results:
+- dataset: BloodMNIST
+  protocol_stated: Split not stated. Size 28. Pretrained. ResNet18 with ImageNet weights, distributional loss (KDE divergence estimate), column full dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 96.71
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. PathMNIST is used at 128x128 and BloodMNIST at 28x28. The paper does not name the split. Also reported and not recorded: 2, 20 and 200 samples per class on the two sets (Table 1), Cifar10 and Caltech256, and an ablation on Cifar10 (Table 2). The number of runs behind the average accuracies is not stated in the text. The accuracy of 99.61 on PathMNIST (Table 1, size 128) is printed without the split, and it is far above the values that other papers report on the test set of the benchmark, so it is not recorded.'

@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'A Multi-Modal Deep Learning Framework for Colorectal Pathology Diagnosis: Integrating Histological and Colonoscopy Data in a Pilot Study'
+  authors:
+  - Krithik Ramesh
+  - Ritvik Koneru
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.06351'
+method: Multi-modal ResNet-50 pipeline
+taxonomy:
+  task: medical-image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PathMNIST
+  protocol_stated: Split not stated. Size 224. Pretrained. ResNet-50 with ImageNet weights, resized from 28, after temperature scaling, 7,180 test samples.
+  protocol_id: null
+  metric: accuracy
+  value: 93.68
+  source: Section III.A
+  checked: false
+- dataset: PathMNIST
+  protocol_stated: Split not stated. Size 224. Pretrained. ResNet-50 with ImageNet weights, resized from 28, after temperature scaling, 7,180 test samples. Macro AUC.
+  protocol_id: null
+  metric: auroc
+  value: 99.58
+  source: Section III.A
+  checked: false
+notes: 'Read arXiv v1. The PathMNIST values are only in the text. Also reported and not recorded: macro F1, expected calibration error, validation accuracy, and video accuracy on a subset of HyperKvasir (colonoscopy videos of polyps and colitis).'

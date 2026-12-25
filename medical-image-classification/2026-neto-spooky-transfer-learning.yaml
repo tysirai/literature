@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Ghost Features And Spooky Transfer Learning For Hypercomplex-Valued Neural Networks
+  authors:
+  - Guilherme Vieira Neto
+  - Marcos Eduardo Valle
+  year: 2026
+  venue: IEEE 36th International Workshop on Machine Learning for Signal Processing (MLSP)
+  doi: 10.1109/MLSP68619.2026.11772612
+  arxiv: '2608.07735'
+method: Spooky transfer learning
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/mevalle/v-nets/
+weights: null
+tysirai_model: null
+results:
+- dataset: BloodMNIST
+  method: Spooky TL (R)
+  protocol_stated: 'Official split. Size not stated. Frozen backbone. EfficientNetV2 (B0) with ImageNet weights, first convolutional layer embedded into quaternions, 15 epochs. R variant: real-valued 1x1 reduction layer.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.21
+  source: Table 2
+  checked: false
+- dataset: BloodMNIST
+  method: Spooky TL (V)
+  protocol_stated: 'Official split. Size not stated. Frozen backbone. EfficientNetV2 (B0) with ImageNet weights, first convolutional layer embedded into quaternions, 15 epochs. V variant: quaternion-valued 1x1 reduction layer.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.49
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Table 2 values are printed with a deviation. Also reported and not recorded: trainable parameter counts, test accuracy per epoch (Figure 2) and the EfficientNetV2 (B0) baseline.'

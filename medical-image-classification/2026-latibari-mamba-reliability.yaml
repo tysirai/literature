@@ -1,0 +1,113 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Is Mamba Reliable for Medical Imaging?
+  authors:
+  - Banafsheh Saber Latibari
+  - Najmeh Nazari
+  - Daniel Brignac
+  - Hossein Sayadi
+  - Houman Homayoun
+  - Abhijit Mahalanobis
+  year: 2026
+  venue: 27th International Symposium on Quality Electronic Design (ISQED)
+  doi: 10.1109/ISQED69900.2026.11534668
+  arxiv: '2602.16723'
+method: null
+taxonomy:
+  task: medical-image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PathMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 89.73
+  source: Table I
+  checked: false
+  notes: Table I prints 89.73; Tables II to V print 89.72 for the clean model.
+- dataset: PathMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 89.72
+  source: Table II
+  checked: false
+  notes: Column 0% patch removal; Table I prints 89.73.
+- dataset: DermaMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 79.35
+  source: Table I
+  checked: false
+- dataset: OCTMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 91.8
+  source: Table I
+  checked: false
+- dataset: PneumoniaMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 93.27
+  source: Table I
+  checked: false
+- dataset: RetinaMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 51.0
+  source: Table I
+  checked: false
+- dataset: BreastMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 88.46
+  source: Table I
+  checked: false
+- dataset: BloodMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 97.63
+  source: Table I
+  checked: false
+- dataset: OrganAMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 89.19
+  source: Table I
+  checked: false
+- dataset: OrganCMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 89.02
+  source: Table I
+  checked: false
+- dataset: OrganSMNIST
+  method: MedMamba
+  protocol_stated: Official split. Size not stated. Training not stated. MedMamba backbone, trained on each training split with checkpoint selection on validation, clean test images.
+  protocol_id: null
+  metric: accuracy
+  value: 73.39
+  source: Table I
+  checked: false
+notes: Read arXiv v1. Robustness study of MedMamba on ten MedMNIST 2D datasets (ChestMNIST and TissueMNIST are not used). Only the clean test accuracy is recorded; accuracy under FGSM and PGD attacks, patch removal, noise and blur, and bit flips is not recorded. No AUC is reported. The input size and the initial weights are not stated. The clean PathMNIST accuracy is 89.73 in Table I and 89.72 in Tables II to V.

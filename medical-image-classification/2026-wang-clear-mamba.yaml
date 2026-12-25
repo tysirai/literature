@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: CLEAR-Mamba:Towards Accurate, Adaptive and Trustworthy Multi-Sequence Ophthalmic Angiography Classification
+  authors:
+  - Zhuonan Wang
+  - Wenjie Yan
+  - Wenqiao Zhang
+  - Xiaohui Song
+  - Jian Ma
+  - Ke Yao
+  - Yibo Yu
+  - Beng Chin Ooi
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2601.20601'
+method: CLEAR-Mamba
+taxonomy:
+  task: medical-image-classification
+code: https://github.com/ZJU4HealthCare/CLEAR-Mamba
+weights: null
+tysirai_model: null
+results:
+- dataset: RetinaMNIST
+  method: CLEAR-T
+  protocol_stated: Official split. Size 28. Training not stated. RetinaMNIST images center-cropped and resized to 28x28, MedMamba backbone, column printed as OA (overall accuracy).
+  protocol_id: null
+  metric: accuracy
+  value: 55.8
+  source: Table 5
+  checked: false
+- dataset: RetinaMNIST
+  method: CLEAR-T
+  protocol_stated: Official split. Size 28. Training not stated. RetinaMNIST images center-cropped and resized to 28x28, MedMamba backbone, column printed as AUC.
+  protocol_id: null
+  metric: auroc
+  value: 73.8
+  source: Table 5
+  checked: false
+- dataset: RetinaMNIST
+  method: CLEAR-S
+  protocol_stated: Official split. Size 28. Training not stated. RetinaMNIST images center-cropped and resized to 28x28, MedMamba backbone, column printed as OA (overall accuracy).
+  protocol_id: null
+  metric: accuracy
+  value: 56.5
+  source: Table 5
+  checked: false
+- dataset: RetinaMNIST
+  method: CLEAR-S
+  protocol_stated: Official split. Size 28. Training not stated. RetinaMNIST images center-cropped and resized to 28x28, MedMamba backbone, column printed as AUC.
+  protocol_id: null
+  metric: auroc
+  value: 72.9
+  source: Table 5
+  checked: false
+- dataset: RetinaMNIST
+  method: CLEAR-B
+  protocol_stated: Official split. Size 28. Training not stated. RetinaMNIST images center-cropped and resized to 28x28, MedMamba backbone, column printed as OA (overall accuracy).
+  protocol_id: null
+  metric: accuracy
+  value: 56.8
+  source: Table 5
+  checked: false
+- dataset: RetinaMNIST
+  method: CLEAR-B
+  protocol_stated: Official split. Size 28. Training not stated. RetinaMNIST images center-cropped and resized to 28x28, MedMamba backbone, column printed as AUC.
+  protocol_id: null
+  metric: auroc
+  value: 74.2
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v3. The main benchmark is an in-house angiography dataset of 43 classes (Table 2). Also reported and not recorded: OCT-C8 (Table 4), Harvard-GDP (Table 3) and ablations (Figs 4 and 5). The size 28 is taken from the dataset description; the input size of the network for RetinaMNIST is not stated separately. The paper says that the official preprocessing and protocols of the public datasets are followed; initial weights for these datasets are not stated.'

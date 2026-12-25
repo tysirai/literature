@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Domain-Specific Self-Supervised Representation Learning for Retinal Fundus Classification
+  authors:
+  - Bekzat Nurlanbekova
+  - Fung Fung Ting
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2608.26686'
+method: null
+taxonomy:
+  task: medical-image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: RetinaMNIST
+  method: Random Init.
+  protocol_stated: Official split. Size 224. Trained from scratch. ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 48.05
+  source: Table 1(b)
+  checked: false
+- dataset: RetinaMNIST
+  method: ImageNet supervised
+  protocol_stated: Official split. Size 224. Pretrained. ImageNet weights. ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 60.08
+  source: Table 1(b)
+  checked: false
+- dataset: RetinaMNIST
+  method: SimSiam +Standard
+  protocol_stated: Official split. Size 224. Pretrained. SSL pretraining on FISSL (48K unlabeled fundus images). ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 55.25
+  source: Table 1(b)
+  checked: false
+- dataset: RetinaMNIST
+  method: SimCLR +Standard
+  protocol_stated: Official split. Size 224. Pretrained. SSL pretraining on FISSL (48K unlabeled fundus images). ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 57.2
+  source: Table 1(b)
+  checked: false
+- dataset: RetinaMNIST
+  method: SimSiam +Gray
+  protocol_stated: Official split. Size 224. Pretrained. SSL pretraining on FISSL (48K unlabeled fundus images). ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 54.3
+  source: Table 1(b)
+  checked: false
+- dataset: RetinaMNIST
+  method: SimCLR +Gray
+  protocol_stated: Official split. Size 224. Pretrained. SSL pretraining on FISSL (48K unlabeled fundus images). ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 59.35
+  source: Table 1(b)
+  checked: false
+- dataset: RetinaMNIST
+  method: SimSiam +Graham+Gray
+  protocol_stated: Official split. Size 224. Pretrained. SSL pretraining on FISSL (48K unlabeled fundus images). ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 63.08
+  source: Table 1(b)
+  checked: false
+- dataset: RetinaMNIST
+  method: SimCLR +Graham+Gray
+  protocol_stated: Official split. Size 224. Pretrained. SSL pretraining on FISSL (48K unlabeled fundus images). ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 57.42
+  source: Table 1(b)
+  checked: false
+- dataset: RetinaMNIST
+  method: SimSiam +CLAHE+Gray
+  protocol_stated: Official split. Size 224. Pretrained. SSL pretraining on FISSL (48K unlabeled fundus images). ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 60.25
+  source: Table 1(b)
+  checked: false
+- dataset: RetinaMNIST
+  method: SimCLR +CLAHE+Gray
+  protocol_stated: Official split. Size 224. Pretrained. SSL pretraining on FISSL (48K unlabeled fundus images). ResNet-18, fine-tuning of all layers, mean of five seeds, 1,080/120/400 split.
+  protocol_id: null
+  metric: accuracy
+  value: 59.75
+  source: Table 1(b)
+  checked: false
+notes: 'Read arXiv v2. Empirical study of SimSiam and SimCLR pretraining for fundus classification. Recorded: the fine-tuning block of Table 1; the linear evaluation block (frozen backbone, 16 SSL configurations) is not recorded. Also reported: quadratic weighted kappa on RetinaMNIST, results on EDID, and probes with handcrafted descriptors.'
