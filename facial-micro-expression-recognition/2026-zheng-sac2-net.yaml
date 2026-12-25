@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SAC$^2$-Net: Semantic Anchoring and Complementary-Consensus Fusion for Multimodal Micro-Expression Recognition'
+  authors:
+  - Xuepeng Zheng
+  - Tong Chen
+  - Chaoping Gui
+  - Yingjuan Jia
+  - Hanpu Wang
+  - Yuhao Shan
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2606.25542'
+method: SAC2-Net
+taxonomy:
+  task: facial-micro-expression-recognition
+code: https://github.com/pong213/SAC2-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: MEGC2019-composite
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database (positive, negative, surprise); onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column MEGC2019-CD.
+  protocol_id: null
+  metric: f1
+  value: 89.73
+  source: Table 1
+  checked: false
+- dataset: MEGC2019-composite
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database (positive, negative, surprise); onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column MEGC2019-CD.
+  protocol_id: null
+  metric: uar
+  value: 89.35
+  source: Table 1
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Positive, negative, surprise; onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column SMIC.
+  protocol_id: null
+  metric: f1
+  value: 84.22
+  source: Table 1
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Positive, negative, surprise; onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column SMIC.
+  protocol_id: null
+  metric: uar
+  value: 84.83
+  source: Table 1
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Positive, negative, surprise; onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column CASME II.
+  protocol_id: null
+  metric: f1
+  value: 97.33
+  source: Table 1
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Positive, negative, surprise; onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column CASME II.
+  protocol_id: null
+  metric: uar
+  value: 96.88
+  source: Table 1
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Positive, negative, surprise; onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column SAMM.
+  protocol_id: null
+  metric: f1
+  value: 89.17
+  source: Table 1
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Positive, negative, surprise; onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column SAMM.
+  protocol_id: null
+  metric: uar
+  value: 84.32
+  source: Table 1
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 5 classes, leave-one-subject-out (happiness, disgust, repression, surprise, others); onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column CASME II.
+  protocol_id: null
+  metric: accuracy
+  value: 88.34
+  source: Table 2
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 5 classes, leave-one-subject-out (happiness, disgust, repression, surprise, others); onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column CASME II.
+  protocol_id: null
+  metric: f1
+  value: 87.87
+  source: Table 2
+  checked: false
+- dataset: SAMM
+  protocol_stated: 5 classes, leave-one-subject-out (happiness, contempt, surprise, anger, others); onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column SAMM.
+  protocol_id: null
+  metric: accuracy
+  value: 83.38
+  source: Table 2
+  checked: false
+- dataset: SAMM
+  protocol_stated: 5 classes, leave-one-subject-out (happiness, contempt, surprise, anger, others); onset and apex frames (motion-magnified image and optical flow), pretraining on CK+, mean of 3 runs. Column SAMM.
+  protocol_id: null
+  metric: f1
+  value: 82.09
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The paper does not say that the SMIC column is SMIC-HS; it describes SMIC as 164 samples from 16 subjects at 100 fps. Not recorded: CAS(ME)3 (Table 3), DFME (Table 4), cross-dataset results (Table 5) and ablations (Tables 6 to 10); the UAR of the 5-class setting appears only in the ablation tables (CASME II 88.48 in Tables 9 and 10, SAMM 82.36 in Table 10).'

@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: OFF-ApexNet on micro-expression recognition system
+  authors:
+  - Y.S. Gan
+  - Sze-Teng Liong
+  - Wei-Chuen Yau
+  - Yen-Chang Huang
+  - Lit-Ken Tan
+  year: 2019
+  venue: 'Signal Processing: Image Communication'
+  doi: 10.1016/j.image.2019.02.005
+  arxiv: '1805.08699'
+method: OFF-ApexNet
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SMIC-HS
+  protocol_stated: '3 classes, leave-one-subject-out (LOSOCV) with training on SMIC, CASME II and SAMM merged, tested on SMIC (164 videos). Classes negative, positive, surprise. Input: horizontal and vertical optical flow from the onset and apex frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 67.68
+  source: Table 4
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: '3 classes, leave-one-subject-out (LOSOCV) with training on SMIC, CASME II and SAMM merged, tested on SMIC (164 videos). Classes negative, positive, surprise. Input: horizontal and vertical optical flow from the onset and apex frames. F1 averaging not stated.'
+  protocol_id: null
+  metric: f1
+  value: 67.09
+  source: Table 4
+  checked: false
+- dataset: CASME-II
+  protocol_stated: '3 classes, leave-one-subject-out (LOSOCV) with training on SMIC, CASME II and SAMM merged, tested on CASME II (145 videos). Classes negative, positive, surprise. Input: horizontal and vertical optical flow from the onset and apex frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.28
+  source: Table 4
+  checked: false
+- dataset: CASME-II
+  protocol_stated: '3 classes, leave-one-subject-out (LOSOCV) with training on SMIC, CASME II and SAMM merged, tested on CASME II (145 videos). Classes negative, positive, surprise. Input: horizontal and vertical optical flow from the onset and apex frames. F1 averaging not stated.'
+  protocol_id: null
+  metric: f1
+  value: 86.97
+  source: Table 4
+  checked: false
+- dataset: SAMM
+  protocol_stated: '3 classes, leave-one-subject-out (LOSOCV) with training on SMIC, CASME II and SAMM merged, tested on SAMM (132 videos). Classes negative, positive, surprise. Input: horizontal and vertical optical flow from the onset and apex frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 68.18
+  source: Table 4
+  checked: false
+- dataset: SAMM
+  protocol_stated: '3 classes, leave-one-subject-out (LOSOCV) with training on SMIC, CASME II and SAMM merged, tested on SAMM (132 videos). Classes negative, positive, surprise. Input: horizontal and vertical optical flow from the onset and apex frames. F1 averaging not stated.'
+  protocol_id: null
+  metric: f1
+  value: 54.23
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. Tables 3 and 10 give the accuracy and F-measure on the three databases merged (441 videos, 74.60 and 71.04 at 3000 epochs); this set is not the MEGC 2019 composite database and is not recorded. The number of epochs is compared in Table 3 (1000 to 5000). The paper writes SMIC and describes it with 16 subjects, 164 videos and 100 fps; it does not use the name SMIC-HS.

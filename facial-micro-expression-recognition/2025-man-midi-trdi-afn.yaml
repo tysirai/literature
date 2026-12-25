@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Fusion Network with Temporal-Ranked and Motion-Intensity Dynamic Images for Micro-expression Recognition
+  authors:
+  - Thi Bich Phuong Man
+  - Luu Tu Nguyen
+  - Vu Tram Anh Khuong
+  - Thanh Ha Le
+  - Thi Duyen Ngo
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2510.09730'
+method: MIDI + TRDI + AFN
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out. CASME II: surprise, happiness, disgust, other, repression; 247 videos from 26 participants. Input: temporal-ranked and motion-intensity dynamic images (MIDI + TRDI) with the AFN. Images augmented by flips and rotations. The paper says final performance is reported as the mean accuracy over all subjects.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.95
+  source: Table 3
+  checked: false
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out. CASME II: surprise, happiness, disgust, other, repression; 247 videos from 26 participants. Input: temporal-ranked and motion-intensity dynamic images (MIDI + TRDI) with the AFN. Images augmented by flips and rotations. The paper says final performance is reported as the mean accuracy over all subjects.'
+  protocol_id: null
+  metric: f1
+  value: 89.72
+  source: Table 3
+  checked: false
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out. SAMM: anger, contempt, happiness, surprise, other; 159 videos from 32 participants. Input: temporal-ranked and motion-intensity dynamic images (MIDI + TRDI) with the AFN. Images augmented by flips and rotations. The paper says final performance is reported as the mean accuracy over all subjects.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.47
+  source: Table 3
+  checked: false
+  notes: Table 3 prints an accuracy of 80.47; Table 2 prints 80.16 for the same model and the running text 82.47.
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out. SAMM: anger, contempt, happiness, surprise, other; 159 videos from 32 participants. Input: temporal-ranked and motion-intensity dynamic images (MIDI + TRDI) with the AFN. Images augmented by flips and rotations. The paper says final performance is reported as the mean accuracy over all subjects.'
+  protocol_id: null
+  metric: f1
+  value: 66.52
+  source: Table 3
+  checked: false
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out. SAMM: anger, contempt, happiness, surprise, other; 159 videos from 32 participants. Input: temporal-ranked and motion-intensity dynamic images (MIDI + TRDI) with the AFN. Images augmented by flips and rotations. The paper says final performance is reported as the mean accuracy over all subjects.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.16
+  source: Table 2
+  checked: false
+  notes: Table 2 (column MSCAB, row MIDI + TRDI) prints 80.16; Table 3 prints 80.47.
+notes: 'Read arXiv v1. MMEW values are not recorded. The accuracy on SAMM differs inside the paper: 82.47 in the abstract and Section 3.2.1, 80.47 in Table 3, 80.16 in Tables 2, 5, 6 and 7. The MMEW accuracy also differs between Table 3 (73.41), the text (74.31) and Table 2 (76). Tables 1, 4, 5, 6 and 7 hold single inputs and ablations.'

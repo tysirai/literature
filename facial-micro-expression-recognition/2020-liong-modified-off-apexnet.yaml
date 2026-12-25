@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: Evaluation of the Spatio-Temporal Features and GAN for Micro-Expression Recognition System
+  authors:
+  - Sze-Teng Liong
+  - Y. S. Gan
+  - Danna Zheng
+  - Shu-Meng Li
+  - Hao-Xuan Xu
+  - Han-Zhe Zhang
+  - Ran-Ke Lyu
+  - Kun-Hong Liu
+  year: 2020
+  venue: Journal of Signal Processing Systems
+  doi: 10.1007/s11265-020-01523-4
+  arxiv: '1904.01748'
+method: modified OFF-ApexNet
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SMIC-HS
+  method: Bi-WOOF with AC-GAN
+  protocol_stated: 3 classes, leave-one-subject-out. SMIC, all 164 video clips (positive, surprise, negative; 16 participants, 100 fps in Table 1), onset and apex frames, optical flow images augmented with GAN-generated images, Bi-WOOF features and SVM, block size 15 x 15 (best of the block sizes tried). F1 averaging not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 61.8
+  source: Table 4
+  checked: false
+- dataset: SMIC-HS
+  method: Bi-WOOF with AC-GAN
+  protocol_stated: 3 classes, leave-one-subject-out. SMIC, all 164 video clips (positive, surprise, negative; 16 participants, 100 fps in Table 1), onset and apex frames, optical flow images augmented with GAN-generated images, Bi-WOOF features and SVM, block size 15 x 15 (best of the block sizes tried). F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 60.23
+  source: Table 4
+  checked: false
+- dataset: SMIC-HS
+  method: Bi-WOOF with SAGAN
+  protocol_stated: 3 classes, leave-one-subject-out. SMIC, all 164 video clips (positive, surprise, negative; 16 participants, 100 fps in Table 1), onset and apex frames, optical flow images augmented with GAN-generated images, Bi-WOOF features and SVM, block size 8 x 8 (best of the block sizes tried). F1 averaging not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 62.2
+  source: Table 4
+  checked: false
+- dataset: SMIC-HS
+  method: Bi-WOOF with SAGAN
+  protocol_stated: 3 classes, leave-one-subject-out. SMIC, all 164 video clips (positive, surprise, negative; 16 participants, 100 fps in Table 1), onset and apex frames, optical flow images augmented with GAN-generated images, Bi-WOOF features and SVM, block size 8 x 8 (best of the block sizes tried). F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 61.09
+  source: Table 4
+  checked: false
+- dataset: MEGC2019-composite
+  method: modified OFF-ApexNet (p, q, ε)
+  protocol_stated: 3 classes, leave-one-subject-out on the composite database of CASME II, SMIC and SAMM (442 video clips, 68 subjects; positive, negative, surprise), optical flow components of the onset and apex frames as three streams, epoch 300 (best of the epochs tried). F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 68.31
+  source: Table 6
+  checked: false
+- dataset: MEGC2019-composite
+  method: modified OFF-ApexNet (p, q, ε_ux)
+  protocol_stated: 3 classes, leave-one-subject-out on the composite database of CASME II, SMIC and SAMM (442 video clips, 68 subjects; positive, negative, surprise), optical flow components of the onset and apex frames as three streams, epoch 300 (best of the epochs tried). F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 67.88
+  source: Table 6
+  checked: false
+- dataset: MEGC2019-composite
+  method: modified OFF-ApexNet (p, q, ε_uy)
+  protocol_stated: 3 classes, leave-one-subject-out on the composite database of CASME II, SMIC and SAMM (442 video clips, 68 subjects; positive, negative, surprise), optical flow components of the onset and apex frames as three streams, epoch 300 (best of the epochs tried). F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 67.64
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. Not recorded: accuracy on the composite database (Table 6 prints it); the comparison of optical flow methods with Bi-WOOF on SMIC (Table 3); the other block sizes (Table 4); the re-implemented original OFF-ApexNet and the single-stream input p (Table 5); the other input combinations and epochs (Table 6). The paper does not name one final input combination; the three recorded are those the text of Section 5.3 reports as comparable (accuracy about 71 percent, F1-score about 68 percent). Block size and epoch are those with the best value in the tables. The paper calls the SMIC set it uses SMIC; it is recorded as SMIC-HS because Table 1 gives 100 fps, 16 participants and 164 videos. No values are printed for CASME II or SAMM alone.'

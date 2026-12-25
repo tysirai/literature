@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FlowReasoning: Motion-to-Language Framework for Micro-Expression Recognition with LLMs'
+  authors:
+  - Minghui Zhang
+  - Jing He
+  - Tingting Li
+  - Shaowen Yao
+  - Renyang Liu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.36221'
+method: FlowReasoning
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MEGC2019-composite
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. MEGC2019 Composite Database Evaluation (CDE) protocol, classes Negative, Positive, Surprise; onset-apex optical flow encoded as text for a frozen LLM (Qwen3-Max, full prompt), no LLM parameter update. Column 3DB.
+  protocol_id: null
+  metric: f1
+  value: 80.13
+  source: Table 1
+  checked: false
+- dataset: MEGC2019-composite
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. MEGC2019 Composite Database Evaluation (CDE) protocol, classes Negative, Positive, Surprise; onset-apex optical flow encoded as text for a frozen LLM (Qwen3-Max, full prompt), no LLM parameter update. Column 3DB.
+  protocol_id: null
+  metric: uar
+  value: 79.96
+  source: Table 1
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. MEGC2019 Composite Database Evaluation (CDE) protocol, classes Negative, Positive, Surprise; onset-apex optical flow encoded as text for a frozen LLM (Qwen3-Max, full prompt), no LLM parameter update. Column SMIC.
+  protocol_id: null
+  metric: f1
+  value: 69.14
+  source: Table 1
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. MEGC2019 Composite Database Evaluation (CDE) protocol, classes Negative, Positive, Surprise; onset-apex optical flow encoded as text for a frozen LLM (Qwen3-Max, full prompt), no LLM parameter update. Column SMIC.
+  protocol_id: null
+  metric: uar
+  value: 68.76
+  source: Table 1
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. MEGC2019 Composite Database Evaluation (CDE) protocol, classes Negative, Positive, Surprise; onset-apex optical flow encoded as text for a frozen LLM (Qwen3-Max, full prompt), no LLM parameter update. Column CASME II.
+  protocol_id: null
+  metric: f1
+  value: 94.43
+  source: Table 1
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. MEGC2019 Composite Database Evaluation (CDE) protocol, classes Negative, Positive, Surprise; onset-apex optical flow encoded as text for a frozen LLM (Qwen3-Max, full prompt), no LLM parameter update. Column CASME II.
+  protocol_id: null
+  metric: uar
+  value: 94.98
+  source: Table 1
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. MEGC2019 Composite Database Evaluation (CDE) protocol, classes Negative, Positive, Surprise; onset-apex optical flow encoded as text for a frozen LLM (Qwen3-Max, full prompt), no LLM parameter update. Column SAMM.
+  protocol_id: null
+  metric: f1
+  value: 79.18
+  source: Table 1
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. MEGC2019 Composite Database Evaluation (CDE) protocol, classes Negative, Positive, Surprise; onset-apex optical flow encoded as text for a frozen LLM (Qwen3-Max, full prompt), no LLM parameter update. Column SAMM.
+  protocol_id: null
+  metric: uar
+  value: 79.67
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. The LLM is frozen and is not trained on any fold; the paper states that it follows the MEGC2019 CDE protocol and does not use the words leave-one-subject-out for the LLM results. The motion compensation thresholds were chosen with a leave-one-subject-out SVM on the same micro-expression datasets. The paper does not say that the SMIC part is SMIC-HS (164 samples). Not recorded: ablations (Table 2), five-class CASME II and SAMM results of the Base Prompt only (Table 7), the SVM diagnostic (Table 5 and later), other LLM backends (Figure 2, Appendix D.10, Table 16) and MMEW (Appendix D.12).'

@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: Non-Linearities Improve OrigiNet based on Active Imaging for Micro Expression Recognition
+  authors:
+  - Monu Verma
+  - Santosh Kumar Vipparthi
+  - Girdhari Singh
+  year: 2020
+  venue: International Joint Conference on Neural Networks (IJCNN)
+  doi: 10.1109/ijcnn48605.2020.9207718
+  arxiv: '2005.07991'
+method: OrigiNet
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: 4 classes, leave-one-subject-out. CASME II, positive, negative, surprise and others, 250 active images. One active image per video (whole clip summarised), training set split 80:20 into training and validation at random, rotation and histogram equalisation augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 62.09
+  source: Table III
+  checked: false
+- dataset: SAMM
+  protocol_stated: 8 classes, leave-one-subject-out. SAMM, eight categories (Other, Disgust, Happiness, Contempt, Fear, Sadness, Surprise, Anger), 159 active images in Table II. One active image per video (whole clip summarised), training set split 80:20 into training and validation at random, rotation and histogram equalisation augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 34.89
+  source: Table IV
+  checked: false
+notes: Read arXiv v1. Also reports accuracy on CASME-I and CAS(ME)2 (not recorded), and ablations on CASME II (Table VI, not recorded). The paper gives 247 samples for CASME II and uses 250 active images; it gives 29 subjects for SAMM.

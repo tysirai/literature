@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Macro to Micro: Boosting micro-expression recognition via pre-training on macro-expression videos'
+  authors:
+  - Hanting Li
+  - Hongjing Niu
+  - Feng Zhao
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.16451'
+method: MA2MI
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out. Classes: happiness, disgust, repression, surprise, others. Onset and apex frames; pre-trained on the macro-expression videos of DFEW, then fine-tuned on the micro-expression dataset.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.16
+  source: Table 5
+  checked: false
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out. Classes: happiness, disgust, repression, surprise, others. Onset and apex frames; pre-trained on the macro-expression videos of DFEW, then fine-tuned on the micro-expression dataset.'
+  protocol_id: null
+  metric: f1
+  value: 88.82
+  source: Table 5
+  checked: false
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out. Classes: happiness, anger, contempt, surprise, others. Onset and apex frames; pre-trained on the macro-expression videos of DFEW, then fine-tuned on the micro-expression dataset.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.82
+  source: Table 5
+  checked: false
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out. Classes: happiness, anger, contempt, surprise, others. Onset and apex frames; pre-trained on the macro-expression videos of DFEW, then fine-tuned on the micro-expression dataset.'
+  protocol_id: null
+  metric: f1
+  value: 78.93
+  source: Table 5
+  checked: false
+notes: Read arXiv v2. Also reports accuracy on MMEW (75.21, subject-independent five-fold), not recorded. Ablation tables (Tables 1 to 4) are not recorded; Table 3 gives a higher CASME II result with FERV39K pre-training (89.96, UF1 0.8964) than the final DFEW setting.

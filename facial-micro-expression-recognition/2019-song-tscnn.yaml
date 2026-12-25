@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: Recognizing Spontaneous Micro-Expression Using a Three-Stream Convolutional Neural Network
+  authors:
+  - Baolin Song
+  - Ke Li
+  - Yuan Zong
+  - Jie Zhu
+  - Wenming Zheng
+  - Jingang Shi
+  - Li Zhao
+  year: 2019
+  venue: IEEE Access
+  doi: 10.1109/access.2019.2960629
+  arxiv: null
+method: TSCNN
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  method: TSCNN-I
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, surprise, disgust, repression, others (247 samples, 26 subjects). Onset, apex and offset frames, apex frame located by the method of the paper; static-spatial stream pretrained on FER2013.
+  protocol_id: null
+  metric: accuracy
+  value: 74.05
+  source: Table 2
+  checked: false
+- dataset: CASME-II
+  method: TSCNN-I
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, surprise, disgust, repression, others (247 samples, 26 subjects). Onset, apex and offset frames, apex frame located by the method of the paper; static-spatial stream pretrained on FER2013.
+  protocol_id: null
+  metric: f1
+  value: 73.27
+  source: Table 2
+  checked: false
+- dataset: CASME-II
+  method: TSCNN-II
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, surprise, disgust, repression, others (247 samples, 26 subjects). Onset, apex and offset frames, apex frame given by the database; static-spatial stream pretrained on FER2013.
+  protocol_id: null
+  metric: accuracy
+  value: 80.97
+  source: Table 2
+  checked: false
+- dataset: CASME-II
+  method: TSCNN-II
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, surprise, disgust, repression, others (247 samples, 26 subjects). Onset, apex and offset frames, apex frame given by the database; static-spatial stream pretrained on FER2013.
+  protocol_id: null
+  metric: f1
+  value: 80.7
+  source: Table 2
+  checked: false
+- dataset: SMIC-HS
+  method: TSCNN-I
+  protocol_stated: '3 classes, leave-one-subject-out. SMIC-HS: positive, negative, surprise (164 samples, 16 subjects). Onset, apex and offset frames, apex frame located by the method of the paper; static-spatial stream pretrained on FER2013.'
+  protocol_id: null
+  metric: accuracy
+  value: 72.74
+  source: Table 3
+  checked: false
+- dataset: SMIC-HS
+  method: TSCNN-I
+  protocol_stated: '3 classes, leave-one-subject-out. SMIC-HS: positive, negative, surprise (164 samples, 16 subjects). Onset, apex and offset frames, apex frame located by the method of the paper; static-spatial stream pretrained on FER2013.'
+  protocol_id: null
+  metric: f1
+  value: 72.36
+  source: Table 3
+  checked: false
+- dataset: SAMM
+  method: TSCNN-I
+  protocol_stated: 5 classes, leave-one-subject-out. Anger, contempt, happiness, surprise, others (classes with more than 10 samples). Onset, apex and offset frames, apex frame located by the method of the paper; static-spatial stream pretrained on FER2013.
+  protocol_id: null
+  metric: accuracy
+  value: 63.53
+  source: Table 4
+  checked: false
+- dataset: SAMM
+  method: TSCNN-I
+  protocol_stated: 5 classes, leave-one-subject-out. Anger, contempt, happiness, surprise, others (classes with more than 10 samples). Onset, apex and offset frames, apex frame located by the method of the paper; static-spatial stream pretrained on FER2013.
+  protocol_id: null
+  metric: f1
+  value: 60.65
+  source: Table 4
+  checked: false
+- dataset: SAMM
+  method: TSCNN-II
+  protocol_stated: 5 classes, leave-one-subject-out. Anger, contempt, happiness, surprise, others (classes with more than 10 samples). Onset, apex and offset frames, apex frame given by the database; static-spatial stream pretrained on FER2013.
+  protocol_id: null
+  metric: accuracy
+  value: 71.76
+  source: Table 4
+  checked: false
+- dataset: SAMM
+  method: TSCNN-II
+  protocol_stated: 5 classes, leave-one-subject-out. Anger, contempt, happiness, surprise, others (classes with more than 10 samples). Onset, apex and offset frames, apex frame given by the database; static-spatial stream pretrained on FER2013.
+  protocol_id: null
+  metric: f1
+  value: 69.42
+  source: Table 4
+  checked: false
+notes: Read the open-access copy of the publisher. The paper also reports CAS(ME)2 (Table 5) and CASME (Table 6), not recorded. Tables 7 and 9 are ablations. SMIC-HS has no apex annotation, so only TSCNN-I is reported on it. The parameter of the apex location method differs between databases (25, 21 and 23 for CASME II, SMIC-HS and SAMM).

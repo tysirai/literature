@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MMNet: Muscle Motion-Guided Network for Micro-Expression Recognition'
+  authors:
+  - Hanting Li
+  - Mingzhe Sui
+  - Zhaoqing Zhu
+  - Feng Zhao
+  year: 2022
+  venue: Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence
+  doi: 10.24963/ijcai.2022/150
+  arxiv: '2201.05297'
+method: MMNet
+taxonomy:
+  task: facial-micro-expression-recognition
+code: https://github.com/muse1998/MMNet
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out. Positive, Negative, Surprise; 156 samples; difference of the apex and onset frames and a low-resolution onset frame. F1 averaging not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 95.51
+  source: Table 6
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out. Positive, Negative, Surprise; 156 samples; difference of the apex and onset frames and a low-resolution onset frame. F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 94.94
+  source: Table 6
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, Disgust, Repression, Surprise, Others; 249 samples; difference of the apex and onset frames and a low-resolution onset frame. F1 averaging not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 88.35
+  source: Table 6
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, Disgust, Repression, Surprise, Others; 249 samples; difference of the apex and onset frames and a low-resolution onset frame. F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 86.76
+  source: Table 6
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out. Positive, Negative, Surprise; 133 samples; difference of the apex and onset frames and a low-resolution onset frame. F1 averaging not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 90.22
+  source: Table 7
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out. Positive, Negative, Surprise; 133 samples; difference of the apex and onset frames and a low-resolution onset frame. F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 83.91
+  source: Table 7
+  checked: false
+- dataset: SAMM
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, Anger, Contempt, Surprise, Others; 136 samples; difference of the apex and onset frames and a low-resolution onset frame. F1 averaging not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.14
+  source: Table 7
+  checked: false
+- dataset: SAMM
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, Anger, Contempt, Surprise, Others; 136 samples; difference of the apex and onset frames and a low-resolution onset frame. F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 72.91
+  source: Table 7
+  checked: false
+notes: Read arXiv v2. MMEW (4 classes) is also reported (Tables 3 and 4) and is not recorded. Section 3.1 says CASME II has 256 samples and SAMM 159; the class tables (Tables 1 and 2) give 249 and 136 samples for 5 classes and 156 and 133 for 3 classes. In training, the onset and apex frames are picked at random from four frames around the labelled ones.

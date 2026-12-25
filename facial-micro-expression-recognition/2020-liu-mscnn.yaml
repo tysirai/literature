@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Multi-stream Convolutional Neural Network for Micro-expression Recognition Using Optical Flow and EVM
+  authors:
+  - Jinming Liu
+  - Ke Li
+  - Baolin Song
+  - Li Zhao
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2011.03756'
+method: multi-stream convolutional neural network (MSCNN)
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  method: EVM + Optical
+  protocol_stated: 5 classes, leave-one-subject-out. CASME II (Disgust, Happiness, Repression, Surprise, Others; 26 subjects, 247 samples). EVM magnification, optical flow from onset and apex frames, ResNet-18 streams with random over-sampler. F1 averaging not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 50.77
+  source: Table II
+  checked: false
+- dataset: CASME-II
+  method: EVM + Optical
+  protocol_stated: 5 classes, leave-one-subject-out. CASME II (Disgust, Happiness, Repression, Surprise, Others; 26 subjects, 247 samples). EVM magnification, optical flow from onset and apex frames, ResNet-18 streams with random over-sampler. F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 47.05
+  source: Table II
+  checked: false
+- dataset: CASME-II
+  method: MSCNN
+  protocol_stated: 5 classes, leave-one-subject-out. CASME II (Disgust, Happiness, Repression, Surprise, Others; 26 subjects, 247 samples). EVM magnification, optical flow from onset and apex frames, ResNet-18 streams with random over-sampler. F1 averaging not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 56.5
+  source: Table II
+  checked: false
+- dataset: CASME-II
+  method: MSCNN
+  protocol_stated: 5 classes, leave-one-subject-out. CASME II (Disgust, Happiness, Repression, Surprise, Others; 26 subjects, 247 samples). EVM magnification, optical flow from onset and apex frames, ResNet-18 streams with random over-sampler. F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 53.25
+  source: Table II
+  checked: false
+- dataset: SAMM
+  method: EVM + Optical
+  protocol_stated: 5 classes, leave-one-subject-out. SAMM, the five largest classes (Anger, Contempt, Happiness, Surprise, Others; 136 samples, 27 subjects in Table I). EVM magnification, optical flow from onset and apex frames, ResNet-18 streams with random over-sampler. F1 averaging not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 43.04
+  source: Table III
+  checked: false
+- dataset: SAMM
+  method: EVM + Optical
+  protocol_stated: 5 classes, leave-one-subject-out. SAMM, the five largest classes (Anger, Contempt, Happiness, Surprise, Others; 136 samples, 27 subjects in Table I). EVM magnification, optical flow from onset and apex frames, ResNet-18 streams with random over-sampler. F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 35.69
+  source: Table III
+  checked: false
+- dataset: SAMM
+  method: MSCNN
+  protocol_stated: 5 classes, leave-one-subject-out. SAMM, the five largest classes (Anger, Contempt, Happiness, Surprise, Others; 136 samples, 27 subjects in Table I). EVM magnification, optical flow from onset and apex frames, ResNet-18 streams with random over-sampler. F1 averaging not stated.
+  protocol_id: null
+  metric: f1
+  value: 31.73
+  source: Table III
+  checked: false
+notes: 'Read arXiv v2. Two own rows are printed: the single-stream EVM + optical flow model and the multi-stream MSCNN. The magnification factor was chosen on CASME II; the input ablations are only figures. The text gives 29 subjects for SAMM and Table I gives 27; a note under Table I says fear, sadness and disgust were removed from SAMM. The SAMM accuracy of MSCNN is not recorded: Table III prints it as "0..4071".'

@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Enriched Long-Term Recurrent Convolutional Network for Facial Micro-Expression Recognition
+  authors:
+  - Huai-Qian Khor
+  - John See
+  - Raphael Chung Wei Phan
+  - Weiyao Lin
+  year: 2018
+  venue: 13th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2018)
+  doi: 10.1109/fg.2018.00105
+  arxiv: '1805.08417'
+method: ELRCN
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  method: ELRCN-SE
+  protocol_stated: '5 classes, leave-one-subject-out. CASME II only (happiness, disgust, repression, surprise, others; 247 samples, 26 participants), TV-L1 optical flow, optical strain and gray-scale frames, temporal interpolation to 10 frames, CNN and LSTM. ELRCN-SE: the three inputs stacked as channels of a VGG-16 trained from scratch.'
+  protocol_id: null
+  metric: uar
+  value: 38.95
+  source: Table I
+  checked: false
+- dataset: CASME-II
+  method: ELRCN-SE
+  protocol_stated: '5 classes, leave-one-subject-out. CASME II only (happiness, disgust, repression, surprise, others; 247 samples, 26 participants), TV-L1 optical flow, optical strain and gray-scale frames, temporal interpolation to 10 frames, CNN and LSTM. ELRCN-SE: the three inputs stacked as channels of a VGG-16 trained from scratch.'
+  protocol_id: null
+  metric: accuracy
+  value: 47.15
+  source: Table I
+  checked: false
+- dataset: CASME-II
+  method: ELRCN-TE
+  protocol_stated: '5 classes, leave-one-subject-out. CASME II only (happiness, disgust, repression, surprise, others; 247 samples, 26 participants), TV-L1 optical flow, optical strain and gray-scale frames, temporal interpolation to 10 frames, CNN and LSTM. ELRCN-TE: a VGG-16 pretrained with VGG-Face weights fine-tuned for each input, features concatenated.'
+  protocol_id: null
+  metric: uar
+  value: 43.96
+  source: Table I
+  checked: false
+- dataset: CASME-II
+  method: ELRCN-TE
+  protocol_stated: '5 classes, leave-one-subject-out. CASME II only (happiness, disgust, repression, surprise, others; 247 samples, 26 participants), TV-L1 optical flow, optical strain and gray-scale frames, temporal interpolation to 10 frames, CNN and LSTM. ELRCN-TE: a VGG-16 pretrained with VGG-Face weights fine-tuned for each input, features concatenated.'
+  protocol_id: null
+  metric: accuracy
+  value: 52.44
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. The F1-scores are not recorded because the paper states that it reports micro-averaged F1. The paper does not restate the number of classes for the single-database experiment; 5 is the number of categories that it gives for CASME II. Not recorded: the composite database evaluation of MEGC 2018 (Table II, CASME II and SAMM merged by objective classes, leave-one-subject-out), the holdout-database evaluation between CASME II and SAMM (Table III and the per-fold values in the text) and the ablation figures.'

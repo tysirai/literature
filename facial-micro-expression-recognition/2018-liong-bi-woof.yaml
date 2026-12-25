@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Less is more: Micro-expression recognition from video using apex frame'
+  authors:
+  - Sze-Teng Liong
+  - John See
+  - KokSheik Wong
+  - Raphael C.-W. Phan
+  year: 2018
+  venue: 'Signal Processing: Image Communication'
+  doi: 10.1016/j.image.2017.11.006
+  arxiv: '1606.01721'
+method: Bi-WOOF
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: 5 classes, leave-one-subject-out. CASME II (surprise, repression, happiness, disgust, others), 246 sequences from 26 subjects, Bi-WOOF of the optical flow between the onset frame and the annotated apex frame, 8 x 8 blocks, 8 histogram bins, linear SVM. Column CASME II, Accuracy, bin 8.
+  protocol_id: null
+  metric: accuracy
+  value: 58.85
+  source: Table 7
+  checked: false
+  notes: Table 7 is the study of the number of histogram bins; 8 bins is the setting chosen for the final method.
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out. SMIC-HS (negative, positive, surprise), 164 samples from 16 subjects, Bi-WOOF of the optical flow between the onset frame and the spotted apex frame, 5 x 5 blocks, 8 histogram bins, linear SVM. Column SMIC-HS, Accuracy, bin 8.
+  protocol_id: null
+  metric: accuracy
+  value: 62.2
+  source: Table 7
+  checked: false
+  notes: Table 7 is the study of the number of histogram bins; 8 bins is the setting chosen for the final method.
+notes: 'Read arXiv v3. Table 3 compares F-measures (Bi-WOOF, apex and onset: .61 on CASME II, .62 on SMIC-HS, .58 on SMIC-VIS, .58 on SMIC-NIR); they are not recorded because equations 12 to 14 define the F-measure from true positives, false positives and false negatives summed over the classes (micro-averaged), not as a macro F1. CAS(ME)2 (Table 2), SMIC-VIS and SMIC-NIR are not recorded. Section 4.1.1 says that the LBP-TOP features on CASME II are classified with leave-one-video-out cross-validation, while Section 4.1.4 says that the linear SVM setting uses leave-one-subject-out. The class counts of CASME II given in Section 4.1.1 (25, 27, 23, 63, 99) do not add up to the stated 246.'

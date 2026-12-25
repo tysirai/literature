@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Micro-attention for micro-expression recognition
+  authors:
+  - Chongyang Wang
+  - Min Peng
+  - Tao Bi
+  - Tong Chen
+  year: 2020
+  venue: Neurocomputing
+  doi: 10.1016/j.neucom.2020.06.005
+  arxiv: '1811.02360'
+method: Micro-Attention
+taxonomy:
+  task: facial-micro-expression-recognition
+code: https://github.com/CodeShareBot/Micro-Attention-for-Micro-Expression
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out (traditional LOSO), each database separately. Happiness, surprise, anger, disgust, sadness. Input: apex frame. Pretrained on ImageNet and macro-expression databases (CK+, Oulu-CASIA NIR&VIS, Jaffe, MUGFE). F1 averaging not stated. Column Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 65.9
+  source: Table 6
+  checked: false
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out (traditional LOSO), each database separately. Happiness, surprise, anger, disgust, sadness. Input: apex frame. Pretrained on ImageNet and macro-expression databases (CK+, Oulu-CASIA NIR&VIS, Jaffe, MUGFE). F1 averaging not stated. Column F1-score.'
+  protocol_id: null
+  metric: f1
+  value: 53.9
+  source: Table 6
+  checked: false
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out (traditional LOSO), each database separately. Happiness, surprise, anger, disgust, sadness. Input: apex frame. Pretrained on ImageNet and macro-expression databases (CK+, Oulu-CASIA NIR&VIS, Jaffe, MUGFE). F1 averaging not stated. Column Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 48.5
+  source: Table 6
+  checked: false
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out (traditional LOSO), each database separately. Happiness, surprise, anger, disgust, sadness. Input: apex frame. Pretrained on ImageNet and macro-expression databases (CK+, Oulu-CASIA NIR&VIS, Jaffe, MUGFE). F1 averaging not stated. Column F1-score.'
+  protocol_id: null
+  metric: f1
+  value: 40.2
+  source: Table 6
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-25. Table 6 also gives SMIC (accuracy 0.494, F1-score 0.496), not recorded because the paper does not say which part of SMIC it uses (it lists 164 samples of 16 participants, 3 classes). The holdout-database evaluation (Table 2) and the composite evaluation on CASME II and SAMM in 5 classes (Table 4) are not recorded. Table 1 gives 255 samples and 35 participants for CASME II and 32 participants for SAMM.

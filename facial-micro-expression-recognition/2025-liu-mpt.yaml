@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MPT: Motion Prompt Tuning for Micro-Expression Recognition'
+  authors:
+  - Jiateng Liu
+  - Hengcan Shi
+  - Feng Chen
+  - Zhiwen Shao
+  - Yaonan Wang
+  - Jianfei Cai
+  - Wenming Zheng
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2508.09446'
+method: MPT
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out. CASME II: happiness (32), surprise (25), disgust (64), repression (27), others (99), 247 samples. Motion prompts on an ImageNet pretrained ViT-B/16, sequences of 16 frames with motion magnification.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.85
+  source: Table I
+  checked: false
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out. CASME II: happiness (32), surprise (25), disgust (64), repression (27), others (99), 247 samples. Motion prompts on an ImageNet pretrained ViT-B/16, sequences of 16 frames with motion magnification.'
+  protocol_id: null
+  metric: f1
+  value: 86.04
+  source: Table I
+  checked: false
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out. SAMM: anger (57), contempt (12), happiness (26), surprise (15), others (26). Motion prompts on an ImageNet pretrained ViT-B/16, sequences of 16 frames with motion magnification.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table II
+  checked: false
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out. SAMM: anger (57), contempt (12), happiness (26), surprise (15), others (26). Motion prompts on an ImageNet pretrained ViT-B/16, sequences of 16 frames with motion magnification.'
+  protocol_id: null
+  metric: f1
+  value: 85.04
+  source: Table II
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: '3 classes, leave-one-subject-out. SMIC: positive (51), negative (70), surprise (43), 164 samples from 16 subjects at 100 FPS. Motion prompts on an ImageNet pretrained ViT-B/16, sequences of 16 frames with motion magnification. Column SMIC, called SMIC-HS in the text.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.59
+  source: Table III
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: '3 classes, leave-one-subject-out. SMIC: positive (51), negative (70), surprise (43), 164 samples from 16 subjects at 100 FPS. Motion prompts on an ImageNet pretrained ViT-B/16, sequences of 16 frames with motion magnification. Column SMIC, called SMIC-HS in the text.'
+  protocol_id: null
+  metric: f1
+  value: 86.01
+  source: Table III
+  checked: false
+notes: Read arXiv v1. UAR is not reported. The F1-score is defined in Eq. 19 as the unweighted mean over the classes. Section IV-A gives 27 subjects for CASME II, and lists 26 samples for the SAMM class others (the listed SAMM counts add up to 136). Table IV repeats the MPT values; Tables V to XI are ablations.

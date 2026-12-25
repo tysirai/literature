@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Discriminative Spatiotemporal Local Binary Pattern with Revisited Integral Projection for Spontaneous Facial Micro-Expression Recognition
+  authors:
+  - Xiaohua Huang
+  - Su-Jing Wang
+  - Xin Liu
+  - Guoying Zhao
+  - Xiaoyi Feng
+  - Matti Pietikainen
+  year: 2019
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2017.2713359
+  arxiv: '1608.02255'
+method: DiSTLBP-IIP
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  method: STLBP-IIP
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, surprise, disgust, repression, others (247 samples). Video clip, block number 6x1, SVM with chi-square kernel.
+  protocol_id: null
+  metric: accuracy
+  value: 62.75
+  source: Table 4
+  checked: false
+- dataset: SMIC-HS
+  method: STLBP-IIP
+  protocol_stated: 3 classes, leave-one-subject-out. Positive, negative, surprise (164 samples, 16 subjects, 100 fps). Video clip, block number 5x6, SVM with chi-square kernel. Column pos/neg/sur.
+  protocol_id: null
+  metric: accuracy
+  value: 60.37
+  source: Table 6
+  checked: false
+- dataset: CASME-II
+  method: DiSTLBP-IIP
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, surprise, disgust, repression, others (247 samples). Video clip, block number 6x1, 21 selected group features, SVM with chi-square kernel.
+  protocol_id: null
+  metric: accuracy
+  value: 64.78
+  source: Table 4
+  checked: false
+- dataset: SMIC-HS
+  method: DiSTLBP-IIP
+  protocol_stated: 3 classes, leave-one-subject-out. Positive, negative, surprise (164 samples, 16 subjects, 100 fps). Video clip, block number 5x6, 30 selected group features, SVM with chi-square kernel. Column pos/neg/sur.
+  protocol_id: null
+  metric: accuracy
+  value: 63.41
+  source: Table 6
+  checked: false
+notes: Read arXiv v1. The title on arXiv says "with an Improved Integral Projection". The paper also reports CASME (4 classes), not recorded. Block number, mask size, LBP radius, temporal normalization size and number of group features are chosen in a parameter study on the same databases (Sections 3.2 and 3.3). The paper writes SMIC and describes it with 16 subjects, 164 samples and 100 fps; it does not use the name SMIC-HS. Table 5 repeats the CASME II values.

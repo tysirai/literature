@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: A New Framework Combining Local-Region Division and Feature Selection for Micro-Expressions Recognition
+  authors:
+  - Yanliang Zhang
+  - Hanxiao Jiang
+  - Xingwang Li
+  - Bing Lu
+  - Khaled M. Rabie
+  - Ateeq Ur Rehman
+  year: 2020
+  venue: IEEE Access
+  doi: 10.1109/access.2020.2995629
+  arxiv: null
+method: local-region division with ReliefF feature selection
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  method: LBP-TOP
+  protocol_stated: 5 classes, leave-one-subject-out. CASME II (happy, disgust, surprise, repression, other; 247 samples, 26 subjects). Local region combination E, LBP-TOP with (P, R) = (4, 1) and blocks (3, 3, 4), ReliefF feature selection, chi-square kernel SVM; best parameter setting of the table.
+  protocol_id: null
+  metric: accuracy
+  value: 59.51
+  source: Table 9
+  checked: false
+- dataset: CASME-II
+  method: HOG-TOP
+  protocol_stated: 5 classes, leave-one-subject-out. CASME II (happy, disgust, surprise, repression, other; 247 samples, 26 subjects). Local region combination E, HOG-TOP with 8 bins and blocks (5, 5, 1), ReliefF feature selection, chi-square kernel SVM; best parameter setting of the table.
+  protocol_id: null
+  metric: accuracy
+  value: 55.47
+  source: Table 10
+  checked: false
+- dataset: CASME-II
+  method: HIGO-TOP
+  protocol_stated: 5 classes, leave-one-subject-out. CASME II (happy, disgust, surprise, repression, other; 247 samples, 26 subjects). Local region combination E, HIGO-TOP with 4 bins and blocks (3, 3, 2), ReliefF feature selection, chi-square kernel SVM; best parameter setting of the table.
+  protocol_id: null
+  metric: accuracy
+  value: 58.3
+  source: Table 11
+  checked: false
+notes: Read the open-access copy of the publisher. Only accuracy is reported. Also reports accuracy on SMIC (Tables 12 to 14, best 59.76 LBP-TOP, 56.10 HOG-TOP, 56.10 HIGO-TOP), not recorded because the paper does not say which part of SMIC (HS, VIS or NIR; Table 1 lists all three) the experiments use. The other parameter settings, the runs without feature selection and the region combinations (Table 8) are not recorded. The parameter settings are chosen by the test accuracy.
