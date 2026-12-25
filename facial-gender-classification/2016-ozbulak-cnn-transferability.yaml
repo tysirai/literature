@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: How Transferable are CNN-based Features for Age and Gender Classification?
+  authors:
+  - Gökhan Özbulak
+  - Yusuf Aytar
+  - Hazım Kemal Ekenel
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1610.00134'
+  coverage: partial
+method: null
+taxonomy:
+  task: facial-gender-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Adience-Gender
+  method: GilNet
+  protocol_stated: Five-fold cross-validation. Trained on Adience. GilNet trained from scratch on Adience, no pretraining. Aligned images, about 67 percent train, 8 percent validation and 25 percent test per fold, column Avg.
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 2
+  checked: false
+- dataset: Adience-Gender
+  method: Ft-AlexNet-like
+  protocol_stated: Five-fold cross-validation. Trained on Adience. AlexNet-like network pretrained on ImageNet ILSVRC, fine-tuned. Aligned images, about 67 percent train, 8 percent validation and 25 percent test per fold, column Avg.
+  protocol_id: null
+  metric: accuracy
+  value: 90.5
+  source: Table 2
+  checked: false
+- dataset: Adience-Gender
+  method: Ft-VGG-Face
+  protocol_stated: Five-fold cross-validation. Trained on Adience. VGG-Face network pretrained on 2.6M face images, fine-tuned. Aligned images, about 67 percent train, 8 percent validation and 25 percent test per fold, column Avg.
+  protocol_id: null
+  metric: accuracy
+  value: 91.9
+  source: Table 2
+  checked: false
+- dataset: Adience-Gender
+  method: GilNet+SVM
+  protocol_stated: Five-fold cross-validation. Trained on Adience. FC7 features of GilNet trained on Adience, RBF SVM with C=100. Aligned images, about 67 percent train, 8 percent validation and 25 percent test per fold, column Avg.
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 2
+  checked: false
+- dataset: Adience-Gender
+  method: Ft-AlexNet-like+SVM
+  protocol_stated: Five-fold cross-validation. Trained on Adience. FC7 features of the AlexNet-like network pretrained on ImageNet ILSVRC, linear SVM with C=1. Aligned images, about 67 percent train, 8 percent validation and 25 percent test per fold, column Avg.
+  protocol_id: null
+  metric: accuracy
+  value: 89.6
+  source: Table 2
+  checked: false
+- dataset: Adience-Gender
+  method: Ft-VGG-Face+SVM
+  protocol_stated: Five-fold cross-validation. Trained on Adience. FC7 features of the VGG-Face network pretrained on 2.6M face images, RBF SVM with C=100. Aligned images, about 67 percent train, 8 percent validation and 25 percent test per fold, column Avg.
+  protocol_id: null
+  metric: accuracy
+  value: 92.0
+  source: Table 2
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Compares GilNet trained from scratch with fine-tuned AlexNet-like and VGG-Face models and with SVMs on their features. Not recorded: the age group results (Table 1) and the LBP+FPLBP with dropout-SVM value that Table 2 cites from Eidinger et al.'

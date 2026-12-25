@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: A hybrid transformer–sequencer approach for age and gender classification from in-wild facial images
+  authors:
+  - Aakash Singh
+  - Vivek Kumar Singh
+  year: 2024
+  venue: Neural Computing and Applications
+  doi: 10.1007/s00521-023-09087-7
+  arxiv: '2403.12483'
+  coverage: partial
+method: ViT-hSeq
+taxonomy:
+  task: facial-gender-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Adience-Gender
+  protocol_stated: Five-fold cross-validation. Trained on Adience. ViT-B32 pretrained on ImageNet-21k and ImageNet 2012 with a BiLSTM sequencer head, no data augmentation. Version of the images with raw faces, cropped with a face detector; images without age or gender label or without a detected face removed (16,055 images left). The paper does not say whether the folds are the subject-exclusive folds of the benchmark. Standard deviation 0.27. Column Test accuracy mean, row ViT-hSeq.
+  protocol_id: null
+  metric: accuracy
+  value: 96.56
+  source: Table 7
+  checked: false
+  notes: The paper prints a ratio (0.9656) in Table 7 and 96.56 percent in Section 6.2.
+notes: 'Read the arXiv copy downloaded on 2026-12-25. The part on the task is the gender classification of an age and gender study. Reported and not recorded: age group accuracy on Adience, F1 scores per gender, the variant with data augmentation and the ResNet50V2, DenseNet121 and ViT comparison models. The first column of Table 7 is headed Age classification models although the table reports gender classification. The counts of the confusion matrix in Figure 13 do not give the mean accuracy of Table 7; the paper does not say which fold or run the figure shows.'

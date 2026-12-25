@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Feeding Hand-Crafted Features for Enhancing the Performance of Convolutional Neural Networks
+  authors:
+  - Sepidehsadat Hosseini
+  - Seok Hee Lee
+  - Nam Ik Cho
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1801.07848'
+  coverage: partial
+method: GF_CNN
+taxonomy:
+  task: facial-gender-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Adience-Gender
+  method: GF_CNN
+  protocol_stated: Five-fold cross-validation. Trained on Adience. Standard five-fold subject-exclusive protocol. Gabor filter responses fused with the input image into one input, column Adience.
+  protocol_id: null
+  metric: accuracy
+  value: 90.1
+  source: Table 2
+  checked: false
+- dataset: Adience-Gender
+  method: GT_CNN
+  protocol_stated: Five-fold cross-validation. Trained on Adience. Standard five-fold subject-exclusive protocol. Gabor filter responses concatenated with the input image as a tensor input, column Adience.
+  protocol_id: null
+  metric: accuracy
+  value: 89.2
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. GF_CNN takes the Gabor responses fused with the image, GT_CNN takes them as a tensor input. Also reported and not recorded: gender on CASIA-WebFace (Table 2), age classification on Adience and Gallagher (Table 1), age regression on CASIA-WebFace and FG-NET (Table 3), face detection on FDDB and facial expression recognition on FER 2013.'

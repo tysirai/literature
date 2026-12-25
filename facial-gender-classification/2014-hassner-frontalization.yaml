@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Effective Face Frontalization in Unconstrained Images
+  authors:
+  - Tal Hassner
+  - Shai Harel
+  - Eran Paz
+  - Roee Enbar
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1411.7964'
+  coverage: partial
+method: Face frontalization
+taxonomy:
+  task: facial-gender-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Adience-Gender
+  method: LBP
+  protocol_stated: Five-fold cross-validation. Trained on Adience. Non-frontal version of the benchmark (yaw within 45 degrees), images frontalized by the method of the paper (Adience3D), album and subject exclusive folds. LBP descriptor, linear SVM, standard error 0.007 as printed, column Adience3D.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 2
+  checked: false
+  notes: The paper prints a ratio (0.800).
+- dataset: Adience-Gender
+  method: FPLBP
+  protocol_stated: Five-fold cross-validation. Trained on Adience. Non-frontal version of the benchmark (yaw within 45 degrees), images frontalized by the method of the paper (Adience3D), album and subject exclusive folds. FPLBP descriptor, linear SVM, standard error 0.010 as printed, column Adience3D.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 2
+  checked: false
+  notes: The paper prints a ratio (0.753).
+- dataset: Adience-Gender
+  method: LBP+FPLBP+Dropout 0.5
+  protocol_stated: Five-fold cross-validation. Trained on Adience. Non-frontal version of the benchmark (yaw within 45 degrees), images frontalized by the method of the paper (Adience3D), album and subject exclusive folds. LBP and FPLBP descriptors, dropout-SVM with a dropout rate of 0.5, standard error 0.008 as printed, column Adience3D.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 2
+  checked: false
+  notes: The paper prints a ratio (0.793).
+notes: 'Read arXiv v1. The results with method names LBP, FPLBP and LBP+FPLBP+Dropout 0.5 are these descriptors applied to the frontalized images. Not recorded: the results on the Adience aligned images without frontalization (Table 2) and the face verification results on LFW (Table 1). The footnote on code and data points to a project page only.'
