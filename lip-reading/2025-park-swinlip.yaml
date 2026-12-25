@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer'
+  authors:
+  - Young-Hu Park
+  - Rae-Hong Park
+  - Hyung-Min Park
+  year: 2025
+  venue: Neurocomputing
+  doi: 10.1016/j.neucom.2025.130289
+  arxiv: '2505.04394'
+method: SwinLip
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  method: SwinLip
+  protocol_stated: Test set. SwinLip visual encoder with DC-TCN backend, no word boundaries.
+  protocol_id: null
+  metric: accuracy
+  value: 90.67
+  source: Table 9
+  checked: false
+- dataset: LRW
+  method: SwinLip
+  protocol_stated: Test set. SwinLip visual encoder with DC-TCN backend, word boundaries used.
+  protocol_id: null
+  metric: accuracy
+  value: 92.43
+  source: Table 9
+  checked: false
+- dataset: LRW
+  method: SwinLip-Streaming
+  protocol_stated: Test set. SwinLip visual encoder with DC-TCN backend, streaming variant without self-attention in the temporal module, no word boundaries.
+  protocol_id: null
+  metric: accuracy
+  value: 90.3
+  source: Table 2
+  checked: false
+- dataset: LRW-1000
+  method: SwinLip
+  protocol_stated: Test set. SwinLip visual encoder with Bi-GRU backend, no word boundaries.
+  protocol_id: null
+  metric: accuracy
+  value: 48.09
+  source: Table 10
+  checked: false
+- dataset: LRW-1000
+  method: SwinLip
+  protocol_stated: Test set. SwinLip visual encoder with Bi-GRU backend, word boundaries used.
+  protocol_id: null
+  metric: accuracy
+  value: 59.41
+  source: Table 10
+  checked: false
+- dataset: LRS2
+  method: SwinLip
+  protocol_stated: Split not stated. Training data not stated. Pretraining on LRW, then training on the pre-training, training and validation sets of LRS2 and LRS3, SwinLip visual encoder with Conformer backend, external language model at decoding.
+  protocol_id: null
+  metric: wer
+  value: 37.01
+  source: Table 4
+  checked: false
+- dataset: LRS3
+  method: SwinLip
+  protocol_stated: Split not stated. Training data not stated. Pretraining on LRW, then training on the pre-training, training and validation sets of LRS2 and LRS3, SwinLip visual encoder with Conformer backend, external language model at decoding.
+  protocol_id: null
+  metric: wer
+  value: 48.88
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. The paper does not name the split of its LRS2 and LRS3 results; they are recorded as test set results, since the pre-training, training and validation sets are used for training. Also reported and not recorded: audio-visual WER, FLOPs, parameters, inference time, ablations and other vision backbones on LRW.'

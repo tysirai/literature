@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learn an Effective Lip Reading Model without Pains
+  authors:
+  - Dalu Feng
+  - Shuang Yang
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2011.07557'
+method: Refined pipeline (SE-ResNet-18 and BiGRU)
+taxonomy:
+  task: lip-reading
+code: https://github.com/Fengdalu/learn-an-effective-lip-reading-model-without-pains
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  method: Refined pipeline
+  protocol_stated: Test set. SE-ResNet-18 front-end and BiGRU back-end, aligned lip input 88x88, MixUp, cosine learning rate and label smoothing, no word boundaries.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 5
+  checked: false
+  notes: The paper does not name the split of these values; they stand in its comparison with published results.
+- dataset: LRW
+  method: Refined pipeline + word boundary
+  protocol_stated: Test set. SE-ResNet-18 front-end and BiGRU back-end, aligned lip input 88x88, MixUp, cosine learning rate and label smoothing, word boundaries used.
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table 5
+  checked: false
+  notes: The paper does not name the split of these values; they stand in its comparison with published results.
+- dataset: LRW-1000
+  method: Refined pipeline
+  protocol_stated: Test set. SE-ResNet-18 front-end and BiGRU back-end, aligned lip input 88x88, MixUp, cosine learning rate and label smoothing, no word boundaries, 40 frames with the target word at the centre.
+  protocol_id: null
+  metric: accuracy
+  value: 48.0
+  source: Table 5
+  checked: false
+  notes: The paper does not name the split of these values; they stand in its comparison with published results.
+- dataset: LRW-1000
+  method: Refined pipeline + word boundary
+  protocol_stated: Test set. SE-ResNet-18 front-end and BiGRU back-end, aligned lip input 88x88, MixUp, cosine learning rate and label smoothing, word boundaries used, 40 frames with the target word at the centre.
+  protocol_id: null
+  metric: accuracy
+  value: 55.7
+  source: Table 5
+  checked: false
+  notes: The paper does not name the split of these values; they stand in its comparison with published results.
+notes: Read arXiv v1. The paper does not name the split of its values. The abstract gives the improvement as from 83.7% to 88.4% on LRW and from 38.2% to 55.7% on LRW-1000, while the baseline of the paper on LRW-1000 is 46.5% (38.2% is a result of earlier work in Table 1). Tables 1 to 4 are ablations and are not recorded.

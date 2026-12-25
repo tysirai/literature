@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Audio-Visual Efficient Conformer for Robust Speech Recognition
+  authors:
+  - Maxime Burchi
+  - Radu Timofte
+  year: 2023
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV56688.2023.00229
+  arxiv: '2301.01456'
+  coverage: partial
+method: Audio-Visual Efficient Conformer (AVEC)
+taxonomy:
+  task: lip-reading
+code: https://github.com/burchim/AVEC
+weights: https://github.com/burchim/AVEC
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: Efficient Conformer
+  protocol_stated: 'Test set. Training data: 818 hours. Trained on LRW, LRS2 and LRS3, visual encoder pre-trained on LRW, ResNet-18 visual front-end, Efficient Conformer back-end, CTC, no neural language model.'
+  protocol_id: null
+  metric: wer
+  value: 32.6
+  source: Table 5
+  checked: false
+- dataset: LRS2
+  method: Efficient Conformer + Neural LM
+  protocol_stated: 'Test set. Training data: 818 hours. Trained on LRW, LRS2 and LRS3, visual encoder pre-trained on LRW, ResNet-18 visual front-end, Efficient Conformer back-end, CTC, with an external Transformer neural language model.'
+  protocol_id: null
+  metric: wer
+  value: 29.8
+  source: Table 5
+  checked: false
+- dataset: LRS3
+  method: Efficient Conformer
+  protocol_stated: 'Test set. Training data: 818 hours. Trained on LRW, LRS2 and LRS3, visual encoder pre-trained on LRW, ResNet-18 visual front-end, Efficient Conformer back-end, CTC, no neural language model.'
+  protocol_id: null
+  metric: wer
+  value: 39.2
+  source: Table 5
+  checked: false
+- dataset: LRS3
+  method: Efficient Conformer + Neural LM
+  protocol_stated: 'Test set. Training data: 818 hours. Trained on LRW, LRS2 and LRS3, visual encoder pre-trained on LRW, ResNet-18 visual front-end, Efficient Conformer back-end, CTC, with an external Transformer neural language model.'
+  protocol_id: null
+  metric: wer
+  value: 37.5
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. The recorded values are the visual-only models of the paper. Not recorded: audio-only and audio-visual results, results with noise, the masked modality test (Table 8) and the ablations trained for 50 epochs (Tables 6 and 7), which give visual-only WER of 33.82 on LRS2 and 40.63 on LRS3 with Inter CTC, unlike the 32.6 and 39.2 of Table 5.'

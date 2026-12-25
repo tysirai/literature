@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Lip-reading with Densely Connected Temporal Convolutional Networks
+  authors:
+  - Pingchuan Ma
+  - Yujiang Wang
+  - Jie Shen
+  - Stavros Petridis
+  - Maja Pantic
+  year: 2021
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV48630.2021.00290
+  arxiv: '2009.14233'
+method: Densely Connected Temporal Convolutional Network (DC-TCN)
+taxonomy:
+  task: lip-reading
+code: https://github.com/mpc001/Lipreading_using_Temporal_Convolutional_Networks
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  method: DC-TCN (PD)
+  protocol_stated: Test set. 3D convolution and ResNet-18 front-end, Densely Connected TCN back-end with squeeze-and-excitation, partially dense blocks, mouth region 96x96.
+  protocol_id: null
+  metric: accuracy
+  value: 88.36
+  source: Table 3
+  checked: false
+- dataset: LRW
+  method: DC-TCN (FD)
+  protocol_stated: Test set. 3D convolution and ResNet-18 front-end, Densely Connected TCN back-end with squeeze-and-excitation, fully dense blocks, mouth region 96x96.
+  protocol_id: null
+  metric: accuracy
+  value: 88.01
+  source: Table 3
+  checked: false
+- dataset: LRW-1000
+  method: DC-TCN (PD)
+  protocol_stated: Test set. 3D convolution and ResNet-18 front-end, Densely Connected TCN back-end with squeeze-and-excitation, partially dense blocks, pre-cropped mouth regions resized to 122x122.
+  protocol_id: null
+  metric: accuracy
+  value: 43.65
+  source: Table 4
+  checked: false
+- dataset: LRW-1000
+  method: DC-TCN (FD)
+  protocol_stated: Test set. 3D convolution and ResNet-18 front-end, Densely Connected TCN back-end with squeeze-and-excitation, fully dense blocks, pre-cropped mouth regions resized to 122x122.
+  protocol_id: null
+  metric: accuracy
+  value: 43.11
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: ablations (Tables 1 and 2), accuracy with frames removed from the test sequences (Table 5) and by word difficulty (Figure 6). The paper links an improved code implementation.'

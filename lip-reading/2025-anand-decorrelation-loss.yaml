@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs
+  authors:
+  - Anand
+  - Umberto Cappellazzo
+  - Stavros Petridis
+  - Maja Pantic
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2510.22603'
+  coverage: partial
+method: Decorrelation loss
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS3
+  method: Llama-AVSR with decorrelation loss (video rate 1)
+  protocol_stated: Split not stated. Training data not stated. AV-HuBERT video encoder, LLaMA 3.2-3B, trained with the decorrelation loss.
+  protocol_id: null
+  metric: wer
+  value: 25.63
+  source: Table 1
+  checked: false
+- dataset: LRS3
+  method: Llama-AVSR with decorrelation loss (video rate 5)
+  protocol_stated: Split not stated. Training data not stated. AV-HuBERT video encoder, LLaMA 3.2-3B, trained with the decorrelation loss.
+  protocol_id: null
+  metric: wer
+  value: 34.08
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. A decorrelation loss applied to Llama-AVSR with Llama 3.2-3B. Table 1 reports video-only (VSR) WER on LRS3 (the text states that LRS3 is used for VSR) with the loss: 25.63 at video rate 1 and 34.08 at rate 5 (without the loss 25.84 and 45.19). The paper does not say on which split the values are measured. The other results are audio-only and audio-visual on LRS2.'

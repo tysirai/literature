@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Tailored Design of Audio-Visual Speech Recognition Models using Branchformers
+  authors:
+  - David Gimeno-Gómez
+  - Carlos-D. Martínez-Hinarejos
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.06606'
+  coverage: partial
+method: Tailored Branchformer
+taxonomy:
+  task: lip-reading
+code: https://github.com/david-gimeno/tailored-avsr
+weights: https://github.com/david-gimeno/tailored-avsr
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: Ours (Conventional)
+  protocol_stated: 'Test set. Training data: 818 hours. Visual front end initialized with weights trained on LRW, Branchformer encoder, video-only model, 60.7M parameters, character-level language model at decoding.'
+  protocol_id: null
+  metric: wer
+  value: 29.9
+  source: Table I
+  checked: false
+  notes: Reported as 29.9 with a 95% confidence interval of 1.6.
+- dataset: LRS2
+  method: Ours (Tailored)
+  protocol_stated: 'Test set. Training data: 818 hours. Visual front end initialized with weights trained on LRW, Branchformer encoder, video-only model pruned to the tailored design, 51.3M parameters, character-level language model at decoding.'
+  protocol_id: null
+  metric: wer
+  value: 33.6
+  source: Table I
+  checked: false
+  notes: Reported as 33.6 with a 95% confidence interval of 1.7.
+- dataset: LRS3
+  method: Ours (Conventional)
+  protocol_stated: 'Test set. Training data: 818 hours. Visual front end initialized with weights trained on LRW, Branchformer encoder, video-only model, 60.7M parameters, character-level language model at decoding.'
+  protocol_id: null
+  metric: wer
+  value: 37.0
+  source: Table I
+  checked: false
+  notes: Reported as 37.0 with a 95% confidence interval of 1.6.
+- dataset: LRS3
+  method: Ours (Tailored)
+  protocol_stated: 'Test set. Training data: 818 hours. Visual front end initialized with weights trained on LRW, Branchformer encoder, video-only model pruned to the tailored design, 51.3M parameters, character-level language model at decoding.'
+  protocol_id: null
+  metric: wer
+  value: 41.2
+  source: Table I
+  checked: false
+  notes: Reported as 41.2 with a 95% confidence interval of 1.7.
+notes: 'Read arXiv v4. Also reported and not recorded: audio-only and audio-visual results, results with babble noise (Table III), and results on the Spanish datasets MuAViC, CMU-MOSEAS, LIP-RTVE and VLRF (Table II).'

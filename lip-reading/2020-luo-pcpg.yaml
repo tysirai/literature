@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading
+  authors:
+  - Mingshuang Luo
+  - Shuang Yang
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2020
+  venue: 15th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2020)
+  doi: 10.1109/FG47880.2020.00010
+  arxiv: '2003.03983'
+method: PCPG
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  method: PCPG (classification back-end)
+  protocol_stated: Test set. 3D convolution and ResNet-18 front-end, 2-layer Bi-GRU encoder trained with the PCPG sequence-to-sequence loss, encoder and fully connected classifier trained together.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table IV
+  checked: false
+- dataset: LRW
+  method: PCPG (seq2seq decoding)
+  protocol_stated: Test set. 3D convolution and ResNet-18 front-end, 2-layer Bi-GRU encoder trained with the PCPG sequence-to-sequence loss, GRU attention decoder, accuracy as 1 minus WER.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table V
+  checked: false
+  notes: Table I gives WER 22.7% for the k=5, s=1 decoding model on LRW, which does not correspond to this accuracy.
+- dataset: LRW-1000
+  method: PCPG (classification back-end)
+  protocol_stated: Test set. 3D convolution and ResNet-18 front-end, 2-layer Bi-GRU encoder trained with the PCPG sequence-to-sequence loss, encoder and fully connected classifier trained together.
+  protocol_id: null
+  metric: accuracy
+  value: 38.7
+  source: Table IV
+  checked: false
+- dataset: LRW-1000
+  method: PCPG (seq2seq decoding)
+  protocol_stated: Test set. 3D convolution and ResNet-18 front-end, 2-layer Bi-GRU encoder trained with the PCPG sequence-to-sequence loss, GRU attention decoder, accuracy as 1 minus WER.
+  protocol_id: null
+  metric: accuracy
+  value: 33.1
+  source: Table V
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: GRID WER (Tables I, II and V), CER and ablations (Tables I to III). The paper states that Table V uses accuracy equal to 1 minus WER. Table V gives 78.5% on LRW, while Table I gives a WER of 22.7% for the k=5, s=1 model.'

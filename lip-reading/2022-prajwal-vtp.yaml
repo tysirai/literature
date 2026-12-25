@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Sub-word Level Lip Reading With Visual Attention
+  authors:
+  - K R Prajwal
+  - Triantafyllos Afouras
+  - Andrew Zisserman
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.00510
+  arxiv: '2110.07603'
+  coverage: partial
+method: VTP
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: VTP (LRS2, LRS3)
+  protocol_stated: 'Test set. Training data: 698 hours. Trained on LRS2 and LRS3, 3D CNN with Visual Transformer Pooling, sub-word (WordPiece) tokens, GPT2 language model rescoring, test-time horizontal flipping.'
+  protocol_id: null
+  metric: wer
+  value: 28.9
+  source: Table 1
+  checked: false
+- dataset: LRS2
+  method: VTP (LRS2, LRS3, MV-LRS, TEDxext)
+  protocol_stated: 'Test set. Training data: 2,676 hours. Trained on LRS2, LRS3, MV-LRS (non-public) and TEDxext (transcribed by the YouTube speech recognizer), 3D CNN with Visual Transformer Pooling, sub-word (WordPiece) tokens, GPT2 language model rescoring, test-time horizontal flipping.'
+  protocol_id: null
+  metric: wer
+  value: 22.6
+  source: Table 1
+  checked: false
+- dataset: LRS3
+  method: VTP (LRS2, LRS3)
+  protocol_stated: 'Test set. Training data: 698 hours. Trained on LRS2 and LRS3, 3D CNN with Visual Transformer Pooling, sub-word (WordPiece) tokens, GPT2 language model rescoring, test-time horizontal flipping.'
+  protocol_id: null
+  metric: wer
+  value: 40.6
+  source: Table 1
+  checked: false
+- dataset: LRS3
+  method: VTP (LRS2, LRS3, MV-LRS, TEDxext)
+  protocol_stated: 'Test set. Training data: 2,676 hours. Trained on LRS2, LRS3, MV-LRS (non-public) and TEDxext (transcribed by the YouTube speech recognizer), 3D CNN with Visual Transformer Pooling, sub-word (WordPiece) tokens, GPT2 language model rescoring, test-time horizontal flipping.'
+  protocol_id: null
+  metric: wer
+  value: 30.7
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The two rows of the paper in Table 1 differ in the training data; the names in brackets are added here to tell them apart. Also reported and not recorded: ablations on LRS2 and visual speech detection on AVA-ActiveSpeaker.'

@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Practical Lipreading with Distilled and Efficient Models
+  authors:
+  - Pingchuan Ma
+  - Brais Martinez
+  - Stavros Petridis
+  - Maja Pantic
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.06504'
+method: Born-again distillation with MS-TCN and efficient models
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  method: Ensemble
+  protocol_stated: Test set. Ensemble of ResNet-18 and MS-TCN models from self-distillation generations, variable-length augmentation, mixup, no external data.
+  protocol_id: null
+  metric: accuracy
+  value: 88.5
+  source: Table 1
+  checked: false
+- dataset: LRW
+  method: ResNet-18 + MS-TCN - Student 3
+  protocol_stated: Test set. ResNet-18 and MS-TCN, born-again self-distillation, variable-length augmentation, mixup, no external data.
+  protocol_id: null
+  metric: accuracy
+  value: 87.9
+  source: Table 1
+  checked: false
+- dataset: LRW
+  method: ResNet-18 + MS-TCN - Student 2
+  protocol_stated: Test set. ResNet-18 and MS-TCN, born-again self-distillation, variable-length augmentation, mixup, no external data.
+  protocol_id: null
+  metric: accuracy
+  value: 87.8
+  source: Table 1
+  checked: false
+- dataset: LRW
+  method: ResNet-18 + MS-TCN - Student 4
+  protocol_stated: Test set. ResNet-18 and MS-TCN, born-again self-distillation, variable-length augmentation, mixup, no external data.
+  protocol_id: null
+  metric: accuracy
+  value: 87.7
+  source: Table 1
+  checked: false
+- dataset: LRW-1000
+  method: Ensemble
+  protocol_stated: Test set. Ensemble of ResNet-18 and MS-TCN models from self-distillation generations, variable-length augmentation, mixup, no external data.
+  protocol_id: null
+  metric: accuracy
+  value: 46.6
+  source: Table 2
+  checked: false
+- dataset: LRW-1000
+  method: ResNet-18 + MS-TCN - Student 1
+  protocol_stated: Test set. ResNet-18 and MS-TCN, born-again self-distillation, variable-length augmentation, mixup, no external data.
+  protocol_id: null
+  metric: accuracy
+  value: 45.3
+  source: Table 2
+  checked: false
+- dataset: LRW-1000
+  method: ResNet-18 + MS-TCN - Student 2
+  protocol_stated: Test set. ResNet-18 and MS-TCN, born-again self-distillation, variable-length augmentation, mixup, no external data.
+  protocol_id: null
+  metric: accuracy
+  value: 44.7
+  source: Table 2
+  checked: false
+- dataset: LRW-1000
+  method: ShuffleNet v2 (1x) + TCN (1x)
+  protocol_stated: Test set. ShuffleNet v2 (1x) and TCN (1x), with knowledge distillation.
+  protocol_id: null
+  metric: accuracy
+  value: 41.4
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v3. Other variants of the paper are not recorded: Student 1 on LRW and the efficient models with ShuffleNet v2 backbones (Tables 3 and 4). The Teacher rows are the model without distillation. A footnote says that models and code are available on a project page.'

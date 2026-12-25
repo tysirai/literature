@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Av-Data2Vec: Self-Supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations'
+  authors:
+  - Jiachen Lian
+  - Alexei Baevski
+  - Wei-Ning Hsu
+  - Michael Auli
+  year: 2023
+  venue: IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)
+  doi: 10.1109/ASRU57964.2023.10389642
+  arxiv: '2302.06419'
+  coverage: partial
+method: AV-data2vec
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS3
+  method: AV-data2vec Large (1,759 h pretraining, 433 h labeled)
+  protocol_stated: 'Split not stated. Training data: 433 hours. Audio-visual self-supervised pretraining on 1,759 hours of LRS3 and English VoxCeleb2, fine-tuned on the LRS3 training data, Transformer Large encoder, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 28.5
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: AV-data2vec Large (1,759 h pretraining, 30 h labeled)
+  protocol_stated: 'Split not stated. Training data: 30 hours. Audio-visual self-supervised pretraining on 1,759 hours of LRS3 and English VoxCeleb2, fine-tuned on LRS3 trainval, Transformer Large encoder, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 30.8
+  source: Table 1
+  checked: false
+- dataset: LRS3
+  method: AV-data2vec Base (1,759 h pretraining, 433 h labeled)
+  protocol_stated: 'Split not stated. Training data: 433 hours. Audio-visual self-supervised pretraining on 1,759 hours of LRS3 and English VoxCeleb2, fine-tuned on the LRS3 training data, Transformer Base encoder, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 32.9
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: AV-data2vec Large (433 h pretraining, 433 h labeled)
+  protocol_stated: 'Split not stated. Training data: 433 hours. Audio-visual self-supervised pretraining on 433 hours of LRS3, fine-tuned on the LRS3 training data, Transformer Large encoder, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 37.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Only the four variants with the lowest visual-only WER are recorded. Also reported: Base with 1,759 h pretraining and 30 h labeled (37.8), Base with 433 h pretraining and 433 h labeled (39.0), Large with 433 h pretraining and 30 h labeled (40.5), Base with 433 h pretraining and 30 h labeled (45.2). Not recorded: audio-only and audio-visual results and ablations. The high-labeled table is printed twice (Tables 2 and 3). The beam width was tuned and the best number reported.'

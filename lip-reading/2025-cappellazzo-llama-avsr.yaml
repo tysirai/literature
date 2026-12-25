@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Large Language Models are Strong Audio-Visual Speech Recognition Learners
+  authors:
+  - Umberto Cappellazzo
+  - Minsu Kim
+  - Honglie Chen
+  - Pingchuan Ma
+  - Stavros Petridis
+  - Daniele Falavigna
+  - Alessio Brutti
+  - Maja Pantic
+  year: 2025
+  venue: ICASSP 2025 - 2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/ICASSP49660.2025.10889251
+  arxiv: '2409.12319'
+method: Llama-AVSR
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS3
+  protocol_stated: 'Split not stated. Training data: 30 hours. LRS3 trainval set, AV-HuBERT Large video encoder (checkpoint pretrained on LRS3 and VoxCeleb2) with LoRA, Llama3.1-8B with LoRA.'
+  protocol_id: null
+  metric: wer
+  value: 28.4
+  source: Table I
+  checked: false
+- dataset: LRS3
+  protocol_stated: 'Split not stated. Training data: 433 hours. LRS3, AV-HuBERT Large video encoder (checkpoint pretrained on LRS3 and VoxCeleb2) with LoRA, Llama3.1-8B with LoRA.'
+  protocol_id: null
+  metric: wer
+  value: 25.3
+  source: Table I
+  checked: false
+- dataset: LRS3
+  protocol_stated: 'Split not stated. Training data: 1,756 hours. LRS3 and VoxCeleb2 with transcriptions from Whisper, AV-HuBERT Large video encoder (checkpoint pretrained on LRS3 and VoxCeleb2) with LoRA, Llama3.1-8B with LoRA.'
+  protocol_id: null
+  metric: wer
+  value: 24.0
+  source: Table I
+  checked: false
+  notes: The text gives 433 hours of LRS3 and 1,326 additional hours of VoxCeleb2, and states the total as 1,756 hours.
+notes: 'Read arXiv v2. The paper does not name the LRS3 split of its results; they are recorded as test set results (the 30 hour setting trains on the trainval set and the table compares with published LRS3 results). Also reported and not recorded: audio-only and audio-visual WER, WER with babble noise, and ablations of the video encoder, LoRA position, LLM and compression rate.'

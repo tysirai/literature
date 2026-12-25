@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SynthVSR: Scaling Up Visual Speech RecognitionWith Synthetic Supervision'
+  authors:
+  - Xubo Liu
+  - Egor Lakomkin
+  - Konstantinos Vougioukas
+  - Pingchuan Ma
+  - Honglie Chen
+  - Ruiming Xie
+  - Morrie Doulaty
+  - Niko Moritz
+  - Jachym Kolar
+  - Stavros Petridis
+  - Maja Pantic
+  - Christian Fuegen
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.01803
+  arxiv: '2303.17200'
+method: SynthVSR
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS3
+  method: SynthVSR BASE (30 h)
+  protocol_stated: 'Test set. Training data: 30 hours. LRS3 trainval, plus 3,652 hours of synthetic video (lip animation driven by speech of Librispeech, TED-LIUM 3 and Common Voice) not counted in these hours, Conformer-BASE, external language model.'
+  protocol_id: null
+  metric: wer
+  value: 43.3
+  source: Table 1
+  checked: false
+- dataset: LRS3
+  method: SynthVSR BASE (438 h)
+  protocol_stated: 'Test set. Training data: 438 hours. LRS3, plus 3,652 hours of synthetic video (lip animation driven by speech of Librispeech, TED-LIUM 3 and Common Voice) not counted in these hours, Conformer-BASE, external language model.'
+  protocol_id: null
+  metric: wer
+  value: 27.9
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: SynthVSR BASE (3,068 h)
+  protocol_stated: 'Test set. Training data: 3,068 hours. LRS3 and pseudo-labeled AVSpeech and VoxCeleb2 transcribed by an ASR model, plus 3,652 hours of synthetic video (lip animation driven by speech of Librispeech, TED-LIUM 3 and Common Voice) not counted in these hours, Conformer-BASE, external language model.'
+  protocol_id: null
+  metric: wer
+  value: 18.7
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: SynthVSR LARGE (3,068 h)
+  protocol_stated: 'Test set. Training data: 3,068 hours. LRS3 and pseudo-labeled AVSpeech and VoxCeleb2 transcribed by an ASR model, plus 3,652 hours of synthetic video (lip animation driven by speech of Librispeech, TED-LIUM 3 and Common Voice) not counted in these hours, Conformer-LARGE, external language model.'
+  protocol_id: null
+  metric: wer
+  value: 16.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The hours in protocol_stated are the labeled data column of Tables 1 and 2, which leaves out the synthetic video. Not recorded: the same models without language model (44.7, 28.4, 19.4, 18.2), the models without synthetic data (30 h: 104.0; 438 h: 36.7; 3,068 h: 21.2), training on synthetic data only (100.3), and the ablations of Tables 3 to 6, 11 and 12. Section 4.5 writes 2,679 hours for a cited method that Table 2 lists with 2,676 hours.'

@@ -55,6 +55,7 @@ A paper that proposes a method and also compares it with values cited from other
       | `rmse` | in `depth-completion`: the root mean squared error of the depth | the unit that `protocol_stated` names (millimetres on KITTI, metres on NYU Depth v2) |
       | `abs_rel` | in `depth-completion`: the mean absolute relative error of the depth | ratio, or percent when `protocol_stated` says so |
       | `angular_error` | in `gaze-estimation`: the mean angle between the predicted and the reference gaze direction | degrees |
+      | `wer` | in `lip-reading`: the word error rate of the recognized sentences (lower is better) | percent |
       | `accuracy_one_off` | in `facial-age-estimation`: the accuracy over age groups, where an error of one adjacent group counts as correct | percent |
       | `epsilon_error` | the error of the ChaLearn apparent age challenges, which weights each error by the standard deviation of the votes of the annotators; lower is better | a number between 0 and 1 |
 

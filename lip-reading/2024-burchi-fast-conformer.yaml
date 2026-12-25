@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer
+  authors:
+  - Maxime Burchi
+  - Krishna C. Puvvada
+  - Jagadeesh Balam
+  - Boris Ginsburg
+  - Radu Timofte
+  year: 2024
+  venue: ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/ICASSP48485.2024.10445891
+  arxiv: '2405.12983'
+  coverage: partial
+method: Audio-Visual Fast Conformer
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS3
+  method: Fast Conformer (LRS3)
+  protocol_stated: 'Test set. Training data: 435 hours. LRS3. Fast Conformer visual encoder with hybrid CTC/RNN-T, ResNet-18 front-end initialized from the audio-visual model.'
+  protocol_id: null
+  metric: wer
+  value: 43.8
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: Fast Conformer (LRS3, VoxCeleb2)
+  protocol_stated: 'Test set. Training data: 1,687 hours. LRS3 and VoxCeleb2, with automatic transcriptions for VoxCeleb2. Fast Conformer visual encoder with hybrid CTC/RNN-T, ResNet-18 front-end initialized from the audio-visual model.'
+  protocol_id: null
+  metric: wer
+  value: 31.0
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: Fast Conformer (LRS3, VoxCeleb2, AVSpeech)
+  protocol_stated: 'Test set. Training data: 3,116 hours. LRS3, VoxCeleb2 and AVSpeech, with automatic transcriptions for VoxCeleb2 and AVSpeech. Fast Conformer visual encoder with hybrid CTC/RNN-T, ResNet-18 front-end initialized from the audio-visual model.'
+  protocol_id: null
+  metric: wer
+  value: 25.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Table 2 gives the model size of 197M parameters, which is the audio-visual model; the text gives 130M for the visual-only model. Video-only values of ablations are not recorded: Table 5 (loss types, 27.0 for CTC/RNN-T with LRS3, VoxCeleb2 and AVSpeech) and Table 6 (audio-visual model with the audio masked, 32.2). Audio and audio-visual results on LRS3 and MuAViC are not recorded.'

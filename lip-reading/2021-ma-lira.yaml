@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LiRA: Learning Visual Speech Representations from Audio through Self-supervision'
+  authors:
+  - Pingchuan Ma
+  - Rodrigo Mira
+  - Stavros Petridis
+  - Björn W. Schuller
+  - Maja Pantic
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.09171'
+method: LiRA
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  method: LiRA-FineTuned
+  protocol_stated: Test set. ResNet-18, Conformer and MS-TCN, self-supervised pretraining on unlabelled LRS3 by predicting PASE+ audio features, fine-tuned on LRW.
+  protocol_id: null
+  metric: accuracy
+  value: 88.1
+  source: Table 1
+  checked: false
+- dataset: LRW
+  method: LiRA-Frozen
+  protocol_stated: Test set. MS-TCN classifier on frozen features of the last ResNet-18 layer, self-supervised pretraining on unlabelled LRS3 by predicting PASE+ audio features.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 1
+  checked: false
+- dataset: LRS2
+  method: LiRA-FineTuned
+  protocol_stated: 'Test set. Training data: 222 hours. ResNet-18 and Conformer, hybrid CTC/attention, self-supervised pretraining on unlabelled LRS3 by predicting PASE+ audio features, fine-tuned on LRS2, transformer language model trained on LRS2, LRS3 and LibriSpeech.'
+  protocol_id: null
+  metric: wer
+  value: 38.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The LiRA-Supervised rows (87.4% on LRW, 39.1% WER on LRS2), trained from scratch without the method, are not recorded. Also reported and not recorded: results with fractions of the labelled data and by feature layer (Figures 3 and 4). The paper gives 224.5 hours as the size of LRS2 and 222 hours as its labelled training data.'

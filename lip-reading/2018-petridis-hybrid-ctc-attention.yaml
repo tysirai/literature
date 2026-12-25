@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture
+  authors:
+  - Stavros Petridis
+  - Themos Stafylakis
+  - Pingchuan Ma
+  - Georgios Tzimiropoulos
+  - Maja Pantic
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1810.00108'
+  coverage: partial
+method: hybrid CTC/attention
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  protocol_stated: Split not stated. Training data not stated. Visual feature extractor (spatiotemporal convolution and ResNet-18) pretrained on LRW and fine-tuned on LRS2 including its pretrain set, visual features upsampled to 50 fps, hybrid CTC/attention with BLSTM encoder, character-level RNN language model trained on LRS2 and LibriSpeech.
+  protocol_id: null
+  metric: wer
+  value: 63.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: audio-only and audio-visual results on LRS2, results under noise, and the character error rate (video only: 42.1). The introduction says that the video-only result is obtained without using external datasets, while Section 5.1 says that the visual feature extractor is pretrained on LRW. Only the video-only result is on the task of the topic.'

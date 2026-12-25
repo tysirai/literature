@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Visual speech recognition for multiple languages in the wild
+  authors:
+  - Pingchuan Ma
+  - Stavros Petridis
+  - Maja Pantic
+  year: 2022
+  venue: Nature Machine Intelligence
+  doi: 10.1038/s42256-022-00550-z
+  arxiv: '2202.13084'
+method: VSR model with prediction-based auxiliary tasks
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  protocol_stated: 'Test set. Training data: 223 hours. Trained on LRS2 with curriculum learning, Conformer with 3D convolution and ResNet-18 front-end, prediction-based auxiliary tasks, external language model. Best of ten runs.'
+  protocol_id: null
+  metric: wer
+  value: 32.9
+  source: Table 1
+  checked: false
+  notes: Best of ten runs (column Best).
+- dataset: LRS2
+  protocol_stated: 'Test set. Training data: 380 hours. Pretrained on LRW, fine-tuned on LRS2, Conformer with 3D convolution and ResNet-18 front-end, prediction-based auxiliary tasks, external language model. Best of ten runs.'
+  protocol_id: null
+  metric: wer
+  value: 28.7
+  source: Table 1
+  checked: false
+  notes: Best of ten runs (column Best).
+- dataset: LRS2
+  protocol_stated: 'Test set. Training data: 818 hours. Pretrained on LRW and LRS3, fine-tuned on LRS2, Conformer with 3D convolution and ResNet-18 front-end, prediction-based auxiliary tasks, external language model. Best of ten runs.'
+  protocol_id: null
+  metric: wer
+  value: 27.3
+  source: Table 1
+  checked: false
+  notes: Best of ten runs (column Best).
+- dataset: LRS2
+  protocol_stated: 'Test set. Training data: 1,459 hours. Pretrained on LRW, LRS3 and AVSpeech with automatically generated transcriptions for AVSpeech, Conformer with 3D convolution and ResNet-18 front-end, prediction-based auxiliary tasks, external language model. Best of ten runs.'
+  protocol_id: null
+  metric: wer
+  value: 25.5
+  source: Table 1
+  checked: false
+  notes: Best of ten runs (column Best).
+- dataset: LRS3
+  protocol_stated: 'Test set. Training data: 438 hours. Trained on LRS3 with curriculum learning, Conformer with 3D convolution and ResNet-18 front-end, prediction-based auxiliary tasks, external language model. Best of ten runs.'
+  protocol_id: null
+  metric: wer
+  value: 37.9
+  source: Table 2
+  checked: false
+  notes: Best of ten runs (column Best).
+- dataset: LRS3
+  protocol_stated: 'Test set. Training data: 595 hours. Pretrained on LRW, fine-tuned on LRS3, Conformer with 3D convolution and ResNet-18 front-end, prediction-based auxiliary tasks, external language model. Best of ten runs.'
+  protocol_id: null
+  metric: wer
+  value: 35.1
+  source: Table 2
+  checked: false
+  notes: Best of ten runs (column Best).
+- dataset: LRS3
+  protocol_stated: 'Test set. Training data: 818 hours. Pretrained on LRW and LRS2, fine-tuned on LRS3, Conformer with 3D convolution and ResNet-18 front-end, prediction-based auxiliary tasks, external language model. Best of ten runs.'
+  protocol_id: null
+  metric: wer
+  value: 34.7
+  source: Table 2
+  checked: false
+  notes: Best of ten runs (column Best).
+- dataset: LRS3
+  protocol_stated: 'Test set. Training data: 1,459 hours. Pretrained on LRW, LRS2 and AVSpeech with automatically generated transcriptions for AVSpeech, Conformer with 3D convolution and ResNet-18 front-end, prediction-based auxiliary tasks, external language model. Best of ten runs.'
+  protocol_id: null
+  metric: wer
+  value: 31.5
+  source: Table 2
+  checked: false
+  notes: Best of ten runs (column Best).
+notes: 'Read arXiv v2. Tables 1 and 2 give the mean and the best WER over ten runs for four sets of training data; both are recorded. The text of the section on LRS3 says the best model was trained on 1,453 hours, Table 2 gives 1,459. The code availability statement links https://mpc001.github.io/lipreader.html for code and pre-trained networks. Also reported and not recorded: CMLR (character error rate), CMU-MOSEAS and Multilingual TEDx in several languages, audio-only results, ablations, hyperparameter and language model studies, and curriculum learning experiments. The table gives a mean with standard deviation and a best value per training set; only the best values are recorded.'

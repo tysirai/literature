@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition'
+  authors:
+  - Xize Cheng
+  - Tao Jin
+  - Rongjie Huang
+  - Linjun Li
+  - Wang Lin
+  - Zehan Wang
+  - Ye Wang
+  - Huadai Liu
+  - Aoxiong Yin
+  - Zhou Zhao
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.01442
+  arxiv: '2303.05309'
+  coverage: partial
+method: MixSpeech
+taxonomy:
+  task: lip-reading
+code: https://github.com/Exgc/AVMuST-TED
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: MixSpeech (high resource)
+  protocol_stated: 'Split not stated. Training data: 224 hours. AV-HuBERT Transformer-LARGE trained on LRS3 and VoxCeleb2, decoder pretrained on labelled audio speech, then tuned with labelled video by cross-modality self-learning.'
+  protocol_id: null
+  metric: wer
+  value: 25.5
+  source: Table 3
+  checked: false
+- dataset: LRS2
+  method: MixSpeech (low resource)
+  protocol_stated: 'Split not stated. Training data: 29 hours. AV-HuBERT Transformer-LARGE trained on LRS3 and VoxCeleb2, decoder pretrained on labelled audio speech, then tuned with labelled video by cross-modality self-learning.'
+  protocol_id: null
+  metric: wer
+  value: 26.9
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: MixSpeech (high resource)
+  protocol_stated: 'Split not stated. Training data: 433 hours. AV-HuBERT Transformer-LARGE trained on LRS3 and VoxCeleb2, decoder pretrained on labelled audio speech, then tuned with labelled video by cross-modality self-learning.'
+  protocol_id: null
+  metric: wer
+  value: 28.0
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: MixSpeech (low resource)
+  protocol_stated: 'Split not stated. Training data: 30 hours. AV-HuBERT Transformer-LARGE trained on LRS3 and VoxCeleb2, decoder pretrained on labelled audio speech, then tuned with labelled video by cross-modality self-learning.'
+  protocol_id: null
+  metric: wer
+  value: 28.6
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Neither Table 3 nor the text names the split of the video-only WER of MixSpeech on LRS2 and LRS3 (high-resource and low-resource settings). Also reported: WER on CMLR, and visual speech translation BLEU on AVMuST-TED, the dataset the paper introduces.'

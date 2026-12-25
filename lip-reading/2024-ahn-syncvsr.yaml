@@ -1,0 +1,126 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization'
+  authors:
+  - Young Jin Ahn
+  - Jungwoo Park
+  - Sangha Park
+  - Jonghyun Choi
+  - Kee-Eung Kim
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.12233'
+method: SyncVSR
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  method: SyncVSR
+  protocol_stated: Test set. 3D CNN, ResNet18 and Transformer encoder, quantized audio token synchronization, word boundaries not used, mean of three seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 93.2
+  source: Table 1
+  checked: false
+- dataset: LRW
+  method: SyncVSR(WB)
+  protocol_stated: Test set. 3D CNN, ResNet18 and Transformer encoder, quantized audio token synchronization, word boundaries used, mean of three seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 95.0
+  source: Table 1
+  checked: false
+- dataset: LRW
+  method: SyncVSR (Pointcloud)
+  protocol_stated: Test set. Facial landmark pointcloud input, trained from scratch on LRW, word boundaries not used.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 2
+  checked: false
+- dataset: LRW
+  method: SyncVSR(WB) (Pointcloud)
+  protocol_stated: Test set. Facial landmark pointcloud input, trained from scratch on LRW, word boundaries used.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 2
+  checked: false
+- dataset: LRW-1000
+  method: SyncVSR
+  protocol_stated: Test set. 3D CNN, ResNet18 and Transformer encoder, quantized audio token synchronization, mean of three seeds.
+  protocol_id: null
+  metric: accuracy
+  value: 58.2
+  source: Table 1
+  checked: false
+- dataset: LRS2
+  method: SyncVSR (661 hours, without LM)
+  protocol_stated: 'Split not stated. Training data: 661 hours. Conformer encoder, base size, quantized audio token synchronization, mean of three seeds, no external language model.'
+  protocol_id: null
+  metric: wer
+  value: 22.0
+  source: Table 3
+  checked: false
+- dataset: LRS2
+  method: SyncVSR (661 hours, with LM)
+  protocol_stated: 'Split not stated. Training data: 661 hours. Conformer encoder, base size, quantized audio token synchronization, mean of three seeds, with an external language model.'
+  protocol_id: null
+  metric: wer
+  value: 20.0
+  source: Table 3
+  checked: false
+- dataset: LRS2
+  method: SyncVSR (1,992 hours, without LM)
+  protocol_stated: 'Split not stated. Training data: 1,992 hours. Conformer encoder, base size, quantized audio token synchronization, mean of three seeds, no external language model, training data include VoxCeleb2 with automatic transcripts.'
+  protocol_id: null
+  metric: wer
+  value: 18.5
+  source: Table 3
+  checked: false
+- dataset: LRS2
+  method: SyncVSR (1,992 hours, with LM)
+  protocol_stated: 'Split not stated. Training data: 1,992 hours. Conformer encoder, base size, quantized audio token synchronization, mean of three seeds, with an external language model, training data include VoxCeleb2 with automatic transcripts.'
+  protocol_id: null
+  metric: wer
+  value: 16.5
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: SyncVSR (661 hours, without LM)
+  protocol_stated: 'Split not stated. Training data: 661 hours. Conformer encoder, base size, quantized audio token synchronization, mean of three seeds, no external language model.'
+  protocol_id: null
+  metric: wer
+  value: 30.4
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: SyncVSR (661 hours, with LM)
+  protocol_stated: 'Split not stated. Training data: 661 hours. Conformer encoder, base size, quantized audio token synchronization, mean of three seeds, with an external language model.'
+  protocol_id: null
+  metric: wer
+  value: 28.1
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: SyncVSR (1,992 hours, without LM)
+  protocol_stated: 'Split not stated. Training data: 1,992 hours. Conformer encoder, base size, quantized audio token synchronization, mean of three seeds, no external language model, training data include VoxCeleb2 with automatic transcripts.'
+  protocol_id: null
+  metric: wer
+  value: 23.4
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: SyncVSR (1,992 hours, with LM)
+  protocol_stated: 'Split not stated. Training data: 1,992 hours. Conformer encoder, base size, quantized audio token synchronization, mean of three seeds, with an external language model, training data include VoxCeleb2 with automatic transcripts.'
+  protocol_id: null
+  metric: wer
+  value: 21.5
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The LRW and CAS-VSR-W1K values are taken as the standard evaluation of the benchmarks. The paper does not say whether word boundaries are used for CAS-VSR-W1K. Neither Table 3 nor the text names the split of the LRS2 and LRS3 word error rates. Table 3 has six variants of SyncVSR per dataset; the four with the lowest WER are recorded (661 and 1,992 hours), the two with 223/438 hours are not. Also not recorded: the Transcription Alignment experiment (Table 1) and the ablation of Table 4.'
