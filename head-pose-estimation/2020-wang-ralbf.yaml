@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fast Head Pose Estimation via Rotation-Adaptive Facial Landmark Detection for Video Edge Computation
+  authors:
+  - Weiwei Wang
+  - Xiaoyan Chen
+  - Shuangwu Zheng
+  - Haiqing Li
+  year: 2020
+  venue: IEEE Access
+  doi: 10.1109/access.2020.2977729
+  arxiv: null
+method: RALBF
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: RALBF68
+  protocol_stated: 'Trained on 300W training set. Tested on AFLW2000 3D (described as 2000 pictures; no removal of images is stated). Landmark-based: PCN face detector, RALBF landmarks (68 landmarks scheme) and PnP fitting, column Mean.'
+  protocol_id: null
+  metric: mae
+  value: 9.8702
+  source: Table 3
+  checked: false
+  notes: Yaw 10.7493, pitch 11.7680, roll 7.0933.
+- dataset: AFLW2000
+  method: RALBF51
+  protocol_stated: 'Trained on 300W training set. Tested on AFLW2000 3D (described as 2000 pictures; no removal of images is stated). Landmark-based: PCN face detector, RALBF landmarks (51 landmarks scheme) and PnP fitting, column Mean.'
+  protocol_id: null
+  metric: mae
+  value: 10.1537
+  source: Table 3
+  checked: false
+  notes: Yaw 12.9845, pitch 10.8534, roll 6.6231.
+- dataset: AFLW2000
+  method: RALBF10
+  protocol_stated: 'Trained on 300W training set. Tested on AFLW2000 3D (described as 2000 pictures; no removal of images is stated). Landmark-based: PCN face detector, RALBF landmarks (10 landmarks scheme) and PnP fitting, column Mean.'
+  protocol_id: null
+  metric: mae
+  value: 11.03
+  source: Table 3
+  checked: false
+  notes: Yaw 14.8682, pitch 11.5021, roll 6.7198.
+notes: 'Read the open-access copy of the publisher. Not recorded: Table 4, the errors on the part of AFLW2000 with yaw between -35 and 35 degrees (the 5.9973 of the abstract is the RALBF10 value of that subset), and facial landmark errors on 300W. No result on BIWI. Table 3 writes the dataset name as ALFW2000.'

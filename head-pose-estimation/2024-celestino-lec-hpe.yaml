@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Latent Embedding Clustering for Occlusion Robust Head Pose Estimation
+  authors:
+  - José Celestino
+  - Manuel Marques
+  - Jacinto C. Nascimento
+  year: 2024
+  venue: IEEE 18th International Conference on Automatic Face and Gesture Recognition (FG)
+  doi: 10.1109/fg59268.2024.10582028
+  arxiv: '2403.20251'
+method: LEC-HPE
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP (Stage 1) and its synthetically occluded version (Stage 2). Tested on the original (non-occluded) BIWI. ResNet-50 pretrained on ImageNet, face cropped with a face detector, input 224x224x3. Column MAE under Non-occluded Images.
+  protocol_id: null
+  metric: mae
+  value: 4.086
+  source: Table I
+  checked: false
+  notes: Yaw 4.602, pitch 3.897, roll 3.759.
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP (Stage 1) and its synthetically occluded version (Stage 2). Tested on the original (non-occluded) AFLW2000 (2000 images, 31 images excluded as outside the range of the bin classification). ResNet-50 pretrained on ImageNet, face cropped with a face detector, input 224x224x3. Column MAE under Non-occluded Images.
+  protocol_id: null
+  metric: mae
+  value: 4.353
+  source: Table II
+  checked: false
+  notes: Yaw 3.843, pitch 5.177, roll 4.038.
+notes: 'Read arXiv v1. Not recorded: the errors on the synthetically occluded versions of BIWI and AFLW2000 and the Combined column of Tables I and II, the results on Pandora (Table III) and the ablation of Tables IV to VI. Section IV.C calls the MAE ''mean squared error (MAE)''; the tables are headed MAE.'

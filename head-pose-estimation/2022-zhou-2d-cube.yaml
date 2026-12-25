@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: An Intuitive and Unconstrained 2D Cube Representation for Simultaneous Head Detection and Pose Estimation
+  authors:
+  - Huayi Zhou
+  - Fei Jiang
+  - Lili Xiong
+  - Hongtao Lu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2212.03623'
+method: 2D cube
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Protocol 1 of FSA-Net, Euler angles within (-99, 99) degrees. DLA-34 backbone pretrained on ImageNet, RGB input. Column MAE. Number of test images not stated.
+  protocol_id: null
+  metric: mae
+  value: 5.352
+  source: Table 1
+  checked: false
+  notes: Yaw 5.288, pitch 6.017, roll 4.751.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Protocol 1 of FSA-Net, Euler angles within (-99, 99) degrees. DLA-34 backbone pretrained on ImageNet, RGB input. Column MAE. BIWI as test set.
+  protocol_id: null
+  metric: mae
+  value: 4.31
+  source: Table 1
+  checked: false
+  notes: Yaw 3.961, pitch 5.351, roll 3.439.
+notes: Read arXiv v1. Also reports unconstrained full-view head pose estimation on a set built from CMU Panoptic (Table 3, not recorded). The ablation on BIWI (Table 2, 100 epochs) is not recorded.

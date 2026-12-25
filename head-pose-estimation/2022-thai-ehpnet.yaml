@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: An Effective Deep Network for Head Pose Estimation without Keypoints
+  authors:
+  - Chien Thai
+  - Viet Tran
+  - Minh Bui
+  - Huong Ninh
+  - Hai Tran
+  year: 2022
+  venue: Proceedings of the 11th International Conference on Pattern Recognition Applications and Methods
+  doi: 10.5220/0010870900003122
+  arxiv: '2210.13705'
+method: EHPNet
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LPA. Tested on AFLW-2000, number of test images not stated (the dataset is described with 2000 images). Faces padded to a square and resized to 112x112, boxes from RetinaFace; student ResNet18 distilled from an ensemble of teacher models; RGB only. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.15
+  source: Table 1
+  checked: false
+  notes: Yaw 3.23, pitch 5.54, roll 3.88.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LPA. Tested on BIWI. Faces padded to a square and resized to 112x112, boxes from RetinaFace; student ResNet18 distilled from an ensemble of teacher models; RGB only. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.43
+  source: Table 1
+  checked: false
+  notes: Yaw 3.68, pitch 4.03, roll 2.57.
+notes: Read arXiv v1. Table 2 gives the backbone, ensemble and distillation ablation, not recorded; its Distilled ResNet18 row (BIWI 3.429, AFLW2000 4.148) agrees with Table 1 after rounding.

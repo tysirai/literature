@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'DAD-3DHeads: A Large-scale Dense, Accurate and Diverse Dataset for 3D Head Alignment from a Single Image'
+  authors:
+  - Tetiana Martyniuk
+  - Orest Kupyn
+  - Yana Kurlyak
+  - Igor Krashenyi
+  - Jiri Matas
+  - Viktoriia Sharmanska
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.02027
+  arxiv: '2204.03688'
+  coverage: partial
+method: null
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: DAD-3DNet
+  protocol_stated: Trained on DAD-3DHeads. DAD-3DNet with ImageNet pretrained backbone, no image augmentation. Test on AFLW2000-3D (number of test images not stated). Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.66
+  source: Table 5
+  checked: false
+  notes: Yaw 3.08, pitch 4.76, roll 3.15.
+- dataset: BIWI
+  method: DAD-3DNet
+  protocol_stated: Trained on DAD-3DHeads. DAD-3DNet with ImageNet pretrained backbone, no image augmentation. Test on BIWI (split and number of test images not stated). Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.98
+  source: Table 5
+  checked: false
+  notes: Yaw 3.79, pitch 5.24, roll 2.92.
+notes: 'Read arXiv v1 (arXiv copy of the CVPR paper). Introduces the DAD-3DHeads dataset; head pose estimation is one of the evaluated tasks. Not recorded: the rows of other methods in Table 5 (the paper does not say whether it ran them), pose errors on DAD-3DHeads based on rotation matrices (Tables 4, 7, 9 and 10), 3D face shape reconstruction, dense head alignment.'

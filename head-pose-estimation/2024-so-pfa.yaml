@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 3D face alignment through fusion of head pose information and features
+  authors:
+  - Jaehyun So
+  - Youngjoon Han
+  year: 2024
+  venue: Image and Vision Computing
+  doi: 10.1016/j.imavis.2024.105253
+  arxiv: '2308.13327'
+  coverage: partial
+method: PFA-L-H
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Test on AFLW2000-3D with rotation angles in -99 to 99 degrees, omitting 31 samples; faces cropped with the bounding boxes of the dataset. PFA-L-H network, column Mean.
+  protocol_id: null
+  metric: mae
+  value: 3.08
+  source: Table 6
+  checked: false
+  notes: Yaw 2.33, pitch 4.07, roll 2.85.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Test on BIWI; faces cropped with MTCNN, then cropped again around keypoints predicted by PFA-L. PFA-L-H network, column Mean.
+  protocol_id: null
+  metric: mae
+  value: 3.38
+  source: Table 6
+  checked: false
+  notes: Yaw 3.15, pitch 4.43, roll 2.56.
+notes: 'Read arXiv v1. Only a part of the paper is on this task: PFA-L-H is the variant of its face alignment network that outputs Euler angles. Not recorded: face alignment NME on AFLW2000-3D and AFLW, 3D face reconstruction NME, complexity and ablations. The caption of Table 6 names only AFLW2000-3D, and the table also has BIWI columns.'

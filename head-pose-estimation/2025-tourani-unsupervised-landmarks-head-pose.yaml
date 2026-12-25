@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unsupervised Discovery of Facial Landmarks and Head Pose
+  authors:
+  - Satyajit Tourani
+  - Siddharth Tourani
+  - Arif Mahmood
+  - Muhammad Haris Khan
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.01974
+  arxiv: null
+  coverage: partial
+method: Unsupervised landmark-guided 3D head pose estimation with Stable Diffusion
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/touranisatyajit/cvpr2025-uld-headpose
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  protocol_stated: 'Training set not stated. Unsupervised: the pose network is trained on pseudo poses from predicted landmarks; BIWI and AFLW2000 are used only for evaluation. Heads loosely cropped with a face detector; number of test images and BIWI split not stated; input (RGB or depth) not stated. K=10 landmarks. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 4.47
+  source: Table 2
+  checked: false
+  notes: Yaw 4.6, pitch 5.54, roll 3.01. The mean of the three printed angles does not equal the printed MAE.
+- dataset: AFLW2000
+  protocol_stated: 'Training set not stated. Unsupervised: the pose network is trained on pseudo poses from predicted landmarks; BIWI and AFLW2000 are used only for evaluation. Number of test images not stated. K=10 landmarks. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 5.28
+  source: Table 2
+  checked: false
+  notes: Yaw 4.79, pitch 6.09, roll 4.88. The mean of the three printed angles differs slightly from the printed MAE; Table 3 prints the same row.
+notes: 'Read the open-access copy of the publisher. Head pose is one part of the work; the other part is unsupervised facial landmark detection (MAFL, AFLW, LS3D, CatHeads, 300VW), which is not recorded. The paper gives its method no name. Not recorded: the ablation on AFLW2000 (Table 3) and the error curves per angle (Figure 7). In Table 2 the means of the printed angles of the proposed method (BIWI and AFLW2000) do not match the printed MAE values.'

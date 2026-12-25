@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Head Pose Estimation with a Combined Loss and Bounding Box Margin Adjustment
+  authors:
+  - Mingzhen Shao
+  - Zhun Sun
+  - Mete Ozay
+  - Takayuki Okatani
+  year: 2019
+  venue: 14th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2019)
+  doi: 10.1109/fg.2019.8756605
+  arxiv: '1905.08609'
+method: Combined loss with bounding box margin adjustment
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/MingzhenShao/HeadPose
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000; the authors remove 36 images with angles larger than 90 degrees. ResNet50 pretrained on ImageNet, combined classification and regression loss, face box with margin K = 0.5, 224x224 input; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 5.478
+  source: Table I
+  checked: false
+  notes: Yaw 5.073, pitch 6.369, roll 4.992. Table III and Table IV give 5.234 for the combined loss with K = 0.5 on AFLW2000.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Tested on BIWI (24 videos, 15,678 frames), RGB images. ResNet50 pretrained on ImageNet, combined classification and regression loss, face box with margin K = 0.5, 224x224 input; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 5.999
+  source: Table II
+  checked: false
+  notes: Yaw 4.592, pitch 7.254, roll 6.150.
+notes: Read arXiv v1. The paper names SASE in the dataset section but prints no result table for it. The ablation rows of Tables III and IV (other K values, regression loss only) are not recorded. Tables III and IV give 5.234 on AFLW2000 for the same setting as the 5.478 of Table I; the paper does not explain the difference, and the value of the margin study is not recorded.

@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Unbiased Label Distribution Learning for Facial Pose Estimation Using Anisotropic Spherical Gaussian
+  authors:
+  - Zhiwen Cao
+  - Dongfang Liu
+  - Qifan Wang
+  - Yingjie Chen
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-19775-8_43
+  arxiv: '2208.09122'
+method: ASG-LDL
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000. Test samples with Euler angles beyond [-99, 99] discarded. Faces cropped with MTCNN. ResNet-18 backbone. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.64
+  source: Table 2
+  checked: false
+  notes: Yaw 3.08, pitch 4.74, roll 3.11.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Tested on BIWI (full). Test samples with Euler angles beyond [-99, 99] discarded. Faces cropped with MTCNN. ResNet-18 backbone. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.61
+  source: Table 2
+  checked: false
+  notes: Yaw 4.21, pitch 3.52, roll 3.10.
+- dataset: BIWI
+  protocol_stated: Trained on BIWI (70%). Tested on BIWI (30%), as the table headers say; the text of Section 4.1 describes a 3-fold cross validation with 8 videos per group. Test samples with Euler angles beyond [-99, 99] discarded. Faces cropped with MTCNN. ResNet-18 backbone. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 2.77
+  source: Table 3
+  checked: false
+  notes: Row ASG learning (the full method) of an ablation table; Tables 4 and 5 print the same value. The angles of this model are not printed.
+notes: Read arXiv v1. Table 2 prints the angles in the order pitch, yaw, roll. MAEV (mean absolute error of vectors) is printed in Table 1 and not recorded. Table 1 (rotation representations) and the other rows of Tables 3 to 5 are ablations. For the second BIWI scenario the text says 3-fold cross validation, while Tables 1 and 3 to 5 label it BIWI (70%) for training and BIWI (30%) for testing. The number of AFLW2000 test images is not stated.

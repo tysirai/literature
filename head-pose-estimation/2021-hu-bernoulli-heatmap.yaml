@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep convolutional neural network-based Bernoulli heatmap for head pose estimation
+  authors:
+  - Zhongxu Hu
+  - Yang Xing
+  - Chen Lv
+  - Peng Hang
+  - Jie Liu
+  year: 2021
+  venue: Neurocomputing
+  doi: 10.1016/j.neucom.2021.01.048
+  arxiv: '2005.11780'
+method: Bernoulli heatmap
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  method: HR-AT-nBG
+  protocol_stated: Trained on BIWI (16 videos). Remaining 8 videos for testing, single RGB image, background removed (face area cropped). Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.31
+  source: Table 2
+  checked: false
+  notes: Yaw 3.07, pitch 3.74, roll 3.11.
+- dataset: BIWI
+  method: HR-AT-BG
+  protocol_stated: Trained on BIWI (16 videos). Remaining 8 videos for testing, single RGB image, background retained. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.8
+  source: Table 2
+  checked: false
+  notes: Yaw 4.91, pitch 5.25, roll 4.25.
+notes: 'Read the arXiv copy downloaded on 2026-12-25. AFLW2000 (trained on 300W-LP) is reported only in charts (Figures 12 and 13), so no value is recorded. Not recorded: HR-nBG without channelwise fusion (3.34, ablation), BIWI protocols with fewer training videos and tests with translation and occlusion (charts only).'

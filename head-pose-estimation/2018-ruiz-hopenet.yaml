@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fine-Grained Head Pose Estimation Without Keypoints
+  authors:
+  - Nataniel Ruiz
+  - Eunji Chong
+  - James M. Rehg
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2018.00281
+  arxiv: '1710.00925'
+method: Multi-Loss ResNet50
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/natanielruiz/deep-head-pose
+weights: https://github.com/natanielruiz/deep-head-pose
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  method: Multi-Loss ResNet50 (α = 2)
+  protocol_stated: Trained on 300W-LP. Test on AFLW2000; images with angles outside the ±99 degree range are discarded (31 of the 2000 images are not used). AFLW2000 images are cropped around the face. ResNet50 backbone with one classification and regression loss per angle. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 6.155
+  source: Table 1
+  checked: false
+  notes: Yaw 6.470, pitch 6.559, roll 5.436.
+- dataset: AFLW2000
+  method: Multi-Loss ResNet50 (α = 1)
+  protocol_stated: Trained on 300W-LP. Test on AFLW2000; images with angles outside the ±99 degree range are discarded (31 of the 2000 images are not used). AFLW2000 images are cropped around the face. ResNet50 backbone with one classification and regression loss per angle. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 6.41
+  source: Table 1
+  checked: false
+  notes: Yaw 6.920, pitch 6.637, roll 5.674.
+- dataset: BIWI
+  method: Multi-Loss ResNet50 (α = 2)
+  protocol_stated: Trained on 300W-LP. Test on BIWI, no part of BIWI used for training, color frames only (no depth, no temporal information). Faces found with a Faster R-CNN detector trained on WIDER Face and loosely cropped. ResNet50 backbone. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 5.177
+  source: Table 2
+  checked: false
+  notes: Yaw 5.167, pitch 6.975, roll 3.388.
+- dataset: BIWI
+  method: Multi-Loss ResNet50 (α = 1)
+  protocol_stated: Trained on 300W-LP. Test on BIWI, no part of BIWI used for training, color frames only (no depth, no temporal information). Faces found with a Faster R-CNN detector trained on WIDER Face and loosely cropped. ResNet50 backbone. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.895
+  source: Table 2
+  checked: false
+  notes: Yaw 4.810, pitch 6.606, roll 3.269.
+- dataset: BIWI
+  method: Multi-Loss ResNet50 (α = 1)
+  protocol_stated: Trained on AFLW. Test on BIWI, color frames only (no depth, no temporal information). Faces found with a Faster R-CNN detector trained on WIDER Face and loosely cropped. ResNet50 backbone. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 8.568
+  source: Table 2
+  checked: false
+  notes: Yaw 5.785, pitch 11.726, roll 8.194.
+notes: 'Read arXiv v5. Not recorded: AFLW test set (Table 4), AFW yaw accuracy (Figure 7), the comparison on three 70-30 splits of the BIWI videos (Table 3, which prints yaw 3.29, pitch 3.39, roll 3.00 and their sum 9.68 but no mean), the ablation of the regression loss weight and the AlexNet variant (Table 5), and the low-resolution study on downsampled AFLW2000 (Figure 8).'

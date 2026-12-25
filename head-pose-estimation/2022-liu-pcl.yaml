@@ -1,0 +1,32 @@
+schema: literature/1
+paper:
+  type: method
+  title: Pose-disentangled Contrastive Learning for Self-supervised Facial Representation
+  authors:
+  - Yuanyuan Liu
+  - Wenbin Wang
+  - Yibing Zhan
+  - Shaoze Feng
+  - Kejun Liu
+  - Zhe Chen
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2211.13490'
+  coverage: partial
+method: PCL
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/DreamMr/PCL
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: 'Trained on 300W-LP. Self-supervised representation (PCL, pretrained on VoxCeleb1 and VoxCeleb2, 16-layer CNN) with linear evaluation: a linear layer on the frozen features. Number of test images not stated (AFLW2000 described as 2000 images). Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 12.36
+  source: Table 4
+  checked: false
+  notes: Yaw 9.86, pitch 16.59, roll 10.62.
+notes: Read arXiv v2. Head pose estimation is one of four downstream tasks of a self-supervised facial representation; the others are facial expression recognition, face recognition and action unit detection. Head pose classification accuracy on BU-3DFE (Tables 4 and 6) is not recorded.

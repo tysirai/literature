@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FSA-Net: Learning Fine-Grained Structure Aggregation for Head Pose Estimation From a Single Image'
+  authors:
+  - Tsun-Yi Yang
+  - Yi-Ting Chen
+  - Yen-Yu Lin
+  - Yung-Yu Chuang
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00118
+  arxiv: null
+method: FSA-Net
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/shamangary/FSA-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Protocol 1, tested on AFLW2000 (number of test images not stated). FSA-Caps-Fusion, the average of the three model variants. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 5.07
+  source: Table 1
+  checked: false
+  notes: Yaw 4.50, pitch 6.08, roll 4.64.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Protocol 1, tested on BIWI without tracking, only samples with rotation angles within [-99, +99], faces detected with MTCNN, single RGB frame. FSA-Caps-Fusion. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.0
+  source: Table 2
+  checked: false
+  notes: Yaw 4.27, pitch 4.96, roll 2.76.
+- dataset: BIWI
+  protocol_stated: Trained on BIWI (70% of videos, 16 videos). Protocol 2, tested on the other 8 videos, single RGB frame, faces detected by MTCNN with an empirical tracking technique. FSA-Caps-Fusion, RGB-based group. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.6
+  source: Table 3
+  checked: false
+  notes: Yaw 2.89, pitch 4.29, roll 3.60.
+notes: Read the open-access copy of the publisher. The single variants FSA-Caps (w/o), (1x1) and (var.) of Tables 1 and 2 and the ablation values of Tables 4 and 5 are not recorded.

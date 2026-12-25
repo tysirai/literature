@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HP2IFS: Head Pose estimation exploiting Partitioned Iterated Function Systems'
+  authors:
+  - Carmen Bisogni
+  - Michele Nappi
+  - Chiara Pero
+  - Stefano Ricciardi
+  year: 2021
+  venue: 25th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr48806.2021.9413227
+  arxiv: '2003.11536'
+method: HP2IFS
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  protocol_stated: Trained on BIWI (reference model built from the other individuals, no training stage). Leave one individual out, ten subsets, mean over the subsets; 2D images; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.52
+  source: Table II
+  checked: false
+  notes: Yaw 4.05, pitch 6.23, roll 3.30. Table I prints the same mean over the ten subsets.
+notes: Read arXiv v1. The method compares fractal codes of the face with a reference set of labelled faces, so both protocols take the reference set from the test dataset itself and differ from the 300W-LP protocol; on AFLW2000 only about 20% of the images are tested. The text says one individual in turn is the tester and calls it leave one out, with ten subsets, while BIWI has 20 subjects. The AFLW2000 value of Table III (6.42) uses about 80% of AFLW2000 as reference model and tests on the rest; it is not recorded.

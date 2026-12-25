@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: An End-to-End Task-Simplified and Anchor-Guided Deep Learning Framework for Image-Based Head Pose Estimation
+  authors:
+  - Jing Li
+  - Jiang Wang
+  - Farhan Ullah
+  year: 2020
+  venue: IEEE Access
+  doi: 10.1109/access.2020.2977346
+  arxiv: null
+method: TSIR and AGPE framework
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. In-The-Wild model, ResNet50 backbone, tested on AFLW2000 without the 31 images with angles outside [-99, 99], faces detected with MTCNN (boxes labelled by hand where it fails). Euler angles in X-Y-Z rotation order (converted from the Z-Y-X order of the dataset labels). Column Avg.
+  protocol_id: null
+  metric: mae
+  value: 3.83
+  source: Table 1
+  checked: false
+  notes: Yaw 2.78, pitch 5.06, roll 3.65.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. In-The-Wild model, ResNet50 backbone, tested on BIWI, faces detected with MTCNN (boxes labelled by hand where it fails). Euler angles in X-Y-Z rotation order (converted from the Z-Y-X order of the dataset labels). Column Avg.
+  protocol_id: null
+  metric: mae
+  value: 3.96
+  source: Table 2
+  checked: false
+  notes: Yaw 4.12, pitch 4.65, roll 3.11.
+notes: 'Read the open-access copy of the publisher. The method computes its angles in X-Y-Z rotation order, while it describes the labels of 300W-LP and AFLW2000 as Z-Y-X (Table 3 compares both orders for Hopenet and FSA on AFLW2000), so the errors are not in the same angle representation as Z-Y-X results. Not recorded: a lighter ShuffleNetV2 variant (MAE 4.06 on AFLW2000, text of Section IV-C only), a variant with landmark-based simplification (3.92, text only) and the ablation of Table 5. In Table 2 the row Ours carries a footnote mark 1 that no footnote explains. The BIWI value of Table 4 (1.40) is on 70-30 splits of the frames, not of the sequences, so a subject is in both parts; it is not recorded.'

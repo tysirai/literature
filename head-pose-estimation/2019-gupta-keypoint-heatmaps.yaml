@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Nose, Eyes and Ears: Head Pose Estimation by Locating Facial Keypoints'
+  authors:
+  - Aryaman Gupta
+  - Kalpit Thakkar
+  - Vineet Gandhi
+  - P J Narayanan
+  year: 2019
+  venue: ICASSP 2019 - 2019 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/icassp.2019.8683503
+  arxiv: '1812.00739'
+method: Head pose estimation from facial keypoints
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  method: CNN + Heatmaps
+  protocol_stated: Trained on BIWI (8-fold cross validation, 21 randomly selected videos for training and 3 for test, no person in both). Monocular images; five facial keypoints located with OpenPose. CNN over keypoint heatmaps. Column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.23
+  source: Table 1
+  checked: false
+  notes: Yaw 3.46, pitch 3.49, roll 2.74.
+notes: Read arXiv v1. The paper calls the MLP its baseline approach and the CNN its framework. Tables 2 and 3 report results on AFLW (5-fold cross validation and the KEPLER protocol), not recorded. No results on AFLW2000. Table 1 also gives 3.75 for the MLP that the paper calls its baseline; it is not recorded.

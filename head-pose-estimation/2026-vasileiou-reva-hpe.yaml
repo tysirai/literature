@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ReVA-HPE: Relative 6DoF Head Pose Estimation with Synthetic Pose Supervision and Personalized Virtual Anchors'
+  authors:
+  - Vasiliki Vasileiou
+  - Panagiotis P. Filntisis
+  - Petros Maragos
+  - Kostas Daniilidis
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.03283'
+method: ReVA-HPE
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  protocol_stated: Trained on synthetic data. Procedural FLAME renders only (25,000 base images), frozen VGGT backbone with LoRA. Each of the 24 recordings is treated as a subject, the first available RGB frame is the enrollment image (first-frame protocol) and is removed from the query set, leaving 15,654 queries. Faces cropped with MTCNN. Column MAEr.
+  protocol_id: null
+  metric: mae
+  value: 2.53
+  source: Table 1
+  checked: false
+  notes: Yaw 2.20, pitch 2.94, roll 2.47. Row ReVA-HPE (ours, first frame). Relative pose method that needs one unlabeled enrollment image per subject.
+notes: 'Read arXiv v1. Not recorded from Table 1: the guided protocol that selects the enrollment frame with ground-truth angles (alpha at most 15 degrees, MAEr 2.49, yaw 2.01, pitch 2.84, roll 2.61), ReVA-HPE-GT which uses the ground-truth anchor pose at test time (MAEr 2.08), PnP-enrollment + Rel. (ablation) and the rows of other methods. Also not recorded: translation errors (MAEt, millimetres), the FaMoS results (Table 2), the bank size and VA-fast variants (Table 3), the perturbation tests (Table 4) and the enrollment pose bins (Table 5). The paper prints a project page link that it calls project page and code (https://vasilikivas.github.io/ReVA-HPE/), but no direct code repository.'

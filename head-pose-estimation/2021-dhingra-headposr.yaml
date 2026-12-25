@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HeadPosr: End-to-end Trainable Head Pose Estimation using Transformer Encoders'
+  authors:
+  - Naina Dhingra
+  year: 2021
+  venue: 16th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2021)
+  doi: 10.1109/fg52635.2021.9667080
+  arxiv: '2202.03548'
+method: HeadPosr
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  method: HeadPosr EH38
+  protocol_stated: Trained on 300W-LP. Tested on BIWI, samples with an Euler angle outside -99 to 99 degrees filtered out; number of test images not stated; faces cropped with MTCNN; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.06
+  source: Table I
+  checked: false
+  notes: Yaw 4.08, pitch 5.10, roll 3.02.
+- dataset: AFLW2000
+  method: HeadPosr EH38
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000, samples with an Euler angle outside -99 to 99 degrees filtered out; number of test images not stated; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.11
+  source: Table I
+  checked: false
+  notes: Yaw 4.60, pitch 4.86, roll 2.87.
+- dataset: BIWI
+  method: HeadPosr EH64
+  protocol_stated: Trained on 300W-LP. Tested on BIWI, samples with an Euler angle outside -99 to 99 degrees filtered out; number of test images not stated; faces cropped with MTCNN; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.83
+  source: Table I
+  checked: false
+  notes: Yaw 3.37, pitch 5.44, roll 2.69.
+- dataset: AFLW2000
+  method: HeadPosr EH64
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000, samples with an Euler angle outside -99 to 99 degrees filtered out; number of test images not stated; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 4.92
+  source: Table I
+  checked: false
+  notes: Yaw 4.64, pitch 5.84, roll 4.30.
+- dataset: BIWI
+  method: HeadPosr EH64
+  protocol_stated: Trained on BIWI (70% of the data, 16 of the 24 videos). Tested on the remaining 30% (8 videos), RGB only; faces cropped with MTCNN; column MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.38
+  source: Table II
+  checked: false
+  notes: Yaw 2.59, pitch 4.03, roll 3.53.
+notes: Read arXiv v1. ResNet backbone (ResNet50 in the experiments) with a transformer encoder. Table I also prints a Total MAE over the two test sets (4.08 for EH38, 4.37 for EH64), not recorded. The caption of Table I defines EH64 as 6 encoders and 4 heads and does not define EH38. The values of the ablation tables (Tables III and IV) are not recorded.

@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Ollivier-Ricci Curvature for Head Pose Estimation from a Single Image
+  authors:
+  - Andrea Francesco Abate
+  - Lucia Cascone
+  - Riccardo Distasi
+  - Michele Nappi
+  year: 2022
+  venue: IEEE International Joint Conference on Biometrics (IJCB)
+  doi: 10.1109/ijcb54206.2022.10007989
+  arxiv: '2204.13006'
+method: ORC_XGB
+taxonomy:
+  task: head-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BIWI
+  protocol_stated: 'Trained on BIWI (all subjects but the test subject). Protocol 1, one left out: one subject for testing and the others as the model, rotated over 20 experiments. Single RGB frame, 468 MediaPipe facial landmarks, Ollivier-Ricci curvature features, XGBoost regressor. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 3.98
+  source: Table 1
+  checked: false
+  notes: Row 9. Yaw 3.71, pitch 4.61, roll 3.61.
+- dataset: BIWI
+  protocol_stated: 'Trained on BIWI (70% of the videos). Protocol 2, split on video: the remaining 30% (8 videos) for testing. Single RGB frame. Column MAE.'
+  protocol_id: null
+  metric: mae
+  value: 2.55
+  source: Table 1
+  checked: false
+  notes: Row 22. Yaw 2.30, pitch 3.51, roll 1.86.
+notes: 'Read arXiv v1. Not recorded: Pointing''04 (Table 2); the rows of Table 1 on a 10-subject subset of BIWI (rows 4 and 6); the rows without extreme poses (rows 4 and 24 of Table 1, rows 4 and 6 of Table 3); the variant without machine learning (ORC). The method does not use 300W-LP. The text says that excluding extreme roll values the MAE is below 1, and no table prints a value below 1 for the method in the MAE column (lowest 1.12). The arXiv version prints three of the four authors of the published paper (Cascone, Distasi, Nappi). Not recorded: the BIWI values of protocol 3 (1.49 and 1.39), where the split is over images and a subject is in both parts, and the AFLW2000 value (5.35), trained and tested on parts of AFLW2000.'

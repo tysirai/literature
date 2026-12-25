@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RankPose: Learning Generalised Feature with Rank Supervision for Head Pose Estimation'
+  authors:
+  - Donggen Dai
+  - Wangkit Wong
+  - Zhuojun Chen
+  year: 2020
+  venue: Proceedings of the British Machine Vision Conference 2020
+  doi: 10.5244/c.34.105
+  arxiv: '2005.10984'
+method: RankPose
+taxonomy:
+  task: head-pose-estimation
+code: https://github.com/seathiefwang/RankHeadPose
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000
+  protocol_stated: Trained on 300W-LP. Tested on AFLW2000 (the first 2000 images of AFLW; no removal of images is stated). ResNet50 backbone, column Avg. MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.66
+  source: Table 1
+  checked: false
+  notes: Yaw 2.99, pitch 4.75, roll 3.25.
+- dataset: BIWI
+  protocol_stated: Trained on 300W-LP. Tested on BIWI (24 sequences, 15000 frames sampled, faces detected with MTCNN). ResNet50 backbone, column Avg. MAE.
+  protocol_id: null
+  metric: mae
+  value: 3.71
+  source: Table 2
+  checked: false
+  notes: Yaw 3.59, pitch 4.77, roll 2.76.
+notes: Read arXiv v1. The recorded model uses the Arccos transformation with ranking and MSE loss (the last row of Table 3, which holds the ablation and is not recorded otherwise). The code link is printed as the place where source code will be made available.
