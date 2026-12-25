@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Accurate 3D Face Reconstruction With Weakly-Supervised Learning: From Single Image to Image Set'
+  authors:
+  - Yu Deng
+  - Jiaolong Yang
+  - Sicheng Xu
+  - Dong Chen
+  - Yunde Jia
+  - Xin Tong
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2019.00038
+  arxiv: '1903.08527'
+method: R-Net
+taxonomy:
+  task: 3d-face-reconstruction
+code: https://github.com/Microsoft/Deep3DFaceReconstruction
+weights: null
+tysirai_model: null
+results:
+- dataset: MICC-Florence
+  method: R-Net
+  protocol_stated: Cooperative. Mean RMSE across the 53 subjects, point-to-plane distance after ICP alignment. For this comparison the error is evaluated with the average shape from a sequence; the ground truth is cropped to 95 mm around the nose tip and aligned by ICP with isotropic scale (following Genova et al.).
+  protocol_id: null
+  metric: rmse
+  value: 1.66
+  source: Table 2
+  checked: false
+- dataset: MICC-Florence
+  method: R-Net
+  protocol_stated: Indoor. Mean RMSE across the 53 subjects, point-to-plane distance after ICP alignment. For this comparison the error is evaluated with the average shape from a sequence; the ground truth is cropped to 95 mm around the nose tip and aligned by ICP with isotropic scale (following Genova et al.).
+  protocol_id: null
+  metric: rmse
+  value: 1.66
+  source: Table 2
+  checked: false
+- dataset: MICC-Florence
+  method: R-Net
+  protocol_stated: Outdoor. Mean RMSE across the 53 subjects, point-to-plane distance after ICP alignment. For this comparison the error is evaluated with the average shape from a sequence; the ground truth is cropped to 95 mm around the nose tip and aligned by ICP with isotropic scale (following Genova et al.).
+  protocol_id: null
+  metric: rmse
+  value: 1.69
+  source: Table 2
+  checked: false
+- dataset: MICC-Florence
+  method: Ours (S4)
+  protocol_stated: 'Cooperative. Multi-image: the frames of a video sequence aggregated by the element-wise coefficient aggregation (S4); same inputs and evaluation metric as Table 2, mean RMSE across the 53 subjects, point-to-plane distance after ICP alignment.'
+  protocol_id: null
+  metric: rmse
+  value: 1.6
+  source: Table 6
+  checked: false
+- dataset: MICC-Florence
+  method: Ours (S4)
+  protocol_stated: 'Indoor. Multi-image: the frames of a video sequence aggregated by the element-wise coefficient aggregation (S4); same inputs and evaluation metric as Table 2, mean RMSE across the 53 subjects, point-to-plane distance after ICP alignment.'
+  protocol_id: null
+  metric: rmse
+  value: 1.61
+  source: Table 6
+  checked: false
+- dataset: MICC-Florence
+  method: Ours (S4)
+  protocol_stated: 'Outdoor. Multi-image: the frames of a video sequence aggregated by the element-wise coefficient aggregation (S4); same inputs and evaluation metric as Table 2, mean RMSE across the 53 subjects, point-to-plane distance after ICP alignment.'
+  protocol_id: null
+  metric: rmse
+  value: 1.63
+  source: Table 6
+  checked: false
+- dataset: MICC-Florence
+  method: Ours (S4)
+  protocol_stated: 'All conditions. Multi-image: the frames of a video sequence aggregated by the element-wise coefficient aggregation (S4); same inputs and evaluation metric as Table 2. The paper does not say how the All column is computed.'
+  protocol_id: null
+  metric: rmse
+  value: 1.56
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v2. The paper names its single-image network R-Net and its multi-image aggregation network C-Net. Table 2 labels its row Ours and is recorded as R-Net; Table 6 labels its element-wise aggregation Ours (S4). Table 2 values of Ours equal the Shape averaging row of Table 6 for the three conditions (1.66, 1.66, 1.69). The All column of Table 6 is not the mean of the three printed columns (for Ours (S4) the three columns average 1.61, the paper prints 1.56); the paper does not state how it is computed. Table 1 (loss ablation on MICC and FaceWarehouse, mean error in mm with standard deviation, not RMSE) and Table 5 (aggregation ablation on rendered MICC images, mean error) are not recorded. The rows of Tran et al., Genova et al., Shape averaging, [34]-G and [34]-S in Table 2 and Table 6 are other methods and are not recorded. Not recorded: Table 3 (FaceWarehouse, mean point-to-point error), Table 4 (BU-3DFE, RMSE of 100 faces), the comparison with PRN by yaw angle in Figure 6 (a figure), and the figures of the qualitative comparisons. The code link printed in the abstract is https://github.com/Microsoft/Deep3DFaceReconstruction; no weights link is printed.'

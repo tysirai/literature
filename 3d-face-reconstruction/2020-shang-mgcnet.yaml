@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Supervised Monocular 3D Face Reconstruction by Occlusion-Aware Multi-view Geometry Consistency
+  authors:
+  - Jiaxiang Shang
+  - Tianwei Shen
+  - Shiwei Li
+  - Lei Zhou
+  - Mingmin Zhen
+  - Tian Fang
+  - Long Quan
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58555-6_4
+  arxiv: '2007.12494'
+method: MGCNet
+taxonomy:
+  task: 3d-face-reconstruction
+code: https://github.com/jiaxiangshang/MGCNet
+weights: https://github.com/jiaxiangshang/MGCNet
+tysirai_model: null
+results:
+- dataset: MICC-Florence
+  protocol_stated: Cooperative. Error computed with the average shape for each video; the ground-truth mesh cropped to 95 mm around the nose tip and rigid alignment by ICP; point-to-plane root mean squared error, printed as an average with its standard deviation.
+  protocol_id: null
+  metric: rmse
+  value: 1.73
+  source: Table 1(b)
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: Indoor. Error computed with the average shape for each video; the ground-truth mesh cropped to 95 mm around the nose tip and rigid alignment by ICP; point-to-plane root mean squared error, printed as an average with its standard deviation.
+  protocol_id: null
+  metric: rmse
+  value: 1.78
+  source: Table 1(b)
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: Outdoor. Error computed with the average shape for each video; the ground-truth mesh cropped to 95 mm around the nose tip and rigid alignment by ICP; point-to-plane root mean squared error, printed as an average with its standard deviation.
+  protocol_id: null
+  metric: rmse
+  value: 1.75
+  source: Table 1(b)
+  checked: false
+notes: 'Read arXiv v1. The code and the model are released at github.com/jiaxiangshang/MGCNet. Table 1(b), with the videos of MICC Florence as input, is recorded for MGCNet (the row "Ours"); the same three values are the last row of Table 3. Not recorded: the NME over 68 landmarks on AFLW2000-3D (Table 1(a), sparse landmarks), the MICC Florence results with rendered images (a figure, and a 17 % improvement in the text), the FRGC v2.0 point-to-point MAE in mm (Table 2(a), 1335 scans), the BU-3DFE point-to-point RMSE (Table 2(b)) and the ablation rows of Table 3.'

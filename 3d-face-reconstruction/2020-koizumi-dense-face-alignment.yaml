@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: “Look Ma, No Landmarks!” – Unsupervised, Model-Based Dense Face Alignment
+  authors:
+  - Tatsuro Koizumi
+  - William A. P. Smith
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58536-5_41
+  arxiv: null
+method: Unsupervised, model-based dense face alignment
+taxonomy:
+  task: 3d-face-reconstruction
+code: https://github.com/kzmttr/UMDFA
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: Set not stated. The paper does not say whether the alignment includes scale (metrical or non-metrical). Single input image. Error of the reconstructed neutral face shape against the scan; the unit is not printed in the table.
+  protocol_id: null
+  metric: median_error
+  value: 1.52
+  source: Table 1
+  checked: false
+  notes: Unit not printed in the paper; recorded as millimetres, the unit of the NoW benchmark.
+- dataset: NoW
+  protocol_stated: Set not stated. The paper does not say whether the alignment includes scale (metrical or non-metrical). Single input image. Error of the reconstructed neutral face shape against the scan; the unit is not printed in the table.
+  protocol_id: null
+  metric: mae
+  value: 1.89
+  source: Table 1
+  checked: false
+  notes: Column Mean of Table 1, recorded as the mean distance. Unit not printed in the paper; recorded as millimetres, the unit of the NoW benchmark.
+notes: 'Read the accepted manuscript deposited at White Rose Research Online (eprints.whiterose.ac.uk, record 164093), not the publisher''s version; the batch has no arXiv id. The paper proposes no name for its method. Values are recorded only for the method of the paper (Table 1, row Ours, supervision none); the cited rows Tran, PRNet and RingNet are not recorded. The paper also reports the cumulative error on NoW (Fig. 8, not recorded), the error on Stirling/ESRC 3D Face Database (Table 2: Error(HQ), Error(LQ) and Error(Full) for MTCNN-CNN6-eos, MTCNN-CNN6-3DDFA, SCU-BRL and an ablation without the intrinsic regularisation; not one of the recorded test sets), and the landmark normalized mean error on AFLW and AFLW2000-3D (Table 3, mean error over the 68 landmarks in the 0-30 and 0-90 degree ranges; sparse landmark alignment, not recorded). Qualitative results are on CelebA and MoFA-test images. The NoW table does not state whether the set is validation or test.'

@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning an animatable detailed 3D face model from in-the-wild images
+  authors:
+  - Yao Feng
+  - Haiwen Feng
+  - Michael J. Black
+  - Timo Bolkart
+  year: 2021
+  venue: ACM Transactions on Graphics
+  doi: 10.1145/3450626.3459936
+  arxiv: '2012.04012'
+method: DECA
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: Set not stated. The NoW protocol measures the distance from all reference scan vertices to the closest point in the reconstructed mesh surface, after rigidly aligning scans and reconstructions; the paper does not say whether the alignment includes scale. Single input image.
+  protocol_id: null
+  metric: median_error
+  value: 1.09
+  source: Table 1
+  checked: false
+  notes: The paper does not say whether Table 1 is the validation or the test set of NoW.
+- dataset: NoW
+  protocol_stated: Set not stated. The NoW protocol measures the distance from all reference scan vertices to the closest point in the reconstructed mesh surface, after rigidly aligning scans and reconstructions; the paper does not say whether the alignment includes scale. Single input image.
+  protocol_id: null
+  metric: mae
+  value: 1.38
+  source: Table 1
+  checked: false
+  notes: Column Mean of Table 1, recorded as the mean distance. The paper does not say whether Table 1 is the validation or the test set of NoW.
+notes: 'Read arXiv v2. The paper proposes DECA. Recorded: the DECA row of Table 1 on NoW (median 1.09 mm, mean 1.38 mm, std 1.18 mm; the std is not recorded). Not recorded: the rows of the other methods in Table 1 (3DMM-CNN, PRNet, Deng et al., RingNet, 3DDFA-V2, MGCNet), the Feng et al. benchmark of Table 2 (low-quality and high-quality images, DECA median 1.48 and 1.45 mm; not one of the three recorded test sets), the cumulative error plots (Fig. 8, Fig. 11), the coarse and detailed ablations on the NoW validation set in the text (median 1.18 and 1.19, mean 1.46 and 1.47), the loss ablation in the text (mean 1.46 mm and 1.59 mm on the validation set), and the gender breakdown of the test set in the text. The text gives the NoW validation set as 20 subjects and the test set as 80 subjects. The paper also reports qualitative comparisons on AFLW2000 and VoxCeleb2 images. The paper states that DECA is trained without paired 3D data.'

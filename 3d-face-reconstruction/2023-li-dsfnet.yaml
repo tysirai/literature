@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DSFNet: Dual Space Fusion Network for Occlusion-Robust 3D Dense Face Alignment'
+  authors:
+  - Heyuan Li
+  - Bo Wang
+  - Yu Cheng
+  - Mohan Kankanhalli
+  - Robby T. Tan
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.00440
+  arxiv: '2305.11522'
+  coverage: partial
+method: DSFNet
+taxonomy:
+  task: 3d-face-reconstruction
+code: https://github.com/lhyfst/DSFNet
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000-3D-Recon
+  protocol_stated: Dense 3D. The NME of the 3D face reconstruction, normalized by the 3D outer interocular distance, after aligning the reconstruction to the ground truth.
+  protocol_id: null
+  metric: nme
+  value: 3.24
+  source: Table 2 (3D reconstruction column)
+  checked: false
+notes: 'Read arXiv v1. Table 2 has two AFLW2000-3D columns, the dense alignment with the bounding box normalization (3.80 for the fused model, the value of the abstract) and the 3D face reconstruction with the interocular normalization (3.24). Both are recorded, with the reference length in each protocol. The paper does not say whether the reconstruction error is taken in 3D or in the image plane. The table also gives the model space and the image space outputs of the same model (-ms and -is), which are branches and not final models, so they are not recorded. Not recorded: the 68-landmark NME on AFLW2000-3D (Table 1), the head pose MAE (Table 3) and the AFLW2000-3D-occlusion subsets (Table 4). The paper is partly on the topic, so the coverage is partial. The dense alignment column of Table 2 (3.80) is not recorded; the 3D reconstruction column is.'

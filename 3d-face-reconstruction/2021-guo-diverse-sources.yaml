@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: '3D Face From X: Learning Face Shape From Diverse Sources'
+  authors:
+  - Yudong Guo
+  - Lin Cai
+  - Juyong Zhang
+  year: 2021
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2021.3065798
+  arxiv: '1808.05323'
+method: learning face shape from diverse sources
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MICC-Florence
+  protocol_stated: Rendered scans. Each subject rendered to one RGB image as input; reconstructed meshes cropped to 95 mm around the nose tip and aligned to the scan by ICP with uniform scaling; point-to-plane distances from the reconstructed mesh to the scan.
+  protocol_id: null
+  metric: mae
+  value: 1.38
+  source: Table VI (row Mean (mm), column Ours)
+  checked: false
+  notes: Mean point-to-plane distance in mm, as printed. The table does not give the condition of the MICC videos.
+notes: 'Read arXiv v3. The paper learns a 3D face parametric model and 3D face reconstruction jointly from three kinds of data: scanned faces (BU-3DFE), RGB-D images and RGB images. Table VI gives the mean point-to-plane distance on MICC Florence (Ours 1.38 mm, recorded as mae; Feng et al. 1.51 mm and Soubhik et al. 1.59 mm are other methods and not recorded). Table VII gives the NME (%) of the 68 landmarks on AFLW2000-3D (sparse alignment, not dense, not recorded). Tables I to V give the landmark error of the branches on the scanned data, geometric errors on FaceWarehouse and COMA, and the errors on five RGB-D test videos (mm, averaged over the videos), none of which is one of the three test sets recorded here. The paper''s comparison on AFLW2000-3D is for the sparse landmarks only.'

@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: method
+  title: 3D Face Reconstruction with Dense Landmarks
+  authors:
+  - Erroll Wood
+  - Tadas Baltrušaitis
+  - Charlie Hewitt
+  - Matthew Johnson
+  - Jingjing Shen
+  - Nikola Milosavljević
+  - Daniel Wilde
+  - Stephan Garbin
+  - Toby Sharp
+  - Ivan Stojiljković
+  - Tom Cashman
+  - Julien Valentin
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-19778-9_10
+  arxiv: '2204.02776'
+method: 3D Face Reconstruction with Dense Landmarks
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: 'Set not stated. Single view: the model is fitted to each image separately, error in mm of the scan-to-mesh distance; the paper does not say whether the alignment includes scale.'
+  protocol_id: null
+  metric: median_error
+  value: 1.02
+  source: Fig. 10 (NoW Challenge results, table printed in the figure)
+  checked: false
+- dataset: NoW
+  protocol_stated: 'Set not stated. Single view: the model is fitted to each image separately, error in mm of the scan-to-mesh distance; the paper does not say whether the alignment includes scale.'
+  protocol_id: null
+  metric: mae
+  value: 1.28
+  source: Fig. 10 (NoW Challenge results, table printed in the figure)
+  checked: false
+- dataset: NoW
+  protocol_stated: 'Set not stated. Multi-view: one per-subject model fitted to all images of each subject, so the number of input images is more than one; the paper does not say whether the alignment includes scale.'
+  protocol_id: null
+  metric: median_error
+  value: 0.81
+  source: Fig. 10 (NoW Challenge results, table printed in the figure)
+  checked: false
+- dataset: NoW
+  protocol_stated: 'Set not stated. Multi-view: one per-subject model fitted to all images of each subject, so the number of input images is more than one; the paper does not say whether the alignment includes scale.'
+  protocol_id: null
+  metric: mae
+  value: 1.01
+  source: Fig. 10 (NoW Challenge results, table printed in the figure)
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: 'Cooperative. Single view: one face shape per frame of each video, averaged, following the single-frame evaluation protocol of Deng et al. [17]; mean error (mm) as printed in Table 1.'
+  protocol_id: null
+  metric: mae
+  value: 1.64
+  source: Table 1 (Single view, row ours, Coop.)
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: 'Indoor. Single view: one face shape per frame of each video, averaged, following the single-frame evaluation protocol of Deng et al. [17]; mean error (mm) as printed in Table 1.'
+  protocol_id: null
+  metric: mae
+  value: 1.62
+  source: Table 1 (Single view, row ours, Indoor)
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: 'Outdoor. Single view: one face shape per frame of each video, averaged, following the single-frame evaluation protocol of Deng et al. [17]; mean error (mm) as printed in Table 1.'
+  protocol_id: null
+  metric: mae
+  value: 1.61
+  source: Table 1 (Single view, row ours, Outdoor)
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: 'Cooperative. Multi-view: one face model fitted jointly to all frames of each video, following the multi-frame evaluation protocol of Deng et al. [17]; mean error (mm) as printed in Table 1.'
+  protocol_id: null
+  metric: mae
+  value: 1.43
+  source: Table 1 (Multi-view, row ours, Coop.)
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: 'Indoor. Multi-view: one face model fitted jointly to all frames of each video, following the multi-frame evaluation protocol of Deng et al. [17]; mean error (mm) as printed in Table 1.'
+  protocol_id: null
+  metric: mae
+  value: 1.42
+  source: Table 1 (Multi-view, row ours, Indoor)
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: 'Outdoor. Multi-view: one face model fitted jointly to all frames of each video, following the multi-frame evaluation protocol of Deng et al. [17]; mean error (mm) as printed in Table 1.'
+  protocol_id: null
+  metric: mae
+  value: 1.42
+  source: Table 1 (Multi-view, row ours, Outdoor)
+  checked: false
+notes: 'Read arXiv v2. The NoW values are the table printed in Fig. 10, with the columns Median, Mean and Std; the Std is not recorded. The paper does not say whether they are on the validation or the test set (its ablation of Fig. 11 uses the validation set). Table 1 gives the mean MICC Florence errors in mm per condition (Coop., Indoor, Outdoor), single view and multi-view, recorded as mae. The other methods of Table 1 are not recorded. Not recorded: the other methods in Fig. 10, the NME and FR10% of the landmark evaluation (Fig. 8, Common, Challenging and Private columns), the landmark-count ablation of Fig. 11, and the facial performance capture of Section 4.3. The paper gives a project page and no link to code or weights.'

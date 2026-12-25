@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 3D Face Reconstruction From A Single Image Assisted by 2D Face Images in the Wild
+  authors:
+  - Xiaoguang Tu
+  - Jian Zhao
+  - Mei Xie
+  - Zihang Jiang
+  - Akshaya Balamurugan
+  - Yao Luo
+  - Yang Zhao
+  - Lingxiao He
+  - Zheng Ma
+  - Jiashi Feng
+  year: 2021
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2020.2993962
+  arxiv: '1903.09359'
+method: 2DASL
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000-3D-Recon
+  protocol_stated: Dense 3D. NME normalized by the face bounding box size; the reconstructed face aligned to the ground-truth point cloud by ICP to find the corresponding nearest points; the worst 20 cases of each method discarded, 1,980 images used.
+  protocol_id: null
+  metric: nme
+  value: 2.04
+  source: Legend of Figure 7(a)
+  checked: false
+  notes: Printed in the legend of the error distribution curve as the mean NME of 2DASL. Other legend entries (3DDFA 2.43, DeFA 4.33) are other methods and not recorded.
+notes: Read arXiv v2. The paper proposes 2DASL, a self-supervised training method for 3D face reconstruction and dense face alignment from a single image, with 2D face images in the wild. The 3D reconstruction result on AFLW2000-3D is the mean NME of 2DASL printed in the legend of Figure 7 (a) (2.04, recorded as dense 3D); the curve itself is not recorded. Figure 6 gives the dense alignment (2D and 3D points) and is not recorded. Table 1 gives the NME of the 68 sparse landmarks on AFLW2000-3D (by yaw range and mean) and on AFLW-LFPA, and Tables 2 and 3 give ablation NME values; these are sparse alignment or ablations and are not recorded. The running text gives differences from other methods on AFLW2000-3D reconstruction (0.39 and 2.29), which are not recorded. The paper reports no value on NoW, MICC Florence or another test set of the three recorded here. The code is said to be available upon acceptance, with no link.

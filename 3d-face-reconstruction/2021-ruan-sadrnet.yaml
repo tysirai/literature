@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SADRNet: Self-Aligned Dual Face Regression Networks for Robust 3D Dense Face Alignment and Reconstruction'
+  authors:
+  - Zeyu Ruan
+  - Changqing Zou
+  - Longhai Wu
+  - Gangshan Wu
+  - Limin Wang
+  year: 2021
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2021.3087397
+  arxiv: '2106.03021'
+method: SADRNet
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000-3D-Recon
+  protocol_stated: Dense 3D. NME (%) normalized by the 3D outer interocular distance, over the about 45K points of the face region of AFLW2000-3D, as used for dense alignment in the paper; the value is the mean over all images of the dataset (the paper's 'Mean' column). The text does not name an alignment for AFLW2000-3D; ICP is stated for Florence.
+  protocol_id: null
+  metric: nme
+  value: 3.25
+  source: Table II, column AFLW2000-3D Mean, row SADRNet (ours)
+  checked: false
+  notes: 'The yaw-range values (0 to 30: 3.17, 30 to 60: 3.42, 60 to 90: 3.36) are not recorded. The value 3.25 is also the Rec. 3D value of the full model in Table IV.'
+- dataset: MICC-Florence
+  protocol_stated: 'Rendered scans. Each face mesh rendered in 20 poses: a pitch angle of -15, 0, 20, or 25 degrees and a yaw angle of -80, -40, 0, 40, and 80 degrees, similar to VRN and PRN. NME normalized by the 3D outer interocular distance over the face region containing 19K points; ICP aligns the results to the ground truth, as in PRN.'
+  protocol_id: null
+  metric: nme
+  value: 3.12
+  source: 'Table II, row SADRNet (ours), column Florence Mean (raw text row: SADRNet (ours) 3.17 3.42 3.36 3.25 3.12)'
+  checked: false
+notes: 'Read arXiv v1. The paper proposes SADRNet, which regresses dense 3D face geometry from a single image with an occlusion-aware self-alignment module, and evaluates 3D face alignment and reconstruction, and head pose. Table II gives the NME of 3D face reconstruction on AFLW2000-3D (recorded as the Mean over the dataset, dense 3D) and on Florence (recorded as MICC-Florence nme, the Florence Mean column, rendered scans). Not recorded: the yaw-range values of AFLW2000-3D in Table II (0 to 30: 3.17, 30 to 60: 3.42, 60 to 90: 3.36); the other methods of Table II. Table I gives sparse (68 points) and dense (about 45K points) alignment NME on AFLW2000-3D; the dense 3D value of the paper (4.02, normalized by the face bounding box, under the heading of dense alignment) is not recorded as it is reported as dense alignment and not as reconstruction. Table III gives head pose MAE values (not recorded), and Table IV gives ablations (not recorded).'

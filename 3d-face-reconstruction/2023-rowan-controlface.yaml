@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Fake It Without Making It: Conditioned Face Generation for Accurate 3D Face Reconstruction'
+  authors:
+  - Will Rowan
+  - Patrik Huber
+  - Nick Pears
+  - Andrew Keeling
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2307.13639'
+method: ControlFace
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: Validation set. Non-metrical reconstruction (the caption of Table 1); a rigid alignment of the predicted meshes to the scans using key facial landmarks, then the scan-to-mesh distance for each vertex, over all images of the validation set.
+  protocol_id: null
+  metric: median_error
+  value: 1.181
+  source: Table 1, row ControlFace (ours), column Med.
+  checked: false
+- dataset: NoW
+  protocol_stated: Validation set. Non-metrical reconstruction (the caption of Table 1); a rigid alignment of the predicted meshes to the scans using key facial landmarks, then the scan-to-mesh distance for each vertex, over all images of the validation set.
+  protocol_id: null
+  metric: mae
+  value: 1.451
+  source: Table 1, row ControlFace (ours), column Mean
+  checked: false
+notes: Read arXiv v2. Table 1 gives the NoW validation set in non-metrical reconstruction; only the ControlFace row is recorded. The other rows are values taken from another paper (Table 1 caption) and are not recorded, and the standard deviation (1.191) is not recorded. The paper evaluates on the validation set of NoW only. The paper also introduces SynthFace, a dataset of 250K synthetic images with shape parameters and depth maps; it reports no MICC Florence or AFLW2000-3D value.

@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Supervised 3D Face Reconstruction via Conditional Estimation
+  authors:
+  - Yandong Wen
+  - Weiyang Liu
+  - Bhiksha Raj
+  - Rita Singh
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01304
+  arxiv: '2110.04800'
+method: CEST
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000-3D-Recon
+  protocol_stated: Dense 3D. Average per-vertex Euclidean distance between the predicted and target point clouds, normalized by the outer 3D interocular distance, over the 19,618 vertices defined by VRN [16]; point correspondences determined by the iterative closest point (ICP) algorithm [3].
+  protocol_id: null
+  metric: nme
+  value: 3.37
+  source: Section 4.4 (text, no table)
+  checked: false
+  notes: The sentence gives the value for the CEST model without naming which of the two CEST models (trained on VoxCeleb1 or on 300W-LP) it comes from.
+- dataset: MICC-Florence
+  protocol_stated: Rendered scans. Images rendered from the MICC Florence scans (2,550 testing images, following the practices of VRN); NME over 19,618 vertices defined by VRN, normalized by the outer 3D interocular distance; point correspondences by the iterative closest point (ICP) algorithm.
+  protocol_id: null
+  metric: nme
+  value: 3.14
+  source: Section 4.4 (text, no table)
+  checked: false
+  notes: The text gives 2,550 images with 20 poses per subject, which does not add up for 53 subjects; the paper does not say which of the two CEST models gives the value.
+notes: Read arXiv v1. The paper proposes CEST, a self-supervised framework that estimates shape, reflectance, viewpoint and illumination from single-view images. Its NME on AFLW2000-3D (3.37) and on MICC Florence (3.14) are printed only in the text of Section 4.4 and are recorded; the cumulative error curves of Figure 9 are not recorded. The rendering setup of the MICC test images is given as 2,550 images with 20 poses per subject, which do not agree for 53 subjects. The comparison values of 3DDFA, PRN, VRN, DeFA and N3DMM are cited or compared values and are not recorded. Table 3 (photometric errors on CelebA) and the photometric errors of Appendix B.5 are not recorded. The text does not state which of the two training sets gives the 3.37 and 3.14 values.

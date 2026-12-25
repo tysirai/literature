@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: Eye Motion Matters for 3D Face Reconstruction
+  authors:
+  - Xuan Wang
+  - Mengyuan Liu
+  year: 2024
+  venue: ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/icassp48485.2024.10447522
+  arxiv: '2401.09677'
+method: Eye Landmark Adjustment Module (ELAM) and Local Dynamic Loss (LDL)
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: Set not stated. The paper does not state whether the evaluation is metrical or non-metrical, nor the alignment; the error is the distance from each vertex of the generated mesh to the nearest vertex of the scan, over 35,709 vertices.
+  protocol_id: null
+  metric: median_error
+  value: 1.336
+  source: Table 3
+  checked: false
+- dataset: NoW
+  protocol_stated: Set not stated. The paper does not state whether the evaluation is metrical or non-metrical, nor the alignment; the error is the distance from each vertex of the generated mesh to the nearest vertex of the scan, over 35,709 vertices.
+  protocol_id: null
+  metric: mae
+  value: 1.848
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Table 3 gives the NoW median, mean and standard deviation (mm) of the proposed model and of PRNet, UMDFA and 3DMM-CNN; the standard deviation and the rows of the other methods are not recorded. Table 2 is an ablation of LDL on NoW; its row with the eye and mouth regions prints a median of 1.487 mm and a mean of 2.033 mm, which differ from the 1.336 mm and 1.848 mm of Table 3 for the proposed model; the ablation row is not recorded. Table 1 gives the accuracy and F1 of the eye state on the CEW dataset and is not a shape measure. The model is trained on about 15k FFHQ images, and CEW is used for the evaluation of the eye states. The paper gives no name for its model.

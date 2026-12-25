@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unsupervised Training for 3D Morphable Model Regression
+  authors:
+  - Kyle Genova
+  - Forrester Cole
+  - Aaron Maschinot
+  - Aaron Sarna
+  - Daniel Vlasic
+  - William T. Freeman
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  doi: 10.1109/cvpr.2018.00874
+  arxiv: '1806.06098'
+method: unsupervised 3DMM regression
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MICC-Florence
+  protocol_stated: Cooperative. Mean symmetric point-to-plane distance in millimetres within the ICP-determined region of intersection, after ICP with isotropic scale of the video-averaged outputs; the ground truth scan is cropped to 95 mm around the tip of the nose. Each frame of the video is run and the encoder embeddings are averaged before one reconstruction is made.
+  protocol_id: null
+  metric: mae
+  value: 1.5
+  source: 'Table 1, row ours, column Cooperative, mean (std 0.13 not recorded; raw text row: ours 1.50 0.13 1.50 0.11 1.48 0.11)'
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: Indoor. Mean symmetric point-to-plane distance in millimetres within the ICP-determined region of intersection, after ICP with isotropic scale of the video-averaged outputs; the ground truth scan is cropped to 95 mm around the tip of the nose. Each frame of the video is run and the encoder embeddings are averaged before one reconstruction is made.
+  protocol_id: null
+  metric: mae
+  value: 1.5
+  source: 'Table 1, row ours, column Indoor, mean (std 0.11 not recorded; raw text row: ours 1.50 0.13 1.50 0.11 1.48 0.11)'
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: Outdoor. Mean symmetric point-to-plane distance in millimetres within the ICP-determined region of intersection, after ICP with isotropic scale of the video-averaged outputs; the ground truth scan is cropped to 95 mm around the tip of the nose. Each frame of the video is run and the encoder embeddings are averaged before one reconstruction is made.
+  protocol_id: null
+  metric: mae
+  value: 1.48
+  source: 'Table 1, row ours, column Outdoor, mean (std 0.11 not recorded; raw text row: ours 1.50 0.13 1.50 0.11 1.48 0.11)'
+  checked: false
+notes: 'Read arXiv v1. Table 1 gives the mean error on MICC for the proposed method in the cooperative, indoor and outdoor videos (recorded as MICC-Florence mae, the table names it Mean Error, in millimetres, the standard deviation is not recorded; the value is not named RMSE, so rmse is not recorded). The row of Tran et al. [30] in Table 1 is another method and is not recorded. Not recorded: the VGG-Face similarity on LFW, MICC and MoFA-Test (Tables 2 and 3, Figures 5 and 6), the Earth mover''s distance (Table 2) and the identity clustering recall (Table 3), which are not 3D shape measures. The paper''s Table 1 row labels are split over two text lines in the first extraction; the values were checked against the raw text.'

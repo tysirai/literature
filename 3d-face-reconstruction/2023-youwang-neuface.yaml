@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: A Large-Scale 3D Face Mesh Video Dataset via Neural Re-parameterized Optimization
+  authors:
+  - Kim Youwang
+  - Lee Hyun
+  - Kim Sung-Bin
+  - Suekyeong Nam
+  - Janghoon Ju
+  - Tae-Hyun Oh
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2310.03205'
+  coverage: partial
+method: null
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  method: DECANeuFace,2D
+  protocol_stated: Set not stated. The paper does not say whether the alignment includes scale. Following the evaluation protocol of the NoW benchmark (Sanyal et al., 2019a), the provided images are reconstructed via each model and the 3D reconstruction errors are reported.
+  protocol_id: null
+  metric: median_error
+  value: 1.15
+  source: Table 3(b), row DECANeuFace,2D (Ours), column Median
+  checked: false
+- dataset: NoW
+  method: DECANeuFace,2D
+  protocol_stated: Set not stated. The paper does not say whether the alignment includes scale. Following the evaluation protocol of the NoW benchmark (Sanyal et al., 2019a), the provided images are reconstructed via each model and the 3D reconstruction errors are reported.
+  protocol_id: null
+  metric: mae
+  value: 1.44
+  source: Table 3(b), row DECANeuFace,2D (Ours), column Mean
+  checked: false
+- dataset: NoW
+  method: DECANeuFace,3D
+  protocol_stated: Set not stated. The paper does not say whether the alignment includes scale. Following the evaluation protocol of the NoW benchmark (Sanyal et al., 2019a), the provided images are reconstructed via each model and the 3D reconstruction errors are reported.
+  protocol_id: null
+  metric: median_error
+  value: 1.11
+  source: Table 3(b), row DECANeuFace,3D (Ours), column Median
+  checked: false
+- dataset: NoW
+  method: DECANeuFace,3D
+  protocol_stated: Set not stated. The paper does not say whether the alignment includes scale. Following the evaluation protocol of the NoW benchmark (Sanyal et al., 2019a), the provided images are reconstructed via each model and the 3D reconstruction errors are reported.
+  protocol_id: null
+  metric: mae
+  value: 1.38
+  source: Table 3(b), row DECANeuFace,3D (Ours), column Mean
+  checked: false
+notes: 'Read arXiv v2. Dataset paper (NeuFace-dataset: 3D face meshes pseudo-labelled on videos by NeuFace optimization, and a facial motion prior). Coverage is partial: the dataset and its optimization are on the task, the learned facial motion prior (Section 5.2, HuMoR-Face) is not. Table 3(b) gives the errors on NoW in mm for the three models that the paper ran itself (DECAoriginal, DECANeuFace,2D and DECANeuFace,3D), and they are recorded. The rows of 3DMM-CNN, PRNet, RingNet, MGCNet, 3DDFA-V2, DenseLandmarks and MICA are values from other papers and are not recorded. The standard deviation column is not recorded. The table does not state the NoW set, so it is recorded as not stated. Table 2 gives the NME of 2D facial landmarks (sparse, Sagonas et al. 2016), the MSI3D and CVD measures and other datasets; none is recorded. The paper states that the dataset and annotations will be available at a project page, which is not recorded as code or weights. The row of the original DECA in Table 3(b) is the comparison row and is not recorded.'

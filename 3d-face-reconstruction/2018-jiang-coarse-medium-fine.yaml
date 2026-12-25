@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 3D Face Reconstruction With Geometry Details From a Single Image
+  authors:
+  - Luo Jiang
+  - Juyong Zhang
+  - Bailin Deng
+  - Hao Li
+  - Ligang Liu
+  year: 2018
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2018.2845697
+  arxiv: '1702.05619'
+method: coarse, medium and fine face construction
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MICC-Florence
+  protocol_stated: 'Outdoor. One image per subject: the most frontal face of the outdoor video is the input of the reconstruction. The reconstruction is aligned with the ground truth scan by iterative closest point (ICP) and cropped at a radius of 85 mm around the tip of the nose; the error is the 3D root mean square error (3DRMSE). The table gives the mean and the standard deviation.'
+  protocol_id: null
+  metric: rmse
+  value: 1.75
+  source: Table II
+  checked: false
+notes: Read arXiv v2. Table II gives the 3DRMSE on the MICC dataset for the method and for two other methods that the paper cites (structure from motion and a CNN-based method); only the value of the method is recorded. The unit of 3DRMSE is not printed next to the values; the error maps of Figures 10 to 12 are scaled from 0 to 12 mm, so the value is taken as millimetres. Table I (mean and standard deviation of 3DRMSE for each yaw and expression) uses 55 subjects of the Bosphorus database and is not recorded. Figure 14 compares unconstrained images only visually.

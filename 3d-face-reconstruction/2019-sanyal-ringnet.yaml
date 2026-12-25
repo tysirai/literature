@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning to Regress 3D Face Shape and Expression From an Image Without 3D Supervision
+  authors:
+  - Soubhik Sanyal
+  - Timo Bolkart
+  - Haiwen Feng
+  - Michael J. Black
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00795
+  arxiv: '1905.06817'
+method: RingNet
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: 'Test set. Non-metrical: rigid alignment (rotation, translation and scaling) of the predicted mesh to the scan with corresponding landmarks, then a further rigid alignment on the scan-to-mesh distance; NoW face challenge, one image per reconstruction.'
+  protocol_id: null
+  metric: median_error
+  value: 1.23
+  source: Table 2
+  checked: false
+- dataset: NoW
+  protocol_stated: 'Test set. Non-metrical: rigid alignment (rotation, translation and scaling) of the predicted mesh to the scan with corresponding landmarks, then a further rigid alignment on the scan-to-mesh distance; NoW face challenge, one image per reconstruction.'
+  protocol_id: null
+  metric: mae
+  value: 1.55
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Table 2 is the NoW face challenge: the test images are downloaded from a website and the uploaded reconstructions are scored by the benchmark; the mean is recorded as mae and the median as median_error; the standard deviation (1.32 mm for the method) is not recorded. Rows of PRNet, 3DMM-CNN and FLAME-neutral in Table 2 are other methods and are not recorded. Table 1 (Feng et al. benchmark, LQ and HQ images) and Table 3 (ablation on the number of ring elements R, on a validation set) are not recorded. The paper prints the address http://ringnet.is.tuebingen.mpg.de where the dataset, the model and the results are available; it is a project page and is not recorded as code or weights.'

@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Large Pose 3D Face Reconstruction from a Single Image via Direct Volumetric CNN Regression
+  authors:
+  - Aaron S. Jackson
+  - Adrian Bulat
+  - Vasileios Argyriou
+  - Georgios Tzimiropoulos
+  year: 2017
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2017.117
+  arxiv: '1703.07834'
+  coverage: partial
+method: VRN
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000-3D-Recon
+  method: VRN
+  protocol_stated: Dense 3D. Average per-vertex Euclidean distance normalised by the outer 3D interocular distance, over the face region of the mesh (approximately 19,000 vertices). The rigid alignment is not used; ICP is used only to establish the point correspondence.
+  protocol_id: null
+  metric: nme
+  value: 6.76
+  source: Table 1, row VRN, column AFLW2000-3D (printed 0.0676)
+  checked: false
+- dataset: AFLW2000-3D-Recon
+  method: VRN - Multitask
+  protocol_stated: Dense 3D. Average per-vertex Euclidean distance normalised by the outer 3D interocular distance, over the face region of the mesh (approximately 19,000 vertices). The rigid alignment is not used; ICP is used only to establish the point correspondence.
+  protocol_id: null
+  metric: nme
+  value: 6.98
+  source: Table 1, row VRN - Multitask, column AFLW2000-3D (printed 0.0698)
+  checked: false
+- dataset: AFLW2000-3D-Recon
+  method: VRN - Guided
+  protocol_stated: Dense 3D. Average per-vertex Euclidean distance normalised by the outer 3D interocular distance, over the face region of the mesh (approximately 19,000 vertices). The rigid alignment is not used; ICP is used only to establish the point correspondence.
+  protocol_id: null
+  metric: nme
+  value: 6.37
+  source: Table 1, row VRN - Guided, column AFLW2000-3D (printed 0.0637)
+  checked: false
+- dataset: MICC-Florence
+  method: VRN
+  protocol_stated: Rendered scans. Facial images rendered from the Florence scans, each face in 20 poses (pitch of -15, 20 or 25 degrees and five evenly spaced rotations between -80 and 80 degrees). NME normalised by the outer 3D interocular distance, over the face region of the mesh (approximately 19,000 vertices). The rigid alignment is not used; ICP is used only where there is no point correspondence, to establish it.
+  protocol_id: null
+  metric: nme
+  value: 5.68
+  source: Table 1, row VRN, column Florence (printed 0.0568)
+  checked: false
+- dataset: MICC-Florence
+  method: VRN - Multitask
+  protocol_stated: Rendered scans. Facial images rendered from the Florence scans, each face in 20 poses (pitch of -15, 20 or 25 degrees and five evenly spaced rotations between -80 and 80 degrees). NME normalised by the outer 3D interocular distance, over the face region of the mesh (approximately 19,000 vertices). The rigid alignment is not used; ICP is used only where there is no point correspondence, to establish it.
+  protocol_id: null
+  metric: nme
+  value: 5.42
+  source: Table 1, row VRN - Multitask, column Florence (printed 0.0542)
+  checked: false
+- dataset: MICC-Florence
+  method: VRN - Guided
+  protocol_stated: Rendered scans. Facial images rendered from the Florence scans, each face in 20 poses (pitch of -15, 20 or 25 degrees and five evenly spaced rotations between -80 and 80 degrees). NME normalised by the outer 3D interocular distance, over the face region of the mesh (approximately 19,000 vertices). The rigid alignment is not used; ICP is used only where there is no point correspondence, to establish it.
+  protocol_id: null
+  metric: nme
+  value: 5.09
+  source: Table 1, row VRN - Guided, column Florence (printed 0.0509)
+  checked: false
+notes: 'Read arXiv v2. Table 1 gives the NME on AFLW2000-3D (recorded, as dense 3D) and on the Florence renderings (recorded as MICC-Florence nme, rendered scans) for the three proposed networks. Not recorded: the BU-4DFE column of Table 1, which is NME on renderings of BU-4DFE and not a test set of this topic; the rows of 3DDFA [28] and EOS [8], which are other methods; the cumulative error curves (Figure 7 and Figure 8) and the NME by yaw angle and by expression (Figures 10 and 11). The paper also reports 3D facial landmark localisation as a related task, which is not recorded, so the paper is partly on the task. The paper states that code and models will be made available at a personal site (http://aaronsplace.co.uk); not recorded as code.'

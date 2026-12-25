@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'S2F2: Self-Supervised High Fidelity Face Reconstruction from Monocular Image'
+  authors:
+  - Abdallah Dib
+  - Junghyun Ahn
+  - Cédric Thébault
+  - Philippe-Henri Gosselin
+  - Louis Chevallier
+  year: 2023
+  venue: IEEE 17th International Conference on Automatic Face and Gesture Recognition (FG)
+  doi: 10.1109/fg57933.2023.10042713
+  arxiv: '2203.07732'
+method: S2F2
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: Set not stated. The paper describes the NoW dataset as 80 subjects with a total of 1702 images and says that it evaluates only the mesh in neutral pose. The alignment is not stated. The method takes a single image (Figure 1 caption). The compared mesh is the base 3DMM geometry of the coarse stage, the normal map models only the finer details.
+  protocol_id: null
+  metric: median_error
+  value: 1.24
+  source: Table 2
+  checked: false
+- dataset: NoW
+  protocol_stated: Set not stated. The paper describes the NoW dataset as 80 subjects with a total of 1702 images and says that it evaluates only the mesh in neutral pose. The alignment is not stated. The method takes a single image (Figure 1 caption). The compared mesh is the base 3DMM geometry of the coarse stage, the normal map models only the finer details.
+  protocol_id: null
+  metric: mae
+  value: 1.54
+  source: Table 2
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-26. Table 2 gives the NoW position error of Feng et al. [24], Dib et al. [25] and the method. Only the column of the method is recorded. The paper does not say whether the NoW set is the validation set or the test set. Not recorded: Table 1 (position error on Superfaces, 20 ground-truth meshes), Table 3 (angular error of the normal maps on Emily and Male014) and an ablation of the renderer on 100 FaceScape subjects in the text of Section 5.'
