@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: A comparative study on movement feature in different directions for micro-expression recognition
+  authors:
+  - Jinsheng Wei
+  - Guanming Lu
+  - Jingjie Yan
+  year: 2021
+  venue: Neurocomputing
+  doi: 10.1016/j.neucom.2021.03.063
+  arxiv: '2102.08068'
+method: LBP-SDG
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out. LBP-SDG (LBP-TOP plus single direction gradient histogram) with Eulerian video magnification, SVM; direction, magnification factor and radii selected among those tested. Positive, Negative, Surprise; 164 samples; TIM to 10 frames; column SMIC-HS.
+  protocol_id: null
+  metric: accuracy
+  value: 69.68
+  source: Table 4
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 5 classes, leave-one-subject-out. LBP-SDG (LBP-TOP plus single direction gradient histogram) with Eulerian video magnification, SVM; direction, magnification factor and radii selected among those tested. Happiness, Disgust, Repression, Surprise, Others; 246 samples; raw number of frames; column CASME II.
+  protocol_id: null
+  metric: accuracy
+  value: 71.32
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. The paper reports the recognition rate only. The rates for each of 18 directions, magnification factor and radius setting (Tables 1, 5, 6 and 7) are not recorded; the recorded values are the best ones, which the paper compares with other methods, and its parameters were chosen from these test results.

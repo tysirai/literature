@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MER-CLIP: AU-Guided Vision-Language Alignment for Micro-Expression Recognition'
+  authors:
+  - Shifeng Liu
+  - Xinglong Mao
+  - Sirui Zhao
+  - Peiming Li
+  - Tong Xu
+  - Enhong Chen
+  year: 2025
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2025.3584918
+  arxiv: '2505.05937'
+method: MER-CLIP
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out (LOSO) cross-validation on CASME II alone. UniformerV2 (CLIP ViT-B/16) pre-trained on SSV2, CLIP text encoder, AU-based text prompts in training, input of 16 frames of the trimmed video including onset, apex and offset. Negative, positive, surprise; 156 samples.
+  protocol_id: null
+  metric: f1
+  value: 94.09
+  source: Table IV
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out (LOSO) cross-validation on CASME II alone. UniformerV2 (CLIP ViT-B/16) pre-trained on SSV2, CLIP text encoder, AU-based text prompts in training, input of 16 frames of the trimmed video including onset, apex and offset. Negative, positive, surprise; 156 samples.
+  protocol_id: null
+  metric: uar
+  value: 94.87
+  source: Table IV
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out (LOSO) cross-validation on SAMM alone. UniformerV2 (CLIP ViT-B/16) pre-trained on SSV2, CLIP text encoder, AU-based text prompts in training, input of 16 frames of the trimmed video including onset, apex and offset. Negative, positive, surprise; 133 samples.
+  protocol_id: null
+  metric: f1
+  value: 83.21
+  source: Table IV
+  checked: false
+  notes: The text of Section IV-D gives a UF1 of 0.8424; Table IV and Tables VIII to XI give 0.8321.
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out (LOSO) cross-validation on SAMM alone. UniformerV2 (CLIP ViT-B/16) pre-trained on SSV2, CLIP text encoder, AU-based text prompts in training, input of 16 frames of the trimmed video including onset, apex and offset. Negative, positive, surprise; 133 samples.
+  protocol_id: null
+  metric: uar
+  value: 84.34
+  source: Table IV
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 5 classes, leave-one-subject-out (LOSO) cross-validation on CASME II alone. UniformerV2 (CLIP ViT-B/16) pre-trained on SSV2, CLIP text encoder, AU-based text prompts in training, input of 16 frames of the trimmed video including onset, apex and offset. Happiness, disgust, surprise, repression, others; 249 samples.
+  protocol_id: null
+  metric: accuracy
+  value: 82.33
+  source: Table V
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 5 classes, leave-one-subject-out (LOSO) cross-validation on CASME II alone. UniformerV2 (CLIP ViT-B/16) pre-trained on SSV2, CLIP text encoder, AU-based text prompts in training, input of 16 frames of the trimmed video including onset, apex and offset. Happiness, disgust, surprise, repression, others; 249 samples.
+  protocol_id: null
+  metric: f1
+  value: 83.78
+  source: Table V
+  checked: false
+- dataset: SAMM
+  protocol_stated: 5 classes, leave-one-subject-out (LOSO) cross-validation on SAMM alone. UniformerV2 (CLIP ViT-B/16) pre-trained on SSV2, CLIP text encoder, AU-based text prompts in training, input of 16 frames of the trimmed video including onset, apex and offset. Anger, contempt, happiness, surprise, others; 136 samples.
+  protocol_id: null
+  metric: accuracy
+  value: 77.21
+  source: Table V
+  checked: false
+- dataset: SAMM
+  protocol_stated: 5 classes, leave-one-subject-out (LOSO) cross-validation on SAMM alone. UniformerV2 (CLIP ViT-B/16) pre-trained on SSV2, CLIP text encoder, AU-based text prompts in training, input of 16 frames of the trimmed video including onset, apex and offset. Anger, contempt, happiness, surprise, others; 136 samples.
+  protocol_id: null
+  metric: f1
+  value: 74.14
+  source: Table V
+  checked: false
+notes: 'Read arXiv v1. Not recorded: CAS(ME)3 (3, 4 and 7 classes, Table VI), DFME test A and test B (7 classes, Table VII) and the ablation tables (Tables VIII to XI). The text of Section IV-D gives a SAMM 3-class UF1 of 0.8424 while Table IV gives 0.8321.'

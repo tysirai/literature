@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Combining 3D Convolutional Neural Networks with Transfer Learning by Supervised Pre-Training for Facial Micro-Expression Recognition
+  authors:
+  - Ruicong ZHI
+  - Hairui XU
+  - Ming WAN
+  - Tingting LI
+  year: 2019
+  venue: IEICE Transactions on Information and Systems
+  doi: 10.1587/transinf.2018edp7153
+  arxiv: null
+method: 3D-CNNs with transfer learning
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out cross validation. Method with transfer learning (3D-CNN pre-trained on Oulu-CASIA NIR, then a linear SVM); input image sequences interpolated to 10 frames. CASME II: happiness, surprise, disgust, repression, others; 247 clips, 26 participants.'
+  protocol_id: null
+  metric: accuracy
+  value: 65.9
+  source: Table 4
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: '3 classes, leave-one-subject-out cross validation. Method with transfer learning (3D-CNN pre-trained on Oulu-CASIA NIR, then a linear SVM); input image sequences interpolated to 10 frames. SMIC-HS: positive, negative, surprise. Column Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 66.3
+  source: Table 5
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: the five-fold cross validation values, which the paper describes as person dependent (97.6% on CASME II, 97.4% on SMIC-HS, the figures of the abstract); the rows trained from scratch (ablation); SMIC-VIS (73.1%) and SMIC-NIR (67.3%). The paper gives 164 clips and 16 participants for SMIC as a whole in its database description.'

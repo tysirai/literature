@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Hierarchical Space-Time Attention for Micro-Expression Recognition
+  authors:
+  - Haihong Hao
+  - Shuo Wang
+  - Huixia Ben
+  - Yanbin Hao
+  - Yansong Wang
+  - Weiwei Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.03202'
+method: HSTA
+taxonomy:
+  task: facial-micro-expression-recognition
+code: https://github.com/OceanSummerDay/HSTA_MER
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out. Negative, positive, surprise, mapped as in the MEGC 2019 challenge; the paper does not say whether training uses the composite database. Video frames and apex and onset frames. Table 5, three-category classification.
+  protocol_id: null
+  metric: f1
+  value: 92.5
+  source: Table 5
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out. Negative, positive, surprise, mapped as in the MEGC 2019 challenge; the paper does not say whether training uses the composite database. Video frames and apex and onset frames. Table 5, three-category classification.
+  protocol_id: null
+  metric: uar
+  value: 92.2
+  source: Table 5
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out. Negative, positive, surprise, mapped as in the MEGC 2019 challenge; the paper does not say whether training uses the composite database. Video frames and apex and onset frames. Table 5, three-category classification.
+  protocol_id: null
+  metric: f1
+  value: 84.7
+  source: Table 5
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out. Negative, positive, surprise, mapped as in the MEGC 2019 challenge; the paper does not say whether training uses the composite database. Video frames and apex and onset frames. Table 5, three-category classification.
+  protocol_id: null
+  metric: uar
+  value: 83.9
+  source: Table 5
+  checked: false
+notes: Read arXiv v1. Table 5 also gives UF1 84.7 and UAR 78.0 on SMIC; they are not recorded because the paper does not name the part of SMIC (it states 161 videos). CAS(ME)3 (Tables 1 to 4, 6 and 7) is not recorded; the ablation studies on it use 5-fold cross-validation over micro-expressions. The description of leave-one-subject-out in Section 4.1 says that one of the subsets is randomly selected as the test set in each iteration.

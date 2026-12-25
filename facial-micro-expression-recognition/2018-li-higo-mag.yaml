@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Towards Reading Hidden Emotions: A Comparative Study of Spontaneous Micro-Expression Spotting and Recognition Methods'
+  authors:
+  - Xiaobai Li
+  - Xiaopeng Hong
+  - Antti Moilanen
+  - Xiaohua Huang
+  - Tomas Pfister
+  - Guoying Zhao
+  - Matti Pietikainen
+  year: 2018
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2017.2667642
+  arxiv: '1511.00423'
+  coverage: partial
+method: HIGO+Mag
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: 5 classes, leave-one-subject-out. Happiness, disgust, surprise, repression and others; Eulerian motion magnification, temporal interpolation to 10 frames, HIGO features and linear SVM; clips from onset to offset. Row HIGO+Mag. Column CASMEII.
+  protocol_id: null
+  metric: accuracy
+  value: 67.21
+  source: Table 6
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out. Positive, negative and surprise; 164 samples from 16 subjects; Eulerian motion magnification, temporal interpolation to 10 frames, HIGO features and linear SVM; clips from onset to offset. Row HIGO+Mag. Column SMIC-HS.
+  protocol_id: null
+  metric: accuracy
+  value: 68.29
+  source: Table 6
+  checked: false
+notes: Read arXiv v2. The paper covers micro-expression spotting, recognition and a combined system; only recognition is recorded. Table 6 also gives SMIC-VIS (81.69) and SMIC-NIR (67.61) for HIGO+Mag, which are not recorded. The HIGO+Mag* row uses leave-one-sample-out and is not recorded. LBP and HOG rows, with and without magnification, and the parameter study of Table 5 are comparisons of components and are not recorded. Spotting results and the combined spot-then-recognise result on SMIC-E-VIS are not recorded.

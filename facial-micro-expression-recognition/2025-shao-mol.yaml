@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MOL: Joint Estimation of Micro-Expression, Optical Flow, and Landmark via Transformer-Graph-Style Convolution'
+  authors:
+  - Zhiwen Shao
+  - Yifan Cheng
+  - Feiran Li
+  - Yong Zhou
+  - Xuequan Lu
+  - Yuan Xie
+  - Lizhuang Ma
+  year: 2025
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2025.3581162
+  arxiv: '2506.14511'
+method: MOL
+taxonomy:
+  task: facial-micro-expression-recognition
+code: https://github.com/CYF-cuber/MOL
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: '3 classes, leave-one-subject-out, single dataset evaluation. Classes: positive, negative, surprise. Clip of 8 uniformly sampled raw frames; pre-trained on the macro-expression dataset Aff-Wild2; joint optical flow and landmark tasks.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.26
+  source: Table 4
+  checked: false
+- dataset: SAMM
+  protocol_stated: '3 classes, leave-one-subject-out, single dataset evaluation. Classes: positive, negative, surprise. Clip of 8 uniformly sampled raw frames; pre-trained on the macro-expression dataset Aff-Wild2; joint optical flow and landmark tasks.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.36
+  source: Table 4
+  checked: false
+- dataset: CASME-II
+  protocol_stated: '5 classes, leave-one-subject-out, single dataset evaluation. Classes: happiness, disgust, repression, surprise, others. Clip of 8 uniformly sampled raw frames; pre-trained on the macro-expression dataset Aff-Wild2; joint optical flow and landmark tasks.'
+  protocol_id: null
+  metric: accuracy
+  value: 79.23
+  source: Table 4
+  checked: false
+- dataset: SAMM
+  protocol_stated: '5 classes, leave-one-subject-out, single dataset evaluation. Classes: happiness, anger, contempt, surprise, others. Clip of 8 uniformly sampled raw frames; pre-trained on the macro-expression dataset Aff-Wild2; joint optical flow and landmark tasks.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.68
+  source: Table 4
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: '3 classes, leave-one-subject-out, single dataset evaluation on SMIC (164 videos, 16 subjects, 100 frames per second). Classes: positive, negative, surprise. Clip of 8 uniformly sampled raw frames; pre-trained on the macro-expression dataset Aff-Wild2; joint optical flow and landmark tasks.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.71
+  source: Table 5
+  checked: false
+  notes: The paper writes SMIC; the 100 frames per second are those of SMIC-HS.
+- dataset: MEGC2019-composite
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Classes positive, negative, surprise; 442 samples; column Composite; raw frames; pre-trained on Aff-Wild2.
+  protocol_id: null
+  metric: f1
+  value: 87.79
+  source: Table 6
+  checked: false
+- dataset: MEGC2019-composite
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Classes positive, negative, surprise; 442 samples; column Composite; raw frames; pre-trained on Aff-Wild2.
+  protocol_id: null
+  metric: uar
+  value: 85.42
+  source: Table 6
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Classes positive, negative, surprise; 442 samples; column CASME II; raw frames; pre-trained on Aff-Wild2.
+  protocol_id: null
+  metric: f1
+  value: 90.08
+  source: Table 6
+  checked: false
+- dataset: CASME-II
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Classes positive, negative, surprise; 442 samples; column CASME II; raw frames; pre-trained on Aff-Wild2.
+  protocol_id: null
+  metric: uar
+  value: 89.92
+  source: Table 6
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Classes positive, negative, surprise; 442 samples; column SAMM; raw frames; pre-trained on Aff-Wild2.
+  protocol_id: null
+  metric: f1
+  value: 89.72
+  source: Table 6
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Classes positive, negative, surprise; 442 samples; column SAMM; raw frames; pre-trained on Aff-Wild2.
+  protocol_id: null
+  metric: uar
+  value: 89.0
+  source: Table 6
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Classes positive, negative, surprise; 442 samples; column SMIC; raw frames; pre-trained on Aff-Wild2.
+  protocol_id: null
+  metric: f1
+  value: 81.0
+  source: Table 6
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Classes positive, negative, surprise; 442 samples; column SMIC; raw frames; pre-trained on Aff-Wild2.
+  protocol_id: null
+  metric: uar
+  value: 72.34
+  source: Table 6
+  checked: false
+notes: Read arXiv v1. The F1 of the single-dataset tables (Tables 4 and 5) is weighted (WF1) and is not recorded. The cross-dataset evaluation (Table 7, training on CASME II or SAMM and testing on SMIC) and the ablation tables are not recorded. The number of neighbours k was chosen on validation sets taken from the CASME II training sets. The dataset description gives 29 subjects for SAMM and the composite database 28.

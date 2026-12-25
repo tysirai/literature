@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: Micro-Expression Recognition by Motion Feature Extraction based on Pre-training
+  authors:
+  - Ruolin Li
+  - Lu Wang
+  - Tingting Yang
+  - Lisheng Xu
+  - Bingyang Ma
+  - Yongchun Li
+  - Hongchao Wei
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.07345'
+method: MoExt
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SAMM
+  protocol_stated: 5 classes, leave-one-subject-out, Sole Database Evaluation on SAMM alone, onset and apex frames, pre-training on CASME II and CAS(ME)3-A micro- and macro-expressions. Column ACC.
+  protocol_id: null
+  metric: accuracy
+  value: 79.03
+  source: Table 4
+  checked: false
+- dataset: SAMM
+  protocol_stated: 5 classes, leave-one-subject-out, Sole Database Evaluation on SAMM alone, onset and apex frames, pre-training on CASME II and CAS(ME)3-A micro- and macro-expressions. Column UF1.
+  protocol_id: null
+  metric: f1
+  value: 78.75
+  source: Table 4
+  checked: false
+- dataset: MEGC2019-composite
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Composite Database Evaluation (68 subjects), onset and apex frames (middle frame as apex for SMIC), pre-training on CASME II and CAS(ME)3-A micro- and macro-expressions. Column 3DB-combined UF1.
+  protocol_id: null
+  metric: f1
+  value: 83.01
+  source: Table 6
+  checked: false
+- dataset: MEGC2019-composite
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Composite Database Evaluation (68 subjects), onset and apex frames (middle frame as apex for SMIC), pre-training on CASME II and CAS(ME)3-A micro- and macro-expressions. Column 3DB-combined UAR.
+  protocol_id: null
+  metric: uar
+  value: 82.26
+  source: Table 6
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Composite Database Evaluation (68 subjects), onset and apex frames (middle frame as apex for SMIC), pre-training on CASME II and CAS(ME)3-A micro- and macro-expressions. Column SMIC-HS UF1.
+  protocol_id: null
+  metric: f1
+  value: 79.76
+  source: Table 6
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Composite Database Evaluation (68 subjects), onset and apex frames (middle frame as apex for SMIC), pre-training on CASME II and CAS(ME)3-A micro- and macro-expressions. Column SMIC-HS UAR.
+  protocol_id: null
+  metric: uar
+  value: 78.03
+  source: Table 6
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Composite Database Evaluation (68 subjects), onset and apex frames (middle frame as apex for SMIC), pre-training on CASME II and CAS(ME)3-A micro- and macro-expressions. Column SAMM UF1.
+  protocol_id: null
+  metric: f1
+  value: 81.35
+  source: Table 6
+  checked: false
+- dataset: SAMM
+  protocol_stated: 3 classes, leave-one-subject-out on the MEGC 2019 composite database. Composite Database Evaluation (68 subjects), onset and apex frames (middle frame as apex for SMIC), pre-training on CASME II and CAS(ME)3-A micro- and macro-expressions. Column SAMM UAR.
+  protocol_id: null
+  metric: uar
+  value: 81.0
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. CAS(ME)3 (Table 5, 3 classes) is also reported and not recorded. CASME II data are used in the self-supervised pre-training as well as in the evaluation; the paper does not say that the test subject is left out of pre-training. Table 7 (ablation) gives an accuracy of 84.17 on the composite dataset, not recorded. For this reason the CASME II values (Table 3: accuracy 81.79, F1 78.25; Table 6: UF1 89.92, UAR 89.12) are not recorded; the composite values of Table 6 include the CASME II part.'

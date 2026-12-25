@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spatiotemporal Recurrent Convolutional Networks for Recognizing Spontaneous Micro-Expressions
+  authors:
+  - Zhaoqiang Xia
+  - Xiaopeng Hong
+  - Xingyu Gao
+  - Xiaoyi Feng
+  - Guoying Zhao
+  year: 2020
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2019.2931351
+  arxiv: '1901.04656'
+method: STRCN
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SMIC-HS
+  method: STRCN-A
+  protocol_stated: '3 classes, leave-one-subject-out. SMIC (100 fps high-speed, 164 samples, 16 subjects; positive, negative, surprise). Input: appearance-based connectivity, motion-magnified frames of the video clip. Column Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 53.1
+  source: Table II
+  checked: false
+- dataset: CASME-II
+  method: STRCN-A
+  protocol_stated: '4 classes, leave-one-subject-out. CASME II (positive, negative, surprise, other). Input: appearance-based connectivity, motion-magnified frames of the video clip. Column Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 56.0
+  source: Table II
+  checked: false
+- dataset: SAMM
+  method: STRCN-A
+  protocol_stated: '4 classes, leave-one-subject-out. SAMM (positive, negative, surprise, other). Input: appearance-based connectivity, motion-magnified frames of the video clip. Column Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 54.5
+  source: Table II
+  checked: false
+- dataset: SMIC-HS
+  method: STRCN-G
+  protocol_stated: '3 classes, leave-one-subject-out. SMIC (100 fps high-speed, 164 samples, 16 subjects; positive, negative, surprise). Input: geometric-based connectivity, optical flow of the onset and apex frames. Column Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 72.3
+  source: Table II
+  checked: false
+- dataset: CASME-II
+  method: STRCN-G
+  protocol_stated: '4 classes, leave-one-subject-out. CASME II (positive, negative, surprise, other). Input: geometric-based connectivity, optical flow of the onset and apex frames. Column Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table II
+  checked: false
+- dataset: SAMM
+  method: STRCN-G
+  protocol_stated: '4 classes, leave-one-subject-out. SAMM (positive, negative, surprise, other). Input: geometric-based connectivity, optical flow of the onset and apex frames. Column Accuracy.'
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1 (the journal version may differ). Table II also prints an F1-score, which is not recorded: Section IV-B defines it from precision and recall pooled over the classes (not a macro F1), and the printed values differ from the accuracy, so the averaging is unclear. The leave-one-video-out results (Table III, and the LOVO part of Table IV) are not recorded.'

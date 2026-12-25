@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficient Spatio-Temporal Local Binary Patterns for Spontaneous Facial Micro-Expression Recognition
+  authors:
+  - Yandan Wang
+  - John See
+  - Raphael C.-W. Phan
+  - Yee-Hui Oh
+  year: 2015
+  venue: PLOS ONE
+  doi: 10.1371/journal.pone.0124674
+  arxiv: null
+method: LBP-SIP and LBP-MOP
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  method: LBP-SIP
+  protocol_stated: Number of classes not stated. Leave-one-subject-out on CASME II, LBP in 5x5 blocks with RX=1, RY=1, RT=4, Wiener filter; SVM with polynomial kernel. Column SIP.
+  protocol_id: null
+  metric: accuracy
+  value: 44.53
+  source: Table 2
+  checked: false
+- dataset: CASME-II
+  method: LBP-MOP
+  protocol_stated: Number of classes not stated. Leave-one-subject-out on CASME II, LBP in 5x5 blocks with RX=1, RY=1, RT=4, Wiener filter; SVM with RBF kernel. Column MOP.
+  protocol_id: null
+  metric: accuracy
+  value: 45.75
+  source: Table 2
+  checked: false
+- dataset: SMIC-HS
+  method: LBP-SIP
+  protocol_stated: 3 classes, leave-one-subject-out on SMIC (164 videos, 16 subjects, 100 fps high speed camera); positive, negative and surprise; temporal interpolation to 10 frames, Wiener filter; SIP in 6x6 blocks with RT=4, SVM with RBF kernel. Column SIP.
+  protocol_id: null
+  metric: accuracy
+  value: 50.0
+  source: Table 4
+  checked: false
+  notes: Without the Wiener filter Table 8 gives higher values for SIP (up to 55.49).
+- dataset: SMIC-HS
+  method: LBP-MOP
+  protocol_stated: 3 classes, leave-one-subject-out on SMIC (164 videos, 16 subjects, 100 fps high speed camera); positive, negative and surprise; temporal interpolation to 10 frames, Wiener filter; MOP in 3x3, 3x2 and 3x2 blocks, SVM with linear kernel. Column MOP.
+  protocol_id: null
+  metric: accuracy
+  value: 50.61
+  source: Table 4
+  checked: false
+notes: 'Read the open-access copy of the publisher. Recorded: the best leave-one-subject-out value of each proposed descriptor with the Wiener filter, as the paper presents it. Tables 2 and 4 also give the other SVM kernels; Tables 6 and 8 (without the Wiener filter) and Table 10 (Gaussian pyramid) are further variants; the leave-one-video-out values (Tables 1, 3, 5, 7 and 9) are not subject-independent. LBP-TOP rows are the baseline. The number of classes used on CASME II is not stated for these experiments (the dataset section lists 9 classes, and the CASME II baseline that the settings follow is described as a 5-class task). The SMIC part is not named in the experiments; its description (164 videos, 16 subjects, 100 fps) is that of the high-speed part. The text on the LOSO setting of CASME II refers to Table 2 also where it says LOVO.'

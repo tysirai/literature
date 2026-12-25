@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MER-GCN: Micro-Expression Recognition Based on Relation Modeling with Graph Convolutional Networks'
+  authors:
+  - Ling Lo
+  - Hong-Xia Xie
+  - Hong-Han Shuai
+  - Wen-Huang Cheng
+  year: 2020
+  venue: IEEE Conference on Multimedia Information Processing and Retrieval (MIPR)
+  doi: 10.1109/mipr49039.2020.00023
+  arxiv: '2004.08915'
+method: MER-GCN
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: '7 classes, leave-one-subject-out. CASME II (247 samples, the dataset is defined in 7 classes). 3D ResNet-18 features with a graph convolutional network over action units, input: video sequence. Column LOSO Acc(%).'
+  protocol_id: null
+  metric: accuracy
+  value: 42.71
+  source: Table 2(b)
+  checked: false
+  notes: The text says the dataset is defined in 7 classes but lists sample counts for five (happiness, disgust, surprise, repression, others).
+notes: 'Read arXiv v1. The k-fold result (58.82, Table 2(a)) is not recorded: the paper does not say that the folds are split over subjects. The 3D-CNN rows of Table 2 are baselines. For LOSO the paper says that it randomly leaves all data from a single subject for validation during every run of training.'

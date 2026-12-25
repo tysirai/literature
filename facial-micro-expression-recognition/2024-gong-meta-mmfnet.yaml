@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Meta-MMFNet: Meta-learning-based Multi-model Fusion Network for Micro-expression Recognition'
+  authors:
+  - Wenjuan Gong
+  - Yue Zhang
+  - Wei Wang
+  - Peng Cheng
+  - Jordi Gonzàlez
+  year: 2024
+  venue: ACM Transactions on Multimedia Computing, Communications, and Applications
+  doi: 10.1145/3539576
+  arxiv: null
+method: Meta-MMFNet
+taxonomy:
+  task: facial-micro-expression-recognition
+code: https://github.com/wenjgong/meta-fusion-based-method
+weights: null
+tysirai_model: null
+results:
+- dataset: CASME-II
+  protocol_stated: 4 classes, surprise, repression, happiness, disgust (categories with more than 10 samples, without others). Leave-one-subject-out, the weight of the two streams chosen on a second held-out subject; few-shot 4-way 5-shot classification. Frame difference and optical flow of the onset and apex frames, pre-training on macro- and micro-expression data.
+  protocol_id: null
+  metric: accuracy
+  value: 80.95
+  source: Table 5
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, positive, negative, surprise. SMIC with 16 subjects, 164 samples, 100 fps; the middle frame is used as apex. Leave-one-subject-out, the weight of the two streams chosen on a second held-out subject; few-shot 3-way 5-shot classification. Frame difference and optical flow of the onset and apex frames, pre-training on macro- and micro-expression data.
+  protocol_id: null
+  metric: accuracy
+  value: 63.13
+  source: Table 6
+  checked: false
+  notes: The paper calls the set SMIC without naming the part; the 164 samples, 16 subjects and 100 fps of Table 2 are those of the high-speed part.
+notes: Read the accepted version from the institutional repository of the Universitat Autonoma de Barcelona. Also reports the CASME dataset (Table 4) and a composite of CASME, CASME II and SMIC (Table 8); this composite does not contain SAMM and is not the MEGC 2019 composite database, so neither is recorded. Table 3 is an ablation study. Accuracies of single classes are not recorded.

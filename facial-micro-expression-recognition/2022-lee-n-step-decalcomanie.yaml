@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: N-Step Pre-Training and Décalcomanie Data Augmentation for Micro-Expression Recognition
+  authors:
+  - Chaehyeon Lee
+  - Jiuk Hong
+  - Heechul Jung
+  year: 2022
+  venue: Sensors
+  doi: 10.3390/s22176671
+  arxiv: null
+method: N-step pre-training and Décalcomanie data augmentation
+taxonomy:
+  task: facial-micro-expression-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out. SMIC, the paper gives negative 70, positive 51 and surprise 43 samples. 3D-ResNeXt-101 pre-trained in N steps (Kinetics-400, UCF101, then CK+ and Oulu-CASIA) with Décalcomanie augmentation, shared backbone and multiple losses, OLR frames in training and original frames in test. Columns UF1, UAR, WAR.
+  protocol_id: null
+  metric: accuracy
+  value: 79.27
+  source: Table 6
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out. SMIC, the paper gives negative 70, positive 51 and surprise 43 samples. 3D-ResNeXt-101 pre-trained in N steps (Kinetics-400, UCF101, then CK+ and Oulu-CASIA) with Décalcomanie augmentation, shared backbone and multiple losses, OLR frames in training and original frames in test. Columns UF1, UAR, WAR.
+  protocol_id: null
+  metric: f1
+  value: 79.37
+  source: Table 6
+  checked: false
+- dataset: SMIC-HS
+  protocol_stated: 3 classes, leave-one-subject-out. SMIC, the paper gives negative 70, positive 51 and surprise 43 samples. 3D-ResNeXt-101 pre-trained in N steps (Kinetics-400, UCF101, then CK+ and Oulu-CASIA) with Décalcomanie augmentation, shared backbone and multiple losses, OLR frames in training and original frames in test. Columns UF1, UAR, WAR.
+  protocol_id: null
+  metric: uar
+  value: 79.47
+  source: Table 6
+  checked: false
+notes: Read the open-access copy of the publisher. The results say SMIC without naming the part; the sample counts the paper gives (164 in total) are those it states for SMIC-HS, so the values are recorded under SMIC-HS. Accuracy is the WAR column, which Equation 3 defines as all true positives over all samples. The proposed values also appear in Table 5 (train OLR, test O). CASME II and SAMM appear only in experiments on a single component (Tables 1 to 3), which are not recorded.
