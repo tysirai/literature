@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction
+  authors:
+  - Matthew Kit Khinn Teng
+  - Haibo Zhang
+  - Takeshi Saitoh
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.18863'
+method: PV-ASR
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  protocol_stated: 'Split not stated. Training data: 223 hours. Video and 117 facial landmark points, 3D CNN, ResNet-18 and Conformer visual encoder, visual front-end, CTC projection and transformer decoder initialized from Auto-AVSR weights (pretrained on LRW, LRS2 and LRS3), phoneme output reconstructed to words by an NLLB-1.3B language model.'
+  protocol_id: null
+  metric: wer
+  value: 16.0
+  source: Table 1
+  checked: false
+  notes: Table 1 gives the total hours as pretraining plus training data; it does not name the split, the test subsets are described in section 3.
+- dataset: LRS3
+  protocol_stated: 'Split not stated. Training data: 438 hours. Video and 117 facial landmark points, 3D CNN, ResNet-18 and Conformer visual encoder, visual front-end, CTC projection and transformer decoder initialized from Auto-AVSR weights (pretrained on LRW, LRS2 and LRS3), phoneme output reconstructed to words by an NLLB-1.3B language model.'
+  protocol_id: null
+  metric: wer
+  value: 20.3
+  source: Table 1
+  checked: false
+  notes: Table 1 gives the total hours as pretraining plus training data; it does not name the split, the test subsets are described in section 3.
+notes: 'Read arXiv v2. Also reported and not recorded: the P-ASR (landmarks only) and V-ASR (video only, without landmarks) rows of Table 1, which section 4 calls baselines (V-ASR has a lower WER on LRS3 than PV-ASR, 17.3), the comparison of language models and noise levels in Table 2, and the CER and PER of the first stage.'

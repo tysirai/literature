@@ -1,0 +1,173 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'From Hype to Insight: Rethinking Large Language Model Integration in Visual Speech Recognition'
+  authors:
+  - Rishabh Jain
+  - Naomi Harte
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.14880'
+method: null
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: AV-HuBERT
+  protocol_stated: 'Test set. Training data: 224 hours. Fine-tuned on LRS2, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Transformer sequence-to-sequence decoder.'
+  protocol_id: null
+  metric: wer
+  value: 24.4
+  source: Table 2
+  checked: false
+- dataset: LRS2
+  method: VSP-LLM (8B)
+  protocol_stated: 'Test set. Training data: 224 hours. Fine-tuned on LRS2, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Llama3.1-8B decoder with 4-bit QLoRA.'
+  protocol_id: null
+  metric: wer
+  value: 24.4
+  source: Table 2
+  checked: false
+- dataset: LRS2
+  method: VSP-LLM (13B)
+  protocol_stated: 'Test set. Training data: 224 hours. Fine-tuned on LRS2, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Llama-2-13B decoder with 4-bit QLoRA.'
+  protocol_id: null
+  metric: wer
+  value: 28.4
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: AV-HuBERT
+  protocol_stated: 'Test set. Training data: 433 hours. Model trained on 433 hours of LRS3 as provided by the AV-HuBERT authors, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, Transformer sequence-to-sequence decoder.'
+  protocol_id: null
+  metric: wer
+  value: 28.7
+  source: Table 2
+  checked: false
+  notes: Table 1 lists 28.6 for AV-HuBERT as a previously reported value. Table 5 also gives 28.7, in a section that describes fine-tuning for 30K updates with the encoder frozen.
+- dataset: LRS3
+  method: VSP-LLM (8B)
+  protocol_stated: 'Test set. Training data: 433 hours. Fine-tuned on LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Llama3.1-8B decoder with 4-bit QLoRA.'
+  protocol_id: null
+  metric: wer
+  value: 27.8
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (13B)
+  protocol_stated: 'Test set. Training data: 433 hours. Fine-tuned on LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Llama-2-13B decoder with 4-bit QLoRA.'
+  protocol_id: null
+  metric: wer
+  value: 25.7
+  source: Table 2
+  checked: false
+  notes: Table 4 gives the same value for Llama-2-13b with the encoder updated from 22K to 50K updates.
+- dataset: LRS2
+  method: AV-HuBERT
+  protocol_stated: 'Test set. Training data: 657 hours. Fine-tuned on LRS2 and LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Transformer sequence-to-sequence decoder.'
+  protocol_id: null
+  metric: wer
+  value: 26.6
+  source: Table 2
+  checked: false
+- dataset: LRS2
+  method: VSP-LLM (1B)
+  protocol_stated: 'Test set. Training data: 657 hours. Fine-tuned on LRS2 and LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Llama-3.2-1B decoder with 4-bit QLoRA.'
+  protocol_id: null
+  metric: wer
+  value: 23.9
+  source: Table 2
+  checked: false
+- dataset: LRS2
+  method: VSP-LLM (13B)
+  protocol_stated: 'Test set. Training data: 657 hours. Fine-tuned on LRS2 and LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Llama-2-13B decoder with 4-bit QLoRA.'
+  protocol_id: null
+  metric: wer
+  value: 23.1
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: AV-HuBERT
+  protocol_stated: 'Test set. Training data: 657 hours. Fine-tuned on LRS2 and LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Transformer sequence-to-sequence decoder.'
+  protocol_id: null
+  metric: wer
+  value: 28.3
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (1B)
+  protocol_stated: 'Test set. Training data: 657 hours. Fine-tuned on LRS2 and LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Llama-3.2-1B decoder with 4-bit QLoRA.'
+  protocol_id: null
+  metric: wer
+  value: 26.1
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (13B)
+  protocol_stated: 'Test set. Training data: 657 hours. Fine-tuned on LRS2 and LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 45K updates, Llama-2-13B decoder with 4-bit QLoRA.'
+  protocol_id: null
+  metric: wer
+  value: 24.7
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (Llama-3.2-1B, QLoRA 4-bit)
+  protocol_stated: 'Test set. Training data: 433 hours. Fine-tuned on LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 30K updates, Llama-3.2-1B decoder, 4-bit QLoRA.'
+  protocol_id: null
+  metric: wer
+  value: 28.19
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (Llama-3.2-1B, LoRA 16-bit)
+  protocol_stated: 'Test set. Training data: 433 hours. Fine-tuned on LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 30K updates, Llama-3.2-1B decoder, 16-bit LoRA.'
+  protocol_id: null
+  metric: wer
+  value: 28.59
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (Llama-3.2-1B, full training 16-bit)
+  protocol_stated: 'Test set. Training data: 433 hours. Fine-tuned on LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 30K updates, Llama-3.2-1B decoder, 16-bit full training without LoRA.'
+  protocol_id: null
+  metric: wer
+  value: 37.31
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (phi-4)
+  protocol_stated: 'Test set. Training data: 433 hours. Fine-tuned on LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 50K updates, phi-4 decoder, 50K training updates.'
+  protocol_id: null
+  metric: wer
+  value: 26.2
+  source: Table 4
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (vicuna-13b-v1.5)
+  protocol_stated: 'Test set. Training data: 433 hours. Fine-tuned on LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 50K updates, vicuna-13b-v1.5 decoder, 50K training updates.'
+  protocol_id: null
+  metric: wer
+  value: 26.5
+  source: Table 4
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (Qwen2.5-14B)
+  protocol_stated: 'Test set. Training data: 433 hours. Fine-tuned on LRS3, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder updated from 22K to 50K updates, Qwen2.5-14B decoder, 50K training updates.'
+  protocol_id: null
+  metric: wer
+  value: 27.2
+  source: Table 4
+  checked: false
+- dataset: LRS3
+  method: VSP-LLM (Llama-2-7B, frozen encoder)
+  protocol_stated: 'Test set. Training data: 433 hours. Fine-tuned on LRS3 for 30K updates, AV-HuBERT encoder with self-supervised pretraining on LRS3 and VoxCeleb2, encoder frozen, Llama-2-7B decoder.'
+  protocol_id: null
+  metric: wer
+  value: 28.5
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v3. Compares AV-HuBERT and VSP-LLM (without the deduplication step of the original VSP-LLM) with different decoders. Not recorded: cross-dataset results (LRS2-trained models on LRS3, LRS3-trained models on LRS2, including the LRS2 columns of Tables 3 and 5), WildVSR, CER and semantic metrics, and the previously reported values of Table 1. The text quotes 28.6 (AV-HuBERT) and 26.7 (VSP-LLM) on LRS3 from Table 1.'

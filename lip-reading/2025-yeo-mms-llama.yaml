@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens'
+  authors:
+  - Jeong Hun Yeo
+  - Hyeongseop Rha
+  - Se Jin Park
+  - Yong Man Ro
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.11315'
+  coverage: partial
+method: MMS-LLaMA
+taxonomy:
+  task: lip-reading
+code: https://github.com/JeongHun0716/MMS-LLaMA
+weights: https://github.com/JeongHun0716/MMS-LLaMA
+tysirai_model: null
+results:
+- dataset: LRS3
+  protocol_stated: 'Test set. Training data: 433 hours. LRS3, AV-HuBERT visual encoder, LLaMA 3.2 3B decoder, visual speech rate predictor, trained on the visual modality only.'
+  protocol_id: null
+  metric: wer
+  value: 28.7
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v2. The paper is on audio-visual speech recognition; only the visual-only experiment of Section 5.3.2 (Table 7) is on lip reading. Table 7 does not restate the split, the hours or the LLM size: the 433 hours are the LRS3 training hours of Section 4.1, the LLM is the one used in the main experiments, and Table 1 states that clean results are on the original test set. Also reported and not recorded: audio-visual and audio-only WER, results with noise and ablations.'

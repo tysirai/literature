@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction
+  authors:
+  - Bowen Shi
+  - Wei-Ning Hsu
+  - Kushal Lakhotia
+  - Abdelrahman Mohamed
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.02184'
+  coverage: partial
+method: AV-HuBERT
+taxonomy:
+  task: lip-reading
+code: https://github.com/facebookresearch/av_hubert
+weights: https://github.com/facebookresearch/av_hubert
+tysirai_model: null
+results:
+- dataset: LRS3
+  method: AV-HuBERT Large + Self-Training
+  protocol_stated: Test set. Training data not stated. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS3, 433 hours of labelled video plus pseudo-labels on the unlabelled data (self-training), Transformer-LARGE with modified ResNet-18, S2S decoding, no language model.
+  protocol_id: null
+  metric: wer
+  value: 26.9
+  source: Table 1
+  checked: false
+- dataset: LRS3
+  method: AV-HuBERT Large
+  protocol_stated: 'Test set. Training data: 433 hours. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS3, Transformer-LARGE with modified ResNet-18, S2S decoding, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 28.6
+  source: Table 1
+  checked: false
+- dataset: LRS3
+  method: AV-HuBERT Large + Self-Training
+  protocol_stated: Test set. Training data not stated. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS3, 30 hours of labelled video plus pseudo-labels on the unlabelled data (self-training), Transformer-LARGE with modified ResNet-18, S2S decoding, no language model.
+  protocol_id: null
+  metric: wer
+  value: 28.6
+  source: Table 1
+  checked: false
+- dataset: LRS3
+  method: AV-HuBERT Large
+  protocol_stated: 'Test set. Training data: 30 hours. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS3, Transformer-LARGE with modified ResNet-18, S2S decoding, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 32.5
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Table 1 and Table C.4 give more variants with higher WER that are not recorded (Base and Large pretrained on 433 or 1,759 hours, fine-tuned on 30 or 433 hours, CTC or S2S decoding); the four best S2S values are kept. For the self-training rows the paper states the labelled hours (30 or 433) but no total with the pseudo-labelled video. Also reported and not recorded: audio-only speech recognition, ablations, 1, 10 and 100 hours of labelled data, and a closed-speaker setting.'

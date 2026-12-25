@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Audio-Visual Speech Recognition
+  authors:
+  - Triantafyllos Afouras
+  - Joon Son Chung
+  - Andrew Senior
+  - Oriol Vinyals
+  - Andrew Zisserman
+  year: 2022
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2018.2889052
+  arxiv: '1809.02108'
+  coverage: partial
+method: TM-seq2seq
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: TM-CTC
+  protocol_stated: Test set. Training data not stated. Trained on MV-LRS (non-public), LRS2 and LRS3, visual front-end pretrained on word excerpts of MV-LRS, fine-tuned on LRS2, ResNet visual front-end, Transformer with CTC loss, test-time augmentation, no external language model.
+  protocol_id: null
+  metric: wer
+  value: 65.0
+  source: Table 2
+  checked: false
+- dataset: LRS2
+  method: TM-CTC
+  protocol_stated: Test set. Training data not stated. Trained on MV-LRS (non-public), LRS2 and LRS3, visual front-end pretrained on word excerpts of MV-LRS, fine-tuned on LRS2, ResNet visual front-end, Transformer with CTC loss, test-time augmentation, external character-level language model.
+  protocol_id: null
+  metric: wer
+  value: 54.7
+  source: Table 2
+  checked: false
+- dataset: LRS2
+  method: TM-seq2seq
+  protocol_stated: Test set. Training data not stated. Trained on MV-LRS (non-public), LRS2 and LRS3, visual front-end pretrained on word excerpts of MV-LRS, fine-tuned on LRS2, ResNet visual front-end, Transformer with sequence-to-sequence loss, test-time augmentation, no external language model.
+  protocol_id: null
+  metric: wer
+  value: 49.8
+  source: Table 2
+  checked: false
+- dataset: LRS2
+  method: TM-seq2seq
+  protocol_stated: Test set. Training data not stated. Trained on MV-LRS (non-public), LRS2 and LRS3, visual front-end pretrained on word excerpts of MV-LRS, fine-tuned on LRS2, ResNet visual front-end, Transformer with sequence-to-sequence loss, test-time augmentation, external character-level language model.
+  protocol_id: null
+  metric: wer
+  value: 48.3
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: TM-CTC
+  protocol_stated: Test set. Training data not stated. Trained on MV-LRS (non-public), LRS2 and LRS3, visual front-end pretrained on word excerpts of MV-LRS, fine-tuned on LRS3, ResNet visual front-end, Transformer with CTC loss, test-time augmentation, no external language model.
+  protocol_id: null
+  metric: wer
+  value: 74.7
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: TM-CTC
+  protocol_stated: Test set. Training data not stated. Trained on MV-LRS (non-public), LRS2 and LRS3, visual front-end pretrained on word excerpts of MV-LRS, fine-tuned on LRS3, ResNet visual front-end, Transformer with CTC loss, test-time augmentation, external character-level language model.
+  protocol_id: null
+  metric: wer
+  value: 66.3
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: TM-seq2seq
+  protocol_stated: Test set. Training data not stated. Trained on MV-LRS (non-public), LRS2 and LRS3, visual front-end pretrained on word excerpts of MV-LRS, fine-tuned on LRS3, ResNet visual front-end, Transformer with sequence-to-sequence loss, test-time augmentation, no external language model.
+  protocol_id: null
+  metric: wer
+  value: 59.9
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: TM-seq2seq
+  protocol_stated: Test set. Training data not stated. Trained on MV-LRS (non-public), LRS2 and LRS3, visual front-end pretrained on word excerpts of MV-LRS, fine-tuned on LRS3, ResNet visual front-end, Transformer with sequence-to-sequence loss, test-time augmentation, external character-level language model.
+  protocol_id: null
+  metric: wer
+  value: 58.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The paper proposes two models, TM-CTC and TM-seq2seq, and both are recorded, with and without the external language model. Also reported and not recorded: audio-only and audio-visual results, clean and with babble noise, a commercial speech-to-text baseline, and results with shifted video. No total of training hours is printed; Table 1 gives the hours of each split of each dataset.'

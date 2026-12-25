@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition
+  authors:
+  - Yuanhang Zhang
+  - Shuang Yang
+  - Jingyun Xiao
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2020
+  venue: 15th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2020)
+  doi: 10.1109/FG47880.2020.00134
+  arxiv: '2003.03206'
+method: Face (Cutout)
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  protocol_stated: Test set. 3D-ResNet18 front-end and 2-layer Bi-GRU, aligned whole face input 112x112, Cutout augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 85.02
+  source: Table I
+  checked: false
+- dataset: LRW-1000
+  protocol_stated: Test set. 3D-ResNet18 front-end and 2-layer Bi-GRU, aligned whole face input 112x112, Cutout augmentation, front-end initialised from the LRW model, original word alignment and landmark annotations of the dataset paper.
+  protocol_id: null
+  metric: accuracy
+  value: 45.24
+  source: Table II
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: GRID WER and CER (Table III), accuracy by pose level on LRW-1000 (Table VI), and the other input regions and CBAM (Tables I and II, ablations). In Table VI the values of each row for the Easy, Medium and Hard subsets are all lower than its value for All.'

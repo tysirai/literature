@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Training Strategies for Improved Lip-Reading
+  authors:
+  - Pingchuan Ma
+  - Yujiang Wang
+  - Stavros Petridis
+  - Jie Shen
+  - Maja Pantic
+  year: 2022
+  venue: ICASSP 2022 - 2022 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/ICASSP43922.2022.9746706
+  arxiv: '2209.01383'
+method: DC-TCN with combined training strategies
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  method: DC-TCN ensemble, LRS2&3+AVS
+  protocol_stated: Test set. ResNet-18 encoder and DC-TCN temporal model, word boundaries used, self-distillation ensemble, encoder pretrained with supervision on LRS2, LRS3 and AVSpeech, fine-tuned on LRW.
+  protocol_id: null
+  metric: accuracy
+  value: 94.1
+  source: Table 3
+  checked: false
+- dataset: LRW
+  method: DC-TCN ensemble, LiRA(LRS3)
+  protocol_stated: Test set. ResNet-18 encoder and DC-TCN temporal model, word boundaries used, self-distillation ensemble, encoder pretrained with LiRA self-supervision on LRS3, fine-tuned on LRW.
+  protocol_id: null
+  metric: accuracy
+  value: 93.6
+  source: Table 3
+  checked: false
+- dataset: LRW
+  method: DC-TCN ensemble, Scratch
+  protocol_stated: Test set. ResNet-18 encoder and DC-TCN temporal model, word boundaries used, self-distillation ensemble, trained from scratch on the LRW training set only.
+  protocol_id: null
+  metric: accuracy
+  value: 93.4
+  source: Table 3
+  checked: false
+- dataset: LRW
+  method: DC-TCN w/o S.D., LRS2&3+AVS
+  protocol_stated: Test set. ResNet-18 encoder and DC-TCN temporal model, word boundaries used, single model without self-distillation, encoder pretrained with supervision on LRS2, LRS3 and AVSpeech, fine-tuned on LRW.
+  protocol_id: null
+  metric: accuracy
+  value: 92.9
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. Table 3 holds other variants that are not recorded: with word boundaries, w/o S.D. from scratch (92.1) and w/o S.D. with LiRA(LRS3) (92.3); without word boundaries, 90.4, 91.1, 91.6 and 92.1. The single self-distilled models of 92.8 (scratch) and 93.5 (LRS2&3+AVS) are in Table 2 and the text. Also reported and not recorded: ablations of data augmentation and temporal models (Table 1), self-distillation iterations (Table 2) and accuracy per difficulty group (figure). The footnote gives https://sites.google.com/view/audiovisual-speech-recognition as the place of code and trained models.'

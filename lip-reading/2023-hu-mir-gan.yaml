@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MIR-GAN: Refining Frame-Level Modality-Invariant Representations with Adversarial Network for Audio-Visual Speech Recognition'
+  authors:
+  - Yuchen Hu
+  - Chen Chen
+  - Ruizhe Li
+  - Heqing Zou
+  - Eng Siong Chng
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2306.10567'
+  coverage: partial
+method: MIR-GAN
+taxonomy:
+  task: lip-reading
+code: https://github.com/YUCHEN005/MIR-GAN
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS3
+  method: MIR-GAN (Transformer, supervised)
+  protocol_stated: 'Test set. Training data: 433 hours. Supervised setting, audio replaced by zero embeddings during finetuning and inference, Transformer backbone, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 48.6
+  source: Table 5
+  checked: false
+- dataset: LRS3
+  method: MIR-GAN (Conformer, supervised)
+  protocol_stated: 'Test set. Training data: 433 hours. Supervised setting, audio replaced by zero embeddings during finetuning and inference, Conformer backbone, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 34.2
+  source: Table 5
+  checked: false
+- dataset: LRS3
+  method: MIR-GAN (Transformer, self-supervised)
+  protocol_stated: 'Test set. Training data: 433 hours. AV-HuBERT pretrained on 1,759 hours of unlabelled data, audio replaced by zero embeddings during finetuning and inference, Transformer backbone, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 26.6
+  source: Table 5
+  checked: false
+notes: Read arXiv v1. An audio-visual speech recognition paper; only the video-only column of Table 5 is recorded. Audio-visual and audio-only results on LRS3 and LRS2, clean and noisy, are not recorded. The limitations section says that pretrained AV-HuBERT is loaded for the front-ends and the recognition model, without naming the setting; the supervised rows of Table 1 list no unlabelled data.

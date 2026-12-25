@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: Jointly Learning Visual and Auditory Speech Representations from Raw Data
+  authors:
+  - Alexandros Haliassos
+  - Pingchuan Ma
+  - Rodrigo Mira
+  - Stavros Petridis
+  - Maja Pantic
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2212.06246'
+  coverage: partial
+method: RAVEn
+taxonomy:
+  task: lip-reading
+code: https://github.com/ahaliassos/raven
+weights: https://github.com/ahaliassos/raven
+tysirai_model: null
+results:
+- dataset: LRS3
+  method: RAVEn (Large) w/ self-training
+  protocol_stated: Test set. Training data not stated. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS3, Large Transformer encoder, 433 hours of labelled video plus pseudo-labels from the fine-tuned audio encoder (self-training). Language model used.
+  protocol_id: null
+  metric: wer
+  value: 23.1
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: RAVEn (Large) w/ self-training
+  protocol_stated: Test set. Training data not stated. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS3, Large Transformer encoder, 30 hours of labelled video plus pseudo-labels from the fine-tuned audio encoder (self-training). Language model used.
+  protocol_id: null
+  metric: wer
+  value: 23.8
+  source: Table 1
+  checked: false
+- dataset: LRS3
+  method: RAVEn (Large) w/ self-training
+  protocol_stated: Test set. Training data not stated. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS3, Large Transformer encoder, 433 hours of labelled video plus pseudo-labels from the fine-tuned audio encoder (self-training). No language model.
+  protocol_id: null
+  metric: wer
+  value: 24.4
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: RAVEn (Large) w/ self-training
+  protocol_stated: Test set. Training data not stated. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS3, Large Transformer encoder, 30 hours of labelled video plus pseudo-labels from the fine-tuned audio encoder (self-training). No language model.
+  protocol_id: null
+  metric: wer
+  value: 24.8
+  source: Table 1
+  checked: false
+- dataset: LRS2
+  method: RAVEn (Base)
+  protocol_stated: 'Test set. Training data: 223 hours. Self-supervised audio-visual pretraining on 433 hours of LRS3, fine-tuned on LRS2, Base Transformer encoder, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 32.1
+  source: Table 9
+  checked: false
+- dataset: LRS2
+  method: RAVEn (Large)
+  protocol_stated: 'Test set. Training data: 223 hours. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS2, Large Transformer encoder, no language model.'
+  protocol_id: null
+  metric: wer
+  value: 23.2
+  source: Table 9
+  checked: false
+- dataset: LRS2
+  method: RAVEn (Large) w/ self-training
+  protocol_stated: Test set. Training data not stated. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS2, Large Transformer encoder, 223 hours of labelled video plus pseudo-labels from the fine-tuned audio encoder (self-training). No language model.
+  protocol_id: null
+  metric: wer
+  value: 19.3
+  source: Table 9
+  checked: false
+- dataset: LRS2
+  method: RAVEn (Large) w/ self-training
+  protocol_stated: Test set. Training data not stated. Self-supervised audio-visual pretraining on 1,759 hours of LRS3 and VoxCeleb2, fine-tuned on LRS2, Large Transformer encoder, 223 hours of labelled video plus pseudo-labels from the fine-tuned audio encoder (self-training). Language model used.
+  protocol_id: null
+  metric: wer
+  value: 17.9
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v2. On LRS3 the four best values are kept, all of the Large model with self-training; Tables 1 and 2 also give without self-training 32.5 (30 hours, Large), 40.2 and 47.0 (30 hours, Base), 27.8 (433 hours, Large), 33.1 and 39.1 (433 hours, Base). The LM column of the tables is what separates the two self-training rows. No total of labelled and pseudo-labelled hours is printed for self-training. Also reported and not recorded: audio-only speech recognition, audio-visual fine-tuning and ablations.'

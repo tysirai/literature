@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping'
+  authors:
+  - Yasser Abdelaziz Dahou Djilali
+  - Sanath Narayan
+  - Haithem Boussaid
+  - Ebtessam Almazrouei
+  - Merouane Debbah
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.01268
+  arxiv: '2308.06112'
+method: Lip2Vec
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS3
+  method: Lip2Vec Large (433 hours)
+  protocol_stated: 'Test set. Training data: 433 hours. AV-HuBERT Large video encoder pretrained on 1,759 hours of LRS3 and VoxCeleb2-en and kept frozen, prior network trained on 433 hours of LRS3 video-audio pairs without text labels, Wav2Vec2.0 speech recognizer as decoder, CTC decoding.'
+  protocol_id: null
+  metric: wer
+  value: 26.0
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: Lip2Vec Large (30 hours)
+  protocol_stated: 'Test set. Training data: 30 hours. AV-HuBERT Large video encoder pretrained on 1,759 hours of LRS3 and VoxCeleb2-en and kept frozen, prior network trained on 30 hours of LRS3 video-audio pairs without text labels, Wav2Vec2.0 speech recognizer as decoder, CTC decoding.'
+  protocol_id: null
+  metric: wer
+  value: 31.2
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: Lip2Vec Base (433 hours)
+  protocol_stated: 'Test set. Training data: 433 hours. AV-HuBERT Base video encoder pretrained on 1,759 hours of LRS3 and VoxCeleb2-en and kept frozen, prior network trained on 433 hours of LRS3 video-audio pairs without text labels, Wav2Vec2.0 speech recognizer as decoder, CTC decoding.'
+  protocol_id: null
+  metric: wer
+  value: 34.1
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: Lip2Vec Base (30 hours)
+  protocol_stated: 'Test set. Training data: 30 hours. AV-HuBERT Base video encoder pretrained on 1,759 hours of LRS3 and VoxCeleb2-en and kept frozen, prior network trained on 30 hours of LRS3 video-audio pairs without text labels, Wav2Vec2.0 speech recognizer as decoder, CTC decoding.'
+  protocol_id: null
+  metric: wer
+  value: 40.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The training hours of the results are of video-audio pairs; the paper marks them as used without video-text labels. Other variants exist and are not recorded: Base and Large with the encoder pretrained on 433 hours of LRS3 (Tables 2 and 3), and prior networks trained with VoxCeleb2-en data (Table 4). Also reported: VoxCeleb2-en test folds with transcripts from Whisper (Table 5) and ablations.'

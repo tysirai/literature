@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model'
+  authors:
+  - Jeong Hun Yeo
+  - Minsu Kim
+  - Jeongsoo Choi
+  - Dae Hoe Kim
+  - Yong Man Ro
+  year: 2024
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/TMM.2024.3352388
+  arxiv: '2308.07593'
+method: AKVSR
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS3
+  method: AKVSR (Transformer-BASE, 433 hours)
+  protocol_stated: 'Split not stated. Training data: 433 hours. AV-HuBERT video encoder, self-supervised pretraining on 1,759 hours of unlabelled video, compact audio memory from a pretrained HuBERT audio model, fine-tuned on LRS3.'
+  protocol_id: null
+  metric: wer
+  value: 34.2
+  source: Table I
+  checked: false
+- dataset: LRS3
+  method: AKVSR (Transformer-LARGE, 30 hours)
+  protocol_stated: 'Split not stated. Training data: 30 hours. AV-HuBERT video encoder, self-supervised pretraining on 1,759 hours of unlabelled video, compact audio memory from a pretrained HuBERT audio model, fine-tuned on LRS3.'
+  protocol_id: null
+  metric: wer
+  value: 29.1
+  source: Table I
+  checked: false
+- dataset: LRS3
+  method: AKVSR (Transformer-LARGE, 433 hours)
+  protocol_stated: 'Split not stated. Training data: 433 hours. AV-HuBERT video encoder, self-supervised pretraining on 1,759 hours of unlabelled video, compact audio memory from a pretrained HuBERT audio model, fine-tuned on LRS3.'
+  protocol_id: null
+  metric: wer
+  value: 27.6
+  source: Table I
+  checked: false
+- dataset: LRS3
+  method: AKVSR (Transformer-LARGE, 433(+1,326) hours)
+  protocol_stated: 'Split not stated. Training data: 1,759 hours. AV-HuBERT video encoder, self-supervised pretraining on 1,759 hours of unlabelled video, compact audio memory from a pretrained HuBERT audio model, fine-tuned on 433 hours of LRS3 and 1,326 hours of VoxCeleb2 with pseudo labels from a pretrained ASR model.'
+  protocol_id: null
+  metric: wer
+  value: 23.6
+  source: Table I
+  checked: false
+- dataset: LRS2
+  method: AKVSR (Transformer-BASE, 28 hours)
+  protocol_stated: 'Split not stated. Training data: 28 hours. AV-HuBERT video encoder, self-supervised pretraining on 1,759 hours of unlabelled video, compact audio memory from a pretrained HuBERT audio model, fine-tuned on LRS2.'
+  protocol_id: null
+  metric: wer
+  value: 40.5
+  source: Table II
+  checked: false
+- dataset: LRS2
+  method: AKVSR (Transformer-BASE, 223 hours)
+  protocol_stated: 'Split not stated. Training data: 223 hours. AV-HuBERT video encoder, self-supervised pretraining on 1,759 hours of unlabelled video, compact audio memory from a pretrained HuBERT audio model, fine-tuned on LRS2.'
+  protocol_id: null
+  metric: wer
+  value: 30.1
+  source: Table II
+  checked: false
+- dataset: LRS2
+  method: AKVSR (Transformer-LARGE, 28 hours)
+  protocol_stated: 'Split not stated. Training data: 28 hours. AV-HuBERT video encoder, self-supervised pretraining on 1,759 hours of unlabelled video, compact audio memory from a pretrained HuBERT audio model, fine-tuned on LRS2.'
+  protocol_id: null
+  metric: wer
+  value: 28.7
+  source: Table II
+  checked: false
+- dataset: LRS2
+  method: AKVSR (Transformer-LARGE, 223 hours)
+  protocol_stated: 'Split not stated. Training data: 223 hours. AV-HuBERT video encoder, self-supervised pretraining on 1,759 hours of unlabelled video, compact audio memory from a pretrained HuBERT audio model, fine-tuned on LRS2.'
+  protocol_id: null
+  metric: wer
+  value: 24.1
+  source: Table II
+  checked: false
+notes: 'Read arXiv v2. Neither Tables I and II nor the text name the split of the LRS3 and LRS2 word error rates. Table I has five variants of AKVSR; the four with the lowest WER are recorded (not Transformer-BASE with 30 hours). The value 1,759 hours for 433(+1,326) is the sum of the two printed amounts. Also reported: ablations on LRS3 (Tables III to IX). The text and Table VI differ for TM-seq2seq with AKVSR (54.1 and 54.5), and the text and Table VIII differ for the memory dimensions 512 and 1024.'

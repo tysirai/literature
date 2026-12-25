@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ASR is All You Need: Cross-Modal Distillation for Lip Reading'
+  authors:
+  - Triantafyllos Afouras
+  - Joon Son Chung
+  - Andrew Zisserman
+  year: 2020
+  venue: ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/ICASSP40776.2020.9054253
+  arxiv: '1911.12747'
+method: Cross-modal distillation (CTC + KD)
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: CTC + KD (Vox ASR, LRS2 GT, LRS3 ASR)
+  protocol_stated: Test set. Training data not stated. Distillation from an ASR model on VoxCeleb2 and LRS3, ground-truth transcriptions on LRS2. Jasper-based lip reading model on a visual front-end pretrained on word-level lip reading, 6-gram language model trained on LibriSpeech.
+  protocol_id: null
+  metric: wer
+  value: 51.3
+  source: Table 3
+  checked: false
+- dataset: LRS2
+  method: CTC + KD (Vox ASR, LRS2 ASR/GT, LRS3 ASR)
+  protocol_stated: Test set. Training data not stated. Distillation from an ASR model on VoxCeleb2, LRS2 and LRS3, then fine-tuning with a small fraction of the LRS2 ground truth. Jasper-based lip reading model on a visual front-end pretrained on word-level lip reading, 6-gram language model trained on LibriSpeech.
+  protocol_id: null
+  metric: wer
+  value: 52.2
+  source: Table 3
+  checked: false
+- dataset: LRS2
+  method: CTC + KD (Vox ASR, LRS2 ASR, LRS3 ASR)
+  protocol_stated: Test set. Training data not stated. Distillation from an ASR model on VoxCeleb2, LRS2 and LRS3, no ground-truth transcriptions. Jasper-based lip reading model on a visual front-end pretrained on word-level lip reading, 6-gram language model trained on LibriSpeech.
+  protocol_id: null
+  metric: wer
+  value: 54.2
+  source: Table 3
+  checked: false
+- dataset: LRS2
+  method: CTC + KD (LRS2 ASR/GT)
+  protocol_stated: Test set. Training data not stated. Distillation from an ASR model on LRS2, then fine-tuning with a small fraction of the LRS2 ground truth. Jasper-based lip reading model on a visual front-end pretrained on word-level lip reading, 6-gram language model trained on LibriSpeech.
+  protocol_id: null
+  metric: wer
+  value: 57.9
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: CTC + KD (Vox ASR, LRS3 GT)
+  protocol_stated: Test set. Training data not stated. Distillation from an ASR model on VoxCeleb2, ground-truth transcriptions on LRS3. Jasper-based lip reading model on a visual front-end pretrained on word-level lip reading, 6-gram language model trained on LibriSpeech.
+  protocol_id: null
+  metric: wer
+  value: 59.8
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: CTC + KD (Vox ASR, LRS3 ASR/GT)
+  protocol_stated: Test set. Training data not stated. Distillation from an ASR model on VoxCeleb2 and LRS3, then fine-tuning with a small fraction of the LRS3 ground truth. Jasper-based lip reading model on a visual front-end pretrained on word-level lip reading, 6-gram language model trained on LibriSpeech.
+  protocol_id: null
+  metric: wer
+  value: 61.0
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: CTC + KD (Vox ASR, LRS3 ASR)
+  protocol_stated: Test set. Training data not stated. Distillation from an ASR model on VoxCeleb2 and LRS3, no ground-truth transcriptions. Jasper-based lip reading model on a visual front-end pretrained on word-level lip reading, 6-gram language model trained on LibriSpeech.
+  protocol_id: null
+  metric: wer
+  value: 61.7
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: CTC + KD (LRS3 ASR/GT)
+  protocol_stated: Test set. Training data not stated. Distillation from an ASR model on LRS3, then fine-tuning with a small fraction of the LRS3 ground truth. Jasper-based lip reading model on a visual front-end pretrained on word-level lip reading, 6-gram language model trained on LibriSpeech.
+  protocol_id: null
+  metric: wer
+  value: 65.1
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Table 3 has two more CTC + KD variants that are not recorded: trained on the target dataset alone with ASR transcriptions only (LRS2 58.2, LRS3 65.6). The CTC baselines without distillation are not recorded. Table 1 gives the hours: LRS2 pre-train 195 and main 29, LRS3 pre-train 444 and train-val 30, VoxCeleb2 (clean) 334; no total per training setting is stated.'

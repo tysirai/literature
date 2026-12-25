@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild'
+  authors:
+  - Shuang Yang
+  - Yuanhang Zhang
+  - Dalu Feng
+  - Mingmin Yang
+  - Chenhao Wang
+  - Jingyun Xiao
+  - Keyu Long
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2019
+  venue: 14th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2019)
+  doi: 10.1109/FG.2019.8756582
+  arxiv: '1810.06990'
+method: null
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  method: D3D
+  protocol_stated: Test set. Fully 3D DenseNet (D3D) front-end with a two-layer bidirectional GRU back-end.
+  protocol_id: null
+  metric: accuracy
+  value: 78.0
+  source: Table III
+  checked: false
+- dataset: LRW-1000
+  method: LSTM-5
+  protocol_stated: Test set. Multi-tower 2D CNN front-end with a two-layer bidirectional GRU back-end, pretrained on LRW.
+  protocol_id: null
+  metric: accuracy
+  value: 25.76
+  source: Table IV
+  checked: false
+- dataset: LRW-1000
+  method: D3D
+  protocol_stated: Test set. Fully 3D DenseNet front-end with a two-layer bidirectional GRU back-end, pretrained on LRW.
+  protocol_id: null
+  metric: accuracy
+  value: 34.76
+  source: Table IV
+  checked: false
+- dataset: LRW-1000
+  method: 3D+2D
+  protocol_stated: Test set. 3D convolution and residual network front-end with a two-layer bidirectional GRU back-end, pretrained on LRW.
+  protocol_id: null
+  metric: accuracy
+  value: 38.19
+  source: Table IV
+  checked: false
+notes: 'Read arXiv v6. Table III also gives LRW accuracies of 66.0% for LSTM-5 and 83.0% for 3D+2D, not recorded: the paper cites 83% as the published result of Stafylakis and Tzimiropoulos and does not say whether these two rows were rerun. Also reported and not recorded: top-5 and top-10 accuracy and Kappa on LRW-1000, and LRW-1000 results by word length, input scale and pose.'

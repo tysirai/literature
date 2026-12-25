@@ -1,0 +1,31 @@
+schema: literature/1
+paper:
+  type: method
+  title: Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition
+  authors:
+  - Xichen Pan
+  - Peiyu Chen
+  - Yichen Gong
+  - Helong Zhou
+  - Xinbing Wang
+  - Zhouhan Lin
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.07996'
+  coverage: partial
+method: AVSR with unimodal self-supervised front-ends
+taxonomy:
+  task: lip-reading
+code: https://github.com/LUMIA-Group/Leveraging-Self-Supervised-Learning-for-AVSR
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  protocol_stated: 'Test set. Training data: 224 hours. LRS2 pre-train and train sets, supervised pretraining of the visual front-end on LRW, MoCo v2 weights (self-supervised on ImageNet images), Transformer back-end, hybrid CTC and attention decoding, no external language model.'
+  protocol_id: null
+  metric: wer
+  value: 43.2
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Only the visual-only model is recorded. The 224 hours are the LRS2 amount that the paper states; the LRW data (157 hours) of the front-end pretraining is not included in it. Also reported and not recorded: audio-only and audio-visual results, results with noise, a visual-only model trained on the 28 hours LRS2 train set (WER 68.9, Table 9), and ablations (Tables 5 to 7), among them a word accuracy of 85.0 on LRW for the pretraining stage of the visual front-end (Table 5).'

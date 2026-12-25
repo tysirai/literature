@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'OpenSR: Open-Modality Speech Recognition via Maintaining Multi-Modality Alignment'
+  authors:
+  - Xize Cheng
+  - Tao Jin
+  - Linjun Li
+  - Wang Lin
+  - Xinyu Duan
+  - Zhou Zhao
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2306.06410'
+  coverage: partial
+method: OpenSR
+taxonomy:
+  task: lip-reading
+code: https://github.com/Exgc/OpenSR
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: OpenSR (full-shot)
+  protocol_stated: 'Test set. Training data: 224 hours. AV-HuBERT Transformer-LARGE pretrained on LRS3 and VoxCeleb2, decoder trained on 224 hours of labelled LRS2 audio, then tuned with LRS2 video.'
+  protocol_id: null
+  metric: wer
+  value: 25.0
+  source: Table 2
+  checked: false
+- dataset: LRS2
+  method: OpenSR (zero-shot, 224 hours of audio)
+  protocol_stated: 'Test set. Training data: 0 hours. AV-HuBERT Transformer-LARGE pretrained on LRS3 and VoxCeleb2, decoder trained on 224 hours of labelled LRS2 audio only, no labelled video.'
+  protocol_id: null
+  metric: wer
+  value: 36.0
+  source: Table 2
+  checked: false
+- dataset: LRS2
+  method: OpenSR (zero-shot, 29 hours of audio)
+  protocol_stated: 'Test set. Training data: 0 hours. AV-HuBERT Transformer-LARGE pretrained on LRS3 and VoxCeleb2, decoder trained on 29 hours of labelled LRS2 audio only, no labelled video.'
+  protocol_id: null
+  metric: wer
+  value: 39.2
+  source: Table 2
+  checked: false
+- dataset: LRS3
+  method: OpenSR (full-shot)
+  protocol_stated: 'Split not stated. Training data: 433 hours. AV-HuBERT Transformer-LARGE pretrained on LRS3 and VoxCeleb2, decoder trained on labelled audio, then tuned with 433 hours of labelled video.'
+  protocol_id: null
+  metric: wer
+  value: 28.5
+  source: Table 10
+  checked: false
+- dataset: LRS3
+  method: OpenSR (zero-shot)
+  protocol_stated: 'Split not stated. Training data: 0 hours. AV-HuBERT Transformer-LARGE pretrained on LRS3 and VoxCeleb2, decoder trained on labelled audio only, no labelled video; LRS3 is part of the pretraining data.'
+  protocol_id: null
+  metric: wer
+  value: 30.6
+  source: Table 10
+  checked: false
+notes: 'Read arXiv v1. Zero-shot in the paper means no labelled video of LRS2; the decoder is trained on labelled LRS2 audio. Table 10 (LRS3, appendix) does not name the split. Not recorded: few-shot results with training subsets of common words, LRS2-COMMON (Table 4); cross-domain and ablation results (Tables 3 and 5); audio-visual results (Table 6).'

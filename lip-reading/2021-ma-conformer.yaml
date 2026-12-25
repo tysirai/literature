@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: End-to-end Audio-visual Speech Recognition with Conformers
+  authors:
+  - Pingchuan Ma
+  - Stavros Petridis
+  - Maja Pantic
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2102.06657'
+method: Conformer (hybrid CTC/Attention)
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: Conformer (no LRW pre-training)
+  protocol_stated: 'Test set. Training data: 224 hours. ResNet-18 and Conformer encoder, hybrid CTC/attention, transformer language model trained on LibriSpeech, LRS2 and LRS3, trained on LRS2, random initialisation.'
+  protocol_id: null
+  metric: wer
+  value: 39.1
+  source: Table 3
+  checked: false
+- dataset: LRS2
+  method: Conformer (LRW pre-training)
+  protocol_stated: 'Test set. Training data: 381 hours. ResNet-18 and Conformer encoder, hybrid CTC/attention, transformer language model trained on LibriSpeech, LRS2 and LRS3, LRS2 (224 hours) with LRW (157 hours) pretraining of the visual front-end.'
+  protocol_id: null
+  metric: wer
+  value: 37.9
+  source: Table 3
+  checked: false
+- dataset: LRS3
+  method: Conformer (no LRW pre-training)
+  protocol_stated: 'Test set. Training data: 438 hours. ResNet-18 and Conformer encoder, hybrid CTC/attention, transformer language model trained on LibriSpeech, LRS2 and LRS3, trained on LRS3 v0.4 (speaker independent).'
+  protocol_id: null
+  metric: wer
+  value: 46.9
+  source: Table 4
+  checked: false
+- dataset: LRS3
+  method: Conformer (LRW pre-training)
+  protocol_stated: 'Test set. Training data: 595 hours. ResNet-18 and Conformer encoder, hybrid CTC/attention, transformer language model trained on LibriSpeech, LRS2 and LRS3, LRS3 v0.4 (438 hours, speaker independent) with LRW (157 hours) pretraining of the visual front-end.'
+  protocol_id: null
+  metric: wer
+  value: 43.3
+  source: Table 4
+  checked: false
+- dataset: LRS3
+  method: Conformer (LRW pre-training)
+  protocol_stated: 'Test set. Training data: 631 hours. LRS3 version 0.0, where some speakers appear in both the training and test sets, ResNet-18 and Conformer encoder, hybrid CTC/attention, transformer language model trained on LibriSpeech, LRS2 and LRS3, LRS3 v0.0 (474 hours) with LRW (157 hours) pretraining of the visual front-end.'
+  protocol_id: null
+  metric: wer
+  value: 30.4
+  source: Table 4
+  checked: false
+  notes: Older LRS3 split (v0.0), not comparable with the v0.4 values.
+notes: 'Read arXiv v1. The paper calls the updated, speaker independent LRS3 v0.4 and the older one v0.0. Also reported and not recorded: audio-only and audio-visual results, results with babble noise (Figure 2) and the ablation on LRS2 (Table 2). The totals of 381 and 631 hours are sums of the hours printed in Tables 3 and 4; 595 hours is printed in the text. The linked LRW models belong to an earlier paper.'

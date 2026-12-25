@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models'
+  authors:
+  - Umberto Cappellazzo
+  - Xubo Liu
+  - Pingchuan Ma
+  - Stavros Petridis
+  - Maja Pantic
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2511.07253'
+  coverage: partial
+method: Omni-AVSR
+taxonomy:
+  task: lip-reading
+code: https://github.com/umbertocappellazzo/Omni-AVSR
+weights: null
+tysirai_model: null
+results:
+- dataset: LRS2
+  method: Omni-AVSR-T (video rate 2)
+  protocol_stated: 'Split not stated. Training data: 225 hours. AV-HuBERT Large visual encoder, LLaMA 3.2-1B decoder, both with LoRA, one model for ASR, VSR and AVSR, beam width 15.'
+  protocol_id: null
+  metric: wer
+  value: 26.8
+  source: Table I
+  checked: false
+- dataset: LRS2
+  method: Omni-AVSR-S (video rate 2)
+  protocol_stated: 'Split not stated. Training data: 225 hours. AV-HuBERT Large visual encoder, LLaMA 3.2-1B decoder, both with LoRA, one model for ASR, VSR and AVSR, beam width 15.'
+  protocol_id: null
+  metric: wer
+  value: 27.8
+  source: Table I
+  checked: false
+- dataset: LRS2
+  method: Omni-AVSR-ST (video rate 2)
+  protocol_stated: 'Split not stated. Training data: 225 hours. AV-HuBERT Large visual encoder, LLaMA 3.2-1B decoder, both with LoRA, one model for ASR, VSR and AVSR, beam width 15.'
+  protocol_id: null
+  metric: wer
+  value: 27.8
+  source: Table I
+  checked: false
+- dataset: LRS2
+  method: Omni-AVSR-T (video rate 5)
+  protocol_stated: 'Split not stated. Training data: 225 hours. AV-HuBERT Large visual encoder, LLaMA 3.2-1B decoder, both with LoRA, one model for ASR, VSR and AVSR, beam width 15.'
+  protocol_id: null
+  metric: wer
+  value: 28.3
+  source: Table I
+  checked: false
+- dataset: LRS3
+  method: Omni-AVSR-S (video rate 2)
+  protocol_stated: 'Split not stated. Training data: 433 hours. AV-HuBERT Large visual encoder, LLaMA 3.2-1B decoder, both with LoRA, one model for ASR, VSR and AVSR, beam width 15.'
+  protocol_id: null
+  metric: wer
+  value: 26.6
+  source: Table I
+  checked: false
+- dataset: LRS3
+  method: Omni-AVSR-T (video rate 2)
+  protocol_stated: 'Split not stated. Training data: 433 hours. AV-HuBERT Large visual encoder, LLaMA 3.2-1B decoder, both with LoRA, one model for ASR, VSR and AVSR, beam width 15.'
+  protocol_id: null
+  metric: wer
+  value: 26.7
+  source: Table I
+  checked: false
+- dataset: LRS3
+  method: Omni-AVSR-ST (video rate 2)
+  protocol_stated: 'Split not stated. Training data: 433 hours. AV-HuBERT Large visual encoder, LLaMA 3.2-1B decoder, both with LoRA, one model for ASR, VSR and AVSR, beam width 15.'
+  protocol_id: null
+  metric: wer
+  value: 26.8
+  source: Table I
+  checked: false
+- dataset: LRS3
+  method: Omni-AVSR-ST (video rate 5)
+  protocol_stated: 'Split not stated. Training data: 433 hours. AV-HuBERT Large visual encoder, LLaMA 3.2-1B decoder, both with LoRA, one model for ASR, VSR and AVSR, beam width 15.'
+  protocol_id: null
+  metric: wer
+  value: 27.1
+  source: Table I
+  checked: false
+notes: 'Read arXiv v3. Reports video-only (VSR) WER on LRS2 and LRS3 at video compression rates 2 and 5 for the variants Omni-AVSR-S, -T and -ST (Table I; Table IV for -ST on LRS3), trained on 225 hours (LRS2) or 433 hours (LRS3). The paper does not say on which split the values are measured. Table I has six VSR variants per dataset (three models at two video rates); the four with the lowest WER per dataset are recorded. Table IV repeats 26.8 and 27.1 for Omni-AVSR-ST on LRS3. Also reported: audio-only and audio-visual results, results with noise.'

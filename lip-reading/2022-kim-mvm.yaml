@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading
+  authors:
+  - Minsu Kim
+  - Jeong Hun Yeo
+  - Yong Man Ro
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.01725'
+method: Multi-head Visual-audio Memory (MVM)
+taxonomy:
+  task: lip-reading
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: LRW
+  protocol_stated: Test set. ResNet-18 and MS-TCN with Multi-head Visual-audio Memory trained with audio-visual data, word boundaries not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 88.5
+  source: Table 3
+  checked: false
+  notes: The paper does not name the split; the value is in the comparison with published results (Table 3).
+- dataset: LRW-1000
+  protocol_stated: Test set. ResNet-18 and MS-TCN with Multi-head Visual-audio Memory trained with audio-visual data, word boundaries not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 53.82
+  source: Table 4
+  checked: false
+  notes: The paper does not name the split; the value is in the comparison with published results (Table 4).
+- dataset: LRS2
+  protocol_stated: Test set. Training data not stated. Visual front-end pretrained on LRW, pretrained on the pre-train sets of LRS2 and LRS3, trained on LRS2, ResNet-18 and Transformer with Multi-head Visual-audio Memory trained with audio-visual data, no language model.
+  protocol_id: null
+  metric: wer
+  value: 44.5
+  source: Table 5
+  checked: false
+  notes: The text says the model is finally trained and tested on the LRS2 dataset; the split is not named further.
+notes: 'Read arXiv v1. Also reported and not recorded: ablations and hyperparameter studies on LRW and accuracy on pairs of homophene words. The baseline of Table 5 (49.8) is a cited method.'
