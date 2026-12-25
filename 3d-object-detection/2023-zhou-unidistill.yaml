@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UniDistill: A Universal Cross-Modality Knowledge Distillation Framework for 3D Object Detection in Bird''s-Eye View'
+  authors:
+  - Shengchao Zhou
+  - Weizhou Liu
+  - Chen Hu
+  - Shuchang Zhou
+  - Chao Ma
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.00495
+  arxiv: '2303.15083'
+method: UniDistill
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/megvii-research/CVPR2023-UniDistill
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: UniDistill (lidar student, lidar and camera teacher)
+  protocol_stated: Test set. Lidar. CenterPoint student, distilled from a lidar and camera teacher.
+  protocol_id: null
+  metric: map
+  value: 63.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniDistill (lidar student, lidar and camera teacher)
+  protocol_stated: Test set. Lidar. CenterPoint student, distilled from a lidar and camera teacher.
+  protocol_id: null
+  metric: nds
+  value: 70.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniDistill (lidar student, camera teacher)
+  protocol_stated: Test set. Lidar. CenterPoint student, distilled from a camera teacher.
+  protocol_id: null
+  metric: map
+  value: 63.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniDistill (lidar student, camera teacher)
+  protocol_stated: Test set. Lidar. CenterPoint student, distilled from a camera teacher.
+  protocol_id: null
+  metric: nds
+  value: 69.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniDistill (camera student, lidar and camera teacher)
+  protocol_stated: Test set. Camera. BEVDet student with ResNet-50 backbone, distilled from a lidar and camera teacher.
+  protocol_id: null
+  metric: map
+  value: 29.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniDistill (camera student, lidar and camera teacher)
+  protocol_stated: Test set. Camera. BEVDet student with ResNet-50 backbone, distilled from a lidar and camera teacher.
+  protocol_id: null
+  metric: nds
+  value: 39.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniDistill (camera student, lidar teacher)
+  protocol_stated: Test set. Camera. BEVDet student with ResNet-50 backbone, distilled from a lidar teacher.
+  protocol_id: null
+  metric: map
+  value: 28.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: UniDistill (camera student, lidar teacher)
+  protocol_stated: Test set. Camera. BEVDet student with ResNet-50 backbone, distilled from a lidar teacher.
+  protocol_id: null
+  metric: nds
+  value: 38.4
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the detectors without distillation in Table 1, the ablations on the validation set (Tables 2 to 9 and 15, 16; Table 2 gives the values with all three losses only as part of the loss ablation), the Waymo experiment of Table 12 (trained on Waymo-mini, metrics not of the class Vehicle) and the experiments with other heads and backbones trained on half of the training set (Tables 13 and 14). Tables 10 and 11 repeat test values of Table 1.'

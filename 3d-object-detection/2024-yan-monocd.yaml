@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MonoCD: Monocular 3D Object Detection with Complementary Depths'
+  authors:
+  - Longfei Yan
+  - Pei Yan
+  - Shengzhou Xiong
+  - Xuanyu Xiang
+  - Yihua Tan
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.00976
+  arxiv: '2404.03181'
+method: MonoCD
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/elvintanhust/MonoCD
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  method: MonoCD
+  protocol_stated: Test set. Car. Camera. R40. No extra data, DLA-34 backbone.
+  protocol_id: null
+  metric: ap@easy
+  value: 25.53
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: MonoCD
+  protocol_stated: Test set. Car. Camera. R40. No extra data, DLA-34 backbone.
+  protocol_id: null
+  metric: ap@medium
+  value: 16.59
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: MonoCD
+  protocol_stated: Test set. Car. Camera. R40. No extra data, DLA-34 backbone.
+  protocol_id: null
+  metric: ap@hard
+  value: 14.53
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: MonoDLE with complementary depth
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 images. DLA-34 backbone.
+  protocol_id: null
+  metric: ap@easy
+  value: 18.6
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoDLE with complementary depth
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 images. DLA-34 backbone.
+  protocol_id: null
+  metric: ap@medium
+  value: 15.09
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoDLE with complementary depth
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 images. DLA-34 backbone.
+  protocol_id: null
+  metric: ap@hard
+  value: 12.86
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoFlex with complementary depth
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 images. DLA-34 backbone.
+  protocol_id: null
+  metric: ap@easy
+  value: 24.22
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoFlex with complementary depth
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 images. DLA-34 backbone.
+  protocol_id: null
+  metric: ap@medium
+  value: 18.27
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoFlex with complementary depth
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 images. DLA-34 backbone.
+  protocol_id: null
+  metric: ap@hard
+  value: 15.42
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoCon with complementary depth
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 images. DLA-34 backbone.
+  protocol_id: null
+  metric: ap@easy
+  value: 26.45
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoCon with complementary depth
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 images. DLA-34 backbone.
+  protocol_id: null
+  metric: ap@medium
+  value: 19.37
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  method: MonoCon with complementary depth
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 images. DLA-34 backbone.
+  protocol_id: null
+  metric: ap@hard
+  value: 16.38
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 2 reports the validation split only for three existing detectors with the complementary depth branch added ('+ Ours'); these rows are recorded under the detector name. Table 6 of the supplementary material gives 19.37 moderate AP for MonoCD, the value of MonoCon with the branch, while the MonoFlex-based ablations of Tables 3 and 4 give 18.27. Also reports BEV AP, ablations, and cross-dataset depth errors on KITTI and nuScenes.

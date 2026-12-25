@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird''s-Eye View Representation'
+  authors:
+  - Zhijian Liu
+  - Haotian Tang
+  - Alexander Amini
+  - Xinyu Yang
+  - Huizi Mao
+  - Daniela L. Rus
+  - Song Han
+  year: 2023
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA48891.2023.10160968
+  arxiv: '2205.13542'
+  coverage: partial
+method: BEVFusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/mit-han-lab/bevfusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. Swin-T image backbone, VoxelNet lidar backbone, image size 256x704, voxel size 0.075 m, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 72.9
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. Swin-T image backbone, VoxelNet lidar backbone, image size 256x704, voxel size 0.075 m, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 70.2
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar and camera. Swin-T image backbone, VoxelNet lidar backbone, image size 256x704, voxel size 0.075 m, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 71.4
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar and camera. Swin-T image backbone, VoxelNet lidar backbone, image size 256x704, voxel size 0.075 m, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 68.5
+  source: Table I
+  checked: false
+notes: 'Read arXiv v3. Not recorded: BEV map segmentation (Table III), results by weather and lighting (Table IV), and the Waymo test results of Table II (mAP and mAPH over classes only, with test-time augmentation).'

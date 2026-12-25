@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CoreNet: Conflict Resolution Network for point-pixel misalignment and sub-task suppression of 3D LiDAR-camera object detection'
+  authors:
+  - Yiheng Li
+  - Yang Yang
+  - Zhen Lei
+  year: 2025
+  venue: Information Fusion
+  doi: 10.1016/j.inffus.2024.102896
+  arxiv: '2501.06550'
+  coverage: partial
+method: CoreNet
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/liyih/CoreNet
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. Single model, no test-time augmentation and no model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 75.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. Single model, no test-time augmentation and no model ensemble.
+  protocol_id: null
+  metric: map
+  value: 73.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CoreNet (Swin-T, 256x704)
+  protocol_stated: Validation set. Lidar and camera. Swin-T image backbone, VoxelNet voxel encoder, image size 256x704.
+  protocol_id: null
+  metric: nds
+  value: 73.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CoreNet (Swin-T, 256x704)
+  protocol_stated: Validation set. Lidar and camera. Swin-T image backbone, VoxelNet voxel encoder, image size 256x704.
+  protocol_id: null
+  metric: map
+  value: 71.5
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CoreNet (VoVNet, 640x1600)
+  protocol_stated: Validation set. Lidar and camera. VoVNet image backbone, VoxelNet voxel encoder, image size 640x1600.
+  protocol_id: null
+  metric: nds
+  value: 74.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CoreNet (VoVNet, 640x1600)
+  protocol_stated: Validation set. Lidar and camera. VoVNet image backbone, VoxelNet voxel encoder, image size 640x1600.
+  protocol_id: null
+  metric: map
+  value: 72.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CoreNet (ResNet-50, 384x1056)
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone, VoxelNet voxel encoder, image size 384x1056.
+  protocol_id: null
+  metric: nds
+  value: 73.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CoreNet (ResNet-50, 384x1056)
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone, VoxelNet voxel encoder, image size 384x1056.
+  protocol_id: null
+  metric: map
+  value: 71.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CoreNet (Swin-T, 384x1056)
+  protocol_stated: Validation set. Lidar and camera. Swin-T image backbone, VoxelNet voxel encoder, image size 384x1056.
+  protocol_id: null
+  metric: nds
+  value: 74.5
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CoreNet (Swin-T, 384x1056)
+  protocol_stated: Validation set. Lidar and camera. Swin-T image backbone, VoxelNet voxel encoder, image size 384x1056.
+  protocol_id: null
+  metric: map
+  value: 72.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper states 9 previous point cloud frames and, for all evaluation results, a single model without test-time augmentation or ensemble. It does not state the backbone and image size of the test set entry. Not recorded: AP per class, 3D multi-object tracking (Table 4), ablations (Tables 5 to 7, image size printed as 256x604), results by lighting, weather, distance and size (Tables 8 and 9) and nuScenes-C (Table 10).'

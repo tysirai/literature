@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DGFusion: Dual-Guided Fusion for Robust Multi-Modal 3D Object Detection'
+  authors:
+  - Feiyang Jia
+  - Caiyan Jia
+  - Ailin Liu
+  - Shaoqing Xu
+  - Qiming Xia
+  - Lin Liu
+  - Lei Yang
+  - Yan Gong
+  - Ziying Song
+  year: 2026
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/TCSVT.2025.3628019
+  arxiv: '2511.10035'
+method: DGFusion
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. Swin Transformer image backbone, TransFusion-L pretrained lidar branch; CBGS, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 73.7
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. Swin Transformer image backbone, TransFusion-L pretrained lidar branch; CBGS, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 71.2
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar and camera. Swin Transformer image backbone, TransFusion-L pretrained lidar branch; CBGS, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 71.9
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar and camera. Swin Transformer image backbone, TransFusion-L pretrained lidar branch; CBGS, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 69.2
+  source: Table II
+  checked: false
+notes: Read arXiv v1. The text of Section IV.B gives 71.8% NDS on the validation set, while Table II prints 71.9; the table value is recorded. Tables I and II also report AP per class. Results by distance, visibility and object size, on reduced training sets (mini, 10%, 25%), recall and ablations are not recorded.

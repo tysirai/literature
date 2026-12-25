@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Reliability-Driven LiDAR-Camera Fusion for Robust 3D Object Detection
+  authors:
+  - Reza Sadeghian
+  - Niloofar Hooshyaripour
+  - Chris Joslin
+  - WonSook Lee
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2502.01856'
+method: ReliFusion
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. ConvMixer 2D backbone, VoxelNet 3D backbone, images resized to 448x800, temporal attention over frames.
+  protocol_id: null
+  metric: nds
+  value: 73.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. ConvMixer 2D backbone, VoxelNet 3D backbone, images resized to 448x800, temporal attention over frames.
+  protocol_id: null
+  metric: map
+  value: 70.6
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: AP per class, LiDAR and camera malfunction settings (Tables 2 to 4) and ablations (Tables 5 and 6). The clean columns of Tables 2 and 3 repeat 70.6 mAP and 73.2 NDS but state no split, and their BEVFusion values (67.9 mAP, 71.0 NDS) differ from those in the test set table (69.2, 71.8).'

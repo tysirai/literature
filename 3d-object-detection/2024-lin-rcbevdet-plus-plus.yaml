@@ -1,0 +1,137 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RCBEVDet++: Toward High-accuracy Radar-Camera Fusion 3D Perception Network'
+  authors:
+  - Zhiwei Lin
+  - Zhe Liu
+  - Yongtao Wang
+  - Le Zhang
+  - Ce Zhu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.04979'
+  coverage: partial
+method: RCBEVDet++
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/VDIGPKU/RCBEVDet
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: RCBEVDet++ ResNet-50
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images.
+  protocol_id: null
+  metric: nds
+  value: 60.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet++ ResNet-50
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images.
+  protocol_id: null
+  metric: map
+  value: 51.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet ResNet-50
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images.
+  protocol_id: null
+  metric: nds
+  value: 56.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet ResNet-50
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images.
+  protocol_id: null
+  metric: map
+  value: 45.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet DLA34
+  protocol_stated: Validation set. Camera and radar. DLA34 image backbone, 448x800 images.
+  protocol_id: null
+  metric: nds
+  value: 56.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet DLA34
+  protocol_stated: Validation set. Camera and radar. DLA34 image backbone, 448x800 images.
+  protocol_id: null
+  metric: map
+  value: 45.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet Swin-T
+  protocol_stated: Validation set. Camera and radar. Swin-T image backbone, 256x704 images.
+  protocol_id: null
+  metric: nds
+  value: 56.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet Swin-T
+  protocol_stated: Validation set. Camera and radar. Swin-T image backbone, 256x704 images.
+  protocol_id: null
+  metric: map
+  value: 49.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet V2-99
+  protocol_stated: Test set. Camera and radar. V2-99 image backbone, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 63.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet V2-99
+  protocol_stated: Test set. Camera and radar. V2-99 image backbone, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 55.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet++ V2-99
+  protocol_stated: Test set. Camera and radar. V2-99 image backbone, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 68.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet++ V2-99
+  protocol_stated: Test set. Camera and radar. V2-99 image backbone, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 62.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: RCBEVDet++ ViT-L
+  protocol_stated: Test set. Camera and radar. ViT-L image backbone, no test-time augmentation or model ensemble. Uses future frames (marked in Table 2).
+  protocol_id: null
+  metric: nds
+  value: 72.7
+  source: Table 2
+  checked: false
+  notes: The abstract and conclusion give 72.73 NDS and 67.34 mAP.
+- dataset: nuScenes
+  method: RCBEVDet++ ViT-L
+  protocol_stated: Test set. Camera and radar. ViT-L image backbone, no test-time augmentation or model ensemble. Uses future frames (marked in Table 2).
+  protocol_id: null
+  metric: map
+  value: 67.3
+  source: Table 2
+  checked: false
+  notes: The abstract and conclusion give 72.73 NDS and 67.34 mAP.
+notes: Read arXiv v1. Journal-style extension of the RCBEVDet paper. A fifth validation variant (RCBEVDet with ResNet-18, 54.8 NDS, 42.9 mAP in Table 1) is left out by the limit of four. Also reports BEV semantic segmentation, 3D multi-object tracking, error terms, robustness and ablations (not recorded). The code link is announced as to be released.

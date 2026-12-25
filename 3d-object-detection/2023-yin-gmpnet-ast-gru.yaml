@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Graph Neural Network and Spatiotemporal Transformer Attention for 3D Video Object Detection From Point Clouds
+  authors:
+  - Junbo Yin
+  - Jianbing Shen
+  - Xin Gao
+  - David J. Crandall
+  - Ruigang Yang
+  year: 2023
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2021.3125981
+  arxiv: '2207.12659'
+method: 3D video object detector with GMPNet and AST-GRU
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: CenterPoint-VID*
+  protocol_stated: Test set. Lidar and camera. VoxelNet backbone, CenterPoint detector with the PointPainting strategy on CenterPoint-VID, multiple frames (input printed as 1.5). No model ensemble.
+  protocol_id: null
+  metric: map
+  value: 67.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CenterPoint-VID*
+  protocol_stated: Test set. Lidar and camera. VoxelNet backbone, CenterPoint detector with the PointPainting strategy on CenterPoint-VID, multiple frames (input printed as 1.5). No model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 71.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CenterPoint-VID
+  protocol_stated: Test set. Lidar. VoxelNet backbone, CenterPoint detector, offline mode with past and future keyframes (input printed as 1.5). No model ensemble.
+  protocol_id: null
+  metric: map
+  value: 65.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CenterPoint-VID
+  protocol_stated: Test set. Lidar. VoxelNet backbone, CenterPoint detector, offline mode with past and future keyframes (input printed as 1.5). No model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 71.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PointPillars-VID
+  protocol_stated: Test set. Lidar. PointPillars detector, multiple frames (input printed as 1.5).
+  protocol_id: null
+  metric: map
+  value: 45.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PointPillars-VID
+  protocol_stated: Test set. Lidar. PointPillars detector, multiple frames (input printed as 1.5).
+  protocol_id: null
+  metric: nds
+  value: 53.1
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the AP per class and the ablations on the validation set, which report mAP only (Table 2 and following). Table 1 lists PointPillars-VID as CVPR 2020. The paper states offline mode for CenterPoint-VID; it does not state the mode of PointPillars-VID.'

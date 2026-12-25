@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Ray Denoising: Depth-aware Hard Negative Sampling for Multi-view 3D Object Detection'
+  authors:
+  - Feng Liu
+  - Tengteng Huang
+  - Qianjing Zhang
+  - Haotian Yao
+  - Chi Zhang
+  - Fang Wan
+  - Qixiang Ye
+  - Yanzhao Zhou
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2402.03634'
+method: Ray Denoising
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/LiewFeng/RayDN
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: RayDN (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone pre-trained on nuImages with perspective-view pre-training, 256x704 image, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 56.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RayDN (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone pre-trained on nuImages with perspective-view pre-training, 256x704 image, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 46.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RayDN (ResNet101)
+  protocol_stated: Validation set. Camera. ResNet101 backbone pre-trained on nuImages with perspective-view pre-training, 512x1408 image, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 60.4
+  source: Table 1
+  checked: false
+  notes: Table 1 prints mAP 51.8 and NDS 60.4; the text of Section 4.3 prints 51.6 and 59.8.
+- dataset: nuScenes
+  method: RayDN (ResNet101)
+  protocol_stated: Validation set. Camera. ResNet101 backbone pre-trained on nuImages with perspective-view pre-training, 512x1408 image, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 51.8
+  source: Table 1
+  checked: false
+  notes: Table 1 prints mAP 51.8 and NDS 60.4; the text of Section 4.3 prints 51.6 and 59.8.
+- dataset: nuScenes
+  method: RayDN (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone initialized from the DD3D checkpoint, 640x1600 image, trained on the training and validation sets, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 64.5
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: RayDN (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone initialized from the DD3D checkpoint, 640x1600 image, trained on the training and validation sets, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 56.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. For the ResNet101 model on the validation set, Table 1 gives mAP 51.8 and NDS 60.4 while the text of Section 4.3 gives 51.6 and 59.8. Not recorded: the nuScenes error terms, the Argoverse 2 validation results (Table 3) and ablations.'

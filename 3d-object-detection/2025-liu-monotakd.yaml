@@ -1,0 +1,140 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MonoTAKD: Teaching Assistant Knowledge Distillation for Monocular 3D Object Detection'
+  authors:
+  - Hou-I Liu
+  - Christine Wu
+  - Jen-Hao Cheng
+  - Wenhao Chai
+  - Shian-Yun Wang
+  - Gaowen Liu
+  - Hugo Latapie
+  - Jhih-Ciang Wu
+  - Jenq-Neng Hwang
+  - Hong-Han Shuai
+  - Wen-Huang Cheng
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52734.2025.02074
+  arxiv: '2404.04910'
+method: MonoTAKD
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/hoiliu-0801/MonoTAKD
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  method: MonoTAKD
+  protocol_stated: Test set. Car. Camera. R40. One image, ResNet50 backbone, CaDDN-based student, distilled from a SECOND lidar teacher and a camera teaching assistant.
+  protocol_id: null
+  metric: ap@easy
+  value: 27.91
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: MonoTAKD
+  protocol_stated: Test set. Car. Camera. R40. One image, ResNet50 backbone, CaDDN-based student, distilled from a SECOND lidar teacher and a camera teaching assistant.
+  protocol_id: null
+  metric: ap@medium
+  value: 19.43
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: MonoTAKD
+  protocol_stated: Test set. Car. Camera. R40. One image, ResNet50 backbone, CaDDN-based student, distilled from a SECOND lidar teacher and a camera teaching assistant.
+  protocol_id: null
+  metric: ap@hard
+  value: 16.51
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: MonoTAKD (KITTI raw)
+  protocol_stated: Test set. Car. Camera. R40. One image, ResNet50 backbone, CaDDN-based student, distilled from a SECOND lidar teacher and a camera teaching assistant. Also trained on unlabeled KITTI raw frames (Eigen clean subset), called semi-supervised in the paper.
+  protocol_id: null
+  metric: ap@easy
+  value: 29.86
+  source: Table D3
+  checked: false
+- dataset: KITTI
+  method: MonoTAKD (KITTI raw)
+  protocol_stated: Test set. Car. Camera. R40. One image, ResNet50 backbone, CaDDN-based student, distilled from a SECOND lidar teacher and a camera teaching assistant. Also trained on unlabeled KITTI raw frames (Eigen clean subset), called semi-supervised in the paper.
+  protocol_id: null
+  metric: ap@medium
+  value: 21.26
+  source: Table D3
+  checked: false
+- dataset: KITTI
+  method: MonoTAKD (KITTI raw)
+  protocol_stated: Test set. Car. Camera. R40. One image, ResNet50 backbone, CaDDN-based student, distilled from a SECOND lidar teacher and a camera teaching assistant. Also trained on unlabeled KITTI raw frames (Eigen clean subset), called semi-supervised in the paper.
+  protocol_id: null
+  metric: ap@hard
+  value: 18.27
+  source: Table D3
+  checked: false
+- dataset: nuScenes
+  method: MonoTAKD (BEVFormer R50)
+  protocol_stated: Validation set. Camera. BEVFormer student with R50 backbone, distilled from a lidar teacher (CenterPoint). Printed as 0.490 NDS and 0.392 mAP.
+  protocol_id: null
+  metric: nds
+  value: 49.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MonoTAKD (BEVFormer R50)
+  protocol_stated: Validation set. Camera. BEVFormer student with R50 backbone, distilled from a lidar teacher (CenterPoint). Printed as 0.490 NDS and 0.392 mAP.
+  protocol_id: null
+  metric: map
+  value: 39.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MonoTAKD (BEVFormer R101)
+  protocol_stated: Validation set. Camera. BEVFormer student with R101 backbone, distilled from a lidar teacher (CenterPoint). Printed as 0.558 NDS and 0.451 mAP.
+  protocol_id: null
+  metric: nds
+  value: 55.8
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MonoTAKD (BEVFormer R101)
+  protocol_stated: Validation set. Camera. BEVFormer student with R101 backbone, distilled from a lidar teacher (CenterPoint). Printed as 0.558 NDS and 0.451 mAP.
+  protocol_id: null
+  metric: map
+  value: 45.1
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MonoTAKD (BEVDepth R50)
+  protocol_stated: Validation set. Camera. BEVDepth student with R50 backbone, distilled from a lidar teacher (CenterPoint). Printed as 0.537 NDS and 0.430 mAP.
+  protocol_id: null
+  metric: nds
+  value: 53.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MonoTAKD (BEVDepth R50)
+  protocol_stated: Validation set. Camera. BEVDepth student with R50 backbone, distilled from a lidar teacher (CenterPoint). Printed as 0.537 NDS and 0.430 mAP.
+  protocol_id: null
+  metric: map
+  value: 43.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MonoTAKD (BEVDepth R101)
+  protocol_stated: Validation set. Camera. BEVDepth student with R101 backbone, distilled from a lidar teacher (CenterPoint). Printed as 0.564 NDS and 0.466 mAP.
+  protocol_id: null
+  metric: nds
+  value: 56.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MonoTAKD (BEVDepth R101)
+  protocol_stated: Validation set. Camera. BEVDepth student with R101 backbone, distilled from a lidar teacher (CenterPoint). Printed as 0.564 NDS and 0.466 mAP.
+  protocol_id: null
+  metric: map
+  value: 46.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Not recorded: KITTI BEV AP, Pedestrian and Cyclist (Table D2), ablations on the KITTI val split (Tables 3 to 5, C1, E4). Section A gives the KITTI test set as 3,769 samples, the size of the validation split in Section 4.1. On nuScenes, Section 4.2 names CaDDN for the teaching assistant and the student and Section B names BEVDepth, while Table 2 reports BEVFormer and BEVDepth students.'

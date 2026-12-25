@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FocalFormer3D : Focusing on Hard Instance for 3D Object Detection'
+  authors:
+  - Yilun Chen
+  - Zhiding Yu
+  - Yukang Chen
+  - Shiyi Lan
+  - Anima Anandkumar
+  - Jiaya Jia
+  - Jose M. Alvarez
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00771
+  arxiv: '2308.04556'
+  coverage: partial
+method: FocalFormer3D
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/NVlabs/FocalFormer3D
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: FocalFormer3D
+  protocol_stated: Test set. Lidar. VoxelNet backbone, 9 past sweeps accumulated, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 68.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FocalFormer3D
+  protocol_stated: Test set. Lidar. VoxelNet backbone, 9 past sweeps accumulated, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 72.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FocalFormer3D†
+  protocol_stated: Test set. Lidar. VoxelNet backbone, 9 past sweeps accumulated, flipping test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 70.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FocalFormer3D†
+  protocol_stated: Test set. Lidar. VoxelNet backbone, 9 past sweeps accumulated, flipping test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 73.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FocalFormer3D-F
+  protocol_stated: Test set. Lidar and camera. VoxelNet lidar backbone, ResNet-50 image backbone pretrained on COCO and nuImages, images downscaled to 1/2, 9 past sweeps accumulated, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 71.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FocalFormer3D-F
+  protocol_stated: Test set. Lidar and camera. VoxelNet lidar backbone, ResNet-50 image backbone pretrained on COCO and nuImages, images downscaled to 1/2, 9 past sweeps accumulated, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 73.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FocalFormer3D-F†
+  protocol_stated: Test set. Lidar and camera. VoxelNet lidar backbone, ResNet-50 image backbone pretrained on COCO and nuImages, images downscaled to 1/2, 9 past sweeps accumulated, flipping test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 72.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FocalFormer3D-F†
+  protocol_stated: Test set. Lidar and camera. VoxelNet lidar backbone, ResNet-50 image backbone pretrained on COCO and nuImages, images downscaled to 1/2, 9 past sweeps accumulated, flipping test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 75.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FocalFormer3D
+  protocol_stated: Validation set. Lidar. VoxelNet backbone, 9 past sweeps accumulated.
+  protocol_id: null
+  metric: map
+  value: 66.5
+  source: Table 10
+  checked: false
+- dataset: nuScenes
+  method: FocalFormer3D
+  protocol_stated: Validation set. Lidar. VoxelNet backbone, 9 past sweeps accumulated.
+  protocol_id: null
+  metric: nds
+  value: 71.1
+  source: Table 10
+  checked: false
+notes: Read arXiv v1. The paper also reports the AP per class, nuScenes tracking (Table 2), recall analysis and ablation studies, and on Waymo the mAP, mAPH and the Pedestrian and Cyclist classes; none of these are recorded. Table 10 does not state the sensors; the method name without the suffix F is the lidar model. The Waymo table does not name the metric of its Vehicle column, so its value is not recorded.

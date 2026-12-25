@@ -1,0 +1,136 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PolarFormer: Multi-camera 3D Object Detection with Polar Transformer'
+  authors:
+  - Yanqin Jiang
+  - Li Zhang
+  - Zhenwei Miao
+  - Xiatian Zhu
+  - Jin Gao
+  - Weiming Hu
+  - Yu-Gang Jiang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.15398'
+method: PolarFormer
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/fudan-zvg/PolarFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: PolarFormer (R101)
+  protocol_stated: Test set. Camera. ResNet-101 backbone initialized from an FCOS3D checkpoint, 1600x900 images, single frame, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 47.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer (R101)
+  protocol_stated: Test set. Camera. ResNet-101 backbone initialized from an FCOS3D checkpoint, 1600x900 images, single frame, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 41.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer-T (R101)
+  protocol_stated: Test set. Camera. ResNet-101 backbone initialized from an FCOS3D checkpoint, 1600x900 images, two frames, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 54.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer-T (R101)
+  protocol_stated: Test set. Camera. ResNet-101 backbone initialized from an FCOS3D checkpoint, 1600x900 images, two frames, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 45.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained with DD3D (extra DDAD data), 1600x900 images, single frame, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 50.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained with DD3D (extra DDAD data), 1600x900 images, single frame, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 45.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer-T (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained with DD3D (extra DDAD data), 1600x900 images, two frames, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 57.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer-T (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone pretrained with DD3D (extra DDAD data), 1600x900 images, two frames, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 49.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer (R101)
+  protocol_stated: Validation set. Camera. ResNet-101 backbone initialized from an FCOS3D checkpoint, 1600x900 images, single frame, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 45.8
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer (R101)
+  protocol_stated: Validation set. Camera. ResNet-101 backbone initialized from an FCOS3D checkpoint, 1600x900 images, single frame, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 39.6
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer (V2-99)
+  protocol_stated: Validation set. Camera. V2-99 backbone pretrained with DD3D (extra DDAD data), 1600x900 images, single frame, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 56.2
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer (V2-99)
+  protocol_stated: Validation set. Camera. V2-99 backbone pretrained with DD3D (extra DDAD data), 1600x900 images, single frame, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 50.0
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer-T (R101)
+  protocol_stated: Validation set. Camera. ResNet-101 backbone initialized from an FCOS3D checkpoint, 1600x900 images, two frames, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 52.8
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: PolarFormer-T (R101)
+  protocol_stated: Validation set. Camera. ResNet-101 backbone initialized from an FCOS3D checkpoint, 1600x900 images, two frames, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 43.2
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v6. Table 3 gives higher validation values for PolarFormer with V2-99 (NDS 56.2, mAP 50.0) than Table 1 gives for it on the test set (50.3, 45.5). Not recorded: the nuScenes error terms and the ablations (Tables 2 and 4).'

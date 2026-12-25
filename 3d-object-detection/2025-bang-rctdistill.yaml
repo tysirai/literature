@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RCTDistill: Cross-Modal Knowledge Distillation Framework for Radar-Camera 3D Object Detection with Temporal Fusion'
+  authors:
+  - Geonho Bang
+  - Minjae Seong
+  - Jisong Kim
+  - Geunju Baek
+  - Daye Oh
+  - Junhyung Kim
+  - Junho Koh
+  - Jun Won Choi
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51701.2025.02348
+  arxiv: '2509.17712'
+method: RCTDistill
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: RCTDistill-S (R50)
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images, single frame. Lidar teacher (CenterPoint) used in training only. Trained with CBGS.
+  protocol_id: null
+  metric: nds
+  value: 55.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCTDistill-S (R50)
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images, single frame. Lidar teacher (CenterPoint) used in training only. Trained with CBGS.
+  protocol_id: null
+  metric: map
+  value: 46.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCTDistill (R50)
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images, 8+1 frames. Lidar teacher (CenterPoint) used in training only.
+  protocol_id: null
+  metric: nds
+  value: 62.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCTDistill (R50)
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, 256x704 images, 8+1 frames. Lidar teacher (CenterPoint) used in training only.
+  protocol_id: null
+  metric: map
+  value: 55.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCTDistill (R101)
+  protocol_stated: Validation set. Camera and radar. ResNet-101 image backbone, 512x1408 images, 8+1 frames. Lidar teacher (CenterPoint) used in training only.
+  protocol_id: null
+  metric: nds
+  value: 65.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCTDistill (R101)
+  protocol_stated: Validation set. Camera and radar. ResNet-101 image backbone, 512x1408 images, 8+1 frames. Lidar teacher (CenterPoint) used in training only.
+  protocol_id: null
+  metric: map
+  value: 59.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCTDistill (ConvNeXt-B)
+  protocol_stated: Test set. Camera and radar. ConvNeXt-B image backbone, 512x1408 images, 8+1 frames. Lidar teacher (CenterPoint) used in training only.
+  protocol_id: null
+  metric: nds
+  value: 67.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: RCTDistill (ConvNeXt-B)
+  protocol_stated: Test set. Camera and radar. ConvNeXt-B image backbone, 512x1408 images, 8+1 frames. Lidar teacher (CenterPoint) used in training only.
+  protocol_id: null
+  metric: map
+  value: 60.3
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The View-of-Delft results (Table 4) are not recorded. The ablation tables (Tables 2 and 3) use a ResNet-50 model trained for 20 epochs instead of 60 and print 58.4 NDS and 51.0 mAP for all components. The dagger mark of RCTDistill-S in Table 1 means training with CBGS; the RCTDistill rows carry no mark for CBGS or test-time augmentation. The backbone printed as ConvX-B is ConvNeXt.

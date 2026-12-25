@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RoPETR: Improving Temporal Camera-Only 3D Detection by Integrating Enhanced Rotary Position Embedding'
+  authors:
+  - Hang Ji
+  - Tao Ni
+  - Xufeng Huang
+  - Zhan Shi
+  - Tao Luo
+  - Xin Zhan
+  - Junbo Chen
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2504.12643'
+method: RoPETR
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: RoPETR
+  protocol_stated: Validation set. Camera. Multi-view temporal model, V2-99 backbone initialized from a DD3D checkpoint, image size 320x800.
+  protocol_id: null
+  metric: nds
+  value: 61.4
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: RoPETR
+  protocol_stated: Validation set. Camera. Multi-view temporal model, V2-99 backbone initialized from a DD3D checkpoint, image size 320x800.
+  protocol_id: null
+  metric: map
+  value: 52.9
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: RoPETR
+  protocol_stated: Test set. Camera. Multi-view temporal model, ViT-L backbone, image size 640x1600.
+  protocol_id: null
+  metric: nds
+  value: 69.0
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: RoPETR
+  protocol_stated: Test set. Camera. Multi-view temporal model, ViT-L backbone, image size 640x1600.
+  protocol_id: null
+  metric: map
+  value: 61.9
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: RoPETR-e
+  protocol_stated: Test set. Camera. Multi-view temporal model, ViT-L backbone, image size 900x1600, test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 70.9
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: RoPETR-e
+  protocol_stated: Test set. Camera. Multi-view temporal model, ViT-L backbone, image size 900x1600, test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 64.8
+  source: Table II
+  checked: false
+notes: 'Read arXiv v3. A technical report built on StreamPETR, with the RayDN module added. Not recorded: nuScenes error terms (mATE, mASE, mAOE, mAVE, mAAE).'

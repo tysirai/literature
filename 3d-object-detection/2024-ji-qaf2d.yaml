@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: Enhancing 3D Object Detection with 2D Detection-Guided Query Anchors
+  authors:
+  - Haoxuanye Ji
+  - Pengpeng Liang
+  - Erkang Cheng
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.02001
+  arxiv: '2403.06093'
+method: QAF2D
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/nullmax-vision/QAF2D
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: StreamPETR-QAF2D (V2-99)
+  protocol_stated: Validation set. Camera. V2-99 backbone, images 320x800.
+  protocol_id: null
+  metric: nds
+  value: 58.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR-QAF2D (V2-99)
+  protocol_stated: Validation set. Camera. V2-99 backbone, images 320x800.
+  protocol_id: null
+  metric: map
+  value: 50.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR-QAF2D (ResNet50, perspective pre-training)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, images 320x800. Perspective-view pre-training, 300 random queries and 128 propagation queries.
+  protocol_id: null
+  metric: nds
+  value: 56.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR-QAF2D (ResNet50, perspective pre-training)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, images 320x800. Perspective-view pre-training, 300 random queries and 128 propagation queries.
+  protocol_id: null
+  metric: map
+  value: 46.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV-QAF2D (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, images 256x704.
+  protocol_id: null
+  metric: nds
+  value: 56.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseBEV-QAF2D (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, images 256x704.
+  protocol_id: null
+  metric: map
+  value: 46.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR-QAF2D (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, images 320x800.
+  protocol_id: null
+  metric: nds
+  value: 54.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR-QAF2D (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, images 320x800.
+  protocol_id: null
+  metric: map
+  value: 44.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR-QAF2D (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone, images 640x1600.
+  protocol_id: null
+  metric: nds
+  value: 64.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR-QAF2D (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone, images 640x1600.
+  protocol_id: null
+  metric: map
+  value: 56.6
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 1 also has BEVFormer-small-QAF2D (ResNet101-DCN, 736x1280) on the validation set (NDS 50.2, mAP 39.7), left out under the limit of four variants. Tables 4 to 6 are ablations on BEVFormer.

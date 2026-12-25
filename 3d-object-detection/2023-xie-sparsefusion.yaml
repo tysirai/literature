@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SparseFusion: Fusing Multi-Modal Sparse Representations for Multi-Sensor 3D Object Detection'
+  authors:
+  - Yichen Xie
+  - Chenfeng Xu
+  - Marie-Julie Rakotosaona
+  - Patrick Rim
+  - Federico Tombari
+  - Kurt Keutzer
+  - Masayoshi Tomizuka
+  - Wei Zhan
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.01613
+  arxiv: '2304.14340'
+method: SparseFusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/yichen928/SparseFusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: SparseFusion (ResNet-50)
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone (pretrained on nuImage), image size 800x448, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: nds
+  value: 72.8
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseFusion (ResNet-50)
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone (pretrained on nuImage), image size 800x448, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: map
+  value: 70.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseFusion (ResNet-50)
+  protocol_stated: Test set. Lidar and camera. ResNet-50 image backbone (pretrained on nuImage), image size 800x448, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: nds
+  value: 73.8
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseFusion (ResNet-50)
+  protocol_stated: Test set. Lidar and camera. ResNet-50 image backbone (pretrained on nuImage), image size 800x448, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: map
+  value: 72.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseFusion (Swin-T)
+  protocol_stated: Validation set. Lidar and camera. Swin-T image backbone, image size 800x448, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: nds
+  value: 73.1
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: SparseFusion (Swin-T)
+  protocol_stated: Validation set. Lidar and camera. Swin-T image backbone, image size 800x448, no test-time augmentation or ensemble.
+  protocol_id: null
+  metric: map
+  value: 71.0
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the per-branch breakdown (Table 3), the ablation studies and the per-class AP (Table 6). Figure 1 compares speed and accuracy with further settings. The ResNet-50 camera backbone is initialized from a Mask R-CNN pretrained on nuImage.'

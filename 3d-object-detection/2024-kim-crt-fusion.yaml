@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CRT-Fusion: Camera, Radar, Temporal Fusion Using Motion Information for 3D Object Detection'
+  authors:
+  - Jisong Kim
+  - Minjae Seong
+  - Jun Won Choi
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2411.03013'
+method: CRT-Fusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/mjseong0414/CRT-Fusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: CRT-Fusion-light ResNet-50
+  protocol_stated: Validation set. Camera and radar. ResNet-50, 256x704 images, 3 past frames, trained with CBGS.
+  protocol_id: null
+  metric: nds
+  value: 57.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion-light ResNet-50
+  protocol_stated: Validation set. Camera and radar. ResNet-50, 256x704 images, 3 past frames, trained with CBGS.
+  protocol_id: null
+  metric: map
+  value: 48.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ResNet-50
+  protocol_stated: Validation set. Camera and radar. ResNet-50, 256x704 images, 6 past frames, without CBGS.
+  protocol_id: null
+  metric: nds
+  value: 57.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ResNet-50
+  protocol_stated: Validation set. Camera and radar. ResNet-50, 256x704 images, 6 past frames, without CBGS.
+  protocol_id: null
+  metric: map
+  value: 50.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ResNet-50 CBGS
+  protocol_stated: Validation set. Camera and radar. ResNet-50, 256x704 images, 6 past frames, trained with CBGS.
+  protocol_id: null
+  metric: nds
+  value: 59.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ResNet-50 CBGS
+  protocol_stated: Validation set. Camera and radar. ResNet-50, 256x704 images, 6 past frames, trained with CBGS.
+  protocol_id: null
+  metric: map
+  value: 50.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ResNet-101
+  protocol_stated: Validation set. Camera and radar. ResNet-101, 512x1408 images, 6 past frames.
+  protocol_id: null
+  metric: nds
+  value: 62.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ResNet-101
+  protocol_stated: Validation set. Camera and radar. ResNet-101, 512x1408 images, 6 past frames.
+  protocol_id: null
+  metric: map
+  value: 55.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ConvNeXt-B
+  protocol_stated: Test set. Camera and radar. ConvNeXt-B, 6 past frames, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 64.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ConvNeXt-B
+  protocol_stated: Test set. Camera and radar. ConvNeXt-B, 6 past frames, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 58.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ConvNeXt-B TTA
+  protocol_stated: Test set. Camera and radar. ConvNeXt-B, 6 past frames, test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 65.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: CRT-Fusion ConvNeXt-B TTA
+  protocol_stated: Test set. Camera and radar. ConvNeXt-B, 6 past frames, test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 58.9
+  source: Table 2
+  checked: false
+notes: Read arXiv v3. Also reports error terms, FPS, robustness to weather and lighting, and ablations on the validation set (not recorded).

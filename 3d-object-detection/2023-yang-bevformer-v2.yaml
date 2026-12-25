@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVFormer v2: Adapting Modern Image Backbones to Bird''s-Eye-View Recognition via Perspective Supervision'
+  authors:
+  - Chenyu Yang
+  - Yuntao Chen
+  - Hao Tian
+  - Chenxin Tao
+  - Xizhou Zhu
+  - Zhaoxiang Zhang
+  - Gao Huang
+  - Hongyang Li
+  - Yu Qiao
+  - Lewei Lu
+  - Jie Zhou
+  - Jifeng Dai
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.01710
+  arxiv: '2211.10439'
+method: BEVFormer v2
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVFormer v2 (InternImage-B)
+  protocol_stated: Test set. Camera. InternImage-B backbone initialized from COCO detection, image size 640 x 1600, 24 epochs, bi-directional temporal encoder that uses future frames. Printed as 0.620.
+  protocol_id: null
+  metric: nds
+  value: 62.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer v2 (InternImage-B)
+  protocol_stated: Test set. Camera. InternImage-B backbone initialized from COCO detection, image size 640 x 1600, 24 epochs, bi-directional temporal encoder that uses future frames. Printed as 0.540.
+  protocol_id: null
+  metric: map
+  value: 54.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer v2 (InternImage-XL)
+  protocol_stated: Test set. Camera. InternImage-XL backbone initialized from COCO detection, image size 640 x 1600, 24 epochs, bi-directional temporal encoder that uses future frames. Printed as 0.634.
+  protocol_id: null
+  metric: nds
+  value: 63.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer v2 (InternImage-XL)
+  protocol_stated: Test set. Camera. InternImage-XL backbone initialized from COCO detection, image size 640 x 1600, 24 epochs, bi-directional temporal encoder that uses future frames. Printed as 0.556.
+  protocol_id: null
+  metric: map
+  value: 55.6
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. The code is announced but no link is printed. The test set models of Table 1 use the bi-directional temporal encoder (Table 7), which the paper describes as offline 3D detection with future frames. Not recorded: the nuScenes error terms and the validation results of Tables 2 to 6, which are ablations. Table 7 gives a temporal interval of 4 seconds, Section 4.4.5 describes an interval of 2 seconds.'

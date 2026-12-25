@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVStereo: Enhancing Depth Estimation in Multi-view 3D Object Detection with Dynamic Temporal Stereo'
+  authors:
+  - Yinhao Li
+  - Han Bao
+  - Zheng Ge
+  - Jinrong Yang
+  - Jianjian Sun
+  - Zeming Li
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2209.10248'
+method: BEVStereo
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/Megvii-BaseDetection/BEVStereo
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVStereo
+  protocol_stated: Test set. Camera. Key frame and the furthest sweep connected to it, backbone and image size not stated. Trained with lidar depth supervision.
+  protocol_id: null
+  metric: nds
+  value: 61.0
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: BEVStereo
+  protocol_stated: Test set. Camera. Key frame and the furthest sweep connected to it, backbone and image size not stated. Trained with lidar depth supervision.
+  protocol_id: null
+  metric: map
+  value: 52.5
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: BEVStereo-R50
+  protocol_stated: Validation set. Camera. ResNet-50, 256 x 704 input, key frame and the furthest sweep connected to it. Trained with lidar depth supervision.
+  protocol_id: null
+  metric: nds
+  value: 49.7
+  source: Table 10
+  checked: false
+- dataset: nuScenes
+  method: BEVStereo-R50
+  protocol_stated: Validation set. Camera. ResNet-50, 256 x 704 input, key frame and the furthest sweep connected to it. Trained with lidar depth supervision.
+  protocol_id: null
+  metric: map
+  value: 37.6
+  source: Table 10
+  checked: false
+- dataset: nuScenes
+  method: BEVStereo-ConvNext
+  protocol_stated: Validation set. Camera. ConvNeXt, 512 x 1408 input, key frame and the furthest sweep connected to it. Trained with lidar depth supervision.
+  protocol_id: null
+  metric: nds
+  value: 57.5
+  source: Table 10
+  checked: false
+- dataset: nuScenes
+  method: BEVStereo-ConvNext
+  protocol_stated: Validation set. Camera. ConvNeXt, 512 x 1408 input, key frame and the furthest sweep connected to it. Trained with lidar depth supervision.
+  protocol_id: null
+  metric: map
+  value: 47.8
+  source: Table 10
+  checked: false
+notes: Read arXiv v1. Also reports error terms, depth estimation metrics (Table 2), recall by object speed (Tables 3 and 4) and memory use. Tables 1 and 5 to 8 are ablations on the validation set with other values (for example mAP 34.6 and NDS 45.3 in Table 1) and are not recorded.

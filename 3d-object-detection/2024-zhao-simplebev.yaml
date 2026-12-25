@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SimpleBEV: Improved LiDAR-Camera Fusion Architecture for 3D Object Detection'
+  authors:
+  - Yun Zhao
+  - Zhan Gong
+  - Peiru Zheng
+  - Hong Zhu
+  - Shaohua Wu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2411.05292'
+method: SimpleBEV
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. ConvNeXt-Tiny image backbone, images 640x1600 at test time, test-time augmentation and model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 77.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Lidar and camera. ConvNeXt-Tiny image backbone, images 640x1600 at test time, test-time augmentation and model ensemble.
+  protocol_id: null
+  metric: map
+  value: 75.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar and camera. ConvNeXt-Tiny image backbone, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 73.5
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Lidar and camera. ConvNeXt-Tiny image backbone, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 71.4
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Tables 3 to 5 are ablations. The text says that the images are enlarged to 640x1600 during testing, while Table 5 gives the values closest to Table 2 (mAP 71.35, NDS 73.47) for 256x704 with a BEV grid of 0.3 m, so the image size of the validation row is not clear.

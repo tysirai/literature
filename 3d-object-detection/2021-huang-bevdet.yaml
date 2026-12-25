@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVDet: High-performance Multi-camera 3D Object Detection in Bird-Eye-View'
+  authors:
+  - Junjie Huang
+  - Guan Huang
+  - Zheng Zhu
+  - Yun Ye
+  - Dalong Du
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2112.11790'
+method: BEVDet
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/HuangJunJie2017/BEVDet
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVDet-Tiny
+  protocol_stated: Validation set. Camera. SwinTransformer-Tiny backbone, 704x256 images. Printed as 0.392 and 0.312.
+  protocol_id: null
+  metric: nds
+  value: 39.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVDet-Tiny
+  protocol_stated: Validation set. Camera. SwinTransformer-Tiny backbone, 704x256 images. Printed as 0.392 and 0.312.
+  protocol_id: null
+  metric: map
+  value: 31.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVDet-Base
+  protocol_stated: Validation set. Camera. SwinTransformer-Base backbone, 1600x640 images. Printed as 0.472 and 0.393.
+  protocol_id: null
+  metric: nds
+  value: 47.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVDet-Base
+  protocol_stated: Validation set. Camera. SwinTransformer-Base backbone, 1600x640 images. Printed as 0.472 and 0.393.
+  protocol_id: null
+  metric: map
+  value: 39.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVDet-Base (test-time augmentation)
+  protocol_stated: Validation set. Camera. SwinTransformer-Base backbone, 1600x640 images, test-time augmentation. Printed as 0.477 and 0.397.
+  protocol_id: null
+  metric: nds
+  value: 47.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVDet-Base (test-time augmentation)
+  protocol_stated: Validation set. Camera. SwinTransformer-Base backbone, 1600x640 images, test-time augmentation. Printed as 0.477 and 0.397.
+  protocol_id: null
+  metric: map
+  value: 39.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVDet-Base (test-time augmentation)
+  protocol_stated: Test set. Camera. BEVDet-Base configuration trained on the train and val sets, single model, test-time augmentation. Printed as 0.482 and 0.422.
+  protocol_id: null
+  metric: nds
+  value: 48.2
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: BEVDet-Base (test-time augmentation)
+  protocol_stated: Test set. Camera. BEVDet-Base configuration trained on the train and val sets, single model, test-time augmentation. Printed as 0.482 and 0.422.
+  protocol_id: null
+  metric: map
+  value: 42.2
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. All models are trained with CBGS. The test row is printed as BEVDet; the text says it is the BEVDet-Base configuration with test-time augmentation. Also reported and not recorded: the five error terms, speed and computation, AP per class and ablations (Tables 4 to 7, including ResNet-50 and ResNet-101 encoders).'

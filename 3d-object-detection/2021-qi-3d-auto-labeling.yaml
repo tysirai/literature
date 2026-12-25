@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: Offboard 3D Object Detection from Point Cloud Sequences
+  authors:
+  - Charles R. Qi
+  - Yin Zhou
+  - Mahyar Najibi
+  - Pei Sun
+  - Khoa Vo
+  - Boyang Deng
+  - Dragomir Anguelov
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR46437.2021.00607
+  arxiv: '2103.05073'
+method: 3D Auto Labeling
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Waymo-Open
+  method: Single-frame MVF++
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. Single frame.
+  protocol_id: null
+  metric: ap
+  value: 74.64
+  source: Table 1
+  checked: false
+- dataset: Waymo-Open
+  method: Multi-frame MVF++ w. TTA
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. 5 frames. Test-time augmentation. Offboard.
+  protocol_id: null
+  metric: ap
+  value: 79.73
+  source: Table 1
+  checked: false
+- dataset: Waymo-Open
+  method: 3D Auto Labeling
+  protocol_stated: Validation set. Vehicle. Level 1. Lidar. All frames of the sequence. Offboard.
+  protocol_id: null
+  metric: ap
+  value: 84.5
+  source: Table 1
+  checked: false
+- dataset: Waymo-Open
+  method: 3D Auto Labeling
+  protocol_stated: Test set. Vehicle. Level 1. Lidar. All frames of the sequence. Offboard.
+  protocol_id: null
+  metric: ap
+  value: 85.84
+  source: Table 9
+  checked: false
+- dataset: Waymo-Open
+  method: 3D Auto Labeling
+  protocol_stated: Test set. Vehicle. Level 1. Lidar. All frames of the sequence. Offboard.
+  protocol_id: null
+  metric: aph
+  value: 85.46
+  source: Table 9
+  checked: false
+- dataset: Waymo-Open
+  method: 3D Auto Labeling
+  protocol_stated: Test set. Vehicle. Level 2. Lidar. All frames of the sequence. Offboard.
+  protocol_id: null
+  metric: ap
+  value: 77.24
+  source: Table 9
+  checked: false
+- dataset: Waymo-Open
+  method: 3D Auto Labeling
+  protocol_stated: Test set. Vehicle. Level 2. Lidar. All frames of the sequence. Offboard.
+  protocol_id: null
+  metric: aph
+  value: 76.91
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v1. The method is offboard and uses past and future frames; Tables 1 and 9 compare it with onboard detectors. Also reported and not recorded: AP at IoU 0.8, BEV AP, pedestrians, human label study, semi-supervised and domain adaptation results (Tables 2, 3 and 10), tracking.'

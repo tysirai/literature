@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploring Object-Centric Temporal Modeling for Efficient Multi-View 3D Object Detection
+  authors:
+  - Shihao Wang
+  - Yingfei Liu
+  - Tiancai Wang
+  - Ying Li
+  - Xiangyu Zhang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00335
+  arxiv: '2303.11926'
+  coverage: partial
+method: StreamPETR
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/exiawsh/StreamPETR
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: StreamPETR (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, image size 256 x 704, 8 frames. Printed as 0.540.
+  protocol_id: null
+  metric: nds
+  value: 54.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR (ResNet50)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, image size 256 x 704, 8 frames. Printed as 0.432.
+  protocol_id: null
+  metric: map
+  value: 43.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR (ResNet50, perspective pre-training)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, image size 256 x 704, 8 frames, perspective-view pre-training, 300 random and 128 propagated queries. Printed as 0.550.
+  protocol_id: null
+  metric: nds
+  value: 55.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR (ResNet50, perspective pre-training)
+  protocol_stated: Validation set. Camera. ResNet50 backbone, image size 256 x 704, 8 frames, perspective-view pre-training, 300 random and 128 propagated queries. Printed as 0.450.
+  protocol_id: null
+  metric: map
+  value: 45.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR (ResNet101, perspective pre-training)
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512 x 1408, 8 frames, perspective-view pre-training. Printed as 0.592.
+  protocol_id: null
+  metric: nds
+  value: 59.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR (ResNet101, perspective pre-training)
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512 x 1408, 8 frames, perspective-view pre-training. Printed as 0.504.
+  protocol_id: null
+  metric: map
+  value: 50.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone initialized from a DD3D checkpoint, image size 640 x 1600, no test-time augmentation. Printed as 0.636.
+  protocol_id: null
+  metric: nds
+  value: 63.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR (V2-99)
+  protocol_stated: Test set. Camera. V2-99 backbone initialized from a DD3D checkpoint, image size 640 x 1600, no test-time augmentation. Printed as 0.550.
+  protocol_id: null
+  metric: map
+  value: 55.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR (ViT-L)
+  protocol_stated: Test set. Camera. ViT-L backbone pre-trained on Objects365 and COCO, image size 800 x 1600, no test-time augmentation. Printed as 0.676.
+  protocol_id: null
+  metric: nds
+  value: 67.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: StreamPETR (ViT-L)
+  protocol_stated: Test set. Camera. ViT-L backbone pre-trained on Objects365 and COCO, image size 800 x 1600, no test-time augmentation. Printed as 0.620.
+  protocol_id: null
+  metric: map
+  value: 62.0
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: the nuScenes error terms, nuScenes tracking, Waymo results (only the camera metrics LET-3D-AP, LET-3D-AP-H and LET-3D-APL, with 20% of the training data), ablations. The text says ResNet50 and ResNet101 models use weights pre-trained on ImageNet and nuImages.'

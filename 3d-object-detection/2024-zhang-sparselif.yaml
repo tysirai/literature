@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SparseLIF: High-Performance Sparse LiDAR-Camera Fusion for 3D Object Detection'
+  authors:
+  - Hongcheng Zhang
+  - Liu Liang
+  - Pengxin Zeng
+  - Xiao Song
+  - Zhe Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.07284'
+method: SparseLIF
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: SparseLIF-S
+  protocol_stated: Validation set. Lidar and camera. V2-99 image backbone pretrained by FCOS3D, VoxelNet LiDAR backbone, 1600x640 image, single frame, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 74.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseLIF-S
+  protocol_stated: Validation set. Lidar and camera. V2-99 image backbone pretrained by FCOS3D, VoxelNet LiDAR backbone, 1600x640 image, single frame, no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 71.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseLIF-T
+  protocol_stated: Validation set. Lidar and camera. V2-99 image backbone pretrained by FCOS3D, VoxelNet LiDAR backbone, 1600x640 image, temporal multi-frame (T = 13), no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 77.5
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseLIF-T
+  protocol_stated: Validation set. Lidar and camera. V2-99 image backbone pretrained by FCOS3D, VoxelNet LiDAR backbone, 1600x640 image, temporal multi-frame (T = 13), no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 74.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: SparseLIF-T
+  protocol_stated: Test set. Lidar and camera. V2-99 image backbone pretrained by FCOS3D, VoxelNet LiDAR backbone, 1600x640 image, temporal multi-frame (T = 13), no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 77.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseLIF-T
+  protocol_stated: Test set. Lidar and camera. V2-99 image backbone pretrained by FCOS3D, VoxelNet LiDAR backbone, 1600x640 image, temporal multi-frame (T = 13), no test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 74.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseLIF-T (self-model ensemble)
+  protocol_stated: Test set. Lidar and camera. V2-99 image backbone pretrained by FCOS3D, VoxelNet LiDAR backbone, 1600x640 image, temporal multi-frame (T = 13), self-model ensemble without test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 77.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: SparseLIF-T (self-model ensemble)
+  protocol_stated: Test set. Lidar and camera. V2-99 image backbone pretrained by FCOS3D, VoxelNet LiDAR backbone, 1600x640 image, temporal multi-frame (T = 13), self-model ensemble without test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 75.9
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Not recorded: the nuScenes error terms, ablations (Table 3), analysis by distance and class (Table 4) and robustness to sensor noise (Table 5).'

@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MonoDistill: Learning Spatial Features for Monocular 3D Object Detection'
+  authors:
+  - Zhiyu Chong
+  - Xinzhu Ma
+  - Hong Zhang
+  - Yuxin Yue
+  - Haojie Li
+  - Zhihui Wang
+  - Wanli Ouyang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.10830'
+method: MonoDistill
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/monster-ghost/MonoDistill
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  method: MonoDistill
+  protocol_stated: Test set. Car. Camera. R40. MonoDLE detector with DLA-34 backbone, distilled from a LiDAR teacher.
+  protocol_id: null
+  metric: ap@easy
+  value: 22.97
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  method: MonoDistill
+  protocol_stated: Test set. Car. Camera. R40. MonoDLE detector with DLA-34 backbone, distilled from a LiDAR teacher.
+  protocol_id: null
+  metric: ap@medium
+  value: 16.03
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  method: MonoDistill
+  protocol_stated: Test set. Car. Camera. R40. MonoDLE detector with DLA-34 backbone, distilled from a LiDAR teacher.
+  protocol_id: null
+  metric: ap@hard
+  value: 13.6
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  method: MonoDistill
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 samples. MonoDLE detector with DLA-34 backbone, distilled from a LiDAR teacher.
+  protocol_id: null
+  metric: ap@easy
+  value: 24.31
+  source: Table 4
+  checked: false
+- dataset: KITTI
+  method: MonoDistill
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 samples. MonoDLE detector with DLA-34 backbone, distilled from a LiDAR teacher.
+  protocol_id: null
+  metric: ap@medium
+  value: 18.47
+  source: Table 4
+  checked: false
+- dataset: KITTI
+  method: MonoDistill
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 samples. MonoDLE detector with DLA-34 backbone, distilled from a LiDAR teacher.
+  protocol_id: null
+  metric: ap@hard
+  value: 15.76
+  source: Table 4
+  checked: false
+- dataset: KITTI
+  method: GUPNet + MonoDistill
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 samples. GUPNet detector with the MonoDistill distillation.
+  protocol_id: null
+  metric: ap@easy
+  value: 24.43
+  source: Table 12
+  checked: false
+- dataset: KITTI
+  method: GUPNet + MonoDistill
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 samples. GUPNet detector with the MonoDistill distillation.
+  protocol_id: null
+  metric: ap@medium
+  value: 16.69
+  source: Table 12
+  checked: false
+- dataset: KITTI
+  method: GUPNet + MonoDistill
+  protocol_stated: Validation set. Car. Camera. R40. Split of 3,712 and 3,769 samples. GUPNet detector with the MonoDistill distillation.
+  protocol_id: null
+  metric: ap@hard
+  value: 14.66
+  source: Table 12
+  checked: false
+notes: Read arXiv v1. The code link is printed as a future release. Also reports BEV AP, 3D AP at IoU 0.5 and 0.25, AOS and 2D AP, and the Pedestrian and Cyclist classes. In Table 13 the column header reads Mod., Easy, Hard while the baseline row is in the order Easy, Mod., Hard of the other tables; this table (simulated LiDAR beams) is not recorded. The teacher performance is 42.45 percent in the text and 42.57 in Table 6.

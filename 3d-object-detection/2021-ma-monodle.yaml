@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: Delving into Localization Errors for Monocular 3D Object Detection
+  authors:
+  - Xinzhu Ma
+  - Yinmin Zhang
+  - Dan Xu
+  - Dongzhan Zhou
+  - Shuai Yi
+  - Haojie Li
+  - Wanli Ouyang
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR46437.2021.00469
+  arxiv: '2103.16237'
+method: Monocular detector with projected 3D center, IoU loss and discarding of distant samples
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/xinzhuma/monodle
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. DLA-34 backbone. Trained on all 7,481 images; KITTI official server.
+  protocol_id: null
+  metric: ap@easy
+  value: 17.23
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. DLA-34 backbone. Trained on all 7,481 images; KITTI official server.
+  protocol_id: null
+  metric: ap@medium
+  value: 12.26
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. DLA-34 backbone. Trained on all 7,481 images; KITTI official server.
+  protocol_id: null
+  metric: ap@hard
+  value: 10.29
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. R40. DLA-34 backbone. Split of 3,712 and 3,769 images. Column "3D@IOU=0.7".
+  protocol_id: null
+  metric: ap@easy
+  value: 17.45
+  source: Table 4
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. R40. DLA-34 backbone. Split of 3,712 and 3,769 images. Column "3D@IOU=0.7".
+  protocol_id: null
+  metric: ap@medium
+  value: 13.66
+  source: Table 4
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. R40. DLA-34 backbone. Split of 3,712 and 3,769 images. Column "3D@IOU=0.7".
+  protocol_id: null
+  metric: ap@hard
+  value: 11.68
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. The paper gives its method no name; the code repository is named monodle. Not recorded: bird''s-eye-view AP, orientation (AOS), AP at IoU 0.5, Pedestrian and Cyclist results, ablations.'

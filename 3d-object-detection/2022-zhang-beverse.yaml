@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVerse: Unified Perception and Prediction in Birds-Eye-View for Vision-Centric Autonomous Driving'
+  authors:
+  - Yunpeng Zhang
+  - Zheng Zhu
+  - Wenzhao Zheng
+  - Junjie Huang
+  - Guan Huang
+  - Jie Zhou
+  - Jiwen Lu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.09743'
+  coverage: partial
+method: BEVerse
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVerse-Tiny
+  protocol_stated: Validation set. Camera. Swin-T backbone, 704x256 images, 3 frames, ImageNet pretraining, multi-task model. No test-time augmentation. Printed as 0.466 (NDS) and 0.321 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 46.6
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVerse-Tiny
+  protocol_stated: Validation set. Camera. Swin-T backbone, 704x256 images, 3 frames, ImageNet pretraining, multi-task model. No test-time augmentation. Printed as 0.466 (NDS) and 0.321 (mAP).
+  protocol_id: null
+  metric: map
+  value: 32.1
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVerse-Small
+  protocol_stated: Validation set. Camera. Swin-S backbone, 1408x512 images, 3 frames, ImageNet pretraining, multi-task model. No test-time augmentation. Printed as 0.495 (NDS) and 0.352 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 49.5
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVerse-Small
+  protocol_stated: Validation set. Camera. Swin-S backbone, 1408x512 images, 3 frames, ImageNet pretraining, multi-task model. No test-time augmentation. Printed as 0.495 (NDS) and 0.352 (mAP).
+  protocol_id: null
+  metric: map
+  value: 35.2
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVerse-Small (test-time augmentation)
+  protocol_stated: Validation set. Camera. Swin-S backbone, 1408x512 images, 3 frames, ImageNet pretraining, multi-task model. Test-time augmentation. Printed as 0.497 (NDS) and 0.352 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 49.7
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVerse-Small (test-time augmentation)
+  protocol_stated: Validation set. Camera. Swin-S backbone, 1408x512 images, 3 frames, ImageNet pretraining, multi-task model. Test-time augmentation. Printed as 0.497 (NDS) and 0.352 (mAP).
+  protocol_id: null
+  metric: map
+  value: 35.2
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVerse
+  protocol_stated: Test set. Camera. Multi-task model, no external depth data for pretraining. Printed as 0.531 (NDS) and 0.393 (mAP).
+  protocol_id: null
+  metric: nds
+  value: 53.1
+  source: Table 8
+  checked: false
+- dataset: nuScenes
+  method: BEVerse
+  protocol_stated: Test set. Camera. Multi-task model, no external depth data for pretraining. Printed as 0.531 (NDS) and 0.393 (mAP).
+  protocol_id: null
+  metric: map
+  value: 39.3
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the nuScenes error terms, semantic map construction, motion prediction, and the ablations (Tables 1, 4, 5). The test table does not state the variant, backbone, image size or test-time augmentation of the BEVerse row.'

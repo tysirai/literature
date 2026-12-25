@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVDilation: LiDAR-Centric Multi-Modal Fusion for 3D Object Detection'
+  authors:
+  - Guowen Zhang
+  - Chenhang He
+  - Liyi Chen
+  - Lei Zhang
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2512.02972'
+method: BEVDilation
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/gwenzhang/BEVDilation
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVDilation (ResNet-50)
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone pretrained on nuImages, VoxelNet lidar backbone, 800x448 images. No test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 75.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVDilation (ResNet-50)
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone pretrained on nuImages, VoxelNet lidar backbone, 800x448 images. No test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 73.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVDilation (ResNet-50)
+  protocol_stated: Test set. Lidar and camera. ResNet-50 image backbone pretrained on nuImages, VoxelNet lidar backbone, 800x448 images. No test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 75.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVDilation (ResNet-50)
+  protocol_stated: Test set. Lidar and camera. ResNet-50 image backbone pretrained on nuImages, VoxelNet lidar backbone, 800x448 images. No test-time augmentation or model ensemble.
+  protocol_id: null
+  metric: map
+  value: 73.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVDilation (Swin-T)
+  protocol_stated: Validation set. Lidar and camera. Swin-Tiny image backbone, 1056x384 images.
+  protocol_id: null
+  metric: nds
+  value: 75.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: BEVDilation (Swin-T)
+  protocol_stated: Validation set. Lidar and camera. Swin-Tiny image backbone, 1056x384 images.
+  protocol_id: null
+  metric: map
+  value: 73.4
+  source: Table 2
+  checked: false
+- dataset: Waymo-Open
+  method: BEVDilation
+  protocol_stated: Validation set. Vehicle. Level 2. Lidar and camera. Single frame. Swin-Tiny image backbone pretrained on nuImages, 704x256 images, CenterPoint sparse lidar backbone. Column Vehicle of the table of LEVEL 2 mAPH.
+  protocol_id: null
+  metric: aph
+  value: 69.6
+  source: Table 7
+  checked: false
+notes: Read arXiv v1. Table 6 repeats the nuScenes test values with the error terms and the AP per class. Table 7 gives the Waymo validation LEVEL_2 mAPH over all classes and for Pedestrian and Cyclist, which are not recorded. Robustness to depth noise (Table 4) and ablations (Tables 3 and 5) are not recorded.

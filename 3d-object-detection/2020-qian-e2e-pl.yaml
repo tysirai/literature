@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: End-to-End Pseudo-LiDAR for Image-Based 3D Object Detection
+  authors:
+  - Rui Qian
+  - Divyansh Garg
+  - Yan Wang
+  - Yurong You
+  - Serge Belongie
+  - Bharath Hariharan
+  - Mark Campbell
+  - Kilian Q. Weinberger
+  - Wei-Lun Chao
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2004.03080'
+method: E2E-PL
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/mileyan/pseudo-LiDAR_e2e
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Test set. Car. Stereo camera. Recall positions not stated. PointRCNN detector on pseudo-LiDAR from the SDN stereo depth network, pretrained on Scene Flow; end-to-end training. Column AP3D.
+  protocol_id: null
+  metric: ap@easy
+  value: 64.8
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Stereo camera. Recall positions not stated. PointRCNN detector on pseudo-LiDAR from the SDN stereo depth network, pretrained on Scene Flow; end-to-end training. Column AP3D.
+  protocol_id: null
+  metric: ap@medium
+  value: 43.9
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Stereo camera. Recall positions not stated. PointRCNN detector on pseudo-LiDAR from the SDN stereo depth network, pretrained on Scene Flow; end-to-end training. Column AP3D.
+  protocol_id: null
+  metric: ap@hard
+  value: 38.1
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Stereo camera. Recall positions not stated. PointRCNN detector on pseudo-LiDAR from the SDN stereo depth network, pretrained on Scene Flow; end-to-end training. Split of 3,712 and 3,769 samples. Column AP3D at IoU 0.7.
+  protocol_id: null
+  metric: ap@easy
+  value: 71.1
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Stereo camera. Recall positions not stated. PointRCNN detector on pseudo-LiDAR from the SDN stereo depth network, pretrained on Scene Flow; end-to-end training. Split of 3,712 and 3,769 samples. Column AP3D at IoU 0.7.
+  protocol_id: null
+  metric: ap@medium
+  value: 51.7
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Stereo camera. Recall positions not stated. PointRCNN detector on pseudo-LiDAR from the SDN stereo depth network, pretrained on Scene Flow; end-to-end training. Split of 3,712 and 3,769 samples. Column AP3D at IoU 0.7.
+  protocol_id: null
+  metric: ap@hard
+  value: 46.7
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The recorded rows are E2E-PL with PointRCNN (E2E-PL: P-RCNN). E2E-PL with PIXOR reports only BEV AP for Car. Also reported and not recorded: BEV AP, AP at IoU 0.5, Pedestrian and Cyclist, results per depth range, ablations (Tables 4 and 5) and Argoverse.'

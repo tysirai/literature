@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DETR3D: 3D Object Detection from Multi-view Images via 3D-to-2D Queries'
+  authors:
+  - Yue Wang
+  - Vitor Guizilini
+  - Tianyuan Zhang
+  - Yilun Wang
+  - Hang Zhao
+  - Justin Solomon
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.06922'
+method: DETR3D
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/WangYueFt/detr3d
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: DETR3D
+  protocol_stated: Validation set. Camera. ResNet101 backbone with deformable convolutions and FPN. Row without mark. Printed as 0.374 and 0.303.
+  protocol_id: null
+  metric: nds
+  value: 37.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DETR3D
+  protocol_stated: Validation set. Camera. ResNet101 backbone with deformable convolutions and FPN. Row without mark. Printed as 0.374 and 0.303.
+  protocol_id: null
+  metric: map
+  value: 30.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DETR3D (FCOS3D backbone)
+  protocol_stated: Validation set. Camera. ResNet101 backbone with deformable convolutions and FPN. Backbone initialized from a FCOS3D checkpoint. Printed as 0.425 and 0.346.
+  protocol_id: null
+  metric: nds
+  value: 42.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DETR3D (FCOS3D backbone)
+  protocol_stated: Validation set. Camera. ResNet101 backbone with deformable convolutions and FPN. Backbone initialized from a FCOS3D checkpoint. Printed as 0.425 and 0.346.
+  protocol_id: null
+  metric: map
+  value: 34.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DETR3D (CBGS)
+  protocol_stated: Validation set. Camera. ResNet101 backbone with deformable convolutions and FPN. Trained with CBGS. Printed as 0.434 and 0.349.
+  protocol_id: null
+  metric: nds
+  value: 43.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DETR3D (CBGS)
+  protocol_stated: Validation set. Camera. ResNet101 backbone with deformable convolutions and FPN. Trained with CBGS. Printed as 0.434 and 0.349.
+  protocol_id: null
+  metric: map
+  value: 34.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DETR3D (DD3D checkpoint)
+  protocol_stated: Test set. Camera. Initialized from a DD3D checkpoint, same backbone as DD3D. Printed as 0.479 and 0.412.
+  protocol_id: null
+  metric: nds
+  value: 47.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: DETR3D (DD3D checkpoint)
+  protocol_stated: Test set. Camera. Initialized from a DD3D checkpoint, same backbone as DD3D. Printed as 0.479 and 0.412.
+  protocol_id: null
+  metric: map
+  value: 41.2
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The names in parentheses of the variants describe the footnote marks of Tables 1 and 2. Also reported and not recorded: the five error terms, the overlap regions between cameras (Table 3), the pseudo-LiDAR comparison (Table 4) and ablations (Tables 5 to 7).'

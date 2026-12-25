@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploring Recurrent Long-Term Temporal Fusion for Multi-View 3D Perception
+  authors:
+  - Chunrui Han
+  - Jinrong Yang
+  - Jianjian Sun
+  - Zheng Ge
+  - Runpei Dong
+  - Hongyu Zhou
+  - Weixin Mao
+  - Yuang Peng
+  - Xiangyu Zhang
+  year: 2024
+  venue: IEEE Robotics and Automation Letters
+  doi: 10.1109/LRA.2024.3401172
+  arxiv: '2303.05970'
+  coverage: partial
+method: VideoBEV
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: VideoBEV
+  protocol_stated: Validation set. Camera. ResNet-50 backbone, image size 256 x 704, 8 training frames, CBGS. printed as 0.535.
+  protocol_id: null
+  metric: nds
+  value: 53.5
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: VideoBEV
+  protocol_stated: Validation set. Camera. ResNet-50 backbone, image size 256 x 704, 8 training frames, CBGS. printed as 0.422.
+  protocol_id: null
+  metric: map
+  value: 42.2
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: VideoBEV
+  protocol_stated: Test set. Camera. ConvNeXt-B backbone, image size 640 x 1600, no test-time augmentation. printed as 0.629.
+  protocol_id: null
+  metric: nds
+  value: 62.9
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: VideoBEV
+  protocol_stated: Test set. Camera. ConvNeXt-B backbone, image size 640 x 1600, no test-time augmentation. printed as 0.554.
+  protocol_id: null
+  metric: map
+  value: 55.4
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: VideoBEV†
+  protocol_stated: Test set. Camera. Offboard. Future frames in training and inference, ConvNeXt-B backbone, image size 640 x 1600, no test-time augmentation. printed as 0.670.
+  protocol_id: null
+  metric: nds
+  value: 67.0
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: VideoBEV†
+  protocol_stated: Test set. Camera. Offboard. Future frames in training and inference, ConvNeXt-B backbone, image size 640 x 1600, no test-time augmentation. printed as 0.592.
+  protocol_id: null
+  metric: map
+  value: 59.2
+  source: Table II
+  checked: false
+notes: Read arXiv v3. VideoBEV† is the row that uses future frames in training and inference. Also reports map segmentation, 3D tracking and motion prediction on nuScenes, and detection ablations on history frames and shallower-layer fusion.

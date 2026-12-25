@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEVDepth: Acquisition of Reliable Depth for Multi-view 3D Object Detection'
+  authors:
+  - Yinhao Li
+  - Zheng Ge
+  - Guanyi Yu
+  - Jinrong Yang
+  - Zengran Wang
+  - Yukang Shi
+  - Jianjian Sun
+  - Zeming Li
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.10092'
+method: BEVDepth
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/Megvii-BaseDetection/BEVDepth
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVDepth-R50
+  protocol_stated: Validation set. Camera. ResNet-50 backbone. Image size 256x704. No test-time augmentation. Lidar depth supervision in training. Printed as 0.475.
+  protocol_id: null
+  metric: nds
+  value: 47.5
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth-R50
+  protocol_stated: Validation set. Camera. ResNet-50 backbone. Image size 256x704. No test-time augmentation. Lidar depth supervision in training. Printed as 0.351.
+  protocol_id: null
+  metric: map
+  value: 35.1
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth-R101
+  protocol_stated: Validation set. Camera. ResNet-101 backbone. Image size 512x1408. No test-time augmentation. Lidar depth supervision in training. Printed as 0.535.
+  protocol_id: null
+  metric: nds
+  value: 53.5
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth-R101
+  protocol_stated: Validation set. Camera. ResNet-101 backbone. Image size 512x1408. No test-time augmentation. Lidar depth supervision in training. Printed as 0.412.
+  protocol_id: null
+  metric: map
+  value: 41.2
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth-R101-DCN
+  protocol_stated: Validation set. Camera. ResNet-101-DCN backbone. Image size 512x1408. No test-time augmentation. Lidar depth supervision in training. Printed as 0.538.
+  protocol_id: null
+  metric: nds
+  value: 53.8
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth-R101-DCN
+  protocol_stated: Validation set. Camera. ResNet-101-DCN backbone. Image size 512x1408. No test-time augmentation. Lidar depth supervision in training. Printed as 0.418.
+  protocol_id: null
+  metric: map
+  value: 41.8
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth
+  protocol_stated: Test set. Camera. Pretrained VoVNet backbone. Image size 640x1600. Multi-frame fusion. Trained on train and val. Single model with test-time augmentation. Lidar depth supervision in training. Printed as 0.600.
+  protocol_id: null
+  metric: nds
+  value: 60.0
+  source: Table 8
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth
+  protocol_stated: Test set. Camera. Pretrained VoVNet backbone. Image size 640x1600. Multi-frame fusion. Trained on train and val. Single model with test-time augmentation. Lidar depth supervision in training. Printed as 0.503.
+  protocol_id: null
+  metric: map
+  value: 50.3
+  source: Table 8
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth†
+  protocol_stated: Test set. Camera. ConvNeXt backbone. Image size 640x1600. Multi-frame fusion. Trained on train and val. No extra data. Lidar depth supervision in training. Printed as 0.609.
+  protocol_id: null
+  metric: nds
+  value: 60.9
+  source: Table 8
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth†
+  protocol_stated: Test set. Camera. ConvNeXt backbone. Image size 640x1600. Multi-frame fusion. Trained on train and val. No extra data. Lidar depth supervision in training. Printed as 0.520.
+  protocol_id: null
+  metric: map
+  value: 52.0
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v2. The text states test-time augmentation for the submitted test result and does not say whether it applies to the ConvNeXt variant too. Also reported and not recorded: the nuScenes error terms and ablations (Tables 4 to 6).'

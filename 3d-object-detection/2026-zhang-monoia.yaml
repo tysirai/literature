@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Intrinsic-Aware Monocular 3D Object Detection
+  authors:
+  - Zhihao Zhang
+  - Abhinav Kumar
+  - Xiaoming Liu
+  year: 2026
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR54509.2026.03796
+  arxiv: '2603.27059'
+method: MonoIA
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/alanzhangcs/MonoIA
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. Recall positions not stated. ResNet-50 image backbone, no extra lidar or depth data; trained with synthetic images of several focal lengths.
+  protocol_id: null
+  metric: ap@easy
+  value: 29.52
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. Recall positions not stated. ResNet-50 image backbone, no extra lidar or depth data; trained with synthetic images of several focal lengths.
+  protocol_id: null
+  metric: ap@medium
+  value: 20.29
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. Recall positions not stated. ResNet-50 image backbone, no extra lidar or depth data; trained with synthetic images of several focal lengths.
+  protocol_id: null
+  metric: ap@hard
+  value: 17.93
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. Recall positions not stated. ResNet-50 image backbone, no extra lidar or depth data; trained with synthetic images of several focal lengths.
+  protocol_id: null
+  metric: ap@easy
+  value: 33.61
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. Recall positions not stated. ResNet-50 image backbone, no extra lidar or depth data; trained with synthetic images of several focal lengths.
+  protocol_id: null
+  metric: ap@medium
+  value: 24.4
+  source: Table 3
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. Recall positions not stated. ResNet-50 image backbone, no extra lidar or depth data; trained with synthetic images of several focal lengths.
+  protocol_id: null
+  metric: ap@hard
+  value: 20.8
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The recall positions of the KITTI AP are not stated. nuScenes is evaluated with KITTI-style AP (Tables 5 and A5), not NDS or mAP. Multi-dataset training (Tables 4 and A2: KITTI, nuScenes and Waymo together) is not recorded because those tables do not state the difficulty level or class of the AP. Cross focal length tests (Tables 1 and 2), bird''s-eye-view AP, IoU 0.5, distance ranges and ablations are not recorded. The paper does not say on which images of the Waymo validation set its monocular model is evaluated, so the Waymo values are not recorded.'

@@ -1,0 +1,149 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CLIP-BEVFormer: Enhancing Multi-View Image-Based BEV Detector with Ground Truth Flow'
+  authors:
+  - Chenbin Pan
+  - Burhaneddin Yaman
+  - Senem Velipasalar
+  - Liu Ren
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01441
+  arxiv: '2403.08919'
+method: CLIP-BEVFormer
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVFormer-base + CLIP-BEVFormer (MLP)
+  protocol_stated: Validation set. Camera. BEVFormer-base, ResNet-101, MLP ground-truth encoder in training.
+  protocol_id: null
+  metric: nds
+  value: 56.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer-base + CLIP-BEVFormer (MLP)
+  protocol_stated: Validation set. Camera. BEVFormer-base, ResNet-101, MLP ground-truth encoder in training.
+  protocol_id: null
+  metric: map
+  value: 46.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer-base + CLIP-BEVFormer (LM)
+  protocol_stated: Validation set. Camera. BEVFormer-base, ResNet-101, CLIP language model ground-truth encoder in training.
+  protocol_id: null
+  metric: nds
+  value: 55.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer-base + CLIP-BEVFormer (LM)
+  protocol_stated: Validation set. Camera. BEVFormer-base, ResNet-101, CLIP language model ground-truth encoder in training.
+  protocol_id: null
+  metric: map
+  value: 44.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVerse + CLIP-BEVFormer (LM)
+  protocol_stated: Validation set. Camera. BEVerse, Swin backbone, CLIP language model ground-truth encoder in training.
+  protocol_id: null
+  metric: nds
+  value: 48.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVerse + CLIP-BEVFormer (LM)
+  protocol_stated: Validation set. Camera. BEVerse, Swin backbone, CLIP language model ground-truth encoder in training.
+  protocol_id: null
+  metric: map
+  value: 34.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormerV2 + CLIP-BEVFormer (LM)
+  protocol_stated: Validation set. Camera. BEVFormerV2, ResNet-50, CLIP language model ground-truth encoder in training.
+  protocol_id: null
+  metric: nds
+  value: 44.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormerV2 + CLIP-BEVFormer (LM)
+  protocol_stated: Validation set. Camera. BEVFormerV2, ResNet-50, CLIP language model ground-truth encoder in training.
+  protocol_id: null
+  metric: map
+  value: 37.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer-tiny + CLIP-BEVFormer
+  protocol_stated: Test set. Camera. BEVFormer-tiny, ResNet-50. Ground-truth encoder not stated for this table.
+  protocol_id: null
+  metric: nds
+  value: 41.1
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer-tiny + CLIP-BEVFormer
+  protocol_stated: Test set. Camera. BEVFormer-tiny, ResNet-50. Ground-truth encoder not stated for this table.
+  protocol_id: null
+  metric: map
+  value: 29.3
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer-base + CLIP-BEVFormer
+  protocol_stated: Test set. Camera. BEVFormer-base, ResNet-101. Ground-truth encoder not stated for this table.
+  protocol_id: null
+  metric: nds
+  value: 54.7
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVFormer-base + CLIP-BEVFormer
+  protocol_stated: Test set. Camera. BEVFormer-base, ResNet-101. Ground-truth encoder not stated for this table.
+  protocol_id: null
+  metric: map
+  value: 44.7
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVFormerV2 + CLIP-BEVFormer
+  protocol_stated: Test set. Camera. BEVFormerV2, ResNet-50. Ground-truth encoder not stated for this table.
+  protocol_id: null
+  metric: nds
+  value: 43.6
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVFormerV2 + CLIP-BEVFormer
+  protocol_stated: Test set. Camera. BEVFormerV2, ResNet-50. Ground-truth encoder not stated for this table.
+  protocol_id: null
+  metric: map
+  value: 37.9
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVerse + CLIP-BEVFormer
+  protocol_stated: Test set. Camera. BEVerse, Swin backbone. Ground-truth encoder not stated for this table.
+  protocol_id: null
+  metric: nds
+  value: 52.2
+  source: Table 6
+  checked: false
+- dataset: nuScenes
+  method: BEVerse + CLIP-BEVFormer
+  protocol_stated: Test set. Camera. BEVerse, Swin backbone. Ground-truth encoder not stated for this table.
+  protocol_id: null
+  metric: map
+  value: 37.4
+  source: Table 6
+  checked: false
+notes: Read arXiv v2. A training-time module applied to existing detectors. Two further validation variants (BEVFormer-tiny with MLP, 38.5 NDS, and with LM, 38.8 NDS) are left out by the limit of four. Also reports per-class AP, error terms, robustness with a masked camera view and ablations (not recorded).

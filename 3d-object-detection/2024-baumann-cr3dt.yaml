@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CR3DT: Camera-RADAR Fusion for 3D Detection and Tracking'
+  authors:
+  - Nicolas Baumann
+  - Michael Baumgartner
+  - Edoardo Ghignone
+  - Jonas Kühne
+  - Tobias Fischer
+  - Yung-Hsu Yang
+  - Marc Pollefeys
+  - Michele Magno
+  year: 2024
+  venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+  doi: 10.1109/IROS58592.2024.10801848
+  arxiv: '2403.15313'
+  coverage: partial
+method: CR3DT
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/ETH-PBL/CR3DT
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, images 256x704, single camera frame, five radar sweeps, no CBGS.
+  protocol_id: null
+  metric: nds
+  value: 45.6
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera and radar. ResNet-50 image backbone, images 256x704, single camera frame, five radar sweeps, no CBGS.
+  protocol_id: null
+  metric: map
+  value: 35.1
+  source: Table I
+  checked: false
+notes: Read arXiv v2. Only a part of the paper is on 3D object detection; it also reports tracking on the nuScenes validation set, and mAVE. Table II (fusion ablation) gives 35.15 mAP and 45.61 NDS for the final model, which Table I rounds.

@@ -1,0 +1,152 @@
+schema: literature/1
+paper:
+  type: method
+  title: Unifying Voxel-based Representation with Transformer for 3D Object Detection
+  authors:
+  - Yanwei Li
+  - Yilun Chen
+  - Xiaojuan Qi
+  - Zeming Li
+  - Jian Sun
+  - Jiaya Jia
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.00630'
+  coverage: partial
+method: UVTR
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/dvlab-research/UVTR
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: UVTR-M
+  protocol_stated: Test set. Lidar and camera. ResNet-101 image backbone, V0.075 grid, single model. The table caption says flipping augmentation is adopted for LiDAR.
+  protocol_id: null
+  metric: nds
+  value: 71.1
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: UVTR-M
+  protocol_stated: Test set. Lidar and camera. ResNet-101 image backbone, V0.075 grid, single model. The table caption says flipping augmentation is adopted for LiDAR.
+  protocol_id: null
+  metric: map
+  value: 67.1
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L
+  protocol_stated: Test set. Lidar. V0.075 grid. The table caption says flipping augmentation is adopted for LiDAR. Single model.
+  protocol_id: null
+  metric: nds
+  value: 69.7
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L
+  protocol_stated: Test set. Lidar. V0.075 grid. The table caption says flipping augmentation is adopted for LiDAR. Single model.
+  protocol_id: null
+  metric: map
+  value: 63.9
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L2CS3
+  protocol_stated: Test set. Camera. V2-99 backbone, 3 camera sweeps, knowledge transfer from LiDAR in training, single model.
+  protocol_id: null
+  metric: nds
+  value: 55.1
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L2CS3
+  protocol_stated: Test set. Camera. V2-99 backbone, 3 camera sweeps, knowledge transfer from LiDAR in training, single model.
+  protocol_id: null
+  metric: map
+  value: 47.2
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L2C
+  protocol_stated: Test set. Camera. V2-99 backbone, single frame, knowledge transfer from LiDAR in training, single model.
+  protocol_id: null
+  metric: nds
+  value: 52.2
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L2C
+  protocol_stated: Test set. Camera. V2-99 backbone, single frame, knowledge transfer from LiDAR in training, single model.
+  protocol_id: null
+  metric: map
+  value: 45.2
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: UVTR-M-CBGS
+  protocol_stated: Validation set. Lidar and camera. ResNet-101 image backbone, V0.075 grid, CBGS sampler, single model.
+  protocol_id: null
+  metric: nds
+  value: 70.6
+  source: Table 11
+  checked: false
+- dataset: nuScenes
+  method: UVTR-M-CBGS
+  protocol_stated: Validation set. Lidar and camera. ResNet-101 image backbone, V0.075 grid, CBGS sampler, single model.
+  protocol_id: null
+  metric: map
+  value: 65.9
+  source: Table 11
+  checked: false
+- dataset: nuScenes
+  method: UVTR-M
+  protocol_stated: Validation set. Lidar and camera. ResNet-101 image backbone, V0.075 grid, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 70.2
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: UVTR-M
+  protocol_stated: Validation set. Lidar and camera. ResNet-101 image backbone, V0.075 grid, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 65.4
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L (V0.075)
+  protocol_stated: Validation set. Lidar. V0.075 grid, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 67.7
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L (V0.075)
+  protocol_stated: Validation set. Lidar. V0.075 grid, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 60.9
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L (V0.1)
+  protocol_stated: Validation set. Lidar. V0.1 grid, single model, no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 66.4
+  source: Table 7
+  checked: false
+- dataset: nuScenes
+  method: UVTR-L (V0.1)
+  protocol_stated: Validation set. Lidar. V0.1 grid, single model, no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 59.3
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v2. Table 7 has further camera variants on the validation set (UVTR-C, UVTR-CS, UVTR-L2C, UVTR-L2CS with ResNet-50 or ResNet-101, NDS 41.9 to 48.8) that are not among the four best by NDS. Also not recorded: the error terms, tracking, results by distance, weather and lighting, robustness to dropped views and calibration noise, and ablations on a quarter of the training set.'

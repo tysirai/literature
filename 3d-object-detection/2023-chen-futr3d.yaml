@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FUTR3D: A Unified Sensor Fusion Framework for 3D Detection'
+  authors:
+  - Xuanyao Chen
+  - Tianyuan Zhang
+  - Yue Wang
+  - Yilun Wang
+  - Hang Zhao
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/CVPRW59228.2023.00022
+  arxiv: '2203.10642'
+method: FUTR3D
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: FUTR3D (camera)
+  protocol_stated: Test set. Camera. VoVNet backbone.
+  protocol_id: null
+  metric: nds
+  value: 47.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FUTR3D (camera)
+  protocol_stated: Test set. Camera. VoVNet backbone.
+  protocol_id: null
+  metric: map
+  value: 41.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FUTR3D (LiDAR)
+  protocol_stated: Test set. Lidar. VoxelNet backbone, 0.075 m voxel.
+  protocol_id: null
+  metric: nds
+  value: 69.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FUTR3D (LiDAR)
+  protocol_stated: Test set. Lidar. VoxelNet backbone, 0.075 m voxel.
+  protocol_id: null
+  metric: map
+  value: 65.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FUTR3D (LiDAR and camera)
+  protocol_stated: Test set. Lidar and camera. VoVNet camera backbone, VoxelNet LiDAR backbone with 0.075 m voxel.
+  protocol_id: null
+  metric: nds
+  value: 72.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FUTR3D (LiDAR and camera)
+  protocol_stated: Test set. Lidar and camera. VoVNet camera backbone, VoxelNet LiDAR backbone with 0.075 m voxel.
+  protocol_id: null
+  metric: map
+  value: 69.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: FUTR3D (camera and radar)
+  protocol_stated: Validation set. Camera and radar. ResNet-101 camera backbone.
+  protocol_id: null
+  metric: nds
+  value: 51.1
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: FUTR3D (camera and radar)
+  protocol_stated: Validation set. Camera and radar. ResNet-101 camera backbone.
+  protocol_id: null
+  metric: map
+  value: 39.9
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Six FUTR3D settings are compared on the validation set in Tables 2 and 3; the four with the highest NDS are recorded, and camera only with ResNet-101 and 1-beam LiDAR only are left out. Not recorded: the nuScenes error terms, per-class AP, AP per distance and size, ablations (Tables 7 and 8). The text of Section 4.3 gives 42.1 mAP for the 4-beam LiDAR model, Table 2 gives 44.3. The validation rows with simulated 4-beam and 1-beam lidar are not recorded.'

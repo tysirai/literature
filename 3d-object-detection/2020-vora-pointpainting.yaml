@@ -1,0 +1,133 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PointPainting: Sequential Fusion for 3D Object Detection'
+  authors:
+  - Sourabh Vora
+  - Alex H. Lang
+  - Bassam Helou
+  - Oscar Beijbom
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR42600.2020.00466
+  arxiv: '1911.10150'
+method: PointPainting
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: Painted PointPillars+
+  protocol_stated: Test set. Lidar and camera. Image segmentation network trained on nuImages.
+  protocol_id: null
+  metric: nds
+  value: 58.1
+  source: Table 4
+  checked: false
+- dataset: nuScenes
+  method: Painted PointPillars+
+  protocol_stated: Test set. Lidar and camera. Image segmentation network trained on nuImages.
+  protocol_id: null
+  metric: map
+  value: 46.4
+  source: Table 4
+  checked: false
+- dataset: KITTI
+  method: Painted PointRCNN
+  protocol_stated: Test set. Car. Lidar and camera. R40. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI; detector trained on 6733 samples with a minival of 784.
+  protocol_id: null
+  metric: ap@easy
+  value: 82.11
+  source: Table 8
+  checked: false
+- dataset: KITTI
+  method: Painted PointRCNN
+  protocol_stated: Test set. Car. Lidar and camera. R40. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI; detector trained on 6733 samples with a minival of 784.
+  protocol_id: null
+  metric: ap@medium
+  value: 71.7
+  source: Table 8
+  checked: false
+- dataset: KITTI
+  method: Painted PointRCNN
+  protocol_stated: Test set. Car. Lidar and camera. R40. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI; detector trained on 6733 samples with a minival of 784.
+  protocol_id: null
+  metric: ap@hard
+  value: 67.08
+  source: Table 8
+  checked: false
+- dataset: KITTI
+  method: Painted PointPillars
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI.
+  protocol_id: null
+  metric: ap@easy
+  value: 86.26
+  source: Table 7
+  checked: false
+- dataset: KITTI
+  method: Painted PointPillars
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI.
+  protocol_id: null
+  metric: ap@medium
+  value: 76.77
+  source: Table 7
+  checked: false
+- dataset: KITTI
+  method: Painted PointPillars
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI.
+  protocol_id: null
+  metric: ap@hard
+  value: 70.25
+  source: Table 7
+  checked: false
+- dataset: KITTI
+  method: Painted VoxelNet
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI.
+  protocol_id: null
+  metric: ap@easy
+  value: 87.15
+  source: Table 7
+  checked: false
+- dataset: KITTI
+  method: Painted VoxelNet
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI.
+  protocol_id: null
+  metric: ap@medium
+  value: 76.66
+  source: Table 7
+  checked: false
+- dataset: KITTI
+  method: Painted VoxelNet
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI.
+  protocol_id: null
+  metric: ap@hard
+  value: 74.75
+  source: Table 7
+  checked: false
+- dataset: KITTI
+  method: Painted PointRCNN
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI.
+  protocol_id: null
+  metric: ap@easy
+  value: 88.38
+  source: Table 7
+  checked: false
+- dataset: KITTI
+  method: Painted PointRCNN
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI.
+  protocol_id: null
+  metric: ap@medium
+  value: 77.74
+  source: Table 7
+  checked: false
+- dataset: KITTI
+  method: Painted PointRCNN
+  protocol_stated: Validation set. Car. Lidar and camera. Recall positions not stated. Segmentation network DeepLabv3+ pretrained on Mapillary and finetuned on Cityscapes and KITTI.
+  protocol_id: null
+  metric: ap@hard
+  value: 76.76
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v2. Not recorded: BEV AP (Tables 1 and 2), pedestrian, cyclist and mean AP on KITTI, per class AP on nuScenes, the ablations. Section 5 says that the fully trained Painted PointPillars+ reaches 44.85 mAP and 57.34 NDS on the nuScenes validation set; the value is only in the running text of the ablation study and is not recorded. The paper does not print the car IoU threshold or the validation split of KITTI. The recall positions of the test table follow the supplementary text, which says that KITTI changed to a 40 point interpolated AP.'

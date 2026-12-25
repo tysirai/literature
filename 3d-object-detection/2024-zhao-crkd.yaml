@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CRKD: Enhanced Camera-Radar Object Detection with Cross-Modality Knowledge Distillation'
+  authors:
+  - Lingjun Zhao
+  - Jingyu Song
+  - Katherine A. Skinner
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01465
+  arxiv: '2403.19104'
+method: CRKD
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: CRKD (R50)
+  protocol_stated: Validation set. Camera and radar. R50 image backbone, 256x704 image, single-frame image input, no test-time augmentation, distilled from a LiDAR and camera teacher (BEVFusion).
+  protocol_id: null
+  metric: nds
+  value: 54.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRKD (R50)
+  protocol_stated: Validation set. Camera and radar. R50 image backbone, 256x704 image, single-frame image input, no test-time augmentation, distilled from a LiDAR and camera teacher (BEVFusion).
+  protocol_id: null
+  metric: map
+  value: 43.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRKD (SwinT)
+  protocol_stated: Validation set. Camera and radar. SwinT image backbone, 256x704 image, single-frame image input, no test-time augmentation, distilled from a LiDAR and camera teacher (BEVFusion).
+  protocol_id: null
+  metric: nds
+  value: 57.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRKD (SwinT)
+  protocol_stated: Validation set. Camera and radar. SwinT image backbone, 256x704 image, single-frame image input, no test-time augmentation, distilled from a LiDAR and camera teacher (BEVFusion).
+  protocol_id: null
+  metric: map
+  value: 46.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRKD (SwinT)
+  protocol_stated: Test set. Camera and radar. SwinT image backbone, 256x704 image, single-frame image input, no test-time augmentation, distilled from a LiDAR and camera teacher (BEVFusion).
+  protocol_id: null
+  metric: nds
+  value: 58.7
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: CRKD (SwinT)
+  protocol_stated: Test set. Camera and radar. SwinT image backbone, 256x704 image, single-frame image input, no test-time augmentation, distilled from a LiDAR and camera teacher (BEVFusion).
+  protocol_id: null
+  metric: map
+  value: 48.7
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the nuScenes error terms, AP per class (Table 2), ablations on the validation set (Tables 3 to 5 and 8 to 14) and the breakdowns by range, weather and lighting (Tables 6 and 7).'

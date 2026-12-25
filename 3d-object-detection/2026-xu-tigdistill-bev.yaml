@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TiGDistill-BEV: Multi-View BEV 3D Object Detection via Target Inner-Geometry Learning Distillation'
+  authors:
+  - Shaoqing Xu
+  - Fang Li
+  - Peixiang Huang
+  - Ziying Song
+  - Zhi-Xin Yang
+  year: 2026
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/TCSVT.2025.3596322
+  arxiv: '2412.20911'
+method: TiGDistill-BEV
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/Public-BOTs/TiGDistill-BEV.git
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: BEVDet + TiGDistill-BEV
+  protocol_stated: Validation set. Camera. Swin-T image backbone, 256 x 704 images; CBGS; distilled from a CenterPoint lidar teacher.
+  protocol_id: null
+  metric: nds
+  value: 42.1
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: BEVDet + TiGDistill-BEV
+  protocol_stated: Validation set. Camera. Swin-T image backbone, 256 x 704 images; CBGS; distilled from a CenterPoint lidar teacher.
+  protocol_id: null
+  metric: map
+  value: 33.4
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: BEVDet4D + TiGDistill-BEV
+  protocol_stated: Validation set. Camera. ResNet-101 image backbone, 512 x 1408 images; CBGS; distilled from a CenterPoint lidar teacher.
+  protocol_id: null
+  metric: nds
+  value: 52.0
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: BEVDet4D + TiGDistill-BEV
+  protocol_stated: Validation set. Camera. ResNet-101 image backbone, 512 x 1408 images; CBGS; distilled from a CenterPoint lidar teacher.
+  protocol_id: null
+  metric: map
+  value: 41.2
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth + TiGDistill-BEV
+  protocol_stated: Validation set. Camera. ResNet-101 image backbone, 512 x 1408 images; CBGS; distilled from a CenterPoint lidar teacher.
+  protocol_id: null
+  metric: nds
+  value: 54.4
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth + TiGDistill-BEV
+  protocol_stated: Validation set. Camera. ResNet-101 image backbone, 512 x 1408 images; CBGS; distilled from a CenterPoint lidar teacher.
+  protocol_id: null
+  metric: map
+  value: 44.0
+  source: Table I
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth + TiGDistill-BEV (L to C)
+  protocol_stated: Test set. Camera. ConvNeXt-B image backbone, 640 x 1600 images; CBGS, no test-time augmentation; distilled from a lidar teacher (row L to C).
+  protocol_id: null
+  metric: nds
+  value: 61.9
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth + TiGDistill-BEV (L to C)
+  protocol_stated: Test set. Camera. ConvNeXt-B image backbone, 640 x 1600 images; CBGS, no test-time augmentation; distilled from a lidar teacher (row L to C).
+  protocol_id: null
+  metric: map
+  value: 53.2
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth + TiGDistill-BEV (L + C to C)
+  protocol_stated: Test set. Camera. ConvNeXt-B image backbone, 640 x 1600 images; CBGS, no test-time augmentation; distilled from a BEVFusion lidar and camera teacher (row L + C to C).
+  protocol_id: null
+  metric: nds
+  value: 62.8
+  source: Table II
+  checked: false
+- dataset: nuScenes
+  method: BEVDepth + TiGDistill-BEV (L + C to C)
+  protocol_stated: Test set. Camera. ConvNeXt-B image backbone, 640 x 1600 images; CBGS, no test-time augmentation; distilled from a BEVFusion lidar and camera teacher (row L + C to C).
+  protocol_id: null
+  metric: map
+  value: 53.9
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. Tables I and II also report the nuScenes error terms. Ablation tables (III to XIII: other teachers, backbones, resolutions, training without CBGS, distance ranges, classes) are not recorded. Section IV.C says BEVFusion is the teacher for the test set and also reports a lidar-based teacher for the L to C row without naming it. Section IV.B says CBGS is employed in Table 1 and for the test model and not used for other results. The paper also reports depth estimation metrics.'

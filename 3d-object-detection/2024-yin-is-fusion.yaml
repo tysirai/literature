@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'IS-Fusion: Instance-Scene Collaborative Fusion for Multimodal 3D Object Detection'
+  authors:
+  - Junbo Yin
+  - Jianbing Shen
+  - Runnan Chen
+  - Wei Li
+  - Ruigang Yang
+  - Pascal Frossard
+  - Wenguan Wang
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52733.2024.01412
+  arxiv: '2403.15241'
+method: IS-Fusion
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/yinjunbo/IS-Fusion
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: IS-Fusion
+  protocol_stated: Test set. Lidar and camera. Swin-T image encoder, image size 384 x 1056.
+  protocol_id: null
+  metric: nds
+  value: 75.2
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: IS-Fusion
+  protocol_stated: Test set. Lidar and camera. Swin-T image encoder, image size 384 x 1056.
+  protocol_id: null
+  metric: map
+  value: 73.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: IS-Fusion†
+  protocol_stated: Test set. Lidar and camera. Test-time augmentation and model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 77.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: IS-Fusion†
+  protocol_stated: Test set. Lidar and camera. Test-time augmentation and model ensemble.
+  protocol_id: null
+  metric: map
+  value: 76.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: IS-Fusion
+  protocol_stated: Validation set. Lidar and camera. Swin-T image encoder.
+  protocol_id: null
+  metric: nds
+  value: 74.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: IS-Fusion
+  protocol_stated: Validation set. Lidar and camera. Swin-T image encoder.
+  protocol_id: null
+  metric: map
+  value: 72.8
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The image encoder is pretrained on nuImages. IS-Fusion† is the row that Table 1 marks as using test-time augmentation and model ensemble. Also reports AP per class on the test set and ablations on the validation set (image encoder and resolution, components, hyperparameters).

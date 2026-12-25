@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CRAFT: Camera-Radar 3D Object Detection with Spatio-Contextual Fusion Transformer'
+  authors:
+  - Youngseok Kim
+  - Sanmin Kim
+  - Jun Won Choi
+  - Dongsuk Kum
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2209.06535'
+method: CRAFT
+taxonomy:
+  task: 3d-object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Test set. Camera and radar. DLA34 image backbone, 448 x 800 input, single camera frame, six accumulated radar sweeps, image flipping test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 52.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera and radar. DLA34 image backbone, 448 x 800 input, single camera frame, six accumulated radar sweeps, image flipping test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 41.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera and radar. DLA34 image backbone, 448 x 800 input, single camera frame, six accumulated radar sweeps, image flipping test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 51.7
+  source: Table 5
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera and radar. DLA34 image backbone, 448 x 800 input, single camera frame, six accumulated radar sweeps, image flipping test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 41.1
+  source: Table 5
+  checked: false
+notes: Read arXiv v2. Also reports error terms, the AP per class (Table 2) and Car AP per distance threshold (Table 6) on nuScenes. The camera-only baseline CRAFT-I is not recorded. The mAP of CRAFT is 41.1 on both the test set and the validation set, as printed.

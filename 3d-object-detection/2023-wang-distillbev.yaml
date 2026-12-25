@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DistillBEV: Boosting Multi-Camera 3D Object Detection with Cross-Modal Knowledge Distillation'
+  authors:
+  - Zeyu Wang
+  - Dingwen Li
+  - Chenxu Luo
+  - Cihang Xie
+  - Xiaodong Yang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.00793
+  arxiv: '2309.15109'
+method: DistillBEV
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/qcraftai/distill-bev
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: DistillBEV (BEVDepth R101)
+  protocol_stated: Validation set. Camera. BEVDepth student, ResNet-101 backbone, distilled from a lidar-based teacher in training.
+  protocol_id: null
+  metric: map
+  value: 45.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: DistillBEV (BEVDepth R101)
+  protocol_stated: Validation set. Camera. BEVDepth student, ResNet-101 backbone, distilled from a lidar-based teacher in training.
+  protocol_id: null
+  metric: nds
+  value: 54.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: DistillBEV (BEVFormer R101)
+  protocol_stated: Validation set. Camera. BEVFormer student, ResNet-101 backbone, distilled from a lidar-based teacher in training.
+  protocol_id: null
+  metric: map
+  value: 44.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: DistillBEV (BEVFormer R101)
+  protocol_stated: Validation set. Camera. BEVFormer student, ResNet-101 backbone, distilled from a lidar-based teacher in training.
+  protocol_id: null
+  metric: nds
+  value: 54.5
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: DistillBEV (BEVDepth R50)
+  protocol_stated: Validation set. Camera. BEVDepth student, ResNet-50 backbone, distilled from a lidar-based teacher in training.
+  protocol_id: null
+  metric: map
+  value: 40.3
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: DistillBEV (BEVDepth R50)
+  protocol_stated: Validation set. Camera. BEVDepth student, ResNet-50 backbone, distilled from a lidar-based teacher in training.
+  protocol_id: null
+  metric: nds
+  value: 51.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: DistillBEV (BEVFormer R50)
+  protocol_stated: Validation set. Camera. BEVFormer student, ResNet-50 backbone, distilled from a lidar-based teacher in training.
+  protocol_id: null
+  metric: map
+  value: 36.7
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: DistillBEV (BEVFormer R50)
+  protocol_stated: Validation set. Camera. BEVFormer student, ResNet-50 backbone, distilled from a lidar-based teacher in training.
+  protocol_id: null
+  metric: nds
+  value: 47.6
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: DistillBEV (BEVDepth Swin-B)
+  protocol_stated: Test set. Camera. BEVDepth student, Swin-B backbone pretrained on ImageNet-22K, 640x1600 images, distilled from a lidar-based teacher in training. No model ensemble and no test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 52.5
+  source: Table 3
+  checked: false
+- dataset: nuScenes
+  method: DistillBEV (BEVDepth Swin-B)
+  protocol_stated: Test set. Camera. BEVDepth student, Swin-B backbone pretrained on ImageNet-22K, 640x1600 images, distilled from a lidar-based teacher in training. No model ensemble and no test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 61.2
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the teacher and student combinations of Table 1 (BEVDet and BEVDet4D students among them), the ablations (Tables 4 to 10), the AP per class (Table 5) and the error terms. The teacher of Table 2 is not named per row; its ResNet-50 values equal the rows of Table 1 with the MVP (lidar and camera) teacher. Table 7 prints an NDS of 48.9 for the BEVDepth student with the CenterPoint teacher at the default weights, Table 1 prints 49.8.'

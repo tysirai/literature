@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ProposalContrast: Unsupervised Pre-training for LiDAR-based 3D Object Detection'
+  authors:
+  - Junbo Yin
+  - Dingfu Zhou
+  - Liangjun Zhang
+  - Jin Fang
+  - Cheng-Zhong Xu
+  - Jianbing Shen
+  - Wenguan Wang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.12654'
+method: ProposalContrast
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/yinjunbo/ProposalContrast
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  method: PointRCNN + ProposalContrast
+  protocol_stated: Validation set. Car. Lidar. R40. Split of 3,712 and 3,769 samples. Backbone pre-trained without labels on the Waymo training set, fine-tuned on 100% of the KITTI training labels.
+  protocol_id: null
+  metric: ap@easy
+  value: 89.51
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: PointRCNN + ProposalContrast
+  protocol_stated: Validation set. Car. Lidar. R40. Split of 3,712 and 3,769 samples. Backbone pre-trained without labels on the Waymo training set, fine-tuned on 100% of the KITTI training labels.
+  protocol_id: null
+  metric: ap@medium
+  value: 80.23
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: PointRCNN + ProposalContrast
+  protocol_stated: Validation set. Car. Lidar. R40. Split of 3,712 and 3,769 samples. Backbone pre-trained without labels on the Waymo training set, fine-tuned on 100% of the KITTI training labels.
+  protocol_id: null
+  metric: ap@hard
+  value: 77.96
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: PV-RCNN + ProposalContrast
+  protocol_stated: Validation set. Car. Lidar. R40. Split of 3,712 and 3,769 samples. Backbone pre-trained without labels on the Waymo training set, fine-tuned on 100% of the KITTI training labels.
+  protocol_id: null
+  metric: ap@easy
+  value: 92.45
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: PV-RCNN + ProposalContrast
+  protocol_stated: Validation set. Car. Lidar. R40. Split of 3,712 and 3,769 samples. Backbone pre-trained without labels on the Waymo training set, fine-tuned on 100% of the KITTI training labels.
+  protocol_id: null
+  metric: ap@medium
+  value: 84.72
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  method: PV-RCNN + ProposalContrast
+  protocol_stated: Validation set. Car. Lidar. R40. Split of 3,712 and 3,769 samples. Backbone pre-trained without labels on the Waymo training set, fine-tuned on 100% of the KITTI training labels.
+  protocol_id: null
+  metric: ap@hard
+  value: 82.47
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The paper states 40 recall positions as the usual choice for mAP on KITTI and does not repeat it in the caption of Table 1. Not recorded: KITTI with 20% and 50% of the labels, pedestrian and cyclist; Waymo Table 2 (fine-tuning on 20% of the training samples); Waymo Table 3 (label fractions of one half of the training set, so that 100% there is 399 of the 798 scenes); ONCE; ablations.'

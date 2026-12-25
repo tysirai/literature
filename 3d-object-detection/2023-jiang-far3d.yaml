@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Far3D: Expanding the Horizon for Surround-view 3D Object Detection'
+  authors:
+  - Xiaohui Jiang
+  - Shuailin Li
+  - Yingfei Liu
+  - Shihao Wang
+  - Fan Jia
+  - Tiancai Wang
+  - Lijin Han
+  - Xiangyu Zhang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2308.09616'
+method: Far3D
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/megvii-research/Far3D
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512x1408, temporal modeling, perspective-view pretraining. printed as 0.510.
+  protocol_id: null
+  metric: map
+  value: 51.0
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Validation set. Camera. ResNet101 backbone, image size 512x1408, temporal modeling, perspective-view pretraining. printed as 0.594.
+  protocol_id: null
+  metric: nds
+  value: 59.4
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. ViT-L backbone pretrained on Objects365 and COCO, image size 1536x1536, temporal modeling. printed as 0.635.
+  protocol_id: null
+  metric: map
+  value: 63.5
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  protocol_stated: Test set. Camera. ViT-L backbone pretrained on Objects365 and COCO, image size 1536x1536, temporal modeling. printed as 0.687.
+  protocol_id: null
+  metric: nds
+  value: 68.7
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. The main results of the paper are on Argoverse 2 (not recorded). On nuScenes it also reports the error terms, not recorded.

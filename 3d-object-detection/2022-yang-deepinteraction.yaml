@@ -1,0 +1,128 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeepInteraction: 3D Object Detection via Modality Interaction'
+  authors:
+  - Zeyu Yang
+  - Jiaqi Chen
+  - Zhenwei Miao
+  - Wei Li
+  - Xiatian Zhu
+  - Li Zhang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2208.11112'
+method: DeepInteraction
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/fudan-zvg/DeepInteraction
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes
+  method: DeepInteraction-base
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone pretrained on COCO and nuImages, VoxelNet lidar backbone, no test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 72.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-base
+  protocol_stated: Validation set. Lidar and camera. ResNet-50 image backbone pretrained on COCO and nuImages, VoxelNet lidar backbone, no test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: map
+  value: 69.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-base
+  protocol_stated: Test set. Lidar and camera. ResNet-50 image backbone pretrained on COCO and nuImages, VoxelNet lidar backbone, no test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 73.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-base
+  protocol_stated: Test set. Lidar and camera. ResNet-50 image backbone pretrained on COCO and nuImages, VoxelNet lidar backbone, no test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: map
+  value: 70.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-large
+  protocol_stated: Validation set. Lidar and camera. Swin-Tiny image backbone, VoxelNet lidar backbone, test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 74.4
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-large
+  protocol_stated: Validation set. Lidar and camera. Swin-Tiny image backbone, VoxelNet lidar backbone, test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 72.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-large
+  protocol_stated: Test set. Lidar and camera. Swin-Tiny image backbone, VoxelNet lidar backbone, test-time augmentation.
+  protocol_id: null
+  metric: nds
+  value: 75.5
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-large
+  protocol_stated: Test set. Lidar and camera. Swin-Tiny image backbone, VoxelNet lidar backbone, test-time augmentation.
+  protocol_id: null
+  metric: map
+  value: 74.1
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-e
+  protocol_stated: Validation set. Lidar and camera. Swin-Tiny image backbone, VoxelNet lidar backbone, test-time augmentation and model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 75.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-e
+  protocol_stated: Validation set. Lidar and camera. Swin-Tiny image backbone, VoxelNet lidar backbone, test-time augmentation and model ensemble.
+  protocol_id: null
+  metric: map
+  value: 73.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-e
+  protocol_stated: Test set. Lidar and camera. Swin-Tiny image backbone, VoxelNet lidar backbone, test-time augmentation and model ensemble.
+  protocol_id: null
+  metric: nds
+  value: 76.3
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-e
+  protocol_stated: Test set. Lidar and camera. Swin-Tiny image backbone, VoxelNet lidar backbone, test-time augmentation and model ensemble.
+  protocol_id: null
+  metric: map
+  value: 75.6
+  source: Table 1
+  checked: false
+- dataset: nuScenes
+  method: DeepInteraction-e
+  protocol_stated: Test set. Lidar and camera. Swin-Tiny image backbone, VoxelNet lidar backbone, test-time augmentation and model ensemble.
+  protocol_id: null
+  metric: map
+  value: 75.7
+  source: Table 7
+  checked: false
+  notes: Table 7 prints mAP 75.7 for this setting, Table 1 prints 75.6.
+notes: 'Read arXiv v4. Table 6 (comparison with the LiDAR-only baseline, validation split) prints NDS 72.7 for DeepInteraction, while Tables 1 to 4 print 72.6; the 72.7 is not recorded. Not recorded: AP per class and the ablations.'

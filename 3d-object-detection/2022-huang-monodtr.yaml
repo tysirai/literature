@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MonoDTR: Monocular 3D Object Detection with Depth-Aware Transformer'
+  authors:
+  - Kuan-Chih Huang
+  - Tsung-Han Wu
+  - Hung-Ting Su
+  - Winston H. Hsu
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52688.2022.00398
+  arxiv: '2203.10981'
+method: MonoDTR
+taxonomy:
+  task: 3d-object-detection
+code: https://github.com/kuanchihhuang/MonoDTR
+weights: null
+tysirai_model: null
+results:
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. DLA-102 backbone, lidar depth supervision in training, 288x1280 images.
+  protocol_id: null
+  metric: ap@easy
+  value: 21.99
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. DLA-102 backbone, lidar depth supervision in training, 288x1280 images.
+  protocol_id: null
+  metric: ap@medium
+  value: 15.39
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Test set. Car. Camera. R40. DLA-102 backbone, lidar depth supervision in training, 288x1280 images.
+  protocol_id: null
+  metric: ap@hard
+  value: 12.73
+  source: Table 1
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. R40. DLA-102 backbone, lidar depth supervision in training, 288x1280 images. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@easy
+  value: 24.52
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. R40. DLA-102 backbone, lidar depth supervision in training, 288x1280 images. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@medium
+  value: 18.57
+  source: Table 2
+  checked: false
+- dataset: KITTI
+  protocol_stated: Validation set. Car. Camera. R40. DLA-102 backbone, lidar depth supervision in training, 288x1280 images. Split of 3,712 and 3,769 samples.
+  protocol_id: null
+  metric: ap@hard
+  value: 15.51
+  source: Table 2
+  checked: false
+- dataset: nuScenes
+  method: MonoDTR (on FCOS3D)
+  protocol_stated: Validation set. Camera. Depth-aware modules built on FCOS3D, trained for 12 epochs (supplementary material).
+  protocol_id: null
+  metric: nds
+  value: 40.1
+  source: Table 9
+  checked: false
+- dataset: nuScenes
+  method: MonoDTR (on FCOS3D)
+  protocol_stated: Validation set. Camera. Depth-aware modules built on FCOS3D, trained for 12 epochs (supplementary material).
+  protocol_id: null
+  metric: map
+  value: 33.8
+  source: Table 9
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Not recorded: bird''s-eye-view AP, IoU 0.5, Pedestrian and Cyclist, the ablations, and the depth-aware modules added to M3D-RPN, GAC and MonoDLE (Table 6).'
