@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Regressing Robust and Discriminative 3D Morphable Models with a Very Deep Neural Network
+  authors:
+  - Anh Tuan Tran
+  - Tal Hassner
+  - Iacopo Masi
+  - Gerard Medioni
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2017.163
+  arxiv: '1612.04904'
+  coverage: partial
+method: CNN3DMM
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MICC-Florence
+  protocol_stated: 'Condition not stated. Single view: the most frontal frame of each MICC video. The reconstruction and the scan are cropped at a radius of 95mm around the tip of the nose and globally aligned using the standard, rigid iterative closest point (ICP) method.'
+  protocol_id: null
+  metric: rmse
+  value: 1.57
+  source: Table 1, row Us, column 3DRMSE
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: 'Condition not stated. Multi frame: the entire videos, with the 3DMM estimates of their frames pooled with equal weights. The reconstruction and the scan are cropped at a radius of 95mm around the tip of the nose and globally aligned using the standard, rigid iterative closest point (ICP) method.'
+  protocol_id: null
+  metric: rmse
+  value: 1.53
+  source: Table 1, row Us +pool, column 3DRMSE
+  checked: false
+notes: 'Read arXiv v1. Table 1 gives the 3D RMSE on MICC Florence (recorded). Not recorded: the RMSE, log10 and Rel columns, which are computed on depth maps and have no millimetre unit; the Sec. column (time per image); the rows of the baselines (generic model, 3DMM fitting [31], flow-based [12], [18], [2], 3DDFA [45]); and the standard deviations. The paper also reports face recognition on LFW, YTF and IJB-A (Table 2, Figure 4), which is not recorded, so the paper is partly on the task. The footnote on the first page points to a project page (www.openu.ac.il/home/hassner/projects/CNN3DMM) that the paper gives for updates; it is not recorded as code.'

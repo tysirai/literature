@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning 3D Face Reconstruction with a Pose Guidance Network
+  authors:
+  - Pengpeng Liu
+  - Xintong Han
+  - Michael Lyu
+  - Irwin King
+  - Jia Xu
+  year: 2021
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-69541-5_10
+  arxiv: '2010.04384'
+method: PGN
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000-3D-Recon
+  protocol_stated: Dense 3D. Error over about 45k points of the face mesh, following PRN, normalized by the outer interocular distance; the paper does not state an alignment.
+  protocol_id: null
+  metric: nme
+  value: 3.31
+  source: Section 4, Quantitative 3D Face Reconstruction Results (text), and the legend of Fig. 3(b)
+  checked: false
+  notes: The text and the legend name the row Ours. The paper does not say whether it is the PGN or the 3DMM variant of its Fig. 3(a).
+- dataset: MICC-Florence
+  protocol_stated: Cooperative. Column Indoor-Cooperative of Table 1 (mean point-to-plane error on the Florence dataset); the paper gives no further setup.
+  protocol_id: null
+  metric: mae
+  value: 1.122
+  source: Table 1 (row Ours, Indoor-Cooperative, Mean)
+  checked: false
+  notes: The table prints no unit; the Florence error is read as mm. The std (0.219) is not recorded.
+- dataset: MICC-Florence
+  protocol_stated: Indoor. Column PTZ-Indoor of Table 1 (the paper's label for the indoor PTZ condition; mean point-to-plane error on the Florence dataset); the paper gives no further setup.
+  protocol_id: null
+  metric: mae
+  value: 1.161
+  source: Table 1 (row Ours, PTZ-Indoor, Mean)
+  checked: false
+  notes: The table prints no unit; the Florence error is read as mm. The std (0.224) is not recorded.
+notes: Read arXiv v1. Florence (Table 1) reports a mean point-to-plane error on two Florence conditions, recorded as mae (the table prints no unit). The FaceWarehouse per-vertex error (Table 2, in mm) is not recorded. The 68-landmark NME (Fig. 3(a)) is sparse and is not recorded. The ablation study on Florence and the values of other methods (for example PRN at 3.96 in the text) are not recorded. The paper gives no link to code or weights.

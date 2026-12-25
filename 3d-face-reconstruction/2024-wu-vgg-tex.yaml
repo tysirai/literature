@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VGG-Tex: A Vivid Geometry-Guided Facial Texture Estimation Model for High Fidelity Monocular 3D Face Reconstruction'
+  authors:
+  - Haoyu Wu
+  - Ziqiao Peng
+  - Xukun Zhou
+  - Yunfei Cheng
+  - Jun He
+  - Hongyan Liu
+  - Zhaoxin Fan
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.09740'
+method: VGG-Tex
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: Set not stated. The paper does not state whether the evaluation is metrical or non-metrical, nor the alignment; one input image.
+  protocol_id: null
+  metric: median_error
+  value: 0.91
+  source: Table 2
+  checked: false
+- dataset: NoW
+  protocol_stated: Set not stated. The paper does not state whether the evaluation is metrical or non-metrical, nor the alignment; one input image.
+  protocol_id: null
+  metric: mae
+  value: 1.13
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Table 2 gives the NoW geometry comparison (median, mean and standard deviation) with Deep3D, DECA, MICA and the proposed model; the table prints no unit, and the NoW distances are in millimetres by the benchmark definition. The standard deviation is not recorded, and the rows of the other methods are not recorded. Table 1 is a texture comparison on NoW (SSIM, FID, LPIPS and ID) and is not recorded. The paper also reports texture results on FHQ-UV and VGGFace2 and ablations (Table 3 and Table 4), which are not recorded. The model is trained on FFHQ and VGGFace2.

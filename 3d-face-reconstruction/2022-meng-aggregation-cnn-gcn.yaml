@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: 3D Dense Face Alignment with Fused Features by Aggregating CNNs and GCNs
+  authors:
+  - Yanda Meng
+  - Xu Chen
+  - Dongxu Gao
+  - Yitian Zhao
+  - Xiaoyun Yang
+  - Yihong Qiao
+  - Xiaowei Huang
+  - Yalin Zheng
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.04643'
+method: Aggregation CNN-GCN
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MICC-Florence
+  protocol_stated: Rendered scans. Florence scans rendered to images following the experimental settings of PRN; NME normalized by the outer interocular distance of the 3D coordinates; the bounding box of the ground-truth point cloud crops the rendered image to 256 x 256; 19K points of the face region for evaluation (as chosen in VRN).
+  protocol_id: null
+  metric: nme
+  value: 3.43
+  source: Legend of Figure 5 (b)
+  checked: false
+  notes: The text calls the metric a normalized mean squared error, while the figure axis and legend name it NME normalized by outer interocular distance; recorded as nme. Other legend entries (3DDFA 6.39, VRN 5.27, PRN 3.76) are other methods and not recorded.
+notes: 'Read arXiv v1. The sparse alignment of 68 points on AFLW2000-3D (Table I, NME normalized by the bounding box) is not recorded, as it is another topic. The dense alignment on AFLW2000-3D (about 45K points) is printed in the legends of Figure 6 (c) and (d); only the 3D value of the paper''s model (Ours 2.59, Figure 6 d) is recorded, as dense 3D, and the 2D value (1.84, Figure 6 c) is not. The reconstruction on MICC Florence is the legend of Figure 5 (b) (Ours 3.43, recorded as nme); the other legend entries are other methods and are not recorded. The text gives an average NME over sparse and dense alignment for the loss comparison (Section V.C), not recorded because it mixes two tasks. Also reported: AFLW-LFPA (sparse, 34 points) and the running time per image (Table II). The value in the legend of Figure 6 (d) (2.59) is the dense face alignment error and is not recorded.'

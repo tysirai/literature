@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: Riggable 3D Face Reconstruction via In-Network Optimization
+  authors:
+  - Ziqian Bai
+  - Zhaopeng Cui
+  - Xiaoming Liu
+  - Ping Tan
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00615
+  arxiv: '2104.03493'
+method: in-network optimization
+taxonomy:
+  task: 3d-face-reconstruction
+code: https://github.com/zqbai-jeremy/INORig
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: 'Set not stated. Neutral shapes of the 100 subjects and 2,054 images of the NoW benchmark, reconstructed in two-image runs: the images are grouped in the four categories of the benchmark (neutral, expression, occlusion, selfie), each category is run separately, and when only one image is available it is flipped horizontally to give a second input image. Errors are computed as in Sanyal et al. [34], per image. The paper does not state whether the alignment is metrical or non-metrical.'
+  protocol_id: null
+  metric: mae
+  value: 1.33
+  source: Table 3, row Multi Views, Ours, column NoW Dataset Mean
+  checked: false
+  notes: The mean is recorded as mae; the standard deviation (0.28) is not recorded. The other rows of Table 3 are single-image methods of other papers and are not recorded.
+notes: 'Read arXiv v1. The paper proposes a method that estimates a riggable personalized 3D face and per-image reconstructions from monocular images or videos, with an in-network optimization of the rig; the code link is printed in the caption of Figure 1. Recorded here: the mean of the NoW neutral-shape geometry error (Table 3). Not recorded: the scan-to-mesh errors on BU3DFE and Bosphorus, with the protocols of Bai et al. and of Tewari et al. (Tables 1 and 2, mean and standard deviation, not among the three test sets); the regression baseline on Bosphorus (Table 4) and the self-retargeting geometry errors (Table 5); and the 3D face verification accuracy on LFW (81.4 percent for Ours(R), 81.0 percent for Shang et al.), which is not a geometry measure. The ICP alignment and point-to-plane distances of the scan comparison are described in Section 4.1 and are not needed for the NoW value.'

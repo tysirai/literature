@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 3D Face Reconstruction Using A Spectral-Based Graph Convolution Encoder
+  authors:
+  - Haoxin Xu
+  - Zezheng Zhao
+  - Yuxin Cao
+  - Chunyu Chen
+  - Hao Ge
+  - Ziyao Liu
+  year: 2024
+  venue: Companion Proceedings of the ACM Web Conference 2024
+  doi: 10.1145/3589335.3651460
+  arxiv: '2403.05218'
+method: Spectral-Based Graph Convolution Encoder
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: 'Test set. Non-metrical evaluation: the reconstructed mesh is rigidly aligned with the scan and the scale is calculated, as the paper states; one monocular image.'
+  protocol_id: null
+  metric: median_error
+  value: 0.93
+  source: Table 1
+  checked: false
+- dataset: NoW
+  protocol_stated: 'Test set. Non-metrical evaluation: the reconstructed mesh is rigidly aligned with the scan and the scale is calculated, as the paper states; one monocular image.'
+  protocol_id: null
+  metric: mae
+  value: 1.15
+  source: Table 1
+  checked: false
+- dataset: NoW
+  protocol_stated: 'Test set. Metrical evaluation: the reconstructed mesh is rigidly aligned with the scan and the scale is not calculated, as the paper states; one monocular image.'
+  protocol_id: null
+  metric: median_error
+  value: 1.14
+  source: Table 1
+  checked: false
+- dataset: NoW
+  protocol_stated: 'Test set. Metrical evaluation: the reconstructed mesh is rigidly aligned with the scan and the scale is not calculated, as the paper states; one monocular image.'
+  protocol_id: null
+  metric: mae
+  value: 1.45
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Table 1 gives the NoW median, mean and standard deviation in mm for the non-metrical and the metrical evaluation; the standard deviations are not recorded. The rows of PRNet, Deep3DFaceRecon, RingNet, DECA, FOCUS, AlbedoGAN and MICA are other methods and are not recorded. The paper states that the MICA row was re-run by the authors on the available subset of its training data. The training data are FaceWarehouse, LYHM, Stirling and Florence; the paper reports no value on MICC Florence or on the other test sets. The paper gives no name for its model.

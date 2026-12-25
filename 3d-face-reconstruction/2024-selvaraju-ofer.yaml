@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'OFER: Occluded Face Expression Reconstruction'
+  authors:
+  - Pratheba Selvaraju
+  - Victoria Fernandez Abrevaya
+  - Timo Bolkart
+  - Rick Akkerman
+  - Tianyu Ding
+  - Faezeh Amjadi
+  - Ilya Zharkov
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2410.21629'
+method: OFER
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: Validation set. Non-metrical evaluation, as the caption of Table 2 states, on the Both column (the unoccluded and the occluded subsets together), for the sample that the ranking network selects from 100 generated samples (OFER-rank).
+  protocol_id: null
+  metric: median_error
+  value: 0.98
+  source: Table 2
+  checked: false
+  notes: Table 2 names the measure MSE and prints no unit; recorded as the NoW median.
+- dataset: NoW
+  protocol_stated: Validation set. Non-metrical evaluation, as the caption of Table 2 states, on the Both column (the unoccluded and the occluded subsets together), for the sample that the ranking network selects from 100 generated samples (OFER-rank).
+  protocol_id: null
+  metric: mae
+  value: 1.21
+  source: Table 2
+  checked: false
+  notes: Table 2 names the measure MSE and prints no unit; recorded as the NoW mean.
+- dataset: NoW
+  protocol_stated: Test set. Metrical evaluation (no scale in the alignment), as the caption of Table 12 states, for the sample selected by ranking, row OFER (4DS) (sample selected by ranking).
+  protocol_id: null
+  metric: median_error
+  value: 1.27
+  source: Table 12 (supplementary material, page 3)
+  checked: false
+- dataset: NoW
+  protocol_stated: Test set. Metrical evaluation (no scale in the alignment), as the caption of Table 12 states, for the sample selected by ranking, row OFER (4DS) (sample selected by ranking).
+  protocol_id: null
+  metric: mae
+  value: 1.64
+  source: Table 12 (supplementary material, page 3)
+  checked: false
+notes: 'Read arXiv v2. NoW validation (Table 2): the Both column is recorded; the Unoccluded and Occluded columns are not. NoW test (Table 12 of the supplementary material, metrical, in millimetres): the row is named OFER (4DS) (sample selected by ranking) there and OFER-rank in Table 2; the paper does not state that these are the same model. Not recorded: the rows OFER-min and OFER-avg of Table 2 (minimum and average over the 100 samples), the ablation rows of Table 1, and the rows of the other methods. Other measures and benchmarks, not recorded: the CO-545 dataset that the paper builds on CoMA (the error over the visible vertices), the Dey et al. dataset and the occlusion images of Erakiotan et al. (no 3D ground truth), and the expression reconstructions (Tables 4 and 5). Florence is used only to train and validate the ranking network, not as a test set.'

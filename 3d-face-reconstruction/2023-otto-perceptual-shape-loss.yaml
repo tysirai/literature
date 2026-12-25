@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Perceptual Shape Loss for Monocular 3D Face Reconstruction
+  authors:
+  - C. Otto
+  - P. Chandran
+  - G. Zoss
+  - M. Gross
+  - P. Gotardo
+  - D. Bradley
+  year: 2023
+  venue: Computer Graphics Forum
+  doi: 10.1111/cgf.14945
+  arxiv: '2310.19580'
+method: Perceptual shape loss (PSL)
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  method: Lfull (Ours)
+  protocol_stated: Validation set. Non-metrical NoW benchmark, single image. Optimization of the model parameters from the DECA initialization, 60 iterations, with the perceptual shape loss.
+  protocol_id: null
+  metric: median_error
+  value: 1.1226
+  source: Table 1, Full (Med/Mean/Std)
+  checked: false
+- dataset: NoW
+  method: Lfull (Ours)
+  protocol_stated: Validation set. Non-metrical NoW benchmark, single image. Optimization of the model parameters from the DECA initialization, 60 iterations, with the perceptual shape loss.
+  protocol_id: null
+  metric: mae
+  value: 1.3983
+  source: Table 1, Full (Med/Mean/Std)
+  checked: false
+- dataset: NoW
+  method: PSL - Lfull (Ours)
+  protocol_stated: 'Validation set. Non-metrical NoW benchmark, single image. Inference: DECA regression network fine-tuned with the perceptual shape loss on 2000 frontal CelebAMask-HQ images.'
+  protocol_id: null
+  metric: median_error
+  value: 1.0812
+  source: Table 1, Full (Med/Mean/Std)
+  checked: false
+- dataset: NoW
+  method: PSL - Lfull (Ours)
+  protocol_stated: 'Validation set. Non-metrical NoW benchmark, single image. Inference: DECA regression network fine-tuned with the perceptual shape loss on 2000 frontal CelebAMask-HQ images.'
+  protocol_id: null
+  metric: mae
+  value: 1.3573
+  source: Table 1, Full (Med/Mean/Std)
+  checked: false
+- dataset: NoW
+  method: Lfull (Ours)
+  protocol_stated: Test set. Non-metrical NoW benchmark, single image. Optimization of the model parameters from the DECA initialization, 60 iterations, with the perceptual shape loss.
+  protocol_id: null
+  metric: median_error
+  value: 1.0818
+  source: Table 2, median and mean
+  checked: false
+- dataset: NoW
+  method: Lfull (Ours)
+  protocol_stated: Test set. Non-metrical NoW benchmark, single image. Optimization of the model parameters from the DECA initialization, 60 iterations, with the perceptual shape loss.
+  protocol_id: null
+  metric: mae
+  value: 1.3693
+  source: Table 2, median and mean
+  checked: false
+- dataset: NoW
+  method: PSL - Lfull (Ours)
+  protocol_stated: 'Test set. Non-metrical NoW benchmark, single image. Inference: DECA regression network fine-tuned with the perceptual shape loss on 2000 frontal CelebAMask-HQ images.'
+  protocol_id: null
+  metric: median_error
+  value: 1.0902
+  source: Table 2, median and mean
+  checked: false
+- dataset: NoW
+  method: PSL - Lfull (Ours)
+  protocol_stated: 'Test set. Non-metrical NoW benchmark, single image. Inference: DECA regression network fine-tuned with the perceptual shape loss on 2000 frontal CelebAMask-HQ images.'
+  protocol_id: null
+  metric: mae
+  value: 1.3661
+  source: Table 2, median and mean
+  checked: false
+notes: 'Read arXiv v1. The NoW values are the Full column (all four sub-challenges) of Table 1 (validation set) and Table 2 (test set), in mm. The median is recorded as median_error and the mean as mae; the standard deviation is not recorded. The optimization rows name the loss as in the table (Lfull (Ours), Lcompact (Ours)); the inference rows are the PSL models. Not recorded: the sub-challenge columns, the Lbase ablation rows, the DECA, EMOCA and SPECTRE rows, and the REALY benchmark (Table 3, frontal and side views), which is not in this round. Of the two variants of the loss, the rows of the full one are recorded; the rows of the compact one are not.'

@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Joint 3D Face Reconstruction and Dense Alignment with Position Map Regression Network
+  authors:
+  - Yao Feng
+  - Fan Wu
+  - Xiaohu Shao
+  - Yanfeng Wang
+  - Xi Zhou
+  year: 2018
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-01264-9_33
+  arxiv: '1803.07835'
+method: PRN
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: AFLW2000-3D-Recon
+  protocol_stated: Dense 3D. Points of the largest common face region, more than 45K points on the 2000 images of AFLW2000-3D; ICP finds the nearest corresponding points between the network output and the ground truth point cloud; error normalised by the outer interocular distance of the 3D coordinates (the axis label and the legend print NME normalized by outer interocular distance (%); the text of section 4.3 says mean squared error).
+  protocol_id: null
+  metric: nme
+  value: 3.9625
+  source: Legend of Figure 8, curve PRN (ours), panel NME on AFLW2000 (printed 3.9625)
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: 'Rendered scans. Renderings of the Florence scans with different poses, as in VRN: pitch of -15, 20 and 25 degrees and spaced rotations between -80 and 80; the bounding box is computed from the ground truth point cloud and the cropped image is the network input. ICP finds the nearest corresponding points between the network output and the ground truth point cloud; error normalised by the outer interocular distance (the axis label and the legend print NME normalized by outer interocular distance (%); the text of section 4.3 says mean squared error). About 19K points, the common face region.'
+  protocol_id: null
+  metric: nme
+  value: 3.7551
+  source: Legend of Figure 8, curve PRN (ours), panel NME on Florence (printed 3.7551)
+  checked: false
+notes: 'Read arXiv v1. Figure 8 legend gives the dense 3D reconstruction NME of the proposed PRN on AFLW2000-3D and on the Florence renderings (recorded, with the legend as source). Not recorded: the dense alignment NME of Figure 7 on AFLW2000-3D (the 3D coordinate panel prints PRN (ours) 4.4079, and the 2D panel 3.1774; the brief keeps the 3D reconstruction value only), the 3DDFA, DeFA and VRN-Guided values in the legends of Figures 7 and 8 (other methods), the sparse NME of Table 1 (68 landmarks of AFLW2000-3D and 34 visible landmarks of AFLW-LFPA), the NME by yaw angle (Figure 9), the run time (Table 2) and the ablation of the weight mask (Figure 10, Table 3). The text of section 4.3 calls the reconstruction metric a mean squared error normalised by the outer interocular distance, while the axis labels and the legend of Figure 8 say NME; the value is recorded as nme as printed in the legend.'

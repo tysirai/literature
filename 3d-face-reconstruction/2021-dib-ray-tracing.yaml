@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards High Fidelity Monocular Face Reconstruction with Rich Reflectance using Self-supervised Learning and Ray Tracing
+  authors:
+  - Abdallah Dib
+  - Cedric Thebault
+  - Junghyun Ahn
+  - Philippe-Henri Gosselin
+  - Christian Theobalt
+  - Louis Chevallier
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01258
+  arxiv: '2103.15432'
+method: self-supervised differentiable ray tracing
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: Set not stated. The paper evaluates neutral meshes only (no expression, albedo and pose evaluation), and states no alignment; it does not say whether the metrical or the non-metrical evaluation is used. Monocular method, one image.
+  protocol_id: null
+  metric: median_error
+  value: 1.26
+  source: Section 6 (Comparison), text paragraph on the NoW benchmark
+  checked: false
+- dataset: NoW
+  protocol_stated: Set not stated. The paper evaluates neutral meshes only (no expression, albedo and pose evaluation), and states no alignment; it does not say whether the metrical or the non-metrical evaluation is used. Monocular method, one image.
+  protocol_id: null
+  metric: mae
+  value: 1.57
+  source: Section 6 (Comparison), text paragraph on the NoW benchmark
+  checked: false
+  notes: The mean is recorded as mae; the standard deviation (1.31 mm) is not recorded.
+notes: 'Read the arXiv copy downloaded on 2026-12-26. The paper proposes a monocular 3D face reconstruction network trained in a self-supervised manner with a differentiable ray tracer, which estimates head pose, geometry, personalized diffuse and specular albedo and light. Its NoW values are only in the running text of Section 6 (median 1.26 mm, mean 1.57 mm, std 1.31 mm). Table 1 gives the per-vertex position and normal errors on 23 images with ground truth from 3DFAW, the AFLW2000 fitting package and the wikihuman project (mean and standard deviation in cm and rad, not recorded: not one of the three test sets). Table 2 gives SSIM and PSNR of the renders and albedos (not recorded). The Digital Emily comparison is qualitative.'

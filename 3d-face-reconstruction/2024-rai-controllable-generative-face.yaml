@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Realistic Generative 3D Face Models
+  authors:
+  - Aashish Rai
+  - Hiresh Gupta
+  - Ayush Pandey
+  - Francisco Vicente Carrasco
+  - Shingo Jason Takagi
+  - Amaury Aubel
+  - Daeil Kim
+  - Aayush Prakash
+  - Fernando De La Torre
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv57701.2024.00370
+  arxiv: '2304.12483'
+method: 3D controllable generative face model
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: Validation set. The predicted mesh is rigidly aligned with the ground truth mesh using 3D face landmarks; the paper does not state whether the alignment includes scale.
+  protocol_id: null
+  metric: median_error
+  value: 0.903
+  source: Table 1
+  checked: false
+- dataset: NoW
+  protocol_stated: Validation set. The predicted mesh is rigidly aligned with the ground truth mesh using 3D face landmarks; the paper does not state whether the alignment includes scale.
+  protocol_id: null
+  metric: mae
+  value: 1.122
+  source: Table 1
+  checked: false
+- dataset: NoW
+  protocol_stated: Test set. The predicted mesh is rigidly aligned with the ground truth mesh using 3D face landmarks; the paper does not state whether the alignment includes scale.
+  protocol_id: null
+  metric: median_error
+  value: 0.97
+  source: Table 1
+  checked: false
+- dataset: NoW
+  protocol_stated: Test set. The predicted mesh is rigidly aligned with the ground truth mesh using 3D face landmarks; the paper does not state whether the alignment includes scale.
+  protocol_id: null
+  metric: mae
+  value: 1.21
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. The paper proposes a 3D controllable generative face model: AlbedoGAN generates the albedo, and the shape is FLAME with per-vertex displacement maps. Table 1 (NoW) values of the proposed model are recorded for the validation and the test set; the rows of Deep3D, DECA and MICA in Table 1 are not recorded. The standard deviation is not recorded. Also reported and not recorded: REALY (Table 2), shape diversity (Table 3), identity similarity (Table 4) and texture statistics.'

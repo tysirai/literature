@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Hierarchical MLANet: Multi-level Attention for 3D Face Reconstruction From Single Images'
+  authors:
+  - Danling Cao
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.10024'
+  coverage: partial
+method: MLANet
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MICC-Florence
+  protocol_stated: Cooperative. Point-to-plane RMSE, averaged over the frames of the scenario, with the reconstructed faces aligned by ICP with isotropic scaling to the ground truth meshes cropped to a 95mm radius around the nose tip, then the point-to-plane distances between the aligned meshes.
+  protocol_id: null
+  metric: rmse
+  value: 1.66
+  source: Table 2
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: Indoor. Point-to-plane RMSE, averaged over the frames of the scenario, with the reconstructed faces aligned by ICP with isotropic scaling to the ground truth meshes cropped to a 95mm radius around the nose tip, then the point-to-plane distances between the aligned meshes.
+  protocol_id: null
+  metric: rmse
+  value: 1.66
+  source: Table 2
+  checked: false
+- dataset: MICC-Florence
+  protocol_stated: Outdoor. Point-to-plane RMSE, averaged over the frames of the scenario, with the reconstructed faces aligned by ICP with isotropic scaling to the ground truth meshes cropped to a 95mm radius around the nose tip, then the point-to-plane distances between the aligned meshes.
+  protocol_id: null
+  metric: rmse
+  value: 1.66
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Only part of the paper is on this task: the 3D reconstruction from a single image. The other part, the alignment of 68 landmarks with the NME on AFLW2000-3D (Table 1, Section 4.4, and the NME columns of Tables 3 and 4), is sparse face alignment and is not recorded. Recorded: the RMSE of the proposed model on MICC Florence in the three scenarios (Table 2, printed as mean and standard deviation; the standard deviations are not recorded). Not recorded: the rows of the other methods of Table 2 (cited from other papers or run by the authors) and the ablation rows of Tables 3 and 4, which are the same table printed twice. Inconsistencies inside the paper: the full model is printed as 1.66 +- 0.50 on MICC Florence in Tables 3 and 4, while Table 2 gives 1.66 +- 0.49 for the Indoor scenario; the full model has an NME of 3.41 in Tables 3 and 4 and MLANet has a mean NME of 3.39 in Table 1.'

@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Metrical Reconstruction of Human Faces
+  authors:
+  - Wojciech Zielonka
+  - Timo Bolkart
+  - Justus Thies
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-19778-9_15
+  arxiv: '2204.06607'
+method: MICA
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NoW
+  protocol_stated: 'Set not stated. Non-metrical evaluation: the rigid alignment with an optimized scale factor of the original NoW challenge, which the paper says gives a non-metric/relative error.'
+  protocol_id: null
+  metric: median_error
+  value: 0.9
+  source: Table 2
+  checked: false
+  notes: The table prints no unit for the non-metrical columns. The paper describes them as a non-metric/relative error after scale optimization.
+- dataset: NoW
+  protocol_stated: 'Set not stated. Non-metrical evaluation: the rigid alignment with an optimized scale factor of the original NoW challenge, which the paper says gives a non-metric/relative error.'
+  protocol_id: null
+  metric: mae
+  value: 1.11
+  source: Table 2
+  checked: false
+  notes: The table prints no unit for the non-metrical columns. The paper describes them as a non-metric/relative error after scale optimization.
+- dataset: NoW
+  protocol_stated: 'Set not stated. Metrical evaluation (NoW-Metric, proposed by the paper): a purely rigid alignment without scale optimization; the error is the Euclidean distance between each scan vertex and the closest point on the mesh surface.'
+  protocol_id: null
+  metric: median_error
+  value: 1.08
+  source: Table 2
+  checked: false
+- dataset: NoW
+  protocol_stated: 'Set not stated. Metrical evaluation (NoW-Metric, proposed by the paper): a purely rigid alignment without scale optimization; the error is the Euclidean distance between each scan vertex and the closest point on the mesh surface.'
+  protocol_id: null
+  metric: mae
+  value: 1.37
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Table 2 gives the NoW results of the paper's own model, MICA (shown as MICA (Ours) in the figures), in the non-metrical columns of the original NoW challenge and in the metrical columns of the NoW-Metric protocol that the paper proposes. The other rows of Table 2 are methods of other papers and are not recorded; the Average Face (FLAME) row is a reference. The standard deviations of Table 2 are not recorded. Tables 3 and 4 report the Stirling/ESRC benchmark of Feng et al. (median, mean and standard deviation, non-metrical and metrical), and Table 1 is an ablation on Stirling; none of them is recorded in this round. The paper does not say which NoW set (validation or test) Table 2 uses; the caption of Figure 5 names the NoW validation set for the image shown.

@@ -1,0 +1,27 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Self-Supervised Bootstrap Method for Single-Image 3D Face Reconstruction
+  authors:
+  - Yifan Xing
+  - Rahul Tewari
+  - Paulo Mendonca
+  year: 2019
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv.2019.00113
+  arxiv: '1812.05806'
+method: Self-supervised bootstrap
+taxonomy:
+  task: 3d-face-reconstruction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MICC-Florence
+  protocol_stated: Cooperative. The 53 Cooperative videos at the highest zoom level, 7752 frames in total; ICP aligns the predicted and the ground-truth meshes before the error is computed; NME as in the AFLW2000-3D evaluation (average L2 distance between closest points of the meshes normalized by the 3D outer inter-ocular distance d, N the number of vertices used on each mesh).
+  protocol_id: null
+  metric: nme
+  value: 2.51
+  source: Table 1, row btstrppd (±20, ±40, ±60), column MICC (printed 2.51%); text of section 4.4 names the 53 Cooperative videos
+  checked: false
+notes: 'Read arXiv v2. The method fine-tunes a pretrained VRN-Unguided network on 2D face images of LS3D-W, with 3D shapes that the network predicts for yaw-rotated copies of the images (bootstrapping). Table 1 also lists the original network (NME 1.98 on AFLW2000-3D, 2.72 on MICC) and two bootstrap variants (yaw rotations of 20 degrees only: 2.02 and 2.67; of 20 and 40 degrees: 1.93 and 2.55); only the final variant (20, 40 and 60 degrees) is recorded, on both AFLW2000-3D and MICC. The MICC column is the MICC (Florence) dataset, reference [12] of the paper (Bagdanov et al.), on the 53 Cooperative videos. The text gives relative improvements of 4.0 % (AFLW2000-3D) and 7.7 % (MICC), not recorded. The text shows the error curves of Figures 8 to 10, not recorded. The value on AFLW2000-3D (Table 1, 1.90) is not recorded: the paper does not state the points it is computed on.'

@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Fast, Accurate and Stable 3D Dense Face Alignment
+  authors:
+  - Jianzhu Guo
+  - Xiangyu Zhu
+  - Yang Yang
+  - Fan Yang
+  - Zhen Lei
+  - Stan Z. Li
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58529-7_10
+  arxiv: '2009.09960'
+method: 3DDFA-V2
+taxonomy:
+  task: 3d-face-reconstruction
+code: https://github.com/cleardusk/3DDFA_V2
+weights: https://github.com/cleardusk/3DDFA_V2
+tysirai_model: null
+results:
+- dataset: AFLW2000-3D-Recon
+  method: 3DDFA-V2 (M+R)
+  protocol_stated: Dense 3D. NME of the 3D face reconstruction (dense vertices), normalized by the bounding box size, the second AFLW2000-3D protocol of the paper, which follows PRNet; the alignment is not stated.
+  protocol_id: null
+  metric: nme
+  value: 4.2
+  source: Table 2
+  checked: false
+- dataset: AFLW2000-3D-Recon
+  method: 3DDFA-V2 (M+R+S)
+  protocol_stated: Dense 3D. NME of the 3D face reconstruction (dense vertices), normalized by the bounding box size, the second AFLW2000-3D protocol of the paper, which follows PRNet; the alignment is not stated.
+  protocol_id: null
+  metric: nme
+  value: 4.18
+  source: Table 2
+  checked: false
+- dataset: MICC-Florence
+  method: 3DDFA-V2 (M+R)
+  protocol_stated: Rendered scans. Renderings with different poses of each Florence subject, generated following VRN and PRNet. NME of the 3D face reconstruction (dense vertices), normalized by the outer interocular distance; the alignment is not stated.
+  protocol_id: null
+  metric: nme
+  value: 3.59
+  source: Table 2, row 3DDFA-V2 (M+R), column Florence (printed 3.59)
+  checked: false
+- dataset: MICC-Florence
+  method: 3DDFA-V2 (M+R+S)
+  protocol_stated: Rendered scans. Renderings with different poses of each Florence subject, generated following VRN and PRNet. NME of the 3D face reconstruction (dense vertices), normalized by the outer interocular distance; the alignment is not stated.
+  protocol_id: null
+  metric: nme
+  value: 3.56
+  source: Table 2, row 3DDFA-V2 (M+R+S), column Florence (printed 3.56)
+  checked: false
+notes: 'Read arXiv v2. Pre-trained models and code are linked in the paper (github.com/cleardusk/3DDFA_V2). Table 2 compares two models of the method, 3DDFA-V2 (M+R) and 3DDFA-V2 (M+R+S), with the state of the art, and both are recorded on AFLW2000-3D (dense) and Florence; the paper''s own text names (M+R+S) as the full model. Not recorded: the values of 3DDFA, VRN, DeFA and PRNet in Table 2 (other methods), the sparse 68-landmark NME on AFLW2000-3D and AFLW (Tables 1, 3 and 5), the Menpo-3D NME and stability (Tables 2 and 4) and the run times.'
