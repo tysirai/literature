@@ -1,0 +1,129 @@
+schema: literature/1
+paper:
+  type: method
+  title: Advancing Generalizable Remote Physiological Measurement Through the Integration of Explicit and Implicit Prior Knowledge
+  authors:
+  - Yuting Zhang
+  - Hao Lu
+  - Xin Liu
+  - Yingcong Chen
+  - Kaishun Wu
+  year: 2025
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2025.3576490
+  arxiv: '2403.06947'
+method: Greip
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/keke-nice/Greip
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE, BUAA-MIHR, VIPL-HR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): UBFC-rPPG is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: mae
+  value: 4.08
+  source: Table III (row Greip+ (Ours), UBFC-rPPG)
+  checked: false
+  notes: Table III labels the row Greip+ (Ours); the plus marks the variant built on the baseline, as the caption says. Table IV gives different values for this setting (see the Table IV result).
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE, BUAA-MIHR, VIPL-HR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): UBFC-rPPG is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: rmse
+  value: 6.17
+  source: Table III (row Greip+ (Ours), UBFC-rPPG)
+  checked: false
+  notes: Table IV gives 6.5038 for this setting.
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG, BUAA-MIHR, VIPL-HR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): PURE is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: mae
+  value: 4.57
+  source: Table III (row Greip+ (Ours), PURE)
+  checked: false
+  notes: Table IV gives 6.8835 for this setting.
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG, BUAA-MIHR, VIPL-HR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): PURE is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: rmse
+  value: 7.71
+  source: Table III (row Greip+ (Ours), PURE)
+  checked: false
+  notes: Table IV gives 10.1055 for this setting.
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on UBFC-rPPG, PURE, BUAA-MIHR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): VIPL-HR is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: mae
+  value: 7.1
+  source: Table III (row Greip+ (Ours), VIPL-HR)
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on UBFC-rPPG, PURE, BUAA-MIHR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): VIPL-HR is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: rmse
+  value: 10.31
+  source: Table III (row Greip+ (Ours), VIPL-HR)
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE, BUAA-MIHR, VIPL-HR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): UBFC-rPPG is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: mae
+  value: 4.0869
+  source: Table IV (HR-(bpm), row Greip (Ours), UBFC-rPPG)
+  checked: false
+  notes: 'Same setting as the Table III row, with different printed values (Table III: 4.08 and 6.17). Both are recorded.'
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE, BUAA-MIHR, VIPL-HR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): UBFC-rPPG is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: rmse
+  value: 6.5038
+  source: Table IV (HR-(bpm), row Greip (Ours), UBFC-rPPG)
+  checked: false
+  notes: 'Same setting as the Table III row (Table III: 6.17).'
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG, BUAA-MIHR, VIPL-HR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): PURE is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: mae
+  value: 6.8835
+  source: Table IV (HR-(bpm), row Greip (Ours), PURE)
+  checked: false
+  notes: 'Same setting as the Table III row, with different printed values (Table III: 4.57 and 7.71). Both are recorded.'
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG, BUAA-MIHR, VIPL-HR and V4V. Multi-source domain generalization (leave-one-dataset-out, the setup of NEST): PURE is the target, the four other sets are the source. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: rmse
+  value: 10.1055
+  source: Table IV (HR-(bpm), row Greip (Ours), PURE)
+  checked: false
+  notes: 'Same setting as the Table III row (Table III: 7.71).'
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Single-source domain generalization (SSDG): UBFC-rPPG is the only training set and PURE the target set. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: mae
+  value: 5.7
+  source: Table V (PURE, row Greip (Ours))
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Single-source domain generalization (SSDG): UBFC-rPPG is the only training set and PURE the target set. The STMap is sampled with a time window of 256 and an overlap step of 5.'
+  protocol_id: null
+  metric: rmse
+  value: 8.23
+  source: Table V (PURE, row Greip (Ours))
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Five-fold cross-validation on VIPL-HR, following the protocols of the cited works; the text does not say whether the folds separate subjects. The STMap is sampled with a time window of 256 and an overlap step of 5.
+  protocol_id: null
+  metric: mae
+  value: 4.71
+  source: Table VI (row Greip (Ours))
+  checked: false
+  notes: Other rows of Table VI are taken from the cited papers and are not recorded.
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Five-fold cross-validation on VIPL-HR, following the protocols of the cited works; the text does not say whether the folds separate subjects. The STMap is sampled with a time window of 256 and an overlap step of 5.
+  protocol_id: null
+  metric: rmse
+  value: 7.12
+  source: Table VI (row Greip (Ours))
+  checked: false
+notes: 'Read arXiv v2. Recorded: the Greip rows of Table III (multi-source, UBFC-rPPG, PURE and VIPL-HR), Table IV (HR part, UBFC-rPPG and PURE), Table V (single-source, PURE) and Table VI (VIPL-HR five-fold). The method is named Greip in the text; Table III labels its row Greip+ (Ours). Table III and Table IV give different values for the same multi-source setting on UBFC-rPPG and PURE, and both are recorded; the notes of those results give the two values. Not recorded: BUAA-MIHR and V4V results, the RGB to NIR results (Table VII, MR-NIRP), the self-supervised results (Table VIII; the text does not say whether the test videos enter the self-supervised training), the semi-supervised results (Table IX; part of the training labels), the HRV rows of Table IV, the standard deviation, the Pearson correlation, the baselines and the ablations, and the 3D mask attack detection experiment.'

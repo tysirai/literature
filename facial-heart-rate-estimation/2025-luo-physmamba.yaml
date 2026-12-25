@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PhysMamba: Efficient Remote Physiological Measurement with SlowFast Temporal Difference Mamba'
+  authors:
+  - Chaoqi Luo
+  - Yiping Xie
+  - Zitong Yu
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-981-96-1071-6_23
+  arxiv: '2409.12031'
+method: PhysMamba
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: Trained on PURE. 36 videos of PURE for training and 24 for testing, as in the cited work [17]; a random chunk of 128 frames per clip is used, with the face cropped in the first frame and the box fixed.
+  protocol_id: null
+  metric: mae
+  value: 0.25
+  source: Table 1 (PURE, PhysMamba (Ours))
+  checked: false
+  notes: Table 1 also prints a Pearson correlation of 0.99 (not recorded).
+- dataset: PURE
+  protocol_stated: Trained on PURE. 36 videos of PURE for training and 24 for testing, as in the cited work [17]; a random chunk of 128 frames per clip is used, with the face cropped in the first frame and the box fixed.
+  protocol_id: null
+  metric: rmse
+  value: 0.4
+  source: Table 1 (PURE, PhysMamba (Ours))
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The initial 30 samples for training and the remaining 12 for testing, as in the cited work [16]; a random chunk of 128 frames per clip is used, with the face cropped in the first frame and the box fixed.
+  protocol_id: null
+  metric: mae
+  value: 0.54
+  source: Table 1 (UBFC-rPPG, PhysMamba (Ours))
+  checked: false
+  notes: Table 1 also prints a Pearson correlation of 0.99 (not recorded).
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The initial 30 samples for training and the remaining 12 for testing, as in the cited work [16]; a random chunk of 128 frames per clip is used, with the face cropped in the first frame and the box fixed.
+  protocol_id: null
+  metric: rmse
+  value: 0.76
+  source: Table 1 (UBFC-rPPG, PhysMamba (Ours))
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE, following the rPPG-Toolbox protocols; the training data are divided 8:2 into training and validation; a random chunk of 128 frames per clip is used.
+  protocol_id: null
+  metric: mae
+  value: 1.2
+  source: Table 2 (PURE, PhysMamba (Ours))
+  checked: false
+  notes: Table 2 also prints a Pearson correlation of 0.97 (not recorded).
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE, following the rPPG-Toolbox protocols; the training data are divided 8:2 into training and validation; a random chunk of 128 frames per clip is used.
+  protocol_id: null
+  metric: rmse
+  value: 5.99
+  source: Table 2 (PURE, PhysMamba (Ours))
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG, following the rPPG-Toolbox protocols; the training data are divided 8:2 into training and validation; a random chunk of 128 frames per clip is used.
+  protocol_id: null
+  metric: mae
+  value: 0.97
+  source: Table 3 (UBFC-rPPG, PhysMamba (Ours))
+  checked: false
+  notes: Table 3 also prints a Pearson correlation of 0.99 (not recorded).
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG, following the rPPG-Toolbox protocols; the training data are divided 8:2 into training and validation; a random chunk of 128 frames per clip is used.
+  protocol_id: null
+  metric: rmse
+  value: 1.93
+  source: Table 3 (UBFC-rPPG, PhysMamba (Ours))
+  checked: false
+notes: 'Read arXiv v1. Recorded: the PhysMamba rows of Table 1 (intra-dataset on PURE and UBFC-rPPG), Table 2 (trained on UBFC-rPPG, tested on PURE) and Table 3 (trained on PURE, tested on UBFC-rPPG). Not recorded: the MMPD values (mini-MMPD, Tables 2 and 3), the Pearson correlation and MAPE, the rows of the other methods, the ablations (Tables 4 and 5, UBFC-rPPG) and the parameter table (Table 6). The code link in the abstract is printed as a placeholder word, not as a URL.'

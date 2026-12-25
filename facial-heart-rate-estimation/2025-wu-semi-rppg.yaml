@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Semi-rPPG: Semi-Supervised Remote Physiological Measurement With Curriculum Pseudo-Labeling'
+  authors:
+  - Bingjie Wu
+  - Zitong Yu
+  - Yiping Xie
+  - Wei Liu
+  - Chaoqi Luo
+  - Yong Liu
+  - Rick Siow Mong Goh
+  year: 2025
+  venue: IEEE Transactions on Instrumentation and Measurement
+  doi: 10.1109/tim.2025.3545182
+  arxiv: '2502.03855'
+method: Semi-rPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: all UBFC-rPPG videos as labelled training data, COHFACE used as unlabelled data (semi-supervised), all PURE videos as the test set; window length not stated.'
+  protocol_id: null
+  metric: mae
+  value: 0.57
+  source: Table V
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: all UBFC-rPPG videos as labelled training data, COHFACE used as unlabelled data (semi-supervised), all PURE videos as the test set; window length not stated.'
+  protocol_id: null
+  metric: rmse
+  value: 1.01
+  source: Table V
+  checked: false
+notes: 'Read arXiv v1. Recorded: the Semi-rPPG row of the cross-dataset table (UBFC-rPPG as labelled training data, COHFACE as unlabelled data, PURE as test set; Table V). Not recorded: the intra-dataset results on VIPL-HR and COHFACE (Tables III and IV), whose Semi-rPPG rows are trained with 20% of the training labels (protocol 3), and their fully supervised and partially supervised rows, which are baselines of the same network with the full or 20% labels; the SSL-Self-training, SSL-FixMatch and SSL-FlexMatch rows (other methods); the supervised row named Ours in Table V (UBFC-rPPG to PURE), which is the supervised version of the own network; the ablation Tables VI to XI on VIPL-HR; the SD column and the Pearson r column. The text reports the same RMSE of 1.01 BPM for the Table V row. The paper does not print a code or weights link.'

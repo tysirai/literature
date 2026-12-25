@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PhysFormer: Facial Video-based Physiological Measurement with Temporal Difference Transformer'
+  authors:
+  - Zitong Yu
+  - Yuming Shen
+  - Jingang Shi
+  - Hengshuang Zhao
+  - Philip Torr
+  - Guoying Zhao
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.00415
+  arxiv: '2111.12082'
+  coverage: partial
+method: PhysFormer
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/ZitongYu/PhysFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive 5-fold cross validation on VIPL-HR. Testing on 30-second videos separated into three 10-second clips, with the video heart rate averaged over the three clips.
+  protocol_id: null
+  metric: mae
+  value: 4.97
+  source: Table 1
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive 5-fold cross validation on VIPL-HR. Testing on 30-second videos separated into three 10-second clips, with the video heart rate averaged over the three clips.
+  protocol_id: null
+  metric: rmse
+  value: 7.79
+  source: Table 1
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on VIPL-HR. Cross-dataset test on MMSE-HR, following the protocol of RhythmNet; the models trained on VIPL-HR are tested directly on MMSE-HR. Testing on 30-second videos separated into three 10-second clips, as in the testing stage of the paper.
+  protocol_id: null
+  metric: mae
+  value: 2.84
+  source: Table 4
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on VIPL-HR. Cross-dataset test on MMSE-HR, following the protocol of RhythmNet; the models trained on VIPL-HR are tested directly on MMSE-HR. Testing on 30-second videos separated into three 10-second clips, as in the testing stage of the paper.
+  protocol_id: null
+  metric: rmse
+  value: 5.36
+  source: Table 4
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Coverage partial: the paper also estimates respiration frequency and HRV on OBF (Table 2). Not recorded: the SD and r columns (Tables 1 and 4), the MAHNOB-HCI results (Table 3, 9-fold subject-independent cross validation after fine-tuning the VIPL-HR model on MAHNOB-HCI for 15 epochs), the OBF results (Table 2), and the ablations (Tables 5 to 7, Figures 3 to 6). The comparison rows of other methods are not recorded.'

@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LQ-rPPG: A Label-Quantized Coarse-to-Fine Learning Framework for Remote Physiological Measurement'
+  authors:
+  - Jun Seong Lee
+  - Samyeul Noh
+  - Changki Sung
+  - Hyun Myung
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.23174'
+method: LQ-rPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the protocol of Lu et al. (2021) for the UBFC and PURE datasets. Videos are segmented into 160-frame clips in the rPPG-Toolbox pipeline; face detected in the first frame and fixed for the clip; crops resized to 128x128; second-order Butterworth band-pass 0.75-2.5 Hz; heart rate from the dominant spectral peak (Welch).'
+  protocol_id: null
+  metric: mae
+  value: 0.18
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the protocol of Lu et al. (2021) for the UBFC and PURE datasets. Videos are segmented into 160-frame clips in the rPPG-Toolbox pipeline; face detected in the first frame and fixed for the clip; crops resized to 128x128; second-order Butterworth band-pass 0.75-2.5 Hz; heart rate from the dominant spectral peak (Welch).'
+  protocol_id: null
+  metric: rmse
+  value: 0.28
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the protocol of Lu et al. (2021) for the UBFC and PURE datasets. Videos are segmented into 160-frame clips in the rPPG-Toolbox pipeline; face detected in the first frame and fixed for the clip; crops resized to 128x128; second-order Butterworth band-pass 0.75-2.5 Hz; heart rate from the dominant spectral peak (Welch).'
+  protocol_id: null
+  metric: mae
+  value: 0.14
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the protocol of Lu et al. (2021) for the UBFC and PURE datasets. Videos are segmented into 160-frame clips in the rPPG-Toolbox pipeline; face detected in the first frame and fixed for the clip; crops resized to 128x128; second-order Butterworth band-pass 0.75-2.5 Hz; heart rate from the dominant spectral peak (Welch).'
+  protocol_id: null
+  metric: rmse
+  value: 0.26
+  source: Table 2
+  checked: false
+- dataset: COHFACE
+  protocol_stated: 'Trained on COHFACE. Intra-dataset: the data splits of Heusch et al. (2017) for the COHFACE dataset. Same rPPG-Toolbox pipeline: 160-frame clips, 128x128 crops, band-pass 0.75-2.5 Hz, heart rate from the dominant spectral peak (Welch).'
+  protocol_id: null
+  metric: mae
+  value: 0.3
+  source: Table 2
+  checked: false
+- dataset: COHFACE
+  protocol_stated: 'Trained on COHFACE. Intra-dataset: the data splits of Heusch et al. (2017) for the COHFACE dataset. Same rPPG-Toolbox pipeline: 160-frame clips, 128x128 crops, band-pass 0.75-2.5 Hz, heart rate from the dominant spectral peak (Welch).'
+  protocol_id: null
+  metric: rmse
+  value: 0.59
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: each model is trained and validated on the source dataset and tested on the target dataset. Same rPPG-Toolbox pipeline: 160-frame clips.'
+  protocol_id: null
+  metric: mae
+  value: 0.34
+  source: Table 5
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: each model is trained and validated on the source dataset and tested on the target dataset. Same rPPG-Toolbox pipeline: 160-frame clips.'
+  protocol_id: null
+  metric: rmse
+  value: 0.65
+  source: Table 5
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: each model is trained and validated on the source dataset and tested on the target dataset. Same rPPG-Toolbox pipeline: 160-frame clips.'
+  protocol_id: null
+  metric: mae
+  value: 0.46
+  source: Table 5
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: each model is trained and validated on the source dataset and tested on the target dataset. Same rPPG-Toolbox pipeline: 160-frame clips.'
+  protocol_id: null
+  metric: rmse
+  value: 0.65
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Recorded: intra-dataset values on PURE, UBFC-rPPG and COHFACE (Table 2) and cross-dataset values between UBFC-rPPG and PURE (Table 5). Not recorded: V4V and MMPD (Table 3, and the MMPD cross-dataset Table 6), the HRV results (Table 4), the MAPE columns of Table 5, the ablations and sensitivity analyses (Tables 7 to 15 and the appendix tables), and the standard errors of Table A.4, which repeat the recorded values. The paper states that the COHFACE videos are RGB. The code link is printed in the paper as an anonymous repository. The code link printed in the paper is an anonymous repository and is not recorded.'

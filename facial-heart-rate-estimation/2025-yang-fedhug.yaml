@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FedHUG: Federated Heterogeneous Unsupervised Generalization for Remote Physiological Measurements'
+  authors:
+  - Xiao Yang
+  - Dengbo He
+  - Duoxun Tang
+  - Jiyao Wang
+  - Kaishun Wu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2510.12132'
+method: FedHUG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on SCAMPS. Then federated unsupervised training (SiNC objective, no labels) on PURE, BUAA and MMPD as the client datasets; VIPL-HR is an unseen target domain whose videos are not used in training (FUDG protocol of the paper); five random seeds.
+  protocol_id: null
+  metric: mae
+  value: 6.73
+  source: Table 1
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on SCAMPS. Then federated unsupervised training (SiNC objective, no labels) on PURE, BUAA and MMPD as the client datasets; VIPL-HR is an unseen target domain whose videos are not used in training (FUDG protocol of the paper); five random seeds.
+  protocol_id: null
+  metric: rmse
+  value: 9.06
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on SCAMPS. Then federated unsupervised training (SiNC objective, no labels) on VIPL-HR, BUAA and MMPD as the client datasets; PURE is an unseen target domain whose videos are not used in training (FUDG protocol of the paper); five random seeds.
+  protocol_id: null
+  metric: mae
+  value: 5.76
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on SCAMPS. Then federated unsupervised training (SiNC objective, no labels) on VIPL-HR, BUAA and MMPD as the client datasets; PURE is an unseen target domain whose videos are not used in training (FUDG protocol of the paper); five random seeds.
+  protocol_id: null
+  metric: rmse
+  value: 8.08
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. Recorded: the FedHUG row of Table 1 on VIPL-HR and PURE, where the target domain is unseen during training. Not recorded: BUAA and MMPD (Table 1); the results on the source domains (Table 2; those videos were used in the unsupervised training of their domain); the mmWave results (Table 3, radar data, not RGB video); the rows of the other methods and of the baselines. The tables print SD and a p value, not recorded. The tables print no unit for the errors; the values are read as bpm, the unit of the heart rate. The paper states that the code will be released, without a link.'

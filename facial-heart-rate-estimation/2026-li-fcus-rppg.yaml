@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FCUS-rPPG: A Fast-Converging Unsupervised Framework for Remote Photoplethysmography via Gradient Oscillation Suppression'
+  authors:
+  - Jiajie Li
+  - Yu Liu
+  - Rencheng Song
+  - Xun Chen
+  - Juan Cheng
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2606.03050'
+method: FCUS-rPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/JiaJieLee/FCUS-rPPG
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. The standard split (30 training and 12 testing videos) is used for UBFC-rPPG. Label-free training: no ground-truth PPG signal is used in training.'
+  protocol_id: null
+  metric: mae
+  value: 0.31
+  source: Table II
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. The standard split (30 training and 12 testing videos) is used for UBFC-rPPG. Label-free training: no ground-truth PPG signal is used in training.'
+  protocol_id: null
+  metric: rmse
+  value: 1.03
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. 5-fold subject-independent cross-validation is employed for PURE. Label-free training: no ground-truth PPG signal is used in training.'
+  protocol_id: null
+  metric: mae
+  value: 0.49
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. 5-fold subject-independent cross-validation is employed for PURE. Label-free training: no ground-truth PPG signal is used in training.'
+  protocol_id: null
+  metric: rmse
+  value: 1.1
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE. Label-free training: no ground-truth PPG signal is used in training. '
+  protocol_id: null
+  metric: mae
+  value: 0.49
+  source: Table III
+  checked: false
+  notes: Table VII repeats this value for the same setting.
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE. Label-free training: no ground-truth PPG signal is used in training. '
+  protocol_id: null
+  metric: rmse
+  value: 1.24
+  source: Table III
+  checked: false
+  notes: Table VII repeats this value for the same setting.
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG. Label-free training: no ground-truth PPG signal is used in training. '
+  protocol_id: null
+  metric: mae
+  value: 0.71
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG. Label-free training: no ground-truth PPG signal is used in training. '
+  protocol_id: null
+  metric: rmse
+  value: 2.16
+  source: Table III
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on BSIPL-motion. Cross-dataset test on PURE. Label-free training: no ground-truth PPG signal is used in training. '
+  protocol_id: null
+  metric: mae
+  value: 0.6
+  source: Table IV
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on BSIPL-motion. Cross-dataset test on PURE. Label-free training: no ground-truth PPG signal is used in training. '
+  protocol_id: null
+  metric: rmse
+  value: 1.43
+  source: Table IV
+  checked: false
+notes: 'Read arXiv v1. Recorded: intra-dataset values on UBFC-rPPG and PURE (Table II), cross-dataset values on PURE and UBFC-rPPG (Table III) and on PURE from BSIPL-motion (Table IV). Not recorded: the BSIPL-RPPG, BSIPL-motion and MMPD test sets (Tables II to IV, and the BSIPL-motion column of Table III), the ablation tables (Tables V and VI), the convergence figures, and the Pearson r columns. Table VII repeats the UBFC-to-PURE value of Table III. The paper states that the source code will be publicly available at the printed link. The paper marks the baselines as cited or reproduced; their values are not recorded.'

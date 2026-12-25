@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Non-contact heart rate estimation based on singular spectrum component reconstruction using low-rank matrix and autocorrelation
+  authors:
+  - Weibo Wang
+  - Zongkai Wei
+  - Jin Yuan
+  - Yu Fang
+  - Yongkang Zheng
+  year: 2022
+  venue: PLOS ONE
+  doi: 10.1371/journal.pone.0275544
+  arxiv: null
+method: LA-SSA
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: No training. Signal processing without learned parameters. Only the REALISTIC videos of UBFC-RPPG (42 videos, 30 s window with a 1 s step to extract HR), with the EEMD-filtered input signal of the proposed method.
+  protocol_id: null
+  metric: mae
+  value: 1.37
+  source: Table 5
+  checked: false
+  notes: The row is named EEMD+LA-SSA in Table 5. The same values appear for the threshold 0.85 in Table 2.
+- dataset: UBFC-rPPG
+  protocol_stated: No training. Signal processing without learned parameters. Only the REALISTIC videos of UBFC-RPPG (42 videos, 30 s window with a 1 s step to extract HR), with the EEMD-filtered input signal of the proposed method.
+  protocol_id: null
+  metric: rmse
+  value: 3.61
+  source: Table 5
+  checked: false
+  notes: The row is named EEMD+LA-SSA in Table 5. The same values appear for the threshold 0.85 in Table 2.
+- dataset: PURE
+  protocol_stated: No training. Signal processing without learned parameters. The PURE database as described in the paper (10 subjects, six head-motion setups, 60 video sequences of 1 minute); the window length on PURE is not stated.
+  protocol_id: null
+  metric: mae
+  value: 2.87
+  source: Table 6
+  checked: false
+  notes: The row is named EEMD+LA-SSA in Table 6. The value agrees with the text of Section 3.2.
+- dataset: PURE
+  protocol_stated: No training. Signal processing without learned parameters. The PURE database as described in the paper (10 subjects, six head-motion setups, 60 video sequences of 1 minute); the window length on PURE is not stated.
+  protocol_id: null
+  metric: rmse
+  value: 7.61
+  source: Table 6
+  checked: false
+  notes: The row is named EEMD+LA-SSA in Table 6. The value agrees with the text of Section 3.2.
+notes: 'Read the open-access copy of the publisher. Not recorded: the Pearson correlation r of all tables, the limits of agreement of the Bland-Altman analysis (the abstract gives -7.56 bpm to 6.45 bpm for UBFC-RPPG), Table 2 (threshold of the autocorrelation, ablation), Table 3 (other input signals, ablation), and Table 4 (PURE per head-motion setup, a part of the videos). Table 5 and Table 6 also list other methods (cited from other papers, for example CHROM, POS, PulseGAN, Zhao et al.), which are not recorded. Table 6 is garbled in the PDF text layout; the values were read from the raw text and agree with the text of Section 3.2.'

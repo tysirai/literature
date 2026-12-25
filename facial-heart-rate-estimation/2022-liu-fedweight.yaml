@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Federated Remote Physiological Measurement with Imperfect Data
+  authors:
+  - Xin Liu
+  - Mingchuan Zhang
+  - Ziheng Jiang
+  - Shwetak Patel
+  - Daniel McDuff
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw56347.2022.00234
+  arxiv: '2203.05759'
+method: FedWeight
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on AFRL. Federated training of TS-CAN on the AFRL dataset (25 subjects, the authors' data), with no noise added to the training data (noise level 0). The aggregated model is evaluated on UBFC-rPPG and MMSE-HR, cross-dataset. Heart rate in non-overlapping windows of 360 frames (about 12 seconds) of the filtered signal, with a band of 0.75 to 2.5 Hz. Column FedWeight, row 0, of Table 2, dataset UBFC.
+  protocol_id: null
+  metric: mae
+  value: 2.0
+  source: Table 2
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on AFRL. Federated training of TS-CAN on the AFRL dataset (25 subjects, the authors' data), with no noise added to the training data (noise level 0). The aggregated model is evaluated cross-dataset. Heart rate in non-overlapping windows of 360 frames (about 12 seconds) of the filtered signal, with a band of 0.75 to 2.5 Hz. Column FedWeight, row 0, of Table 2, dataset MMSE. The same row of Table 1 prints 3.65 for federated training (FedAvg) on MMSE.
+  protocol_id: null
+  metric: mae
+  value: 3.93
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 2 and Table 3 also print the noise levels that the authors add to the training videos (video noise) or to the labels (label noise); those rows are not recorded, and neither are Table 1 (supervised training and federated training, which are baselines) and the values of FedAvg. The paper prints the MAE, the SNR and the Pearson correlation; only the MAE is recorded, the paper prints no RMSE. Table 1 prints an MAE of 3.65 for federated training (FedAvg) on MMSE-HR at noise level 0, while Table 2 prints 3.93 for both FedAvg and FedWeight at the same noise level; the text does not explain the difference. The AFRL dataset is the authors' own data and its values are not recorded.

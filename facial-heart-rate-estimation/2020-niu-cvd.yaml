@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Video-Based Remote Physiological Measurement via Cross-Verified Feature Disentangling
+  authors:
+  - Xuesong Niu
+  - Zitong Yu
+  - Hu Han
+  - Xiaobai Li
+  - Shiguang Shan
+  - Guoying Zhao
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58536-5_18
+  arxiv: '2007.08213'
+  coverage: partial
+method: CVD
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/nxsEdson/CVD-Physiological-Measurement
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Five-fold subject-exclusive cross-validation on VIPL-HR, following the protocol of [13]; the HR of a 30-second video is the mean of the HRs of 300-frame clips taken every 0.5 s.
+  protocol_id: null
+  metric: mae
+  value: 5.02
+  source: Table 1
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Five-fold subject-exclusive cross-validation on VIPL-HR, following the protocol of [13]; the HR of a 30-second video is the mean of the HRs of 300-frame clips taken every 0.5 s.
+  protocol_id: null
+  metric: rmse
+  value: 7.97
+  source: Table 1
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on VIPL-HR. Model trained on VIPL-HR and tested directly on MMSE-HR, following the protocol of [13], without fine-tuning on MMSE-HR.
+  protocol_id: null
+  metric: rmse
+  value: 6.04
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Coverage partial: the paper also estimates the respiration frequency and the heart rate variability features on the OBF database (Table 2), which are not recorded, and the average HR on OBF (Table 3) is not recorded. The rows of SAMC, POS, CHROM, I3D, DeepPhy and RhythmNet in Table 1 and the rows of Li2014, CHROM, SAMC and RhythmNet in Table 4 are taken from [13], so they are not recorded. The Std of the proposed model (Table 1 and Table 4) and its r (Table 1) are not recorded. The text gives an RMSE of 7.44 bpm for the large head movement scenario of VIPL-HR, a subset chosen by the paper, which is not recorded. The ablation rows (Table 5) are not recorded.'

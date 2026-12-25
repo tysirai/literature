@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Contrast-Phys: Unsupervised Video-Based Remote Physiological Measurement via Spatiotemporal Contrast'
+  authors:
+  - Zhaodong Sun
+  - Xiaobai Li
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-19775-8_29
+  arxiv: '2208.04378'
+method: Contrast-Phys
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/zhaodongsun/contrast-phys
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Unsupervised training without ground truth physiological signals. We use the same protocol as in [25] for the train-test split and evaluation. During testing, each test video is broken into non-overlapping 30 s clips and the rPPG is computed for each clip. Column UBFC-rPPG MAE of Table 1, Ours row.
+  protocol_id: null
+  metric: mae
+  value: 0.64
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Unsupervised training without ground truth physiological signals. We use the same protocol as in [25] for the train-test split and evaluation. During testing, each test video is broken into non-overlapping 30 s clips and the rPPG is computed for each clip. Column UBFC-rPPG RMSE of Table 1, Ours row.
+  protocol_id: null
+  metric: rmse
+  value: 1.0
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Unsupervised training without ground truth physiological signals. We use the same experimental protocol as in [45,25] to divide the training and test set. During testing, each test video is broken into non-overlapping 30 s clips and the rPPG is computed for each clip. Column PURE MAE of Table 1, Ours row.
+  protocol_id: null
+  metric: mae
+  value: 1.0
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Unsupervised training without ground truth physiological signals. We use the same experimental protocol as in [45,25] to divide the training and test set. During testing, each test video is broken into non-overlapping 30 s clips and the rPPG is computed for each clip. Column PURE RMSE of Table 1, Ours row.
+  protocol_id: null
+  metric: rmse
+  value: 1.4
+  source: Table 1
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on UBFC-rPPG. Unsupervised training on UBFC-rPPG without ground truth physiological signals, cross-dataset test on MMSE-HR. During testing, each test video is broken into non-overlapping 30 s clips and the rPPG is computed for each clip. Column MMSE-HR MAE of Table 3, Unsupervised Ours row.
+  protocol_id: null
+  metric: mae
+  value: 2.43
+  source: Table 3
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on UBFC-rPPG. Unsupervised training on UBFC-rPPG without ground truth physiological signals, cross-dataset test on MMSE-HR. During testing, each test video is broken into non-overlapping 30 s clips and the rPPG is computed for each clip. Column MMSE-HR RMSE of Table 3, Unsupervised Ours row.
+  protocol_id: null
+  metric: rmse
+  value: 7.34
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The paper also reports the MAE, RMSE and Pearson R of Table 1 on OBF (subject-independent ten-fold cross-validation) and on MR-NIRP (near-infrared video, leave-one-subject-out); these are not recorded in this round. Table 1 also prints the Pearson R of the RGB sets (not recorded) and the other rows of Table 1 and Table 3, which are other methods. Not recorded: the HRV results of Table 2 (STD, RMSE and R of LF, HF, LF/HF and RF on UBFC-rPPG), the injected-noise experiment of Table 4 (UBFC-rPPG with injected periodic noise), the sensitivity analysis of Table 5, and the running speed of Section 5.4. The MMSE-HR rows of Table 3 are a cross-dataset test with training on UBFC-rPPG.'

@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PHASE-Net: Physics-Grounded Harmonic Attention System for Efficient Remote Photoplethysmography Measurement'
+  authors:
+  - Bo Zhao
+  - Dan Guo
+  - Junzhe Cao
+  - Yong Xu
+  - Bochao Zou
+  - Tao Tan
+  - Yue Sun
+  - Zitong Yu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.24850'
+method: PHASE-Net
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/Alex036225/PhaseNet
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Intra-dataset evaluation on splits of the same dataset (the split and the evaluation window are not described in the paper); network input of 128 frames resized to 128 x 128.
+  protocol_id: null
+  metric: mae
+  value: 0.15
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Intra-dataset evaluation on splits of the same dataset (the split and the evaluation window are not described in the paper); network input of 128 frames resized to 128 x 128.
+  protocol_id: null
+  metric: rmse
+  value: 0.53
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset evaluation on splits of the same dataset (the split and the evaluation window are not described in the paper); network input of 128 frames resized to 128 x 128.
+  protocol_id: null
+  metric: mae
+  value: 0.14
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset evaluation on splits of the same dataset (the split and the evaluation window are not described in the paper); network input of 128 frames resized to 128 x 128.
+  protocol_id: null
+  metric: rmse
+  value: 0.35
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE, BUAA-MIHR and MMPD. Leave-one-out protocol: UBFC-rPPG is the unseen test set; network input of 128 frames resized to 128 x 128.'
+  protocol_id: null
+  metric: mae
+  value: 10.04
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE, BUAA-MIHR and MMPD. Leave-one-out protocol: UBFC-rPPG is the unseen test set; network input of 128 frames resized to 128 x 128.'
+  protocol_id: null
+  metric: rmse
+  value: 15.56
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG, BUAA-MIHR and MMPD. Leave-one-out protocol: PURE is the unseen test set; network input of 128 frames resized to 128 x 128.'
+  protocol_id: null
+  metric: mae
+  value: 2.86
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG, BUAA-MIHR and MMPD. Leave-one-out protocol: PURE is the unseen test set; network input of 128 frames resized to 128 x 128.'
+  protocol_id: null
+  metric: rmse
+  value: 9.66
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Recorded: the PHASE-Net rows of Table 1 (intra-dataset, UBFC-rPPG and PURE) and of Table 2 (leave-one-out, test sets UBFC-rPPG and PURE). Not recorded: the BUAA-MIHR and MMPD columns (other benchmarks); Tables 3 and 4 (limited-source tests on MMPD and BUAA-MIHR, with no UBFC-rPPG or PURE target); the Pearson correlation; the baselines of Tables 1 and 2; the ablations (Figure 3 and the ZAS studies); the efficiency of Table 5. The intra-dataset split is not described. The code link is printed in the abstract. The text repeats the Table 1 values (0.15 bpm and 0.53 bpm on UBFC-rPPG, 0.14 bpm and 0.35 bpm on PURE).'

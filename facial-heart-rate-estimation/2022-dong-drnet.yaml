@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DRNet: Decomposition and Reconstruction Network for Remote Physiological Measurement'
+  authors:
+  - Yuhang Dong
+  - Gongping Yang
+  - Yilong Yin
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.05687'
+method: DRNet
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive 5-fold cross-validation, following the original protocol of RhythmNet [16]; clips of T = 256 frames with a step of 10 frames; the physiological encoder is pre-trained on the BIDMC and Cuff-less PPG datasets.
+  protocol_id: null
+  metric: mae
+  value: 4.18
+  source: Table 1
+  checked: false
+  notes: The VIPL-HR set is the RGB visible-light videos (2,378 videos of 107 subjects) as the paper describes them.
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive 5-fold cross-validation, following the original protocol of RhythmNet [16]; clips of T = 256 frames with a step of 10 frames; the physiological encoder is pre-trained on the BIDMC and Cuff-less PPG datasets.
+  protocol_id: null
+  metric: rmse
+  value: 6.78
+  source: Table 1
+  checked: false
+  notes: The VIPL-HR set is the RGB visible-light videos (2,378 videos of 107 subjects) as the paper describes them.
+- dataset: PURE
+  protocol_stated: Training set not stated. The same testing protocol as in reference [22] (HR-CNN), as the paper states; clips of T = 256 frames with a step of 10 frames; the physiological encoder is pre-trained on the BIDMC and Cuff-less PPG datasets.
+  protocol_id: null
+  metric: mae
+  value: 0.39
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: Training set not stated. The same testing protocol as in reference [22] (HR-CNN), as the paper states; clips of T = 256 frames with a step of 10 frames; the physiological encoder is pre-trained on the BIDMC and Cuff-less PPG datasets.
+  protocol_id: null
+  metric: rmse
+  value: 0.52
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The videos of the first 30 subjects for training and the videos of the remaining 12 subjects for testing, the protocol of reference [13]; clips of T = 256 frames with a step of 10 frames; the physiological encoder is pre-trained on the BIDMC and Cuff-less PPG datasets.
+  protocol_id: null
+  metric: mae
+  value: 0.42
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The videos of the first 30 subjects for training and the videos of the remaining 12 subjects for testing, the protocol of reference [13]; clips of T = 256 frames with a step of 10 frames; the physiological encoder is pre-trained on the BIDMC and Cuff-less PPG datasets.
+  protocol_id: null
+  metric: rmse
+  value: 0.64
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-database test on UBFC-rPPG, following the protocol of PulseGAN [21] and Dual-GAN [13]; clips of T = 256 frames with a step of 10 frames; the physiological encoder is pre-trained on the BIDMC and Cuff-less PPG datasets.
+  protocol_id: null
+  metric: mae
+  value: 0.65
+  source: Table 4
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-database test on UBFC-rPPG, following the protocol of PulseGAN [21] and Dual-GAN [13]; clips of T = 256 frames with a step of 10 frames; the physiological encoder is pre-trained on the BIDMC and Cuff-less PPG datasets.
+  protocol_id: null
+  metric: rmse
+  value: 1.29
+  source: Table 4
+  checked: false
+notes: 'Read arXiv copy downloaded on 2026-12-25. Not recorded: the standard deviation of the error (Std, Table 1), the mean error rate percentage (MER, Tables 3 and 4), and the Pearson correlation r (Tables 1 to 4). The rows of the other methods in Tables 1 to 4 are taken from other papers (cited with their references), and are not recorded. Table 5 is an ablation on VIPL-HR and is not recorded. The PURE protocol is given only by reference to [22], which the paper does not describe. The autoencoder is pre-trained on the BIDMC and Cuff-less PPG datasets, which are PPG datasets and not face videos.'

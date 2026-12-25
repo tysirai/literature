@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Study of Projection-Based Attentive Spatial–Temporal Map for Remote Photoplethysmography Measurement
+  authors:
+  - Dae-Yeol Kim
+  - Soo-Young Cho
+  - Kwangkee Lee
+  - Chae-Bong Sohn
+  year: 2022
+  venue: Bioengineering
+  doi: 10.3390/bioengineering9110638
+  arxiv: null
+method: APNET
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The split of the videos is not stated in the text. Faces are detected with HOG in every frame and resized to 128 x 128; the input is clips of T frames; trained with the neg-Pearson loss plus the FFT loss.
+  protocol_id: null
+  metric: mae
+  value: 0.53
+  source: Table 7
+  checked: false
+  notes: The unit is printed as heart beats per second in the text of Tables 5 and 6; the value is recorded as printed, not converted. Table 7 does not name the feature mixer; the text names mixer (3) with neg-Pearson loss plus FFT loss as the good setting for HR-MAE and HR-RMSE on UBFC-RPPG, and Table 6 prints 0.53 and 0.77 in that setting.
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The split of the videos is not stated in the text. Faces are detected with HOG in every frame and resized to 128 x 128; the input is clips of T frames; trained with the neg-Pearson loss plus the FFT loss.
+  protocol_id: null
+  metric: rmse
+  value: 0.77
+  source: Table 7
+  checked: false
+  notes: The unit is printed as heart beats per second in the text of Tables 5 and 6; the value is recorded as printed, not converted. Table 7 does not name the feature mixer; the text names mixer (3) with neg-Pearson loss plus FFT loss as the good setting for HR-MAE and HR-RMSE on UBFC-RPPG, and Table 6 prints 0.53 and 0.77 in that setting.
+notes: 'Read the open-access copy of the publisher. Not recorded: the values on the V4V dataset (Table 5 and Table 7), the Pearson correlation R of all tables, the rows of DeepPhys and PhysNet in Table 7 (other methods), the feature mixer rows of Table 5 and Table 6 (design variants of the network), and the model sizes of Table 8. The split of UBFC-RPPG used for the values is not described in the text.'

@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'rFaceNet: An End-to-End Network for Enhanced Physiological Signal Extraction through Identity-Specific Facial Contours'
+  authors:
+  - Dali Zhu
+  - Wenli Zhang
+  - Hualin Zeng
+  - Xiaohao Liu
+  - Long Yang
+  - Jiaqi Zheng
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.09034'
+method: rFaceNet
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG; preprocessing, training and evaluation with the rPPG toolbox; the hyperparameters of PhysNet; input size 128 by 72 by 72; the window for the heart rate is not stated.
+  protocol_id: null
+  metric: mae
+  value: 1.05
+  source: Table 2
+  checked: false
+  notes: Printed as 1.05 ± 0.35 and 2.51 ± 2.55; the ± values are not defined in the paper.
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG; preprocessing, training and evaluation with the rPPG toolbox; the hyperparameters of PhysNet; input size 128 by 72 by 72; the window for the heart rate is not stated.
+  protocol_id: null
+  metric: rmse
+  value: 2.51
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE; preprocessing, training and evaluation with the rPPG toolbox; the hyperparameters of PhysNet; input size 128 by 72 by 72; the window for the heart rate is not stated.
+  protocol_id: null
+  metric: mae
+  value: 3.74
+  source: Table 2
+  checked: false
+  notes: Printed as 3.74 ± 1.52 and 11.95 ± 71.94; the ± values are not defined in the paper.
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE; preprocessing, training and evaluation with the rPPG toolbox; the hyperparameters of PhysNet; input size 128 by 72 by 72; the window for the heart rate is not stated.
+  protocol_id: null
+  metric: rmse
+  value: 11.95
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: the VIPL-HR intra-dataset results of Table 1 (SD, MAE, RMSE, r), because the authors exclude the head motion scenes v2 and v9 of VIPL-HR, which is a part of the videos chosen by the authors; the paper does not state whether it uses only the VIS (RGB) videos of VIPL-HR, which has 2,378 VIS and 752 NIR videos. The rows of the other methods in Tables 1 and 2 are not recorded. The ablation of TCU and CTFC (Table 3) is not recorded. The ± values in Table 2 are printed without a definition in the paper; the RMSE of the UBFC-rPPG test set is 11.95 with ± 71.94, a spread larger than the value, as printed.'

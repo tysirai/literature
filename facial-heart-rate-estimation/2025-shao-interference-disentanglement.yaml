@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Remote Photoplethysmography in Real-World and Extreme Lighting Scenarios
+  authors:
+  - Hang Shao
+  - Lei Luo
+  - Jianjun Qian
+  - Mengkai Yan
+  - Shuo Chen
+  - Jian Yang
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.01014
+  arxiv: '2503.11465'
+method: time-varying interference disentanglement network
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on VIPL-HR. Random split of the sample maps of each dataset: three quarters for training and one quarter for testing; the text does not say that the split separates subjects. Frames are interpolated to 25 fps and the sliding window of the BioSE module is 100 frames; 100 training epochs.'
+  protocol_id: null
+  metric: mae
+  value: 4.52
+  source: Table 1 (VIPL-HR, row Ours, train VIPL-HR)
+  checked: false
+  notes: Table 1 also prints a Pearson correlation of 0.85 (not recorded).
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on VIPL-HR. Random split of the sample maps of each dataset: three quarters for training and one quarter for testing; the text does not say that the split separates subjects. Frames are interpolated to 25 fps and the sliding window of the BioSE module is 100 frames; 100 training epochs.'
+  protocol_id: null
+  metric: rmse
+  value: 7.09
+  source: Table 1 (VIPL-HR, row Ours, train VIPL-HR)
+  checked: false
+notes: 'Read arXiv v1 (stamp arXiv:2503.11465v1, 14 Mar 2025). The paper proposes a model with no name in the text; the figure caption calls it an end-to-end time-varying interference disentanglement network. Recorded: the VIPL-HR test values of the proposed model (Table 1, trained on VIPL-HR). Not recorded: the MR-NIRP-IND, MR-NIRP-DRV and BUAA-MIHR values, the cross-dataset row trained on MR-NIRP and tested on VIPL-HR (Table 1; the table does not state the video mode of the MR-NIRP training, and the text says the method uses RGB only), the NIR-mode values (Table 2), the computational cost table (Table 3), the comparison of disentanglement methods (Table 4) and the ablations. The Pearson correlation is printed and not recorded.'

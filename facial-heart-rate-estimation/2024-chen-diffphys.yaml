@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DiffPhys: Enhancing Signal-to-Noise Ratio in Remote Photoplethysmography Signal Using a Diffusion Model Approach'
+  authors:
+  - Shutao Chen
+  - Kwan-Long Wong
+  - Jing-Wei Chin
+  - Tsz-Tai Chan
+  - Richard H. Y. So
+  year: 2024
+  venue: Bioengineering
+  doi: 10.3390/bioengineering11080743
+  arxiv: null
+method: DiffPhys
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Within-database test: five-fold cross-validation over subjects, the subjects divided into five equal groups (four groups for training, the remaining group for testing) on PURE; CHROM signals processed by DiffPhys; segments of 300 sample points.'
+  protocol_id: null
+  metric: mae
+  value: 1.46
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Within-database test: five-fold cross-validation over subjects, the subjects divided into five equal groups (four groups for training, the remaining group for testing) on PURE; CHROM signals processed by DiffPhys; segments of 300 sample points.'
+  protocol_id: null
+  metric: rmse
+  value: 5.88
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Within-database test: five-fold cross-validation over subjects, the subjects divided into five equal groups (four groups for training, the remaining group for testing) on UBFC-rPPG; CHROM signals processed by DiffPhys; segments of 300 sample points.'
+  protocol_id: null
+  metric: mae
+  value: 1.05
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Within-database test: five-fold cross-validation over subjects, the subjects divided into five equal groups (four groups for training, the remaining group for testing) on UBFC-rPPG; CHROM signals processed by DiffPhys; segments of 300 sample points.'
+  protocol_id: null
+  metric: rmse
+  value: 1.63
+  source: Table 2
+  checked: false
+  notes: The text (Section 5.1) gives an 83.67% RMSE reduction against CHROM, which matches this value (9.98 to 1.63).
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-database test: the models are trained on one dataset and then tested on the other; here trained on UBFC-rPPG and tested on PURE; CHROM signals processed by DiffPhys; segments of 300 sample points.'
+  protocol_id: null
+  metric: mae
+  value: 3.86
+  source: Table 3
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-database test: the models are trained on one dataset and then tested on the other; here trained on UBFC-rPPG and tested on PURE; CHROM signals processed by DiffPhys; segments of 300 sample points.'
+  protocol_id: null
+  metric: rmse
+  value: 12.08
+  source: Table 3
+  checked: false
+  notes: The text (Section 5.2) gives a 54.25% RMSE reduction against CHROM, which this value does not give (16.27 to 12.08 is about 26%). The table value is recorded.
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-database test: the models are trained on one dataset and then tested on the other; here trained on PURE and tested on UBFC-rPPG; CHROM signals processed by DiffPhys; segments of 300 sample points.'
+  protocol_id: null
+  metric: mae
+  value: 1.11
+  source: Table 4
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-database test: the models are trained on one dataset and then tested on the other; here trained on PURE and tested on UBFC-rPPG; CHROM signals processed by DiffPhys; segments of 300 sample points.'
+  protocol_id: null
+  metric: rmse
+  value: 2.12
+  source: Table 4
+  checked: false
+notes: 'Read the open-access copy of the publisher. The recorded rows are the refined reverse process of DiffPhys (DiffPhys Ref.) in Tables 1 to 4; DiffPhys post-processes the rough signal of CHROM, and the rows are the DiffPhys output. The vanilla DiffPhys of the ablation study and the compared methods (CHROM, DeepPhys, PhysFormer, PulseGAN) are not recorded. Not recorded: the Pearson correlation, the MAPE, the MAE of AVNN and SDNN and the SNR, which the tables print. Other benchmarks: none. Inconsistency: Section 5.2 gives for the UBFC-rPPG to PURE test reductions of 54.25% in RMSE and 14.29% in Pearson correlation against CHROM; the table values (RMSE 16.27 to 12.08, correlation 0.72 to 0.84) do not give these numbers, and the table values are recorded.'

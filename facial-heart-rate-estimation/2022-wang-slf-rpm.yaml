@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Supervised Representation Learning Framework for Remote Physiological Measurement Using Spatiotemporal Augmentation Loss
+  authors:
+  - Hao Wang
+  - Euijoon Ahn
+  - Jinman Kim
+  year: 2022
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v36i2.20143
+  arxiv: '2107.07695'
+method: SLF-RPM
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/Dylan-H-Wang/SLF-RPM
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised pre-training on the UBFC-rPPG videos without labels, then a linear layer trained with the labels on the frozen encoder (linear classification protocol). Clips of 5 seconds (30 frames, 64x64 pixels). Subject-exclusive test; the split into subjects is not stated. Column MAE and RMSE of Table 2, row SLF-RPM(ours) of UBFC-rPPG.
+  protocol_id: null
+  metric: mae
+  value: 8.39
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised pre-training on the UBFC-rPPG videos without labels, then a linear layer trained with the labels on the frozen encoder (linear classification protocol). Clips of 5 seconds (30 frames, 64x64 pixels). Subject-exclusive test; the split into subjects is not stated. Column MAE and RMSE of Table 2, row SLF-RPM(ours) of UBFC-rPPG.
+  protocol_id: null
+  metric: rmse
+  value: 9.7
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised pre-training without labels on VIPL-HR-V2, then fine-tuning of the video encoder and a linear layer with the labels of UBFC-rPPG. Clips of 5 seconds. Subject-exclusive test; the split into subjects is not stated. Columns MAE and RMSE of Table 3, row SLF-RPM, fine-tuning dataset UBFC-rPPG.
+  protocol_id: null
+  metric: mae
+  value: 7.35
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised pre-training without labels on VIPL-HR-V2, then fine-tuning of the video encoder and a linear layer with the labels of UBFC-rPPG. Clips of 5 seconds. Subject-exclusive test; the split into subjects is not stated. Columns MAE and RMSE of Table 3, row SLF-RPM, fine-tuning dataset UBFC-rPPG.
+  protocol_id: null
+  metric: rmse
+  value: 10.53
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Table 2 and Table 3 also print cited values of other methods on UBFC-rPPG (DeepPhys, STVEN + rPPGNet, AutoHR, Meta-rPPG, POS, 3D CNN), the re-implemented self-supervised baselines DPC, MemDPC and SeCo, and the supervised baseline (3D ResNet-18); none is recorded. Table 3 also prints the supervised pre-training rows (Kinetics-700, VIPL-HR-V2), which are not recorded. Not recorded: the SD and the Pearson correlation R of the table, and the values on MAHNOB-HCI and on VIPL-HR-V2. VIPL-HR-V2 (2,500 videos of 500 subjects) is a different set from the VIPL-HR of the benchmark list, so its values are not recorded. The appendix states that the UBFC-rPPG videos are split into 5-second clips (523 clips after the augmentation); the number of test clips is not given.'

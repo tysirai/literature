@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TransPPG: two-stream transformer for remote heart rate estimate'
+  authors:
+  - Jiaqi Kang
+  - Su Yang
+  - Weishan Zhang
+  year: 2024
+  venue: CCF Transactions on Pervasive Computing and Interaction
+  doi: 10.1007/s42486-024-00158-9
+  arxiv: '2201.10873'
+method: TransPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. 1910 videos for training and 468 for testing; training on 10-second clips with a 0.5-second step; testing on the first 20 seconds (0 to 20 s) of each video, because many videos are shorter than 30 seconds.
+  protocol_id: null
+  metric: mae
+  value: 4.94
+  source: Table 1
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. 1910 videos for training and 468 for testing; training on 10-second clips with a 0.5-second step; testing on the first 20 seconds (0 to 20 s) of each video, because many videos are shorter than 30 seconds.
+  protocol_id: null
+  metric: rmse
+  value: 7.42
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. The paper proposes TransPPG and reports it on MAHNOB-HCI and VIPL-HR (Table 1); only VIPL-HR is recorded. Not recorded: the MAHNOB-HCI columns of Table 1 (RMSE, std and r), the compared methods of Table 1, and the ablation of Table 2. The text describes VIPL-HR as 2371 RGB facial videos, while the split (1910 for training and 468 for testing) adds up to 2378; the paper does not say whether the split separates the subjects. The code link printed in the paper is for a face detector only, so no code field is set.'

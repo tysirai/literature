@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Toward Motion Robustness: A masked attention regularization framework in remote photoplethysmography'
+  authors:
+  - Pengfei Zhao
+  - Qigong Sun
+  - Xiaolin Tian
+  - Yige Yang
+  - Shuo Tao
+  - Jie Cheng
+  - Jiantong Chen
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw63382.2024.00779
+  arxiv: '2407.06653'
+method: MAR-rPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Training set not stated. The split of the within-dataset tests is not given in the text, which refers to a supplementary section; the clips are divided into chunks of 60 frames.
+  protocol_id: null
+  metric: mae
+  value: 0.12
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Training set not stated. The split of the within-dataset tests is not given in the text, which refers to a supplementary section; the clips are divided into chunks of 60 frames.
+  protocol_id: null
+  metric: rmse
+  value: 0.35
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Training set not stated. The split of the within-dataset tests is not given in the text, which refers to a supplementary section; the clips are divided into chunks of 60 frames.
+  protocol_id: null
+  metric: mae
+  value: 0.08
+  source: Table 1
+  checked: false
+  notes: The text (Section 4.4.1) gives the same values (MAE 0.08, RMSE 0.29 on PURE).
+- dataset: PURE
+  protocol_stated: Training set not stated. The split of the within-dataset tests is not given in the text, which refers to a supplementary section; the clips are divided into chunks of 60 frames.
+  protocol_id: null
+  metric: rmse
+  value: 0.29
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test (Section 4.4.2): trained on PURE and tested on UBFC-rPPG; the clips are divided into chunks of 60 frames.'
+  protocol_id: null
+  metric: mae
+  value: 1.67
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test (Section 4.4.2): trained on PURE and tested on UBFC-rPPG; the clips are divided into chunks of 60 frames.'
+  protocol_id: null
+  metric: rmse
+  value: 6.31
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test (Section 4.4.2): trained on UBFC-rPPG and tested on PURE; the clips are divided into chunks of 60 frames.'
+  protocol_id: null
+  metric: mae
+  value: 1.28
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test (Section 4.4.2): trained on UBFC-rPPG and tested on PURE; the clips are divided into chunks of 60 frames.'
+  protocol_id: null
+  metric: rmse
+  value: 7.69
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Recorded: Table 1 (UBFC-rPPG and PURE) and Table 2 (the two cross-dataset tests between UBFC-rPPG and PURE). Not recorded: the MMPD(s) columns of Tables 1 and 2 (the stationary subset of MMPD, a benchmark not in this round), the Pearson correlation r. Section 4.3 lists MAPE among the metrics, but no MAPE column is printed in Tables 1 and 2. The split of the within-dataset tests (Table 1) is not in the text, so the training set of these values is not stated. Other benchmarks: MMPD (not recorded).'

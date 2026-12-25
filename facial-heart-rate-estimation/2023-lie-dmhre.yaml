@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: Heart Rate Estimation from Facial Image Sequences of a Dual-Modality RGB-NIR Camera
+  authors:
+  - Wen-Nung Lie
+  - Dao-Quang Le
+  - Chun-Yu Lai
+  - Yu-Shin Fang
+  year: 2023
+  venue: Sensors
+  doi: 10.3390/s23136079
+  arxiv: null
+method: DMHRE
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: No training. Signal processing on the RGB videos of the PURE dataset (60 videos, 10 persons); sliding window of 10 s with a step of six frames; the HR errors of all windows are averaged. Row DMHRE-10s (ours).
+  protocol_id: null
+  metric: rmse
+  value: 14.3
+  source: Table 5
+  checked: false
+- dataset: PURE
+  protocol_stated: No training. Signal processing on the RGB videos of the PURE dataset (60 videos, 10 persons); sliding window of 10 s with a step of six frames; the HR errors of all windows are averaged. Row DMHRE-10s (ours).
+  protocol_id: null
+  metric: mae
+  value: 7.73
+  source: Table 5
+  checked: false
+- dataset: PURE
+  protocol_stated: No training. Signal processing on the RGB videos of the PURE dataset (60 videos, 10 persons); sliding window of 20 s with a step of six frames; the HR errors of all windows are averaged. Row DMHRE-20s (ours).
+  protocol_id: null
+  metric: rmse
+  value: 9.41
+  source: Table 5
+  checked: false
+- dataset: PURE
+  protocol_stated: No training. Signal processing on the RGB videos of the PURE dataset (60 videos, 10 persons); sliding window of 20 s with a step of six frames; the HR errors of all windows are averaged. Row DMHRE-20s (ours).
+  protocol_id: null
+  metric: mae
+  value: 4.84
+  source: Table 5
+  checked: false
+- dataset: PURE
+  protocol_stated: No training. Signal processing on the RGB videos of the PURE dataset (60 videos, 10 persons); sliding window of 30 s with a step of six frames; the HR errors of all windows are averaged. Row DMHRE-30s (ours).
+  protocol_id: null
+  metric: rmse
+  value: 9.63
+  source: Table 5
+  checked: false
+- dataset: PURE
+  protocol_stated: No training. Signal processing on the RGB videos of the PURE dataset (60 videos, 10 persons); sliding window of 30 s with a step of six frames; the HR errors of all windows are averaged. Row DMHRE-30s (ours).
+  protocol_id: null
+  metric: mae
+  value: 4.46
+  source: Table 5
+  checked: false
+- dataset: PURE
+  protocol_stated: No training. Signal processing on the RGB videos of the PURE dataset (60 videos, 10 persons); sliding window of 60 s with a step of six frames; the HR errors of all windows are averaged; estimations with a ground truth above 100 bpm are included. Row DMHRE-60s (ours) w HGT.
+  protocol_id: null
+  metric: rmse
+  value: 6.11
+  source: Table 5
+  checked: false
+- dataset: PURE
+  protocol_stated: No training. Signal processing on the RGB videos of the PURE dataset (60 videos, 10 persons); sliding window of 60 s with a step of six frames; the HR errors of all windows are averaged; estimations with a ground truth above 100 bpm are included. Row DMHRE-60s (ours) w HGT.
+  protocol_id: null
+  metric: mae
+  value: 3.48
+  source: Table 5
+  checked: false
+notes: 'Read the open-access copy of the publisher. Recorded: the PURE rows of the DMHRE method (RGB video only) at window lengths of 10, 20, 30 and 60 s. Not recorded: the row DMHRE-60s (ours) w/o HGT of Table 5 (MAE 3.24, RMSE 4.10), because it leaves out the estimations whose ground truth is above 100 bpm (about 11 percent of the estimations); Table 6 and Figures 5 and 6 (PURE videos compressed with MPEG-4 at several bit rates, a modified version of the videos); the CCUHR dataset of Tables 1 to 4 (RGB and NIR videos from an Intel RealSense D435 camera, the RGB-NIR fusion and the RGB-only comparisons, which are not one of the test sets of this round); the SD column of the CCUHR tables; the rows of the other methods in Table 5 (cited or re-run). The text gives MAE 4.84 and RMSE 9.41 at 20 s, the same as Table 5.'

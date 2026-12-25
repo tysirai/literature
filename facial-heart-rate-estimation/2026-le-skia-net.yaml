@@ -1,0 +1,27 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SKIA: Spatial-Knowledge Informed Attention for Robust Remote Photoplethysmography under Lower-Face Motion Artifacts'
+  authors:
+  - Van-Truong Le
+  - Viet-Tham Huynh
+  - Minh-Triet Tran
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.29330'
+method: SKIA-Net
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Subject-wise split: 32 subjects for training and the fixed test set of 10 subjects (subject43, subject44, subject45, subject46, subject47, subject48, subject49, subject5, subject8, subject9). Clips of 64 or 128 frames, frames resized to 96x96 or 128x128; heart rate by FFT peak analysis on signals bandpass filtered within 0.7-2.5 Hz.'
+  protocol_id: null
+  metric: mae
+  value: 3.73
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. All experiments are on UBFC-rPPG; the other four test sets are not used. The split is a subject-wise split with 32 training and 10 test subjects (a fixed list of test subjects, not the usual split of 30 and 12). Not recorded: the Pearson correlation of the waveform for SKIA-Net (Table 4), the Pearson correlations and HR MAE of the CHROM rows with the static lower-face mask (Table 3, Table 6), the variants SKIA Raw, SKIA Masked and SKIA Raw+Masked (Table 4, ablations), the lower-face suppression ratio study (Table 5), the runtime throughput (Table 7) and the win rates. The PhysNet-lite row (Table 4) is another method and is not recorded. The paper reports Pearson correlation 0.7522 and HR MAE 3.73 bpm for SKIA Full in the text, which agree with Table 4.'

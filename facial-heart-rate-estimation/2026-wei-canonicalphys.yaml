@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CanonicalPhys: Pose-Robust Remote Photoplethysmography via Canonical-Space Priors'
+  authors:
+  - Hui Wei
+  - Seyedata Jodeiri Seyedian
+  - Xiaobai Li
+  - Guoying Zhao
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2607.15995'
+method: CanonicalPhys
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/infraface/CanonicalPhys
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Test on UBFC-rPPG (same dataset as training).
+  protocol_id: null
+  metric: mae
+  value: 0.96
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Test on UBFC-rPPG (same dataset as training).
+  protocol_id: null
+  metric: rmse
+  value: 4.19
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Cross-dataset test on UBFC-rPPG.
+  protocol_id: null
+  metric: mae
+  value: 1.22
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on OBF. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Cross-dataset test on UBFC-rPPG.
+  protocol_id: null
+  metric: mae
+  value: 0.86
+  source: Table 3
+  checked: false
+  notes: OBF is a near-infrared database; the test videos are RGB. The paper says all OBF-trained rows use the epoch-1 checkpoint.
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on MMPD. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Cross-dataset test on UBFC-rPPG.
+  protocol_id: null
+  metric: mae
+  value: 1.69
+  source: Table 3
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Cross-dataset test on PURE.
+  protocol_id: null
+  metric: mae
+  value: 2.01
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Cross-dataset test on PURE.
+  protocol_id: null
+  metric: rmse
+  value: 7.62
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Test on PURE (same dataset as training).
+  protocol_id: null
+  metric: mae
+  value: 1.06
+  source: Table 3
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on OBF. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Cross-dataset test on PURE.
+  protocol_id: null
+  metric: mae
+  value: 6.65
+  source: Table 3
+  checked: false
+  notes: OBF is a near-infrared database; the test videos are RGB. The paper says all OBF-trained rows use the epoch-1 checkpoint.
+- dataset: PURE
+  protocol_stated: Trained on MMPD. The subjects are split 80/20 into train and validation folds and results are reported on the official held-out test split; the exact subject partitions follow the rPPG-Toolbox configurations. All frames are face-cropped with RetinaFace to 72x72 and chunked into clips of 128 frames. FactorizePhys backbone with the CanonicalPhys components; mean of 3 seeds. Heart rate is extracted by FFT. Cross-dataset test on PURE.
+  protocol_id: null
+  metric: mae
+  value: 5.76
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Recorded: CanonicalPhys values on UBFC-rPPG and PURE, from the UBFC-trained comparison (Table 2, with RMSE) and from the full 4x4 transfer matrix (Table 3, MAE only); the FactorizePhys rows are not recorded. Values are 3-seed means, the paper prints the standard deviation after each value. Not recorded: MMPD and OBF as test sets (Tables 1 to 4, including the pose bins of Table 1 and the component ablation of Table 4), MAPE, Pearson r and SNR, and the RMSE of the cells of Table 3 (the table prints MAE only). The paper describes OBF as near-infrared; the OBF-trained rows are kept because their test videos are RGB.'

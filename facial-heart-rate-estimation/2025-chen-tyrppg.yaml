@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TYrPPG: Uncomplicated and Enhanced Learning Capability rPPG for Remote Heart Rate Estimation'
+  authors:
+  - Taixi Chen
+  - Yiu-ming Cheung
+  year: 2025
+  venue: IEEE/WIC International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT)
+  doi: 10.1109/wi-iat67162.2025.00116
+  arxiv: '2511.05833'
+method: TYrPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/Taixi-CHEN/TYrPPG
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the first 80% of PURE for training and the last 20% for testing; the paper does not state whether subjects are separated; window length not stated.'
+  protocol_id: null
+  metric: mae
+  value: 0.86
+  source: Table I
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the first 80% of PURE for training and the last 20% for testing; the paper does not state whether subjects are separated; window length not stated.'
+  protocol_id: null
+  metric: rmse
+  value: 1.02
+  source: Table I
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset with a train-test split ratio of 6:4 (the paper follows its reference [14]); the paper does not state whether subjects are separated; window length not stated.
+  protocol_id: null
+  metric: mae
+  value: 9.25
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset with a train-test split ratio of 6:4 (the paper follows its reference [14]); the paper does not state whether subjects are separated; window length not stated.
+  protocol_id: null
+  metric: rmse
+  value: 11.51
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on MMPD. Cross-dataset test on PURE: Mini-MMPD subset (33 subjects) for training, the paper''s own choice; split and window length not stated.'
+  protocol_id: null
+  metric: mae
+  value: 11.31
+  source: Table III
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on MMPD. Cross-dataset test on PURE: Mini-MMPD subset (33 subjects) for training, the paper''s own choice; split and window length not stated.'
+  protocol_id: null
+  metric: rmse
+  value: 15.26
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. Recorded: the PURE values of TYrPPG in the intra-dataset table with the first 80% for training (Table I), in the table with a 6:4 split ratio (Table II), and the PURE value of the table trained on MMPD (Table III). Not recorded: the MMPD columns of Tables I and III (MMPD test values, another benchmark), the rows of the other methods (PhysNet, TS-CAN, DeepPhys, PhysFormer, RhythmFormer), and the loss ablation of Table IV (its full row repeats the value of Table II). The Pearson r is not recorded. The paper does not say whether subjects are separated in the PURE splits. The paper prints the code link https://github.com/Taixi-CHEN/TYrPPG.'

@@ -1,0 +1,124 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dual-Path TokenLearner for Remote Photoplethysmography-Based Physiological Measurement With Facial Videos
+  authors:
+  - Wei Qian
+  - Dan Guo
+  - Kun Li
+  - Xiaowei Zhang
+  - Xilan Tian
+  - Xun Yang
+  - Meng Wang
+  year: 2024
+  venue: IEEE Transactions on Computational Social Systems
+  doi: 10.1109/tcss.2024.3356713
+  arxiv: '2308.07771'
+method: Dual-TL
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/VUT-HFUT/Dual-TL
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The videos of 30 subjects for training and of 12 subjects for testing, the split the paper states after [31]; each video split into segments of about 300 frames, every 0.5 s.
+  protocol_id: null
+  metric: mae
+  value: 0.17
+  source: Table II
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The videos of 30 subjects for training and of 12 subjects for testing, the split the paper states after [31]; each video split into segments of about 300 frames, every 0.5 s.
+  protocol_id: null
+  metric: rmse
+  value: 0.41
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. The training set of 36 videos of six subjects and the testing set of 24 videos of the remaining four subjects, following [29]; each video split into segments of about 300 frames, every 0.5 s.
+  protocol_id: null
+  metric: mae
+  value: 0.37
+  source: Table III
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. The training set of 36 videos of six subjects and the testing set of 24 videos of the remaining four subjects, following [29]; each video split into segments of about 300 frames, every 0.5 s.
+  protocol_id: null
+  metric: rmse
+  value: 0.68
+  source: Table III
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Five-fold subject-exclusive evaluation, following the test protocol in [7], [18], [36]; each video split into segments of about 300 frames, every 0.5 s.
+  protocol_id: null
+  metric: mae
+  value: 4.36
+  source: Table IV
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Five-fold subject-exclusive evaluation, following the test protocol in [7], [18], [36]; each video split into segments of about 300 frames, every 0.5 s.
+  protocol_id: null
+  metric: rmse
+  value: 6.92
+  source: Table IV
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on VIPL-HR. Cross-dataset test on the whole MMSE-HR set (102 videos).
+  protocol_id: null
+  metric: mae
+  value: 2.25
+  source: Table V
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on VIPL-HR. Cross-dataset test on the whole MMSE-HR set (102 videos).
+  protocol_id: null
+  metric: rmse
+  value: 5.11
+  source: Table V
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on PURE. Cross-dataset test on the whole MMSE-HR set (102 videos).
+  protocol_id: null
+  metric: mae
+  value: 2.51
+  source: Table V
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on PURE. Cross-dataset test on the whole MMSE-HR set (102 videos).
+  protocol_id: null
+  metric: rmse
+  value: 5.27
+  source: Table V
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on MMSE-HR. Cross-dataset test on PURE, the setting as printed in Table V.
+  protocol_id: null
+  metric: mae
+  value: 2.18
+  source: Table V
+  checked: false
+  notes: The text says MMSE-HR is used only as a test set; the table prints this setting from MMSE-HR to PURE.
+- dataset: PURE
+  protocol_stated: Trained on MMSE-HR. Cross-dataset test on PURE, the setting as printed in Table V.
+  protocol_id: null
+  metric: rmse
+  value: 3.23
+  source: Table V
+  checked: false
+  notes: The text says MMSE-HR is used only as a test set; the table prints this setting from MMSE-HR to PURE.
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE, the setting as printed in Table V.
+  protocol_id: null
+  metric: mae
+  value: 14.12
+  source: Table V
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE, the setting as printed in Table V.
+  protocol_id: null
+  metric: rmse
+  value: 23.47
+  source: Table V
+  checked: false
+notes: 'Read arXiv v1. The paper proposes Dual-TL, with its single-path variants S-TL and T-TL; only Dual-TL is recorded, the variants are ablations. Not recorded: the compared methods (Tables II to V), the ablations (Tables VI to IX), and the STD column of Table IV. The text after Table IV gives VIPL-HR values of MAE 4.64 bpm and RMSE 7.08 bpm for this method, which differ from Table IV (4.36 and 6.92); the text values are not recorded. The text says that MMSE-HR is only used as a test set, but Table V prints a setting from MMSE-HR to PURE; that row is recorded as printed. The text compares the VIPL-HR to MMSE-HR row with PhysFormer (2.84 and 2.25 bpm); the PhysFormer rows of Table V are not recorded. The code is linked in the paper. The work reports HR only, so no coverage field is set.'

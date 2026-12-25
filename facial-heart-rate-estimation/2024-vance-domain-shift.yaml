@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Measuring Domain Shifts using Deep Learning Remote Photoplethysmography Model Similarity
+  authors:
+  - Nathan Vance
+  - Patrick Flynn
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.08184'
+method: null
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  method: 3DCNN-6
+  protocol_stated: Trained on UBFC-rPPG. Intra-dataset five-fold cross-validation, the test set of each fold; 6-layer 3DCNN based on PhysNet-3DCNN; the BVP output converted to heart rate with a short term Fourier transform with a 10 second window and a 40 to 180 bpm band; the subject split of the folds is not stated.
+  protocol_id: null
+  metric: mae
+  value: 0.61
+  source: Table 2
+  checked: false
+  notes: Printed as 0.610 ± 0.207; the caption says the intervals are 95% confidence intervals over the five folds. No RMSE is printed.
+- dataset: PURE
+  method: 3DCNN-6
+  protocol_stated: Trained on PURE. Intra-dataset five-fold cross-validation, the test set of each fold; 6-layer 3DCNN based on PhysNet-3DCNN; the BVP output converted to heart rate with a short term Fourier transform with a 10 second window and a 40 to 180 bpm band; the subject split of the folds is not stated.
+  protocol_id: null
+  metric: mae
+  value: 2.238
+  source: Table 2
+  checked: false
+  notes: Printed as 2.238 ± 2.155; the caption says the intervals are 95% confidence intervals over the five folds. No RMSE is printed.
+notes: Read arXiv v1. The paper proposes two measures of domain shift for rPPG models (DS-diff and DS-sim, from CKA similarity of the model activations) and compares them with the empirical MAE of 105 models of one 6-layer 3DCNN architecture (based on PhysNet-3DCNN), trained with five-fold cross-validation over 21 domains. The cross-dataset MAE values are printed only in Figures 3 and 5 and are not recorded. Table 2 also prints the BP4D+ subsets, the MSPM subsets and the DDPM dataset, which are not recorded. Table 2 prints the MAE only, with the 95% confidence interval over the five folds; no RMSE is printed. The paper does not state whether the five folds separate the subjects. The correlations of Table 3 and the residual errors of Table 4 are not heart rate errors and are not recorded.

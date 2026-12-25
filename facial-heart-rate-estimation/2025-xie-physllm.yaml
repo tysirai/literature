@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PhysLLM: Harnessing Large Language Models for Cross-Modal Remote Physiological Sensing'
+  authors:
+  - Yiping Xie
+  - Bo Zhao
+  - Mingtong Dai
+  - Jian-Ping Zhou
+  - Yue Sun
+  - Tao Tan
+  - Weicheng Xie
+  - Linlin Shen
+  - Zitong Yu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2505.03621'
+  coverage: partial
+method: PhysLLM
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/Alex036225/PhysLLM
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset test: training on the first 30 subjects and testing on the remaining 12, following Luo et al. (2024); video chunks of 128 frames resized to 128 × 128 pixels.'
+  protocol_id: null
+  metric: mae
+  value: 0.21
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset test: training on the first 30 subjects and testing on the remaining 12, following Luo et al. (2024); video chunks of 128 frames resized to 128 × 128 pixels.'
+  protocol_id: null
+  metric: rmse
+  value: 0.57
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset test on PURE; the split is not stated in the paper beyond following Luo et al. (2024); video chunks of 128 frames resized to 128 × 128 pixels.
+  protocol_id: null
+  metric: mae
+  value: 0.17
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset test on PURE; the split is not stated in the paper beyond following Luo et al. (2024); video chunks of 128 frames resized to 128 × 128 pixels.
+  protocol_id: null
+  metric: rmse
+  value: 0.35
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Published as a conference paper at ICLR 2026. Recorded: the PhysLLM rows of the intra-dataset Table 1 on UBFC-rPPG and PURE. Not recorded: the Pearson correlation R, the rows of the other methods in Table 1, the BUAA and MMPD results (Table 1 and the cross-domain Tables 2 and 3, whose test sets are MMPD or BUAA), the ablations (Tables 4, 5 and 6), the skin tone and lighting results (Table 7), the model complexity (Table 8) and the respiratory rate on UBFC, PURE and MMPD (Table 9). Coverage is partial: the paper also estimates respiratory rate.'

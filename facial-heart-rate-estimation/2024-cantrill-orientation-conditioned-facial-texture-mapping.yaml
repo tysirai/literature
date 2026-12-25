@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Orientation-conditioned Facial Texture Mapping for Video-based Facial Remote Photoplethysmography Estimation
+  authors:
+  - Sam Cantrill
+  - David Ahmedt-Aristizabal
+  - Lars Petersson
+  - Hanna Suominen
+  - Mohammad Ali Armin
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw63382.2024.00040
+  arxiv: '2404.09378'
+method: Orientation-conditioned facial texture mapping
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://samcantrill.github.io/orientation-uv-rppg/
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  method: PhysNet-XY
+  protocol_stated: Trained on PURE. Intra-dataset test with a subject-exclusive 5-fold cross-validation on PURE, the test results averaged over the folds (subject-independent). The heart rate of a video is the dominant frequency of the FFT of its estimated rPPG signal, the rPPG signal of the whole video being the concatenation of the outputs of a sliding non-overlapping window; the window length is not stated in the main text. Detrending and a 2nd-order Butterworth filter at 0.75 to 2.50 Hz, as in the cited baseline pipeline.
+  protocol_id: null
+  metric: mae
+  value: 1.318
+  source: Table 1
+  checked: false
+- dataset: PURE
+  method: PhysNet-XY
+  protocol_stated: Trained on PURE. Intra-dataset test with a subject-exclusive 5-fold cross-validation on PURE, the test results averaged over the folds (subject-independent). The heart rate of a video is the dominant frequency of the FFT of its estimated rPPG signal, the rPPG signal of the whole video being the concatenation of the outputs of a sliding non-overlapping window; the window length is not stated in the main text. Detrending and a 2nd-order Butterworth filter at 0.75 to 2.50 Hz, as in the cited baseline pipeline.
+  protocol_id: null
+  metric: rmse
+  value: 7.632
+  source: Table 1
+  checked: false
+- dataset: PURE
+  method: PhysNet-UV
+  protocol_stated: Trained on PURE. Intra-dataset test with a subject-exclusive 5-fold cross-validation on PURE, the test results averaged over the folds (subject-independent). The heart rate of a video is the dominant frequency of the FFT of its estimated rPPG signal, the rPPG signal of the whole video being the concatenation of the outputs of a sliding non-overlapping window; the window length is not stated in the main text. Detrending and a 2nd-order Butterworth filter at 0.75 to 2.50 Hz, as in the cited baseline pipeline.
+  protocol_id: null
+  metric: mae
+  value: 1.639
+  source: Table 1
+  checked: false
+- dataset: PURE
+  method: PhysNet-UV
+  protocol_stated: Trained on PURE. Intra-dataset test with a subject-exclusive 5-fold cross-validation on PURE, the test results averaged over the folds (subject-independent). The heart rate of a video is the dominant frequency of the FFT of its estimated rPPG signal, the rPPG signal of the whole video being the concatenation of the outputs of a sliding non-overlapping window; the window length is not stated in the main text. Detrending and a 2nd-order Butterworth filter at 0.75 to 2.50 Hz, as in the cited baseline pipeline.
+  protocol_id: null
+  metric: rmse
+  value: 8.919
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. Results on PURE only, as the paper reports them in Table 1 (intra-dataset, subject-independent). Not recorded: the rows of the other methods of Table 1 (CHROM, 2SR, POS, HR-CNN, PhysNet, PhysNet+TFA+PFE, ETA-rPPGNet, Dual-GAN, Dual-TL, rPPG-MAE), the rows marked Excl. S7-T (Subject 7 Talking excluded by the authors), the cross-dataset results of Table 2 (MMPD, trained on PURE; MMPD is not recorded in this round), the motion scenarios of MMPD in Table 3, and the ablation study (Section 4.6). The paper also reports the correlation r, the signal-to-noise ratio and the standard error, which are not recorded. Table 1 and the text both show the paper''s own PhysNet-UV with a larger MAE than PhysNet-XY on PURE, as the authors state.'

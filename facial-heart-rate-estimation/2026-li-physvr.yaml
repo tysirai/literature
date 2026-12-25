@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PhysVR: Vision-Language Model Guided Interference-aware Temporal Feature Refinement for Remote Physiological Measurement'
+  authors:
+  - Zixu Li
+  - Jianjun Qian
+  - Hang Shao
+  - Daoheng Li
+  - Lei Luo
+  - Jian Yang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2608.29663'
+method: PhysVR
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-disjoint official five-fold protocol of VIPL-HR, with four folds for training and one fold for testing. Heart rate estimated from the RGB videos.
+  protocol_id: null
+  metric: mae
+  value: 3.59
+  source: Table I
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-disjoint official five-fold protocol of VIPL-HR, with four folds for training and one fold for testing. Heart rate estimated from the RGB videos.
+  protocol_id: null
+  metric: rmse
+  value: 5.68
+  source: Table I
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on NIRP-IND and NIRP-DRV, the combined NIRP recordings (RGB and near-infrared). Cross-dataset: the model is evaluated on VIPL-HR without training or fine-tuning on the target domain. Heart rate estimated from the RGB videos of VIPL-HR.'
+  protocol_id: null
+  metric: mae
+  value: 3.92
+  source: Table II
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on NIRP-IND and NIRP-DRV, the combined NIRP recordings (RGB and near-infrared). Cross-dataset: the model is evaluated on VIPL-HR without training or fine-tuning on the target domain. Heart rate estimated from the RGB videos of VIPL-HR.'
+  protocol_id: null
+  metric: rmse
+  value: 7.23
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. Recorded: the VIPL-HR values of Table I (intra-dataset) and the NIRP to VIPL-HR value of Table II (cross-dataset). The NIRP training set contains RGB and near-infrared recordings; the test values are on VIPL-HR RGB video, so they are recorded, and the training set is named in the protocol. Not recorded: the NIRP-IND, NIRP-DRV, BUAA-MIHR and MMPD values of Table I, the VIPL-HR to NIRP-IND and VIPL-HR to NIRP-DRV values of Table II (these test sets are not in the list of this round), the rows of the other methods (POS, CHROM, LGI, DeepPhys, TS-CAN, PFE-TFA, NEST, ND-DeeprPPG, EfficientPhys, PhysFormer++, RhythmFormer, PhysDiff, PHASE-Net, PhysLLM), the ablation and backbone tables (Tables III to VI, the frozen VLM backbones and prompts), the correlation coefficients of the other sets, and the computational cost. The text repeats the VIPL-HR values of Table I (MAE 3.59 bpm, RMSE 5.68 bpm, correlation 0.88) and the cross-dataset values (MAE 3.92 bpm, RMSE 7.23 bpm, correlation 0.77).'

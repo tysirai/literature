@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: Design, Implementation and Evaluation of a Real-Time Remote Photoplethysmography (rPPG) Acquisition System for Non-Invasive Vital Sign Monitoring
+  authors:
+  - Constantino Álvarez Casado
+  - Sasan Sharifipour
+  - Manuel Lage Cañellas
+  - Nhi Nguyen
+  - Le Nguyen
+  - Miguel Bordallo López
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2508.18787'
+  coverage: partial
+method: Face2PPG-RT
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/Multimodal-Sensing-Lab/rt-rppg
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  method: Face2PPG-Server Normalized
+  protocol_stated: 'No training. Non-learning Face2PPG pipeline run on each of the 42 videos of UBFC-RPPG (UBFC2): heart rate on 10-second windows updated every second, a three-sample median filter, and the estimate advanced by one second against the reference. Column UBFC2, MAE ± SD (bpm).'
+  protocol_id: null
+  metric: mae
+  value: 1.4
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  method: Face2PPG-Server Multiregion
+  protocol_stated: 'No training. Non-learning Face2PPG server pipeline with the multiregion face signal run on each of the 42 videos of UBFC-RPPG (UBFC2): heart rate on 10-second windows updated every second, a three-sample median filter, and the estimate advanced by one second against the reference. Column UBFC2, MAE ± SD (bpm).'
+  protocol_id: null
+  metric: mae
+  value: 0.9
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  method: Face2PPG-RT Configuration 1
+  protocol_stated: 'No training. Real-time Face2PPG-RT pipeline run on each of the 42 videos of UBFC-RPPG (UBFC2): heart rate on 10-second windows updated every second, a three-sample median filter, and the estimate advanced by one second against the reference. Column UBFC2, MAE ± SD (bpm).'
+  protocol_id: null
+  metric: mae
+  value: 3.8
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  method: Face2PPG-RT Configuration 2
+  protocol_stated: 'No training. Real-time Face2PPG-RT pipeline run on each of the 42 videos of UBFC-RPPG (UBFC2): heart rate on 10-second windows updated every second, a three-sample median filter, and the estimate advanced by one second against the reference. Column UBFC2, MAE ± SD (bpm).'
+  protocol_id: null
+  metric: mae
+  value: 6.0
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  method: Face2PPG-RT Configuration 1
+  protocol_stated: 'No training. Real-time Face2PPG-RT pipeline on the 42 videos of UBFC-RPPG (UBFC2), 10-second windows, updated every second. Table 3, column UBFC2, RMSE: mean of the per-recording RMSE (bpm).'
+  protocol_id: null
+  metric: rmse
+  value: 6.1
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  method: Face2PPG-RT Configuration 2
+  protocol_stated: 'No training. Real-time Face2PPG-RT pipeline on the 42 videos of UBFC-RPPG (UBFC2), 10-second windows, updated every second. Table 3, column UBFC2, RMSE: mean of the per-recording RMSE (bpm).'
+  protocol_id: null
+  metric: rmse
+  value: 9.0
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The paper presents a real-time rPPG system (Face2PPG-RT) and an offline server version (Face2PPG-Server), and reports four configurations in Table 2. The UBFC2 column (42 videos) is recorded as UBFC-rPPG; the RMSE of the two real-time configurations on UBFC2 is from Table 3. Table 2 prints MAE as mean ± SD over the videos, and the mean is recorded. Not recorded: UBFC1 (8 videos, subjects sitting still), LGI-PPGI and COHFACE heart rate values with their MAE and PCC (Tables 2 to 4, including the scenario and lighting rows), Pearson correlation values (PCC), the statistical comparisons and p values of Table 3, the respiratory rate on COHFACE (text), the SpO2 on PURE (text), the live operation with a pulse oximeter (Table 6, one participant, HR MAE and RMSE, not a test set) and the processing speed (Table 5). Coverage is partial: the paper also estimates respiratory rate and SpO2.'

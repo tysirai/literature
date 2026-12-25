@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BTS-rPPG: Orthogonal Butterfly Temporal Shifting for Remote Photoplethysmography'
+  authors:
+  - Ba-Thinh Nguyen
+  - Thi-Duyen Ngo
+  - Thanh-Trung Huynh
+  - Thanh-Ha Le
+  - Huy-Hieu Pham
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2604.01679'
+method: BTS-rPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: Trained on PURE. The paper does not describe the split of the intra-dataset test. Trained from scratch for 30 epochs; sliding-window clips of 192 frames with a stride of 96; faces detected with RetinaFace and enlarged by 1.5 to 128x128; random horizontal flips.
+  protocol_id: null
+  metric: mae
+  value: 0.21
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. The paper does not describe the split of the intra-dataset test. Trained from scratch for 30 epochs; sliding-window clips of 192 frames with a stride of 96; faces detected with RetinaFace and enlarged by 1.5 to 128x128; random horizontal flips.
+  protocol_id: null
+  metric: rmse
+  value: 0.4
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The paper does not describe the split of the intra-dataset test. Trained from scratch for 30 epochs; sliding-window clips of 192 frames with a stride of 96; faces detected with RetinaFace and enlarged by 1.5 to 128x128; random horizontal flips.
+  protocol_id: null
+  metric: mae
+  value: 0.24
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The paper does not describe the split of the intra-dataset test. Trained from scratch for 30 epochs; sliding-window clips of 192 frames with a stride of 96; faces detected with RetinaFace and enlarged by 1.5 to 128x128; random horizontal flips.
+  protocol_id: null
+  metric: rmse
+  value: 0.36
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: the model is trained on PURE and tested on UBFC-rPPG. Trained from scratch for 30 epochs; sliding-window clips of 192 frames with a stride of 96.'
+  protocol_id: null
+  metric: mae
+  value: 0.84
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: the model is trained on PURE and tested on UBFC-rPPG. Trained from scratch for 30 epochs; sliding-window clips of 192 frames with a stride of 96.'
+  protocol_id: null
+  metric: rmse
+  value: 2.07
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: the model is trained on UBFC-rPPG and tested on PURE. Trained from scratch for 30 epochs; sliding-window clips of 192 frames with a stride of 96.'
+  protocol_id: null
+  metric: mae
+  value: 3.27
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: the model is trained on UBFC-rPPG and tested on PURE. Trained from scratch for 30 epochs; sliding-window clips of 192 frames with a stride of 96.'
+  protocol_id: null
+  metric: rmse
+  value: 8.41
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Recorded: PURE and UBFC-rPPG intra-dataset values (Table 1) and the cross-dataset values between PURE and UBFC-rPPG (Table 2). Not recorded: MMPD (Tables 1 and 2), the rows of the other methods, the ablations (Figure 3, Table 4, Figure 4 and the fold-ratio analysis), the efficiency comparison (Table 3), and MAPE and Pearson r. The paper does not describe the split of the intra-dataset test.'

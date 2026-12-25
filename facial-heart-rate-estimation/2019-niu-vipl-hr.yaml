@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'VIPL-HR: A Multi-modal Database for Pulse Estimation from Less-Constrained Face Video'
+  authors:
+  - Xuesong Niu
+  - Hu Han
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2019
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-20873-8_36
+  arxiv: '1810.04927'
+method: null
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  method: Haan2013
+  protocol_stated: No training. Color face videos of VIPL-HR, within-database test; window not stated.
+  protocol_id: null
+  metric: mae
+  value: 11.4
+  source: Table 4
+  checked: false
+- dataset: VIPL-HR
+  method: Haan2013
+  protocol_stated: No training. Color face videos of VIPL-HR, within-database test; window not stated.
+  protocol_id: null
+  metric: rmse
+  value: 16.9
+  source: Table 4
+  checked: false
+- dataset: VIPL-HR
+  method: Tulyakov2016
+  protocol_stated: No training. Color face videos of VIPL-HR, within-database test; window not stated.
+  protocol_id: null
+  metric: mae
+  value: 15.9
+  source: Table 4
+  checked: false
+- dataset: VIPL-HR
+  method: Tulyakov2016
+  protocol_stated: No training. Color face videos of VIPL-HR, within-database test; window not stated.
+  protocol_id: null
+  metric: rmse
+  value: 21.0
+  source: Table 4
+  checked: false
+- dataset: VIPL-HR
+  method: Wang2017
+  protocol_stated: No training. Color face videos of VIPL-HR, within-database test; window not stated.
+  protocol_id: null
+  metric: mae
+  value: 11.5
+  source: Table 4
+  checked: false
+- dataset: VIPL-HR
+  method: Wang2017
+  protocol_stated: No training. Color face videos of VIPL-HR, within-database test; window not stated.
+  protocol_id: null
+  metric: rmse
+  value: 17.2
+  source: Table 4
+  checked: false
+- dataset: VIPL-HR
+  method: RhythmNet
+  protocol_stated: Trained on VIPL-HR. Participant-dependent five-fold cross-validation on the color face videos of VIPL-HR; sliding window of 300 frames for the spatial-temporal maps; pre-trained on ImageNet and on synthetic rhythm data.
+  protocol_id: null
+  metric: mae
+  value: 5.79
+  source: Table 4
+  checked: false
+- dataset: VIPL-HR
+  method: RhythmNet
+  protocol_stated: Trained on VIPL-HR. Participant-dependent five-fold cross-validation on the color face videos of VIPL-HR; sliding window of 300 frames for the spatial-temporal maps; pre-trained on ImageNet and on synthetic rhythm data.
+  protocol_id: null
+  metric: rmse
+  value: 8.94
+  source: Table 4
+  checked: false
+- dataset: MMSE-HR
+  method: RhythmNet
+  protocol_stated: Trained on VIPL-HR. Model trained on VIPL-HR and tested directly on MMSE-HR, the average HR per video, without fine-tuning on MMSE-HR; pre-trained on ImageNet and on synthetic rhythm data.
+  protocol_id: null
+  metric: rmse
+  value: 10.58
+  source: Table 6
+  checked: false
+notes: Read arXiv v2. The paper introduces the VIPL-HR database (2,378 color and 752 NIR videos of 107 subjects; Table 1 gives 3,130 videos in total) and the RhythmNet estimator. The NIR results (Table 5) are not recorded. Table 6 states that the values of Li2014, Haan2013 and Tulyakov2016 on MMSE-HR are taken from [21], so these rows are not recorded; the fine-tuned RhythmNet on MMSE-HR (RMSE 8.22, Table 6) is not recorded because it is adapted on the test set. Table 6 has no MAE column. The paper also reports HRme, HRsd, HRmer and r, which are not recorded.

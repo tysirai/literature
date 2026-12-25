@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BVPNet: Video-to-BVP Signal Prediction for Remote Heart Rate Estimation'
+  authors:
+  - Abhijit Das
+  - Hao Lu
+  - Hu Han
+  - Antitza Dantcheva
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2021
+  venue: 16th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2021)
+  doi: 10.1109/fg52635.2021.9666996
+  arxiv: null
+method: BVPNet
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. 5-fold cross-validation on the shuffled database, subject separation not stated; signal length T = 256 (hyperparameter, unit not stated).
+  protocol_id: null
+  metric: mae
+  value: 5.34
+  source: Table II
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. 5-fold cross-validation on the shuffled database, subject separation not stated; signal length T = 256 (hyperparameter, unit not stated).
+  protocol_id: null
+  metric: rmse
+  value: 7.85
+  source: Table II
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on MMSE-HR. 5-fold cross-validation on the shuffled database, subject separation not stated; one of 101 videos removed as too short; signal length T = 256 (hyperparameter, unit not stated).
+  protocol_id: null
+  metric: rmse
+  value: 7.47
+  source: Table III
+  checked: false
+notes: 'Read the open-access copy of the publisher (the HAL version, https://hal.science/hal-03536497v1; the batch has no arXiv id). Tables II and III also give the other methods (cited or re-run, not recorded) and Table IV the ablation of the method (not recorded). Not recorded: ME, Std, MER and Pearson rho, which the tables print. The paper describes VIPL-HR with 2,378 RGB and 752 near-infrared videos; the text does not state which videos enter the VIPL-HR result beyond the statement that the RGB videos are used. The text of the MMSE-HR section gives reductions of the errors against the best baseline (2.39 for Std, 2.63 for RMSE, 0.39 for MER); they do not match Table III (Tulyakov2016 row: Std 12.24, RMSE 11.37, MER 10.84 percent, against BVPNet 7.27, 7.47 and 4.96 percent), so they are not recorded.'

@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: Long Short-Term Memory Deep-Filter in Remote Photoplethysmography
+  authors:
+  - D. Botina-Monsalve
+  - Y. Benezeth
+  - R. Macwan
+  - P. Pierrart
+  - F. Parra
+  - K. Nakamura
+  - R. Gomez
+  - J. Miteran
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw50498.2020.00161
+  arxiv: null
+method: LSTM-DF
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MMSE-HR
+  protocol_stated: Trained on MMSE-HR. Five-fold cross-validation on 79 videos (split by subject not stated); the filter is trained on 5-second windows of rPPG signal from the training folds; heart rate computed on 15-second windows; average of the five folds.
+  protocol_id: null
+  metric: mae
+  value: 1.31
+  source: Table 2
+  checked: false
+  notes: Table 1 gives 1.32 for batch size 32 and 100 epochs, the setting of this model; both values are printed.
+notes: Read the open-access copy of the publisher (HAL deposit hal-03110208). The paper also reports the SNR and the template matching correlation of the filtered signals (Table 2) and the Pearson correlation of the heart rate estimates (0.96 in the text, Figure 4), which are not recorded. The band-pass and wavelet filter rows of Table 2 are other methods and are not recorded. Table 1 gives 1.32 and Table 2 gives 1.31 for the same model with batch size 32 and 100 epochs; both are recorded. The paper uses 79 videos of MMSE-HR and does not say how they were selected or whether the folds separate subjects. Table 1 prints 1.32 for the same setting as the 1.31 of Table 2; the value of Table 2 is recorded.

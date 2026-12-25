@@ -1,0 +1,167 @@
+schema: literature/1
+paper:
+  type: method
+  title: Promoting Generalization in Cross-Dataset Remote Photoplethysmography
+  authors:
+  - Nathan Vance
+  - Jeremy Speth
+  - Benjamin Sporrer
+  - Patrick Flynn
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw59228.2023.00637
+  arxiv: '2305.15199'
+method: RPNet
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Within-dataset test on PURE: the videos are split into five subject-disjoint sets, three of which are merged into training, validation and testing at 3/1/1 ratios, and the splits are rotated into five folds; RPNet with speed and modulation augmentations. Row PURE speed+mod of Table 2.'
+  protocol_id: null
+  metric: mae
+  value: 0.639
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Within-dataset test on PURE: the videos are split into five subject-disjoint sets, three of which are merged into training, validation and testing at 3/1/1 ratios, and the splits are rotated into five folds; RPNet with speed and modulation augmentations. Row PURE speed+mod of Table 2.'
+  protocol_id: null
+  metric: rmse
+  value: 1.13
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Within-dataset test on UBFC-rPPG (named UBFC in the paper): five subject-disjoint folds, split 3/1/1 into training, validation and testing; RPNet with speed and modulation augmentations. Row UBFC speed+mod of Table 2.'
+  protocol_id: null
+  metric: mae
+  value: 0.502
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Within-dataset test on UBFC-rPPG (named UBFC in the paper): five subject-disjoint folds, split 3/1/1 into training, validation and testing; RPNet with speed and modulation augmentations. Row UBFC speed+mod of Table 2.'
+  protocol_id: null
+  metric: rmse
+  value: 0.993
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG (named UBFC in the paper): RPNet with speed and modulation augmentations, models of the five training folds. Row PURE UBFC speed+mod of Table 3; the window of the heart rate is not stated in the table.'
+  protocol_id: null
+  metric: mae
+  value: 2.251
+  source: Table 3
+  checked: false
+  notes: Table 6 prints the same test pair (trained on PURE, tested on UBFC-rPPG) with MAE 2.535 and RMSE 4.246 for RPNet-w10; the tables differ, see the notes of the paper file.
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG (named UBFC in the paper): RPNet with speed and modulation augmentations, models of the five training folds. Row PURE UBFC speed+mod of Table 3; the window of the heart rate is not stated in the table.'
+  protocol_id: null
+  metric: rmse
+  value: 5.191
+  source: Table 3
+  checked: false
+  notes: Table 6 prints the same test pair with RMSE 4.246 for RPNet-w10; the tables differ, see the notes of the paper file.
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: RPNet with speed and modulation augmentations, models of the five training folds. Row UBFC PURE speed+mod of Table 3; the window of the heart rate is not stated in the table.'
+  protocol_id: null
+  metric: mae
+  value: 2.535
+  source: Table 3
+  checked: false
+  notes: Table 6 prints the same test pair (trained on UBFC-rPPG, tested on PURE) with MAE 2.251 and RMSE 5.191 for RPNet-w10; the tables differ, see the notes of the paper file.
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: RPNet with speed and modulation augmentations, models of the five training folds. Row UBFC PURE speed+mod of Table 3; the window of the heart rate is not stated in the table.'
+  protocol_id: null
+  metric: rmse
+  value: 4.246
+  source: Table 3
+  checked: false
+  notes: Table 6 prints the same test pair with RMSE 5.191 for RPNet-w10; the tables differ, see the notes of the paper file.
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: RPNet with speed and modulation augmentations, postprocessing w10, the 10-second STFT window; models of the five training folds. Table 6, row RPNet-w10.'
+  protocol_id: null
+  metric: mae
+  value: 2.251
+  source: Table 6
+  checked: false
+  notes: Table 3 prints the same test pair (trained on PURE, tested on UBFC-rPPG) with MAE 2.251 and RMSE 5.191 for the speed+mod row.
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: RPNet with speed and modulation augmentations, postprocessing w10, the 10-second STFT window; models of the five training folds. Table 6, row RPNet-w10.'
+  protocol_id: null
+  metric: rmse
+  value: 5.191
+  source: Table 6
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: RPNet with speed and modulation augmentations, postprocessing w30, the 30-second STFT window, otherwise the same evaluation; models of the five training folds. Table 6, row RPNet-w30.'
+  protocol_id: null
+  metric: mae
+  value: 0.741
+  source: Table 6
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: RPNet with speed and modulation augmentations, postprocessing w30, the 30-second STFT window, otherwise the same evaluation; models of the five training folds. Table 6, row RPNet-w30.'
+  protocol_id: null
+  metric: rmse
+  value: 1.592
+  source: Table 6
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: RPNet with speed and modulation augmentations, postprocessing wfull, the FFT over the full waveform with the results of all subjects concatenated before the RMSE; models of the five training folds. Table 6, row RPNet-wfull.'
+  protocol_id: null
+  metric: mae
+  value: 0.958
+  source: Table 6
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: RPNet with speed and modulation augmentations, postprocessing wfull, the FFT over the full waveform with the results of all subjects concatenated before the RMSE; models of the five training folds. Table 6, row RPNet-wfull.'
+  protocol_id: null
+  metric: rmse
+  value: 2.349
+  source: Table 6
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG: RPNet with speed and modulation augmentations, postprocessing w10, the 10-second STFT window; models of the five training folds. Table 6, row RPNet-w10.'
+  protocol_id: null
+  metric: mae
+  value: 2.535
+  source: Table 6
+  checked: false
+  notes: Table 3 prints the same test pair (trained on UBFC-rPPG, tested on PURE) with MAE 2.535 and RMSE 4.246; the tables differ, see the notes of the paper file.
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG: RPNet with speed and modulation augmentations, postprocessing w10, the 10-second STFT window; models of the five training folds. Table 6, row RPNet-w10.'
+  protocol_id: null
+  metric: rmse
+  value: 4.246
+  source: Table 6
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG: RPNet with speed and modulation augmentations, postprocessing w30, the 30-second STFT window, otherwise the same evaluation; models of the five training folds. Table 6, row RPNet-w30.'
+  protocol_id: null
+  metric: mae
+  value: 1.925
+  source: Table 6
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG: RPNet with speed and modulation augmentations, postprocessing w30, the 30-second STFT window, otherwise the same evaluation; models of the five training folds. Table 6, row RPNet-w30.'
+  protocol_id: null
+  metric: rmse
+  value: 2.797
+  source: Table 6
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG: RPNet with speed and modulation augmentations, postprocessing wfull, the FFT over the full waveform with the results of all subjects concatenated before the RMSE; models of the five training folds. Table 6, row RPNet-wfull.'
+  protocol_id: null
+  metric: mae
+  value: 1.48
+  source: Table 6
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG: RPNet with speed and modulation augmentations, postprocessing wfull, the FFT over the full waveform with the results of all subjects concatenated before the RMSE; models of the five training folds. Table 6, row RPNet-wfull.'
+  protocol_id: null
+  metric: rmse
+  value: 4.939
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. Recorded: the RPNet rows with speed and modulation augmentations (Tables 2, 3 and 6) on PURE and UBFC-rPPG (named UBFC in the paper); the values are the ones printed before the plus-minus sign. Not recorded: the DDPM dataset (all tables); the rows with no augmentation and with speed augmentation only (ablation); the summary of Table 5 (averages over the cross-dataset combinations); the rows of CHROM, POS, Siamese-rPPG, PulseGAN and Dual-GAN in Table 6 (cited or re-run); the ME and rwave columns; Table 4 (zero-effort errors); the plus-minus values. Inconsistency inside the paper: for the pair trained on PURE and tested on UBFC-rPPG, Table 3 prints MAE 2.251 and RMSE 5.191 for speed+mod, and Table 6 prints MAE 2.535 and RMSE 4.246 for RPNet-w10 (and the reverse pair is printed the same way). Both are recorded. Table 3 does not state the window of the heart rate. The paper''s protocol for its within-dataset rows is five subject-disjoint folds.'

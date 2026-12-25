@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Spiking-PhysFormer: Camera-based remote photoplethysmography with parallel spike-driven transformer'
+  authors:
+  - Mingxuan Liu
+  - Jiankai Tang
+  - Yongli Chen
+  - Haoxiang Li
+  - Jiahao Qi
+  - Siwei Li
+  - Kegang Wang
+  - Jie Gan
+  - Yuntao Wang
+  - Hong Chen
+  year: 2025
+  venue: Neural Networks
+  doi: 10.1016/j.neunet.2025.107128
+  arxiv: '2402.04798'
+method: Spiking-PhysFormer
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE, with the rPPG-Toolbox settings: 160 consecutive frames randomly selected as one input; the PhysFormer configuration of rPPG-Toolbox pre-trains the PE block for 10 epochs, then the spiking model is trained for 10 epochs and the model that is best on the validation set is used; the predicted waveform is filtered by a second-order Butterworth filter (0.75 to 2.5 Hz) and the HR is taken from the FFT. The split of the training set into training and validation is not stated.'
+  protocol_id: null
+  metric: mae
+  value: 3.83
+  source: Table 2 (test set PURE)
+  checked: false
+  notes: Printed as 3.83 with a plus-minus term of 0.74 (not recorded). Row labelled Ours HNN in the table.
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG, with the rPPG-Toolbox settings: 160 consecutive frames randomly selected as one input; the PhysFormer configuration of rPPG-Toolbox pre-trains the PE block for 10 epochs, then the spiking model is trained for 10 epochs and the model that is best on the validation set is used; the predicted waveform is filtered by a second-order Butterworth filter (0.75 to 2.5 Hz) and the HR is taken from the FFT. The split of the training set into training and validation is not stated.'
+  protocol_id: null
+  metric: mae
+  value: 2.8
+  source: Table 3 (test set UBFC-rPPG)
+  checked: false
+  notes: Printed as 2.80 with a plus-minus term of 1.69 (not recorded). Row labelled Ours HNN in the table.
+notes: 'Read arXiv v4. Recorded: the MAE of the proposed model in the cross-dataset tables (Table 2, trained on UBFC-rPPG, test on PURE; Table 3, trained on PURE, test on UBFC-rPPG). The paper gives no intra-dataset test. Not recorded: RMSE (not printed), MAPE and Pearson correlation, the values on UBFC-Phys and MMPD, the ANN baselines in Tables 2 and 3, the computational complexity table (Table 1) and the ablations (Tables 4 to 8). The method is named Spiking-PhysFormer in the title and the text; the tables label its row Ours HNN.'
