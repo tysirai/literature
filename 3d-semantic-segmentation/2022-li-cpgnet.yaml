@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CPGNet: Cascade Point-Grid Fusion Network for Real-Time LiDAR Semantic Segmentation'
+  authors:
+  - Xiaoyan Li
+  - Gang Zhang
+  - Hongyu Pan
+  - Zhenhua Wang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.09914'
+method: CPGNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Point, bird's-eye view and range view fusion, no test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 68.3
+  source: Table II
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Point, bird's-eye view and range view fusion, no test-time augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 76.9
+  source: Table III
+  checked: false
+notes: 'Read arXiv v3. Also reported: IoU per class on SemanticKITTI, speed, and ablation tables on the SemanticKITTI validation set, where the full model reaches 65.9 mIoU (Table V, not recorded as an ablation row) and variants with test-time augmentation or TensorRT FP16 are compared.'

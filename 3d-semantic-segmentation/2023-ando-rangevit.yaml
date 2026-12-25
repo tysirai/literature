@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RangeViT: Towards Vision Transformers for 3D Semantic Segmentation in Autonomous Driving'
+  authors:
+  - Angelika Ando
+  - Spyros Gidaris
+  - Andrei Bursuc
+  - Gilles Puy
+  - Alexandre Boulch
+  - Renaud Marlet
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.00507
+  arxiv: '2301.10222'
+method: RangeViT
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/valeoai/rangevit
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: RangeViT-CS
+  protocol_stated: Test set. Lidar. Range view, ViT-S/16 encoder pretrained on Cityscapes, convolutional stem and KPConv refiner.
+  protocol_id: null
+  metric: miou
+  value: 64.0
+  source: Table 8
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: RangeViT-CS
+  protocol_stated: Validation set. Lidar. Range view, ViT-S/16 encoder pretrained on Cityscapes, convolutional stem and KPConv refiner.
+  protocol_id: null
+  metric: miou
+  value: 75.2
+  source: Table 7
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: RangeViT-IN21k
+  protocol_stated: Validation set. Lidar. Range view, ViT-S/16 encoder pretrained on ImageNet-21k, convolutional stem and KPConv refiner.
+  protocol_id: null
+  metric: miou
+  value: 74.8
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v2. Also reported: IoU per class, ablation studies on the nuScenes validation set (stem, decoder, patch size, pretraining, fine-tuning, backbone) with some SemanticKITTI validation values, parameter counts and inference time.'

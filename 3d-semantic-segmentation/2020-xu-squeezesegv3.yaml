@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SqueezeSegV3: Spatially-Adaptive Convolution for Efficient Point-Cloud Segmentation'
+  authors:
+  - Chenfeng Xu
+  - Bichen Wu
+  - Zining Wang
+  - Wei Zhan
+  - Peter Vajda
+  - Kurt Keutzer
+  - Masayoshi Tomizuka
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2004.01803'
+method: SqueezeSegV3
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/chenfengxu714/SqueezeSegV3
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: SSGV3-53*
+  protocol_stated: Test set. Lidar. Range view, 64x2048 spherical projection, KNN post-processing.
+  protocol_id: null
+  metric: miou
+  value: 55.9
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: SSGV3-53
+  protocol_stated: Test set. Lidar. Range view, 64x2048 spherical projection.
+  protocol_id: null
+  metric: miou
+  value: 52.9
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: SSGV3-21*
+  protocol_stated: Test set. Lidar. Range view, 64x2048 spherical projection, KNN post-processing.
+  protocol_id: null
+  metric: miou
+  value: 51.6
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: SSGV3-21
+  protocol_stated: Test set. Lidar. Range view, 64x2048 spherical projection.
+  protocol_id: null
+  metric: miou
+  value: 48.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. SSGV3-21 and SSGV3-53 are the two proposed models; the asterisk marks KNN post-processing. Not recorded: per class IoU, speed, and the ablation studies on the validation set (Tables 3 to 5), which use 64x512 images and evaluate on the projected 2D image.'

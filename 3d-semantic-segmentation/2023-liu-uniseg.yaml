@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UniSeg: A Unified Multi-Modal LiDAR Segmentation Network and the OpenPCSeg Codebase'
+  authors:
+  - Youquan Liu
+  - Runnan Chen
+  - Xin Li
+  - Lingdong Kong
+  - Yuchen Yang
+  - Zhaoyang Xia
+  - Yeqi Bai
+  - Xinge Zhu
+  - Yuexin Ma
+  - Yikang Li
+  - Yu Qiao
+  - Yuenan Hou
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV51070.2023.01980
+  arxiv: '2309.05573'
+method: UniSeg
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/PJLab-ADG/PCSeg
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar and camera. Voxel, range view and point views (Minkowski-UNet34 and SalsaNext) with an ImageNet-pretrained ResNet-34 image backbone, fine-tuned on the training and validation sets, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 75.2
+  source: Table 2
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar and camera. Voxel, range view and point views (Minkowski-UNet34 and SalsaNext) with an ImageNet-pretrained ResNet-34 image backbone, fine-tuned on the training and validation sets, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 83.5
+  source: Table 3
+  checked: false
+- dataset: SemanticKITTI
+  method: UniSeg 1.0×
+  protocol_stated: Validation set. Lidar and camera. Voxel, range view and point views with an image backbone.
+  protocol_id: null
+  metric: miou
+  value: 71.3
+  source: Table 7
+  checked: false
+- dataset: SemanticKITTI
+  method: UniSeg 0.2×
+  protocol_stated: Validation set. Lidar and camera. Voxel, range view and point views with an image backbone. Pruned model with 80% of the channels of each layer removed.
+  protocol_id: null
+  metric: miou
+  value: 67.0
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, panoptic segmentation on SemanticKITTI and nuScenes, Waymo Open segmentation, latency, ablation and calibration noise tables, and the validation mIoU of other methods reproduced in the OpenPCSeg codebase (Tables 13 and 14, this paper is recorded as a method paper for UniSeg). The code link is the one of the OpenPCSeg codebase, which the paper says will be made public.'

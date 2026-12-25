@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TORNADO-Net: mulTiview tOtal vaRiatioN semAntic segmentation with Diamond inceptiOn module'
+  authors:
+  - Martin Gerdzhev
+  - Ryan Razani
+  - Ehsan Taghavi
+  - Liu Bingbing
+  year: 2021
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  doi: 10.1109/ICRA48506.2021.9562041
+  arxiv: '2008.10544'
+method: TORNADO-Net
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: TORNADONet
+  protocol_stated: Test set. Lidar. Bird's-eye view pillar features projected to a range image of 64x2048, encoder-decoder network, KNN post-processing with kernel size 5.
+  protocol_id: null
+  metric: miou
+  value: 61.1
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: TORNADONet-HiRes
+  protocol_stated: Test set. Lidar. Bird's-eye view pillar features projected to a range image of 128x2048, encoder-decoder network, KNN post-processing with kernel size 11.
+  protocol_id: null
+  metric: miou
+  value: 63.1
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, speed, and Table 2, an ablation on the validation set (sequence 08).'

@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LidarMultiNet: Towards a Unified Multi-Task Network for LiDAR Perception'
+  authors:
+  - Dongqiangzi Ye
+  - Zixiang Zhou
+  - Weijia Chen
+  - Yufei Xie
+  - Yu Wang
+  - Panqu Wang
+  - Hassan Foroosh
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2209.09385'
+  coverage: partial
+method: LidarMultiNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar. Sparse voxels, multi-task network trained for segmentation and detection, current frame and 9 past frames concatenated, single model, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 81.4
+  source: Table 6
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Sparse voxels, multi-task network trained for segmentation and detection, current frame and 9 past frames concatenated, single model, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 82.0
+  source: Table 7
+  checked: false
+  notes: Table 8 gives 81.7 for the first stage and 82.0 with the second stage.
+notes: 'Read arXiv v2. Also reported and not recorded: semantic segmentation and 3D object detection on the Waymo Open Dataset, nuScenes detection and panoptic segmentation (including the mIoU of the panoptic task, 84.0 test and 83.6 validation). The paper notes that the nuScenes panoptic task ignores points in more than one box, so its mIoU is typically higher than with the full semantic labels.'

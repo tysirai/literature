@@ -1,0 +1,123 @@
+schema: literature/1
+paper:
+  type: method
+  title: '⚡FLARES⚡: Fast and Accurate LiDAR Multi-Range Semantic Segmentation'
+  authors:
+  - Bin Yang
+  - Alexandru Paul Condurache
+  year: 2026
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV61042.2026.00337
+  arxiv: '2502.09274'
+method: FLARES
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: CENet + FLARES (TTA)
+  protocol_stated: Test set. Lidar. Range view, CENet network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble. Test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 68.0
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: FIDNet + FLARES (TTA)
+  protocol_stated: Test set. Lidar. Range view, FIDNet network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble. Test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 67.4
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: CENet + FLARES
+  protocol_stated: Test set. Lidar. Range view, CENet network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble. No test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 66.6
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: RangeViT + FLARES
+  protocol_stated: Test set. Lidar. Range view, RangeViT network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble. No test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 66.1
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: RangeFormer + FLARES
+  protocol_stated: Validation set. Lidar. Range view, reimplemented RangeFormer network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 68.9
+  source: Table 6
+  checked: false
+- dataset: SemanticKITTI
+  method: CENet + FLARES
+  protocol_stated: Validation set. Lidar. Range view, CENet network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 67.5
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: FIDNet + FLARES
+  protocol_stated: Validation set. Lidar. Range view, FIDNet network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 65.6
+  source: Table 2
+  checked: false
+- dataset: SemanticKITTI
+  method: SalsaNext + FLARES
+  protocol_stated: Validation set. Lidar. Range view, SalsaNext network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 64.8
+  source: Table 2
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: CENet + FLARES
+  protocol_stated: Test set. Lidar. Range view, CENet network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 77.5
+  source: Table 11
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: RangeFormer + FLARES
+  protocol_stated: Validation set. Lidar. Range view, reimplemented RangeFormer network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 78.2
+  source: Table 6
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: RangeViT + FLARES
+  protocol_stated: Validation set. Lidar. Range view, RangeViT network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 77.0
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: CENet + FLARES
+  protocol_stated: Validation set. Lidar. Range view, CENet network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 76.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: FIDNet + FLARES
+  protocol_stated: Validation set. Lidar. Range view, FIDNet network trained with FLARES, synthetic CARLA data in the WPD+ augmentation, no model ensemble.
+  protocol_id: null
+  metric: miou
+  value: 76.6
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Only a project page is printed as a link. Other variants exist and are not recorded: SemanticKITTI test SalsaNext with FLARES 63.3 (64.8 with test-time augmentation) and FIDNet with FLARES 65.1, and nuScenes validation SalsaNext with FLARES 74.5. Table 9 gives other SemanticKITTI validation values with the default training settings of the original networks (CENet 65.7, FIDNet 63.4, SalsaNext 64.1). Table 2 gives 64.8 for SalsaNext with FLARES on both the SemanticKITTI validation and test sets. Also reported and not recorded: IoU per class, latency, baselines without FLARES, and ablations.'

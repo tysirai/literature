@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: '3D-MiniNet: Learning a 2D Representation From Point Clouds for Fast and Efficient 3D LIDAR Semantic Segmentation'
+  authors:
+  - Inigo Alonso
+  - Luis Riazuelo
+  - Luis Montesano
+  - Ana C. Murillo
+  year: 2020
+  venue: IEEE Robotics and Automation Letters
+  doi: 10.1109/LRA.2020.3007440
+  arxiv: '2002.10893'
+method: 3D-MiniNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: 3D-MiniNet-KNN
+  protocol_stated: Test set. Lidar. Projection-based, 2048x64 spherical projection with learned projection module, single scan. KNN post-processing.
+  protocol_id: null
+  metric: miou
+  value: 55.8
+  source: Table II
+  checked: false
+- dataset: SemanticKITTI
+  method: 3D-MiniNet-small-KNN
+  protocol_stated: Test set. Lidar. Projection-based, 2048x64 spherical projection with learned projection module, single scan. KNN post-processing.
+  protocol_id: null
+  metric: miou
+  value: 54.4
+  source: Table II
+  checked: false
+- dataset: SemanticKITTI
+  method: 3D-MiniNet
+  protocol_stated: Test set. Lidar. Projection-based, 2048x64 spherical projection with learned projection module, single scan.
+  protocol_id: null
+  metric: miou
+  value: 53.0
+  source: Table II
+  checked: false
+- dataset: SemanticKITTI
+  method: 3D-MiniNet-small
+  protocol_stated: Test set. Lidar. Projection-based, 2048x64 spherical projection with learned projection module, single scan.
+  protocol_id: null
+  metric: miou
+  value: 51.8
+  source: Table II
+  checked: false
+notes: 'Read arXiv v5. Table II also lists 3D-MiniNet-tiny (46.9) and 3D-MiniNet-tiny-KNN (49.0), not recorded because only four variants are kept. Also reported and not recorded: IoU per class, speed, parameters, the KITTI (SqueezeSeg labels) validation results of Table III and the ablation of Table I. The paper gives a project page for code and trained models.'

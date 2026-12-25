@@ -1,0 +1,27 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FIDNet: LiDAR Point Cloud Semantic Segmentation with Fully Interpolation Decoding'
+  authors:
+  - Yiming Zhao
+  - Lin Bai
+  - Xinming Huang
+  year: 2021
+  venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+  doi: 10.1109/IROS51168.2021.9636385
+  arxiv: '2109.03787'
+method: FIDNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/placeforyiming/IROS21-FIDNet-SemanticKITTI
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Range view 64x2048, ResNet-34 backbone, fully interpolation decoding, nearest label assignment post-processing.
+  protocol_id: null
+  metric: miou
+  value: 59.5
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, processing time, and Table II, an ablation of the post-processing step on the validation set. A supplementary section at the end describes a network updated after the publication (input with surface normals, five-layer input module, smaller head) and states in the text only that it achieves around 60.0 mIoU on the test set.'

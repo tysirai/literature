@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cylindrical and Asymmetrical 3D Convolution Networks for LiDAR Segmentation
+  authors:
+  - Xinge Zhu
+  - Hui Zhou
+  - Tai Wang
+  - Fangzhou Hong
+  - Yuexin Ma
+  - Wei Li
+  - Hongsheng Li
+  - Dahua Lin
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR46437.2021.00981
+  arxiv: '2011.10033'
+method: Cylinder3D
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/xinge008/Cylinder3D
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Cylindrical voxel partition (480x360x32), asymmetrical 3D convolutions, point-wise refinement.
+  protocol_id: null
+  metric: miou
+  value: 67.8
+  source: Table 1
+  checked: false
+  notes: The table caption says that all results are taken from the literature, where post-processing and flip and rotation test ensemble are also applied; it does not say it separately for this method.
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Cylindrical voxel partition (480x360x32), asymmetrical 3D convolutions, point-wise refinement.
+  protocol_id: null
+  metric: miou
+  value: 76.1
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, ablations on the SemanticKITTI validation set (Tables 3 and 4), LiDAR panoptic segmentation and nuScenes 3D detection.'

@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Less is More: Reducing Task and Model Complexity for 3D Point Cloud Semantic Segmentation'
+  authors:
+  - Li Li
+  - Hubert P. H. Shum
+  - Toby P. Breckon
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2303.11203'
+method: LiM3D
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/l1997i/lim3d/
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: LiM3D
+  protocol_stated: Validation set. Lidar. Voxel network with Cylinder3D sub-architectures, fully supervised with 100% of the training labels, no pretrained weights.
+  protocol_id: null
+  metric: miou
+  value: 69.5
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: LiM3D+SDSC
+  protocol_stated: Validation set. Lidar. Voxel network with Cylinder3D sub-architectures, fully supervised with 100% of the training labels, no pretrained weights. Sparse depthwise separable convolution.
+  protocol_id: null
+  metric: miou
+  value: 67.5
+  source: Table 1
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Only the 100% column of Table 1 on SemanticKITTI is recorded. Not recorded: the semi-supervised settings (1% to 50% of the labels), ScribbleKITTI, training set mIoU, parameters, multiply-adds and ablation tables. The caption of Table 1 does not name the split; the text about the table says that the comparison is on the validation sets, including the fully supervised training.'

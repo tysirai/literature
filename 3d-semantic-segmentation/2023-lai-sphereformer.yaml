@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spherical Transformer for LiDAR-Based 3D Recognition
+  authors:
+  - Xin Lai
+  - Yukang Chen
+  - Fanbin Lu
+  - Jianhui Liu
+  - Jiaya Jia
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/CVPR52729.2023.01683
+  arxiv: '2303.12766'
+  coverage: partial
+method: SphereFormer
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/dvlab-research/SphereFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Sparse voxel backbone with radial window transformer (SphereFormer). Voxel size 0.05 m.
+  protocol_id: null
+  metric: miou
+  value: 74.8
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar. Sparse voxel backbone with radial window transformer (SphereFormer). Voxel size 0.1 m.
+  protocol_id: null
+  metric: miou
+  value: 81.9
+  source: Table 2
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Sparse voxel backbone with radial window transformer (SphereFormer). Voxel size 0.1 m. Without test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 78.4
+  source: Table 3
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Sparse voxel backbone with radial window transformer (SphereFormer). Voxel size 0.1 m. Rotation and translation test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 79.5
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Tables 1 and 2 do not say whether test-time augmentation or training on the validation set is used for the test results. Also reported: IoU per class, FW mIoU on nuScenes, semantic segmentation on the Waymo Open Dataset (validation set), 3D object detection on nuScenes and ablation tables on the nuScenes validation set.'

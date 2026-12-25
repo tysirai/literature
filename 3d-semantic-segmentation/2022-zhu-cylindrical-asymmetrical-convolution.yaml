@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cylindrical and Asymmetrical 3D Convolution Networks for LiDAR-Based Perception
+  authors:
+  - Xinge Zhu
+  - Hui Zhou
+  - Tai Wang
+  - Fangzhou Hong
+  - Wei Li
+  - Yuexin Ma
+  - Hongsheng Li
+  - Ruigang Yang
+  - Dahua Lin
+  year: 2022
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2021.3098789
+  arxiv: '2109.05441'
+  coverage: partial
+method: Cylindrical and asymmetrical 3D convolution networks
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Cylindrical voxels of size 480×360×32, asymmetrical 3D convolutions, single scan.
+  protocol_id: null
+  metric: miou
+  value: 67.8
+  source: Table 1
+  checked: false
+  notes: The caption of Table 1 says that all results are obtained from the literature, where post-processing and flip and rotation test ensemble are also applied; it does not say which of these the proposed model uses.
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Cylindrical voxels of size 480×360×32, asymmetrical 3D convolutions.
+  protocol_id: null
+  metric: miou
+  value: 76.1
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, SemanticKITTI multi-scan with 3 scans (51.5 mIoU, Tables 3 and 4), A2D2, panoptic segmentation, 3D object detection, inference time and ablations on the SemanticKITTI validation set. Table 13 is captioned as SemanticKITTI validation and gives 67.8 for the proposed model, the value of the test set in Table 1; it is not recorded as a validation value.'

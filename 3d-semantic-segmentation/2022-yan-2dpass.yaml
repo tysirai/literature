@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: '2DPASS: 2D Priors Assisted Semantic Segmentation on LiDAR Point Clouds'
+  authors:
+  - Xu Yan
+  - Jiantao Gao
+  - Chaoda Zheng
+  - Chao Zheng
+  - Ruimao Zhang
+  - Shenghui Cui
+  - Zhen Li
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.04397'
+method: 2DPASS
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/yanx27/2DPASS
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Sparse convolution point-voxel network (voxel size 0.1), 2D image priors distilled during training only, single scan, instance CutMix and additional fine-tuning for the benchmark, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 72.9
+  source: Table 1
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Test set. Lidar. Sparse convolution point-voxel network (voxel size 0.1), 2D image priors distilled during training only, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 80.8
+  source: Table 3
+  checked: false
+- dataset: nuScenes-lidarseg
+  protocol_stated: Validation set. Lidar. Sparse convolution point-voxel network (voxel size 0.1), 2D image priors distilled during training only, test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 79.4
+  source: Supplementary Table 2
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: IoU per class, FW mIoU, speed, the SemanticKITTI multiple scans test set (25 classes, Table 2), ablations and distillation comparisons on the SemanticKITTI validation set (Tables 4 and 5), 2DPASS applied to MinkowskiNet and SPVCNN (Fig. 6 and text, split not named), and a light variant with hidden size 64 in the comparison with multi-sensor designs on the nuScenes validation set (Supplementary Table 1).'

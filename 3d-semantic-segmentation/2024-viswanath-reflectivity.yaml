@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Reflectivity Is All You Need!: Advancing LiDAR Semantic Segmentation'
+  authors:
+  - Kasi Viswanath
+  - Peng Jiang
+  - Srikanth Saripalli
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.13188'
+method: SalsaNext with calibrated reflectivity
+taxonomy:
+  task: 3d-semantic-segmentation
+code: https://github.com/unmannedlab/LiDAR-reflectivity-segmentation
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: SalsaNext rxyzn
+  protocol_stated: Validation set. Lidar. Range view, SalsaNext backbone, inputs range, x, y, z and near-range calibrated reflectivity.
+  protocol_id: null
+  metric: miou
+  value: 54.2
+  source: Table III
+  checked: false
+- dataset: SemanticKITTI
+  method: SalsaNext rxyzirn
+  protocol_stated: Validation set. Lidar. Range view, SalsaNext backbone, inputs range, x, y, z, reflectivity and near-range calibrated reflectivity.
+  protocol_id: null
+  metric: miou
+  value: 54.8
+  source: Table III
+  checked: false
+- dataset: SemanticKITTI
+  method: SalsaNext rxyzi gau
+  protocol_stated: Validation set. Lidar. Range view, SalsaNext backbone, inputs range, x, y, z and intensity, auxiliary head that predicts calibrated intensity (Gaussian negative log likelihood loss).
+  protocol_id: null
+  metric: miou
+  value: 53.7
+  source: Table III
+  checked: false
+notes: 'Read arXiv v2. The method is an input representation applied to SalsaNext; the SalsaNext baseline with raw intensity (rxyzi, 54.0) is not recorded. Also reported and not recorded: Rellis-3D results, cross-sensor tests, per-class IoU, speed. The text says reflectivity improves on intensity across all experiments, while rxyzi gau (53.7) is below the rxyzi baseline (54.0) in Table III. The link to the code is a hyperlink on the words Github repository of the first page.'

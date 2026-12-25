@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi Projection Fusion for Real-time Semantic Segmentation of 3D LiDAR Point Clouds
+  authors:
+  - Yara Ali Alnaggar
+  - Mohamed Afifi
+  - Karim Amer
+  - Mohamed ElHelw
+  year: 2021
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV48630.2021.00184
+  arxiv: '2011.01974'
+method: MPF
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: MPF (64 x 512)
+  protocol_stated: Test set. Lidar. Spherical view of 64 x 512 pixels and bird's-eye view, two 2D networks fused by summing their scores.
+  protocol_id: null
+  metric: miou
+  value: 48.9
+  source: Table 3
+  checked: false
+- dataset: SemanticKITTI
+  method: MPF (64 x 1024)
+  protocol_stated: Test set. Lidar. Spherical view of 64 x 1024 pixels and bird's-eye view, two 2D networks fused by summing their scores.
+  protocol_id: null
+  metric: miou
+  value: 53.6
+  source: Table 3
+  checked: false
+- dataset: SemanticKITTI
+  method: MPF (64 x 2048)
+  protocol_stated: Test set. Lidar. Spherical view of 64 x 2048 pixels and bird's-eye view, two 2D networks fused by summing their scores.
+  protocol_id: null
+  metric: miou
+  value: 55.5
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. MPF is the Multi-Projection Fusion framework; the three results differ in the width of the spherical view image. Also reported and not recorded: IoU per class, speed, parameters, and ablations on the validation set (sequence 08) in Tables 4 and 5.'

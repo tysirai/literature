@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RPVNet: A Deep and Efficient Range-Point-Voxel Fusion Network for LiDAR Point Cloud Segmentation'
+  authors:
+  - Jianyun Xu
+  - Ruixiang Zhang
+  - Jian Dou
+  - Yushi Zhu
+  - Jie Sun
+  - Shiliang Pu
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/ICCV48922.2021.01572
+  arxiv: '2103.12978'
+method: RPVNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: RPVNet
+  protocol_stated: Test set. Lidar. Range, point and voxel fusion, voxel size 0.05 m, instance CutMix augmentation, no extra tricks.
+  protocol_id: null
+  metric: miou
+  value: 70.3
+  source: Table 1
+  checked: false
+- dataset: SemanticKITTI
+  method: RPVNet (voxel 0.1 m)
+  protocol_stated: Test set. Lidar. Range, point and voxel fusion, voxel size 0.1 m.
+  protocol_id: null
+  metric: miou
+  value: 68.3
+  source: Table 3
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: RPVNet
+  protocol_stated: Validation set. Lidar. Range, point and voxel fusion, without tricks including instance CutMix.
+  protocol_id: null
+  metric: miou
+  value: 77.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, latency and multiply-accumulate counts, and ablations on views, fusion type, ensembles and components (Tables 4 to 7).'

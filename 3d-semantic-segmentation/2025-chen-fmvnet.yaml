@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: Filling Missing Values Matters for Range Image-Based Point Cloud Segmentation
+  authors:
+  - Bike Chen
+  - Chen Gong
+  - Juha Röning
+  year: 2025
+  venue: IEEE Transactions on Intelligent Vehicles
+  doi: 10.1109/TIV.2024.3445814
+  arxiv: '2405.10175'
+method: FMVNet
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  method: FMVNet
+  protocol_stated: Test set. Lidar. Range view (ConvNeXt-based), pretrained with ConvNeXt weights and on Cityscapes, trained on the training and validation sets, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 68.0
+  source: Table X
+  checked: false
+- dataset: SemanticKITTI
+  method: FMVNet
+  protocol_stated: Validation set. Lidar. Range view (ConvNeXt-based), scan unfolding++ on skewing scans with KNNI interpolation, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 68.6
+  source: Table XI
+  checked: false
+- dataset: SemanticKITTI
+  method: FMVNet*
+  protocol_stated: Validation set. Lidar. Range view (ConvNeXt-based), scan unfolding++ on skewing scans with KNNI interpolation, pretrained on Cityscapes, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 69.0
+  source: Table XI
+  checked: false
+  notes: The text of Section VII-E.2 says ImageNet-1K and Cityscapes pretraining for this row.
+- dataset: SemanticKITTI
+  method: Fast FMVNet
+  protocol_stated: Validation set. Lidar. Range view (ConvNeXt-based), scan unfolding++ on skewing scans with KNNI interpolation, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 67.4
+  source: Table XI
+  checked: false
+- dataset: SemanticKITTI
+  method: Fast FMVNet*
+  protocol_stated: Validation set. Lidar. Range view (ConvNeXt-based), scan unfolding++ on skewing scans with KNNI interpolation, pretrained on Cityscapes, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 67.9
+  source: Table XI
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: FMVNet
+  protocol_stated: Validation set. Lidar. Range view (ConvNeXt-based), no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 76.7
+  source: Table XIII
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: FMVNet*
+  protocol_stated: Validation set. Lidar. Range view (ConvNeXt-based), pretrained on Cityscapes, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 76.8
+  source: Table XIII
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: Fast FMVNet
+  protocol_stated: Validation set. Lidar. Range view (ConvNeXt-based), no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 75.6
+  source: Table XIII
+  checked: false
+- dataset: nuScenes-lidarseg
+  method: Fast FMVNet*
+  protocol_stated: Validation set. Lidar. Range view (ConvNeXt-based), pretrained on Cityscapes, no test-time augmentation.
+  protocol_id: null
+  metric: miou
+  value: 76.0
+  source: Table XIII
+  checked: false
+notes: 'Read arXiv v2. The asterisk marks, as in the paper, the models pretrained on Cityscapes. The running text of Section VII-E.4 gives 76.0 and 76.8 as the pretrained values of FMVNet and Fast FMVNet, while Table XIII gives 76.8 for FMVNet* and 76.0 for Fast FMVNet*. The paper says that points outside a range limit were removed during training on nuScenes. Other variants exist and are not recorded: RangeNet53++, FIDNet and CENet with the proposed projection and interpolation (64.4, 66.0, 66.3 on the SemanticKITTI validation set; 71.1, 73.5, 73.4 on nuScenes validation) and FMVNet-BN (68.3 on the SemanticKITTI validation set, Table XV). Also not recorded: SemanticPOSS, IoU per class, speed and ablations.'

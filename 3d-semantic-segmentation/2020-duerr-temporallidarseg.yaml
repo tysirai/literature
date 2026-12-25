@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: LiDAR-based Recurrent 3D Semantic Segmentation with Temporal Memory Alignment
+  authors:
+  - Fabian Duerr
+  - Mario Pfaller
+  - Hendrik Weigel
+  - Jurgen Beyerer
+  year: 2020
+  venue: International Conference on 3D Vision (3DV)
+  doi: 10.1109/3DV50981.2020.00088
+  arxiv: '2103.02263'
+method: TemporalLidarSeg
+taxonomy:
+  task: 3d-semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SemanticKITTI
+  protocol_stated: Test set. Lidar. Range view, recurrent network that takes one scan per step and aggregates features of past scans in a temporal memory, pretrained single frame backbone.
+  protocol_id: null
+  metric: miou
+  value: 58.2
+  source: Table 6
+  checked: false
+  notes: The table is headed as the official SemanticKITTI single scan benchmark; the paper states that sequences 11 to 21 are the official test split.
+notes: 'Read arXiv v1. Also reported and not recorded: IoU per class, the multiple scans benchmark with 25 classes (Table 5), PandaSet (Table 4), and ablations on a validation split of sequences 02, 06 and 10 (Tables 2 and 3).'
