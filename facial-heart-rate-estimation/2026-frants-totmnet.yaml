@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ToTMNet: FFT-Accelerated Toeplitz Temporal Mixing Network for Lightweight Remote Photoplethysmography'
+  authors:
+  - Vladimir Frants
+  - Sos Agaian
+  - Karen Panetta
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2601.04159'
+method: ToTMNet
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: subject split with 33 subjects for training, 4 for validation and 5 for testing; chunks of 180 frames; heart rate from FFT-based spectral peak selection at 30 Hz with full-window evaluation.'
+  protocol_id: null
+  metric: mae
+  value: 1.055
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: subject split with 33 subjects for training, 4 for validation and 5 for testing; chunks of 180 frames; heart rate from FFT-based spectral peak selection at 30 Hz with full-window evaluation.'
+  protocol_id: null
+  metric: rmse
+  value: 2.358
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on SCAMPS. Synthetic-to-real: 2240 SCAMPS clips for training, 280 for validation and 280 for testing; tested on UBFC-rPPG; heart rate from FFT-based spectral peak selection at 30 Hz with full-window evaluation.'
+  protocol_id: null
+  metric: mae
+  value: 1.582
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on SCAMPS. Synthetic-to-real: 2240 SCAMPS clips for training, 280 for validation and 280 for testing; tested on UBFC-rPPG; heart rate from FFT-based spectral peak selection at 30 Hz with full-window evaluation.'
+  protocol_id: null
+  metric: rmse
+  value: 2.862
+  source: Table III
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. Not recorded: SCAMPS (Table II, and the reverse direction UBFC-rPPG to SCAMPS in Table III), MAPE, SNR and the parameter counts. The MAPE column of Table I equals the RMSE column for most rows (ToTMNet 2.358 in both), while the ablation Table IV gives a MAPE of 1.188 for the same model with the same MAE and RMSE; the RMSE values are recorded as printed in Table I and Table IV. The text does not give the UBFC-rPPG test split for the SCAMPS to UBFC-rPPG row of Table III.'

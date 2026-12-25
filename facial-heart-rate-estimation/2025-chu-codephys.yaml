@@ -1,0 +1,140 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CodePhys: Robust Video-Based Remote Physiological Measurement Through Latent Codebook Querying'
+  authors:
+  - Shuyang Chu
+  - Menghan Xia
+  - Mengyao Yuan
+  - Xin Liu
+  - Tapio Seppänen
+  - Guoying Zhao
+  - Jingang Shi
+  year: 2025
+  venue: IEEE Journal of Biomedical and Health Informatics
+  doi: 10.1109/jbhi.2025.3540134
+  arxiv: '2502.07526'
+method: CodePhys
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive five-fold cross-validation on VIPL-HR, following the protocol of the cited work [9]; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: mae
+  value: 4.27
+  source: Table I (row CodePhys(ours))
+  checked: false
+  notes: Table I also prints the standard deviation of the error (7.07, not recorded) and the Pearson correlation (0.81, not recorded).
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive five-fold cross-validation on VIPL-HR, following the protocol of the cited work [9]; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: rmse
+  value: 7.11
+  source: Table I (row CodePhys(ours))
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The videos of the first 30 subjects for training and of the remaining 12 subjects for testing, following the cited work [68]; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: mae
+  value: 0.21
+  source: Table II (UBFC-rPPG, row CodePhys(ours))
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. The videos of the first 30 subjects for training and of the remaining 12 subjects for testing, following the cited work [68]; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: rmse
+  value: 0.26
+  source: Table II (UBFC-rPPG, row CodePhys(ours))
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset test following the protocol of the cited work [11]; the text gives no split; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: mae
+  value: 0.39
+  source: Table II (PURE, row CodePhys(ours))
+  checked: false
+  notes: The text says the improvement over the second best method is 0.22 bpm, which matches the table.
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset test following the protocol of the cited work [11]; the text gives no split; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: rmse
+  value: 0.83
+  source: Table II (PURE, row CodePhys(ours))
+  checked: false
+- dataset: COHFACE
+  protocol_stated: Trained on COHFACE. Intra-dataset test; the text gives no split; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: mae
+  value: 1.19
+  source: Table II (COHFACE, row CodePhys(ours))
+  checked: false
+  notes: Table II also prints a Pearson correlation of 0.97 (not recorded).
+- dataset: COHFACE
+  protocol_stated: Trained on COHFACE. Intra-dataset test; the text gives no split; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: rmse
+  value: 2.75
+  source: Table II (COHFACE, row CodePhys(ours))
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE and COHFACE. Cross-dataset test on UBFC-rPPG: the model is trained on two sets and tested on the remaining one, following the testing protocol of the cited work [76].'
+  protocol_id: null
+  metric: mae
+  value: 0.58
+  source: Table III (column P+CU, CodePhys(ours))
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE and COHFACE. Cross-dataset test on UBFC-rPPG: the model is trained on two sets and tested on the remaining one, following the testing protocol of the cited work [76].'
+  protocol_id: null
+  metric: rmse
+  value: 0.96
+  source: Table III (column P+CU, CodePhys(ours))
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG and COHFACE. Cross-dataset test on PURE: the model is trained on two sets and tested on the remaining one, following the testing protocol of the cited work [76].'
+  protocol_id: null
+  metric: mae
+  value: 0.7
+  source: Table III (column U+CP, CodePhys(ours))
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG and COHFACE. Cross-dataset test on PURE: the model is trained on two sets and tested on the remaining one, following the testing protocol of the cited work [76].'
+  protocol_id: null
+  metric: rmse
+  value: 1.39
+  source: Table III (column U+CP, CodePhys(ours))
+  checked: false
+- dataset: COHFACE
+  protocol_stated: 'Trained on UBFC-rPPG and PURE. Cross-dataset test on COHFACE: the model is trained on two sets and tested on the remaining one, following the testing protocol of the cited work [76].'
+  protocol_id: null
+  metric: mae
+  value: 6.04
+  source: Table III (column U+PC, CodePhys(ours))
+  checked: false
+- dataset: COHFACE
+  protocol_stated: 'Trained on UBFC-rPPG and PURE. Cross-dataset test on COHFACE: the model is trained on two sets and tested on the remaining one, following the testing protocol of the cited work [76].'
+  protocol_id: null
+  metric: rmse
+  value: 8.71
+  source: Table III (column U+PC, CodePhys(ours))
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on VIPL-HR. Cross-dataset test on PURE, following the cross-dataset testing protocol of the cited work [15]; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: mae
+  value: 4.03
+  source: Table IV (PURE, row CodePhys(ours))
+  checked: false
+  notes: Table IV also prints a standard deviation and a Pearson correlation (not recorded).
+- dataset: PURE
+  protocol_stated: Trained on VIPL-HR. Cross-dataset test on PURE, following the cross-dataset testing protocol of the cited work [15]; the 30-second test video is split into three 10-second clips whose HRs are averaged.
+  protocol_id: null
+  metric: rmse
+  value: 7.02
+  source: Table IV (PURE, row CodePhys(ours))
+  checked: false
+notes: 'Read arXiv v1 (stamp arXiv:2502.07526v1). Recorded: the CodePhys rows of Table I (VIPL-HR, five-fold), Table II (UBFC-rPPG, PURE, COHFACE, intra-dataset), Table III (cross-dataset, two training sets) and Table IV (trained on VIPL-HR, tested on PURE). Not recorded: the standard deviations and Pearson correlations, the baselines, the ablations (Table V and the tables that follow it), the computational cost table and the degraded-video test. The text gives the split only for VIPL-HR and UBFC-rPPG; the splits of the PURE and COHFACE intra-dataset tests are not stated in the text.'

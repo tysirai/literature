@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Video-based Heart Rate Estimation with Angle-guided ROI Optimization and Graph Signal Denoising
+  authors:
+  - Gan Pei
+  - Junhao Ning
+  - Boqiu Shen
+  - Yan Zhu
+  - Menghan Hu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2604.11395'
+method: AGROI and GSD modules
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COHFACE
+  method: PBV & AGROI BGSD
+  protocol_stated: 'No training. Signal-processing pipeline: the PBV reflection model with the angle-guided ROI module (AGROI) and the multi-region graph signal denoising (GSD), with band-pass filtering and PCA fusion. The paper does not state the split, the window or the number of videos.'
+  protocol_id: null
+  metric: mae
+  value: 5.68
+  source: Table 1
+  checked: false
+  notes: The paper does not say which COHFACE stream is used; the methods are RGB-based. The table prints no unit for MAE; read as bpm.
+- dataset: COHFACE
+  method: POS & AGROI BGSD
+  protocol_stated: 'No training. Signal-processing pipeline: the POS reflection model with the angle-guided ROI module (AGROI) and the multi-region graph signal denoising (GSD), with band-pass filtering and PCA fusion. The paper does not state the split, the window or the number of videos.'
+  protocol_id: null
+  metric: mae
+  value: 4.06
+  source: Table 1
+  checked: false
+  notes: The paper does not say which COHFACE stream is used; the methods are RGB-based. The table prints no unit for MAE; read as bpm.
+- dataset: COHFACE
+  method: OMIT & AGROI BGSD
+  protocol_stated: 'No training. Signal-processing pipeline: the OMIT reflection model with the angle-guided ROI module (AGROI) and the multi-region graph signal denoising (GSD), with band-pass filtering and PCA fusion. The paper does not state the split, the window or the number of videos.'
+  protocol_id: null
+  metric: mae
+  value: 3.84
+  source: Table 1
+  checked: false
+  notes: The paper does not say which COHFACE stream is used; the methods are RGB-based. The table prints no unit for MAE; read as bpm.
+- dataset: PURE
+  method: PBV & AGROI BGSD
+  protocol_stated: 'No training. Signal-processing pipeline: the PBV reflection model with the angle-guided ROI module (AGROI) and the multi-region graph signal denoising (GSD), with band-pass filtering and PCA fusion. The paper does not state the split, the window or the number of videos.'
+  protocol_id: null
+  metric: mae
+  value: 4.52
+  source: Table 1
+  checked: false
+  notes: The table prints no unit for MAE; read as bpm.
+- dataset: PURE
+  method: POS & AGROI BGSD
+  protocol_stated: 'No training. Signal-processing pipeline: the POS reflection model with the angle-guided ROI module (AGROI) and the multi-region graph signal denoising (GSD), with band-pass filtering and PCA fusion. The paper does not state the split, the window or the number of videos.'
+  protocol_id: null
+  metric: mae
+  value: 4.21
+  source: Table 1
+  checked: false
+  notes: The table prints no unit for MAE; read as bpm.
+- dataset: PURE
+  method: OMIT & AGROI BGSD
+  protocol_stated: 'No training. Signal-processing pipeline: the OMIT reflection model with the angle-guided ROI module (AGROI) and the multi-region graph signal denoising (GSD), with band-pass filtering and PCA fusion. The paper does not state the split, the window or the number of videos.'
+  protocol_id: null
+  metric: mae
+  value: 3.78
+  source: Table 1
+  checked: false
+  notes: The table prints no unit for MAE; read as bpm.
+notes: 'Read arXiv v1. The paper proposes two plug-in modules (angle-guided ROI optimization and multi-region joint graph signal denoising) for reflection-model methods and gives no single name for them; the three full configurations are recorded with the names of Table 1. Recorded: MAE on COHFACE and PURE. Not recorded: MAPE (Table 1), MMPD (Table 1), the baseline rows and the rows with the angle-guided ROI module only (ablation). The table prints no unit for MAE or MAPE. The paper states no data split, video window or number of test videos.'

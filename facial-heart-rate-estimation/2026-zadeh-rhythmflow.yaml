@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RhythmFlow: Adaptive and Uncertainty-Aware Remote Photoplethysmography with Flow Matching'
+  authors:
+  - Navid Hassan Zadeh
+  - Brian MacDonald
+  - Thi Kieu Khanh Ho
+  - Narges Armanfard
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.38131'
+method: RhythmFlow
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Subject-disjoint split of prior work: the first 30 subjects for training and the last 12 subjects for testing. Heart rate is the FFT peak over 0.5-3 Hz, on 160-frame clips.'
+  protocol_id: null
+  metric: mae
+  value: 0.14
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Subject-disjoint split of prior work: the first 30 subjects for training and the last 12 subjects for testing. Heart rate is the FFT peak over 0.5-3 Hz, on 160-frame clips.'
+  protocol_id: null
+  metric: rmse
+  value: 0.28
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Subject-disjoint split of prior work: subjects 1-6 for training and subjects 7-10 for testing. Heart rate is the FFT peak over 0.5-3 Hz, on 160-frame clips.'
+  protocol_id: null
+  metric: mae
+  value: 0.07
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Subject-disjoint split of prior work: subjects 1-6 for training and subjects 7-10 for testing. Heart rate is the FFT peak over 0.5-3 Hz, on 160-frame clips.'
+  protocol_id: null
+  metric: rmse
+  value: 0.14
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: trained on the full PURE dataset and tested on the full UBFC-rPPG, without adaptation. Heart rate is the FFT peak over 0.5-3 Hz, on 160-frame clips.'
+  protocol_id: null
+  metric: mae
+  value: 0.46
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: trained on the full PURE dataset and tested on the full UBFC-rPPG, without adaptation. Heart rate is the FFT peak over 0.5-3 Hz, on 160-frame clips.'
+  protocol_id: null
+  metric: rmse
+  value: 0.59
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: trained on the full UBFC-rPPG dataset and tested on the full PURE, without adaptation. Heart rate is the FFT peak over 0.5-3 Hz, on 160-frame clips.'
+  protocol_id: null
+  metric: mae
+  value: 0.31
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: trained on the full UBFC-rPPG dataset and tested on the full PURE, without adaptation. Heart rate is the FFT peak over 0.5-3 Hz, on 160-frame clips.'
+  protocol_id: null
+  metric: rmse
+  value: 0.52
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Values on UBFC-rPPG and PURE, intra-dataset (Table 1) and cross-dataset in both directions between the two (Table 2), are recorded for the RhythmFlow rows without adaptation. Not recorded: the cross-dataset and intra-dataset values on MMPD and iBVP (RGB part of iBVP, from the RGB-thermal set), the rows of the baselines, the +WRAT rows (adaptation on unlabelled test-domain videos), the ablations (Tables 3 to 8) and the correlation of heart rate, SNR, MACC, sig, AUROC and MAPE, which the paper prints. The paper uses one 160-frame clip per heart rate in all settings.'

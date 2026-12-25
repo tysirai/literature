@@ -1,0 +1,113 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PhysDiff: Physiology-based Dynamicity Disentangled Diffusion Model for Remote Physiological Measurement'
+  authors:
+  - Wei Qian
+  - Gaoji Su
+  - Dan Guo
+  - Jinxing Zhou
+  - Xiaobai Li
+  - Bin Hu
+  - Shengeng Tang
+  - Meng Wang
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i6.32704
+  arxiv: null
+method: PhysDiff
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/VUT-HFUT/PhysDiff
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Intra-dataset test; the text gives no split. The models are trained for 50 epochs on each dataset, with 10 hypotheses and 5 iterations at inference.
+  protocol_id: null
+  metric: mae
+  value: 0.33
+  source: Table 1 (UBFC-rPPG, row PhysDiff (Ours))
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Intra-dataset test; the text gives no split. The models are trained for 50 epochs on each dataset, with 10 hypotheses and 5 iterations at inference.
+  protocol_id: null
+  metric: rmse
+  value: 0.57
+  source: Table 1 (UBFC-rPPG, row PhysDiff (Ours))
+  checked: false
+  notes: Table 1 also prints a Pearson correlation of 1.00 (not recorded).
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset test; the text gives no split. The models are trained for 50 epochs on each dataset, with 10 hypotheses and 5 iterations at inference.
+  protocol_id: null
+  metric: mae
+  value: 0.29
+  source: Table 1 (PURE, row PhysDiff (Ours))
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset test; the text gives no split. The models are trained for 50 epochs on each dataset, with 10 hypotheses and 5 iterations at inference.
+  protocol_id: null
+  metric: rmse
+  value: 0.54
+  source: Table 1 (PURE, row PhysDiff (Ours))
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Intra-dataset test; the text gives no split (the ablations use fold-1 of VIPL-HR). The models are trained for 50 epochs on each dataset, with 10 hypotheses and 5 iterations at inference.
+  protocol_id: null
+  metric: mae
+  value: 3.92
+  source: Table 1 (VIPL-HR, row PhysDiff (Ours))
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Intra-dataset test; the text gives no split (the ablations use fold-1 of VIPL-HR). The models are trained for 50 epochs on each dataset, with 10 hypotheses and 5 iterations at inference.
+  protocol_id: null
+  metric: rmse
+  value: 6.65
+  source: Table 1 (VIPL-HR, row PhysDiff (Ours))
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG; the text gives no split. The models are trained for 50 epochs on each dataset.
+  protocol_id: null
+  metric: mae
+  value: 0.52
+  source: Table 2 (first block, row PhysDiff (Ours))
+  checked: false
+  notes: The table header reads PURE to UBFC-rPPG.
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG; the text gives no split. The models are trained for 50 epochs on each dataset.
+  protocol_id: null
+  metric: rmse
+  value: 0.84
+  source: Table 2 (first block, row PhysDiff (Ours))
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE; the text gives no split. The models are trained for 50 epochs on each dataset.
+  protocol_id: null
+  metric: mae
+  value: 3.3
+  source: Table 2 (second block, row PhysDiff (Ours))
+  checked: false
+  notes: The table header reads UBFC-rPPG to PURE.
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE; the text gives no split. The models are trained for 50 epochs on each dataset.
+  protocol_id: null
+  metric: rmse
+  value: 6.89
+  source: Table 2 (second block, row PhysDiff (Ours))
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on MMSE-HR; the text gives no split. The models are trained for 50 epochs on each dataset.
+  protocol_id: null
+  metric: mae
+  value: 1.55
+  source: Table 2 (third block, row PhysDiff (Ours))
+  checked: false
+  notes: The table header reads UBFC-rPPG to MMSE-HR.
+- dataset: MMSE-HR
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on MMSE-HR; the text gives no split. The models are trained for 50 epochs on each dataset.
+  protocol_id: null
+  metric: rmse
+  value: 3.45
+  source: Table 2 (third block, row PhysDiff (Ours))
+  checked: false
+notes: 'Read the open-access copy of the publisher (AAAI, volume 39, issue 6); the paper has no arXiv id. Recorded: the PhysDiff rows of Table 1 (intra-dataset on UBFC-rPPG, PURE and VIPL-HR) and of Table 2 (cross-dataset tests on UBFC-rPPG, PURE and MMSE-HR). Not recorded: the baselines, the ablations of Table 3 (VIPL-HR fold-1) and the Pearson correlations. The text states the relative gains in percent, which are not recorded. The paper prints no split for any of the tables.'

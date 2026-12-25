@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RPM-Distill: Physiology-Guided Adaptive Cross-Modal Distillation for Robust Remote Physiological Measurement'
+  authors:
+  - Jiyao Wang
+  - Qingyong Hu
+  - Duoxun Tang
+  - Xiao Yang
+  - Kaishun Wu
+  - Jiangbo Yu
+  year: 2026
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-032-37450-9_27
+  arxiv: '2606.28089'
+  coverage: partial
+method: RPM-Distill
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/WJULYW/RPM-Distill
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: Trained on EquiPleth. Models are trained on EquiPleth and evaluated on PURE (Table 4 caption); the radar is used in training only, and the RGB student is tested without radar. The split of PURE and the window of the heart rate are not stated in the text.
+  protocol_id: null
+  metric: mae
+  value: 8.28
+  source: Table 4
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on EquiPleth. Models are trained on EquiPleth and evaluated on PURE (Table 4 caption); the radar is used in training only, and the RGB student is tested without radar. The split of PURE and the window of the heart rate are not stated in the text.
+  protocol_id: null
+  metric: rmse
+  value: 10.33
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Coverage partial: the main experiments of the paper use radar in training and are on EquiPleth and PhysDrive, which are not recorded; only the RGB-only evaluation on PURE (Table 4) is recorded. Not recorded: EquiPleth, PhysDrive and MMPD values (Tables 1 to 5), the fusion and knowledge-distillation baselines, the ablations (Table 3), the robustness to misalignment (Table 5), and the standard deviation (STD) and Pearson correlation (r) that the paper prints. The header of Table 4 is written M., R., r; the text reads these as MAE and RMSE. The text does not state the share of labelled training samples used for Table 4.'

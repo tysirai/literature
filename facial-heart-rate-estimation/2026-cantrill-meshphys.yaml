@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Facial Spatiotemporal Graphs: Leveraging the 3D Facial Surface for Remote Physiological Measurement'
+  authors:
+  - Sam Cantrill
+  - David Ahmedt-Aristizabal
+  - Lars Petersson
+  - Hanna Suominen
+  - Mohammad Ali Armin
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2601.13724'
+method: MeshPhys
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset evaluation as in Table I. The evaluation protocols follow prior work on each dataset, and the split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.
+  protocol_id: null
+  metric: mae
+  value: 0.27
+  source: Table I
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset evaluation as in Table I. The evaluation protocols follow prior work on each dataset, and the split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.
+  protocol_id: null
+  metric: rmse
+  value: 0.48
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Intra-dataset evaluation as in Table I. The evaluation protocols follow prior work on each dataset, and the split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.
+  protocol_id: null
+  metric: mae
+  value: 0.15
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Intra-dataset evaluation as in Table I. The evaluation protocols follow prior work on each dataset, and the split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.
+  protocol_id: null
+  metric: rmse
+  value: 0.25
+  source: Table I
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Intra-dataset evaluation in the VIPL-HR column of Table I. The evaluation protocols follow prior work on each dataset, and the split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.
+  protocol_id: null
+  metric: mae
+  value: 3.53
+  source: Table I
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Intra-dataset evaluation in the VIPL-HR column of Table I. The evaluation protocols follow prior work on each dataset, and the split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.
+  protocol_id: null
+  metric: rmse
+  value: 6.82
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Single-source domain generalization (SSDG): trained on PURE and tested on UBFC-rPPG, as in Table II. The split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.'
+  protocol_id: null
+  metric: mae
+  value: 0.18
+  source: Table II
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Single-source domain generalization (SSDG): trained on PURE and tested on UBFC-rPPG, as in Table II. The split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.'
+  protocol_id: null
+  metric: rmse
+  value: 0.28
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Single-source domain generalization (SSDG): trained on UBFC-rPPG and tested on PURE, as in Table II. The split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.'
+  protocol_id: null
+  metric: mae
+  value: 0.29
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Single-source domain generalization (SSDG): trained on UBFC-rPPG and tested on PURE, as in Table II. The split is not stated in the text. The pulse rate of each video is the dominant frequency of the aggregated predicted waveform over all clips, so the window is the whole video.'
+  protocol_id: null
+  metric: rmse
+  value: 0.86
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. The paper estimates the pulse rate from the facial mesh of the face video (the STGraph) and reports no other vital sign in its experiments. Recorded: the MeshPhys row of Table I for PURE, UBFC-rPPG and VIPL-HR (intra-dataset), and the MeshPhys row of Table II for the two cross-dataset transfers between PURE and UBFC-rPPG. Not recorded: MMPD (Table I, MAE 2.77 BPM, RMSE 7.50 BPM; Table II, MMPD columns; MMPD is not in this round), the Pearson correlation r of every table, the rows of the other methods, and the ablation tables III to XVIII. The paper prints no URL for its code, only the hyperlink text Facial STGraphs, so code is null. The VIPL-HR values of Table I (MAE 3.53, RMSE 6.82) are printed again in Table XIII with the same r of 0.84. The text does not name the VIPL-HR video stream; the input is the facial color over time, read here as RGB video.'

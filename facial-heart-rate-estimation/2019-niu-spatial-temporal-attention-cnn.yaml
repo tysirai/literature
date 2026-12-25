@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Robust Remote Heart Rate Estimation from Face Utilizing Spatial-temporal Attention
+  authors:
+  - Xuesong Niu
+  - Xingyuan Zhao
+  - Hu Han
+  - Abhijit Das
+  - Antitza Dantcheva
+  - Shiguang Shan
+  - Xilin Chen
+  year: 2019
+  venue: 14th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2019)
+  doi: 10.1109/fg.2019.8756554
+  arxiv: null
+method: spatial-temporal attention CNN
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on VIPL-HR. Participant-independent validation: 1,923 videos of 85 subjects for training (augmented to 129,105 spatial-temporal maps) and 455 videos of 22 subjects for testing. Sliding window of 300 frames; the HR of each video is the average of the predictions of its clip sequences. Color face videos (RGB).'
+  protocol_id: null
+  metric: mae
+  value: 5.4
+  source: Table II
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on VIPL-HR. Participant-independent validation: 1,923 videos of 85 subjects for training (augmented to 129,105 spatial-temporal maps) and 455 videos of 22 subjects for testing. Sliding window of 300 frames; the HR of each video is the average of the predictions of its clip sequences. Color face videos (RGB).'
+  protocol_id: null
+  metric: rmse
+  value: 7.99
+  source: Table II
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on VIPL-HR. Cross-database test on all 102 videos of MMSE-HR, without training on MMSE-HR. Sliding window of 300 frames; the HR of each video is the average of the predictions of its clip sequences. MAE not used for this test.
+  protocol_id: null
+  metric: rmse
+  value: 10.1
+  source: Table III
+  checked: false
+notes: 'Read the open-access copy of the publisher. Not recorded: the ResNet-18 + DA ablation row of Table II, the cited rows of Tables II and III, the head-movement value (HRrmse 7.85 bpm, given only in the text) and the figures. Table I gives the VIPL-HR protocol as five-fold, while the text describes one participant-independent split (85 subjects for training, 22 for testing); the values follow the text. The cross-database table (Table III) gives no MAE, as the paper states.'

@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PulseGAN: Learning to Generate Realistic Pulse Waveforms in Remote Photoplethysmography'
+  authors:
+  - Rencheng Song
+  - Huan Chen
+  - Juan Cheng
+  - Chang Li
+  - Yu Liu
+  - Xun Chen
+  year: 2021
+  venue: IEEE Journal of Biomedical and Health Informatics
+  doi: 10.1109/jbhi.2021.3051176
+  arxiv: '2006.02699'
+method: PulseGAN
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  method: PulseGAN
+  protocol_stated: 'Trained on UBFC-rPPG. Split of UBFC-RPPG: the first 30 subjects for training (3192 windows) and the last 12 subjects for testing (1042 windows), with a 10 s sliding window.'
+  protocol_id: null
+  metric: mae
+  value: 1.19
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  method: PulseGAN
+  protocol_stated: 'Trained on UBFC-rPPG. Split of UBFC-RPPG: the first 30 subjects for training (3192 windows) and the last 12 subjects for testing (1042 windows), with a 10 s sliding window.'
+  protocol_id: null
+  metric: rmse
+  value: 2.1
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  method: PulseGAN
+  protocol_stated: 'Trained on PURE and BSIPL-RPPG. Cross-dataset test on UBFC-RPPG: 13484 training windows from PURE (3727) and BSIPL-RPPG (9757), 1470 test windows from UBFC-RPPG, with a 10 s sliding window.'
+  protocol_id: null
+  metric: mae
+  value: 2.09
+  source: Table IV
+  checked: false
+- dataset: UBFC-rPPG
+  method: PulseGAN
+  protocol_stated: 'Trained on PURE and BSIPL-RPPG. Cross-dataset test on UBFC-RPPG: 13484 training windows from PURE (3727) and BSIPL-RPPG (9757), 1470 test windows from UBFC-RPPG, with a 10 s sliding window.'
+  protocol_id: null
+  metric: rmse
+  value: 4.42
+  source: Table IV
+  checked: false
+notes: 'Read arXiv v1. The paper reports on UBFC-RPPG in a within-database case (Table I) and a cross-database case (Table IV), with the MAE and RMSE of the heart rate as the table prints them. The cross-database training set includes BSIPL-RPPG, which is not on the list of test sets. Not recorded: the denoising autoencoder (DAE), which is the generator of the paper with only the waveform loss, and the conventional methods (Verkruysse, Poh, Wang, Haan) in the same tables; the mer and r columns; the HRV and IBI errors (Table II, Table III).'

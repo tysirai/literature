@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'rPPG-MAE: Self-Supervised Pretraining With Masked Autoencoders for Remote Physiological Measurements'
+  authors:
+  - Xin Liu
+  - Yuting Zhang
+  - Zitong Yu
+  - Hao Lu
+  - Huanjing Yue
+  - Jingyu Yang
+  year: 2024
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2024.3363660
+  arxiv: '2306.02301'
+  coverage: partial
+method: rPPG-MAE
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/linuxsino/rPPG-MAE
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Each dataset is split into 5 folds, 4 for training and 1 for testing; the ViT encoder is pre-trained on the training folds and fine-tuned with labels. Section IV-B says VIPL-HR is evaluated by linear probing.
+  protocol_id: null
+  metric: mae
+  value: 4.52
+  source: Table II
+  checked: false
+  notes: Table IV (VIPL-HR pre-trained and fine-tuned on VIPL-HR) prints 5.57 and 9.10, and Table VI (linear probing) prints 7.83 and 11.19; all are recorded.
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Each dataset is split into 5 folds, 4 for training and 1 for testing; the ViT encoder is pre-trained on the training folds and fine-tuned with labels. Section IV-B says VIPL-HR is evaluated by linear probing.
+  protocol_id: null
+  metric: rmse
+  value: 7.49
+  source: Table II
+  checked: false
+  notes: Table IV (VIPL-HR pre-trained and fine-tuned on VIPL-HR) prints 5.57 and 9.10, and Table VI (linear probing) prints 7.83 and 11.19; all are recorded.
+- dataset: PURE
+  protocol_stated: Trained on PURE. Each dataset is split into 5 folds, 4 for training and 1 for testing; the ViT encoder is pre-trained on the training folds and fine-tuned with labels.
+  protocol_id: null
+  metric: mae
+  value: 0.4
+  source: Table II
+  checked: false
+  notes: Table IV prints 0.40 and 0.92 for pre-training on UBFC-rPPG and fine-tuning on PURE, which is not recorded because it fine-tunes on PURE labels; the value of Table II is recorded as printed. Table IV prints 1.43 and 3.82 for pre-training and fine-tuning on PURE, recorded separately.
+- dataset: PURE
+  protocol_stated: Trained on PURE. Each dataset is split into 5 folds, 4 for training and 1 for testing; the ViT encoder is pre-trained on the training folds and fine-tuned with labels.
+  protocol_id: null
+  metric: rmse
+  value: 0.92
+  source: Table II
+  checked: false
+  notes: Table IV prints 0.40 and 0.92 for pre-training on UBFC-rPPG and fine-tuning on PURE, which is not recorded because it fine-tunes on PURE labels; the value of Table II is recorded as printed. Table IV prints 1.43 and 3.82 for pre-training and fine-tuning on PURE, recorded separately.
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Each dataset is split into 5 folds, 4 for training and 1 for testing; the ViT encoder is pre-trained on the training folds and fine-tuned with labels.
+  protocol_id: null
+  metric: mae
+  value: 0.17
+  source: Table II; Table IV
+  checked: false
+  notes: Table IV prints the same values for pre-training and fine-tuning on UBFC-rPPG.
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Each dataset is split into 5 folds, 4 for training and 1 for testing; the ViT encoder is pre-trained on the training folds and fine-tuned with labels.
+  protocol_id: null
+  metric: rmse
+  value: 0.21
+  source: Table II; Table IV
+  checked: false
+  notes: Table IV prints the same values for pre-training and fine-tuning on UBFC-rPPG.
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG, following the protocol of [11]; the compared methods of the table are taken from the cited paper and are not recorded.
+  protocol_id: null
+  metric: mae
+  value: 1.28
+  source: Table VII
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG, following the protocol of [11]; the compared methods of the table are taken from the cited paper and are not recorded.
+  protocol_id: null
+  metric: rmse
+  value: 2.75
+  source: Table VII
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE, following the protocol of [11]; the compared methods of the table are re-implemented by the authors and are not recorded.
+  protocol_id: null
+  metric: mae
+  value: 13.55
+  source: Table VIII
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE, following the protocol of [11]; the compared methods of the table are re-implemented by the authors and are not recorded.
+  protocol_id: null
+  metric: rmse
+  value: 20.27
+  source: Table VIII
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. The paper proposes rPPG-MAE; the compared methods and the baselines (Tables II, IV, VI, VII and VIII) are not recorded. Not recorded: HRV and respiration frequency (Table III), the semi-supervised settings with 10%, 20% and 50% labels (Table V), the ablations (Figures 6 and 7), and the cells of Table IV that pre-train on one dataset and fine-tune on another (they fine-tune on labels of the target dataset). The value of Table II for PURE (0.40 and 0.92) is the same as the Table IV cell for pre-training on UBFC-rPPG and fine-tuning on PURE. Section IV-B says that VIPL-HR is evaluated by linear probing, but Table II and Table VI print different values for VIPL-HR; both are recorded. The text gives VIPL-HR as 2,378 visible light and 752 near-infrared videos, and the tables do not say which videos are used. The text describes two UBFC-rPPG sets (8 and 42 videos), and the table does not say which set is used. Table II does not print a unit. The split is described as 5 folds and not stated as subject-independent. The code is linked in the paper. The work also reports HRV and respiration frequency, so the coverage is partial. The cells of Table IV with pre-training and fine-tuning on the same dataset (VIPL-HR 5.57 and 9.10, PURE 1.43 and 3.82) and the linear probing row of Table VI (VIPL-HR 7.83 and 11.19) are variants of the training and are not recorded; they differ from the values of Table II.'

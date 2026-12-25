@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RhythmNet: End-to-End Heart Rate Estimation From Face via Spatial-Temporal Representation'
+  authors:
+  - Xuesong Niu
+  - Shiguang Shan
+  - Hu Han
+  - Xilin Chen
+  year: 2020
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2019.2947204
+  arxiv: '1910.11515'
+method: RhythmNet
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  method: RhythmNet
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive five-fold cross-validation on the color face videos of VIPL-HR; the window length is not stated in the text read.
+  protocol_id: null
+  metric: mae
+  value: 5.3
+  source: Table V
+  checked: false
+- dataset: VIPL-HR
+  method: RhythmNet
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive five-fold cross-validation on the color face videos of VIPL-HR; the window length is not stated in the text read.
+  protocol_id: null
+  metric: rmse
+  value: 8.14
+  source: Table V
+  checked: false
+- dataset: MMSE-HR
+  method: RhythmNet(WithinDB)
+  protocol_stated: Trained on MMSE-HR. Three-fold subject-independent cross-validation on MMSE-HR; the window length is not stated in the text read. The table prints RMSE only for this set.
+  protocol_id: null
+  metric: rmse
+  value: 5.03
+  source: Table VIII
+  checked: false
+- dataset: MMSE-HR
+  method: RhythmNet(CrossDB)
+  protocol_stated: 'Trained on VIPL-HR. Cross-database test: the VIPL-HR model tested directly on MMSE-HR, without fine-tuning; the table prints RMSE only for this set.'
+  protocol_id: null
+  metric: rmse
+  value: 7.33
+  source: Table VIII
+  checked: false
+  notes: The table prints the mean error of this row as -.2.33 (typo for -2.33). The text gives the same RMSE of 7.33 bpm.
+notes: 'Read arXiv v2. The paper reports on VIPL-HR, its own database of 107 subjects (color videos, RGB), on MMSE-HR (within-database and cross-database), and on MAHNOB-HCI (Table VII), which is not recorded. Also not recorded: the NIR videos of VIPL-HR (Table VI), the compressed-video comparison (Table IX), the ablation without the GRU, the fine-tuned MMSE-HR row (Table VIII; it uses labels of the test database), and the Std, MER and r columns. Table I, a summary of methods, repeats the RMSE values of the proposed method on MAHNOB-HCI, MMSE-HR and VIPL-HR (4.00, 5.03 and 8.14 bpm), which agree with Table VII, Table VIII and Table V.'

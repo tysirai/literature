@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RhythmMamba: Fast, Lightweight, and Accurate Remote Physiological Measurement'
+  authors:
+  - Bochao Zou
+  - Zizheng Guo
+  - Xiaocheng Hu
+  - Huimin Ma
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v39i10.33204
+  arxiv: '2404.06483'
+method: RhythmMamba
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/zizheng-guo/RhythmMamba
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset test with the dataset split sequentially into training and testing sets in the ratio 6 to 4, the protocol of Lu, Han and Zhou (2021); video inputs divided into segments of 160 frames; second-order Butterworth filter 0.75 to 2.5 Hz and Welch power spectral density; heart rate estimated per video.
+  protocol_id: null
+  metric: mae
+  value: 0.23
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Intra-dataset test with the dataset split sequentially into training and testing sets in the ratio 6 to 4, the protocol of Lu, Han and Zhou (2021); video inputs divided into segments of 160 frames; second-order Butterworth filter 0.75 to 2.5 Hz and Welch power spectral density; heart rate estimated per video.
+  protocol_id: null
+  metric: rmse
+  value: 0.34
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Intra-dataset test with the first 30 videos for training and the remaining 12 for testing, the protocol of Lu, Han and Zhou (2021); the last epoch checkpoint is tested; video inputs divided into segments of 160 frames; second-order Butterworth filter 0.75 to 2.5 Hz and Welch power spectral density; heart rate estimated per video.
+  protocol_id: null
+  metric: mae
+  value: 0.5
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Intra-dataset test with the first 30 videos for training and the remaining 12 for testing, the protocol of Lu, Han and Zhou (2021); the last epoch checkpoint is tested; video inputs divided into segments of 160 frames; second-order Butterworth filter 0.75 to 2.5 Hz and Welch power spectral density; heart rate estimated per video.
+  protocol_id: null
+  metric: rmse
+  value: 0.75
+  source: Table 1
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Intra-dataset test with the subject-exclusive 5-fold cross-validation protocol of Niu et al (2019) and Yu et al (2022); video inputs divided into segments of 160 frames; second-order Butterworth filter 0.75 to 2.5 Hz and Welch power spectral density; heart rate estimated per video.
+  protocol_id: null
+  metric: mae
+  value: 4.3
+  source: Table 1
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Intra-dataset test with the subject-exclusive 5-fold cross-validation protocol of Niu et al (2019) and Yu et al (2022); video inputs divided into segments of 160 frames; second-order Butterworth filter 0.75 to 2.5 Hz and Welch power spectral density; heart rate estimated per video.
+  protocol_id: null
+  metric: rmse
+  value: 7.49
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE; the training set split sequentially with a ratio of 8 to 2 into training and validation sets; the rPPG toolbox protocol of Liu et al. 2023b; video inputs divided into segments of 160 frames; heart rate estimated per video.
+  protocol_id: null
+  metric: mae
+  value: 1.98
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE; the training set split sequentially with a ratio of 8 to 2 into training and validation sets; the rPPG toolbox protocol of Liu et al. 2023b; video inputs divided into segments of 160 frames; heart rate estimated per video.
+  protocol_id: null
+  metric: rmse
+  value: 6.51
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG; the training set split sequentially with a ratio of 8 to 2 into training and validation sets; the rPPG toolbox protocol of Liu et al. 2023b; video inputs divided into segments of 160 frames; heart rate estimated per video.
+  protocol_id: null
+  metric: mae
+  value: 0.95
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG; the training set split sequentially with a ratio of 8 to 2 into training and validation sets; the rPPG toolbox protocol of Liu et al. 2023b; video inputs divided into segments of 160 frames; heart rate estimated per video.
+  protocol_id: null
+  metric: rmse
+  value: 1.83
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: the MMPD columns of Tables 1 and 2 (MMPD is not a recorded test set), the MAPE, SNR and r columns, the rows of the other methods, the ablation tables (Tables 3 and 4 and the module table), the computational cost (Table 5) and the test on videos of arbitrary length. The paper says that the PURE split is sequential with a ratio of 6 to 4 and does not state whether the subjects are separated in that split. The paper states that the heart rate is estimated at video level.'

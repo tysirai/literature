@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: method
+  title: Resolve Domain Conflicts for Generalizable Remote Physiological Measurement
+  authors:
+  - Weiyu Sun
+  - Xinyu Zhang
+  - Hao Lu
+  - Ying Chen
+  - Yun Ge
+  - Xiaolin Huang
+  - Jie Yuan
+  - Yingcong Chen
+  year: 2023
+  venue: Proceedings of the 31st ACM International Conference on Multimedia
+  doi: 10.1145/3581783.3612265
+  arxiv: '2404.07855'
+method: DOHA
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/SWY666/rPPG-DOHA
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on UBFC-rPPG and PURE. Three simulated unseen scenarios: the model is trained on two datasets and tested on the remaining one; DOHA+ is DOHA on the TS-CAN baseline [20]; test clips of 300 frames.'
+  protocol_id: null
+  metric: mae
+  value: 6.98
+  source: Table 1
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on UBFC-rPPG and PURE. Three simulated unseen scenarios: the model is trained on two datasets and tested on the remaining one; DOHA+ is DOHA on the TS-CAN baseline [20]; test clips of 300 frames.'
+  protocol_id: null
+  metric: rmse
+  value: 10.95
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on VIPL-HR and PURE. Three simulated unseen scenarios: the model is trained on two datasets and tested on the remaining one; DOHA+ is DOHA on the TS-CAN baseline [20]; test clips of 300 frames.'
+  protocol_id: null
+  metric: mae
+  value: 1.41
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on VIPL-HR and PURE. Three simulated unseen scenarios: the model is trained on two datasets and tested on the remaining one; DOHA+ is DOHA on the TS-CAN baseline [20]; test clips of 300 frames.'
+  protocol_id: null
+  metric: rmse
+  value: 1.56
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on VIPL-HR and UBFC-rPPG. Three simulated unseen scenarios: the model is trained on two datasets and tested on the remaining one; DOHA+ is DOHA on the TS-CAN baseline [20]; test clips of 300 frames.'
+  protocol_id: null
+  metric: mae
+  value: 0.95
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on VIPL-HR and UBFC-rPPG. Three simulated unseen scenarios: the model is trained on two datasets and tested on the remaining one; DOHA+ is DOHA on the TS-CAN baseline [20]; test clips of 300 frames.'
+  protocol_id: null
+  metric: rmse
+  value: 1.58
+  source: Table 1
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on UBFC-rPPG. Single-source setting: the baseline [20] and DOHA+ are trained on UBFC and tested on VIPL-HR and PURE; test clips of 300 frames.'
+  protocol_id: null
+  metric: mae
+  value: 7.68
+  source: Table 4
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: 'Trained on UBFC-rPPG. Single-source setting: the baseline [20] and DOHA+ are trained on UBFC and tested on VIPL-HR and PURE; test clips of 300 frames.'
+  protocol_id: null
+  metric: rmse
+  value: 12.69
+  source: Table 4
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Single-source setting: the baseline [20] and DOHA+ are trained on UBFC and tested on VIPL-HR and PURE; test clips of 300 frames.'
+  protocol_id: null
+  metric: mae
+  value: 1.03
+  source: Table 4
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Single-source setting: the baseline [20] and DOHA+ are trained on UBFC and tested on VIPL-HR and PURE; test clips of 300 frames.'
+  protocol_id: null
+  metric: rmse
+  value: 1.39
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. The paper was published at ACM Multimedia 2023. The DOHA+ rows of Table 1 (three unseen-scenario settings) and of Table 4 (single-source setting) are recorded. Not recorded: the ablation rows of Tables 1 and 4 (without HPS, GGH or IGH), the Pearson r of all tables, the baseline and comparison rows (cited or re-run), Table 2 (DOHA applied to RhythmNet, DeepPhys and PhysNet on VIPL-HR, trained on UBFC-rPPG, PURE and BUAA), Table 3 (HRV and respiration frequency on PURE and UBFC-rPPG), and Table 5 (VIPL-HR comparison with PhysFormer, RhythmNet, Dual-GAN and DOHA+ variants).'

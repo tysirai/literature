@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep adaptative spectral zoom for improved remote heart rate estimation
+  authors:
+  - Joaquim Comas
+  - Adria Ruiz
+  - Federico Sukno
+  year: 2024
+  venue: IEEE 18th International Conference on Automatic Face and Gesture Recognition (FG)
+  doi: 10.1109/fg59268.2024.10581863
+  arxiv: '2403.06902'
+method: Deep adaptative spectral zoom
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: Trained on UCLA-rPPG. Cross-database test on the whole of PURE (60 videos) and of UBFC-rPPG (all 42 videos used only for testing); the UCLA-rPPG training data are split 80% training, 10% validation and 10% testing. Heart rate estimated on non-overlapping 256-frame sequences (about 8.5 s) and compared with the sensor heart rate of each dataset; the paper does not state how the values per video are aggregated.
+  protocol_id: null
+  metric: mae
+  value: 3.37
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UCLA-rPPG. Cross-database test on the whole of PURE (60 videos) and of UBFC-rPPG (all 42 videos used only for testing); the UCLA-rPPG training data are split 80% training, 10% validation and 10% testing. Heart rate estimated on non-overlapping 256-frame sequences (about 8.5 s) and compared with the sensor heart rate of each dataset; the paper does not state how the values per video are aggregated.
+  protocol_id: null
+  metric: rmse
+  value: 6.11
+  source: Table II
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UCLA-rPPG. Cross-database test on the whole of PURE (60 videos) and of UBFC-rPPG (all 42 videos used only for testing); the UCLA-rPPG training data are split 80% training, 10% validation and 10% testing. Heart rate estimated on non-overlapping 256-frame sequences (about 8.5 s) and compared with the sensor heart rate of each dataset; the paper does not state how the values per video are aggregated.
+  protocol_id: null
+  metric: mae
+  value: 4.19
+  source: Table II
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UCLA-rPPG. Cross-database test on the whole of PURE (60 videos) and of UBFC-rPPG (all 42 videos used only for testing); the UCLA-rPPG training data are split 80% training, 10% validation and 10% testing. Heart rate estimated on non-overlapping 256-frame sequences (about 8.5 s) and compared with the sensor heart rate of each dataset; the paper does not state how the values per video are aggregated.
+  protocol_id: null
+  metric: rmse
+  value: 6.58
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. Recorded: the row of the proposed model (Deep CZT) in Table II, the cross-database test on PURE and UBFC-rPPG, with training on UCLA-rPPG (the text calls UCLA-rPPG the training dataset). Not recorded: the FFT and CZT rows of Table II (signal processing baselines and the non-learned step of the method), the intra-dataset results on UCLA-rPPG (Table I, Table III, Section E; UCLA-rPPG is not in this round), the MAPE and the Pearson correlation R, and the ablation of the loss functions (Table I). The paper uses 256-frame windows with no overlap and compares with the sensor heart rate of each dataset, not with a heart rate computed from the PPG signal.'

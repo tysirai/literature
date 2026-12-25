@@ -1,0 +1,132 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Assessment of Deep Learning-Based Heart Rate Estimation Using Remote Photoplethysmography Under Different Illuminations
+  authors:
+  - Ze Yang
+  - Haofei Wang
+  - Feng Lu
+  year: 2022
+  venue: IEEE Transactions on Human-Machine Systems
+  doi: 10.1109/thms.2022.3207755
+  arxiv: '2107.13193'
+method: null
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  method: Deepphys
+  protocol_stated: Trained on UBFC-rPPG. Random split of the 42 videos into 37 training videos and 5 test videos, subject-independent (each video is one subject). Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: mae
+  value: 3.71
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: Deepphys
+  protocol_stated: Trained on UBFC-rPPG. Random split of the 42 videos into 37 training videos and 5 test videos, subject-independent (each video is one subject). Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: rmse
+  value: 5.27
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: rPPGNet
+  protocol_stated: Trained on UBFC-rPPG. Random split of the 42 videos into 37 training videos and 5 test videos, subject-independent (each video is one subject). Clips of 64 frames. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: mae
+  value: 3.24
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: rPPGNet
+  protocol_stated: Trained on UBFC-rPPG. Random split of the 42 videos into 37 training videos and 5 test videos, subject-independent (each video is one subject). Clips of 64 frames. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: rmse
+  value: 4.97
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: Physnet
+  protocol_stated: Trained on UBFC-rPPG. Random split of the 42 videos into 37 training videos and 5 test videos, subject-independent (each video is one subject). Clips of 128 frames. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: mae
+  value: 2.33
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: Physnet
+  protocol_stated: Trained on UBFC-rPPG. Random split of the 42 videos into 37 training videos and 5 test videos, subject-independent (each video is one subject). Clips of 128 frames. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: rmse
+  value: 3.04
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: CHROM
+  protocol_stated: No training. Signal processing evaluated on the 5 test videos of the same random split of UBFC-rPPG. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: mae
+  value: 9.13
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: CHROM
+  protocol_stated: No training. Signal processing evaluated on the 5 test videos of the same random split of UBFC-rPPG. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: rmse
+  value: 15.0
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: GREEN
+  protocol_stated: No training. Signal processing evaluated on the 5 test videos of the same random split of UBFC-rPPG. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: mae
+  value: 20.9
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: GREEN
+  protocol_stated: No training. Signal processing evaluated on the 5 test videos of the same random split of UBFC-rPPG. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: rmse
+  value: 29.33
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: ICA
+  protocol_stated: No training. Signal processing evaluated on the 5 test videos of the same random split of UBFC-rPPG. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: mae
+  value: 8.62
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: ICA
+  protocol_stated: No training. Signal processing evaluated on the 5 test videos of the same random split of UBFC-rPPG. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: rmse
+  value: 13.54
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: POS
+  protocol_stated: No training. Signal processing evaluated on the 5 test videos of the same random split of UBFC-rPPG. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: mae
+  value: 15.39
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  method: POS
+  protocol_stated: No training. Signal processing evaluated on the 5 test videos of the same random split of UBFC-rPPG. Column MAE and RMSE of Table III.
+  protocol_id: null
+  metric: rmse
+  value: 27.22
+  source: Table III
+  checked: false
+notes: 'Read arXiv v2. Only the UBFC-rPPG values of Table III are recorded. Not recorded: the BH-rPPG dataset, which the paper introduces (35 subjects under low, medium and high illumination, with a link to the data), and the values on it in Tables IV to VI and Figs. 6 and 7, including the SNR and the Bland-Altman analysis. The text gives no window length for the heart rate of Table III. Physnet and rPPGNet are run with the open-source models of their authors; DeepPhys is re-implemented by the authors, since its code was not released. The traditional methods are evaluated on the 5 test videos only.'

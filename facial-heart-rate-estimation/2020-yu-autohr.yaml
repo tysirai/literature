@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AutoHR: A Strong End-to-End Baseline for Remote Heart Rate Measurement With Neural Searching'
+  authors:
+  - Zitong Yu
+  - Xiaobai Li
+  - Xuesong Niu
+  - Jingang Shi
+  - Guoying Zhao
+  year: 2020
+  venue: IEEE Signal Processing Letters
+  doi: 10.1109/lsp.2020.3007086
+  arxiv: '2004.12292'
+method: AutoHR
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-independent five-fold cross-validation on VIPL-HR; each 30-second video is split into three 10-second clips and the video HR is the average of the three clip HRs.
+  protocol_id: null
+  metric: mae
+  value: 5.68
+  source: Table I
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Subject-independent five-fold cross-validation on VIPL-HR; each 30-second video is split into three 10-second clips and the video HR is the average of the three clip HRs.
+  protocol_id: null
+  metric: rmse
+  value: 8.68
+  source: Table I
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on VIPL-HR. Model trained on VIPL-HR and all videos of MMSE-HR directly used for testing; each 30-second video is split into three 10-second clips and the video HR is the average of the three clip HRs.
+  protocol_id: null
+  metric: rmse
+  value: 5.87
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. The paper also reports MAHNOB-HCI (Table II: SD, MAE, RMSE and r), which is not recorded. The rows of the other methods in Table I and Table III are not recorded, and the SD and r of AutoHR in these tables are not recorded. Appendix A gives 3,130 videos for VIPL-HR and 102 videos from 40 subjects for MMSE-HR; the cross-dataset test uses all videos of MMSE-HR.'

@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Heart Rate Estimation From Remote Photoplethysmography Based on Light-Weight U-Net and Attention Modules
+  authors:
+  - Sung-Nien Yu
+  - Chien-Shun Wang
+  - Yu Ping Chang
+  year: 2023
+  venue: IEEE Access
+  doi: 10.1109/access.2023.3281898
+  arxiv: null
+method: U-Net (rPPG)
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  method: SE block (v1)
+  protocol_stated: 'Trained on UBFC-rPPG. Split of Niu et al.: the samples of the first 30 subjects for training and of the last 12 subjects for testing; sliding windows of 256 frames with a step of 10 frames.'
+  protocol_id: null
+  metric: mae
+  value: 0.472
+  source: Table 9
+  checked: false
+- dataset: UBFC-rPPG
+  method: SE block (v1)
+  protocol_stated: 'Trained on UBFC-rPPG. Split of Niu et al.: the samples of the first 30 subjects for training and of the last 12 subjects for testing; sliding windows of 256 frames with a step of 10 frames.'
+  protocol_id: null
+  metric: rmse
+  value: 0.78
+  source: Table 9
+  checked: false
+- dataset: UBFC-rPPG
+  method: SE block (v2)
+  protocol_stated: 'Trained on UBFC-rPPG. Split of Niu et al.: the samples of the first 30 subjects for training and of the last 12 subjects for testing; sliding windows of 256 frames with a step of 10 frames.'
+  protocol_id: null
+  metric: mae
+  value: 0.511
+  source: Table 9
+  checked: false
+- dataset: UBFC-rPPG
+  method: SE block (v2)
+  protocol_stated: 'Trained on UBFC-rPPG. Split of Niu et al.: the samples of the first 30 subjects for training and of the last 12 subjects for testing; sliding windows of 256 frames with a step of 10 frames.'
+  protocol_id: null
+  metric: rmse
+  value: 0.85
+  source: Table 9
+  checked: false
+notes: Read the open-access copy of the publisher. Table 9 also prints GREEN, ICA, CHROM and POS, which the authors ran on UBFC-rPPG, and the values of PulseGAN and Dual-GAN taken from their papers (not recorded). Tables 7 and 8 are block comparisons and ablations; Table 7 gives SE block (v1) with an RMSE of 0.948 bpm and SE block (v2) with 1.167 bpm, without the multi-head attention block and the positional encoding, which differs from the setting of Table 9 (0.78 and 0.85 bpm); these rows are not recorded. The Pearson r and the SDNN values are not recorded.

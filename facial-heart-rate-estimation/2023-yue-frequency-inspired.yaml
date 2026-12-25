@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Video-based Remote Physiological Measurement via Self-supervised Learning
+  authors:
+  - Zijie Yue
+  - Miaojing Shi
+  - Shuai Ding
+  year: 2023
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2023.3298650
+  arxiv: '2210.15401'
+  coverage: partial
+method: Frequency-inspired self-supervised framework
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/yuezijie/Video-based-Remote-Physiological-Measurement-via-Self-supervised-Learning
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised training on unlabelled facial videos, without PPG signals. 5-fold subject-exclusive cross validation; subjects 11, 18, 20 and 24 discarded; 600 consecutive frames sampled per video; heart rate calculated with HeartPy.
+  protocol_id: null
+  metric: mae
+  value: 0.58
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised training on unlabelled facial videos, without PPG signals. 5-fold subject-exclusive cross validation; subjects 11, 18, 20 and 24 discarded; 600 consecutive frames sampled per video; heart rate calculated with HeartPy.
+  protocol_id: null
+  metric: rmse
+  value: 0.94
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Self-supervised training on unlabelled facial videos, without PPG signals. 5-fold subject-exclusive cross validation; 600 consecutive frames sampled per video; heart rate calculated with HeartPy.
+  protocol_id: null
+  metric: mae
+  value: 1.23
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Self-supervised training on unlabelled facial videos, without PPG signals. 5-fold subject-exclusive cross validation; 600 consecutive frames sampled per video; heart rate calculated with HeartPy.
+  protocol_id: null
+  metric: rmse
+  value: 2.01
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Self-supervised training on unlabelled facial videos, without PPG signals. Cross-dataset test on UBFC-rPPG; 600 consecutive frames sampled per video.
+  protocol_id: null
+  metric: mae
+  value: 2.18
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Self-supervised training on unlabelled facial videos, without PPG signals. Cross-dataset test on UBFC-rPPG; 600 consecutive frames sampled per video.
+  protocol_id: null
+  metric: rmse
+  value: 3.2
+  source: Table 3
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised training on unlabelled facial videos, without PPG signals. Cross-dataset test on PURE; 600 consecutive frames sampled per video.
+  protocol_id: null
+  metric: mae
+  value: 2.14
+  source: Table 3
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised training on unlabelled facial videos, without PPG signals. Cross-dataset test on PURE; 600 consecutive frames sampled per video.
+  protocol_id: null
+  metric: rmse
+  value: 3.37
+  source: Table 3
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. The paper gives its method no name; the tables print it as Ours. Coverage partial: the paper also estimates HRV (LF, HF, LF/HF) and respiration frequency on UBFC-rPPG (Table 2), which are not recorded. Not recorded: the heart rate results on DEAP, MMVS and BP4D+ (Table 1), the MMVS rows of the cross-dataset table (Table 3), the ablations (Tables 4 to 10) and the subgroup results (Tables 11 and 12). The paper does not say whether the unlabelled videos used for self-supervised training include the test subjects of the 5-fold split; the rows above follow the split as the paper states it.'

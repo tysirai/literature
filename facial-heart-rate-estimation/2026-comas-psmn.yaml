@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep pulse-signal magnification for remote heart rate estimation in compressed videos
+  authors:
+  - Joaquim Comas
+  - Adrià Ruiz
+  - Federico Sukno
+  year: 2026
+  venue: Expert Systems with Applications
+  doi: 10.1016/j.eswa.2026.131702
+  arxiv: '2405.02652'
+method: PSMN
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COHFACE
+  protocol_stated: Trained on COHFACE. Pre-trained on the UCLA-rPPG dataset compressed at 250 kb/s, then fine-tuned on COHFACE with its standard partition protocol [14]; whole-video heart rate; training on sequences of 300 frames with an overlap of 10 frames.
+  protocol_id: null
+  metric: mae
+  value: 0.7
+  source: Table VI (also Table IV, two-stage row)
+  checked: false
+- dataset: COHFACE
+  protocol_stated: Trained on COHFACE. Pre-trained on the UCLA-rPPG dataset compressed at 250 kb/s, then fine-tuned on COHFACE with its standard partition protocol [14]; whole-video heart rate; training on sequences of 300 frames with an overlap of 10 frames.
+  protocol_id: null
+  metric: rmse
+  value: 1.53
+  source: Table VI (also Table IV, two-stage row)
+  checked: false
+- dataset: COHFACE
+  protocol_stated: Trained on UCLA-rPPG. UCLA-rPPG compressed with MPEG-4 at 250 kb/s (the rate of COHFACE), then tested directly on COHFACE without fine-tuning; whole-video heart rate.
+  protocol_id: null
+  metric: mae
+  value: 10.42
+  source: Table IV (cross-database, two-stage row)
+  checked: false
+- dataset: COHFACE
+  protocol_stated: Trained on UCLA-rPPG. UCLA-rPPG compressed with MPEG-4 at 250 kb/s (the rate of COHFACE), then tested directly on COHFACE without fine-tuning; whole-video heart rate.
+  protocol_id: null
+  metric: rmse
+  value: 17.43
+  source: Table IV (cross-database, two-stage row)
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: MAHNOB-HCI results (Table IV and Table V), because MAHNOB-HCI is not one of the five test sets; the UCLA-rPPG intra-dataset results and the UBFC-rPPG cross-dataset results of the loss and compression ablations (Tables II and III, which use the TDM baseline); the end-to-end training variant of Table IV; the Pearson R column; and the rows of the cited methods in Tables V and VI. The cross-database COHFACE value of R (-0.07) is not recorded. The values in the text for COHFACE (0.70 bpm MAE, 1.53 bpm RMSE, 0.98 R) agree with Table VI and Table IV.'

@@ -1,0 +1,108 @@
+schema: literature/1
+paper:
+  type: method
+  title: Bootstrapping Vision-Language Models for Frequency-Centric Self-Supervised Remote Physiological Measurement
+  authors:
+  - Zijie Yue
+  - Miaojing Shi
+  - Hanli Wang
+  - Shuai Ding
+  - Qijun Chen
+  - Shanlin Yang
+  year: 2025
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-025-02388-5
+  arxiv: '2407.08507'
+  coverage: partial
+method: VL-phys
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised, without PPG annotations. Training and test sets split following the protocol of Lu et al (2021). Heart rate from the estimated rPPG signal with the toolkit HeartPy; window length not stated.
+  protocol_id: null
+  metric: mae
+  value: 0.28
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Self-supervised, without PPG annotations. Training and test sets split following the protocol of Lu et al (2021). Heart rate from the estimated rPPG signal with the toolkit HeartPy; window length not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.6
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on MMVS. Cross-dataset test on UBFC-rPPG (MMVS to UBFC-rPPG). Self-supervised, without PPG annotations. MMVS split as in Yue et al (2023). Heart rate with HeartPy; window length not stated.
+  protocol_id: null
+  metric: mae
+  value: 1.68
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on MMVS. Cross-dataset test on UBFC-rPPG (MMVS to UBFC-rPPG). Self-supervised, without PPG annotations. MMVS split as in Yue et al (2023). Heart rate with HeartPy; window length not stated.
+  protocol_id: null
+  metric: rmse
+  value: 2.83
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG (PURE to UBFC-rPPG). Self-supervised, without PPG annotations. Splits as in Lu et al (2021). Heart rate with HeartPy; window length not stated.
+  protocol_id: null
+  metric: mae
+  value: 1.73
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG (PURE to UBFC-rPPG). Self-supervised, without PPG annotations. Splits as in Lu et al (2021). Heart rate with HeartPy; window length not stated.
+  protocol_id: null
+  metric: rmse
+  value: 2.94
+  source: Table 3
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Self-supervised, without PPG annotations. Training and test sets split following the protocol of Lu et al (2021). Heart rate from the estimated rPPG signal with the toolkit HeartPy; window length not stated.
+  protocol_id: null
+  metric: mae
+  value: 0.52
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Self-supervised, without PPG annotations. Training and test sets split following the protocol of Lu et al (2021). Heart rate from the estimated rPPG signal with the toolkit HeartPy; window length not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.95
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE (UBFC-rPPG to PURE). Self-supervised, without PPG annotations. Splits as in Lu et al (2021). Heart rate with HeartPy; window length not stated.
+  protocol_id: null
+  metric: mae
+  value: 1.8
+  source: Table 3
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE (UBFC-rPPG to PURE). Self-supervised, without PPG annotations. Splits as in Lu et al (2021). Heart rate with HeartPy; window length not stated.
+  protocol_id: null
+  metric: rmse
+  value: 3.06
+  source: Table 3
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Self-supervised, without PPG annotations. Training and test sets split following the protocol of Yu et al (2022b). Heart rate from the estimated rPPG signal with the toolkit HeartPy; window length not stated.
+  protocol_id: null
+  metric: mae
+  value: 6.04
+  source: Table 1
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Self-supervised, without PPG annotations. Training and test sets split following the protocol of Yu et al (2022b). Heart rate from the estimated rPPG signal with the toolkit HeartPy; window length not stated.
+  protocol_id: null
+  metric: rmse
+  value: 8.78
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The paper proposes VL-phys, a self-supervised method (the ''PPG annotations'' column of its tables marks it with a cross). Recorded: MAE and RMSE of VL-phys on UBFC-rPPG, PURE and VIPL-HR (Table 1), and the cross-dataset rows of VL-phys on UBFC-rPPG and PURE (Table 3). Not recorded: the MMVS columns (MMVS is not in this round), the UBFC-rPPG to MMVS cross-dataset row, the Pearson rho of all tables, the rows of other methods, the ablation tables, and the semi-supervised results of Table 4, which use a part of the PPG labels. Part of the paper is on heart rate variability and respiration frequency: Table 2 gives the standard deviation, RMSE and rho of the RF and of the LF and HF HRV on UBFC-rPPG, which are not recorded. Tables 1 and 3 were read from the page image because their text layer is garbled. The text gives the VIPL-HR values as MAE 6.04 and RMSE 8.78, which agree with Table 1.'

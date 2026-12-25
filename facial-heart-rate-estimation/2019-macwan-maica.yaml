@@ -1,0 +1,27 @@
+schema: literature/1
+paper:
+  type: method
+  title: Heart rate estimation using remote photoplethysmography with multi-objective optimization
+  authors:
+  - Richard Macwan
+  - Yannick Benezeth
+  - Alamin Mansouri
+  year: 2019
+  venue: Biomedical Signal Processing and Control
+  doi: 10.1016/j.bspc.2018.10.012
+  arxiv: null
+method: MAICA
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MMSE-HR
+  protocol_stated: 'No training. MAICA, an unsupervised method (autocorrelation and ICA, no learning): per window, the HR is the highest FFT peak in the range 0.7 to 3 Hz over a 15 second window, the window needed for MMSE-HR; the window step of 0.5 s is stated for the in-house datasets only, then smoothed with a Kalman filter. MAE over all windows of all 97 usable videos.'
+  protocol_id: null
+  metric: mae
+  value: 3.91
+  source: Table 1
+  checked: false
+notes: 'Read the open-access copy of the publisher. The paper names its method MAICA (autocorrelation and ICA). Table 1 gives the UBFC-RPPG values on two subsets of the database, SIMPLE (9 videos) and REALISTIC (46 videos); these MAE values, with their SNR and r, are not recorded because they are not the whole dataset. Also not recorded: the r on MMSE-HR, the rows of the other methods (ICA, PCA, Green, CHROM, POS, G-R), and the MAE of 7.6 bpm of the Self-Adaptive-Matrix Completion method given in the text (cited). The SNR of MMSE-HR is omitted from Table 1. The paper states 97 usable videos for MMSE-HR.'

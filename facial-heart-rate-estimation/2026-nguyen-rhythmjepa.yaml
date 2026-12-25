@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rhythm-Structured Predictive Learning for Remote Photoplethysmography
+  authors:
+  - Ba-Thinh Nguyen
+  - Huu-Dung Nguyen
+  - Thi-Duyen Ngo
+  - Thanh-Ha Le
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2606.31736'
+method: RhythmJEPA
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the training and testing splits of LSTS are followed. Training clips of 180 frames with a stride of 90; JEPA pre-training (the pre-training videos are not named) and then fine-tuning with the negative Pearson loss; AdamW, batch size 4, 30 epochs of pre-training and 10 of fine-tuning.'
+  protocol_id: null
+  metric: mae
+  value: 0.12
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the training and testing splits of LSTS are followed. Training clips of 180 frames with a stride of 90; JEPA pre-training (the pre-training videos are not named) and then fine-tuning with the negative Pearson loss; AdamW, batch size 4, 30 epochs of pre-training and 10 of fine-tuning.'
+  protocol_id: null
+  metric: rmse
+  value: 0.28
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the training and testing splits of LSTS are followed. Training clips of 180 frames with a stride of 90; JEPA pre-training (the pre-training videos are not named) and then fine-tuning with the negative Pearson loss; AdamW, batch size 4, 30 epochs of pre-training and 10 of fine-tuning.'
+  protocol_id: null
+  metric: mae
+  value: 0.21
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the training and testing splits of LSTS are followed. Training clips of 180 frames with a stride of 90; JEPA pre-training (the pre-training videos are not named) and then fine-tuning with the negative Pearson loss; AdamW, batch size 4, 30 epochs of pre-training and 10 of fine-tuning.'
+  protocol_id: null
+  metric: rmse
+  value: 0.34
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: the model is trained on the source dataset and tested directly on the target dataset without target-domain training samples. Training clips of 180 frames with a stride of 90.'
+  protocol_id: null
+  metric: mae
+  value: 0.71
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: the model is trained on the source dataset and tested directly on the target dataset without target-domain training samples. Training clips of 180 frames with a stride of 90.'
+  protocol_id: null
+  metric: rmse
+  value: 1.94
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: the model is trained on the source dataset and tested directly on the target dataset without target-domain training samples. Training clips of 180 frames with a stride of 90.'
+  protocol_id: null
+  metric: mae
+  value: 3.07
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: the model is trained on the source dataset and tested directly on the target dataset without target-domain training samples. Training clips of 180 frames with a stride of 90.'
+  protocol_id: null
+  metric: rmse
+  value: 8.93
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Recorded: PURE and UBFC-rPPG values, intra-dataset (Table 1) and cross-dataset from PURE and from UBFC-rPPG (Table 2). Not recorded: MMPD (Tables 1 and 2), the rows of the other methods (cited or re-run), the ablations (Tables 3 to 5 and the mask-ratio analysis), MAPE and Pearson r. The paper does not name the videos used for JEPA pre-training. The paper states that the intra-dataset splits are those of LSTS.'

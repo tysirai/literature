@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FastBVP-Net: a lightweight pulse extraction network for measuring heart rhythm via facial videos'
+  authors:
+  - Jialiang Zhuang
+  - Yuheng Chen
+  - Yun Zhang
+  - Xiujuan Zheng
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.12558'
+  coverage: partial
+method: FastBVP-Net
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Training on the first 30 subjects and testing on the remaining 12 subjects. Window: 30-second facial video, one calculation per video. Heart rate from the reconstructed BVP signal (peak detection).'
+  protocol_id: null
+  metric: mae
+  value: 0.75
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Training on the first 30 subjects and testing on the remaining 12 subjects. Window: 30-second facial video, one calculation per video. Heart rate from the reconstructed BVP signal (peak detection).'
+  protocol_id: null
+  metric: rmse
+  value: 1.12
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Training on the first 30 subjects and testing on the remaining 12 subjects. Window: 15-second facial video, one calculation per video. Heart rate from the reconstructed BVP signal (peak detection).'
+  protocol_id: null
+  metric: mae
+  value: 1.7
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Training on the first 30 subjects and testing on the remaining 12 subjects. Window: 15-second facial video, one calculation per video. Heart rate from the reconstructed BVP signal (peak detection).'
+  protocol_id: null
+  metric: rmse
+  value: 2.01
+  source: Table I
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: 'Trained on VIPL-HR. Cross-dataset test on MMSE-HR. Window: 30-second facial video. Heart rate from the reconstructed BVP signal (peak detection).'
+  protocol_id: null
+  metric: mae
+  value: 5.6
+  source: Table III
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: 'Trained on VIPL-HR. Cross-dataset test on MMSE-HR. Window: 30-second facial video. Heart rate from the reconstructed BVP signal (peak detection).'
+  protocol_id: null
+  metric: rmse
+  value: 5.75
+  source: Table III
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: 'Trained on VIPL-HR. Cross-dataset test on MMSE-HR. Window: 15-second facial video. Heart rate from the reconstructed BVP signal (peak detection).'
+  protocol_id: null
+  metric: mae
+  value: 6.57
+  source: Table III
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: 'Trained on VIPL-HR. Cross-dataset test on MMSE-HR. Window: 15-second facial video. Heart rate from the reconstructed BVP signal (peak detection).'
+  protocol_id: null
+  metric: rmse
+  value: 6.61
+  source: Table III
+  checked: false
+notes: 'Read arXiv v3. Coverage partial: the paper also estimates HRV (LF, HF and LF/HF) on UBFC-rPPG (Table II), which is not recorded. Not recorded: the Pearson r of the heart rate (Tables I and III), the standard deviation of the heart rate error (not printed for the heart rate), the HRV values, the ablations on UBFC-rPPG (Table IV, with the values of the variants), and the numbers of parameters and FLOPs (Table V). The comparison rows of other methods are not recorded. The 15-second rows are the same network with 15-second videos.'

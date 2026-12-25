@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: Memory-efficient Low-latency Remote Photoplethysmography through Temporal-Spatial State Space Duality
+  authors:
+  - Kegang Wang
+  - Jiankai Tang
+  - Yuxuan Fan
+  - Jiatong Ji
+  - Yuanchun Shi
+  - Yuntao Wang
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2504.01774'
+method: ME-rPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. 5-fold subject-independent intra-dataset evaluation (the paper's setting); chunk mode, the default of the paper, chunk length not stated for this table.
+  protocol_id: null
+  metric: mae
+  value: 0.68
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. 5-fold subject-independent intra-dataset evaluation (the paper's setting); chunk mode, the default of the paper, chunk length not stated for this table.
+  protocol_id: null
+  metric: rmse
+  value: 1.16
+  source: Table 3
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. 5-fold subject-independent intra-dataset evaluation (the paper's setting); chunk mode, the default of the paper, chunk length not stated for this table.
+  protocol_id: null
+  metric: mae
+  value: 0.26
+  source: Table 3
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. 5-fold subject-independent intra-dataset evaluation (the paper's setting); chunk mode, the default of the paper, chunk length not stated for this table.
+  protocol_id: null
+  metric: rmse
+  value: 0.53
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on RLAP. Cross-dataset test on UBFC-rPPG; split and chunk length not stated for this table (the paper tests in chunk mode by default).
+  protocol_id: null
+  metric: mae
+  value: 0.47
+  source: Table 4
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on RLAP. Cross-dataset test on UBFC-rPPG; split and chunk length not stated for this table (the paper tests in chunk mode by default).
+  protocol_id: null
+  metric: rmse
+  value: 0.69
+  source: Table 4
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on RLAP. Cross-dataset test on PURE; split and chunk length not stated for this table (the paper tests in chunk mode by default).
+  protocol_id: null
+  metric: mae
+  value: 0.25
+  source: Table 4
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on RLAP. Cross-dataset test on PURE; split and chunk length not stated for this table (the paper tests in chunk mode by default).
+  protocol_id: null
+  metric: rmse
+  value: 0.64
+  source: Table 4
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG; split and chunk length not stated for this table (the paper tests in chunk mode by default).
+  protocol_id: null
+  metric: mae
+  value: 0.53
+  source: Table 4
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG; split and chunk length not stated for this table (the paper tests in chunk mode by default).
+  protocol_id: null
+  metric: rmse
+  value: 0.85
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Recorded: the values of ME-rPPG on UBFC-rPPG and PURE in the 5-fold intra-dataset table (Table 3) and in the cross-dataset table (Table 4), for the training sets RLAP and PURE. Not recorded: the MMPD and VitalVideo columns, the RLAP-rPPG benchmark, the rows of the other models in Tables 3 and 4 (EfficientPhys, TSCAN, PhysNet, PhysFormer, RhythmMamba), the ablation rows of Table 5 and Table 6, the frame-wise inference rows of Table 8 (MAE only), the real-time user study of Table 7 (11 own subjects) and the Pearson correlation R. The paper prints 43 RGB videos for UBFC-rPPG and 59 videos from 10 subjects for PURE in Section 4.1; the task lists 42 videos for UBFC-rPPG and 10 subjects for PURE. The paper states that the code and demos are released at https://health-hci-group.github.io/ME-rPPG-demo/; this is a demo page, so no code link is recorded. Table 4 shows dashes for the PURE test rows of the PURE-trained models.'

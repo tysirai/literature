@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SAMA: Training-Free Consensus Ridge Tracking for Camera-Based Heart Rate on Five Public Datasets'
+  authors:
+  - Sudhakar Mishra
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.28185'
+method: SAMA
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'No training. Fixed face box (central 40% of the width and 60% of the height) with a colour-threshold skin mask, no face detector. Heart rate per video (the whole recording), toolbox per-video protocol: detrended, band-passed (first-order Butterworth, 0.75-2.5 Hz), periodogram peak, against the contact PPG reference.'
+  protocol_id: null
+  metric: mae
+  value: 1.92
+  source: Table 2, per video (toolbox protocol) row
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'No training. Fixed face box (central 40% of the width and 60% of the height) with a colour-threshold skin mask, no face detector. Heart rate per video (the whole recording), toolbox per-video protocol: detrended, band-passed (first-order Butterworth, 0.75-2.5 Hz), periodogram peak, against the contact PPG reference.'
+  protocol_id: null
+  metric: rmse
+  value: 3.58
+  source: Table 4, per-video RMSE
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'No training. Fixed face box (central 40% of the width and 60% of the height) with a colour-threshold skin mask, no face detector. Heart rate on 30 s windows with a 15 s step (50% overlap), toolbox protocol: detrended, band-passed (first-order Butterworth, 0.75-2.5 Hz), periodogram peak, against the contact PPG reference.'
+  protocol_id: null
+  metric: mae
+  value: 2.18
+  source: Table 2, 30 s windows block
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'No training. Fixed face box (central 40% of the width and 60% of the height) with a colour-threshold skin mask, no face detector. Heart rate on 10 s windows with a 5 s step (50% overlap), toolbox protocol: detrended, band-passed (first-order Butterworth, 0.75-2.5 Hz), periodogram peak, against the contact PPG reference.'
+  protocol_id: null
+  metric: mae
+  value: 1.25
+  source: Table 2, 10 s windows block
+  checked: false
+- dataset: PURE
+  protocol_stated: 'No training. Fixed face box (central 40% of the width and 60% of the height) with a colour-threshold skin mask, no face detector. Heart rate per video (the whole recording), toolbox per-video protocol: detrended, band-passed (first-order Butterworth, 0.75-2.5 Hz), periodogram peak, against the contact PPG reference.'
+  protocol_id: null
+  metric: mae
+  value: 1.14
+  source: Table 2, per video (toolbox protocol) row
+  checked: false
+- dataset: PURE
+  protocol_stated: 'No training. Fixed face box (central 40% of the width and 60% of the height) with a colour-threshold skin mask, no face detector. Heart rate per video (the whole recording), toolbox per-video protocol: detrended, band-passed (first-order Butterworth, 0.75-2.5 Hz), periodogram peak, against the contact PPG reference.'
+  protocol_id: null
+  metric: rmse
+  value: 6.02
+  source: Table 4, per-video RMSE
+  checked: false
+- dataset: PURE
+  protocol_stated: 'No training. Fixed face box (central 40% of the width and 60% of the height) with a colour-threshold skin mask, no face detector. Heart rate on 30 s windows with a 15 s step (50% overlap), toolbox protocol: detrended, band-passed (first-order Butterworth, 0.75-2.5 Hz), periodogram peak, against the contact PPG reference.'
+  protocol_id: null
+  metric: mae
+  value: 0.45
+  source: Table 2, 30 s windows block
+  checked: false
+- dataset: PURE
+  protocol_stated: 'No training. Fixed face box (central 40% of the width and 60% of the height) with a colour-threshold skin mask, no face detector. Heart rate on 10 s windows with a 5 s step (50% overlap), toolbox protocol: detrended, band-passed (first-order Butterworth, 0.75-2.5 Hz), periodogram peak, against the contact PPG reference.'
+  protocol_id: null
+  metric: mae
+  value: 0.78
+  source: Table 2, 10 s windows block
+  checked: false
+notes: 'Read arXiv v1. The paper names its method SAMA in the title and the abstract; its running head and tables write SAMA-v2. Training-free: the constants were set once from first principles, before the benchmark, and are the same for every dataset; the paper states that the face-wide region and the gain control stage were adopted after seeing results on these datasets. Recorded: UBFC-rPPG and PURE only. Not recorded: SUMS, M3PD and MMPD (the paper uses a two-participant subset of MMPD and says it is not comparable with published numbers), the rows of the six classical baselines (GREEN, ICA, CHROM, LGI, PBV, POS, re-implemented by the authors), the ablations (Table 5), the results with the 0.6-3.3 Hz band (Section 5.5; the text gives 0.48 bpm on PURE), the correlation, the SNR, the bias and limits of agreement, the mean and rank columns, and the published networks that the text cites (0.89 to 2.07 bpm). No neural network was run. Table 1 lists 58 PURE recordings and the text excludes one recording (04-02) for a truncated file; the paper does not explain the count of 58.'

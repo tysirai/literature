@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Motion Matters: Neural Motion Transfer for Better Camera Physiological Measurement'
+  authors:
+  - Akshay Paruchuri
+  - Xin Liu
+  - Yulu Pan
+  - Shwetak Patel
+  - Daniel McDuff
+  - Soumyadip Sengupta
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2303.12059'
+method: Motion Augmented
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  method: MAPURE TS-CAN
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG: TS-CAN trained on all PURE videos with neural motion augmentation (the paper''s MAPURE). Heart rate from the FFT of the predicted signal over the measurement window of the video length.'
+  protocol_id: null
+  metric: mae
+  value: 1.03
+  source: Table 2, UBFC-rPPG MAE column, row MAPURE TS-CAN
+  checked: false
+- dataset: UBFC-rPPG
+  method: MAPURE TS-CAN
+  protocol_stated: 'Trained on PURE. Cross-dataset test on UBFC-rPPG: TS-CAN trained on all PURE videos with neural motion augmentation (the paper''s MAPURE). Heart rate from the FFT of the predicted signal over the measurement window of the video length.'
+  protocol_id: null
+  metric: rmse
+  value: 2.7
+  source: Table 10, UBFC-rPPG RMSE column, row MAPURE TS-CAN
+  checked: false
+- dataset: PURE
+  method: MAUBFC-rPPG TS-CAN
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: TS-CAN trained on all UBFC-rPPG videos with neural motion augmentation (the paper''s MAUBFC-rPPG). Heart rate from the FFT of the predicted signal over the measurement window of the video length.'
+  protocol_id: null
+  metric: mae
+  value: 0.96
+  source: Table 1 (Ours (Motion Augmented)) and Table 2, PURE MAE column, row MAUBFC-rPPG TS-CAN
+  checked: false
+- dataset: PURE
+  method: MAUBFC-rPPG TS-CAN
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset test on PURE: TS-CAN trained on all UBFC-rPPG videos with neural motion augmentation (the paper''s MAUBFC-rPPG). Heart rate from the FFT of the predicted signal over the measurement window of the video length.'
+  protocol_id: null
+  metric: rmse
+  value: 4.17
+  source: Table 10, PURE RMSE column, row MAUBFC-rPPG TS-CAN
+  checked: false
+- dataset: PURE
+  method: MAPURE TS-CAN
+  protocol_stated: 'Trained on PURE. Intra-dataset, subject-wise two-fold: half of the subjects augmented with motion and tested on the other half, subjects 1 to 5 and 6 to 10, results averaged; all tasks of PURE. Heart rate from the FFT over the measurement window of the video length.'
+  protocol_id: null
+  metric: mae
+  value: 1.61
+  source: Table 13 (appendix C, PURE intra-dataset results), row MAPURE, MAE column
+  checked: false
+- dataset: PURE
+  method: MAPURE TS-CAN
+  protocol_stated: 'Trained on PURE. Intra-dataset, subject-wise two-fold: half of the subjects augmented with motion and tested on the other half, subjects 1 to 5 and 6 to 10, results averaged; all tasks of PURE. Heart rate from the FFT over the measurement window of the video length.'
+  protocol_id: null
+  metric: rmse
+  value: 5.5
+  source: Table 13 (appendix C, PURE intra-dataset results), row MAPURE, RMSE column
+  checked: false
+  notes: The training data of the augmented row is described as augmenting half of the subjects at a time while testing on the other half; the paper does not say whether the unaugmented half is also used for training.
+notes: 'Read arXiv v4. The paper proposes motion augmentation of UBFC-rPPG and PURE with neural motion transfer and trains TS-CAN on the augmented sets; the rows recorded are the augmented models on the two test sets of this round. Not recorded: the mean absolute percentage error and the Pearson correlation of the same models (Tables 2, 10 and 13), the UBFC-PHYS, AFRL and MMPD results (Tables 2 and 10; AFRL uses a 30 s measurement window), the baseline TS-CAN rows trained without augmentation, the unsupervised methods, the PhysNet row of Table 1 (cited from another paper), the motion-type, transfer-method and multiple-augmentation ablations (Tables 3 to 9 and 14), and the generalization to DeepPhys and PhysNet (Table 7). The paper''s code link is its project page only, so code is null.'

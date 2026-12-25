@@ -1,0 +1,120 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Hallucinated Heartbeats: Anomaly-Aware Remote Pulse Estimation'
+  authors:
+  - Jeremy Speth
+  - Nathan Vance
+  - Benjamin Sporrer
+  - Lu Niu
+  - Patrick Flynn
+  - Adam Czajka
+  year: 2023
+  venue: Proceedings of the 16th International Joint Conference on Biomedical Engineering Systems and Technologies
+  doi: 10.5220/0011781700003414
+  arxiv: '2303.06452'
+  coverage: partial
+method: Anomaly-Aware RPNet
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/CVRL/Anomaly-Aware-rPPG
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  method: RPNet + Entropy
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on UBFC-rPPG: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which UBFC-rPPG videos are used for this test.'
+  protocol_id: null
+  metric: mae
+  value: 1.76
+  source: Table 2, UBFC-rPPG block, row Entropy (MAE column)
+  checked: false
+- dataset: UBFC-rPPG
+  method: RPNet + Entropy
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on UBFC-rPPG: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which UBFC-rPPG videos are used for this test.'
+  protocol_id: null
+  metric: rmse
+  value: 7.68
+  source: Table 2, UBFC-rPPG block, row Entropy (RMSE column)
+  checked: false
+- dataset: UBFC-rPPG
+  method: RPNet + σ
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on UBFC-rPPG: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which UBFC-rPPG videos are used for this test.'
+  protocol_id: null
+  metric: mae
+  value: 2.71
+  source: Table 2, UBFC-rPPG block, row σ (MAE column)
+  checked: false
+- dataset: UBFC-rPPG
+  method: RPNet + σ
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on UBFC-rPPG: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which UBFC-rPPG videos are used for this test.'
+  protocol_id: null
+  metric: rmse
+  value: 8.98
+  source: Table 2, UBFC-rPPG block, row σ (RMSE column)
+  checked: false
+- dataset: UBFC-rPPG
+  method: RPNet + Flatness
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on UBFC-rPPG: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which UBFC-rPPG videos are used for this test.'
+  protocol_id: null
+  metric: mae
+  value: 5.41
+  source: Table 2, UBFC-rPPG block, row Flatness (MAE column)
+  checked: false
+- dataset: UBFC-rPPG
+  method: RPNet + Flatness
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on UBFC-rPPG: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which UBFC-rPPG videos are used for this test.'
+  protocol_id: null
+  metric: rmse
+  value: 16.97
+  source: Table 2, UBFC-rPPG block, row Flatness (RMSE column)
+  checked: false
+- dataset: PURE
+  method: RPNet + Entropy
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on PURE: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which PURE videos are used for this test.'
+  protocol_id: null
+  metric: mae
+  value: 11.01
+  source: Table 2, PURE block, row Entropy (MAE column)
+  checked: false
+- dataset: PURE
+  method: RPNet + Entropy
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on PURE: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which PURE videos are used for this test.'
+  protocol_id: null
+  metric: rmse
+  value: 25.73
+  source: Table 2, PURE block, row Entropy (RMSE column)
+  checked: false
+- dataset: PURE
+  method: RPNet + σ
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on PURE: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which PURE videos are used for this test.'
+  protocol_id: null
+  metric: mae
+  value: 10.74
+  source: Table 2, PURE block, row σ (MAE column)
+  checked: false
+- dataset: PURE
+  method: RPNet + σ
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on PURE: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which PURE videos are used for this test.'
+  protocol_id: null
+  metric: rmse
+  value: 22.21
+  source: Table 2, PURE block, row σ (RMSE column)
+  checked: false
+- dataset: PURE
+  method: RPNet + Flatness
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on PURE: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which PURE videos are used for this test.'
+  protocol_id: null
+  metric: mae
+  value: 9.41
+  source: Table 2, PURE block, row Flatness (MAE column)
+  checked: false
+- dataset: PURE
+  method: RPNet + Flatness
+  protocol_stated: 'Trained on DDPM. Cross-dataset test on PURE: RPNet trained on the DDPM training set with the negative samples of the paper (the model of the best DDPM validation score). Pulse rate as the highest spectral peak between 0.66 Hz and 4 Hz over a 10-second sliding window. The paper does not state which PURE videos are used for this test.'
+  protocol_id: null
+  metric: rmse
+  value: 23.33
+  source: Table 2, PURE block, row Flatness (RMSE column)
+  checked: false
+notes: 'Read arXiv v1. Coverage partial: the paper is mainly on the detection of anomalous inputs from rPPG features (one-class and two-class SVM accuracy, Table 1, not recorded), and the heart rate part is Table 2 (Q4). Table 2 also prints the mean error (ME) and the Pearson correlation (r) of each row, not recorded, and the combined rows labelled All, not recorded. Not recorded: the DDPM test rows (DDPM is not a test set of this round), the rows of CHROM, POS and the off-the-shelf RPNet, and the datasets used for anomaly detection only (ARPM, DFDC, MARs, KITTI, CDDPM). The table prints each value as mean with a plus-minus term; only the mean is recorded.'

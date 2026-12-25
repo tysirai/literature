@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Explaining RhythmFormer: A Systematic XAI Analysis of Periodic Sparse Attention for Remote Photoplethysmography'
+  authors:
+  - Louis Chen
+  - Torbjörn E. M. Nordling
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2606.13839'
+method: null
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  method: RhythmFormer
+  protocol_stated: Trained on UBFC-rPPG. The first 30 subjects are used for training and the remaining 12 for testing, following the original RhythmFormer protocol; each test video is segmented into non-overlapping 160-frame clips (141 clips in total, the trailing segment shorter than 160 frames is discarded); training with clip length 160 frames, batch size 4, 30 epochs, learning rate 9e-3, 4 GPUs. The paper does not state the window on which Table 1 computes the heart rate.
+  protocol_id: null
+  metric: mae
+  value: 0.45
+  source: Table 1 (row Ours)
+  checked: false
+  notes: Reproduced by the authors; the paper states that the best checkpoint is selected directly on the 12 test subjects, as the original protocol has no validation set.
+- dataset: UBFC-rPPG
+  method: RhythmFormer
+  protocol_stated: Trained on UBFC-rPPG. The first 30 subjects are used for training and the remaining 12 for testing, following the original RhythmFormer protocol; each test video is segmented into non-overlapping 160-frame clips (141 clips in total, the trailing segment shorter than 160 frames is discarded); training with clip length 160 frames, batch size 4, 30 epochs, learning rate 9e-3, 4 GPUs. The paper does not state the window on which Table 1 computes the heart rate.
+  protocol_id: null
+  metric: rmse
+  value: 0.76
+  source: Table 1 (row Ours)
+  checked: false
+  notes: Reproduced by the authors; the paper states that the best checkpoint is selected directly on the 12 test subjects, as the original protocol has no validation set. Unit not printed in Table 1; read as bpm.
+notes: 'Read arXiv v1. The paper is an explainability analysis of RhythmFormer; its own contributions are XAI methods and metrics, and the only heart rate values are the reproduced RhythmFormer results on UBFC-rPPG (Table 1, row Ours). The row Paper [9] is the value of the original RhythmFormer paper and is not recorded. Not recorded: MAPE and Pearson r of Table 1, the skin coverage, SaCo faithfulness and other XAI measures, and the other benchmarks named in the introduction (PURE, COHFACE, VIPL-HR, MMPD), which the paper does not evaluate.'

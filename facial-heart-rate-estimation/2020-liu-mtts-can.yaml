@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Task Temporal Shift Attention Networks for On-Device Contactless Vitals Measurement
+  authors:
+  - Xin Liu
+  - Josh Fromm
+  - Shwetak Patel
+  - Daniel McDuff
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.03790'
+method: MTTS-CAN
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MMSE-HR
+  method: MTTS-CAN
+  protocol_stated: 'Trained on AFRL. Cross-dataset test on MMSE-HR (102 videos of 40 participants): one window per video, the window being the whole video.'
+  protocol_id: null
+  metric: mae
+  value: 3.0
+  source: Table 1
+  checked: false
+  notes: Table 1 prints the heart rate of MMSE-HR as MAE, RMSE and a correlation column whose symbol is lost, then SNR. The values are read from the column order of the header.
+- dataset: MMSE-HR
+  method: MT-Hybrid-CAN
+  protocol_stated: 'Trained on AFRL. Cross-dataset test on MMSE-HR (102 videos of 40 participants): one window per video, the window being the whole video.'
+  protocol_id: null
+  metric: mae
+  value: 3.43
+  source: Table 1
+  checked: false
+  notes: The table prints this model as MT-Hyb.-CAN. The text names it MT-Hybrid-CAN.
+- dataset: MMSE-HR
+  method: TS-CAN
+  protocol_stated: 'Trained on AFRL. Cross-dataset test on MMSE-HR (102 videos of 40 participants): one window per video, the window being the whole video.'
+  protocol_id: null
+  metric: mae
+  value: 3.41
+  source: Table 1
+  checked: false
+- dataset: MMSE-HR
+  method: MTTS-CAN
+  protocol_stated: 'Trained on AFRL. Cross-dataset test on MMSE-HR (102 videos of 40 participants): one window per video, the window being the whole video.'
+  protocol_id: null
+  metric: rmse
+  value: 5.66
+  source: Table 1
+  checked: false
+- dataset: MMSE-HR
+  method: MT-Hybrid-CAN
+  protocol_stated: 'Trained on AFRL. Cross-dataset test on MMSE-HR (102 videos of 40 participants): one window per video, the window being the whole video.'
+  protocol_id: null
+  metric: rmse
+  value: 6.98
+  source: Table 1
+  checked: false
+  notes: The table prints this model as MT-Hyb.-CAN. The text names it MT-Hybrid-CAN.
+- dataset: MMSE-HR
+  method: TS-CAN
+  protocol_stated: 'Trained on AFRL. Cross-dataset test on MMSE-HR (102 videos of 40 participants): one window per video, the window being the whole video.'
+  protocol_id: null
+  metric: rmse
+  value: 7.82
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. The paper reports on AFRL, its own set, with five-fold experiments, and on MMSE-HR as a cross-dataset test of models trained on AFRL. The AFRL values, the respiration rate, the SNR and the time per window are not recorded. Table 3 in the appendix repeats the MMSE-HR values of the three models and adds MT-3D-CAN, MT-2D-CAN and the baselines; its values agree with Table 1. The paper names TS-CAN and its multi-task versions MTTS-CAN and MT-Hybrid-CAN as its models; Hybrid-CAN, 3D-CAN and 2D-CAN are named as baselines, and the rows of POS, CHROM and ICA are other methods. The MMSE-HR block of Table 1 has no separate column label; it is read as MAE, RMSE, correlation and SNR, in the order of the header.

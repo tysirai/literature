@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PhysAgent: A Multi-Agent Framework for Reliable Remote Heart Rate Estimation'
+  authors:
+  - Yehui Yang
+  - Bo Zhao
+  - Junzhe Cao
+  - Hui Ma
+  - Yue Sun
+  - Wenjin Wang
+  - Zitong Yu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2608.00066'
+method: PhysAgent
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the candidate base models (RhythmFormer, PhysMamba, FactorizePhys) use the official checkpoints or are retrained on the official training partition 0.0 to 0.72; PhysAgent is evaluated on the test partition 0.72 to 1.0 (177 chunks of 128 frames at 30 fps).'
+  protocol_id: null
+  metric: mae
+  value: 0.51
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the candidate base models (RhythmFormer, PhysMamba, FactorizePhys) use the official checkpoints or are retrained on the official training partition 0.0 to 0.72; PhysAgent is evaluated on the test partition 0.72 to 1.0 (177 chunks of 128 frames at 30 fps).'
+  protocol_id: null
+  metric: rmse
+  value: 1.27
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the official training partition 0.0 to 0.6, the test partition 0.9 to 1.0 (95 chunks of 128 frames at 30 fps); the candidate base models are the ones of Appendix B.2.'
+  protocol_id: null
+  metric: mae
+  value: 0.59
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the official training partition 0.0 to 0.6, the test partition 0.9 to 1.0 (95 chunks of 128 frames at 30 fps); the candidate base models are the ones of Appendix B.2.'
+  protocol_id: null
+  metric: rmse
+  value: 0.72
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE, BUAA-MIHR and MMPD. Leave-one-out with three source datasets and one unseen target (Table 2 caption, target UBFC-rPPG); the candidate base models are trained only on the source datasets, and heart rates are taken per video after concatenating the chunks.
+  protocol_id: null
+  metric: mae
+  value: 1.71
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE, BUAA-MIHR and MMPD. Leave-one-out with three source datasets and one unseen target (Table 2 caption, target UBFC-rPPG); the candidate base models are trained only on the source datasets, and heart rates are taken per video after concatenating the chunks.
+  protocol_id: null
+  metric: rmse
+  value: 3.09
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG, BUAA-MIHR and MMPD. Leave-one-out with three source datasets and one unseen target (Table 2 caption, target PURE); the candidate base models are trained only on the source datasets, and heart rates are taken per video after concatenating the chunks.
+  protocol_id: null
+  metric: mae
+  value: 4.9
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG, BUAA-MIHR and MMPD. Leave-one-out with three source datasets and one unseen target (Table 2 caption, target PURE); the candidate base models are trained only on the source datasets, and heart rates are taken per video after concatenating the chunks.
+  protocol_id: null
+  metric: rmse
+  value: 12.79
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. PhysAgent fuses the heart-rate candidates of video-only base models; the sensor is the camera only. Not recorded: BUAA-MIHR and MMPD (Tables 1 to 4 and Table 6), the single models and conventional fusion baselines of Tables 1 and 2, the PHASE-Net re-evaluation, the component ablations (Table 5), and the Pearson correlation (R) that the paper prints. The text reports the candidate pools as the intra-dataset set (RhythmFormer, PhysMamba, FactorizePhys) and the cross-dataset set (PhysFormer, EfficientPhys, RhythmFormer) in Appendix B.2.'

@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PhysMamba: Synergistic State Space Duality Model for Remote Physiological Measurement'
+  authors:
+  - Zhixin Yan
+  - Yan Zhong
+  - Hongbin Xu
+  - Wenjun Zhang
+  - Shangru Yi
+  - Wenxiong Kang
+  - Lin Shu
+  year: 2026
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-032-04555-3_11
+  arxiv: '2408.01077'
+method: PhysMamba
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset test: the model is trained and tested on the same dataset; the split is not stated. Frames cropped and resized to 128 x 128 pixels, rPPG-toolbox pipeline in PyTorch, learning rate 3e-4, batch size 16, 30 epochs; the window length is not stated.'
+  protocol_id: null
+  metric: mae
+  value: 0.45
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset test: the model is trained and tested on the same dataset; the split is not stated. Frames cropped and resized to 128 x 128 pixels, rPPG-toolbox pipeline in PyTorch, learning rate 3e-4, batch size 16, 30 epochs; the window length is not stated.'
+  protocol_id: null
+  metric: rmse
+  value: 0.76
+  source: Table I
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset test: the model is trained and tested on the same dataset; the split is not stated. Frames cropped and resized to 128 x 128 pixels, rPPG-toolbox pipeline in PyTorch, learning rate 3e-4, batch size 16, 30 epochs; the window length is not stated.'
+  protocol_id: null
+  metric: mae
+  value: 0.24
+  source: Table I
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset test: the model is trained and tested on the same dataset; the split is not stated. Frames cropped and resized to 128 x 128 pixels, rPPG-toolbox pipeline in PyTorch, learning rate 3e-4, batch size 16, 30 epochs; the window length is not stated.'
+  protocol_id: null
+  metric: rmse
+  value: 0.36
+  source: Table I
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on MMPD. Cross-dataset test on PURE; the mini-MMPD version of MMPD is used for training. Same training settings as the intra-dataset tests (128 x 128 pixels, learning rate 3e-4, batch size 16, 30 epochs).
+  protocol_id: null
+  metric: mae
+  value: 5.32
+  source: Table II
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on MMPD. Cross-dataset test on PURE; the mini-MMPD version of MMPD is used for training. Same training settings as the intra-dataset tests (128 x 128 pixels, learning rate 3e-4, batch size 16, 30 epochs).
+  protocol_id: null
+  metric: rmse
+  value: 12.98
+  source: Table II
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: the MMPD intra-dataset results (Table I: MAE 2.84, RMSE 6.41, MAPE, r and SNR 5.20) and the cross-dataset results trained on PURE and tested on MMPD (Table III), because MMPD is not one of the five test sets recorded in this round. MAPE, the Pearson r and SNR are printed and not recorded. The rows of the other methods (GREEN, ICA, CHROM, LGI, PBV, POS, OMIT, DeepPhys, PhysNet, TS-CAN, PhysFormer, EfficientPhys, RhythmMamba) and the ablation of Table IV are not recorded. The values in the running text (0.45 and 0.24 bpm, 2.84 bpm, 5.32 bpm, 9.87 bpm) agree with Tables I to III. The paper gives no split or window length for the intra-dataset tests. The code link printed in the paper is an anonymous repository and is not recorded.'

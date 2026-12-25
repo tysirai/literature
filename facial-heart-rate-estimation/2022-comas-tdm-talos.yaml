@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficient Remote Photoplethysmography with Temporal Derivative Modules and Time-Shift Invariant Loss
+  authors:
+  - Joaquim Comas
+  - Adria Ruiz
+  - Federico Sukno
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw56347.2022.00237
+  arxiv: '2203.10882'
+method: TDM with TALOS loss
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Predefined split of PURE: 7 subjects for training and 3 subjects for testing. Heart rate of each whole video, computed from the predicted rPPG signal with the power spectral density after a band-pass filter of 0.75 Hz to 2.5 Hz. Column PURE MAE and RMSE of Table 4, row Ours + TALOS.'
+  protocol_id: null
+  metric: mae
+  value: 1.83
+  source: Table 4
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Predefined split of PURE: 7 subjects for training and 3 subjects for testing. Heart rate of each whole video, computed from the predicted rPPG signal with the power spectral density after a band-pass filter of 0.75 Hz to 2.5 Hz. Column PURE MAE and RMSE of Table 4, row Ours + TALOS.'
+  protocol_id: null
+  metric: rmse
+  value: 2.3
+  source: Table 4
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. First 28 subjects for training and last 14 subjects for testing, following the cited work. Heart rate of each whole video, computed from the predicted rPPG signal with the power spectral density after a band-pass filter of 0.75 Hz to 2.5 Hz. Column UBFC MAE and RMSE of Table 4, row Ours + TALOS.
+  protocol_id: null
+  metric: mae
+  value: 2.32
+  source: Table 4
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. First 28 subjects for training and last 14 subjects for testing, following the cited work. Heart rate of each whole video, computed from the predicted rPPG signal with the power spectral density after a band-pass filter of 0.75 Hz to 2.5 Hz. Column UBFC MAE and RMSE of Table 4, row Ours + TALOS.
+  protocol_id: null
+  metric: rmse
+  value: 3.08
+  source: Table 4
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-25. The paper names no model: Table 4 prints the final model as Ours + TALOS, and the value of Ours (the same network trained with the standard MSE loss) is a variant and is not recorded. The 256-frame windows of the ablation studies (Tables 1 to 3) are not recorded. Not recorded: the Pearson correlation R of Table 4, the parameters and MACs of Table 5, and the rows of other methods in Table 4 (CHROM, POS, HR-CNN, DeepPhys, PhysNet, Zhan et al., Gideon et al., AND-rPPG), cited or re-implemented by the authors. The paper also prints a code link of another project (PhysNet), which is not its own code, so code is null.'

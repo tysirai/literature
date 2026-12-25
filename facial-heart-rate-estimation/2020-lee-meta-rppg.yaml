@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Meta-rPPG: Remote Heart Rate Estimation Using a Transductive Meta-learner'
+  authors:
+  - Eugene Lee
+  - Evan Chen
+  - Chen-Yi Lee
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58583-9_24
+  arxiv: '2007.06786'
+method: Meta-rPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/eugenelet/Meta-rPPG
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  method: Meta-rPPG (inductive)
+  protocol_stated: Trained on the authors' own collected dataset of 18 videos of 2 minutes each. Inductive inference, no adaptation on the test video; test on the UBFC-rPPG videos; window for the heart rate not stated.
+  protocol_id: null
+  metric: mae
+  value: 13.23
+  source: Table 3
+  checked: false
+  notes: The proposed architecture trained with the proposed methods and evaluated without test-time adaptation; the transductive rows of Table 3 are not recorded.
+- dataset: UBFC-rPPG
+  method: Meta-rPPG (inductive)
+  protocol_stated: Trained on the authors' own collected dataset of 18 videos of 2 minutes each. Inductive inference, no adaptation on the test video; test on the UBFC-rPPG videos; window for the heart rate not stated.
+  protocol_id: null
+  metric: rmse
+  value: 14.63
+  source: Table 3
+  checked: false
+  notes: The proposed architecture trained with the proposed methods and evaluated without test-time adaptation; the transductive rows of Table 3 are not recorded.
+notes: 'Read arXiv v1. The paper also reports MAHNOB-HCI (Table 2), which is not recorded. In Table 3 (UBFC-rPPG), the rows Meta-rPPG (proto only), Meta-rPPG (synth only) and Meta-rPPG (proto+synth) use adaptation on the test videos during inference and are not recorded; the End-to-end (baseline) row and the rows GREEN, ICA, CHROM, POS and 3D CNN are not recorded. The paper describes UBFC-rPPG as 38 uncompressed videos. The training data are the authors'' own collected videos: 19 recorded, of which 18 are used for training and 1 for validation. The window length of the heart rate on UBFC-rPPG is not stated.'

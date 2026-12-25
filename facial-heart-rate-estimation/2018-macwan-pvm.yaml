@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Periodic Variance Maximization Using Generalized Eigenvalue Decomposition Applied to Remote Photoplethysmography Estimation
+  authors:
+  - Richard Macwan
+  - Serge Bobbia
+  - Yannick Benezeth
+  - Julien Dubois
+  - Alamin Mansouri
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2018.00181
+  arxiv: null
+method: PVM
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'No training. REALISTIC subset of UBFC-RPPG (46 videos, as the paper states): window-wise heart rate from the highest FFT peak within 0.7 to 3 Hz over a 30 second moving window with a step of 0.5 second, Kalman-smoothed; MAE in bpm, the window-wise mean of the absolute error, averaged per video; ground truth from a contact PPG (CMS50E) waveform. Column MAE under REALISTIC.'
+  protocol_id: null
+  metric: mae
+  value: 4.47
+  source: Table 1
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: 'No training. All 97 videos of MMSE-HR (as the paper states): window-wise heart rate from the highest FFT peak within 0.7 to 3 Hz over a 15 second window (the paper chose 15 seconds because the constituent videos are short), Kalman-smoothed; MAE in bpm, the window-wise mean of the absolute error, averaged per video; ground truth is the heart rate from contact ECG electrodes (BIOPAC 150), without a PPG waveform. Column MAE under MMSE-HR.'
+  protocol_id: null
+  metric: mae
+  value: 4.38
+  source: Table 1
+  checked: false
+notes: 'Read the open-access copy of the publisher. Table 1 also prints SNR (dB) and Pearson correlation r for PVM, which are not recorded. The rows of ICA, PCA, Green, CHROM, POS and G-R are other methods that the paper runs itself, so they are not recorded. The MAE values of Figures 4 and 5 (Figure 5 averaged over 20 executions) are not recorded. The paper states 9 SIMPLE and 46 REALISTIC videos for UBFC-RPPG, 55 in total. The value on the SIMPLE part of UBFC-rPPG (Table 1, MAE 0.93, 9 videos) is not recorded: it is on a part of the dataset.'

@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Align the GAP: Prior-Based Unified Multi-task Remote Physiological Measurement Framework For Domain Generalization and Personalization'
+  authors:
+  - Jiyao Wang
+  - Xiao Yang
+  - Hao Lu
+  - Dengbo He
+  - Kaishun Wu
+  year: 2026
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-025-02707-w
+  arxiv: '2506.16160'
+  coverage: partial
+method: GAP
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  method: GAP-G
+  protocol_stated: Trained on the source datasets of the MSSDG protocol, with PURE as the unseen target domain. Source data split 9:1 into training and validation (validation for hyper-parameter selection); STMap with a time window of 256; mean of five runs with different random seeds.
+  protocol_id: null
+  metric: mae
+  value: 5.27
+  source: Table 3
+  checked: false
+- dataset: PURE
+  method: GAP-G
+  protocol_stated: Trained on the source datasets of the MSSDG protocol, with PURE as the unseen target domain. Source data split 9:1 into training and validation (validation for hyper-parameter selection); STMap with a time window of 256; mean of five runs with different random seeds.
+  protocol_id: null
+  metric: rmse
+  value: 7.57
+  source: Table 3
+  checked: false
+- dataset: VIPL-HR
+  method: GAP-G
+  protocol_stated: Trained on the source datasets of the MSSDG protocol, with VIPL-HR as the unseen target domain. Source data split 9:1 into training and validation (validation for hyper-parameter selection); STMap with a time window of 256; mean of five runs with different random seeds.
+  protocol_id: null
+  metric: mae
+  value: 8.16
+  source: Table 3
+  checked: false
+- dataset: VIPL-HR
+  method: GAP-G
+  protocol_stated: Trained on the source datasets of the MSSDG protocol, with VIPL-HR as the unseen target domain. Source data split 9:1 into training and validation (validation for hyper-parameter selection); STMap with a time window of 256; mean of five runs with different random seeds.
+  protocol_id: null
+  metric: rmse
+  value: 10.67
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  method: GAP-G
+  protocol_stated: Trained on the source datasets of the MSSDG protocol, with UBFC-rPPG as the unseen target domain. Source data split 9:1 into training and validation (validation for hyper-parameter selection); STMap with a time window of 256; mean of five runs with different random seeds.
+  protocol_id: null
+  metric: mae
+  value: 4.537
+  source: Table 5 (HR column)
+  checked: false
+- dataset: UBFC-rPPG
+  method: GAP-G
+  protocol_stated: Trained on the source datasets of the MSSDG protocol, with UBFC-rPPG as the unseen target domain. Source data split 9:1 into training and validation (validation for hyper-parameter selection); STMap with a time window of 256; mean of five runs with different random seeds.
+  protocol_id: null
+  metric: rmse
+  value: 6.561
+  source: Table 5 (HR column)
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the test-time personalized adaptation rows (GAP-P and the TTA baselines of Tables 3 to 6), because they adapt on the target subjects; the Pearson p columns; the SpO2, respiration rate and HRV results; the BUAA, V4V and HCW targets (Tables 4 and 5); the own driving dataset HMPC-D (Table 6, and the day and night results); the complexity and runtime of Table 7; and the rows of the baselines in all tables. The paper states that the codes and the new dataset will be released; no link is printed. The values in the text for PURE (MAE 5.27, RMSE 7.57) and VIPL-HR (MAE 8.16, RMSE 10.67) agree with Table 3.'

@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Intervention-Based Self-Supervised Learning: A Causal Probe Paradigm for Remote Photoplethysmography'
+  authors:
+  - Zhiyi Niu
+  - Xiaoguang Tu
+  - Bo Zhao
+  - Junzhe Cao
+  - Dan Guo
+  - Zitong Yu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.00882'
+  coverage: partial
+method: Interv-rPPG
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the first 36 samples for training and the remaining 24 for testing; Stage-I and Stage-III use the same dataset partitions (Section 4.1).'
+  protocol_id: null
+  metric: mae
+  value: 0.92
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: the first 36 samples for training and the remaining 24 for testing; Stage-I and Stage-III use the same dataset partitions (Section 4.1).'
+  protocol_id: null
+  metric: rmse
+  value: 1.52
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the first 30 samples for training and the remaining 12 for testing; Stage-I and Stage-III use the same dataset partitions (Section 4.1).'
+  protocol_id: null
+  metric: mae
+  value: 0.56
+  source: Table 1
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the first 30 samples for training and the remaining 12 for testing; Stage-I and Stage-III use the same dataset partitions (Section 4.1).'
+  protocol_id: null
+  metric: rmse
+  value: 1.01
+  source: Table 1
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: trained on UBFC-rPPG with 80% of the source pool for training and 20% for validation and model selection; tested on PURE without target-domain samples for training or model selection.'
+  protocol_id: null
+  metric: mae
+  value: 2.08
+  source: Table 2
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on UBFC-rPPG. Cross-dataset: trained on UBFC-rPPG with 80% of the source pool for training and 20% for validation and model selection; tested on PURE without target-domain samples for training or model selection.'
+  protocol_id: null
+  metric: rmse
+  value: 5.29
+  source: Table 2
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: trained on PURE with 80% of the source pool for training and 20% for validation and model selection; tested on UBFC-rPPG without target-domain samples for training or model selection.'
+  protocol_id: null
+  metric: mae
+  value: 1.67
+  source: Table 3
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on PURE. Cross-dataset: trained on PURE with 80% of the source pool for training and 20% for validation and model selection; tested on UBFC-rPPG without target-domain samples for training or model selection.'
+  protocol_id: null
+  metric: rmse
+  value: 3.36
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Coverage partial: the paper also reports rPPG signal editing (controllability in Table 9 and video quality in Table 10), which is not heart-rate estimation. Not recorded: VIPL-HR (Table 1 and Table 4), because the text does not say whether the visible-light or the near-infrared videos of VIPL-HR are used; MMPD (Table 1); the variant Interv-rPPG(unlabeled) in all tables; the label fine-tuning results with 10%, 30% and other label ratios of the target training splits (Table 6 and Figure 7); the ablations (Tables 7 and 8); the nuisance-sensitivity analysis (Table 5); and the Pearson correlation (r) that the paper prints.'

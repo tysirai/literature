@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Remote Heart Rate Monitoring in Smart Environments From Videos With Self-Supervised Pretraining
+  authors:
+  - Divij Gupta
+  - Ali Etemad
+  year: 2024
+  venue: IEEE Internet of Things Journal
+  doi: 10.1109/jiot.2023.3327623
+  arxiv: '2310.15388'
+method: Self-supervised pre-training
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COHFACE
+  protocol_stated: 'Trained on COHFACE. Subject split designated by the dataset authors: 24 subjects for training and 16 for testing. Self-supervised contrastive pre-training on the training clips (labels not used), then fine-tuning on the labelled training clips; the heart rate of a test video is the average over its RoI clips of 128 frames (sliding window, stride 8 frames), each clip paired with its PPG segment.'
+  protocol_id: null
+  metric: mae
+  value: 2.16
+  source: Table III
+  checked: false
+- dataset: COHFACE
+  protocol_stated: 'Trained on COHFACE. Subject split designated by the dataset authors: 24 subjects for training and 16 for testing. Self-supervised contrastive pre-training on the training clips (labels not used), then fine-tuning on the labelled training clips; the heart rate of a test video is the average over its RoI clips of 128 frames (sliding window, stride 8 frames), each clip paired with its PPG segment.'
+  protocol_id: null
+  metric: rmse
+  value: 3.61
+  source: Table III
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. 6-4 subject train-test split (6 subjects for training, 4 for testing), the split the paper says is commonly used in prior works; self-supervised contrastive pre-training on the training clips (labels not used), then fine-tuning; the heart rate of a test video is the average over its RoI clips of 128 frames (sliding window, stride 8 frames).
+  protocol_id: null
+  metric: mae
+  value: 0.43
+  source: Table III
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. 6-4 subject train-test split (6 subjects for training, 4 for testing), the split the paper says is commonly used in prior works; self-supervised contrastive pre-training on the training clips (labels not used), then fine-tuning; the heart rate of a test video is the average over its RoI clips of 128 frames (sliding window, stride 8 frames).
+  protocol_id: null
+  metric: rmse
+  value: 0.58
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. Recorded: the row of the proposed model, named by the paper as Ours (Self-supervised), on COHFACE and on PURE (lossless). Not recorded: PURE (MPEG-4), the compressed copy of PURE (third column of Table III, a variant that is not in the list of this round); the supervised baselines of Table III (the paper trains them itself, 3D and (2+1)D encoders); the row Ours (Self-supervised) w/o neg. (variant without negative pairs); the ablation tables IV to IX (encoders, RoI, augmentations, negative pairs, reduced labels); the cited results of the other methods in Table III. The paper also prints the correlation R, which is not recorded. The paper uses a 6-4 subject split on PURE (6 subjects for training, 4 for testing) and does not say whether it is repeated over several splits.'

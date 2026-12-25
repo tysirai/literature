@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: Time-Series U-Net With Recurrence for Noise-Robust Imaging Photoplethysmography
+  authors:
+  - Vineet R. Shenoy
+  - Shaoju Wu
+  - Armand Comas
+  - Suhas Lohit
+  - Hassan Mansour
+  - Tim K. Marks
+  year: 2025
+  venue: IEEE Access
+  doi: 10.1109/access.2025.3617284
+  arxiv: '2503.17351'
+  coverage: partial
+method: TURNIP
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: MMSE-HR
+  protocol_stated: Trained on MMSE-HR. Leave-one-subject-out cross validation; 30-second windows (three 10-second outputs of the network concatenated); TURNIP values are the mean over four random network initializations.
+  protocol_id: null
+  metric: mae
+  value: 1.17
+  source: Table II (also the 30-sec row of Table IV)
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on MMSE-HR. Leave-one-subject-out cross validation; 30-second windows (three 10-second outputs of the network concatenated); TURNIP values are the mean over four random network initializations.
+  protocol_id: null
+  metric: rmse
+  value: 3.46
+  source: Table II (also the 30-sec row of Table IV)
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on MMSE-HR. Leave-one-subject-out cross validation; 10-second windows; TURNIP values are the mean over four random network initializations.
+  protocol_id: null
+  metric: mae
+  value: 2.81
+  source: Table IV
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on MMSE-HR. Leave-one-subject-out cross validation; 10-second windows; TURNIP values are the mean over four random network initializations.
+  protocol_id: null
+  metric: rmse
+  value: 9.59
+  source: Table IV
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Train, validation and test splits of the PURE dataset, as the paper uses them (not described further); 30-second windows.
+  protocol_id: null
+  metric: mae
+  value: 0.36
+  source: Table III
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Train, validation and test splits of the PURE dataset, as the paper uses them (not described further); 30-second windows.
+  protocol_id: null
+  metric: rmse
+  value: 0.67
+  source: Table III
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on PURE. Tested on MMSE-HR without fine-tuning (cross-dataset test); 10-second windows as in the figure of this experiment (the table does not state the window).
+  protocol_id: null
+  metric: mae
+  value: 4.35
+  source: Table VI
+  checked: false
+- dataset: MMSE-HR
+  protocol_stated: Trained on PURE. Tested on MMSE-HR without fine-tuning (cross-dataset test); 10-second windows as in the figure of this experiment (the table does not state the window).
+  protocol_id: null
+  metric: rmse
+  value: 13.54
+  source: Table VI
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on MMSE-HR. Tested on PURE without fine-tuning (cross-dataset test); the window length of this row is not stated in the table or its text.
+  protocol_id: null
+  metric: mae
+  value: 0.68
+  source: Table VI
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on MMSE-HR. Tested on PURE without fine-tuning (cross-dataset test); the window length of this row is not stated in the table or its text.
+  protocol_id: null
+  metric: rmse
+  value: 1.06
+  source: Table VI
+  checked: false
+notes: 'Read arXiv v1. Recorded: the RGB results on MMSE-HR and PURE (Tables II, III, IV and VI; the cross-dataset rows of Table VI are the model trained on the other set, without fine-tuning). Not recorded: the NIR results on MR-NIRP Car (Table V; the paper uses a NIR camera, so the paper is partial on this topic); the low and high motion subsets of Table VII (single scenarios chosen by the authors); the colour channel comparison of Table VIII and the ablations of Tables IX and X; the PTE6 values and the pulse rate variability values; the rows of the other methods. The TURNIP values of Tables II and IV are printed as mean and standard deviation over four random network initializations; the mean is recorded.'

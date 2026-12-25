@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: Non-Contrastive Unsupervised Learning of Physiological Signals from Video
+  authors:
+  - Jeremy Speth
+  - Nathan Vance
+  - Patrick Flynn
+  - Adam Czajka
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2303.07944'
+method: SiNC
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/CVRL/SiNC-rPPG
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset, subject-disjoint: 5-fold cross-validation with the folds of reference 13 (Gideon et al.), 3 folds for training, 1 for validation and 1 for testing; 3 models per fold. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. Mean of the models; the plus-minus term is not recorded.'
+  protocol_id: null
+  metric: mae
+  value: 0.59
+  source: Table 1, UBFC-rPPG MAE column, row SiNC (ours)
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset, subject-disjoint: 5-fold cross-validation with the folds of reference 13 (Gideon et al.), 3 folds for training, 1 for validation and 1 for testing; 3 models per fold. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. Mean of the models; the plus-minus term is not recorded.'
+  protocol_id: null
+  metric: rmse
+  value: 1.83
+  source: Table 1, UBFC-rPPG RMSE column, row SiNC (ours)
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on DDPM. Cross-dataset test on UBFC-rPPG, with the models of Table 2. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. The paper does not restate the test videos of this table.
+  protocol_id: null
+  metric: mae
+  value: 0.88
+  source: Table 2, DDPM training block, UBFC testing set, SiNC row
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG, with the models of Table 2. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. The paper does not restate the test videos of this table.
+  protocol_id: null
+  metric: mae
+  value: 6.64
+  source: Table 2, PURE training block, UBFC testing set, SiNC row
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on HKBU-MARs. Unsupervised training without pulse labels, then cross-dataset test on UBFC-rPPG, with the models of Table 2. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. The paper does not restate the test videos of this table.
+  protocol_id: null
+  metric: mae
+  value: 1.08
+  source: Table 2, HKBU (non-rPPG) training block, UBFC testing set, SiNC row
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset, subject-disjoint: 5-fold cross-validation with the folds of reference 13 (Gideon et al.), 3 folds for training, 1 for validation and 1 for testing; 3 models per fold. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. Mean of the models; the plus-minus term is not recorded.'
+  protocol_id: null
+  metric: mae
+  value: 0.61
+  source: Table 1, PURE MAE column, row SiNC (ours)
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset, subject-disjoint: 5-fold cross-validation with the folds of reference 13 (Gideon et al.), 3 folds for training, 1 for validation and 1 for testing; 3 models per fold. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. Mean of the models; the plus-minus term is not recorded.'
+  protocol_id: null
+  metric: rmse
+  value: 1.84
+  source: Table 1, PURE RMSE column, row SiNC (ours)
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on DDPM. Cross-dataset test on PURE, with the models of Table 2. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. The paper does not restate the test videos of this table.
+  protocol_id: null
+  metric: mae
+  value: 3.12
+  source: Table 2, DDPM training block, PURE testing set, SiNC row
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on UBFC-rPPG. Cross-dataset test on PURE, with the models of Table 2. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. The paper does not restate the test videos of this table.
+  protocol_id: null
+  metric: mae
+  value: 4.02
+  source: Table 2, UBFC-rPPG training block, PURE testing set, SiNC row
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on HKBU-MARs. Unsupervised training without pulse labels, then cross-dataset test on PURE, with the models of Table 2. Pulse rate as the highest spectral peak between 0.66 Hz and 3 Hz over a 10-second sliding window. The paper does not restate the test videos of this table.
+  protocol_id: null
+  metric: mae
+  value: 2.43
+  source: Table 2, HKBU (non-rPPG) training block, PURE testing set, SiNC row
+  checked: false
+notes: Read arXiv v1. Table 1 and Table 2 print the Pearson correlation (r), not recorded, and the rows for DDPM as a test set, not recorded. The plus-minus terms (standard deviations) are not recorded. The rows of the other methods (GREEN, ICA, CHROM, POS, PulseGAN, Dual-GAN, Gideon2021, SLF-RPM, SimPer, Contrast-Phys, RPNet, PhysNet, HR-CNN, SynRhythm) are not recorded. Table 2 prints only MAE and r for the cross-dataset rows, so no RMSE is recorded for them. Section 6.3 (training with unlabelled CelebV-HQ videos) is not recorded as a result. The code link is printed in the paper.

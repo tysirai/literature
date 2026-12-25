@@ -1,0 +1,97 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Similarity Prior Distillation for Unsupervised Remote Physiological Measurement
+  authors:
+  - Xinyu Zhang
+  - Weiyu Sun
+  - Hao Lu
+  - Ying Chen
+  - Yun Ge
+  - Xiaolin Huang
+  - Jie Yuan
+  - Yingcong Chen
+  year: 2024
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2024.3405720
+  arxiv: '2311.05100'
+method: SSPD
+taxonomy:
+  task: facial-heart-rate-estimation
+code: https://github.com/LinXi1C/SSPD
+weights: null
+tysirai_model: null
+results:
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Without labels (self-supervised, label-free). Split of the training and test sets follows the protocol established by the dataset author; 10 s training clips; the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.
+  protocol_id: null
+  metric: mae
+  value: 0.5
+  source: Table I (intra-dataset, Unsupervised group)
+  checked: false
+  notes: 'The row SSPD-L3 of Table I. Unsupervised: the paper states that the whole process is label-free; it does not say whether the unlabelled videos of the test subjects enter the training.'
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on UBFC-rPPG. Without labels (self-supervised, label-free). Split of the training and test sets follows the protocol established by the dataset author; 10 s training clips; the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.
+  protocol_id: null
+  metric: rmse
+  value: 0.71
+  source: Table I (intra-dataset, Unsupervised group)
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Without labels (self-supervised, label-free). Split of the training and test sets follows the pre-defined strategy of previous works; 10 s training clips; the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.
+  protocol_id: null
+  metric: mae
+  value: 0.53
+  source: Table I (intra-dataset, Unsupervised group)
+  checked: false
+- dataset: PURE
+  protocol_stated: Trained on PURE. Without labels (self-supervised, label-free). Split of the training and test sets follows the pre-defined strategy of previous works; 10 s training clips; the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.
+  protocol_id: null
+  metric: rmse
+  value: 1.16
+  source: Table I (intra-dataset, Unsupervised group)
+  checked: false
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Without labels (self-supervised, label-free). Subject-exclusive 5-fold cross-validation on VIPL-HR in line with references [4] and [5]; the strategy of the SSPD-L3 row follows reference [5] (PhysFormer); 10 s training clips; the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.
+  protocol_id: null
+  metric: mae
+  value: 6.04
+  source: Table II
+  checked: false
+  notes: Row SSPD-L3 of Table II (the paper gives no video type for VIPL-HR in the text). The row SSPD-L3-160 (fold 1 only, clips of 160 frames, the protocol of ViViT) is not recorded.
+- dataset: VIPL-HR
+  protocol_stated: Trained on VIPL-HR. Without labels (self-supervised, label-free). Subject-exclusive 5-fold cross-validation on VIPL-HR in line with references [4] and [5]; the strategy of the SSPD-L3 row follows reference [5] (PhysFormer); 10 s training clips; the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.
+  protocol_id: null
+  metric: rmse
+  value: 9.56
+  source: Table II
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on VIPL-HR. Without labels. Cross-dataset test: the best of the five VIPL-HR folds is tested on UBFC-rPPG (the paper selects the fold; see notes); the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.'
+  protocol_id: null
+  metric: mae
+  value: 1.08
+  source: Table I (cross-dataset evaluations, SSPD-L3)
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on VIPL-HR. Without labels. Cross-dataset test: the best of the five VIPL-HR folds is tested on UBFC-rPPG (the paper selects the fold; see notes); the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.'
+  protocol_id: null
+  metric: rmse
+  value: 1.81
+  source: Table I (cross-dataset evaluations, SSPD-L3)
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on VIPL-HR. Without labels. Cross-dataset test: the best of the five VIPL-HR folds is tested on PURE (the paper selects the fold; see notes); the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.'
+  protocol_id: null
+  metric: mae
+  value: 1.24
+  source: Table I (cross-dataset evaluations, SSPD-L3)
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on VIPL-HR. Without labels. Cross-dataset test: the best of the five VIPL-HR folds is tested on PURE (the paper selects the fold; see notes); the rPPG signal is predicted from each 30 s non-overlapping clip of the test set.'
+  protocol_id: null
+  metric: rmse
+  value: 1.77
+  source: Table I (cross-dataset evaluations, SSPD-L3)
+  checked: false
+notes: 'Read arXiv v2. Recorded: Table I (intra-dataset rows of UBFC-rPPG and PURE, and the cross-dataset rows of the VIPL-HR model on UBFC-rPPG and PURE) and Table II (VIPL-HR, 5-fold). Not recorded: the MR-NIRP columns of Table I (near-infrared video), the SD and the R columns, the rows of other methods, the SSPD-L3-160 row, the cost table (Table III) and the ablations. Doubts: the paper trains without labels and does not say whether the test videos enter the unsupervised training; for the cross-dataset rows the paper selects the best of the five VIPL-HR folds, which is a selection on the test result. The code is printed at https://github.com/LinXi1C/SSPD. Other benchmarks: none recorded.'

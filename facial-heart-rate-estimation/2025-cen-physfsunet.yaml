@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Robust and Generalizable Heart Rate Estimation via Deep Learning for Remote Photoplethysmography in Complex Scenarios
+  authors:
+  - Kang Cen
+  - Chang-Hong Fu
+  - Hong Hong
+  year: 2025
+  venue: 17th International Conference on Signal Processing Systems (ICSPS)
+  doi: 10.1109/icsps66615.2025.11347742
+  arxiv: '2507.07795'
+method: physFSUNet
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: 60% of PURE for training and 40% for testing, as the paper states; the paper does not state whether subjects are separated; window length not stated.'
+  protocol_id: null
+  metric: mae
+  value: 2.05
+  source: Table I
+  checked: false
+- dataset: PURE
+  protocol_stated: 'Trained on PURE. Intra-dataset: 60% of PURE for training and 40% for testing, as the paper states; the paper does not state whether subjects are separated; window length not stated.'
+  protocol_id: null
+  metric: rmse
+  value: 9.15
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the first 30 samples for training and the last 12 for testing, as the paper states; window length not stated.'
+  protocol_id: null
+  metric: mae
+  value: 2.56
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: 'Trained on UBFC-rPPG. Intra-dataset: the first 30 samples for training and the last 12 for testing, as the paper states; window length not stated.'
+  protocol_id: null
+  metric: rmse
+  value: 4.29
+  source: Table I
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG, following the rPPG-toolbox cross-dataset protocol; training with an 80%-20% train-validation split; window length not stated.
+  protocol_id: null
+  metric: mae
+  value: 1.23
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on PURE. Cross-dataset test on UBFC-rPPG, following the rPPG-toolbox cross-dataset protocol; training with an 80%-20% train-validation split; window length not stated.
+  protocol_id: null
+  metric: rmse
+  value: 2.78
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on MMPD. Cross-dataset test on UBFC-rPPG; a subset of MMPD with an 80%-20% train-validation split, following the rPPG-toolbox cross-dataset protocol; window length not stated.
+  protocol_id: null
+  metric: mae
+  value: 5.71
+  source: Table III
+  checked: false
+- dataset: UBFC-rPPG
+  protocol_stated: Trained on MMPD. Cross-dataset test on UBFC-rPPG; a subset of MMPD with an 80%-20% train-validation split, following the rPPG-toolbox cross-dataset protocol; window length not stated.
+  protocol_id: null
+  metric: rmse
+  value: 13.92
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. Recorded: physFSUNet on PURE and UBFC-rPPG in the intra-dataset table (Table I), and on UBFC-rPPG when trained on PURE and when trained on an MMPD subset (Table III). Not recorded: the MMPD columns of Table I and the MMPD test values of Table II (MMPD is another benchmark; Table II trains on PURE or UBFC-rPPG), the rows of the other methods, which the paper says come in most cases from original papers and existing studies (TS-CAN, PhysNet, PhysFormer, EfficientPhys, RhythmFormer and the others), the MAPE and r columns, the ablation Tables IV to VII and the cost table VIII. The paper does not state whether subjects are separated in the PURE 60/40 split. The paper does not print a code or weights link.'

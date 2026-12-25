@@ -1,0 +1,90 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PhysFormer++: Facial Video-based Physiological Measurement with SlowFast Temporal Difference Transformer'
+  authors:
+  - Zitong Yu
+  - Yuming Shen
+  - Jingang Shi
+  - Hengshuang Zhao
+  - Yawen Cui
+  - Jiehua Zhang
+  - Philip Torr
+  - Guoying Zhao
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2302.03548'
+  coverage: partial
+method: PhysFormer++
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: VIPL-HR
+  method: PhysFormer
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive 5-fold cross-validation on VIPL-HR; each 30-second video is split into three 10-second clips and the video-level heart rate is the average of the three.
+  protocol_id: null
+  metric: mae
+  value: 4.97
+  source: Table 2
+  checked: false
+- dataset: VIPL-HR
+  method: PhysFormer
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive 5-fold cross-validation on VIPL-HR; each 30-second video is split into three 10-second clips and the video-level heart rate is the average of the three.
+  protocol_id: null
+  metric: rmse
+  value: 7.79
+  source: Table 2
+  checked: false
+- dataset: VIPL-HR
+  method: PhysFormer++
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive 5-fold cross-validation on VIPL-HR; each 30-second video is split into three 10-second clips and the video-level heart rate is the average of the three.
+  protocol_id: null
+  metric: mae
+  value: 4.88
+  source: Table 2
+  checked: false
+- dataset: VIPL-HR
+  method: PhysFormer++
+  protocol_stated: Trained on VIPL-HR. Subject-exclusive 5-fold cross-validation on VIPL-HR; each 30-second video is split into three 10-second clips and the video-level heart rate is the average of the three.
+  protocol_id: null
+  metric: rmse
+  value: 7.62
+  source: Table 2
+  checked: false
+- dataset: MMSE-HR
+  method: PhysFormer
+  protocol_stated: 'Trained on VIPL-HR. Cross-dataset test on MMSE-HR: the models trained on VIPL-HR are tested directly on MMSE-HR; each 30-second video is split into three 10-second clips and the video-level heart rate is the average of the three.'
+  protocol_id: null
+  metric: mae
+  value: 2.84
+  source: Table 5
+  checked: false
+- dataset: MMSE-HR
+  method: PhysFormer
+  protocol_stated: 'Trained on VIPL-HR. Cross-dataset test on MMSE-HR: the models trained on VIPL-HR are tested directly on MMSE-HR; each 30-second video is split into three 10-second clips and the video-level heart rate is the average of the three.'
+  protocol_id: null
+  metric: rmse
+  value: 5.36
+  source: Table 5
+  checked: false
+- dataset: MMSE-HR
+  method: PhysFormer++
+  protocol_stated: 'Trained on VIPL-HR. Cross-dataset test on MMSE-HR: the models trained on VIPL-HR are tested directly on MMSE-HR; each 30-second video is split into three 10-second clips and the video-level heart rate is the average of the three.'
+  protocol_id: null
+  metric: mae
+  value: 2.71
+  source: Table 5
+  checked: false
+- dataset: MMSE-HR
+  method: PhysFormer++
+  protocol_stated: 'Trained on VIPL-HR. Cross-dataset test on MMSE-HR: the models trained on VIPL-HR are tested directly on MMSE-HR; each 30-second video is split into three 10-second clips and the video-level heart rate is the average of the three.'
+  protocol_id: null
+  metric: rmse
+  value: 5.15
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. The paper proposes PhysFormer and PhysFormer++, and both are recorded. Not recorded: MAHNOB-HCI (Table 3) and OBF (Table 4: heart rate, respiration frequency and HRV), the ablations (Tables 6 to 10), the training with 10%, 50% and 100% of the VIPL-HR samples (Table 12, RMSE only; a part of the training samples), and the efficiency table (Table 11, which repeats the MMSE-HR RMSE of the two models). The text cites Table 11 for the cross-dataset results; the caption of Table 5 gives the same values. SD and r are printed and not recorded. The paper prints no link to code or weights. The work also reports HRV and respiration frequency, so the coverage is partial.'

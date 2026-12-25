@@ -1,0 +1,149 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Generalization of Video-Based Heart Rate Estimation Methods To Low Illumination and Elevated Heart Rates
+  authors:
+  - Bhargav Acharya
+  - William Saakyan
+  - Barbara Hammer
+  - Hanna Drimalla
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.11697'
+method: null
+taxonomy:
+  task: facial-heart-rate-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: PURE
+  method: DeepPhys
+  protocol_stated: Trained on PURE. Ten-fold cross-validation with a participant-wise split; the metric is the average over the 10 folds, with the model weights of the final epoch of each fold.
+  protocol_id: null
+  metric: mae
+  value: 3.1
+  source: Table 3
+  checked: false
+- dataset: COHFACE
+  method: DeepPhys
+  protocol_stated: Trained on COHFACE. Ten-fold cross-validation with a participant-wise split; the metric is the average over the 10 folds, with the model weights of the final epoch of each fold.
+  protocol_id: null
+  metric: mae
+  value: 4.4
+  source: Table 3
+  checked: false
+- dataset: PURE
+  method: TS-CAN
+  protocol_stated: Trained on PURE. Ten-fold cross-validation with a participant-wise split; the metric is the average over the 10 folds, with the model weights of the final epoch of each fold.
+  protocol_id: null
+  metric: mae
+  value: 10.1
+  source: Table 3
+  checked: false
+- dataset: COHFACE
+  method: TS-CAN
+  protocol_stated: Trained on COHFACE. Ten-fold cross-validation with a participant-wise split; the metric is the average over the 10 folds, with the model weights of the final epoch of each fold.
+  protocol_id: null
+  metric: mae
+  value: 4.1
+  source: Table 3
+  checked: false
+- dataset: PURE
+  method: Physnet
+  protocol_stated: Trained on PURE. Ten-fold cross-validation with a participant-wise split; the metric is the average over the 10 folds, with the model weights of the final epoch of each fold.
+  protocol_id: null
+  metric: mae
+  value: 4
+  source: Table 3
+  checked: false
+- dataset: COHFACE
+  method: Physnet
+  protocol_stated: Trained on COHFACE. Ten-fold cross-validation with a participant-wise split; the metric is the average over the 10 folds, with the model weights of the final epoch of each fold.
+  protocol_id: null
+  metric: mae
+  value: 1.6
+  source: Table 3
+  checked: false
+- dataset: PURE
+  method: rPPGNet
+  protocol_stated: Trained on PURE. Ten-fold cross-validation with a participant-wise split; the metric is the average over the 10 folds, with the model weights of the final epoch of each fold.
+  protocol_id: null
+  metric: mae
+  value: 8.8
+  source: Table 3
+  checked: false
+- dataset: COHFACE
+  method: rPPGNet
+  protocol_stated: Trained on COHFACE. Ten-fold cross-validation with a participant-wise split; the metric is the average over the 10 folds, with the model weights of the final epoch of each fold.
+  protocol_id: null
+  metric: mae
+  value: 3.4
+  source: Table 3
+  checked: false
+- dataset: PURE
+  method: GREEN
+  protocol_stated: No training. Classical method evaluated on the whole PURE dataset.
+  protocol_id: null
+  metric: mae
+  value: 10.1
+  source: Table 3
+  checked: false
+- dataset: COHFACE
+  method: GREEN
+  protocol_stated: No training. Classical method evaluated on the whole COHFACE dataset.
+  protocol_id: null
+  metric: mae
+  value: 7.1
+  source: Table 3
+  checked: false
+- dataset: PURE
+  method: CHROM
+  protocol_stated: No training. Classical method evaluated on the whole PURE dataset.
+  protocol_id: null
+  metric: mae
+  value: 8.9
+  source: Table 3
+  checked: false
+- dataset: COHFACE
+  method: CHROM
+  protocol_stated: No training. Classical method evaluated on the whole COHFACE dataset.
+  protocol_id: null
+  metric: mae
+  value: 10.2
+  source: Table 3
+  checked: false
+- dataset: PURE
+  method: POS
+  protocol_stated: No training. Classical method evaluated on the whole PURE dataset.
+  protocol_id: null
+  metric: mae
+  value: 7.5
+  source: Table 3
+  checked: false
+- dataset: COHFACE
+  method: POS
+  protocol_stated: No training. Classical method evaluated on the whole COHFACE dataset.
+  protocol_id: null
+  metric: mae
+  value: 11.8
+  source: Table 3
+  checked: false
+- dataset: PURE
+  method: ICA
+  protocol_stated: No training. Classical method evaluated on the whole PURE dataset.
+  protocol_id: null
+  metric: mae
+  value: 4.9
+  source: Table 3
+  checked: false
+- dataset: COHFACE
+  method: ICA
+  protocol_stated: No training. Classical method evaluated on the whole COHFACE dataset.
+  protocol_id: null
+  metric: mae
+  value: 7.4
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Comparative study of deep learning and classical heart rate methods under low illumination and elevated heart rates. Recorded: the MAE of Table 3 on PURE and COHFACE. Not recorded: the results on the CHILL dataset that the paper introduces (Table 3 column CHILL, Table 4, Figure 4), the standard errors (SE) printed in Table 3, and the dummy estimator row of Table 3 (it predicts the mean of a training set, which the classical rows do not have). Table 2 names the datasets used by the original authors of each deep learning method; the paper trains each method itself on each dataset. The paper prints the method name Physnet as written in Table 3.'
