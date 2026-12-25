@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Scale Promoted Self-Adjusting Correlation Learning for Facial Action Unit Detection
+  authors:
+  - Xin Liu
+  - Kaishen Yuan
+  - Xuesong Niu
+  - Jingang Shi
+  - Zitong Yu
+  - Huanjing Yue
+  - Jingyu Yang
+  year: 2025
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/TAFFC.2024.3460538
+  arxiv: '2308.07770'
+method: SACL
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/linuxsino/Self-adjusting-AU
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. ResT-Lite backbone pretrained on ImageNet-1k. Single images, 224x224 crop. Facial landmark prediction learned jointly.
+  protocol_id: null
+  metric: f1
+  value: 65.6
+  source: Table 5
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. ResT-Lite backbone pretrained on ImageNet-1k. Single images, 224x224 crop. Facial landmark prediction learned jointly. Fine-tuned from the model trained on BP4D.
+  protocol_id: null
+  metric: f1
+  value: 65.5
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: accuracy, ablations, model complexity, and F1 of single AUs.'

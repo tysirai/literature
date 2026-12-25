@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AU R-CNN: Encoding expert prior knowledge into R-CNN for action unit detection'
+  authors:
+  - Chen Ma
+  - Li Chen
+  - Junhai Yong
+  year: 2019
+  venue: Neurocomputing
+  doi: 10.1016/j.neucom.2019.03.082
+  arxiv: '1812.05788'
+method: AU R-CNN
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/sharpstill/AU_R-CNN
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  method: AU R-CNN (ARvgg16)
+  protocol_stated: 12 AUs. Three-fold cross-validation. VGG-16 backbone pretrained on ImageNet, single RGB images of 512x512, facial landmarks used to define AU regions. Same folds as Li et al. (EAC-Net, ROI-Nets). AU intensity A-level or higher is positive.
+  protocol_id: null
+  metric: f1
+  value: 60.7
+  source: Table 4
+  checked: false
+- dataset: DISFA
+  method: AU R-CNN (ARvgg16)
+  protocol_stated: 8 AUs. Three-fold cross-validation. VGG-16 backbone pretrained on ImageNet, single RGB images of 512x512, facial landmarks used to define AU regions. Frames of both the left and right camera.
+  protocol_id: null
+  metric: f1
+  value: 48.6
+  source: Table 7
+  checked: false
+- dataset: BP4D
+  method: AU R-CNN (ARvgg19)
+  protocol_stated: 12 AUs. Three-fold cross-validation. VGG-19 backbone pretrained on ImageNet, single RGB images of 512x512, facial landmarks used to define AU regions. Same folds as Li et al. (EAC-Net, ROI-Nets). AU intensity A-level or higher is positive.
+  protocol_id: null
+  metric: f1
+  value: 60.3
+  source: Table 4
+  checked: false
+- dataset: DISFA
+  method: AU R-CNN (ARvgg19)
+  protocol_stated: 8 AUs. Three-fold cross-validation. VGG-19 backbone pretrained on ImageNet, single RGB images of 512x512, facial landmarks used to define AU regions. Frames of both the left and right camera.
+  protocol_id: null
+  metric: f1
+  value: 50.7
+  source: Table 7
+  checked: false
+- dataset: BP4D
+  method: AU R-CNN (ARres)
+  protocol_stated: 12 AUs. Three-fold cross-validation. ResNet-101 backbone pretrained on ImageNet, single RGB images of 512x512, facial landmarks used to define AU regions. Same folds as Li et al. (EAC-Net, ROI-Nets). AU intensity A-level or higher is positive.
+  protocol_id: null
+  metric: f1
+  value: 63.0
+  source: Table 4
+  checked: false
+- dataset: DISFA
+  method: AU R-CNN (ARres)
+  protocol_stated: 8 AUs. Three-fold cross-validation. ResNet-101 backbone pretrained on ImageNet, single RGB images of 512x512, facial landmarks used to define AU regions. Frames of both the left and right camera.
+  protocol_id: null
+  metric: f1
+  value: 51.3
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v2. The three backbones are the AU R-CNN variants of the comparison tables (Tables 4 and 7). Not recorded: the CNNres baseline, the mean box, feature pyramid and dynamic (ConvLSTM, two-stream, CRF, TAL-Net) variants of Tables 5 and 8 (the two-stream variant reaches the highest DISFA average there, 51.9), the image resolution study of Table 6 and F1 of single AUs.'

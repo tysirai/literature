@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: Contrastive Learning of Person-Independent Representations for Facial Action Unit Detection
+  authors:
+  - Yong Li
+  - Shiguang Shan
+  year: 2023
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/TIP.2023.3279978
+  arxiv: '2403.03400'
+method: CLP
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. ResNet-34 pretrained with self-supervised contrastive learning (CLP) on unlabeled VoxCeleb2 videos, then frozen except the batch-norm layers, with a linear AU classifier. Single frames.
+  protocol_id: null
+  metric: f1
+  value: 62.4
+  source: Table I
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. ResNet-34 pretrained with self-supervised contrastive learning (CLP) on unlabeled VoxCeleb2 videos, then frozen except the batch-norm layers, with a linear AU classifier. Single frames. AU intensities greater than 1 are positive.
+  protocol_id: null
+  metric: f1
+  value: 57.4
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: F1 of single AUs, ablation (Table IV), F1 on GFT (Table III) and facial expression recognition on RAF-DB and AffectNet. The text gives a 5.9% improvement over other self-supervised AU methods on DISFA, while in Table II the best of them (EmoCo, 53.3) is 4.1 below CLP.'

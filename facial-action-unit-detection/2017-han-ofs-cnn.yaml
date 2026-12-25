@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Optimizing Filter Size in Convolutional Neural Networks for Facial Action Unit Recognition
+  authors:
+  - Shizhong Han
+  - Zibo Meng
+  - Zhiyuan Li
+  - James O'Reilly
+  - Jie Cai
+  - Xiaofeng Wang
+  - Yan Tong
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1707.08630'
+method: OFS-CNN
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 11 AUs. Other split. FERA2015 BP4D training and development partitions, average of five runs. Three-layer OFS-CNN modified from cifar10 quick, one CNN per AU, single frame at 256x192 (the value matches the 256x192 column of Table 4).
+  protocol_id: null
+  metric: f1
+  value: 53.7
+  source: Table 6
+  checked: false
+- dataset: DISFA
+  protocol_stated: 10 AUs. Other split. Subject-exclusive 9-fold cross-validation. Three-layer OFS-CNN modified from cifar10 quick, one CNN per AU, single frame at 128x96.
+  protocol_id: null
+  metric: f1
+  value: 55.3
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: F1 of single AUs, the 2AFC score, results at other image resolutions, with one learned layer and with fixed filter sizes. Table 6 does not state the image size: the BP4D value equals the average for 256x192 in Tables 2 and 4, the DISFA value the average in Table 5, which the text runs at 128x96.'

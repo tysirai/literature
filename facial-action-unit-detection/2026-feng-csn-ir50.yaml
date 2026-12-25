@@ -1,0 +1,26 @@
+schema: literature/1
+paper:
+  type: method
+  title: One-Frame Calibration with Siamese Network in Facial Action Unit Recognition
+  authors:
+  - Shuangquan Feng
+  - Virginia R. de Sa
+  year: 2026
+  venue: 14th International Conference on Affective Computing and Intelligent Interaction (ACII)
+  doi: 10.1109/ACII71584.2026.11799236
+  arxiv: '2409.00240'
+method: CSN-IR50
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/ShuangquanFeng/CSN
+weights: null
+tysirai_model: null
+results:
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. iResNet-50 pretrained on Glint360k in a Siamese network that takes the target frame and a manually selected neutral frame of the same subject (one-frame calibration), also for the test subjects. An AU is present at intensity 2 or higher.
+  protocol_id: null
+  metric: f1
+  value: 67.0
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The method uses one neutral reference frame with no activation of the annotated AUs from each test subject, unlike methods without calibration. Also reported and not recorded: AU intensity estimation (ICC and MAE) on DISFA, DISFA+ and UNBC-McMaster, accuracy, precision and recall, F1 on DISFA+ and UNBC-McMaster, the IR50 baselines and variants with other merge points. BP4D is not used because most of its subjects have no neutral frame. The paper does not say which of the two camera views of DISFA is used.'

@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AU-vMAE: Knowledge-Guide Action Units Detection via Video Masked Autoencoder'
+  authors:
+  - Qiaoqiao Jin
+  - Rui Shi
+  - Yishun Dou
+  - Bingbing Ni
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.11468'
+method: AU-vMAE
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. ViT video encoder pretrained with VideoMAE on unlabeled face video datasets. Video clips of 128 frames at 224x224. Training data augmented with clips of rare AUs.
+  protocol_id: null
+  metric: f1
+  value: 67.6
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. ViT video encoder pretrained with VideoMAE on unlabeled face video datasets. Video clips of 128 frames at 224x224. Training data augmented with clips of rare AUs.
+  protocol_id: null
+  metric: f1
+  value: 69.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The values are those of video-level detection; frame-level and patch-level results are in Table 3 only. The text lists AU24 among the DISFA AUs while the DISFA tables have columns 25 and 26. Also reported and not recorded: accuracy, results with AU pairs across BP4D and DISFA (supplementary Table 3), ablations, and F1 of single AUs.'

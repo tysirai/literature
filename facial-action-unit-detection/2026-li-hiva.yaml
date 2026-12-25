@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Hierarchical Vision-Language Interaction for Facial Action Unit Detection
+  authors:
+  - Yong Li
+  - Yi Ren
+  - Yizhe Zhang
+  - Wenhua Zhang
+  - Tianyi Zhang
+  - Muyun Jiang
+  - Guo-Sen Xie
+  - Cuntai Guan
+  year: 2026
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/TAFFC.2026.3665903
+  arxiv: '2602.14425'
+method: HiVA
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Swin Transformer Base visual backbone, BERT-large (bert-large-uncased) encoder of textual AU descriptions, additional AU descriptions generated with GPT-4, input images of size 224x224.
+  protocol_id: null
+  metric: f1
+  value: 66.5
+  source: Table I
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Swin Transformer Base visual backbone, BERT-large (bert-large-uncased) encoder of textual AU descriptions, additional AU descriptions generated with GPT-4, input images of size 224x224.
+  protocol_id: null
+  metric: f1
+  value: 67.4
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: F1 per AU, GFT (10 AUs, original train and test split) and ablation tables (IV to VI). The HiVA row of the ablation Table IV on BP4D prints 54.1 for AU1 where Table I prints 54.3; the average is 66.5 in both.'

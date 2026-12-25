@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Semantic Relationships Guided Representation Learning for Facial Action Unit Recognition
+  authors:
+  - Guanbin Li
+  - Xin Zhu
+  - Yirui Zeng
+  - Qing Wang
+  - Liang Lin
+  year: 2019
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/AAAI.V33I01.33018594
+  arxiv: '1904.09939'
+method: SRERL
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. VGG19 backbone (first four convolution groups), facial landmarks used to crop AU regions, single images of 224x224.
+  protocol_id: null
+  metric: f1
+  value: 62.9
+  source: Table 4
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. VGG19 backbone (first four convolution groups), facial landmarks used to crop AU regions, single images of 224x224. Initial features from the VGG19 model trained on BP4D, region learning module and GGNN fine-tuned on DISFA.
+  protocol_id: null
+  metric: f1
+  value: 55.9
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Not recorded: F1 of single AUs, AUC, and the ablation variants of Tables 2 and 3.'

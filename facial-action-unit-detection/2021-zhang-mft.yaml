@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Modal Learning for AU Detection Based on Multi-Head Fused Transformers
+  authors:
+  - Xiang Zhang
+  - Lijun Yin
+  year: 2021
+  venue: 16th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2021)
+  doi: 10.1109/FG52635.2021.9667030
+  arxiv: '2203.11441'
+method: MFT
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  method: MFT (RGB)
+  protocol_stated: 12 AUs. Three-fold cross-validation. Same splits as EAC-Net. ResNet-50 backbone pretrained on ImageNet, transformer AU encoder. Single frame, RGB.
+  protocol_id: null
+  metric: f1
+  value: 64.2
+  source: Table II
+  checked: false
+- dataset: BP4D
+  method: MFT (Depth)
+  protocol_stated: 12 AUs. Three-fold cross-validation. Same splits as EAC-Net. ResNet-50 backbone pretrained on ImageNet, transformer AU encoder. Single frame, depth images projected from the 3D face mesh.
+  protocol_id: null
+  metric: f1
+  value: 61.1
+  source: Table II
+  checked: false
+- dataset: BP4D
+  method: MFT (RGB-Depth fusion)
+  protocol_stated: 12 AUs. Three-fold cross-validation. Same splits as EAC-Net. ResNet-50 backbone pretrained on ImageNet, transformer AU encoder. Single frame, fusion of RGB and depth images projected from the 3D face mesh.
+  protocol_id: null
+  metric: f1
+  value: 64.8
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: F1 of single AUs, BP4D+ results (four-fold cross-validation), ablation tables and a hyper-parameter comparison on one fold of BP4D. DISFA is not used.'

@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Supervised Regional and Temporal Auxiliary Tasks for Facial Action Unit Recognition
+  authors:
+  - Jingwei Yan
+  - Jingjing Wang
+  - Qiang Li
+  - Chunmao Wang
+  - Shiliang Pu
+  year: 2021
+  venue: Proceedings of the 29th ACM International Conference on Multimedia
+  doi: 10.1145/3474085.3475674
+  arxiv: '2107.14399'
+method: RTATL
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. ResNet-18 pretrained on ImageNet with transformer AU relation module and self-supervised auxiliary tasks (RoI inpainting, optical flow estimation), 100,000 unlabeled EmotioNet images as extra training data, single frame input.
+  protocol_id: null
+  metric: f1
+  value: 64.6
+  source: Table 2
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. ResNet-18 pretrained on ImageNet with transformer AU relation module and self-supervised auxiliary tasks (RoI inpainting, optical flow estimation), 100,000 unlabeled EmotioNet images as extra training data, single frame input.
+  protocol_id: null
+  metric: f1
+  value: 63.1
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: F1 of single AUs, the comparison of self-supervised auxiliary tasks on BP4D (Table 1) and training with a part of the subjects (Figure 4).'

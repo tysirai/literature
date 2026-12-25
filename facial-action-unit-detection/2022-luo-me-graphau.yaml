@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Multi-dimensional Edge Feature-based AU Relation Graph for Facial Action Unit Recognition
+  authors:
+  - Cheng Luo
+  - Siyang Song
+  - Weicheng Xie
+  - Linlin Shen
+  - Hatice Gunes
+  year: 2022
+  venue: Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence
+  doi: 10.24963/ijcai.2022/173
+  arxiv: '2205.01782'
+method: ME-GraphAU
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/CVI-SZU/ME-GraphAU
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  method: ME-GraphAU (ResNet-50)
+  protocol_stated: 12 AUs. Three-fold cross-validation. ResNet-50 pretrained on ImageNet, with AU relation graph of multi-dimensional edge features, single frame, 224x224 face crop.
+  protocol_id: null
+  metric: f1
+  value: 64.7
+  source: Table 1
+  checked: false
+- dataset: BP4D
+  method: ME-GraphAU (Swin Transformer-Base)
+  protocol_stated: 12 AUs. Three-fold cross-validation. Swin Transformer-Base pretrained on ImageNet, with AU relation graph of multi-dimensional edge features, single frame, 224x224 face crop.
+  protocol_id: null
+  metric: f1
+  value: 65.5
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  method: ME-GraphAU (ResNet-50)
+  protocol_stated: 8 AUs. Three-fold cross-validation. ResNet-50 pretrained on ImageNet, with AU relation graph of multi-dimensional edge features, single frame, 224x224 face crop.
+  protocol_id: null
+  metric: f1
+  value: 63.1
+  source: Table 2
+  checked: false
+- dataset: DISFA
+  method: ME-GraphAU (Swin Transformer-Base)
+  protocol_stated: 8 AUs. Three-fold cross-validation. Swin Transformer-Base pretrained on ImageNet, with AU relation graph of multi-dimensional edge features, single frame, 224x224 face crop.
+  protocol_id: null
+  metric: f1
+  value: 62.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: F1 of single AUs, AUC on BP4D and DISFA (Tables 4 and 5) and an ablation on BP4D (Table 3). The name ME-GraphAU is the name of the code repository that the paper links.'

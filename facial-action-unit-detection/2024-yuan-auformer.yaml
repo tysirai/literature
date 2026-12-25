@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AUFormer: Vision Transformers are Parameter-Efficient Facial Action Unit Detectors'
+  authors:
+  - Kaishen Yuan
+  - Zitong Yu
+  - Xin Liu
+  - Weicheng Xie
+  - Huanjing Yue
+  - Jingyu Yang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.04697'
+method: AUFormer
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/yuankaishen2001/AUFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. ViT-B/16 pretrained on ImageNet-1K and frozen, with trainable Mixture-of-Knowledge Experts.
+  protocol_id: null
+  metric: f1
+  value: 66.2
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. ViT-B/16 pretrained on ImageNet-1K and frozen, with trainable Mixture-of-Knowledge Experts. Trained on DISFA only, without initialization from the BP4D model.
+  protocol_id: null
+  metric: f1
+  value: 66.4
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: cross-domain tests between BP4D and DISFA (Table 2), training with a part of the BP4D data, CASME II micro-expression AUs (Table 3) and ablation tables (Tables 4 and 5). The text says that results of single AUs are in an appendix, which is not part of the text read.'

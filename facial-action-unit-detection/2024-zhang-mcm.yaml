@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Multimodal Channel-Mixing: Channel and Spatial Masked AutoEncoder on Facial Action Unit Detection'
+  authors:
+  - Xiang Zhang
+  - Huiyuan Yang
+  - Taoyue Wang
+  - Xiaotian Li
+  - Lijun Yin
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/WACV57701.2024.00597
+  arxiv: '2209.12244'
+method: MCM
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  method: MCM (RGB)
+  protocol_stated: 12 AUs. Three-fold cross-validation. ViT-base encoder pretrained as a multimodal (RGB, depth, thermal) masked autoencoder on 300000 frames of BP4D+, starting from ImageNet masked autoencoder weights. RGB input.
+  protocol_id: null
+  metric: f1
+  value: 66.0
+  source: Table 1
+  checked: false
+- dataset: BP4D
+  method: MCM (Depth)
+  protocol_stated: 12 AUs. Three-fold cross-validation. ViT-base encoder pretrained as a multimodal (RGB, depth, thermal) masked autoencoder on 300000 frames of BP4D+, starting from ImageNet masked autoencoder weights. Depth input from the 3D face meshes.
+  protocol_id: null
+  metric: f1
+  value: 61.4
+  source: Table 1
+  checked: false
+- dataset: BP4D
+  method: MCM (RGBD)
+  protocol_stated: 12 AUs. Three-fold cross-validation. ViT-base encoder pretrained as a multimodal (RGB, depth, thermal) masked autoencoder on 300000 frames of BP4D+, starting from ImageNet masked autoencoder weights. RGB and depth input.
+  protocol_id: null
+  metric: f1
+  value: 66.2
+  source: Table 3
+  checked: false
+- dataset: DISFA
+  method: MCM (RGB)
+  protocol_stated: 8 AUs. Three-fold cross-validation. ViT-base encoder pretrained as a multimodal (RGB, depth, thermal) masked autoencoder on 300000 frames of BP4D+, starting from ImageNet masked autoencoder weights. RGB input, left camera, AU intensity of 2 or more is positive. Fine-tuned from the model trained on BP4D.
+  protocol_id: null
+  metric: f1
+  value: 64.3
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: F1 of single AUs and ablations of the channel mixing module (Table 4). Method names with the modality in parentheses follow the Modal column of the tables.'

@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Your “Attention” Deserves Attention: A Self-Diversified Multi-Channel Attention for Facial Action Analysis'
+  authors:
+  - Xiaotian Li
+  - Zhihua Li
+  - Huiyuan Yang
+  - Geran Zhao
+  - Lijun Yin
+  year: 2021
+  venue: 16th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2021)
+  doi: 10.1109/FG52635.2021.9666970
+  arxiv: '2203.12570'
+  coverage: partial
+method: SMA-Net
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. ResNet-18 pretrained on ImageNet with self-diversified multi-channel attention, single frame, 256x256 input.
+  protocol_id: null
+  metric: f1
+  value: 64.9
+  source: Table I
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. ResNet-18 pretrained on ImageNet with self-diversified multi-channel attention, single frame, 256x256 input. Selective oversampling of rare AUs in the training set.
+  protocol_id: null
+  metric: f1
+  value: 62.4
+  source: Table II
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: F1 of single AUs, ablation on BP4D and DISFA (Table V), and facial expression recognition on CK+, MMI, BU-3DFE and BP4D+.'

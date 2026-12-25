@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MGRR-Net: Multi-level Graph Relational Reasoning Network for Facial Action Unit Detection'
+  authors:
+  - Xuri Ge
+  - Joemon M. Jose
+  - Songpei Xu
+  - Xiao Liu
+  - Hu Han
+  year: 2024
+  venue: ACM Transactions on Intelligent Systems and Technology
+  doi: 10.1145/3643863
+  arxiv: '2204.01349'
+method: MGRR-Net
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Own stem network without pretraining on external data, joint face alignment with landmarks, single images of 176x176.
+  protocol_id: null
+  metric: f1
+  value: 63.7
+  source: Table 4
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Own stem network without pretraining on external data, joint face alignment with landmarks, single images of 176x176. AU intensity higher than two is positive. Initialized from the model trained on BP4D.
+  protocol_id: null
+  metric: f1
+  value: 68.2
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v4. Also reported and not recorded: accuracy, AUC, F1 of single AUs, face alignment error and ablations. The text says DISFA frames with intensity labels higher than two are positive. Table 2 and Table 4 print the MGRR-Net column twice (against methods without and with pretraining) with the same values.'

@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Action Unit Detection by Adaptively Constraining Self-Attention and Causally Deconfounding Sample
+  authors:
+  - Zhiwen Shao
+  - Hancheng Zhu
+  - Yong Zhou
+  - Xiang Xiang
+  - Bing Liu
+  - Rui Yao
+  - Lizhuang Ma
+  year: 2025
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-024-02258-6
+  arxiv: '2410.01251'
+method: AC2D
+taxonomy:
+  task: facial-action-unit-detection
+code: https://github.com/ZhiwenShao/AC2D
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Simplified ResTv2 backbone; the paper states that only training data of the benchmark is used. Single images, 176x176 crop. Attention constrained with AU locations from facial landmarks.
+  protocol_id: null
+  metric: f1
+  value: 64.6
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Simplified ResTv2 backbone; the paper states that only training data of the benchmark is used. Single images, 176x176 crop. Attention constrained with AU locations from facial landmarks. Initialized from the model trained on BP4D.
+  protocol_id: null
+  metric: f1
+  value: 65.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: GFT, Aff-Wild2, cross-dataset tests on BP4D+ and between BP4D and GFT, model complexity, ablations, and F1 of single AUs.'

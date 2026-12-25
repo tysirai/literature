@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Action Unit detection based on multi-task learning strategy for unlabeled facial images in the wild
+  authors:
+  - Ziqiao Shang
+  - Bin Liu
+  year: 2024
+  venue: Expert Systems with Applications
+  doi: 10.1016/j.eswa.2024.124285
+  arxiv: '2310.05207'
+method: multi-task learning strategy
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 6 AUs. Three-fold cross-validation. Only AUs with occurrence rates above 7% in the training set. Single images, 176x176 crop. Facial landmark detection learned jointly, with pretrained landmark branches. Unlabeled EmotioNet images used as the target domain in training.
+  protocol_id: null
+  metric: f1
+  value: 63.6
+  source: Table 4
+  checked: false
+- dataset: DISFA
+  protocol_stated: 5 AUs. Three-fold cross-validation. Only AUs with occurrence rates above 7% in the training set. Single images, 176x176 crop. Facial landmark detection learned jointly, with pretrained landmark branches. Unlabeled EmotioNet images used as the target domain in training.
+  protocol_id: null
+  metric: f1
+  value: 66.1
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v6. The averages cover 6 AUs on BP4D (1, 2, 4, 6, 12, 17) and 5 AUs on DISFA (4, 6, 12, 25, 26), not the usual 12 and 8. Also reported and not recorded: EmotioNet target-domain results with BP4D or DISFA as source (Tables 2 and 3), facial landmark detection on BP4D (Table 6), an ablation on EmotioNet (Table 7), and F1 of single AUs.'

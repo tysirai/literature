@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Weakly Supervised Regional and Temporal Learning for Facial Action Unit Recognition
+  authors:
+  - Jingwei Yan
+  - Jingjing Wang
+  - Qiang Li
+  - Chunmao Wang
+  - Shiliang Pu
+  year: 2023
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/TMM.2022.3160061
+  arxiv: '2204.00379'
+method: WSRTL
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Subject-independent. ResNet-18 pretrained on ImageNet with a transformer. Self-supervised auxiliary tasks and semi-supervised learning with 100,000 unlabeled EmotioNet images in addition to all labels of the training folds. Single image input.
+  protocol_id: null
+  metric: f1
+  value: 65.9
+  source: Table IV
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Subject-independent. ResNet-18 pretrained on ImageNet with a transformer. Self-supervised auxiliary tasks and semi-supervised learning with 100,000 unlabeled EmotioNet images in addition to all labels of the training folds. Single image input.
+  protocol_id: null
+  metric: f1
+  value: 64.6
+  source: Table V
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: F1 of single AUs, the self-supervised variant OFE+RoII without semi-supervised learning (BP4D 64.6, DISFA 63.1), ablations and comparisons of semi-supervised methods (Tables I to III) and results with fewer labeled subjects (Fig. 6).'

@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Action Unit Detection Using Attention and Relation Learning
+  authors:
+  - Zhiwen Shao
+  - Zhilei Liu
+  - Jianfei Cai
+  - Yunsheng Wu
+  - Lizhuang Ma
+  year: 2022
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/TAFFC.2019.2948635
+  arxiv: '1808.03457'
+method: ARL
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Single frame. Stacked convolutional layers with a hierarchical and multi-scale region learning module, channel-wise and spatial attention, pixel-level relation learning with a CRF. Only AU labels, no landmarks. No pretraining stated.
+  protocol_id: null
+  metric: f1
+  value: 61.1
+  source: Table 2
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Single frame. Fine-tuned from the model trained on BP4D. AU intensity of 2 or more counts as occurrence.
+  protocol_id: null
+  metric: f1
+  value: 58.7
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: F1 of single AUs and accuracy, a cross-dataset test on BP4D+ (Table 4), AU intensity estimation on FERA 2015, DISFA and BP4D+ (ICC and MAE), partially occluded faces of BP4D and FERA 2017 with nine poses.'

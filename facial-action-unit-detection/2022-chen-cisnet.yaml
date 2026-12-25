@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Causal Intervention for Subject-Deconfounded Facial Action Unit Recognition
+  authors:
+  - Yingjie Chen
+  - Diqi Chen
+  - Tao Wang
+  - Yizhou Wang
+  - Yun Liang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.07935'
+method: CISNet
+taxonomy:
+  task: facial-action-unit-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BP4D
+  protocol_stated: 12 AUs. Three-fold cross-validation. Single frame. ResNet-34 backbone with the causal intervention module CIS. No pretraining stated.
+  protocol_id: null
+  metric: f1
+  value: 64.3
+  source: Table 1
+  checked: false
+- dataset: DISFA
+  protocol_stated: 8 AUs. Three-fold cross-validation. Single frame. ResNet-34 backbone with the causal intervention module CIS. AU intensity greater than 1 counts as occurrence. No pretraining or fine-tuning from BP4D stated.
+  protocol_id: null
+  metric: f1
+  value: 64.7
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: F1 of single AUs, the effect of CIS with ResNet-18, ResNet-34 and ResNet-50 (ablation, Table 3: with CIS 63.8, 64.3, 63.6 on BP4D and 63.5, 64.7, 65.0 on DISFA) and the effect of the number of training subjects (Figure 4). The paper says that DISFA involves 26 adults.'
