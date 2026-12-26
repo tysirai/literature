@@ -1,0 +1,33 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Generative Pre-training for Subjective Tasks: A Diffusion Transformer-Based Framework for Facial Beauty Prediction'
+  authors:
+  - Djamel Eddine Boukhari
+  - Ali chemsa
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.20363'
+method: Diff-FBP
+taxonomy:
+  task: facial-beauty-prediction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SCUT-FBP5500
+  protocol_stated: Five folds. The standard 5-fold cross-validation protocol specified with the dataset; the final results are averaged over the 5 folds. The dataset contains 5,500 images.
+  protocol_id: null
+  metric: pcc
+  value: 0.922
+  source: Table 1
+  checked: false
+- dataset: SCUT-FBP5500
+  protocol_stated: Five folds. The standard 5-fold cross-validation protocol specified with the dataset; the final results are averaged over the 5 folds. The dataset contains 5,500 images.
+  protocol_id: null
+  metric: mae
+  value: 0.211
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The paper writes the dataset as FBP5500 and cites SCUT-FBP5500 [9] (5,500 faces); it reports on this dataset only. The encoder is pre-trained on the unlabeled FFHQ images (70,000) by diffusion, and the regression head is fine-tuned on the dataset. Table 1 gives PCC and MAE only, so no RMSE is recorded. Table 2 (ablation) row 4 repeats 0.922 and 0.2110 and is not recorded separately. The other rows of Table 1 are other methods and are not recorded. No link to code or weights.

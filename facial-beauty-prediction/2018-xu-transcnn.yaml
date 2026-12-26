@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: Transferring Rich Deep Features for Facial Beauty Prediction
+  authors:
+  - Lu Xu
+  - Jinhai Xiang
+  - Xiaohui Yuan
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1803.07253'
+method: TransCNN
+taxonomy:
+  task: facial-beauty-prediction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SCUT-FBP
+  protocol_stated: Other split. 400 images are randomly selected as the training set and the rest 100 images as the test set; five such rounds are run and the five results are averaged ("we average the 5 experimental results as the final performance"). The Crop preprocessing is used.
+  protocol_id: null
+  metric: mae
+  value: 0.2595
+  source: Table 1 (row AVG); also Table 2 (row Ours) and Table 3 (row TransCNN)
+  checked: false
+  notes: Table 2 and Table 3 print this value under the header RMSE, and the value 0.3397 under MAE; see the notes of the paper.
+- dataset: SCUT-FBP
+  protocol_stated: Other split. 400 images are randomly selected as the training set and the rest 100 images as the test set; five such rounds are run and the five results are averaged. The Crop preprocessing is used.
+  protocol_id: null
+  metric: rmse
+  value: 0.3397
+  source: Table 1 (row AVG); also Table 2 (row Ours) and Table 3 (row TransCNN)
+  checked: false
+  notes: Table 2 and Table 3 print this value under the header MAE, and the value 0.2595 under RMSE; see the notes of the paper.
+- dataset: SCUT-FBP
+  protocol_stated: Other split. 400 images are randomly selected as the training set and the rest 100 images as the test set; five such rounds are run and the five results are averaged. The Crop preprocessing is used.
+  protocol_id: null
+  metric: pcc
+  value: 0.857
+  source: Table 1 (row AVG); also Table 2 (row Ours), Table 3 (row TransCNN) and Table 4 (Crop)
+  checked: false
+notes: 'Read arXiv v1. The method is named TransCNN in Table 3. The average of the five rounds is recorded (Table 1, row AVG). Tables 2 and 3 print the same values for the proposed method under the headers RMSE and MAE in that order; these values are taken as MAE 0.2595 and RMSE 0.3397 as in Table 1, because the RMSE can not be smaller than the MAE and the first column is smaller than the second. The text says the method ranks first on RMSE and MAE. Not recorded: the five single rounds of Table 1; the CNN-based [4] (PC 0.8187) and PI-CNN [15] (PC 0.87) values, which are cited; the feature rows of Table 3 (HOG, LBP, gray scale) and the preprocessing rows of Table 4 (Warp 0.7376, Padding 0.8255), which are comparisons inside the paper; the ECCV HotOrNot results (Tables 5 and 6), which are on another dataset. The SCUT-FBP images are 500 Asian females.'
