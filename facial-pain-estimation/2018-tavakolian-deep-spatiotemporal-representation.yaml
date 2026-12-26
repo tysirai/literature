@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Spatiotemporal Representation of the Face for Automatic Pain Intensity Estimation
+  authors:
+  - Mohammad Tavakolian
+  - Abdenour Hadid
+  year: 2018
+  venue: 24th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr.2018.8545324
+  arxiv: '1806.06793'
+method: Deep spatiotemporal representation with parallel 3D convolutions
+taxonomy:
+  task: facial-pain-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UNBC-McMaster
+  protocol_stated: 'Leave one subject out. Leave-one-subject-out cross-validation on the UNBC-McMaster database of 200 videos of 25 subjects (48,398 frames), following the standard protocol of references [10] and [11] of the paper. Pretraining: none stated; weights are initialized with the strategy of reference [20] of the paper.'
+  protocol_id: null
+  metric: mse
+  value: 0.53
+  source: Table III
+  checked: false
+  notes: Row The Proposed Model of Table III, the only row of the paper's own model in the comparison.
+- dataset: UNBC-McMaster
+  protocol_stated: 'Leave one subject out. Leave-one-subject-out cross-validation on the UNBC-McMaster database of 200 videos of 25 subjects (48,398 frames), following the standard protocol of references [10] and [11] of the paper. Pretraining: none stated; weights are initialized with the strategy of reference [20] of the paper.'
+  protocol_id: null
+  metric: pcc
+  value: 0.84
+  source: Table III
+  checked: false
+  notes: Row The Proposed Model of Table III.
+notes: Read arXiv v1. Records Table III (MSE 0.53, PCC 0.84) for the proposed model on UNBC-McMaster. The ICC of the same row (0.75) is not recorded. Table III also lists cited results of Kaltwang et al., Florea et al., Zhao et al., Zhou et al., Rodriguez et al. and Tran et al., not recorded. Tables I and II report an accuracy in percent for kernel sizes and temporal depths of the model, which the text describes as the area under the curve; they are ablations of the hyper-parameters and are not recorded. The paper reports no other dataset.

@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: Non-contact Pain Recognition from Video Sequences with Remote Physiological Measurements Prediction
+  authors:
+  - Ruijing Yang
+  - Ziyu Guan
+  - Zitong Yu
+  - Xiaoyi Feng
+  - Jinye Peng
+  - Guoying Zhao
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2105.08822'
+method: rSTAN
+taxonomy:
+  task: facial-pain-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BioVid-A
+  protocol_stated: Leave one subject out. 87 subjects, 8700 samples, five classes T0 to T4, the first 10 frames of each video omitted; the paper follows the leave-one-subject-out protocol for its comparisons to the state of the art, and 5-fold cross-validation over the 87 subjects is used only for the parameter selection. Inflated 3D ConvNet pretrained on CASIA-WebFace. The binary task is T4 against T0.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The paper proposes rSTAN, a spatio-temporal attention network with a branch that recovers remote photoplethysmography (rPPG) signals from the video, and uses only the video as input. Recorded: the binary accuracy of rSTAN on BioVid (78.9 in Table 2, the same value in Table 3). The paper does not name the part of BioVid it uses; the 87 subjects, the 8700 samples and the five classes T0 to T4 match BioVid Part A. Not recorded: the five-class accuracy of rSTAN (35.0, Table 2 and Table 3); the rows of STAN (78.3 binary, 34.6 five-class) and STAN-without-attention (76.0 binary, 32.8 five-class), which are ablations of the proposed model; the row Deep-rPPG in Table 1 (58.92, leave one subject out), a 1D-CNN on rPPG signals recovered from the video, which is a physiological signal; the physiological and multi-modal rows of Table 1 and Table 3; the AUC of the cross-database test on UNBC-McMaster, trained on BioVid (Table 4, rSTAN 72.3), which is not a PSPI error; the rows of other papers in Tables 1 to 4, which are cited. The paper prints no link to code or weights.'

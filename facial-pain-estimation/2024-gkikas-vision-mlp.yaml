@@ -1,0 +1,26 @@
+schema: literature/1
+paper:
+  type: method
+  title: Synthetic Thermal and RGB Videos for Automatic Pain Assessment Utilizing a Vision-MLP Architecture
+  authors:
+  - Stefanos Gkikas
+  - Manolis Tsiknakis
+  year: 2024
+  venue: 12th International Conference on Affective Computing and Intelligent Interaction Workshops and Demos (ACIIW)
+  doi: 10.1109/ACIIW63320.2024.00006
+  arxiv: '2407.19811'
+method: Vision-MLP
+taxonomy:
+  task: facial-pain-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BioVid-A
+  protocol_stated: Leave one subject out. Part A of BioVid, all 87 subjects, binary task NP vs P4 (no pain against very severe pain), RGB and synthetic thermal videos fused with learned weights, 500 epochs; pre-training on the datasets of Table I (SpeakingFaces, DigiFace-1M, AffectNet, Compound FEE-DB, RAF-DB basic and compound).
+  protocol_id: null
+  metric: accuracy
+  value: 71.03
+  source: Table VII (row Our) and Table VI (500 epochs, weights W2)
+  checked: false
+notes: 'Read arXiv v1. The recorded value is the proposed model (Vision-MLP) on Part A of BioVid with the RGB and synthetic thermal videos fused (Table VI, 500 epochs; Table VII, row Our), for the binary task NP vs P4 under leave-one-subject-out cross-validation. Not recorded: the RGB-only and synthetic-thermal-only results (Tables III and IV), the fusion settings with other weights or epochs (Table VI), the cited rows of Table VII, the five-class (MC) values and Table VIII (MIntPAIN and the multi-level results). The text says one module was pre-trained only on DigiFace-1M, while Table I lists six pre-training datasets. The fusion weights and the synthetic thermal videos come from face video; no biosignal is used. The recorded model takes the colour video and a thermal video generated from it, so its only recorded input is the face video.'
