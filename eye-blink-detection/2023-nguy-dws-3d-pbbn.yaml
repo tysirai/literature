@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spatiotemporal Pyramidal CNN with Depth-Wise Separable Convolution for Eye Blinking Detection in the Wild
+  authors:
+  - Lan Anh Thi Nguy
+  - Bach Nguyen Gia
+  - Thanh Tu Thi Nguyen
+  - Kamioka Eiji
+  - Tan Xuan Phan
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2306.11287'
+method: DWS-3D-PBBN
+taxonomy:
+  task: eye-blink-detection
+code: https://github.com/bachzz/DWS-PBBN
+weights: null
+tysirai_model: null
+results:
+- dataset: HUST-LBEW-Blink
+  protocol_stated: Sample level. Left eye. Training on the HUST-LEBW training part, 15-fold cross validation with early stopping on HUST-LEBW (section IV.C); the mean over the folds is recorded (Table VI), the paper prints the mean and the standard deviation of the folds.
+  protocol_id: null
+  metric: f1
+  value: 73.91
+  source: Table VI, F1 row, Left Eye block, DWS-P3B3 column
+  checked: false
+  notes: Printed as 0.7391. The same model is given in Table VII as the best fold; see the next value.
+- dataset: HUST-LBEW-Blink
+  protocol_stated: Sample level. Right eye. Training on the HUST-LEBW training part, 15-fold cross validation with early stopping on HUST-LEBW (section IV.C); the mean over the folds is recorded (Table VI), the paper prints the mean and the standard deviation of the folds.
+  protocol_id: null
+  metric: f1
+  value: 74.68
+  source: Table VI, F1 row, Right Eye block, DWS-P3B3 column
+  checked: false
+  notes: Printed as 0.7468.
+- dataset: HUST-LBEW-Blink
+  protocol_stated: Sample level. Left eye. Training on the HUST-LEBW training part; the fold with the highest F1 score on the testing set of the 15-fold cross validation is reported (Table VII; the paper selects it on the testing set).
+  protocol_id: null
+  metric: f1
+  value: 77.86
+  source: Table VII, Proposed DWS-P3B3, Left
+  checked: false
+  notes: 'Printed as 0.7786. Best fold, not a mean: the same model has the 15-fold mean 73.91 in Table VI.'
+- dataset: HUST-LBEW-Blink
+  protocol_stated: Sample level. Right eye. Training on the HUST-LEBW training part; the fold with the highest F1 score on the testing set of the 15-fold cross validation is reported (Table VII; the paper selects it on the testing set).
+  protocol_id: null
+  metric: f1
+  value: 80.97
+  source: Table VII, Proposed DWS-P3B3, Right
+  checked: false
+  notes: 'Printed as 0.8097. Best fold, not a mean: the same model has the 15-fold mean 74.68 in Table VI.'
+notes: 'Read the arXiv copy downloaded on 2026-12-26. Only HUST-LEBW among the four sets is used by the paper; no other test set is reported. Table V (interpolation methods of the preprocessing) is not a model result and is not recorded. The rows of other methods in Table VII (Drutarovsky et al., Daza et al., Hu et al., Bekhouche et al. P3B3) are not recorded. Table VI gives the variants P2B2, P3B3 and DWS-P2B2, which are not recorded. The values of the proposed model are given twice: the 15-fold mean in Table VI and the best fold chosen on the testing set in Table VII; both are recorded and they differ. The paper names the proposed model DWS-3D-PBBN in the text and DWS-P3B3 in Table VII. The text says the F1 of the right eye is 80.97 (Table VII). The mean and standard deviation glyph (plus or minus) is garbled in the text extraction and read from the layout.'
