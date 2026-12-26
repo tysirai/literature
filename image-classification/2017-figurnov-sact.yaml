@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spatially Adaptive Computation Time for Residual Networks
+  authors:
+  - Michael Figurnov
+  - Maxwell D. Collins
+  - Yukun Zhu
+  - Li Zhang
+  - Jonathan Huang
+  - Dmitry Vetrov
+  - Ruslan Salakhutdinov
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2017.194
+  arxiv: '1612.02297'
+method: SACT
+taxonomy:
+  task: image-classification
+code: https://github.com/mfigurnov/sact
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SACT (penalty 0.01)
+  protocol_stated: No extra data. Resolution 224. Trained for 150 to 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.28
+  source: Table 3 (a), appendix B
+  checked: false
+  notes: Average 6.61 x 10^9 FLOPs, standard deviation 2.57 x 10^8. Test at 224 x 224. The column Accuracy is read as top-1; the paper gives its top-5 value as Recall@5 in the next column.
+- dataset: ImageNet-1K
+  method: SACT (penalty 0.005)
+  protocol_stated: No extra data. Resolution 224. Trained for 150 to 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.61
+  source: Table 3 (a), appendix B
+  checked: false
+  notes: Average 1.11 x 10^10 FLOPs, standard deviation 4.57 x 10^8. Test at 224 x 224. The column Accuracy is read as top-1; the paper gives its top-5 value as Recall@5 in the next column.
+- dataset: ImageNet-1K
+  method: SACT (penalty 0.001)
+  protocol_stated: No extra data. Resolution 224. Trained for 150 to 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.84
+  source: Table 3 (a), appendix B
+  checked: false
+  notes: Average 1.44 x 10^10 FLOPs, standard deviation 3.76 x 10^8. Test at 224 x 224. The column Accuracy is read as top-1; the paper gives its top-5 value as Recall@5 in the next column.
+- dataset: ImageNet-1K
+  method: SACT (penalty 0.01)
+  protocol_stated: No extra data. Resolution 352. Trained for 150 to 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.34
+  source: Table 3 (b), appendix B
+  checked: false
+  notes: Average 1.65 x 10^10 FLOPs, standard deviation 6.22 x 10^8. Trained at 224, tested at 352. The column Accuracy is read as top-1; the paper gives its top-5 value as Recall@5 in the next column.
+- dataset: ImageNet-1K
+  method: SACT (penalty 0.005)
+  protocol_stated: No extra data. Resolution 352. Trained for 150 to 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.39
+  source: Table 3 (b), appendix B
+  checked: false
+  notes: Average 2.78 x 10^10 FLOPs, standard deviation 1.13 x 10^9. Trained at 224, tested at 352. The column Accuracy is read as top-1; the paper gives its top-5 value as Recall@5 in the next column.
+- dataset: ImageNet-1K
+  method: SACT (penalty 0.001)
+  protocol_stated: No extra data. Resolution 352. Trained for 150 to 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.68
+  source: Table 3 (b), appendix B
+  checked: false
+  notes: Average 3.58 x 10^10 FLOPs, standard deviation 9.15 x 10^8. Trained at 224, tested at 352. The column Accuracy is read as top-1; the paper gives its top-5 value as Recall@5 in the next column.
+notes: Read arXiv v2. Table 3 in appendix B is the only table with printed ImageNet values; its ResNet and baseline rows and the ACT rows are not recorded, since ACT is a cited method that the paper compares against. The main comparison (Figure 7) is shown only as curves, and the COCO detection and cat2000 results are not classification.

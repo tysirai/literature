@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'You Only Search Once: Single Shot Neural Architecture Search via Direct Sparse Optimization'
+  authors:
+  - Xinbang Zhang
+  - Zehao Huang
+  - Naiyan Wang
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1811.01567'
+method: DSO-NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DSO-NAS-share + c/o
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.16
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.84. Mean of five runs, standard deviation 0.07. c/o is cutout.
+- dataset: CIFAR-10
+  method: DSO-NAS-full + c/o
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.05
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.95. Mean of five runs, standard deviation 0.12. c/o is cutout.
+- dataset: ImageNet-1K
+  method: DSO-NAS*
+  protocol_stated: No extra data. Resolution not stated. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.8
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 26.2. Block searched on CIFAR-10 and transferred to ImageNet (asterisk in Table 2). The architecture was searched on another dataset and the network is trained from scratch on this one.
+- dataset: ImageNet-1K
+  method: DSO-NAS-full
+  protocol_stated: No extra data. Resolution not stated. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.7.
+- dataset: ImageNet-1K
+  method: DSO-NAS-share
+  protocol_stated: No extra data. Resolution not stated. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.4.
+notes: Read arXiv v1. The paper proposes DSO-NAS, a neural architecture search that optimizes the sparse structure directly, and reports CIFAR-10 results with cutout (Table 1) and ImageNet results (Table 2). The random-structure baselines and the other NAS methods of Table 1, the competitor classifiers of Table 2, the top-5 errors and the ablations in Figures 5 and 6 and Table 3 are not recorded.

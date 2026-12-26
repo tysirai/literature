@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Scale out for large minibatch SGD: Residual network training on ImageNet-1K with improved accuracy and reduced time to train'
+  authors:
+  - Valeriu Codreanu
+  - Damian Podareanu
+  - Vikram Saletore
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1711.04291'
+method: Large minibatch SGD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50, batch 8192, 256 nodes
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.81
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50, batch 12288, 512 nodes
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.25
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50, batch 11520, 720 nodes
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.03
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50, batch 10240, 512 nodes
+  protocol_stated: No extra data. Resolution 224. 91 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: Table IX
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50, batch 16384, 512 nodes
+  protocol_stated: No extra data. Resolution 224. 92 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.26
+  source: Table IX
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50, batch 32768, 1024 nodes
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.31
+  source: Table IX
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50, batch 49152, 1536 nodes
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table IX
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50, batch 65536, 128 nodes
+  protocol_stated: No extra data. Resolution 224. 107 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.94
+  source: Table IX
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50, collapsed ensemble of 5
+  protocol_stated: No extra data. Resolution 224. Ensemble of 5 models. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Section VI (text)
+  checked: false
+  notes: Five snapshots of a single 120 epoch training run.
+notes: Read arXiv v2. The rows of the time-to-accuracy tables (III, IV, VI, VII, XII, XIII), the ablations (Tables I and VIII) and the cited values of Table X are not recorded. Section IV gives 78 epochs for 76.5% and the conclusion gives 75 epochs for the same single-model result, so that value is not recorded. The 77.5% value is the ensemble of 5 snapshots of one 120 epoch run (Section VI and the conclusion).

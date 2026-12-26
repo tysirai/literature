@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SA-Net: Shuffle Attention for Deep Convolutional Neural Networks'
+  authors:
+  - Qing-Long Zhang
+  - Yu-Bin Yang
+  year: 2021
+  venue: ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/icassp39728.2021.9414568
+  arxiv: '2102.00240'
+method: SA-Net
+taxonomy:
+  task: image-classification
+code: https://github.com/wofmanaf/SA-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + SA-Net
+  protocol_stated: No extra data. Resolution 224. Training 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.724
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + SA-Net
+  protocol_stated: No extra data. Resolution 224. Training 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.96
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Table 1 also gives SENet, CBAM, SGE-Net and ECA-Net on both backbones; these are other methods and are not recorded. The MS COCO detection and instance segmentation results (Tables 3 and 4) and the ablation of Table 2 are not recorded.

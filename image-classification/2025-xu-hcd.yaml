@@ -1,0 +1,139 @@
+schema: literature/1
+paper:
+  type: method
+  title: Heterogeneous Complementary Distillation
+  authors:
+  - Liuchi Xu
+  - Hao Zheng
+  - Lu Wang
+  - Lisheng Xu
+  - Jun Cheng
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2511.10942'
+method: HCD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet18 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from Swin-T. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.78
+  source: Table 1
+  checked: false
+  notes: Gain over KD +4.04 as printed.
+- dataset: CIFAR-100
+  method: ResNet18 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from ViT-S. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.33
+  source: Table 1
+  checked: false
+  notes: Gain over KD +4.07 as printed.
+- dataset: CIFAR-100
+  method: ResNet18 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from Mixer-B/16. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.53
+  source: Table 1
+  checked: false
+  notes: Printed gain +4.24 does not match the KD value 77.79 in the same row (difference 3.74).
+- dataset: CIFAR-100
+  method: MobileNetV2 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from Swin-T. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.19
+  source: Table 1
+  checked: false
+  notes: Gain over KD +7.51 as printed.
+- dataset: CIFAR-100
+  method: MobileNetV2 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from ViT-S. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.81
+  source: Table 1
+  checked: false
+  notes: Gain over KD +8.04 as printed.
+- dataset: CIFAR-100
+  method: MobileNetV2 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from Mixer-B/16. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.09
+  source: Table 1
+  checked: false
+  notes: Gain over KD +7.76 as printed.
+- dataset: ImageNet-1K
+  method: ResNet18 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from Swin-T. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.91
+  source: Table 2
+  checked: false
+  notes: Gain over KD +0.77 as printed.
+- dataset: ImageNet-1K
+  method: ResNet18 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from Mixer-B/16. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.66
+  source: Table 2
+  checked: false
+  notes: Gain over KD +0.77 as printed.
+- dataset: ImageNet-1K
+  method: MobileNetV2 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from DeiT-T. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.38
+  source: Table 2
+  checked: false
+  notes: Gain over KD +0.51 as printed.
+- dataset: ImageNet-1K
+  method: MobileNetV2 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from Swin-T. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.72
+  source: Table 2
+  checked: false
+  notes: Gain over KD +0.67 as printed.
+- dataset: ImageNet-1K
+  method: MobileNetV2 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from Mixer-B/16. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.32
+  source: Table 2
+  checked: false
+  notes: Gain over KD +0.40 as printed.
+- dataset: ImageNet-1K
+  method: ResNet18 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.18
+  source: Table 3
+  checked: false
+  notes: Same-architecture distillation. Gain over KD +1.52 as printed.
+- dataset: ImageNet-1K
+  method: MobileNetV1 + HCD
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.23
+  source: Table 3
+  checked: false
+  notes: Same-architecture distillation. Gain over KD +2.74 as printed.
+notes: 'Read arXiv v2. The paper proposes HCD, a logit distillation method with sub-logit decomposition, and reports the top-1 of the students it trains with ViT, Mixer and CNN teachers. The teachers are not described in the paper beyond their architectures, and it does not say how they were trained. Not recorded: the top-5 values, the fine-grained results with DINOv2 and SigLIP2 teachers (Tables 4 and 5), the cited methods of Tables 1 to 3, the students trained from scratch and the ablations. The Mixer-B/16 to ResNet18 row of Table 1 prints a gain of 4.24 over KD, while its KD value (77.79) gives 3.74.'

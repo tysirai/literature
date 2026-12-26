@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MgNet: A unified framework of multigrid and convolutional neural network'
+  authors:
+  - Juncai He
+  - Jinchao Xu
+  year: 2019
+  venue: Science China Mathematics
+  doi: 10.1007/s11425-019-9547-2
+  arxiv: '1901.10415'
+method: MgNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MgNet (nu=2, (256, 256), Pi0)
+  protocol_stated: No extra data. Resolution 32. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.02
+  source: Table 2 (row 2, (256, 256), Pi0)
+  checked: false
+- dataset: CIFAR-100
+  method: MgNet (nu=2, (256, 256), Pi0)
+  protocol_stated: No extra data. Resolution 32. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.29
+  source: Table 2 (row 2, (256, 256), Pi0)
+  checked: false
+- dataset: CIFAR-10
+  method: MgNet (nu=2, (256, 256), Pi1)
+  protocol_stated: No extra data. Resolution 32. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.04
+  source: Table 2 (row 2, (256, 256), Pi1)
+  checked: false
+- dataset: CIFAR-100
+  method: MgNet (nu=2, (256, 256), Pi1)
+  protocol_stated: No extra data. Resolution 32. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.32
+  source: Table 2 (row 2, (256, 256), Pi1)
+  checked: false
+- dataset: CIFAR-10
+  method: MgNet (nu=2, (256, 512), Pi1)
+  protocol_stated: No extra data. Resolution 32. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.2
+  source: Table 2 (row 2, (256, 512), Pi1)
+  checked: false
+- dataset: CIFAR-100
+  method: MgNet (nu=2, (256, 512), Pi1)
+  protocol_stated: No extra data. Resolution 32. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.42
+  source: Table 2 (row 2, (256, 512), Pi1)
+  checked: false
+- dataset: CIFAR-10
+  method: MgNet (nu=2, (256, 512), Pi2)
+  protocol_stated: No extra data. Resolution 32. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.53
+  source: Table 2 (row 2, (256, 512), Pi2)
+  checked: false
+- dataset: CIFAR-100
+  method: MgNet (nu=2, (256, 512), Pi2)
+  protocol_stated: No extra data. Resolution 32. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.26
+  source: Table 2 (row 2, (256, 512), Pi2)
+  checked: false
+notes: Read arXiv v2. The ResNet-18 and ResNet-34 rows of Table 2 are baselines and are not recorded. The table symbols are the nu, (c_u, c_f) and Pi of the paper, written here in ASCII; the first entry of each MgNet row is nu. The training uses SGD with at most 120 epochs, without weight decay or dropout; the paper does not state a resolution other than the 32 x 32 of the images.

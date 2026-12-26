@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FishNet: A Versatile Backbone for Image, Region, and Pixel Level Prediction'
+  authors:
+  - Shuyang Sun
+  - Jiangmiao Pang
+  - Jianping Shi
+  - Shuai Yi
+  - Wanli Ouyang
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1901.03495'
+method: FishNet
+taxonomy:
+  task: image-classification
+code: https://github.com/kevin-ssy/FishNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: FishNet-150
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.07
+  source: Table 2 (row Max-Pooling (2 x 2, stride=2)); Section 4.2, text
+  checked: false
+  notes: Printed as top-1 error 21.93.
+- dataset: ImageNet-1K
+  method: FishNeXt-150
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 1 (row FishNeXt-150 (4d))
+  checked: false
+  notes: Printed as top-1 error 21.5.
+notes: Read arXiv v1. The ResNet, ResNeXt and DenseNet baselines, including the ResNet-50 and ResNet-101 re-implementations, are not recorded, and the values printed on the curves of Figure 4 are not recorded. The COCO detection and segmentation results (Table 3) are not recorded; the ablations of Table 2 are not recorded beyond the FishNet-150 row.

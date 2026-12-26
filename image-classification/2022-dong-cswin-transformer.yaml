@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CSWin Transformer: A General Vision Transformer Backbone with Cross-Shaped Windows'
+  authors:
+  - Xiaoyi Dong
+  - Jianmin Bao
+  - Dongdong Chen
+  - Weiming Zhang
+  - Nenghai Yu
+  - Lu Yuan
+  - Dong Chen
+  - Baining Guo
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01181
+  arxiv: '2107.00652'
+method: CSWin Transformer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CSWin-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 2, row CSWin-T 224
+  checked: false
+- dataset: ImageNet-1K
+  method: CSWin-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 2, row CSWin-S 224
+  checked: false
+- dataset: ImageNet-1K
+  method: CSWin-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 2, row CSWin-B 224
+  checked: false
+- dataset: ImageNet-1K
+  method: CSWin-B
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 2, row CSWin-B 384
+  checked: false
+- dataset: ImageNet-1K
+  method: CSWin-B
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Trained for 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 3, row CSWin-B, 224 2 column
+  checked: false
+- dataset: ImageNet-1K
+  method: CSWin-B
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Trained for 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.0
+  source: Table 3, row CSWin-B, 384 2 column
+  checked: false
+- dataset: ImageNet-1K
+  method: CSWin-L
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Trained for 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 3, row CSWin-L, 224 2 column
+  checked: false
+- dataset: ImageNet-1K
+  method: CSWin-L
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Trained for 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 3, row CSWin-L, 384 2 column
+  checked: false
+notes: Read arXiv v3. The paper also reports the Swin and other baseline rows of Table 3 and the supplementary Table 11 with more models, which are not recorded, and the COCO detection and ADE20K segmentation results, which are not recorded. The CSWin rows of Table 3 pre-trained on ImageNet-21K are recorded; the supplement gives the same CSWin models at other settings.

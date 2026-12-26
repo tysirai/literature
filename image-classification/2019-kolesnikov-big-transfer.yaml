@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Big Transfer (BiT): General Visual Representation Learning'
+  authors:
+  - Alexander Kolesnikov
+  - Lucas Beyer
+  - Xiaohua Zhai
+  - Joan Puigcerver
+  - Jessica Yung
+  - Sylvain Gelly
+  - Neil Houlsby
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1912.11370'
+method: Big Transfer (BiT)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: BiT-S (ResNet152x4)
+  protocol_stated: No extra data. Resolution not stated. Upstream training for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: BiT-M (ResNet152x4)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution not stated. Upstream training for 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.39
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: BiT-L (ResNet152x4)
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated. Upstream training for 40 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.54
+  source: Table 1
+  checked: false
+  notes: Median of 3 fine-tuning runs, deviation 0.02.
+- dataset: CIFAR-10
+  method: BiT-S (ResNet152x4)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Upstream training for 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.51
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: BiT-M (ResNet152x4)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution not stated. Upstream training for 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.91
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: BiT-L (ResNet152x4)
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated. Upstream training for 40 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.37
+  source: Table 1
+  checked: false
+  notes: Median of 3 fine-tuning runs, deviation 0.06.
+- dataset: CIFAR-100
+  method: BiT-S (ResNet152x4)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Upstream training for 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.21
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: BiT-M (ResNet152x4)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution not stated. Upstream training for 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 92.17
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: BiT-L (ResNet152x4)
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated. Upstream training for 40 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.51
+  source: Table 1
+  checked: false
+  notes: Median of 3 fine-tuning runs, deviation 0.08.
+notes: Read arXiv v3. The paper pre-trains BiT-S, BiT-M and BiT-L (all ResNet152x4) and fine-tunes them with one hyperparameter rule; the fine-tuned accuracies on ILSVRC-2012, CIFAR-10 and CIFAR-100 are recorded. The BiT-L values of Table 1 are medians of 3 runs. The few-shot, VTAB, detection, ObjectNet, de-duplication and normalization results are not recorded.

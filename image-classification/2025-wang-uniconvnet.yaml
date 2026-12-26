@@ -1,0 +1,120 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UniConvNet: Expanding Effective Receptive Field While Maintaining Asymptotically Gaussian Distribution for ConvNets of Any Scale'
+  authors:
+  - Yuhao Wang
+  - Wei Xi
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.01945
+  arxiv: '2508.09000'
+method: UniConvNet
+taxonomy:
+  task: image-classification
+code: https://github.com/ai-paperwithcode/UniConvNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: UniConvNet-N0
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: UniConvNet-N1
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: UniConvNet-N2
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: UniConvNet-N3
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: UniConvNet-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: UniConvNet-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: UniConvNet-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: UniConvNet-T
+  protocol_stated: No extra data. Resolution 384. Fine-tuned from ImageNet-1K pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 2
+  checked: false
+  notes: Same model as the 224-pixel UniConvNet-T row, fine-tuned at 384 pixels.
+- dataset: ImageNet-1K
+  method: UniConvNet-S
+  protocol_stated: No extra data. Resolution 384. Fine-tuned from ImageNet-1K pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 2
+  checked: false
+  notes: Same model as the 224-pixel UniConvNet-S row, fine-tuned at 384 pixels.
+- dataset: ImageNet-1K
+  method: UniConvNet-B
+  protocol_stated: No extra data. Resolution 384. Fine-tuned from ImageNet-1K pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 2
+  checked: false
+  notes: Same model as the 224-pixel UniConvNet-B row, fine-tuned at 384 pixels.
+- dataset: ImageNet-1K
+  method: UniConvNet-L
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.2
+  source: Table 2
+  checked: false
+  notes: Pre-trained on ImageNet-22K for 90 epochs and fine-tuned on ImageNet-1K (Section 3.1).
+- dataset: ImageNet-1K
+  method: UniConvNet-XL
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table 2
+  checked: false
+  notes: Table 12 lists ImageNet-22K pre-training for L and XL; the epochs are not stated for XL.
+notes: 'Read arXiv v1. Recorded: UniConvNet-N0 to N3 of Table 1 and the UniConvNet-T, -S, -B, -L and -XL rows of Table 2, which makes twelve rows for ImageNet-1K. Not recorded: UniConvNet-A, -P0, -P1 and -P2 of Table 1, the other models of both tables (values cited from other papers), the detection, segmentation and ADE20K results and the ablations. The text gives 20 epochs for the ImageNet-1K fine-tuning of UniConvNet-L, while Table 12 gives 30 epochs for the fine-tuning settings of L and XL, so no epoch count is recorded for the 384-pixel rows.'

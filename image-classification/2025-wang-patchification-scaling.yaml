@@ -1,0 +1,106 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Scaling Laws in Patchification: An Image Is Worth 50,176 Tokens And More'
+  authors:
+  - Feng Wang
+  - Yaodong Yu
+  - Guoyizhe Wei
+  - Wei Shao
+  - Yuyin Zhou
+  - Alan Yuille
+  - Cihang Xie
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2502.03738'
+method: null
+taxonomy:
+  task: image-classification
+code: https://github.com/wangf3014/Patch_Scaling
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Adventurer-Base, patch 16
+  protocol_stated: No extra data. Resolution 224. Trained 120 epochs at 224, starting from the 128-pixel weights.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Adventurer-Base, patch 8
+  protocol_stated: No extra data. Resolution 224. Trained 120 epochs at 224, starting from the 128-pixel weights.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Adventurer-Base, patch 4
+  protocol_stated: No extra data. Resolution 224. Trained 120 epochs at 224, starting from the 128-pixel weights.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Adventurer-Base, patch 2
+  protocol_stated: No extra data. Resolution 224. Trained 120 epochs at 224, starting from the 128-pixel weights.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Adventurer-Base, patch 1
+  protocol_stated: No extra data. Resolution 224. Trained 120 epochs at 224, starting from the 128-pixel weights.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 1
+  checked: false
+  notes: Pixel tokenization, sequence length 50,176.
+- dataset: ImageNet-1K
+  method: Adventurer-Base at 128, patch 16
+  protocol_stated: No extra data. Resolution 128.
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Adventurer-Base at 128, patch 8
+  protocol_stated: No extra data. Resolution 128.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Adventurer-Base at 128, patch 4
+  protocol_stated: No extra data. Resolution 128.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Adventurer-Base at 128, patch 2
+  protocol_stated: No extra data. Resolution 128.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Adventurer-Base at 128, patch 1
+  protocol_stated: No extra data. Resolution 128.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 1
+  checked: false
+  notes: Pixel tokenization, sequence length 16,384.
+notes: 'Read arXiv v2. A study of patch size on existing ViT designs, so no method name. Table 1 is the ImageNet table; the Adventurer-Base rows at 224 and 128 are recorded (10 values). Not recorded: the DeiT-Base rows and the 64 x 64 Adventurer-Base row of Table 1, the other sizes of Table 4, the ablation of Table 5, and the ADE20K and COCO results (Tables 2, 3). The fine-tuning stage that follows the 128 pre-training is not recorded because its length is in the appendix tables.'

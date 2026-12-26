@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: Neural Architecture Optimization
+  authors:
+  - Renqian Luo
+  - Fei Tian
+  - Tao Qin
+  - Enhong Chen
+  - Tie-Yan Liu
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1808.07233'
+method: Neural Architecture Optimization
+taxonomy:
+  task: image-classification
+code: https://github.com/renqianluo/NAO
+weights: https://github.com/renqianluo/NAO_pytorch
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: NAONet (F=36)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.82
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.18.
+- dataset: CIFAR-10
+  method: NAONet (F=64)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.02
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.98.
+- dataset: CIFAR-10
+  method: NAONet + Cutout (F=36)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.52
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.48. Trained with Cutout.
+- dataset: CIFAR-10
+  method: NAONet + Cutout (F=128)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.07
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.93. Trained with Cutout.
+- dataset: CIFAR-10
+  method: NAONet-WS
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.47
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.53. Architecture found with the weight sharing search.
+- dataset: CIFAR-10
+  method: NAONet-WS + Cutout
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.07
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.93. Architecture found with the weight sharing search. Trained with Cutout.
+- dataset: CIFAR-100
+  method: NAONet + Cutout (F=36)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 84.33
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 15.67. Architecture found on CIFAR-10. Trained with Cutout.
+- dataset: CIFAR-100
+  method: NAONet + Cutout (F=128)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.25
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 14.75. Architecture found on CIFAR-10. Trained with Cutout.
+- dataset: ImageNet-1K
+  method: NAONet
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 25.7. Architecture found on CIFAR-10.
+notes: Read arXiv v5. The paper gives two GitHub links after the words code and model checkpoints; the first is listed as code and the second as weights. The CIFAR-100 and ImageNet models use the cell discovered on CIFAR-10. The language modelling results (PTB and WT2), the search results and the baseline rows of Tables 1 to 3 are not recorded.

@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MEAL V2: Boosting Vanilla ResNet-50 to 80%+ Top-1 Accuracy on ImageNet without Tricks'
+  authors:
+  - Zhiqiang Shen
+  - Marios Savvides
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2009.08453'
+method: MEAL V2
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + MEAL V2
+  protocol_stated: No extra data. Resolution 224. Distillation from SENet-154 and ResNet-152 (v1s). Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.67
+  source: Table 3
+  checked: false
+  notes: The teacher models are named as the paper names them; their training data is not stated in the text.
+- dataset: ImageNet-1K
+  method: ResNet-50 + MEAL V2 (input 380)
+  protocol_stated: No extra data. Resolution 380. Distillation from efficientnet b4 ns and efficientnet b4. Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.72
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + MEAL V2 + CutMix
+  protocol_stated: No extra data. Resolution 224. Distillation from SENet-154 and ResNet-152 (v1s). Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.98
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet V3-Small 0.75 + MEAL V2
+  protocol_stated: No extra data. Resolution 224. Distillation from SENet-154 and ResNet-152 (v1s). Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.6
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet V3-Small 1.0 + MEAL V2
+  protocol_stated: No extra data. Resolution 224. Distillation from SENet-154 and ResNet-152 (v1s). Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.65
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet V3-Large 1.0 + MEAL V2
+  protocol_stated: No extra data. Resolution 224. Distillation from SENet-154 and ResNet-152 (v1s). Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.92
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B0 + MEAL V2
+  protocol_stated: No extra data. Resolution 224. Distillation from SENet-154 and ResNet-152 (v1s). Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.29
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. The paper proposes MEAL V2, a distillation from an ensemble of pre-trained teachers with a discriminator, and reports the students on ImageNet. The cited methods of Tables 3, 4 and 5 (DropBlock, MEAL, FixRes, CRD, AE-KD and others), the transfer results of Tables 6 and 7, the teacher rows and the ablations are not recorded. The text states the teachers only by their names in the timm library, so their training data is not recorded.

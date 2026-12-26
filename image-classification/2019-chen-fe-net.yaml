@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'All You Need Is a Few Shifts: Designing Efficient Convolutional Neural Networks for Image Classification'
+  authors:
+  - Weijie Chen
+  - Di Xie
+  - Yuan Zhang
+  - Shiliang Pu
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00741
+  arxiv: '1903.05285'
+method: FE-Net
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: FE-Net 1.0x
+  protocol_stated: No extra data. Resolution 224. Trained for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.9
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: FE-Net 1.375x
+  protocol_stated: No extra data. Resolution 224. Trained for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: FE-Net 1.375x + SE V1
+  protocol_stated: No extra data. Resolution 224. Trained for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: FE-Net 1.375x + SE V2
+  protocol_stated: No extra data. Resolution 224. Trained for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 7
+  checked: false
+  notes: The abstract and Section 5.4 give the same value with 566M M-Adds.
+notes: Read arXiv v1. The paper proposes the sparse shift layer and the FE-Net architecture; its ImageNet-1K results for FE-Net are recorded. The CIFAR-10 and CIFAR-100 analysis of shift layers (Tables 1 to 3) and the depthwise convolution counterparts of FE-Net (Table 6) are ablations and are not recorded, and so are the top-5 values and the networks that Tables 5 and 7 cite from other papers. Table 8 repeats the top-1 values of FE-Net.

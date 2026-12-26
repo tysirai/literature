@@ -1,0 +1,130 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fast AutoAugment
+  authors:
+  - Sungbin Lim
+  - Ildoo Kim
+  - Taesup Kim
+  - Chiheon Kim
+  - Sungwoong Kim
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1905.00397'
+method: Fast AutoAugment
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Wide-ResNet-40-2 + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 3.7. Direct search column; the transfer column (3.6) is not recorded.
+- dataset: CIFAR-10
+  method: Wide-ResNet-28-10 + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.7. Direct search column; the transfer column (2.7) is not recorded.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x32d) + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.5. Direct search column; the transfer column (2.7) is not recorded.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x96d) + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.0. Direct search column; the transfer column (2.0) is not recorded.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x112d) + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 1.9. Direct search column; the transfer column (2.0) is not recorded.
+- dataset: CIFAR-10
+  method: PyramidNet + ShakeDrop + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 1.7. Direct search column; the transfer column (1.8) is not recorded.
+- dataset: CIFAR-100
+  method: Wide-ResNet-40-2 + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.6. Direct search column; the transfer column (20.7) is not recorded.
+- dataset: CIFAR-100
+  method: Wide-ResNet-28-10 + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 17.3. Direct search column; the transfer column (17.3) is not recorded.
+- dataset: CIFAR-100
+  method: Shake-Shake (26 2x96d) + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 14.6. Direct search column; the transfer column (14.9) is not recorded.
+- dataset: CIFAR-100
+  method: PyramidNet + ShakeDrop + Fast AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 11.7. Direct search column; the transfer column (11.9) is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 + Fast AutoAugment
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 22.4. Validation top-1 error. The policy was searched on a 120-class subset of the training set; the text does not name the training data of this row.
+- dataset: ImageNet-1K
+  method: ResNet-200 + Fast AutoAugment
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 19.4. Validation top-1 error. The policy was searched on a 120-class subset of the training set; the text does not name the training data of this row.
+notes: 'Read arXiv v2. Recorded: the direct-search column of the CIFAR-10 and CIFAR-100 tables (Tables 2 and 3), one row per backbone, and the Fast AutoAugment column of the ImageNet table (Table 5). Not recorded: the transfer column (policies found on the reduced CIFAR-10 with Wide-ResNet-40-2), the SVHN results (Table 4), the timing table and the cited AutoAugment and PBA rows.'

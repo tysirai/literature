@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Visual Atoms: Pre-training Vision Transformers with Sinusoidal Waves'
+  authors:
+  - Sora Takashima
+  - Ryo Hayamizu
+  - Nakamasa Inoue
+  - Hirokatsu Kataoka
+  - Rio Yokota
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2303.01112'
+method: VisualAtom
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-T + VisualAtom-1k
+  protocol_stated: 'Extra data: VisualAtom-1k. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-T + VisualAtom-21k
+  protocol_stated: 'Extra data: VisualAtom-21k. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 73.8
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + VisualAtom-1k
+  protocol_stated: 'Extra data: VisualAtom-1k. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + VisualAtom-21k
+  protocol_stated: 'Extra data: VisualAtom-21k. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + VisualAtom-21k
+  protocol_stated: 'Extra data: VisualAtom-21k. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 8
+  checked: false
+notes: Read arXiv v1. The paper pre-trains ViTs on synthetic images of sinusoidal waves (VisualAtom-1k and VisualAtom-21k) and fine-tunes them on ImageNet-1K; the five rows are its ImageNet-1K results in Table 8. Transfer to CIFAR-10, CIFAR-100, ImageNet-100 and other sets (Tables 2 and 7), COCO detection (Table 9) and the parameter ablations (Tables 3 to 6) are not recorded. The ImageNet-21k supervised and the JFT-300M rows of Table 8 are cited values of other papers and are not recorded.

@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: One-Shot Neural Architecture Search via Self-Evaluated Template Network
+  authors:
+  - Xuanyi Dong
+  - Yi Yang
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00378
+  arxiv: '1910.05733'
+method: SETN
+taxonomy:
+  task: image-classification
+code: https://github.com/D-X-Y/AutoDL-Projects
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SETN (T=1K) + CutOut
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.31
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.69. CutOut augmentation, 4.6 MB, M = 20 cells, C = 36. Searched on CIFAR-10 (1.8 GPU days). Mean error of three runs, as the table states.
+- dataset: CIFAR-100
+  method: SETN (T=1K) + CutOut
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.75
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 17.25. Same cell as the CIFAR-10 row (searched on CIFAR-10), trained on CIFAR-100. Mean error of three runs, as the table states.
+- dataset: ImageNet-1K
+  method: SETN (N=1 & C=73)
+  protocol_stated: No extra data. Resolution not stated. Trained 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.3
+  source: Table 3
+  checked: false
+  notes: Cell searched on CIFAR-10, ImageNet-mobile setting. 5.2 MB, 597 mult-adds (as printed). Column Top-1 Accuracy; the table also has top-5, not recorded.
+- dataset: ImageNet-1K
+  method: SETN (N=2 & C=58)
+  protocol_stated: No extra data. Resolution not stated. Trained 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 3
+  checked: false
+  notes: Cell searched on CIFAR-10, ImageNet-mobile setting. 5.3 MB, 600 mult-adds (as printed). Column Top-1 Accuracy; the table also has top-5, not recorded.
+- dataset: ImageNet-1K
+  method: SETN (N=3 & C=49)
+  protocol_stated: No extra data. Resolution not stated. Trained 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 3
+  checked: false
+  notes: Cell searched on CIFAR-10, ImageNet-mobile setting. 5.3 MB, 584 mult-adds (as printed). Column Top-1 Accuracy; the table also has top-5, not recorded.
+- dataset: ImageNet-1K
+  method: SETN (N=4 & C=44)
+  protocol_stated: No extra data. Resolution not stated. Trained 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 3
+  checked: false
+  notes: Cell searched on CIFAR-10, ImageNet-mobile setting. 5.4 MB, 599 mult-adds (as printed). Column Top-1 Accuracy; the table also has top-5, not recorded.
+notes: 'Read arXiv v4. The cell searched on CIFAR-10 is recorded with its CIFAR-10 and CIFAR-100 errors (Table 2, CutOut) and four ImageNet networks built from it (Table 3). Not recorded: the SETN-LR, SETN-NON and SETN (T=1) variants, the same network trained without CutOut (3.56 and 19.38 printed), the search cost tables and the top-5 values.'

@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MultiGrain: a unified image embedding for classes and instances'
+  authors:
+  - Maxim Berman
+  - Hervé Jégou
+  - Andrea Vedaldi
+  - Iasonas Kokkinos
+  - Matthijs Douze
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1902.05509'
+  coverage: partial
+method: MultiGrain
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/multigrain
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + MultiGrain
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 2
+  checked: false
+  notes: Column p = 3 of the row MultiGrain 0.5 AA 224.
+- dataset: ImageNet-1K
+  method: ResNet-50 + MultiGrain
+  protocol_stated: No extra data. Resolution 500.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 2
+  checked: false
+  notes: Column p = 3 of the row MultiGrain 0.5 AA 500. Trained at 224, tested at 500.
+notes: 'Read arXiv v2. Coverage partial: the image classification part (ImageNet top-1) is recorded; the instance retrieval results (Holidays, UKB, copy detection) are not. The other rows of Table 2 are ablations or cited methods and are not recorded.'

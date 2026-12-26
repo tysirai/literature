@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DARTS: Differentiable Architecture Search'
+  authors:
+  - Hanxiao Liu
+  - Karen Simonyan
+  - Yiming Yang
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1806.09055'
+method: DARTS
+taxonomy:
+  task: image-classification
+code: https://github.com/quark0/darts
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DARTS (second order) + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.24
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.76. Table gives 2.76 ± 0.09.
+- dataset: CIFAR-10
+  method: DARTS (first order) + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.0
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.00. Table gives 3.00 ± 0.14.
+- dataset: ImageNet-1K
+  method: DARTS (searched on CIFAR-10)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.3
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 26.7. Mobile setting, under 600M multiply-adds.
+notes: Read arXiv v2. The language modelling results on PTB and WikiText-2 (Tables 2 and 4) are not recorded, and neither are the baseline rows of Tables 1 and 3 or the search costs. The CIFAR-10 values are the models trained with cutout, and the ImageNet value is the cell searched on CIFAR-10.

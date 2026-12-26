@@ -1,0 +1,140 @@
+schema: literature/1
+paper:
+  type: method
+  title: Mimetic Initialization of Self-Attention Layers
+  authors:
+  - Asher Trockman
+  - J. Zico Kolter
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.09828'
+method: Mimetic initialization
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ViT (width 96, depth 6, 3 heads) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.9
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+- dataset: CIFAR-10
+  method: ViT (width 96, depth 12, 3 heads) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.84
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+- dataset: CIFAR-10
+  method: ViT (width 192, depth 6, 3 heads) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.68
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+  notes: The printed delta is 4.63, which does not equal 89.68 minus 85.85.
+- dataset: CIFAR-10
+  method: ViT (width 192, depth 12, 1 head) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.88
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+- dataset: CIFAR-10
+  method: ViT (width 192, depth 12, 3 heads) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.78
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+- dataset: CIFAR-10
+  method: ViT (width 192, depth 12, 6 heads) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.38
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+- dataset: CIFAR-10
+  method: ViT (width 192, depth 24, 3 heads) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.85
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+- dataset: CIFAR-10
+  method: ViT (width 384, depth 12, 3 heads) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.56
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+- dataset: CIFAR-10
+  method: ViT (width 384, depth 12, 6 heads) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.17
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+- dataset: CIFAR-10
+  method: ViT (width 384, depth 12, 12 heads) + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.3
+  source: Table 1 (Acc. (Init) column)
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-Ti + mimetic initialization
+  protocol_stated: No extra data. Resolution 32. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.33
+  source: Table 4 (CIFAR-100 row, Acc. (Init) column)
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-Ti + mimetic initialization, batch size 640
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.08
+  source: Table 3 (ResNet-style training pipeline, Vit/Ti, batch size 640)
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-Ti + mimetic initialization, batch size 1024
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.92
+  source: Table 3 (ResNet-style training pipeline, Vit/Ti, batch size 1024)
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-Ti + mimetic initialization, DeiT-style pipeline
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.65
+  source: Table 3 (DeiT-style training pipeline, Vit/Ti)
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S + mimetic initialization, DeiT-style pipeline
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.36
+  source: Table 3 (DeiT-style training pipeline, Vit/S)
+  checked: false
+notes: Read arXiv v1. The method initialises the query, key, value and projection weights of self-attention layers without training. The baseline columns, the ablations (Table 2), the pretrained-weights row (91.15), the Tiny ImageNet and SVHN rows (Table 4), the initialisation comparison (Table 5) and the language results (Table 6) are not recorded. The text refers to Table 4 for the CIFAR-10 main results, while those values are in Table 1, which is recorded. For the row 192 width, 6 depth, 3 heads of Table 1, the printed values give a difference of 3.83 against the printed 4.63.

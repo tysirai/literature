@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEiT v2: Masked Image Modeling with Vector-Quantized Visual Tokenizers'
+  authors:
+  - Zhiliang Peng
+  - Li Dong
+  - Hangbo Bao
+  - Qixiang Ye
+  - Furu Wei
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2208.06366'
+method: BEiT v2
+taxonomy:
+  task: image-classification
+code: https://aka.ms/beitv2
+weights: https://aka.ms/beitv2
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: BEiT v2 ViT-B/16 (300 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-B/16 for the visual tokenizer. Pre-trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BEiT v2 ViT-B/16 (1600 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-B/16 for the visual tokenizer. Pre-trained 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BEiT v2 ViT-B/16 (1600 epochs, ImageNet-21K intermediate fine-tuning)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-B/16 for the visual tokenizer. Pre-trained 1600 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 1, row with intermediate fine-tuning with ImageNet-21k
+  checked: false
+- dataset: ImageNet-1K
+  method: BEiT v2 ViT-L/16 (300 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-B/16 for the visual tokenizer. Pre-trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BEiT v2 ViT-L/16 (1600 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-B/16 for the visual tokenizer. Pre-trained 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BEiT v2 ViT-L/16 (1600 epochs, ImageNet-21K intermediate fine-tuning)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-B/16 for the visual tokenizer. Pre-trained 1600 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table 1, row with intermediate fine-tuning with ImageNet-21k
+  checked: false
+- dataset: ImageNet-1K
+  method: BEiT v2 ViT-B/16 (1600 epochs, ImageNet-21K intermediate fine-tuning, 384)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-B/16 for the visual tokenizer. Pre-trained 1600 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: BEiT v2 ViT-L/16 (1600 epochs, ImageNet-21K intermediate fine-tuning, 384)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-B/16 for the visual tokenizer. Pre-trained 1600 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.0
+  source: Table 7
+  checked: false
+notes: Read arXiv v2. The recorded values are the BEiT v2 models of Table 1 (ImageNet-1K fine-tuning after self-supervised pre-training on ImageNet-1K without labels) and of the Table 7 of Appendix B (intermediate fine-tuning on ImageNet-21K, at 224 and 384); the other methods of those tables are not recorded. The CLIP-B/16 teacher of the visual tokenizer is the OpenAI model of the paper; its own training data is not described in this paper, and it is not counted as extra data. Linear probing (Table 2), the robustness evaluation (Table 3), the ADE20K segmentation and the ablations are not recorded.

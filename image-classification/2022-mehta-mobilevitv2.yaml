@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Separable Self-attention for Mobile Vision Transformers
+  authors:
+  - Sachin Mehta
+  - Mohammad Rastegari
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.02680'
+method: MobileViTv2
+taxonomy:
+  task: image-classification
+code: https://github.com/apple/ml-cvnets
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileViTv2-0.5
+  protocol_stated: No extra data. Resolution 256. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table 2, row R2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileViTv2-1.0
+  protocol_stated: No extra data. Resolution 256. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.1
+  source: Table 2, row R4
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileViTv2-1.5
+  protocol_stated: No extra data. Resolution 256. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 2, row R9
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileViTv2-2.0
+  protocol_stated: No extra data. Resolution 256. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 2, row R11
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileViTv2-2.0 (ImageNet-21k-P pre-training)
+  protocol_stated: 'Extra data: ImageNet-21K-P. Resolution 256. Trained 80 epochs on ImageNet-21K-P, then 50 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 2, row R15
+  checked: false
+  notes: The ImageNet-21k-P pre-training starts from the ImageNet-1K weights of the same model.
+- dataset: ImageNet-1K
+  method: MobileViTv2-2.0 (ImageNet-21k-P pre-training, 384)
+  protocol_stated: 'Extra data: ImageNet-21K-P. Resolution 384. Trained 80 epochs on ImageNet-21K-P, then 50 epochs on ImageNet-1K and 10 epochs at resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 2, row R17
+  checked: false
+  notes: The ImageNet-21k-P pre-training starts from the ImageNet-1K weights of the same model.
+notes: Read arXiv v1. The recorded values are the MobileViTv2 rows of Table 2, the comparison on ImageNet-1K; the other models of that table are not recorded. Table 6 in the appendix gives more widths and input sizes of MobileViTv2 on ImageNet-1K, not recorded here, and Table 7 gives results on the ImageNet-21k-P validation set. Segmentation, detection, ablations and the throughput and latency columns are not recorded.

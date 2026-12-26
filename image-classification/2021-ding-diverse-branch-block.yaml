@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Diverse Branch Block: Building a Convolution as an Inception-like Unit'
+  authors:
+  - Xiaohan Ding
+  - Xiangyu Zhang
+  - Jungong Han
+  - Guiguang Ding
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01074
+  arxiv: '2103.13425'
+method: Diverse Branch Block
+taxonomy:
+  task: image-classification
+code: https://github.com/DingXiaoH/DiverseBranchBlock
+weights: https://github.com/DingXiaoH/DiverseBranchBlock
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG-16 + DBB
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.62
+  source: Table 2
+  checked: false
+  notes: Mean of 5 runs, standard deviation 0.02.
+- dataset: CIFAR-100
+  method: VGG-16 + DBB
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.72
+  source: Table 2
+  checked: false
+  notes: Mean of 5 runs, standard deviation 0.07.
+- dataset: ImageNet-1K
+  method: AlexNet + DBB
+  protocol_stated: No extra data. Resolution not stated. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 59.19
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet + DBB
+  protocol_stated: No extra data. Resolution not stated. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.88
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + DBB
+  protocol_stated: No extra data. Resolution not stated. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.99
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + DBB
+  protocol_stated: No extra data. Resolution not stated. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.71
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. The paper proposes the Diverse Branch Block, a multi-branch training-time structure that is converted into a single convolution for inference, and Table 2 gives the DBB-Nets built from four backbones on CIFAR and ImageNet-1K. The original and ACNet rows, the COCO and Cityscapes results (Table 3), the ablations (Tables 4 and 5) and the scaling-factor analysis are not recorded.

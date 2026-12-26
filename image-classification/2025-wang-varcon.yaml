@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: Variational Supervised Contrastive Learning
+  authors:
+  - Ziwen Wang
+  - Jiajun Fan
+  - Thao Nguyen
+  - Heng Ji
+  - Ge Liu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2506.07413'
+method: VarCon
+taxonomy:
+  task: image-classification
+code: https://github.com/ziwenwang28/VarContrast
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-50 + VarCon
+  protocol_stated: No extra data. Resolution 32. Linear classifier on the frozen encoder. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.94
+  source: Table 1
+  checked: false
+  notes: Mean with standard error 0.07 as printed (Table 1 caption). Augmentation not stated for this row.
+- dataset: CIFAR-100
+  method: ResNet-50 + VarCon
+  protocol_stated: No extra data. Resolution 32. Linear classifier on the frozen encoder. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.29
+  source: Table 1
+  checked: false
+  notes: Mean with standard error 0.08 as printed (Table 1 caption). Augmentation not stated for this row.
+- dataset: ImageNet-1K
+  method: ResNet-50 + VarCon (AutoAugment)
+  protocol_stated: No extra data. Resolution not stated. Linear classifier on the frozen encoder. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.36
+  source: Table 1, Table 3
+  checked: false
+  notes: Mean with standard error 0.05 as printed in Table 1. Section 4.5 (number of training epochs) gives 79.36% at 350 epochs.
+- dataset: ImageNet-1K
+  method: ResNet-50 + VarCon (SimAugment)
+  protocol_stated: No extra data. Resolution not stated. Linear classifier on the frozen encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 78.23
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + VarCon (SimAugment)
+  protocol_stated: No extra data. Resolution not stated. Linear classifier on the frozen encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 79.98
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + VarCon (Stacked RandAugment)
+  protocol_stated: No extra data. Resolution not stated. Linear classifier on the frozen encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 80.58
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-200 + VarCon (Stacked RandAugment)
+  protocol_stated: No extra data. Resolution not stated. Linear classifier on the frozen encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 81.87
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-Base + VarCon (SimAugment)
+  protocol_stated: No extra data. Resolution not stated. Linear classifier on the frozen encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 78.56
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. The ImageNet-100 and ImageNet-ReaL results, the few-shot results of Table 2, the transfer results of Table 4, the KNN and robustness analyses and the rows of SupCon and of the self-supervised methods are not recorded. The combinations of VarCon with PaCo and GPaCo (Tables 12 and 13) are not recorded because they combine the method with other methods. The ImageNet rows name the augmentation in the method field; the CIFAR rows of Table 1 do not name one.

@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PeLK: Parameter-Efficient Large Kernel ConvNets with Peripheral Convolution'
+  authors:
+  - Honghao Chen
+  - Xiangxiang Chu
+  - Yongjian Ren
+  - Xin Zhao
+  - Kaiqi Huang
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00531
+  arxiv: '2403.07589'
+method: PeLK
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: PeLK-T
+  protocol_stated: No extra data. Resolution 224. Training for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: PeLK-S
+  protocol_stated: No extra data. Resolution 224. Training for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: PeLK-B
+  protocol_stated: No extra data. Resolution 224. Training for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: PeLK-B
+  protocol_stated: No extra data. Resolution 384. Training for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: PeLK-B-101
+  protocol_stated: No extra data. Resolution 384. Training for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Table 4 gives the ImageNet-1K top-1 of PeLK-T, -S and -B at 224, and of PeLK-B and PeLK-B-101 at 384; the appendix gives 300 epochs for the training of PeLK. Not recorded: the ablations (Tables 5 to 7 and 10, which use a 120-epoch schedule, including PeLK-101 at 224 with 81.6 in Table 7), the ADE20K and COCO results (Tables 2 and 3), the effective receptive field study (Table 9) and the throughput table (Table 8).'

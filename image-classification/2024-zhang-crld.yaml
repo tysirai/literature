@@ -1,0 +1,149 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cross-View Consistency Regularisation for Knowledge Distillation
+  authors:
+  - Weijia Zhang
+  - Dongnan Liu
+  - Weidong Cai
+  - Chao Ma
+  year: 2024
+  venue: Proceedings of the 32nd ACM International Conference on Multimedia
+  doi: 10.1145/3664647.3681206
+  arxiv: '2412.16493'
+method: CRLD
+taxonomy:
+  task: image-classification
+code: https://github.com/arcaninez/crld
+weights: https://github.com/arcaninez/crld
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet20 + CRLD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from ResNet56.
+  protocol_id: null
+  metric: accuracy
+  value: 72.1
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet32 + CRLD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from ResNet110.
+  protocol_id: null
+  metric: accuracy
+  value: 74.42
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet8x4 + CRLD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from ResNet32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + CRLD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from WRN-40-2.
+  protocol_id: null
+  metric: accuracy
+  value: 76.45
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + CRLD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from WRN-40-2.
+  protocol_id: null
+  metric: accuracy
+  value: 75.58
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: VGG8 + CRLD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from VGG13.
+  protocol_id: null
+  metric: accuracy
+  value: 75.27
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet20 + CRLD-NormKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from ResNet56.
+  protocol_id: null
+  metric: accuracy
+  value: 72.08
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet32 + CRLD-NormKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from ResNet110.
+  protocol_id: null
+  metric: accuracy
+  value: 74.59
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet8x4 + CRLD-NormKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from ResNet32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 78.22
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + CRLD-NormKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from WRN-40-2.
+  protocol_id: null
+  metric: accuracy
+  value: 76.49
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + CRLD-NormKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from WRN-40-2.
+  protocol_id: null
+  metric: accuracy
+  value: 75.71
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: VGG8 + CRLD-NormKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 240 epochs. Distillation from VGG13.
+  protocol_id: null
+  metric: accuracy
+  value: 75.48
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + CRLD
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 100 epochs. Distillation from ResNet34.
+  protocol_id: null
+  metric: accuracy
+  value: 72.37
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV1 + CRLD
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 100 epochs. Distillation from ResNet50.
+  protocol_id: null
+  metric: accuracy
+  value: 73.53
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + CRLD-NormKD
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 100 epochs. Distillation from ResNet34.
+  protocol_id: null
+  metric: accuracy
+  value: 72.39
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV1 + CRLD-NormKD
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 100 epochs. Distillation from ResNet50.
+  protocol_id: null
+  metric: accuracy
+  value: 73.74
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. Table 1 (CIFAR-100, homogeneous pairs) is the main comparison and its CRLD and CRLD-NormKD rows are recorded; Table 2 (CIFAR-100, heterogeneous pairs, 12 rows) and Table 3 (Tiny-ImageNet) are not recorded, the first for the limit of 12 rows and the second because Tiny-ImageNet is not a recorded test set. The two CRLD rows printed after MLLD in Tables 1 and 2 use the training configuration of MLLD, which the text marks with a symbol that the extracted text does not carry, so they are not recorded. The baselines, the ablations (Tables 5 to 9) and the reproduced logit-based methods of Table 6 are not recorded. The ImageNet values are top-1 accuracies; the top-5 values of Table 4 are not recorded.

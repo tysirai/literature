@@ -1,0 +1,122 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MOAT: Alternating Mobile Convolution and Attention Brings Strong Vision Models'
+  authors:
+  - Chenglin Yang
+  - Siyuan Qiao
+  - Qihang Yu
+  - Xiaoding Yuan
+  - Yukun Zhu
+  - Alan Yuille
+  - Hartwig Adam
+  - Liang-Chieh Chen
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.01820'
+method: MOAT
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/deeplab2
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MOAT-0
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-1
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-2
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-3
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-3, 512 test size
+  protocol_stated: No extra data. Resolution 512. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 2
+  checked: false
+  notes: Test size 512 (eval size of Table 2). The text of the introduction gives 86.7 for the 190M model without extra data, the same value.
+- dataset: ImageNet-1K
+  method: MOAT-0
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-1
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-2
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-3
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-3, 384 test size
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-3, 512 test size
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 512. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MOAT-4, 512 test size
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 512. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.1
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Table 2 gives 23 MOAT values for ImageNet-1K (12 rows at 224, 384 and 512, and MOAT-4 with ImageNet-22K only); 12 are recorded: the 224 rows, MOAT-3 at 512 without extra data, and MOAT-3 at 384 and 512 and MOAT-4 with ImageNet-22K. Not recorded: the other 384 and 512 values of Table 2, the ImageNet-V2 results of Table 9, tiny-MOAT (Table 5) and the ImageNet-V2 rows of Table 8. The 1K-only 512 row is recorded because the introduction gives the same value.'

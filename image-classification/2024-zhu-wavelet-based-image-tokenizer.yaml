@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Wavelet-Based Image Tokenizer for Vision Transformers
+  authors:
+  - Zhenhai Zhu
+  - Radu Soricut
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.18616'
+method: Wavelet-based image tokenizer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B + coif1-3 wavelet tokenizer
+  protocol_stated: No extra data. Resolution 256.
+  protocol_id: null
+  metric: accuracy
+  value: 83.43
+  source: Table 1
+  checked: false
+  notes: The tokens column of this row is 1024 with H 384.
+- dataset: ImageNet-1K
+  method: ViT-B + db1-4 wavelet tokenizer
+  protocol_stated: No extra data. Resolution 256.
+  protocol_id: null
+  metric: accuracy
+  value: 81.56
+  source: Table 1
+  checked: false
+  notes: The tokens column of this row is 256 with H 384.
+- dataset: ImageNet-1K
+  method: ViT-B + coif1-4 wavelet tokenizer
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 83.14
+  source: Table 2
+  checked: false
+  notes: The tokens column of this row is 1024 with H 384.
+- dataset: ImageNet-1K
+  method: ViT-B + db1-5 wavelet tokenizer
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 81.63
+  source: Table 2
+  checked: false
+  notes: The tokens column of this row is 256 with H 512.
+notes: Read arXiv v1. The paper proposes a wavelet-based image tokenizer as a drop-in replacement for the patch-convolution tokenizer of ViT-B. The patch-convolution baselines (patch/8, patch/16, patch/32), the throughput and parameter columns, and the H, dff and dmodel study of Table 3 are not recorded. The text gives no number of epochs and refers to the training hyper parameters of the ViT paper [17], with Mixup and RandAugment as in [47]. The table rows of the two wavelet variants at each resolution are read from the lines that the text extraction kept together.

@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CoAtNet: Marrying Convolution and Attention for All Data Sizes'
+  authors:
+  - Zihang Dai
+  - Hanxiao Liu
+  - Quoc V. Le
+  - Mingxing Tan
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.04803'
+method: CoAtNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CoAtNet-0
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 4, column 1K only
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-1
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 4, column 1K only
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-2
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 4, column 1K only
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-3
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 4, column 1K only
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-3
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 4, column 1K only
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-2
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. 90 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.1
+  source: Table 4, column 21K+1K
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-3
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. 90 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.6
+  source: Table 4, column 21K+1K
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-4 + PT-RA-E150
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 512. 150 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.56
+  source: Table 4, column 21K+1K
+  checked: false
+  notes: Pre-trained with RandAugment (PT-RA) for 150 epochs.
+- dataset: ImageNet-1K
+  method: CoAtNet-3
+  protocol_stated: 'Extra data: JFT-300M. Resolution 384. 14 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.52
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-4
+  protocol_stated: 'Extra data: JFT-300M. Resolution 512. 14 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.11
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-5
+  protocol_stated: 'Extra data: JFT-300M. Resolution 512. 14 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.77
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CoAtNet-7
+  protocol_stated: 'Extra data: JFT-3B. Resolution 512.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.88
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v2. Table 4 has more CoAtNet rows than the twelve allowed for one test set: the 384 and 512 rows of the ImageNet-1K-only setting, the 384 and 512 rows of the ImageNet-21K setting with PT-RA, and CoAtNet-3 at 512 with JFT-300M (88.81) are not recorded, and the CoAtNet-6 row (JFT-3B, 90.45) of Table 5 is not recorded. The baseline rows of Tables 4 and 5, the ablations (Tables 2, 6, 7 and 8) and the appendix results are not recorded.'

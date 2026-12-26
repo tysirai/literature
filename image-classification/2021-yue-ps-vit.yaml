@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: Vision Transformer with Progressive Sampling
+  authors:
+  - Xiaoyu Yue
+  - Shuyang Sun
+  - Zhanghui Kuang
+  - Meng Wei
+  - Philip Torr
+  - Wayne Zhang
+  - Dahua Lin
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00044
+  arxiv: '2108.01684'
+method: PS-ViT
+taxonomy:
+  task: image-classification
+code: https://github.com/yuexy/PS-ViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: PS-ViT-Ti/14
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: PS-ViT-B/10
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: PS-ViT-B/14
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: PS-ViT-B/18
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: PS-ViT-B/14
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.0
+  source: Table 10
+  checked: false
+  notes: Pre-trained on ImageNet and fine-tuned on CIFAR-10.
+- dataset: CIFAR-100
+  method: PS-ViT-B/14
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.8
+  source: Table 10
+  checked: false
+  notes: Pre-trained on ImageNet and fine-tuned on CIFAR-100.
+notes: 'Read arXiv v1. Table 3 gives the PS-ViT ImageNet models with single center crop testing; Table 10 gives transfer results after ImageNet pre-training, of which the CIFAR-10 and CIFAR-100 values are recorded. The paper does not state the resolution or the epochs of the fine-tuning. Not recorded: the flowers and cars transfer results, the ablations (Tables 5 to 8) and the efficiency table (Table 9), which repeats the Table 3 values.'

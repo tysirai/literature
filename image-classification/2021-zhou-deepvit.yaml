@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeepViT: Towards Deeper Vision Transformer'
+  authors:
+  - Daquan Zhou
+  - Bingyi Kang
+  - Xiaojie Jin
+  - Linjie Yang
+  - Xiaochen Lian
+  - Zihang Jiang
+  - Qibin Hou
+  - Jiashi Feng
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2103.11886'
+method: DeepViT
+taxonomy:
+  task: image-classification
+code: https://github.com/zhoudaquan/dvit_repo
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeepViT-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 6 (also Table 8)
+  checked: false
+- dataset: ImageNet-1K
+  method: DeepViT-S (DeiT recipe)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 6 (also Table 8)
+  checked: false
+  notes: Trained with the DeiT training recipe.
+- dataset: ImageNet-1K
+  method: DeepViT-L
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 6 (also Table 8)
+  checked: false
+- dataset: ImageNet-1K
+  method: DeepViT-L (DeiT recipe)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 6 (also Table 8)
+  checked: false
+  notes: Trained with the DeiT training recipe.
+- dataset: ImageNet-1K
+  method: DeepViT-L (DeiT recipe) 384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 6
+  checked: false
+  notes: Row label reads 384; the text does not describe this row.
+- dataset: ImageNet-1K
+  method: DeepViT-16B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: DeepViT-24B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: DeepViT-32B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 4
+  checked: false
+notes: Read arXiv v4. The models of Table 6 add three convolutional layers for the token embedding, as the paper states. The cited models of Table 6 and 8, the ViT baselines of Tables 1 and 4, the temperature and attention-dropping comparisons (Table 5) and the ablations are not recorded. Section 5.1 gives 300 epochs for the ablation setup, which the Table 4 rows do not restate.

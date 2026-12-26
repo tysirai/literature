@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fixing the train-test resolution discrepancy
+  authors:
+  - Hugo Touvron
+  - Andrea Vedaldi
+  - Matthijs Douze
+  - Hervé Jégou
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1906.06423'
+method: Train-test resolution adaptation
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/FixRes
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Our ResNet-50
+  protocol_stated: No extra data. Resolution 384. Trained for 120 epochs, then fine-tuned for 60 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 2
+  checked: false
+  notes: Test augmentation for the table is the fine-tuning test DA2 of the paper.
+- dataset: ImageNet-1K
+  method: Our ResNet-50 CutMix
+  protocol_stated: No extra data. Resolution 320.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 2
+  checked: false
+  notes: The text does not give the training length of this row.
+- dataset: ImageNet-1K
+  method: Our ResNet-50 Billion-scale@160
+  protocol_stated: 'Extra data: Billion-scale. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 2
+  checked: false
+  notes: The table ticks the extra training data for this row and cites reference 43 (Billion-scale semi-supervised learning); the text does not name the images. Trained at 160, tested at 224.
+- dataset: ImageNet-1K
+  method: Our ResNet-50 Billion-scale@224
+  protocol_stated: 'Extra data: Billion-scale. Resolution 320.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 2
+  checked: false
+  notes: The table ticks the extra training data for this row and cites reference 43; the text does not name the images. Trained at 224, tested at 320.
+- dataset: ImageNet-1K
+  method: Our PNASNet-5
+  protocol_stated: No extra data. Resolution 480.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 2
+  checked: false
+  notes: Trained at 331, tested at 480; the same value is in the PNASNet-5-Large row of Table 1.
+- dataset: ImageNet-1K
+  method: Our ResNeXt-101 32x48d
+  protocol_stated: 'Extra data: IG-940M-1.5k. Resolution 320.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table 2
+  checked: false
+  notes: Trained at 224, tested at 320; the same value is in Table 1.
+notes: 'Read arXiv v4. Recorded: the six rows of the paper''s own models in the state-of-the-art table (Table 2), at the test resolution of that table; the extra-data part follows the check marks of Table 2, and the text names the data only for ResNeXt-101 32x48d. Not recorded: the PNASNet-5-Large and ResNeXt-101 rows of Table 1 (other test resolutions and fine-tuning variants, which the table reports as 82.8 to 83.7 and 85.4 to 86.4), the resolution curves and the appendix tables, and the transfer learning results of Table 3.'

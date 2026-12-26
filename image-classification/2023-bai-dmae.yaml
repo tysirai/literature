@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: Masked Autoencoders Enable Efficient Knowledge Distillers
+  authors:
+  - Yutong Bai
+  - Zeyu Wang
+  - Junfei Xiao
+  - Chen Wei
+  - Huiyu Wang
+  - Alan Yuille
+  - Yuyin Zhou
+  - Cihang Xie
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.02323
+  arxiv: '2208.12256'
+method: DMAE
+taxonomy:
+  task: image-classification
+code: https://github.com/UCSC-VLAA/DMAE
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DMAE-B
+  protocol_stated: No extra data. Resolution not stated. Distillation from MAE ViT-L. 100 pre-training epochs and 100 fine-tuning epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 4 (DMAE-B row)
+  checked: false
+- dataset: ImageNet-1K
+  method: DMAE-S
+  protocol_stated: No extra data. Resolution not stated. Distillation from MAE ViT-L. 100 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.1
+  source: Table 5 (Small student, Large teacher row)
+  checked: false
+- dataset: ImageNet-1K
+  method: DMAE-S
+  protocol_stated: No extra data. Resolution not stated. Distillation from MAE ViT-B. 100 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 5 (Small student, Base teacher row)
+  checked: false
+- dataset: ImageNet-1K
+  method: DMAE-T
+  protocol_stated: No extra data. Resolution not stated. Distillation from MAE ViT-B. 100 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.0
+  source: Table 5 (Tiny student, Base teacher row)
+  checked: false
+- dataset: ImageNet-1K
+  method: DINO + DMAE
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 9 (DINO row, w/ DMAE column)
+  checked: false
+  notes: Backbone and teacher are not stated in the text read. The DINO value without DMAE in the same table is not recorded.
+- dataset: ImageNet-1K
+  method: MoCo-v3 + DMAE
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 9 (MoCo-V3 row, w/ DMAE column)
+  checked: false
+  notes: Backbone and teacher are not stated in the text read. The MoCo-v3 value without DMAE in the same table is not recorded.
+notes: Read arXiv v2. The method distils a masked autoencoder (MAE) pre-trained ViT-L into a student that is pre-trained on ImageNet-1K without labels and then fine-tuned on ImageNet-1K. The MAE and supervised baselines, the other distillation methods, the ablations (Tables 1 to 3 and 8), the limited-label results (Table 6) and the cost table (Table 7) are not recorded. The paper does not name the data of the MAE checkpoint used as teacher; it is taken as ImageNet-1K pre-training of MAE. The backbone of Table 9 is not stated in the text read.

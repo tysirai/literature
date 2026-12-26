@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Aggregated Residual Transformations for Deep Neural Networks
+  authors:
+  - Saining Xie
+  - Ross Girshick
+  - Piotr Dollar
+  - Zhuowen Tu
+  - Kaiming He
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2017.634
+  arxiv: '1611.05431'
+method: ResNeXt
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/ResNeXt
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNeXt-29, 8x64d
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.35
+  source: Table 7
+  checked: false
+  notes: Printed as top-1 error 3.65. Mean of 10 runs, 34.4M parameters.
+- dataset: CIFAR-10
+  method: ResNeXt-29, 16x64d
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.42
+  source: Table 7
+  checked: false
+  notes: Printed as top-1 error 3.58. Mean of 10 runs, 68.1M parameters.
+- dataset: CIFAR-100
+  method: ResNeXt-29, 8x64d
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.23
+  source: Table 7
+  checked: false
+  notes: Printed as top-1 error 17.77. Mean of 10 runs, 34.4M parameters.
+- dataset: CIFAR-100
+  method: ResNeXt-29, 16x64d
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.69
+  source: Table 7
+  checked: false
+  notes: Printed as top-1 error 17.31. Mean of 10 runs, 68.1M parameters.
+- dataset: ImageNet-1K
+  method: ResNeXt-101 (64x4d)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 20.4. Single crop, 224x224.
+- dataset: ImageNet-1K
+  method: ResNeXt-101 (64x4d)
+  protocol_stated: No extra data. Resolution 320.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 19.1. Single crop, 320x320.
+notes: Read the arXiv copy downloaded on 2026-12-26. Table 5 (single crop, the main comparison) gives the ImageNet-1K rows of ResNeXt-101 (64x4d). Table 3 (ablations), Table 4 (the 2x complexity comparison, with ResNeXt-101 32x4d and 2x64d) and Table 6 (models trained on ImageNet-5K and tested on the ImageNet-1K validation set) are not recorded. The CIFAR rows are means of 10 runs (Table 7); the Wide ResNet row of Table 7 is another model.

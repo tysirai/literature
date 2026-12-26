@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: Inception recurrent convolutional neural network for object recognition
+  authors:
+  - Md Zahangir Alom
+  - Mahmudul Hasan
+  - Chris Yakopcic
+  - Tarek M. Taha
+  - Vijayan K. Asari
+  year: 2021
+  venue: Machine Vision and Applications
+  doi: 10.1007/s00138-020-01157-3
+  arxiv: '1704.07709'
+method: IRCNN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: IRCNN+SGD
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Training 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.59
+  source: Table 1, row IRCNN+SGD, column C10
+  checked: false
+  notes: Printed as top-1 error 8.41.
+- dataset: CIFAR-10
+  method: IRCNN+SGD
+  protocol_stated: No extra data. Resolution 32. Training 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.63
+  source: Table 1, row IRCNN+SGD, column C10+
+  checked: false
+  notes: Printed as top-1 error 7.37. Standard augmentation by random horizontal flipping.
+- dataset: CIFAR-100
+  method: IRCNN+SGD
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Training 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.87
+  source: Table 1, row IRCNN+SGD, column C100
+  checked: false
+  notes: Printed as top-1 error 34.13.
+- dataset: CIFAR-100
+  method: IRCNN+SGD
+  protocol_stated: No extra data. Resolution 32. Training 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.78
+  source: Table 1, row IRCNN+SGD, column C100+
+  checked: false
+  notes: Printed as top-1 error 31.22. Standard augmentation by random horizontal flipping.
+- dataset: CIFAR-10
+  method: IRCNN+LSUV+EVE
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Training 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.83
+  source: Table 1, row IRCNN+LSUV+EVE, column C10
+  checked: false
+  notes: Printed as top-1 error 8.17.
+- dataset: CIFAR-10
+  method: IRCNN+LSUV+EVE
+  protocol_stated: No extra data. Resolution 32. Training 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.89
+  source: Table 1, row IRCNN+LSUV+EVE, column C10+
+  checked: false
+  notes: Printed as top-1 error 7.11. Standard augmentation by random horizontal flipping.
+- dataset: CIFAR-100
+  method: IRCNN+LSUV+EVE
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Training 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.13
+  source: Table 1, row IRCNN+LSUV+EVE, column C100
+  checked: false
+  notes: Printed as top-1 error 30.87.
+- dataset: CIFAR-100
+  method: IRCNN+LSUV+EVE
+  protocol_stated: No extra data. Resolution 32. Training 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.76
+  source: Table 1, row IRCNN+LSUV+EVE, column C100+
+  checked: false
+  notes: Printed as top-1 error 28.24. Standard augmentation by random horizontal flipping.
+notes: Read arXiv v1. Table 1 also gives MNIST and SVHN errors for the same two IRCNN models, not recorded here, and the other rows of Table 1 are compared methods. The two rows differ in the optimizer and initialization (SGD with default initialization, or LSUV with EVE), not in the network.

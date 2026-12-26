@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DiracNets: Training Very Deep Neural Networks Without Skip-Connections'
+  authors:
+  - Sergey Zagoruyko
+  - Nikos Komodakis
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1706.00388'
+method: DiracNets
+taxonomy:
+  task: image-classification
+code: https://github.com/szagoruyko/diracnets
+weights: https://github.com/szagoruyko/diracnets
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DiracNet-28-5
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.84
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 5.16. Standard deviation 0.14 over 5 runs.
+- dataset: CIFAR-100
+  method: DiracNet-28-5
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.56
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 23.44. Standard deviation 0.14 over 5 runs.
+- dataset: CIFAR-10
+  method: DiracNet-28-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.25
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 4.75. Standard deviation 0.16 over 5 runs.
+- dataset: CIFAR-100
+  method: DiracNet-28-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.46
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 21.54. Standard deviation 0.18 over 5 runs.
+- dataset: ImageNet-1K
+  method: DiracNet-18
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 69.63
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 30.37.
+- dataset: ImageNet-1K
+  method: DiracNet-34
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.21
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 27.79.
+notes: Read arXiv v2. The VGG, ELU, NIN, ResNet and Wide ResNet rows and the ResNet baselines of Table 3 are not recorded, and so are the top-5 errors. The text of section 3.2 gives 95.25% for DiracNet-28-10, which is 100 minus the printed mean error of Table 2. The text gives no epoch count for CIFAR or ImageNet, so none is recorded.

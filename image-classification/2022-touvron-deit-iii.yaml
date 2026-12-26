@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeiT III: Revenge of the ViT'
+  authors:
+  - Hugo Touvron
+  - Matthieu Cord
+  - Hervé Jégou
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.07118'
+method: DeiT III
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-S + DeiT III
+  protocol_stated: No extra data. Resolution 224. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + DeiT III
+  protocol_stated: No extra data. Resolution 224. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + DeiT III
+  protocol_stated: No extra data. Resolution 384. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 7
+  checked: false
+  notes: Fine-tuned at 384 (the row ViT-B 384 of the table).
+- dataset: ImageNet-1K
+  method: ViT-L + DeiT III
+  protocol_stated: No extra data. Resolution 224. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L + DeiT III
+  protocol_stated: No extra data. Resolution 384. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 7
+  checked: false
+  notes: Fine-tuned at 384.
+- dataset: ImageNet-1K
+  method: ViT-H + DeiT III
+  protocol_stated: No extra data. Resolution 224. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S + DeiT III
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + DeiT III
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + DeiT III
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Pre-trained for 90 epochs, then fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L + DeiT III
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.0
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L + DeiT III
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Pre-trained for 90 epochs, then fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.7
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-H + DeiT III
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.2
+  source: Table 8
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper proposes a training recipe for vision transformers, and its rows are the ViT models of Table 7 (ImageNet-1K only) and Table 8 (ImageNet-21K pre-training), which are the main comparison tables. The row ViT-S 384 of Table 7 (83.4) is left out to keep 12 rows for ImageNet-1K. The competing architectures of Tables 7 and 8 are cited or run by the authors and are not recorded. The ImageNet-V2 values, the resolution study of Table 6, the BERT-like comparison of Table 9, the segmentation results and the transfer results are not recorded. The paper prints no link to code.

@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Blockout: Dynamic Model Selection for Hierarchical Deep Networks'
+  authors:
+  - Calvin Murdock
+  - Zhen Li
+  - Howard Zhou
+  - Tom Duerig
+  year: 2016
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2016.283
+  arxiv: '1512.05246'
+method: Blockout (hard, learned)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: Inception + Blockout (hard, learned)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 65.66
+  source: Table 1 (left and right, 6 clusters, 512 nodes)
+  checked: false
+- dataset: ImageNet-1K
+  method: Inception + Blockout (hard, learned)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.83
+  source: Table 2 (left and right, 6 clusters, 4096 nodes)
+  checked: false
+- dataset: CIFAR-10
+  method: Inception + Blockout (hard, learned)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.55
+  source: Table 3 (2 clusters)
+  checked: false
+notes: Read arXiv v1. The baselines, the variants soft/learned and hard/fixed, and the hyperparameter variants (Table 1 right, Table 2 right) are not recorded; the rows are the full model with the setting of the text. The text of Section 7.1 gives 66.71% for CIFAR-100 with 2048 nodes (Table 1, right), and Section 7.2 gives 74.95% for ImageNet with 8192 nodes (Table 2, right). The ImageNet baseline row is printed with a footnote saying the authors' own implementation reaches 73.43% against 74.8% reported in [10].

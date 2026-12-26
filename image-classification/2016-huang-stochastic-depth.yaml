@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Networks with Stochastic Depth
+  authors:
+  - Gao Huang
+  - Yu Sun
+  - Zhuang Liu
+  - Daniel Sedra
+  - Kilian Weinberger
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1603.09382'
+method: Stochastic depth
+taxonomy:
+  task: image-classification
+code: https://github.com/yueatsprograms/Stochastic_Depth
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-110 + stochastic depth
+  protocol_stated: No extra data. Resolution 32. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.75
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 5.25. The depth of 110 layers is taken from the comparison with the 1202-layer network in Section 4.
+- dataset: CIFAR-100
+  method: ResNet-110 + stochastic depth
+  protocol_stated: No extra data. Resolution 32. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.02
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.98. The depth of 110 layers is taken from the comparison with the 1202-layer network in Section 4.
+- dataset: CIFAR-10
+  method: ResNet-1202 + stochastic depth
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.09
+  source: Section 4, CIFAR-10 text
+  checked: false
+  notes: 'Printed as top-1 error 4.91. Only in the text: footnote 2 says the 1202-layer network is not in Table 1.'
+- dataset: CIFAR-10
+  method: ResNet + stochastic depth
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 88.34
+  source: Section 4, CIFAR-10 text
+  checked: false
+  notes: Printed as top-1 error 11.66. Only in the text. The depth is not stated for this experiment.
+- dataset: CIFAR-100
+  method: ResNet + stochastic depth
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 62.2
+  source: Section 4, CIFAR-100 text
+  checked: false
+  notes: Printed as top-1 error 37.8. Only in the text. The depth is not stated for this experiment.
+- dataset: ImageNet-1K
+  method: ResNet-152 + stochastic depth
+  protocol_stated: No extra data. Resolution not stated. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.02
+  source: Table 1, Section 4 ImageNet text
+  checked: false
+  notes: Printed as top-1 error 21.98. The paper does not say top-1 or top-5 and calls it the validation error on ILSVRC 2012; it is taken as top-1. The 120 epochs are 90 epochs and 30 more after the learning rate was lowered at epoch 90.
+notes: Read arXiv v3. The constant depth ResNet rows of Table 1 are baselines, and so are the cited methods and the SVHN column. The 90-epoch ImageNet error of stochastic depth (23.38, Section 4) and the constant depth baseline for 120 epochs (21.78) are not recorded. The CIFAR models are trained on 45,000 images, with 5,000 held out for validation, and tested on the usual 10,000 test images.

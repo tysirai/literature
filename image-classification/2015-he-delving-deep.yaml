@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification'
+  authors:
+  - Kaiming He
+  - Xiangyu Zhang
+  - Shaoqing Ren
+  - Jian Sun
+  year: 2015
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2015.123
+  arxiv: '1502.01852'
+method: PReLU-net
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: A, PReLU
+  protocol_stated: No extra data. Resolution 224. Multi-crop test. Trained for about 80 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.03
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 22.97.
+- dataset: ImageNet-1K
+  method: B, PReLU
+  protocol_stated: No extra data. Resolution 224. Multi-crop test. Trained for about 80 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.15
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 22.85.
+- dataset: ImageNet-1K
+  method: C, PReLU
+  protocol_stated: No extra data. Resolution 224. Multi-crop test. Trained for about 80 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.41
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 21.59.
+notes: Read arXiv v1. Table 6 is the single-model comparison with multi-scale and dense testing, and its three PReLU networks are recorded. The 10-view results of the same networks (Table 5, top-1 errors 25.59, 25.53 and 24.27) are not recorded, nor are the ReLU counterparts (Tables 4 and 6), the small-model study of Table 2, the top-5 errors and the multi-model result of Table 7. The training uses scale jitter from 256 to 512 and no extra data.

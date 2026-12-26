@@ -1,0 +1,120 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'UniFormer: Unifying Convolution and Self-Attention for Visual Recognition'
+  authors:
+  - Kunchang Li
+  - Yali Wang
+  - Junhao Zhang
+  - Peng Gao
+  - Guanglu Song
+  - Yu Liu
+  - Hongsheng Li
+  - Yu Qiao
+  year: 2023
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2023.3282631
+  arxiv: '2201.09450'
+method: UniFormer
+taxonomy:
+  task: image-classification
+code: https://github.com/Sense-X/UniFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: UniFormer-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: UniFormer-S + Token Labeling
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 2
+  checked: false
+  notes: 'Token Labeling of LV-ViT: an auxiliary loss on the tokens.'
+- dataset: ImageNet-1K
+  method: UniFormer-S + Token Labeling
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 2
+  checked: false
+  notes: Test size 384, fine-tuned at 384 according to the text. Token Labeling marked by the star.
+- dataset: ImageNet-1K
+  method: UniFormer-S (overlapped patch embedding)
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 2
+  checked: false
+  notes: Overlapped patch embedding and more blocks, as the caption says for UniFormer-S. The row has 24M parameters.
+- dataset: ImageNet-1K
+  method: UniFormer-S (overlapped patch embedding) + Token Labeling
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 2
+  checked: false
+  notes: Overlapped patch embedding and more blocks.
+- dataset: ImageNet-1K
+  method: UniFormer-S (overlapped patch embedding) + Token Labeling
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 2
+  checked: false
+  notes: Overlapped patch embedding and more blocks. Test size 384, fine-tuned at 384 according to the text.
+- dataset: ImageNet-1K
+  method: UniFormer-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: UniFormer-B + Token Labeling
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: UniFormer-B + Token Labeling
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 2
+  checked: false
+  notes: Test size 384, fine-tuned at 384 according to the text.
+- dataset: ImageNet-1K
+  method: UniFormer-L + Token Labeling
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: UniFormer-L + Token Labeling
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 2
+  checked: false
+  notes: Test size 384, fine-tuned at 384 according to the text, as the Section 6.1 text states.
+notes: Read arXiv v3. Table 2 (comparison on ImageNet) gives 11 UniFormer rows, all recorded, which is the cap of 12 for one test set. The lightweight UniFormer-XXS and -XS rows of Table 11 (up to 82.0), the video, detection and segmentation results, and the ablations are not recorded. The table marks rows with a star for token labeling and a dagger, and the caption defines the dagger as a RegNet-16GF teacher while the text uses the dagger for the 83.4 model; the teacher is therefore not written in the protocols of the rows marked with a dagger.

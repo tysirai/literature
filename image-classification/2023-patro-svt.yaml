@@ -1,0 +1,129 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Scattering Vision Transformer: Spectral Mixing Matters'
+  authors:
+  - Badri N. Patro
+  - Vijay Srinivas Agneeswaran
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2311.01310'
+method: SVT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SVT-H-S
+  protocol_stated: No extra data. Resolution 224. 320 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 1 (SVT-H-S row, not starred)
+  checked: false
+- dataset: ImageNet-1K
+  method: SVT-H-S with token labeling
+  protocol_stated: No extra data. Resolution 224. 320 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 1 (SVT-H-S* (Ours) row)
+  checked: false
+  notes: 'Starred row: token labeling objective with MixToken and a convolutional stem.'
+- dataset: ImageNet-1K
+  method: SVT-H-B with token labeling
+  protocol_stated: No extra data. Resolution 224. 320 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 1 (SVT-H-B* (Ours) row)
+  checked: false
+  notes: 'Starred row: token labeling objective with MixToken and a convolutional stem.'
+- dataset: ImageNet-1K
+  method: SVT-H-L with token labeling
+  protocol_stated: No extra data. Resolution 224. 320 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 1 (SVT-H-L* (Ours) row)
+  checked: false
+  notes: 'Starred row: token labeling objective with MixToken and a convolutional stem.'
+- dataset: ImageNet-1K
+  method: SVT-T
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 14 (SVT-T row)
+  checked: false
+- dataset: ImageNet-1K
+  method: SVT-XS
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 14 (SVT-XS row, 224)
+  checked: false
+- dataset: ImageNet-1K
+  method: SVT-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 14 (SVT-S row, 224)
+  checked: false
+- dataset: ImageNet-1K
+  method: SVT-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 14 (SVT-B row, 224)
+  checked: false
+- dataset: ImageNet-1K
+  method: SVT-XS at 384
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs at 384 from the 224 model.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 14 (SVT-XS384 row)
+  checked: false
+- dataset: ImageNet-1K
+  method: SVT-S at 384
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs at 384 from the 224 model.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 14 (SVT-S384 row)
+  checked: false
+  notes: The text gives 83.0 for this model.
+- dataset: ImageNet-1K
+  method: SVT-B at 384
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs at 384 from the 224 model.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 14 (SVT-B384 row)
+  checked: false
+- dataset: CIFAR-10
+  method: SVT-H-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.22
+  source: Table 4 (SVT-H-B row, CIFAR 10)
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned. The text gives 99.1.
+- dataset: CIFAR-100
+  method: SVT-H-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.2
+  source: Table 4 (SVT-H-B row, CIFAR 100)
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned. The text gives 91.3.
+notes: Read arXiv v2. The recorded ImageNet-1K values are the SVT-H rows of Table 1 (the starred rows use the token labeling objective with MixToken and a convolutional stem), the vanilla SVT rows of Table 14, and the transfer results of SVT-H-B (Table 4). The text gives 99.1, 91.3, 98.9 and 93.7 for the transfer results and 83.0 for SVT-S at 384, while the tables give 99.22, 91.2, 98.9, 93.6 and 83.1; the table values are recorded. The rows of other models, the ablations (Tables 2, 3, 6 and 10), the latency and invertibility tables, the detection and segmentation results and the project page are not recorded. The 320 epochs are the ImageNet-1K setting of the appendix.

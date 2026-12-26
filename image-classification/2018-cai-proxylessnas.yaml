@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ProxylessNAS: Direct Neural Architecture Search on Target Task and Hardware'
+  authors:
+  - Han Cai
+  - Ligeng Zhu
+  - Song Han
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1812.00332'
+method: ProxylessNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/MIT-HAN-LAB/ProxylessNAS
+weights: https://github.com/MIT-HAN-LAB/ProxylessNAS
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Proxyless-G
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.92
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.08. Trained with Cutout (c/o in Table 1).
+- dataset: CIFAR-10
+  method: Proxyless-R
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.7
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.30. Trained with Cutout (c/o in Table 1).
+- dataset: ImageNet-1K
+  method: Proxyless-G (mobile)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Proxyless-G + LL
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Proxyless-R (mobile)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Proxyless (GPU)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 3
+  checked: false
+  notes: The same value is in Table 4.
+- dataset: ImageNet-1K
+  method: Proxyless (CPU)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. Search cost and latency values are not recorded. The mobile model of Table 4 has the same top-1 value as Proxyless-R (mobile) of Table 2 and is not recorded again. The architectures are searched on CIFAR-10 and on ImageNet directly.

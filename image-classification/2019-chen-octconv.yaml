@@ -1,0 +1,126 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Drop an Octave: Reducing Spatial Redundancy in Convolutional Neural Networks With Octave Convolution'
+  authors:
+  - Yunpeng Chen
+  - Haoqi Fan
+  - Bing Xu
+  - Zhicheng Yan
+  - Yannis Kalantidis
+  - Marcus Rohrbach
+  - Yan Shuicheng
+  - Jiashi Feng
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00353
+  arxiv: '1904.05049'
+method: OctConv
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/OctConv
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Oct-ResNet-26 (ours), ratio 0.25
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: Oct-ResNet-50 (ours), ratio 0.5
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: Oct-ResNet-50 (ours) + GloRe (+3 blocks Res4), ratio 0.5
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: Oct-ResNeXt-50 (32x4d) (ours), ratio 0.25
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: Oct-ResNeXt-101 (32x4d) (ours), ratio 0.25
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: Oct-ResNet-50 (ours), ratio 0.5, +3 blocks
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 4
+  checked: false
+  notes: The +3 blocks are the extra blocks of the bL-Net setting that the paper compares with.
+- dataset: ImageNet-1K
+  method: Oct-ResNeXt-50 (32x4d) (ours), ratio 0.5, +3 blocks
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 4
+  checked: false
+  notes: The +3 blocks are the extra blocks of the bL-Net setting that the paper compares with.
+- dataset: ImageNet-1K
+  method: Oct-ResNeXt-50 (32x4d) (ours), ratio 0.5
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: Oct-ResNeXt-101 (32x4d) (ours), ratio 0.5, +1 block, 40.1M parameters
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 4
+  checked: false
+  notes: The table prints 40.1 M parameters for this row.
+- dataset: ImageNet-1K
+  method: Oct-ResNeXt-101 (32x4d) (ours), ratio 0.5, +1 block, 44.2M parameters
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: Oct-ResNet-152 (ours), ratio 0.125
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 5
+  checked: false
+  notes: Test at 224 x 224 as printed in the table header.
+- dataset: ImageNet-1K
+  method: Oct-ResNet-152 + SE3 (ours), ratio 0.125
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 5
+  checked: false
+  notes: Test at 224 x 224 as printed in the table header.
+notes: 'Read arXiv v3. The paper also reports video action recognition on Kinetics (Table 6 and the text of Section 4.4); those values are not recorded. Recorded: ten rows of the medium-size table (Table 4) and the two Oct-ResNet-152 rows at 224 test resolution (Table 5), which keeps the list within 12 rows; not recorded are the small-model rows (Table 3), the 320 test rows of Table 5 (82.3 and 82.9), the ResNet-50 ratio sweep (Table 2), and the Oct-ResNeXt-101 row with ratio 0.5 and 78.9 (Table 4, last row). The text says the best ResNet-152 adopts label smoothing and mixup, without naming the row.'

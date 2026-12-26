@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: How to Train Vision Transformer on Small-scale Datasets?
+  authors:
+  - Hanan Gani
+  - Muzammal Naseer
+  - Mohammad Yaqub
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.07240'
+method: Low-resolution View Prediction
+taxonomy:
+  task: image-classification
+code: https://github.com/hananshafi/vits-for-small-scale-datasets
+weights: https://github.com/hananshafi/vits-for-small-scale-datasets
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ViT + low-resolution view prediction
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.41
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: Swin + low-resolution view prediction
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.18
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: CaiT + low-resolution view prediction
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.42
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: Swin + low-resolution view prediction at 224x224
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.04
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: ViT + low-resolution view prediction
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.15
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: Swin + low-resolution view prediction
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.95
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: CaiT + low-resolution view prediction
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.79
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: Swin + low-resolution view prediction at 224x224
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.46
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. Tiny-ImageNet, CINIC10 and SVHN values of Table 3, the fine-grained Aircraft and Cars values of Table 5, the corruption errors of Table 6, the ablations and the baselines are not recorded. The self-supervised pre-training runs on the training images of the same dataset, so it is not extra data.

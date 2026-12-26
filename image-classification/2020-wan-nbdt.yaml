@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NBDT: Neural-Backed Decision Trees'
+  authors:
+  - Alvin Wan
+  - Lisa Dunlap
+  - Daniel Ho
+  - Jihan Yin
+  - Scott Lee
+  - Henry Jin
+  - Suzanne Petryk
+  - Sarah Adel Bargal
+  - Joseph E. Gonzalez
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2004.00221'
+method: NBDT
+taxonomy:
+  task: image-classification
+code: https://github.com/alvinwan/neural-backed-decision-trees
+weights: https://github.com/alvinwan/neural-backed-decision-trees
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: NBDT-S WideResNet-28x10
+  protocol_stated: Extra data not stated. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.55
+  source: Table 1 (NBDT-S (Ours), WideResNet28x10)
+  checked: false
+  notes: Baseline not reproduced, so a pretrained checkpoint was fine-tuned (Appendix E); the data of the checkpoint is not named.
+- dataset: CIFAR-100
+  method: NBDT-S WideResNet-28x10
+  protocol_stated: Extra data not stated. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.97
+  source: Table 1 (NBDT-S (Ours), WideResNet28x10)
+  checked: false
+  notes: Baseline not reproduced, so a pretrained checkpoint was fine-tuned (Appendix E); the data of the checkpoint is not named.
+- dataset: CIFAR-10
+  method: NBDT-S ResNet18
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.82
+  source: Table 1 (NBDT-S (Ours), ResNet18)
+  checked: false
+  notes: Retrained with the tree supervision loss (Appendix E).
+- dataset: CIFAR-100
+  method: NBDT-S ResNet18
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.09
+  source: Table 1 (NBDT-S (Ours), ResNet18)
+  checked: false
+  notes: Retrained with the tree supervision loss (Appendix E).
+- dataset: ImageNet-1K
+  method: NBDT EfficientNet-EdgeTPU-Small
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Figure 3 (table in the figure, row Explainable Acc)
+  checked: false
+  notes: Explainable Acc of NBDT (ours); the original EfficientNet accuracy in the same table is 77.23. Retrained from scratch (Appendix E); single model.
+- dataset: ImageNet-1K
+  method: NBDT ResNet18
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 61.26
+  source: Figure 3 (table in the figure, row Explainable Acc)
+  checked: false
+  notes: Explainable Acc of NBDT (ours); the original ResNet18 accuracy in the same table is 60.76.
+notes: Read arXiv v3. The paper also reports TinyImageNet, the hard-inference variant NBDT-H (Table 7 of the appendix), the mid-training hierarchy and the generalization to unseen classes; these are not recorded. The NN baselines and the cited decision-tree methods of Table 1 are not recorded, and the ImageNet values are from Figure 3, a table drawn inside the figure that the text calls Table 3.

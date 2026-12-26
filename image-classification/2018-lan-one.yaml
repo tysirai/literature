@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: Knowledge Distillation by On-the-Fly Native Ensemble
+  authors:
+  - Xu Lan
+  - Xiatian Zhu
+  - Shaogang Gong
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1806.04606'
+method: ONE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-32 + ONE
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.01
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 5.99. Average of the branch outputs, standard deviation 0.05.
+- dataset: CIFAR-10
+  method: ResNet-110 + ONE
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.83
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 5.17. Average of the branch outputs, standard deviation 0.07.
+- dataset: CIFAR-10
+  method: ResNeXt-29 (8x64d) + ONE
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.55
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.45. Average of the branch outputs, standard deviation 0.04.
+- dataset: CIFAR-10
+  method: DenseNet-BC (L=190, k=40) + ONE
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.87
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.13. Average of the branch outputs, standard deviation 0.07.
+- dataset: CIFAR-100
+  method: ResNet-32 + ONE
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.39
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 26.61. Average of the branch outputs, standard deviation 0.06.
+- dataset: CIFAR-100
+  method: ResNet-110 + ONE
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.38
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 21.62. Average of the branch outputs, standard deviation 0.26.
+- dataset: CIFAR-100
+  method: ResNeXt-29 (8x64d) + ONE
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.93
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 16.07. Average of the branch outputs, standard deviation 0.08.
+- dataset: CIFAR-100
+  method: DenseNet-BC (L=190, k=40) + ONE
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.65
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 16.35. Average of the branch outputs, standard deviation 0.05.
+- dataset: ImageNet-1K
+  method: ResNet-18 + ONE
+  protocol_stated: No extra data. Resolution not stated. Trained 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.55
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 29.45. Average of the branch outputs, standard deviation 0.23.
+- dataset: ImageNet-1K
+  method: ResNeXt-50 + ONE
+  protocol_stated: No extra data. Resolution not stated. Trained 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.15
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 21.85. Average of the branch outputs, standard deviation 0.07.
+- dataset: ImageNet-1K
+  method: SeNet-ResNet-18 + ONE
+  protocol_stated: No extra data. Resolution not stated. Trained 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.98
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 29.02. Average of the branch outputs, standard deviation 0.17.
+notes: Read arXiv v2. The results are the average of the branch outputs of one trained network, as the paper reports them. The rows of the other methods (knowledge distillation, deep mutual learning, the ensembles of Tables 3 and 4), the SVHN results, the top-5 errors and the ablations are not recorded.

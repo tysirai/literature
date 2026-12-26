@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Shake-Shake regularization
+  authors:
+  - Xavier Gastaldi
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1705.07485'
+method: Shake-Shake regularization
+taxonomy:
+  task: image-classification
+code: https://github.com/xgastaldi/shake-shake
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: 26 2x32d ResNet + Shake-Even
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.53
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.47.
+- dataset: CIFAR-10
+  method: 26 2x64d ResNet + Shake-Shake
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.02
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.98.
+- dataset: CIFAR-10
+  method: 26 2x96d ResNet + Shake-Shake
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.14
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.86. The text gives the same value as the average of 5 runs, median 2.87, minimum 2.72, maximum 2.95.
+- dataset: CIFAR-100
+  method: 29 2x4x64d ResNeXt + Shake-Even
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.15
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 15.85. The text gives the same value as the average of 3 runs, median 15.85.
+notes: 'Read arXiv v2. Tables 1 and 2 hold the forward and backward variants of the method. One row is recorded for each backbone: the Image-level variant with the lowest error in Table 1 (Shake-Even Image for the 26 2x32d network, where Shake-Even Batch also gives 3.47; Shake-Shake Image for 26 2x64d and 26 2x96d) and in Table 2 (Shake-Even Image for 29 2x4x64d). The other variants, the Even-Even baselines, the cited models of Table 3 and the cutout results of the text are not recorded.'

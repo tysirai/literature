@@ -1,0 +1,150 @@
+schema: literature/1
+paper:
+  type: method
+  title: Going deeper with Image Transformers
+  authors:
+  - Hugo Touvron
+  - Matthieu Cord
+  - Alexandre Sablayrolles
+  - Gabriel Synnaeve
+  - Herve Jegou
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00010
+  arxiv: '2103.17239'
+method: CaiT
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/deit
+weights: https://github.com/facebookresearch/deit
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CaiT-S36
+  protocol_stated: No extra data. Resolution 224. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CaiT-S36 at 384
+  protocol_stated: No extra data. Resolution 384. Trained for 400 epochs at 224, then fine-tuned at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CaiT-S48 at 384
+  protocol_stated: No extra data. Resolution 384. Trained for 400 epochs at 224, then fine-tuned at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CaiT-S36 distilled
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CaiT-S36 at 384, distilled
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF. Trained for 400 epochs at 224, then fine-tuned at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CaiT-M36 at 384, distilled
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF. Trained for 400 epochs at 224, then fine-tuned at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 86.1
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CaiT-M36 at 448, distilled
+  protocol_stated: No extra data. Resolution 448. Distillation from RegNetY-16GF. Trained for 400 epochs at 224, then fine-tuned at 448.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: CaiT-M48 at 448, distilled
+  protocol_stated: No extra data. Resolution 448. Distillation from RegNetY-16GF. Trained for 400 epochs at 224, then fine-tuned at 448.
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 5
+  checked: false
+- dataset: CIFAR-10
+  method: CaiT-S-36
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.2
+  source: Table 7
+  checked: false
+- dataset: CIFAR-10
+  method: CaiT-M-36
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.3
+  source: Table 7
+  checked: false
+- dataset: CIFAR-10
+  method: CaiT-S-36 distilled
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation from RegNetY-16GF. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.2
+  source: Table 7
+  checked: false
+- dataset: CIFAR-10
+  method: CaiT-M-36 distilled
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation from RegNetY-16GF. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.4
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: CaiT-S-36
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 92.2
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: CaiT-M-36
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.3
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: CaiT-S-36 distilled
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation from RegNetY-16GF. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 92.2
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: CaiT-M-36 distilled
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation from RegNetY-16GF. Fine-tuned for 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.1
+  source: Table 7
+  checked: false
+notes: Read arXiv v2. Table 5 gives the eight CaiT rows of the main ImageNet comparison, and those rows are recorded; the other CaiT models of Table 3 are not. Table 7 gives CIFAR-10 and CIFAR-100 transfer results of four CaiT models after ImageNet pre-training; the text says these fine-tunes did not use distillation, so the distillation of the marked rows applies to pre-training only. The ImageNet-Real and ImageNet-V2 columns, the ablations and the cited models of Table 5 are not recorded.

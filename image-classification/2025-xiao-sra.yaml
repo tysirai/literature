@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sample-Aware RandAugment: Search-Free Automatic Data Augmentation for Effective Image Recognition'
+  authors:
+  - Anqi Xiao
+  - Weichen Yu
+  - Hongyuan Yu
+  year: 2025
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-025-02536-x
+  arxiv: '2508.08004'
+method: SRA
+taxonomy:
+  task: image-classification
+code: https://github.com/ainieli/Sample-awareRandAugment
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-10 + SRA
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.67
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.02.
+- dataset: CIFAR-10
+  method: SS-26-2x96d + SRA
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.36
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.08.
+- dataset: CIFAR-100
+  method: WRN-28-10 + SRA
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.64
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.04.
+- dataset: CIFAR-100
+  method: SS-26-2x96d + SRA
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.74
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.05.
+- dataset: ImageNet-1K
+  method: ResNet-50 + SRA
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.31
+  source: Table 3
+  checked: false
+  notes: Without label smoothing. Standard deviation 0.09.
+- dataset: ImageNet-1K
+  method: ResNet-200 + SRA
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.11
+  source: Table 3
+  checked: false
+  notes: Without label smoothing. Standard deviation 0.09.
+- dataset: ImageNet-1K
+  method: ResNet-50 + SRA (label smoothing)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.83
+  source: Table 3
+  checked: false
+  notes: With label smoothing. Standard deviation 0.07.
+- dataset: ImageNet-1K
+  method: ResNet-200 + SRA (label smoothing)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 3
+  checked: false
+  notes: With label smoothing. Standard deviation 0.05.
+- dataset: ImageNet-1K
+  method: DeiT-T + SRA
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.06
+  source: Table 4
+  checked: false
+  notes: Setting with gamma (the full method); label smoothing 0.1 by Table A1. Standard deviation 0.10.
+- dataset: ImageNet-1K
+  method: Swin-T + SRA
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.31
+  source: Table 4
+  checked: false
+  notes: Setting with gamma (the full method); label smoothing 0.1 by Table A1. Standard deviation 0.03.
+- dataset: ImageNet-1K
+  method: VMamba-T + SRA
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.89
+  source: Table 4
+  checked: false
+  notes: Setting with gamma (the full method); label smoothing 0.1 by Table A1. Standard deviation 0.04.
+notes: Read arXiv v1. The paper proposes Sample-aware RandAugment (SRA), a search-free augmentation policy, evaluated with means of three seeds. Table 2 (CIFAR), Table 3 (ResNet-50 and ResNet-200) and the rows with gamma in Table 4 are recorded. The rows without gamma, the Food101 and ImageNet-LT results (Tables 5 and 6), the Tied Augment and Batch Augment combinations (Tables 7 and 8), the COCO detection results (Table 9), the ablations and the Top-5 values of Table 4 are not recorded.

@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CondConv: Conditionally Parameterized Convolutions for Efficient Inference'
+  authors:
+  - Brandon Yang
+  - Gabriel Bender
+  - Quoc V. Le
+  - Jiquan Ngiam
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1904.04971'
+method: CondConv
+taxonomy:
+  task: image-classification
+code: https://github.com/tensorflow/tpu/tree/master/models/official/efficientnet/condconv
+weights: https://github.com/tensorflow/tpu/tree/master/models/official/efficientnet/condconv
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CondConv-MobileNetV1 (1.0x)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 1, CondConv column, row MobileNetV1 (1.0x)
+  checked: false
+- dataset: ImageNet-1K
+  method: CondConv-MobileNetV2 (1.0x)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 1, CondConv column, row MobileNetV2 (1.0x)
+  checked: false
+- dataset: ImageNet-1K
+  method: CondConv-MnasNet-A1
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 1, CondConv column, row MnasNet-A1
+  checked: false
+- dataset: ImageNet-1K
+  method: CondConv-ResNet-50
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 1, CondConv column, row ResNet-50
+  checked: false
+- dataset: ImageNet-1K
+  method: CondConv-EfficientNet-B0
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 1, CondConv column, row EfficientNet-B0
+  checked: false
+- dataset: ImageNet-1K
+  method: CondConv-EfficientNet-B0-depth
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Section 4.1 text
+  checked: false
+notes: Read arXiv v3. Table 1 gives the CondConv models; the baseline columns, which are the paper's re-implementations, are not recorded. The CondConv-EfficientNet-B0-depth value (79.5) is given in the text and recorded. The ablations of Tables 3 and 4 (MobileNetV1 0.25x), the COCO detection results of Table 2 and the figures are not recorded. The paper does not state the number of training epochs in its text.

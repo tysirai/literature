@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Mamba-Adaptor: State Space Model Adaptor for Visual Recognition'
+  authors:
+  - Fei Xie
+  - Jiahao Nie
+  - Yujin Tan
+  - Wenkang Zhang
+  - Hongshen Zhao
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.01874
+  arxiv: '2505.12685'
+method: Mamba-Adaptor
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Mamba-Adaptor-b1
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Mamba-Adaptor-b2
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 1
+  checked: false
+  notes: Section 4.1 text gives 82.9 for this model.
+- dataset: ImageNet-1K
+  method: Adaptor-VMamba-T
+  protocol_stated: No extra data. Resolution not stated. Trained for 10 additional epochs after the pre-trained VMamba baseline.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 3
+  checked: false
+  notes: Booster on the pre-trained VMamba-T baseline (82.6 in Table 3, not recorded).
+- dataset: ImageNet-1K
+  method: Adaptor-VMamba-S
+  protocol_stated: No extra data. Resolution not stated. Trained for 10 additional epochs after the pre-trained VMamba baseline.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 3
+  checked: false
+  notes: Booster on the pre-trained VMamba-S baseline (not recorded).
+- dataset: ImageNet-1K
+  method: Adaptor-VMamba-B
+  protocol_stated: No extra data. Resolution not stated. Trained for 10 additional epochs after the pre-trained VMamba baseline.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 3
+  checked: false
+  notes: Booster on the pre-trained VMamba-B baseline (not recorded).
+notes: Read arXiv v1. The paper proposes Mamba-Adaptor, an adaptor for Vision Mamba models, evaluated on ImageNet-1K classification, COCO detection, transfer learning and as a booster. The text of Section 4.1 gives 82.9 for Mamba-Adaptor-b2 where Table 1 gives 83.0. The COCO results (Table 2), the transfer results (Tables 4 to 7), the ablations and the rows of other models are not recorded.

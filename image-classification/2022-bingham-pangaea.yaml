@@ -1,0 +1,82 @@
+schema: literature/1
+paper:
+  type: method
+  title: Discovering Parametric Activation Functions
+  authors:
+  - Garrett Bingham
+  - Risto Miikkulainen
+  year: 2022
+  venue: Neural Networks
+  doi: 10.1016/j.neunet.2022.01.001
+  arxiv: '2006.03179'
+method: PANGAEA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-10-4 + PANGAEA
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.2
+  source: Table 2
+  checked: false
+  notes: 'Top specialized function for WRN-10-4 (bold in Table 2): log(sigma(alpha x)) times beta arcsinh(x).'
+- dataset: CIFAR-100
+  method: ResNet-v1-56 + PANGAEA
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.01
+  source: Table 2
+  checked: false
+  notes: 'Top specialized function for ResNet-v1-56 (bold in Table 2): alpha x minus beta log(sigma(gamma x)).'
+- dataset: CIFAR-100
+  method: ResNet-v2-56 + PANGAEA
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.61
+  source: Table 2
+  checked: false
+  notes: 'Top specialized function for ResNet-v2-56 (bold in Table 2): Softplus(ELU(x)).'
+- dataset: CIFAR-100
+  method: WRN-16-8 + PANGAEA
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.36
+  source: Table 6
+  checked: false
+  notes: The WRN-10-4 function of Table 2 on the larger WRN-16-8.
+- dataset: CIFAR-100
+  method: ResNet-v1-110 + PANGAEA
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.85
+  source: Table 6
+  checked: false
+  notes: The ResNet-v1-56 function of Table 2 on the larger ResNet-v1-110.
+- dataset: CIFAR-100
+  method: ResNet-v2-110 + PANGAEA
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.14
+  source: Table 6
+  checked: false
+  notes: The ResNet-v2-56 function of Table 2 on the larger ResNet-v2-110.
+- dataset: CIFAR-10
+  method: All-CNN-C + PANGAEA
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.77
+  source: Table 7
+  checked: false
+  notes: Function ReLU(|ReLU(x)|), as the text of Section 6.5 reports the improvement from 88.47 to 92.77.
+notes: Read arXiv v5. The CIFAR-100 rows are the best specialized activation function of each architecture from Table 2 and their evaluation on the larger networks of Table 6; the CIFAR-10 row is the All-CNN-C experiment of Section 6.5. The rows of the general and baseline activation functions, the random search and nonparametric evolution (Table 3), the parameter ablations (Tables 4 and 5), the per-channel and per-layer runs (Tables 8 and 9) and the ReLU rows are not recorded.

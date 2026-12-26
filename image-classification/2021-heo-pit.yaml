@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking Spatial Dimensions of Vision Transformers
+  authors:
+  - Byeongho Heo
+  - Sangdoo Yun
+  - Dongyoon Han
+  - Sanghyuk Chun
+  - Junsuk Choe
+  - Seong Joon Oh
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01172
+  arxiv: '2103.16302'
+method: PiT
+taxonomy:
+  task: image-classification
+code: https://github.com/naver-ai/pit
+weights: https://github.com/naver-ai/pit
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: PiT-Ti + DeiT recipe
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 2 (also Table 3)
+  checked: false
+- dataset: ImageNet-1K
+  method: PiT-Ti + distillation
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 2 (also Table 3)
+  checked: false
+- dataset: ImageNet-1K
+  method: PiT-XS + DeiT recipe
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.1
+  source: Table 2 (also Table 3)
+  checked: false
+- dataset: ImageNet-1K
+  method: PiT-XS + distillation
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 2 (also Table 3)
+  checked: false
+- dataset: ImageNet-1K
+  method: PiT-S + DeiT recipe
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 2 (also Table 3)
+  checked: false
+- dataset: ImageNet-1K
+  method: PiT-S + distillation
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 2 (also Table 3)
+  checked: false
+- dataset: ImageNet-1K
+  method: PiT-B + DeiT recipe
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 2 (also Table 3)
+  checked: false
+- dataset: ImageNet-1K
+  method: PiT-B + distillation
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 2 (also Table 3)
+  checked: false
+notes: Read arXiv v2. Table 2 also gives the Vanilla and +CutMix settings (100 epochs) of the same four models; they are not recorded so that the main table (the DeiT and distillation settings, which Table 3 repeats) stays within 12 rows. Table 3 holds cited CNN and ViT values, and Tables 4 to 6 (1000 epochs, COCO detection, robustness) are not recorded.

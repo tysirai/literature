@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CanViT: Toward Active-Vision Foundation Models'
+  authors:
+  - Yohaï-Eliel Berreby
+  - Sabrina Du
+  - Audrey Durand
+  - B. Suresh Krishna
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.22570'
+method: CanViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CanViT-B
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels. Distillation from DINOv3 ViT-B. 20 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.51
+  source: Table 9
+  checked: false
+  notes: End-to-end fine-tuning (LP-FT) with the C2F glimpse policy at timestep t=20 on a 32 x 32 canvas. Table 1 prints 84.5 for this setting. Table 17 gives 84.44 for the same setting in a JAX rerun (Appendix H.1).
+- dataset: ImageNet-1K
+  method: CanViT-B
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels. Distillation from DINOv3 ViT-B. 20 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.44
+  source: Table 17
+  checked: false
+  notes: Appendix H.1, LP-FT with the C2F policy at t=20 on a 32 x 32 canvas, IN21k-pretrained checkpoint. Table 9 gives 84.51 for the same setting.
+notes: Read arXiv v3. The paper also reports frozen linear-probe accuracies (81.1 in Table 1, 81.13 in Table 17), ADE20K segmentation and an IN1k-pretrained checkpoint (Table 17, Tables 19 and 20), which are not recorded. The caption of Table 1 marks its IN1k column as frozen weights with linear probing, while the text and Table 9 give 84.5 after fine-tuning; the fine-tuned values are recorded. The paper pretrains on ImageNet-21K with DINOv3 ViT-B features as the target, so the extra data and the teacher are named in the protocol.

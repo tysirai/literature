@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Geometry-Aware Gradient Algorithms for Neural Architecture Search
+  authors:
+  - Liam Li
+  - Mikhail Khodak
+  - Maria-Florina Balcan
+  - Ameet Talwalkar
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2004.07802'
+method: GAEA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: GAEA PC-DARTS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.50. Mean of 10 random seeds, standard deviation 0.06 in Table 1 (Table 3 gives 0.07 for the same set). The best of the 10 seeds (2.39) is not recorded.
+- dataset: ImageNet-1K
+  method: GAEA PC-DARTS (ImageNet search)
+  protocol_stated: No extra data. Resolution not stated. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.0. The architecture is searched on subsamples of ImageNet and trained from scratch.
+- dataset: ImageNet-1K
+  method: GAEA PC-DARTS (CIFAR-10 search)
+  protocol_stated: No extra data. Resolution not stated. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.3. The architecture is searched on CIFAR-10 and trained on ImageNet. The text gives 24.2 for this architecture, against 24.3 in Table 1.
+notes: Read arXiv v5. The paper proposes GAEA, a geometry-aware gradient algorithm for neural architecture search, and reports the cells it finds in the DARTS search space on CIFAR-10 and ImageNet. The NAS-Bench-201 and NAS-Bench-1Shot1 results, the cited NAS methods and the other rows of Tables 1, 4 and 5 are not recorded, and the seed sets of Table 3 are not recorded as values.

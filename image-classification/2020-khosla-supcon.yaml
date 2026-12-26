@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Supervised Contrastive Learning
+  authors:
+  - Prannay Khosla
+  - Piotr Teterwak
+  - Chen Wang
+  - Aaron Sarna
+  - Yonglong Tian
+  - Phillip Isola
+  - Aaron Maschinot
+  - Ce Liu
+  - Dilip Krishnan
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2004.11362'
+method: SupCon
+taxonomy:
+  task: image-classification
+code: https://t.ly/supcon
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-50 + SupCon
+  protocol_stated: No extra data. Resolution 32. Linear classifier on the frozen encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 96.0
+  source: Table 2
+  checked: false
+  notes: The CIFAR values come from the authors' PyTorch implementation (Table 2 caption).
+- dataset: CIFAR-100
+  method: ResNet-50 + SupCon
+  protocol_stated: No extra data. Resolution 32. Linear classifier on the frozen encoder.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 2
+  checked: false
+  notes: The CIFAR values come from the authors' PyTorch implementation (Table 2 caption).
+- dataset: ImageNet-1K
+  method: ResNet-50 + SupCon (AutoAugment)
+  protocol_stated: No extra data. Resolution not stated. Linear classifier on the frozen encoder. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 3
+  checked: false
+  notes: Also printed as 78.7 for ResNet-50 in Table 2.
+- dataset: ImageNet-1K
+  method: ResNet-101 + SupCon (Stacked RandAugment)
+  protocol_stated: No extra data. Resolution not stated. Linear classifier on the frozen encoder. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-200 + SupCon (Stacked RandAugment)
+  protocol_stated: No extra data. Resolution not stated. Linear classifier on the frozen encoder. 700 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 3
+  checked: false
+  notes: Also stated in the abstract and in Section 4.1 as 81.4% top-1 on ResNet-200.
+notes: Read arXiv v5. The cross-entropy and other baseline rows, the transfer results of Table 4, the ImageNet-C robustness and the calibration results are not recorded. The memory-bank variant (79.1 top-1 on ResNet-50, Section 4.1) and the loss L_in (67.4, Table 1) are variants and are not recorded. The SupCon top-1 values use the linear classifier stage that Section 4.5 describes.

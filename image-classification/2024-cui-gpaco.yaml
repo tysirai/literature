@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Generalized Parametric Contrastive Learning
+  authors:
+  - Jiequan Cui
+  - Zhisheng Zhong
+  - Zhuotao Tian
+  - Shu Liu
+  - Bei Yu
+  - Jiaya Jia
+  year: 2024
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2023.3278694
+  arxiv: '2209.12400'
+  coverage: partial
+method: GPaCo
+taxonomy:
+  task: image-classification
+code: https://github.com/dvlab-research/Parametric-Contrastive-Learning
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: GPaCo ResNet-50
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 5
+  checked: false
+  notes: Stacked RandAugment (Table 5); Table 4 prints the same value for the ResNet-50 row.
+- dataset: ImageNet-1K
+  method: GPaCo ViT-B
+  protocol_stated: Extra data not stated. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: GPaCo ViT-L
+  protocol_stated: Extra data not stated. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: GPaCo ResNet-50
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 9
+  checked: false
+notes: 'Read arXiv v2. Most of the paper is on long-tailed recognition (ImageNet-LT, Places-LT, iNaturalist 2018 and CIFAR-100-LT), which is not recorded; the coverage of the topic is the full ImageNet and full CIFAR-100 results of Tables 4, 5 and 9. Not recorded: the PaCo rows of Tables 5 and 9, the RandAugment row of GPaCo ResNet-50 (79.5), the MAE baselines and the ImageNet-C, ImageNet-R and ImageNet-S columns of Table 4, and the segmentation results of Table 7.'

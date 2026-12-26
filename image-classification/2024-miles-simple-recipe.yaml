@@ -1,0 +1,125 @@
+schema: literature/1
+paper:
+  type: method
+  title: Understanding the Role of the Projector in Knowledge Distillation
+  authors:
+  - Roy Miles
+  - Krystian Mikolajczyk
+  year: 2024
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v38i5.28219
+  arxiv: '2303.11098'
+  coverage: partial
+method: Simple recipe for knowledge distillation
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN16-2 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN40-2.
+  protocol_id: null
+  metric: accuracy
+  value: 76.14
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: WRN40-1 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN40-2.
+  protocol_id: null
+  metric: accuracy
+  value: 75.42
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: R20 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from R56.
+  protocol_id: null
+  metric: accuracy
+  value: 71.75
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: R8x4 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from R32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 76.44
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: MBv2 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13.
+  protocol_id: null
+  metric: accuracy
+  value: 71.47
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: MBv2 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from R50.
+  protocol_id: null
+  metric: accuracy
+  value: 72.81
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: VGG8 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from R50.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleV1 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from R32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 77.32
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleV2 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from R32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 79.06
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleV1 + ours
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN40-2.
+  protocol_id: null
+  metric: accuracy
+  value: 79.22
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + ours
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.63
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 28.37.
+- dataset: ImageNet-1K
+  method: DeiT-Ti + ours
+  protocol_stated: No extra data. Resolution not stated. Distillation from RegNetY-160. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S + ours
+  protocol_stated: No extra data. Resolution not stated. Distillation from RegNetY-160. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v5. The paper adds a linear projector, batch normalisation and a LogSum distance to feature distillation. Its classification results are on CIFAR-100 (Table 5) and ImageNet-1K (Tables 4 and 6); object detection on COCO (Table 8) is not recorded, and neither are the ablations (Tables 1 to 3) or the equivariance measure (Table 7). The second block of Table 5 (the bottom box, with the reproduced KD, CRD and DKD rows marked with a dagger) has ten more Our Method values, not recorded because of the limit of 12 rows per test set. The caption of Table 5 says that the top box uses RandAugment and the bottom box the rotations of SSKD, but the top box carries the SSKD row, so the augmentation of each box is not clear. '

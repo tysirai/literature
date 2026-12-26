@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multinomial Distribution Learning for Effective Neural Architecture Search
+  authors:
+  - Xiawu Zheng
+  - Rongrong Ji
+  - Lang Tang
+  - Baochang Zhang
+  - Jianzhuang Liu
+  - Qi Tian
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00139
+  arxiv: '1905.07529'
+method: MdeNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/tanglang96/MDENAS
+weights: https://github.com/tanglang96/MDENAS
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MdeNAS
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.45
+  source: Table 1 (row MdeNAS (Ours), test error 2.55)
+  checked: false
+  notes: Printed as top-1 error 2.55.
+- dataset: ImageNet-1K
+  method: MdeNAS (CIFAR-10 cell transferred)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.5
+  source: 'Table 2 (row MdeNAS (Ours): 74.5 92.1 6.1 0.16 MDL)'
+  checked: false
+  notes: The cell was searched on CIFAR-10 and then transferred to ImageNet; the Top5 value 92.1 is not recorded. The architecture was searched on another dataset and the network is trained from scratch on this one.
+- dataset: ImageNet-1K
+  method: MdeNAS (GPU)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 3 (row MdeNAS (GPU)); Section 5.4, text
+  checked: false
+- dataset: ImageNet-1K
+  method: MdeNAS (CPU)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 3 (row MdeNAS (CPU))
+  checked: false
+notes: Read arXiv v3. The hand-crafted networks and the other NAS methods in Tables 1 to 3 are not recorded. The CIFAR-10 test error is printed as a test error, which is the top-1 error for this set. The code link is printed as code with pre-trained models, so it is given as both code and weights. The introduction cites 75.2% for the mobile setting, the value of the model searched on ImageNet (Table 3).

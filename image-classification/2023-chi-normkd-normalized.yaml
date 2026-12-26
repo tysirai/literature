@@ -1,0 +1,128 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NormKD: Normalized Logits for Knowledge Distillation'
+  authors:
+  - Zhihao Chi
+  - Tu Zheng
+  - Hengjia Li
+  - Zheng Yang
+  - Boxi Wu
+  - Binbin Lin
+  - Deng Cai
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2308.00520'
+method: NormKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet20 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.4
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet32 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.91
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet8x4 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.57
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.84
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: VGG8 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.45
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.62
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.62
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNet-V2 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.53
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNet-V2 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.57
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V2 + NormKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.01
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + NormKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. 100 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.56
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet-V1 + NormKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. 100 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.12
+  source: Table 5
+  checked: false
+notes: Read arXiv v1. The rows are the NormKD rows of Tables 2 and 3 (CIFAR-100, eleven rows) and of Tables 4 and 5 (ImageNet, two rows); every value is the mean of three trials as the captions state. The DKD+NormKD rows (NormKD applied on top of DKD) and the rows of the other methods are not recorded, since adding them would give more than twelve CIFAR-100 rows. The ablations on Tnorm and on other temperatures (Tables 1, 6, 7, 8), the training time (Table 9) and the top-5 values are not recorded.

@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Knowledge Distillation with Feature Maps for Image Classification
+  authors:
+  - Wei-Chun Chen
+  - Chia-Che Chang
+  - Chien-Yu Lu
+  - Che-Rung Lee
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1812.00660'
+method: KDFM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: 8-layer CNN (8M) + KDFM
+  protocol_stated: No extra data. Resolution 32. Distillation from DenseNet-40.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 1
+  checked: false
+  notes: A student with 8 convolutional layers and 8 million parameters.
+- dataset: CIFAR-100
+  method: 8-layer CNN (20.2M) + KDFM
+  protocol_stated: No extra data. Resolution 32. Distillation from DenseNet-100.
+  protocol_id: null
+  metric: accuracy
+  value: 74.36
+  source: Table 9
+  checked: false
+  notes: A student with 8 convolutional layers and 20.2 million parameters.
+- dataset: CIFAR-100
+  method: 8-layer CNN (28.1M) + KDFM
+  protocol_stated: No extra data. Resolution 32. Distillation from DenseNet-100.
+  protocol_id: null
+  metric: accuracy
+  value: 75.25
+  source: Table 9
+  checked: false
+  notes: A student with 8 convolutional layers and 28.1 million parameters.
+- dataset: CIFAR-100
+  method: MobileNet + KDFM
+  protocol_stated: No extra data. Resolution 32. Distillation from DenseNet-100.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 9
+  checked: false
+- dataset: CIFAR-100
+  method: Smaller CondenseNet-86 + KDFM
+  protocol_stated: No extra data. Resolution 32. Distillation from CondenseNet-86.
+  protocol_id: null
+  metric: accuracy
+  value: 75.01
+  source: Table 10
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet v2 + KDFM
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-152.
+  protocol_id: null
+  metric: accuracy
+  value: 71.82
+  source: Table 11
+  checked: false
+  notes: The teacher is the pre-trained ResNet-152 of Section 4.4 (78.31 in Table 11, not recorded). The text gives 68.41% for the baseline; Table 11 prints 68.01%.
+notes: Read arXiv v1. The baseline rows, the logits mimic learning and KD rows, the teacher networks and the ablations over the number of layers, the number of parameters, the temperature and the loss weights (Tables 2 to 8, and the rows without the GAN loss in Tables 8 and 11) are not recorded. The paper gives no training length. The text gives 68.41% for the baseline of Table 11, while the table prints 68.01%; the baseline is not recorded.

@@ -1,0 +1,139 @@
+schema: literature/1
+paper:
+  type: method
+  title: Channel Gating Neural Networks
+  authors:
+  - Weizhe Hua
+  - Yuan Zhou
+  - Christopher De Sa
+  - Zhiru Zhang
+  - G. Edward Suh
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1805.12549'
+method: CGNet (channel gating neural network)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + CGNet (8 groups, target threshold 2.0)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.56
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 5.44. FLOP reduction 5.49 times against the unpruned model. Without knowledge distillation.
+- dataset: CIFAR-10
+  method: ResNet-18 + CGNet (16 groups, target threshold 3.0)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.04
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 5.96. FLOP reduction 7.95 times against the unpruned model. Without knowledge distillation.
+- dataset: CIFAR-10
+  method: VGG-16 + CGNet (8 groups, target threshold 1.0)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.88
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 7.12. FLOP reduction 3.41 times against the unpruned model. Without knowledge distillation.
+- dataset: CIFAR-10
+  method: VGG-16 + CGNet (8 groups, target threshold 2.0)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.41
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 7.59. FLOP reduction 5.10 times against the unpruned model. Without knowledge distillation.
+- dataset: CIFAR-10
+  method: MobileNetV1 + CGNet (8 groups, target threshold 1.0)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 87.56
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 12.44. FLOP reduction 2.88 times against the unpruned model. Without knowledge distillation.
+- dataset: CIFAR-10
+  method: MobileNetV1 + CGNet (8 groups, target threshold 2.0)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 87.2
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 12.80. FLOP reduction 3.80 times against the unpruned model. Without knowledge distillation.
+- dataset: ImageNet-1K
+  method: ResNet-18 + CGNet-A
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 68.8
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 31.2. FLOP reduction 1.93 times. Without knowledge distillation.
+- dataset: ImageNet-1K
+  method: ResNet-18 + CGNet-B
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 68.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 31.7. FLOP reduction 2.03 times. Without knowledge distillation.
+- dataset: ImageNet-1K
+  method: ResNet-34 + CGNet-A
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 28.7. FLOP reduction 2.02 times. Without knowledge distillation.
+- dataset: ImageNet-1K
+  method: ResNet-34 + CGNet-B
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 29.8. FLOP reduction 3.14 times. Without knowledge distillation.
+- dataset: ImageNet-1K
+  method: MobileNetV1 + CGNet-A
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 68.2
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 31.8. FLOP reduction 1.88 times. Without knowledge distillation.
+- dataset: ImageNet-1K
+  method: MobileNetV1 + CGNet-B
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 67.8
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 32.2. FLOP reduction 2.39 times. Without knowledge distillation.
+- dataset: ImageNet-1K
+  method: ResNet-18 + CGNet-A, channel grouping and knowledge distillation
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 69.7
+  source: Table 3, row with channel grouping and KD
+  checked: false
+  notes: Printed as top-1 error 30.3. FLOP reduction 2.55 times. Its teacher is the ResNet-50 of the paper.
+notes: Read arXiv v2. The paper compares with static pruning methods and Feature Boosting and Suppression in Table 2, whose rows are not recorded, and the baseline error columns are not recorded. Table 1 includes a binarized VGG-11, which is a binary network and is not recorded. The row of Table 3 without channel grouping and without KD is an ablation and is not recorded. The last row of Table 3 (grouping and KD, 31.1, 2.82 times) is not recorded, because the paper does not say how it differs from the row above it. Table 4 (power and energy on ASIC, CPU and GPU) is not recorded.

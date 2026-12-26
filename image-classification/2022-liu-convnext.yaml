@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: A ConvNet for the 2020s
+  authors:
+  - Zhuang Liu
+  - Hanzi Mao
+  - Chao-Yuan Wu
+  - Christoph Feichtenhofer
+  - Trevor Darrell
+  - Saining Xie
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01167
+  arxiv: '2201.03545'
+method: ConvNeXt
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/ConvNeXt
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ConvNeXt-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-B
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-L
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-L
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-T
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-S
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-L
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-XL
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-XL
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained for 90 epochs, then fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.8
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Table 1 has 16 ImageNet-1K rows for ConvNeXt; the twelve rows kept are the 224 rows of both pre-trainings, the 384 rows of ConvNeXt-B and -L trained on ImageNet-1K and the 384 row of ConvNeXt-XL. Not recorded: the ImageNet-22K rows at 384 for ConvNeXt-T, -S, -B and -L (84.1, 85.8, 86.8 and 87.5), the isotropic ConvNeXt of Table 2 (79.7, 82.0 and 82.6 at 224), and the robustness, detection and segmentation results.'

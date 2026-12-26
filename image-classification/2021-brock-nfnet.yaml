@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: High-Performance Large-Scale Image Recognition Without Normalization
+  authors:
+  - Andrew Brock
+  - Soham De
+  - Samuel L. Smith
+  - Karen Simonyan
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2102.06171'
+method: NFNet
+taxonomy:
+  task: image-classification
+code: https://github.com/deepmind/deepmind-research/tree/master/nfnets
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: NFNet-F0
+  protocol_stated: No extra data. Resolution 256. Mean of 3 runs. Training 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: NFNet-F1
+  protocol_stated: No extra data. Resolution 320. Mean of 3 runs. Training 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: NFNet-F2
+  protocol_stated: No extra data. Resolution 352. Mean of 3 runs. Training 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: NFNet-F3
+  protocol_stated: No extra data. Resolution 416. Mean of 3 runs. Training 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: NFNet-F4
+  protocol_stated: No extra data. Resolution 512. Mean of 3 runs. Training 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: NFNet-F5
+  protocol_stated: No extra data. Resolution 544. Mean of 3 runs. Training 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: NFNet-F5 + SAM
+  protocol_stated: No extra data. Resolution 544. Training 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 3
+  checked: false
+  notes: SAM run, not averaged over seeds (Table 3 caption).
+- dataset: ImageNet-1K
+  method: NFNet-F6 + SAM
+  protocol_stated: No extra data. Resolution 576. Training 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 3
+  checked: false
+  notes: SAM run, not averaged over seeds (Table 3 caption).
+notes: Read arXiv v1. Table 3 averages the non-SAM results over three random seeds and gives no deviation. Table 3 also lists cited models (SENet, LambdaNet, BoTNet, EfficientNet, DeiT), which are not recorded, and the JFT pre-training and transfer results (Tables 4 and 5), the NFNet-F4+ result after pre-training and the ablations (Tables 2 and 6) are not recorded.

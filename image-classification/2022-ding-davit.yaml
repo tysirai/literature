@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DaViT: Dual Attention Vision Transformers'
+  authors:
+  - Mingyu Ding
+  - Bin Xiao
+  - Noel Codella
+  - Ping Luo
+  - Jingdong Wang
+  - Lu Yuan
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.03645'
+method: DaViT
+taxonomy:
+  task: image-classification
+code: https://github.com/dingmyu/davit
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DaViT-Tiny
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DaViT-Small
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DaViT-Base
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DaViT-Base (ImageNet-22K pre-training, 384)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.9
+  source: Table 1, pre-trained on ImageNet-22k section
+  checked: false
+  notes: The 384 evaluation is read from the dagger symbol of the rendered table, in the same block as the Swin-L row, which the paper evaluates at 384.
+- dataset: ImageNet-1K
+  method: DaViT-Large (ImageNet-22K pre-training, 384)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 1, pre-trained on ImageNet-22k section
+  checked: false
+  notes: The 384 evaluation is read from the dagger symbol of the rendered table, in the same block as the Swin-L row, which the paper evaluates at 384.
+- dataset: ImageNet-1K
+  method: DaViT-Huge (1.5B image-text pre-training, 512)
+  protocol_stated: 'Extra data: 1.5B image and text pairs. Resolution 512. Pre-trained with unified contrastive learning.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.2
+  source: Table 1, pre-trained on 1.5B image and text pairs section
+  checked: false
+- dataset: ImageNet-1K
+  method: DaViT-Giant (1.5B image-text pre-training, 512)
+  protocol_stated: 'Extra data: 1.5B image and text pairs. Resolution 512. Pre-trained with unified contrastive learning.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.4
+  source: Table 1, pre-trained on 1.5B image and text pairs section
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-26. The recorded values are the DaViT rows of Table 1 (ImageNet-1K, with the ImageNet-22K and the 1.5B image-text pre-trained models at the bottom of the table); the other models of Table 1 are not recorded. Detection (Table 3), ADE20K segmentation (Table 4) and the ablations (Tables 5 to 12) are not recorded. The pre-training epochs of the larger models are not stated in the text, and the text gives the 1.5B image-text pairs as privately collected.

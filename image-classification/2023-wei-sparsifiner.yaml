@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sparsifiner: Learning Sparse Instance-Dependent Attention for Efficient Vision Transformers'
+  authors:
+  - Cong Wei
+  - Brendan Duke
+  - Ruowei Jiang
+  - Parham Aarabi
+  - Graham W. Taylor
+  - Florian Shkurti
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.02172
+  arxiv: '2303.13755'
+method: Sparsifiner
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Sparsifiner (DeiT-S, token keep 0.7)
+  protocol_stated: Extra data not stated. Resolution 224. Training 40 epochs after a first phase of 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 1
+  checked: false
+  notes: Row Sparsifiner (ours) on DeiT-S. Attention keep 0.25. MHSA 113.3 MFLOPs (-68% against DeiT-S, 357.7 MFLOPs). Column Top-1 Acc. (%).
+- dataset: ImageNet-1K
+  method: Sparsif-EViT (DeiT-S, token keep 0.7)
+  protocol_stated: Extra data not stated. Resolution 224. Training 40 epochs after a first phase of 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 1
+  checked: false
+  notes: 'Row Sparsif-EViT (ours): Sparsifiner combined with EViT token pruning. Attention keep 0.25. MHSA 113.3 MFLOPs (-68%).'
+- dataset: ImageNet-1K
+  method: Sparsifiner (DeiT-S, token keep 0.5)
+  protocol_stated: Extra data not stated. Resolution 224. Training 40 epochs after a first phase of 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 1
+  checked: false
+  notes: Row Sparsifiner (ours) on DeiT-S. Attention keep 0.25. MHSA 86.6 MFLOPs (-76%).
+- dataset: ImageNet-1K
+  method: Sparsif-EViT (DeiT-S, token keep 0.5)
+  protocol_stated: Extra data not stated. Resolution 224. Training 40 epochs after a first phase of 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 1
+  checked: false
+  notes: 'Row Sparsif-EViT (ours): Sparsifiner combined with EViT token pruning. Attention keep 0.25. MHSA 86.6 MFLOPs (-76%).'
+- dataset: ImageNet-1K
+  method: Sparsifiner (LV-ViT-S, attention keep 0.5)
+  protocol_stated: Extra data not stated. Resolution 224. Training 40 epochs after a first phase of 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 1
+  checked: false
+  notes: Row Sparsif-LV-S (ours), token keep 1.0 (no token pruning). MHSA 339.7 MFLOPs (-29% against LV-ViT-S, 476.9 MFLOPs).
+- dataset: ImageNet-1K
+  method: Sparsifiner (LV-ViT-S, attention keep 0.25)
+  protocol_stated: Extra data not stated. Resolution 224. Training 40 epochs after a first phase of 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 1
+  checked: false
+  notes: Row Sparsif-LV-S (ours), token keep 1.0. MHSA 221.7 MFLOPs (-54%).
+- dataset: ImageNet-1K
+  method: Sparsifiner (LV-ViT-S, attention keep 0.1)
+  protocol_stated: Extra data not stated. Resolution 224. Training 40 epochs after a first phase of 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 1
+  checked: false
+  notes: Row Sparsif-LV-S (ours), token keep 1.0. MHSA 149.5 MFLOPs (-69%).
+notes: 'Read arXiv v1. Table 1, the main comparison with token pruning, is recorded: seven rows of the paper''s method, the baselines and the EViT and DynamicViT rows are not. Table 2 (DeiT-S attention budget sweep, 12 rows), Table 3 (DeiT-T at 384 x 384, three rows) and Table 4 (Linformer comparison, one row) are not recorded. The cost is MHSA FLOPs as printed in Table 1; the attention keep rate is a budget per layer, and the connectivity is predicted per image.'

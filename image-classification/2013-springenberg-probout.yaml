@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Deep Neural Networks with Probabilistic Maxout Units
+  authors:
+  - Jost Tobias Springenberg
+  - Martin Riedmiller
+  year: 2013
+  venue: null
+  doi: null
+  arxiv: '1312.6116'
+method: Probout
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 88.65
+  notes: Printed as top-1 error 11.35.
+  source: Table 1; Section 3.1.2
+  checked: false
+- dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 90.61
+  notes: Printed as top-1 error 9.39. Trained with the original images plus randomly translated and horizontally flipped versions.
+  source: Table 1 (bottom half); Section 3.1.2
+  checked: false
+- dataset: CIFAR-100
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 61.86
+  notes: Printed as top-1 error 38.14. Test values are averaged over 50 evaluations of the sampled probout units, not over trained models.
+  source: Table 2; Section 3.2
+  checked: false
+notes: Read arXiv v2. The model is trained on the first 40,000 training images, with the last 10,000 as validation, and then retrained on the complete training set. The SVHN results (Section 3.3), the other methods of Tables 1 and 2 and the footnote value of 38.50% for the maxout model on CIFAR-100 are not recorded.

@@ -1,0 +1,110 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking Centered Kernel Alignment in Knowledge Distillation
+  authors:
+  - Zikai Zhou
+  - Yunhang Shen
+  - Shitong Shao
+  - Linrui Gong
+  - Shaohui Lin
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2401.11824'
+method: RCKA
+taxonomy:
+  task: image-classification
+code: https://github.com/Klayand/PCKA
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: RN-20 + RCKA
+  protocol_stated: No extra data. Resolution 32. Distillation from RN-110. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.26
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: RN-32 + RCKA
+  protocol_stated: No extra data. Resolution 32. Distillation from RN-110. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.31
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + RCKA
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.34
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + RCKA
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.51
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: RN-8x4 + RCKA
+  protocol_stated: No extra data. Resolution 32. Distillation from RN-32x4. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.11
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-8 + RCKA
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.97
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: SN-V1 + RCKA
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.21
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: SN-V1 + RCKA
+  protocol_stated: No extra data. Resolution 32. Distillation from RN-32x4. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.97
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MN-V2 + RCKA
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.12
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + RCKA
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.34
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet-V1 + RCKA
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.79
+  source: Table 2
+  checked: false
+notes: Read arXiv v4. The paper also reports COCO object detection and Cityscapes segmentation, and DeiT results (Table 8) of RCKA combined with VIT-KD whose teacher is pre-trained on ImageNet-21K; none of these is recorded. The FCKA and LCKA rows of Table 1 are variants of the method and are not recorded, as are the cited values of other methods.

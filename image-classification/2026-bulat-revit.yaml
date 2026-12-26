@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'One Block, Multiple Depths: Recurrent Vision Transformers with Depth-Programmed Experts'
+  authors:
+  - Adrian Bulat
+  - Yassine Ouali
+  - Georgios Tzimiropoulos
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2610.12448'
+method: reViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: reViT-S/16
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 1
+  checked: false
+  notes: Supervised training from scratch with the DeiT III recipe; one block template and four experts. Mean of three runs.
+- dataset: ImageNet-1K
+  method: reViT-B/16
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 1
+  checked: false
+  notes: Supervised training from scratch with the DeiT III recipe; one block template and four experts. Mean of three runs.
+- dataset: ImageNet-1K
+  method: reViT-L/16
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 1
+  checked: false
+  notes: Supervised training from scratch with the DeiT III recipe; one block template and four experts. Mean of three runs. Table 5 also prints 83.8 for reViT-L/16 with E=4.
+notes: Read arXiv v1. The paper also reports ImageNet-1K linear probes of distilled models and of the DINOv2 teacher (Table 2), the expert-count study (Table 5), and the depth and MoE comparisons, which are not recorded. The Raptor and DeiT III rows of Table 1 are other methods and are not recorded. The reViT values are means over three runs (Table 1 caption) and no deviation is printed.

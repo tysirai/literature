@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sequencer: Deep LSTM for Image Classification'
+  authors:
+  - Yuki Tatsunami
+  - Masato Taki
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.01972'
+method: Sequencer
+taxonomy:
+  task: image-classification
+code: https://github.com/okojoalg/sequencer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Sequencer2D-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Sequencer2D-M
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Sequencer2D-L
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Sequencer2D-L fine-tuned at 392
+  protocol_stated: No extra data. Resolution 392. Fine-tuned from the Sequencer2D-L model pre-trained on ImageNet-1K at 224.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 1
+  checked: false
+  notes: Fine-tuning row of Table 1 (marked with an arrow in the paper). The epochs of the fine-tuning are not recorded.
+notes: Read arXiv v4. The baselines of Table 1 (CNNs, transformers, MLPs, ConvNeXt, Swin and the others), the throughput and memory columns, the transfer, robustness and ablation results are not recorded. The 224 rows are trained from scratch; the 392 row is the fine-tuning study of Section 4.2.

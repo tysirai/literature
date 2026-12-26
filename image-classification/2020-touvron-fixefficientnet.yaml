@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Fixing the train-test resolution discrepancy: FixEfficientNet'
+  authors:
+  - Hugo Touvron
+  - Andrea Vedaldi
+  - Matthijs Douze
+  - Hervé Jégou
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2003.08237'
+method: FixEfficientNet
+taxonomy:
+  task: image-classification
+code: http://github.com/facebookresearch/FixRes
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: FixEfficientNet-B0
+  protocol_stated: No extra data. Resolution 320.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 2 (row B0)
+  checked: false
+- dataset: ImageNet-1K
+  method: FixEfficientNet-B1
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 2 (row B1)
+  checked: false
+- dataset: ImageNet-1K
+  method: FixEfficientNet-B2
+  protocol_stated: No extra data. Resolution 420.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 2 (row B2)
+  checked: false
+- dataset: ImageNet-1K
+  method: FixEfficientNet-B3
+  protocol_stated: No extra data. Resolution 472.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 2 (row B3)
+  checked: false
+- dataset: ImageNet-1K
+  method: FixEfficientNet-B4
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 2 (row B4)
+  checked: false
+- dataset: ImageNet-1K
+  method: FixEfficientNet-B5
+  protocol_stated: No extra data. Resolution 576.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 2 (row B5)
+  checked: false
+- dataset: ImageNet-1K
+  method: FixEfficientNet-B6
+  protocol_stated: No extra data. Resolution 576.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 2 (row B6)
+  checked: false
+- dataset: ImageNet-1K
+  method: FixEfficientNet-B7
+  protocol_stated: No extra data. Resolution 632.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 2 (row B7)
+  checked: false
+- dataset: ImageNet-1K
+  method: FixEfficientNet-B8
+  protocol_stated: No extra data. Resolution 800.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 2 (row B8)
+  checked: false
+- dataset: ImageNet-1K
+  method: FixEfficientNet-L2
+  protocol_stated: 'Extra data: 300M unlabeled images. Resolution 600.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.5
+  source: Table 1 (row L2)
+  checked: false
+  notes: Starts from the Noisy Student EfficientNet-L2 pretrained on 300M unlabeled images, fine-tuned with FixRes.
+notes: 'Read arXiv v5. Two ImageNet-1K tables are in the paper: Table 2 (without external data, nine rows, all recorded) and Table 1 (with 300M unlabeled images); only the L2 row of Table 1 is recorded, so that the table keeps at most twelve rows for ImageNet-1K. Table 1 rows B0 to B7 are not recorded. Tables 3 to 6 (ImageNet Real labels and ImageNet-V2) are other test sets and are not recorded. The footnote link is the code of FixRes, the method the paper builds on.'

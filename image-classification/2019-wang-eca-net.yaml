@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ECA-Net: Efficient Channel Attention for Deep Convolutional Neural Networks'
+  authors:
+  - Qilong Wang
+  - Banggu Wu
+  - Pengfei Zhu
+  - Peihua Li
+  - Wangmeng Zuo
+  - Qinghua Hu
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1910.03151'
+method: ECA-Net
+taxonomy:
+  task: image-classification
+code: https://github.com/BangguWu/ECANet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + ECA
+  protocol_stated: No extra data. Resolution 224. Trained within 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.48
+  source: Table 3
+  checked: false
+  notes: The same value is in Table 4 as ECA-Net50.
+- dataset: ImageNet-1K
+  method: ResNet-101 + ECA
+  protocol_stated: No extra data. Resolution 224. Trained within 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.65
+  source: Table 3
+  checked: false
+  notes: The same value is in Table 4 as ECA-Net101.
+- dataset: ImageNet-1K
+  method: ResNet-152 + ECA
+  protocol_stated: No extra data. Resolution 224. Trained within 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.92
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 + ECA
+  protocol_stated: No extra data. Resolution 224. Trained within 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.56
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + ECA
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.78
+  source: Table 7 (Appendix I)
+  checked: false
+  notes: Table 7 says the ECA-Net was trained with the hyperparameters of the CBAM paper; the epochs are not stated.
+- dataset: ImageNet-1K
+  method: ResNet-34 + ECA
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.21
+  source: Table 7 (Appendix I)
+  checked: false
+  notes: Table 7 says the ECA-Net was trained with the hyperparameters of the CBAM paper; the epochs are not stated.
+notes: Read arXiv v4. The paper adds the ECA module to ResNets and MobileNetV2 on ImageNet-1K, and the rows of ECA-Net are recorded for each backbone. Table 4 repeats two values of Table 3. The cited networks and the module comparison of Table 2 are not recorded. The text of Section 4.2 names the backbone ResNet-512 where Table 3 names ResNet-152.

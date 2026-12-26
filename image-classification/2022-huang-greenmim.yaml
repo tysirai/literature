@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Green Hierarchical Vision Transformer for Masked Image Modeling
+  authors:
+  - Lang Huang
+  - Shan You
+  - Mingkai Zheng
+  - Fei Wang
+  - Chen Qian
+  - Toshihiko Yamasaki
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.13515'
+method: GreenMIM
+taxonomy:
+  task: image-classification
+code: https://github.com/LayneH/GreenMIM
+weights: https://github.com/LayneH/GreenMIM
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Swin-B + GreenMIM
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Twins-L + GreenMIM
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-L + GreenMIM
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. The rows are the GreenMIM models of Table 2 (labelled Ours there), pre-trained on ImageNet-1K without labels for 800 epochs and fine-tuned on ImageNet-1K for 100 epochs. The rows of the other methods in Table 2, the ablations (Tables 1, 4, 5 and 6, and Appendix A.1), the COCO results (Table 3) and the pre-training epoch study (Figure 5) are not recorded.

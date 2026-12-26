@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scale-Aware Modulation Meet Transformer
+  authors:
+  - Weifeng Lin
+  - Ziheng Wu
+  - Jiayu Chen
+  - Jun Huang
+  - Lianwen Jin
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00553
+  arxiv: '2307.08579'
+method: SMT
+taxonomy:
+  task: image-classification
+code: https://github.com/AFeng-x/SMT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SMT-M
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 14
+  checked: false
+- dataset: ImageNet-1K
+  method: SMT-T
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: SMT-S
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: SMT-B
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: SMT-L
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 14
+  checked: false
+- dataset: ImageNet-1K
+  method: SMT-L (ImageNet-22K pre-training)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Training 90 epochs on ImageNet-22K, then 30 on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.1
+  source: Table 2
+  checked: false
+  notes: Pre-trained at 224 and fine-tuned at 224.
+- dataset: ImageNet-1K
+  method: SMT-L (ImageNet-22K pre-training)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Training 90 epochs on ImageNet-22K, then 30 on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.1
+  source: Table 2
+  checked: false
+  notes: Pre-trained at 224 and fine-tuned at 384.
+notes: Read arXiv v2. Section 4.1 says the models of Table 2 are trained for 300 epochs, while Appendix B.2 gives 90 epochs of pre-training on ImageNet-22K and 30 of fine-tuning on ImageNet-1K; the rows follow Appendix B.2. The detection and segmentation results, the ablations (Tables 7 to 10) and the other models of the comparison tables are not recorded.

@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LeViT: a Vision Transformer in ConvNet’s Clothing for Faster Inference'
+  authors:
+  - Ben Graham
+  - Alaaeldin El-Nouby
+  - Hugo Touvron
+  - Pierre Stock
+  - Armand Joulin
+  - Herve Jegou
+  - Matthijs Douze
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01204
+  arxiv: '2104.01136'
+method: LeViT
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/LeViT
+weights: https://github.com/facebookresearch/LeViT
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: LeViT-128S
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: LeViT-128
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: LeViT-192
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: LeViT-256
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: LeViT-384
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. The ImageNet top-1 values of the five LeViT models of Table 3 are recorded. The ImageNet-Real and ImageNet-V2 columns of that table, the competitor rows of Tables 3 and 4 and the ablations of Table 5 are not recorded. The teacher of the distillation is a RegNetY-16GF trained on ImageNet (Section 5.2), so it is named as distillation and not as extra data.

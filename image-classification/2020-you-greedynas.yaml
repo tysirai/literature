@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GreedyNAS: Towards Fast One-Shot NAS With Greedy Supernet'
+  authors:
+  - Shan You
+  - Tao Huang
+  - Mingmin Yang
+  - Fei Wang
+  - Chen Qian
+  - Changshui Zhang
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.00207
+  arxiv: '2003.11236'
+method: GreedyNAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: GreedyNAS-A
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: GreedyNAS-B
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: GreedyNAS-C
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: GreedyNAS (FLOPs 322M)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.85
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: GreedyNAS (latency 80ms)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.93
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Table 2 (GreedyNAS-A, -B and -C) and the two GreedyNAS rows of Table 1 are recorded; the rows of other methods are not. The Table 1 rows are named with 322M and 80ms as printed, while the FLOPs column of the first row shows 320M. The architectures are searched on ImageNet with 50,000 training images held out, and the retraining strategy is said to be the same as [1] (ProxylessNAS); the test resolution is not stated. The supernet ablations (Table 4, Table 7) are not recorded.

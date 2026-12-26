@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Better plain ViT baselines for ImageNet-1k
+  authors:
+  - Lucas Beyer
+  - Xiaohua Zhai
+  - Alexander Kolesnikov
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.01580'
+method: Better plain ViT baselines
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/big_vision
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-S/16 (improved setup)
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 2
+  checked: false
+  notes: Table 2 row "Our improvements (90ep)".
+- dataset: ImageNet-1K
+  method: ViT-S/16 (improved setup)
+  protocol_stated: No extra data. Resolution 224. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 2
+  checked: false
+  notes: Table 2 row "Our improvements (150ep)".
+- dataset: ImageNet-1K
+  method: ViT-S/16 (improved setup)
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 2
+  checked: false
+  notes: Table 2 row "Our improvements (300ep)".
+notes: Read arXiv v1. Table 2 also gives the ImageNet ReaL and ImageNet-V2 accuracies, which are not recorded. The original ViT baseline row (66.8 at 90 epochs), Table 1 (ablation of the single changes) and the curves of Figure 1 are not recorded. The paper trains on the first 99% of the ImageNet-1k training set and keeps 1% for minival.

@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ViT-5: Vision Transformers for The Mid-2020s'
+  authors:
+  - Feng Wang
+  - Sucheng Ren
+  - Tiezheng Zhang
+  - Predrag Neskovic
+  - Anand Bhattad
+  - Cihang Xie
+  - Alan Yuille
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2602.08071'
+method: ViT-5
+taxonomy:
+  task: image-classification
+code: https://github.com/wangf3014/ViT-5
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-5-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-5-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-5-B
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 5
+  notes: Fine-tuned at 384 px (Table 13 of the appendix).
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-5-L
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-5-L
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 5
+  notes: Fine-tuned at 384 px (Table 13 of the appendix).
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-26. Table 5 gives the ImageNet-1K top-1 of ViT-5 at 224 and 384 px, with ConvNeXt and DeiT-III as the compared models (not recorded). The training length is not recorded: the pre-training epochs of Table 12 do not line up with the model sizes in the extracted text, and the fine-tuning of Table 13 is 20 epochs. Image generation, ADE20K segmentation, the design ablations and the robustness evaluations are not recorded. The code link is printed in the abstract; no weights link is printed.'

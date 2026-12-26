@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: Training Very Deep Networks
+  authors:
+  - Rupesh Kumar Srivastava
+  - Klaus Greff
+  - Jürgen Schmidhuber
+  year: 2015
+  venue: null
+  doi: null
+  arxiv: '1507.06228'
+method: Highway networks
+taxonomy:
+  task: image-classification
+code: http://people.idsia.ch/~rupesh/very_deep_learning/
+weights: null
+tysirai_model: null
+results:
+- method: Highway A
+  dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 89.18
+  source: Table 2
+  checked: false
+- method: Highway B
+  dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.28
+  source: Table 2
+  checked: false
+  notes: Printed as best 92.46 (mean 92.28 ± 0.16 over 5 runs).
+- method: Highway C
+  dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 91.2
+  source: Table 2
+  checked: false
+- method: Highway Network
+  dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.31
+  source: Table 3
+  checked: false
+  notes: 'Printed as best 92.40 (mean 92.31 ± 0.12 over 5 runs). Typical data augmentation: global contrast normalization, small translations and mirroring.'
+- method: Highway Network
+  dataset: CIFAR-100
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.61
+  source: Table 3
+  checked: false
+  notes: 'Printed as best 67.76 (mean 67.61 ± 0.15 over 5 runs). Typical data augmentation: global contrast normalization, small translations and mirroring.'
+notes: Read arXiv v2. The Fitnet, teacher and state-of-the-art rows (Romero et al., Maxout, DSN, All-CNN, NiN and dasNet) are cited and not recorded. The MNIST results of Table 1 are not recorded. The paper does not say whether the Table 2 networks use data augmentation. The paper reports the value as Best (mean ± standard deviation) over 5 runs; the mean is recorded.

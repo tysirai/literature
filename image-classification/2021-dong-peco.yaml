@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PeCo: Perceptual Codebook for BERT Pre-training of Vision Transformers'
+  authors:
+  - Xiaoyi Dong
+  - Jianmin Bao
+  - Ting Zhang
+  - Dongdong Chen
+  - Weiming Zhang
+  - Lu Yuan
+  - Dong Chen
+  - Fang Wen
+  - Nenghai Yu
+  - Baining Guo
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2111.12710'
+method: PeCo
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: PeCo ViT-B
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: PeCo ViT-L
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: PeCo ViT-H
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: PeCo ViT-H448
+  protocol_stated: No extra data. Resolution 448. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: PeCo ViT-B, 300 pre-training epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 300 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 2
+  checked: false
+  notes: Table 2 prints 84.1/84.5 for 300/800 pre-training epochs; the 800-epoch value is the Table 1 row.
+notes: Read arXiv v3. Table 1 also gives the baselines (ViT, DeiT, DINO, MoCo v3, BEiT, BootMAE, MAE), which are not recorded. The PeColite row of Table 2 (a tokenizer with half the channels), Table 3 (ADE20K and COCO), the ablations and the adversarial robustness tables are not recorded. The pre-training data of the perceptual loss (a ViT-B trained by MoCo v3 on ImageNet-1K) and of the tokenizer is ImageNet-1K, so it is not extra data.

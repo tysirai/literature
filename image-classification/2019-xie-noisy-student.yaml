@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-training with Noisy Student improves ImageNet classification
+  authors:
+  - Qizhe Xie
+  - Minh-Thang Luong
+  - Eduard Hovy
+  - Quoc V. Le
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.04252'
+method: Noisy Student Training
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/noisystudent
+weights: https://github.com/tensorflow/tpu/tree/master/models/official/efficientnet
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Noisy Student Training (EfficientNet-L2)
+  protocol_stated: 'Extra data: JFT. Resolution 800. Trained for 350 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v4. Recorded is the main ImageNet result of Table 2 (EfficientNet-L2 with Noisy Student Training, top-1 on the validation set). Its test resolution of 800 is printed in Table 8 of Appendix A.1, not in Table 2. Not recorded: the per-size values of Figure 2 (printed in the figure, not in a table), the iterations of Table 7, the robustness results of Tables 3 to 5 (ImageNet-A, -C and -P), the YFCC100M and other ablations of the appendix.'

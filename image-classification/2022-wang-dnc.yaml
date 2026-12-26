@@ -1,0 +1,123 @@
+schema: literature/1
+paper:
+  type: method
+  title: Visual Recognition with Deep Nearest Centroids
+  authors:
+  - Wenguan Wang
+  - Cheng Han
+  - Tianfei Zhou
+  - Dongfang Liu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2209.07383'
+method: Deep Nearest Centroids (DNC)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DNC-ResNet50
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.78
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: DNC-ResNet101
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.82
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: DNC-ResNet18
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.49
+  source: Table 6
+  checked: false
+  notes: Appendix table, ResNet-18 backbone; the parametric ResNet-18 is 93.55 in the same table.
+- dataset: CIFAR-100
+  method: DNC-ResNet50
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.91
+  source: Table 7
+  checked: false
+  notes: Appendix table, whose caption in the layout is that of Table 8; the rows read as ResNet50 and ResNet101, which matches the text (0.10 and 0.16 points higher).
+- dataset: CIFAR-100
+  method: DNC-ResNet101
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.99
+  source: Table 7
+  checked: false
+  notes: Appendix table, whose caption in the layout is that of Table 8; the rows read as ResNet50 and ResNet101, which matches the text (0.10 and 0.16 points higher).
+- dataset: ImageNet-1K
+  method: DNC-ResNet50
+  protocol_stated: No extra data. Resolution not stated. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.49
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DNC-ResNet101
+  protocol_stated: No extra data. Resolution not stated. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DNC-Swin-S
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.26
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DNC-Swin-B
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.68
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DNC-MobileNet-V2
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.04
+  source: Table 8
+  checked: false
+  notes: Appendix table, lightweight backbone.
+- dataset: ImageNet-1K
+  method: DNC-Swin-T
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.38
+  source: Table 8
+  checked: false
+  notes: Appendix table, lightweight backbone.
+- dataset: ImageNet-1K
+  method: DNC-ResNet50
+  protocol_stated: No extra data. Resolution not stated. Trained for 130 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.64
+  source: Section 4.1, text
+  checked: false
+  notes: Printed in the text of Section 4.1 ("in this setting, DNC gains 76.64%"), not in a table; the 130 epoch setting follows the k-NN paper cited there.
+notes: Read arXiv v2. Top-5 accuracies (Table 2) and the k-NN baseline of the cited paper (76.57) are not recorded. Table 3 (segmentation) repeats the ImageNet top-1 of the Swin-B backbones, Tables 4 and 5 (cluster centroids, ablations) and the sub-category discovery results are not recorded. Appendix Tables 10 and 11 repeat the CIFAR-10 and ImageNet values as means over three seeds with standard deviations; the means are recorded from Tables 1 and 2. The CIFAR-100 appendix table has the caption of Table 8 in the text layout; its rows match the differences printed in the text.

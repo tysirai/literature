@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SNAS: Stochastic Neural Architecture Search'
+  authors:
+  - Sirui Xie
+  - Hehui Zheng
+  - Chunxiao Liu
+  - Liang Lin
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1812.09926'
+method: SNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/SNAS-Series/SNAS-Series
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SNAS (mild constraint) + Cutout
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.02
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.98. Trained with Cutout.
+- dataset: CIFAR-10
+  method: SNAS (moderate constraint) + Cutout
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.15
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.85. Plus or minus 0.02 in the table. Trained with Cutout.
+- dataset: CIFAR-10
+  method: SNAS (aggressive constraint) + Cutout
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.9
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 3.10. Plus or minus 0.04 in the table. Trained with Cutout.
+- dataset: ImageNet-1K
+  method: SNAS (mild constraint)
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.7
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 27.3.
+notes: Read arXiv v3. The ImageNet model uses the cell found on CIFAR-10 and is trained on ImageNet. The search results, the other rows of Table 2 and Table 3 (the baselines and the other constraint levels on ImageNet) are not recorded, and the ImageNet top-5 error (9.2) is not recorded.

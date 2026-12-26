@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multiscale Vision Transformers
+  authors:
+  - Haoqi Fan
+  - Bo Xiong
+  - Karttikeya Mangalam
+  - Yanghao Li
+  - Zhicheng Yan
+  - Jitendra Malik
+  - Christoph Feichtenhofer
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2104.11227'
+  coverage: partial
+method: MViT
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/SlowFast
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MViT-B-16, max-pool
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 17
+  checked: false
+- dataset: ImageNet-1K
+  method: MViT-B-24, max-pool
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 17
+  checked: false
+- dataset: ImageNet-1K
+  method: MViT-B-24-wide, max-pool
+  protocol_stated: No extra data. Resolution 320. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 17
+  checked: false
+- dataset: ImageNet-1K
+  method: MViT-B-16
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 17
+  checked: false
+  notes: 'Row without max-pool: the text says it uses convolution instead of max-pooling in MHSA.'
+- dataset: ImageNet-1K
+  method: MViT-B-24-wide
+  protocol_stated: No extra data. Resolution 320. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 17
+  checked: false
+  notes: 'Row without max-pool: the text says convolution instead of max-pooling gives 84.8 for this model.'
+notes: Read arXiv v1. The main subject is video recognition (Kinetics, Something-Something v2, Charades, AVA), which is not recorded; the paper's image classification on ImageNet-1K (Section 5, Table 17, Appendix D.5) is the part on this topic. The cited models of Table 17 (RegNet, EfficientNet, DeiT) and the ablations of Table A.3 are not recorded.

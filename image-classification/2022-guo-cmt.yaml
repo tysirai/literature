@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CMT: Convolutional Neural Networks Meet Vision Transformers'
+  authors:
+  - Jianyuan Guo
+  - Kai Han
+  - Han Wu
+  - Yehui Tang
+  - Xinghao Chen
+  - Yunhe Wang
+  - Chang Xu
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01186
+  arxiv: '2107.06263'
+method: CMT
+taxonomy:
+  task: image-classification
+code: https://github.com/ggjy/CMT.pytorch
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CMT-Ti
+  protocol_stated: No extra data. Resolution 160. Trained for 800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: CMT-XS
+  protocol_stated: No extra data. Resolution 192. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: CMT-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: CMT-B
+  protocol_stated: No extra data. Resolution 256. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: CMT-L
+  protocol_stated: No extra data. Resolution 288. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 2
+  checked: false
+notes: Read arXiv v3. The paper proposes the CMT family, and its rows are the five CMT models of Table 2, each at its own input resolution. Table 2 also prints top-5 accuracy, which is not recorded, and the other models of Table 2 are cited or run by the authors, so they are not recorded. The ablations of Tables 3, 4 and 5, the COCO detection and segmentation results and the transfer results of Table 8 are not recorded. The text states 300 training epochs, with 800 for CMT-Ti.

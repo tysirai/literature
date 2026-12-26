@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Partial Connection Based on Channel Attention for Differentiable Neural Architecture Search
+  authors:
+  - Yu Xue
+  - Jiafeng Qin
+  year: 2023
+  venue: IEEE Transactions on Industrial Informatics
+  doi: 10.1109/tii.2022.3184700
+  arxiv: '2208.00791'
+method: ADARTS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ADARTS (no cutout)
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.3
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 3.70.
+- dataset: CIFAR-100
+  method: ADARTS (no cutout)
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.79
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 18.21.
+- dataset: CIFAR-10
+  method: ADARTS + cutout
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.54
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 2.46.
+- dataset: CIFAR-100
+  method: ADARTS + cutout
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.94
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 17.06.
+notes: Read arXiv v1. Each CIFAR-100 value is for the cell searched on CIFAR-10 and then trained on CIFAR-100 (the paper calls this transfer); the paper gives no CIFAR-100 search. The search cost and the other methods of Table I (cited or run by the paper) are not recorded, and neither are the ablations of Table II and the learning rate and batch size study of Table III, which reports accuracy in percent. The paper gives no code link.

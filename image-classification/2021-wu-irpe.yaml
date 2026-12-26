@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking and Improving Relative Position Encoding for Vision Transformer
+  authors:
+  - Kan Wu
+  - Houwen Peng
+  - Minghao Chen
+  - Jianlong Fu
+  - Hongyang Chao
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2107.14222'
+method: iRPE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-Ti + iRPE-K
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S + iRPE-K
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S + iRPE-QK
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S + iRPE-QKV
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-B + iRPE-K
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-T + iRPE-QKV
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Section 6 (text)
+  checked: false
+  notes: Printed in the text as the contextual RPE on QKV; the training settings of this Swin-T run are not stated in the text.
+notes: Read arXiv v1. The paper proposes image relative position encodings (iRPE) and Table 5 gives the DeiT models with iRPE trained from scratch on ImageNet-1K, with one value for Swin-T in the text. The component analysis (Table 4), the other position encodings compared in Table 5 (cited or run by the authors), the bucket and sharing ablations, the fine-grained transfer and the DETR results are not recorded.

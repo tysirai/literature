@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multiscale Deep Equilibrium Models
+  authors:
+  - Shaojie Bai
+  - Vladlen Koltun
+  - J. Zico Kolter
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.08656'
+  coverage: partial
+method: MDEQ
+taxonomy:
+  task: image-classification
+code: https://github.com/locuslab/mdeq
+weights: https://github.com/locuslab/mdeq
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MDEQ-small
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 5 runs. Trained for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.1
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.4 over 5 runs.
+- dataset: CIFAR-10
+  method: MDEQ
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.8
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.3 over 5 runs.
+- dataset: ImageNet-1K
+  method: MDEQ-small
+  protocol_stated: No extra data. Resolution 224. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MDEQ-large
+  protocol_stated: No extra data. Resolution 224. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MDEQ-XL
+  protocol_stated: No extra data. Resolution 224. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Only the classification results are recorded: CIFAR-10 (Table 1) and ImageNet (Table 2); the Cityscapes segmentation results (Table 3 and Table 4 setting) are not classification results and are not recorded. The explicit ResNet and DenseNet reference rows, the single-stream DEQ, the NODE baselines and the unrolled 5-layer MDEQ-large row (75.9%) are other methods or ablations and are not recorded. The CIFAR-10 values are means over 5 runs, with standard deviations in the result notes.'

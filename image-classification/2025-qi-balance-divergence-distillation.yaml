@@ -1,0 +1,139 @@
+schema: literature/1
+paper:
+  type: method
+  title: Balance Divergence for Knowledge Distillation
+  authors:
+  - Yafei Qi
+  - Chen Wang
+  - Zhaoning Zhang
+  - Yaping Liu
+  - Yongmin Zhang
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2501.07804'
+method: Balance Divergence Distillation
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet20 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.0
+  source: Table 1
+  checked: false
+  notes: Gain over KD +1.34 as printed.
+- dataset: CIFAR-100
+  method: ResNet32 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet101. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.17
+  source: Table 1
+  checked: false
+  notes: Gain over KD +1.09 as printed.
+- dataset: CIFAR-100
+  method: ResNet8x4 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.21
+  source: Table 1
+  checked: false
+  notes: Gain over KD +1.29 as printed.
+- dataset: CIFAR-100
+  method: WRN-16-2 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.72
+  source: Table 1
+  checked: false
+  notes: Gain over KD +0.8 as printed.
+- dataset: CIFAR-100
+  method: WRN-40-1 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.68
+  source: Table 1
+  checked: false
+  notes: Gain over KD +1.14 as printed.
+- dataset: CIFAR-100
+  method: VGG8 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.74
+  source: Table 1
+  checked: false
+  notes: Gain over KD +1.76 as printed.
+- dataset: CIFAR-100
+  method: ShuffleNetV1 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.01
+  source: Table 2
+  checked: false
+  notes: Heterogeneous pair. Gain over KD +1.94 as printed.
+- dataset: CIFAR-100
+  method: ShuffleNetV1 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.54
+  source: Table 2
+  checked: false
+  notes: Heterogeneous pair. Gain over KD +1.71 as printed.
+- dataset: CIFAR-100
+  method: MobileNetV2 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.52
+  source: Table 2
+  checked: false
+  notes: Heterogeneous pair. Gain over KD +2.15 as printed.
+- dataset: CIFAR-100
+  method: MobileNetV2 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.4
+  source: Table 2
+  checked: false
+  notes: Heterogeneous pair. Gain over KD +3.05 as printed.
+- dataset: CIFAR-100
+  method: ShuffleNetV2 + BDD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.88
+  source: Table 2
+  checked: false
+  notes: Heterogeneous pair. Gain over KD +2.43 as printed.
+- dataset: ImageNet-1K
+  method: ResNet18 + BDD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.55
+  source: Table 3
+  checked: false
+  notes: Homogeneous pair. Gain over KD (70.66) of 0.89 by the table values.
+- dataset: ImageNet-1K
+  method: MobileNetV2 + BDD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.83
+  source: Table 3
+  checked: false
+  notes: Heterogeneous pair. KD baseline 68.58 in the table.
+notes: 'Read arXiv v1. The paper proposes Balance Divergence Distillation (BDD), a logit distillation loss, and reports top-1 on CIFAR-100 (homogeneous and heterogeneous teacher-student pairs) and ImageNet, each the average of five runs as the paper states; the training input resolution on ImageNet is 224 x 224. Not recorded: the rows where BDD is combined with MLD (marked with an asterisk in Tables 1 to 3), the cited methods, the feature-based rows, the semantic segmentation results on Cityscapes (Tables 4 and 5) and the ablations (Tables 6 to 8).'

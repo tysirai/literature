@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ResMLP: Feedforward Networks for Image Classification With Data-Efficient Training'
+  authors:
+  - Hugo Touvron
+  - Piotr Bojanowski
+  - Mathilde Caron
+  - Matthieu Cord
+  - Alaaeldin El-Nouby
+  - Edouard Grave
+  - Gautier Izacard
+  - Armand Joulin
+  - Gabriel Synnaeve
+  - Jakob Verbeek
+  - Hervé Jégou
+  year: 2023
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2022.3206148
+  arxiv: '2105.03404'
+method: ResMLP
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResMLP-S12
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResMLP-S24
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResMLP-B24
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Table 1 gives the three ResMLP models trained on ImageNet-1k only, and all three are recorded. The paper also reports self-supervised (DINO) and distillation rows in Table 3, which is an ablation table, ImageNet-21K pre-training, ImageNet-V2 and ImageNet-ReaL values, transfer learning (Table 4) and machine translation (Table 5), none of which are recorded.

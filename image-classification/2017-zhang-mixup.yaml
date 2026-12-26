@@ -1,0 +1,139 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'mixup: Beyond Empirical Risk Minimization'
+  authors:
+  - Hongyi Zhang
+  - Moustapha Cisse
+  - Yann N. Dauphin
+  - David Lopez-Paz
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1710.09412'
+  coverage: partial
+method: mixup
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/mixup-cifar10
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + mixup (alpha 0.2)
+  protocol_stated: No extra data. Resolution 224. Trained 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 23.3.
+- dataset: ImageNet-1K
+  method: ResNet-101 + mixup (alpha 0.2)
+  protocol_stated: No extra data. Resolution 224. Trained 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 21.5.
+- dataset: ImageNet-1K
+  method: ResNeXt-101 32x4d + mixup (alpha 0.4)
+  protocol_stated: No extra data. Resolution 224. Trained 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 20.7.
+- dataset: ImageNet-1K
+  method: ResNeXt-101 64x4d + mixup (alpha 0.4)
+  protocol_stated: No extra data. Resolution 224. Trained 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 19.8.
+- dataset: ImageNet-1K
+  method: ResNet-50 + mixup (alpha 0.2)
+  protocol_stated: No extra data. Resolution 224. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.9
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 22.1.
+- dataset: ImageNet-1K
+  method: ResNet-101 + mixup (alpha 0.2)
+  protocol_stated: No extra data. Resolution 224. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 20.8.
+- dataset: ImageNet-1K
+  method: ResNeXt-101 32x4d + mixup (alpha 0.4)
+  protocol_stated: No extra data. Resolution 224. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 20.1.
+- dataset: CIFAR-10
+  method: PreAct ResNet-18 + mixup (alpha 1)
+  protocol_stated: No extra data. Resolution 32. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.8
+  source: Figure 3a (table printed in the figure)
+  checked: false
+  notes: Printed as top-1 error 4.2.
+- dataset: CIFAR-10
+  method: WideResNet-28-10 + mixup (alpha 1)
+  protocol_stated: No extra data. Resolution 32. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.3
+  source: Figure 3a (table printed in the figure)
+  checked: false
+  notes: Printed as top-1 error 2.7.
+- dataset: CIFAR-10
+  method: DenseNet-BC-190 + mixup (alpha 1)
+  protocol_stated: No extra data. Resolution 32. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.3
+  source: Figure 3a (table printed in the figure)
+  checked: false
+  notes: Printed as top-1 error 2.7.
+- dataset: CIFAR-100
+  method: PreAct ResNet-18 + mixup (alpha 1)
+  protocol_stated: No extra data. Resolution 32. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Figure 3a (table printed in the figure)
+  checked: false
+  notes: Printed as top-1 error 21.1.
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + mixup (alpha 1)
+  protocol_stated: No extra data. Resolution 32. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Figure 3a (table printed in the figure)
+  checked: false
+  notes: Printed as top-1 error 17.5.
+- dataset: CIFAR-100
+  method: DenseNet-BC-190 + mixup (alpha 1)
+  protocol_stated: No extra data. Resolution 32. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Figure 3a (table printed in the figure)
+  checked: false
+  notes: Printed as top-1 error 16.8.
+notes: Read arXiv v2. Table 1 (ImageNet), Figure 3a (CIFAR, the values are printed inside the figure) hold the mixup rows; the ERM rows are the baselines and are not recorded. Table 1 caption says development set of ImageNet-2012 while Section 3.1 says the 50,000 validation images are tested; the values are recorded as ImageNet-1K on that reading. The speech, tabular, GAN, corrupt-label, adversarial and ablation results (Sections 3.3 to 3.8, Tables 2 to 5) are not recorded.

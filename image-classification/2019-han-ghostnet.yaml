@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GhostNet: More Features from Cheap Operations'
+  authors:
+  - Kai Han
+  - Yunhe Wang
+  - Qi Tian
+  - Jianyuan Guo
+  - Chunjing Xu
+  - Chang Xu
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.11907'
+method: GhostNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Ghost-VGG-16 (s=2)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.7
+  source: Table 5
+  checked: false
+- dataset: CIFAR-10
+  method: Ghost-ResNet-56 (s=2)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.7
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: Ghost-ResNet-50 (s=2)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: Ghost-ResNet-50 (s=4)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: GhostNet 0.5x
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 66.2
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: GhostNet 1.0x
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.9
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: GhostNet 1.3x
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v2. Recorded are the Ghost models of Table 5 (CIFAR-10), Table 6 (ResNet-50 with Ghost modules) and Table 7 (GhostNet, ImageNet). Not recorded: the compression baselines and the cited networks of Tables 5 to 7, the hyper-parameter studies of Tables 2 to 4, the COCO detection results of Table 8, and the speed results. The text of Section 4.1.3 gives a 0.3% accuracy drop for Ghost-ResNet-50 with s=4, while Table 6 gives 74.1 against 75.3 for ResNet-50, a drop of 1.2; the 0.3% matches s=2 (75.0).'

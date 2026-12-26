@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PC-DARTS: Partial Channel Connections for Memory-Efficient Architecture Search'
+  authors:
+  - Yuhui Xu
+  - Lingxi Xie
+  - Xiaopeng Zhang
+  - Xin Chen
+  - Guo-Jun Qi
+  - Qi Tian
+  - Hongkai Xiong
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1907.05737'
+method: PC-DARTS
+taxonomy:
+  task: image-classification
+code: https://github.com/yuhuixu1993/PC-DARTS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PC-DARTS + cutout
+  protocol_stated: No extra data. Resolution 32. Best of 5 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.43
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.57. The table prints 2.57 with a deviation of 0.07; the footnote says the best of five runs was chosen by standalone validation, so the deviation is not recorded.
+- dataset: ImageNet-1K
+  method: PC-DARTS (CIFAR10)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.1. Architecture searched on CIFAR-10, trained on ImageNet.
+- dataset: ImageNet-1K
+  method: PC-DARTS (ImageNet)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.2. Architecture searched on ImageNet directly.
+notes: 'Read arXiv v4. Recorded: the PC-DARTS row of the CIFAR-10 table (Table 1) and the two PC-DARTS rows of the ImageNet table (Table 2). Not recorded: the ablations on channel sampling and edge normalization (Tables 3 and 4, Figure 3), the detection results (Table 5) and the cited NAS rows.'

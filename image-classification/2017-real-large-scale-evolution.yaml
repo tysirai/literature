@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Large-Scale Evolution of Image Classifiers
+  authors:
+  - Esteban Real
+  - Sherry Moore
+  - Andrew Selle
+  - Saurabh Saxena
+  - Yutaka Leon Suematsu
+  - Jie Tan
+  - Quoc Le
+  - Alex Kurakin
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1703.01041'
+method: Large-Scale Evolution
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Large-Scale Evolution
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.6
+  source: Tables 1 and 2
+  checked: false
+  notes: Top model by validation accuracy, with data augmentation (C10+); 5.4M parameters.
+- dataset: CIFAR-10
+  method: Large-Scale Evolution
+  protocol_stated: No extra data. Resolution 32. Ensemble of 2 models.
+  protocol_id: null
+  metric: accuracy
+  value: 95.6
+  source: Table 2
+  checked: false
+  notes: Ensemble of the two validation-top models, 40.4M parameters, with data augmentation (C10+).
+- dataset: CIFAR-100
+  method: Large-Scale Evolution
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Tables 1 and 2
+  checked: false
+  notes: Single experiment, with data augmentation (C100+).
+notes: 'Read arXiv v2. The CIFAR values are test accuracies with data augmentation (C10+ and C100+), recorded as printed; the ensemble of the two top models is only in Table 2. Not recorded: the hand-designed and the cited automatically discovered models of Tables 1 and 2, and the typical CIFAR-10 outcome of 94.1% with 0.4% standard deviation in Section 1, since the text does not tie that average to a number of runs.'

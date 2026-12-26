@@ -1,0 +1,134 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DecomposeMe: Simplifying ConvNets for End-to-End Learning'
+  authors:
+  - Jose Alvarez
+  - Lars Petersson
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1606.05426'
+method: DecomposeMe
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: AlexNetOWTBn + DecomposeMe1
+  protocol_stated: No extra data. Resolution not stated. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 59.0
+  source: Table 1a
+  checked: false
+  notes: top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: AlexNetOWTBn + DecomposeMe2
+  protocol_stated: No extra data. Resolution not stated. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.3
+  source: Table 1a
+  checked: false
+  notes: top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: AlexNetOWTBn + DecomposeMe3
+  protocol_stated: No extra data. Resolution not stated. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.8
+  source: Table 1a
+  checked: false
+  notes: top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: AlexNetOWTBn compact + DecomposeMe3
+  protocol_stated: No extra data. Resolution not stated. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.3
+  source: Table 1a
+  checked: false
+  notes: top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: AlexNetOWTBn compact + DecomposeMe4
+  protocol_stated: No extra data. Resolution not stated. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 57.8
+  source: Table 1a
+  checked: false
+  notes: top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: B-net + DecomposeMe5
+  protocol_stated: No extra data. Resolution not stated. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 57.8
+  source: Table 1a
+  checked: false
+  notes: top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: B-net compact + DecomposeMe5
+  protocol_stated: No extra data. Resolution not stated. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 57.0
+  source: Table 1a
+  checked: false
+  notes: top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: DecomposeMe8 compact
+  protocol_stated: No extra data. Resolution not stated. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.4
+  source: Table 1a
+  checked: false
+  notes: Top-1 accuracy as printed. The table places this row below the B-net group without a network name; the backbone is not stated.
+- dataset: ImageNet-1K
+  method: DecomposeMe8 compact (avg)
+  protocol_stated: No extra data. Resolution not stated. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.2
+  source: Table 1a
+  checked: false
+  notes: Top-1 accuracy as printed. Same placement as the row without avg; the backbone is not stated.
+- dataset: CIFAR-10
+  method: CIFAR-10 quick + DecomposeMe1
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Fig. 4b
+  checked: false
+- dataset: CIFAR-10
+  method: CIFAR-10 quick + DecomposeMe3 (superscript s)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Fig. 4b
+  checked: false
+  notes: Label as printed with a superscript s on DecomposeMe, not reproduced in the name.
+- dataset: CIFAR-10
+  method: CIFAR-10 quick + DecomposeMe3
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Fig. 4b
+  checked: false
+- dataset: CIFAR-10
+  method: CIFAR-10 quick + DecomposeMe2 (subscript 3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Fig. 4b
+  checked: false
+  notes: Label as printed with superscript 2 and subscript 3 on DecomposeMe, not reproduced in the name.
+notes: Read arXiv v1. ImageNet rows are the models of Table 1a that use the default setting; the variants with L, T and X labels (DecomposeMe1^L, DecomposeMe1^T, DecomposeMe3^L, DecomposeMe5^X, DecomposeMe5^{C-X}) and the baselines (MatConvNet, the retrained baselines and the compact baselines) are not recorded. Places2 (Table 1b) and KITTI (Table 2) are not recorded. The timing benchmark uses 224 x 224 inputs, but no test resolution is stated for the accuracy.

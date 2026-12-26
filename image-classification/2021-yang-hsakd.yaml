@@ -1,0 +1,101 @@
+schema: literature/1
+paper:
+  type: method
+  title: Hierarchical Self-supervised Augmented Knowledge Distillation
+  authors:
+  - Chuanguang Yang
+  - Zhulin An
+  - Linhang Cai
+  - Yongjun Xu
+  year: 2021
+  venue: Proceedings of the Thirtieth International Joint Conference on Artificial Intelligence
+  doi: 10.24963/ijcai.2021/168
+  arxiv: '2107.13715'
+method: HSAKD
+taxonomy:
+  task: image-classification
+code: https://github.com/winycg/HSAKD
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-16-2 + HSAKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 2, row Ours, column 1 (student WRN-16-2, teacher WRN-40-2)
+  checked: false
+  notes: Standard deviation 0.17 over 3 runs.
+- dataset: CIFAR-100
+  method: WRN-40-1 + HSAKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 2, row Ours, column 2 (student WRN-40-1, teacher WRN-40-2)
+  checked: false
+  notes: Standard deviation 0.21 over 3 runs.
+- dataset: CIFAR-100
+  method: ResNet20 + HSAKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.58
+  source: Table 2, row Ours, column 3 (student ResNet20, teacher ResNet56)
+  checked: false
+  notes: Standard deviation 0.33 over 3 runs.
+- dataset: CIFAR-100
+  method: ResNet8x4 + HSAKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.26
+  source: Table 2, row Ours, column 4 (student ResNet8x4, teacher ResNet32x4)
+  checked: false
+  notes: Standard deviation 0.14 over 3 runs.
+- dataset: CIFAR-100
+  method: MobileNetV2 + HSAKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.45
+  source: Table 2, row Ours, column 5 (student MobileNetV2, teacher VGG13)
+  checked: false
+  notes: Standard deviation 0.21 over 3 runs.
+- dataset: CIFAR-100
+  method: MobileNetV2 + HSAKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.79
+  source: Table 2, row Ours, column 6 (student MobileNetV2, teacher ResNet50)
+  checked: false
+  notes: Standard deviation 0.11 over 3 runs.
+- dataset: CIFAR-100
+  method: ShuffleNetV1 + HSAKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.51
+  source: Table 2, row Ours, column 7 (student ShuffleNetV1, teacher WRN-40-2)
+  checked: false
+  notes: Standard deviation 0.20 over 3 runs.
+- dataset: CIFAR-100
+  method: ShuffleNetV2 + HSAKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.93
+  source: Table 2, row Ours, column 8 (student ShuffleNetV2, teacher ResNet32x4)
+  checked: false
+  notes: Standard deviation 0.11 over 3 runs.
+- dataset: ImageNet-1K
+  method: ResNet-18 + HSAKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. Training 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.16
+  source: Table 3, Top-1 row, column Ours
+  checked: false
+notes: Read arXiv v2. The paper also reports transfer to STL-10 and TinyImageNet (Table 4), detection on Pascal VOC (Table 5), few-shot distillation (Table 6) and loss and auxiliary classifier ablations (Figure 3), none recorded here. The rows Ours* (a teacher trained jointly with its auxiliary classifiers, Teacher*) are not recorded because they use a stronger teacher than the main rows.

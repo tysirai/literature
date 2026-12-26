@@ -1,0 +1,136 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CvT: Introducing Convolutions to Vision Transformers'
+  authors:
+  - Haiping Wu
+  - Bin Xiao
+  - Noel Codella
+  - Mengchen Liu
+  - Xiyang Dai
+  - Lu Yuan
+  - Lei Zhang
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00009
+  arxiv: '2103.15808'
+method: CvT
+taxonomy:
+  task: image-classification
+code: https://github.com/leoxiaobin/CvT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CvT-13
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-21
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-13-NAS
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-13-384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-21-384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-13-22k-384
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-21-22k-384
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-W24-22k-384
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.7
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: CvT-13
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.83
+  source: Table 4
+  checked: false
+- dataset: CIFAR-10
+  method: CvT-21
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.16
+  source: Table 4
+  checked: false
+- dataset: CIFAR-10
+  method: CvT-W24
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.39
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: CvT-13
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.11
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: CvT-21
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 92.88
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: CvT-W24
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 94.09
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. Table 3 also lists the ResNet, ViT, DeiT, PVT, T2T-ViT, TNT and BiT baselines and the ImageNet Real and ImageNet V2 columns, which are not recorded. The ImageNet-22k rows are pre-trained at 224 and fine-tuned at 384. The downstream results of Table 4 include Oxford-IIIT Pets and Flowers, which are not recorded, and the ablations of Tables 5 to 8 are not recorded.

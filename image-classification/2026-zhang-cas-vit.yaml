@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CAS-ViT: Convolutional Additive Self-Attention Vision Transformers for Efficient Mobile Applications'
+  authors:
+  - Tianfang Zhang
+  - Lei Li
+  - Yang Zhou
+  - Wentao Liu
+  - Chen Qian
+  - Jenq-Neng Hwang
+  - Xiangyang Ji
+  year: 2026
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2026.3655121
+  arxiv: '2408.03703'
+method: CAS-ViT
+taxonomy:
+  task: image-classification
+code: https://github.com/Tianfang-Zhang/CAS-ViT
+weights: https://github.com/Tianfang-Zhang/CAS-ViT
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CAS-ViT-XS
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table II
+  notes: Teacher RegNetY-16GF is pre-trained on ImageNet-1K (82.9% top-1).
+  checked: false
+- dataset: ImageNet-1K
+  method: CAS-ViT-XS
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF. 300 epochs at 224 px, then 30 epochs at 384 px.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table II
+  notes: Second value of the Table II cell, after further training at 384 px as the text states. Teacher RegNetY-16GF is pre-trained on ImageNet-1K.
+  checked: false
+- dataset: ImageNet-1K
+  method: CAS-ViT-S
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table II
+  notes: Teacher RegNetY-16GF is pre-trained on ImageNet-1K (82.9% top-1).
+  checked: false
+- dataset: ImageNet-1K
+  method: CAS-ViT-S
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF. 300 epochs at 224 px, then 30 epochs at 384 px.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table II
+  notes: Second value of the Table II cell, after further training at 384 px as the text states. Teacher RegNetY-16GF is pre-trained on ImageNet-1K.
+  checked: false
+- dataset: ImageNet-1K
+  method: CAS-ViT-M
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table II
+  notes: Teacher RegNetY-16GF is pre-trained on ImageNet-1K (82.9% top-1).
+  checked: false
+- dataset: ImageNet-1K
+  method: CAS-ViT-M
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF. 300 epochs at 224 px, then 30 epochs at 384 px.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table II
+  notes: Second value of the Table II cell, after further training at 384 px as the text states. Teacher RegNetY-16GF is pre-trained on ImageNet-1K.
+  checked: false
+- dataset: ImageNet-1K
+  method: CAS-ViT-T
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table II
+  notes: Teacher RegNetY-16GF is pre-trained on ImageNet-1K (82.9% top-1).
+  checked: false
+- dataset: ImageNet-1K
+  method: CAS-ViT-T
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF. 300 epochs at 224 px, then 30 epochs at 384 px.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table II
+  notes: Second value of the Table II cell, after further training at 384 px as the text states. Teacher RegNetY-16GF is pre-trained on ImageNet-1K.
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-26. Table II gives each CAS-ViT size as two values separated by a slash: the first is recorded as the 224 px result and the second as the result after further training at 384 px, as the text describes. The introduction calls the smallest model XXS (78.7%), while Table II has no XXS row and gives 78.7 for CAS-ViT-XS; the XS row is recorded. The robustness benchmarks (Table III), the detection, segmentation and device throughput results are not recorded.'

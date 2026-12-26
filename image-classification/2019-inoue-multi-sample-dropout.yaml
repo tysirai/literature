@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Sample Dropout for Accelerated Training and Better Generalization
+  authors:
+  - Hiroshi Inoue
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1905.09788'
+method: Multi-sample dropout
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: 8-layer CNN + multi-sample dropout
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.62
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 7.38. The paper does not say top-1 or top-5; it is taken as top-1, the test error of CIFAR. Deviation ±0.08 as printed; the caption calls it a 95% confidence interval.
+- dataset: CIFAR-100
+  method: 8-layer CNN + multi-sample dropout
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 29.8. The paper does not say top-1 or top-5; it is taken as top-1, the test error of CIFAR. Deviation ±0.26 as printed; the caption calls it a 95% confidence interval.
+- dataset: ImageNet-1K
+  method: VGG16 + multi-sample dropout
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.6
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 27.4. The paper does not say top-1 or top-5; it is taken as top-1, the validation error of ImageNet. Deviation ±0.04 as printed; the caption calls it a 95% confidence interval. The text says the ImageNet gain is not significant on the confidence intervals.
+- dataset: CIFAR-10
+  method: ResNet + multi-sample dropout
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 93.11
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 6.89. The paper does not say top-1 or top-5; it is taken as top-1, the test error of CIFAR. Deviation ±0.18 as printed; Table III does not say what it is. The depth of the ResNet is not stated.
+- dataset: CIFAR-100
+  method: ResNet + multi-sample dropout
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 29.8. The paper does not say top-1 or top-5; it is taken as top-1, the test error of CIFAR. Deviation ±0.21 as printed; Table III does not say what it is. The depth of the ResNet is not stated.
+notes: Read arXiv v3. The original dropout and no-dropout rows of Tables I and III are baselines and are not recorded, and so are the ImageNet-100 values (a 100-class subset), the execution times of Table II and the figures. The paper gives no depth for the ResNet of Table III and no epoch count. Training uses random patches and horizontal flips, with random resizing and tilting added on ImageNet (Section III.A).

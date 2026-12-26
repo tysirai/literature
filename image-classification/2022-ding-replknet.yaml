@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Scaling Up Your Kernels to 31×31: Revisiting Large Kernel Design in CNNs'
+  authors:
+  - Xiaohan Ding
+  - Xiangyu Zhang
+  - Jungong Han
+  - Guiguang Ding
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01166
+  arxiv: '2203.06717'
+method: RepLKNet
+taxonomy:
+  task: image-classification
+code: https://github.com/megvii-research/RepLKNet
+weights: https://github.com/megvii-research/RepLKNet
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: RepLKNet-31B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: RepLKNet-31B
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs, then 30 epochs at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: RepLKNet-31B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: RepLKNet-31B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: RepLKNet-31L
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: RepLKNet-XL
+  protocol_stated: 'Extra data: MegData73M. Resolution 320.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.8
+  source: Table 6
+  checked: false
+  notes: MegData73M is the private semi-supervised dataset of the paper (Appendix).
+notes: Read arXiv v4. The paper proposes RepLKNet, and its rows are its own models of Table 6 (RepLKNet-31B, 31L and XL). Swin-B and Swin-L rows of Table 6 are cited or run by the authors as baselines and are not recorded. The kernel-size study of Table 5, the ablations of Tables 2 to 4 and 11, and the ADE20K, Cityscapes and COCO results are not recorded. The 22K and XL models use extra pre-training data, named in the protocol. The paper states the 120-epoch schedule for the ablations, and the text gives no epoch count for the 22K rows.

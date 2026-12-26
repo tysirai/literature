@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Knowledge distillation: A good teacher is patient and consistent'
+  authors:
+  - Lucas Beyer
+  - Xiaohua Zhai
+  - Amelie Royer
+  - Larisa Markeeva
+  - Rohan Anil
+  - Alexander Kolesnikov
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01065
+  arxiv: '2106.05237'
+method: FunMatch
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + FunMatch (T384+224)
+  protocol_stated: No extra data. Resolution 224. Distillation from BiT-M-R152x2 (ensemble of two teachers, 224 and 384 px). Trained for 9600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.82
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + FunMatch (T384)
+  protocol_stated: No extra data. Resolution 224. Distillation from BiT-M-R152x2 at 384 px. Trained for 9600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.64
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + FunMatch (T224)
+  protocol_stated: No extra data. Resolution 224. Distillation from BiT-M-R152x2. Trained for 9600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.31
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + FunMatch (T224)
+  protocol_stated: No extra data. Resolution 160. Distillation from BiT-M-R152x2. Trained for 9600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.49
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet v3 (GN) + FunMatch
+  protocol_stated: No extra data. Resolution not stated. Distillation from BiT-M-R152x2. Trained for 9600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.97
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. The paper studies how to train a ResNet-50 or MobileNet v3 student by function matching with BiT-M-R152x2 teachers, which are pre-trained on ImageNet-21K; the teacher data is not extra data of the student. Results on Flowers102, Pets, Sun397 and other transfer sets, the literature comparison of Table 2 and the ablations are not recorded.

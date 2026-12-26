@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scaling Vision Transformers to 22 Billion Parameters
+  authors:
+  - Mostafa Dehghani
+  - Josip Djolonga
+  - Basil Mustafa
+  - Piotr Padlewski
+  - Jonathan Heek
+  - Justin Gilmer
+  - Andreas Steiner
+  - Mathilde Caron
+  - Robert Geirhos
+  - Ibrahim Alabdulmohsin
+  - Rodolphe Jenatton
+  - Lucas Beyer
+  - Michael Tschannen
+  - Anurag Arnab
+  - Xiao Wang
+  - Carlos Riquelme
+  - Matthias Minderer
+  - Joan Puigcerver
+  - Utku Evci
+  - Manoj Kumar
+  - Sjoerd van Steenkiste
+  - Gamaleldin F. Elsayed
+  - Aravindh Mahendran
+  - Fisher Yu
+  - Avital Oliver
+  - Fantine Huot
+  - Jasmijn Bastings
+  - Mark Patrick Collier
+  - Alexey Gritsenko
+  - Vighnesh Birodkar
+  - Cristina Vasconcelos
+  - Yi Tay
+  - Thomas Mensink
+  - Alexander Kolesnikov
+  - Filip Pavetić
+  - Dustin Tran
+  - Thomas Kipf
+  - Mario Lučić
+  - Xiaohua Zhai
+  - Daniel Keysers
+  - Jeremiah Harmsen
+  - Neil Houlsby
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2302.05442'
+method: ViT-22B
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-22B (EMA)
+  protocol_stated: 'Extra data: JFT-4B. Resolution 560. Fine-tuned on ImageNet.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.62
+  source: Table 11
+  checked: false
+  notes: Fine-tuned with Polyak averaging (EMA), as the table names the row.
+- dataset: ImageNet-1K
+  method: ViT-22B
+  protocol_stated: 'Extra data: JFT-4B. Resolution 560. Fine-tuned on ImageNet.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.6
+  source: Table 11
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-22B
+  protocol_stated: 'Extra data: JFT-4B. Resolution 384. Fine-tuned on ImageNet.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.44
+  source: Table 11
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16 (distilled from ViT-22B)
+  protocol_stated: 'Extra data: JFT. Resolution 384. Distillation from ViT-22B. Trained 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.6
+  source: Table 8
+  checked: false
+  notes: The student starts from a checkpoint trained on JFT.
+- dataset: ImageNet-1K
+  method: ViT-L/16 (distilled from ViT-22B)
+  protocol_stated: 'Extra data: JFT. Resolution 384. Distillation from ViT-22B. Trained 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.6
+  source: Table 8
+  checked: false
+  notes: The student starts from a checkpoint trained on JFT.
+notes: 'Read arXiv v1. Recorded are the ViT-22B rows fine-tuned on ImageNet (Table 11) and the ViT-B and ViT-L students distilled from it (Table 8). Not recorded: the linear probe on frozen features (Table 2), the zero-shot ImageNet result of the text, the rows of the label-map models of Table 11 (evaluated without ImageNet training), the cited rows of Table 8, and the segmentation, depth, video, few-shot, fairness and reliability results. The fine-tuning runs are given in steps in the appendix, not in epochs, so no epochs are written.'

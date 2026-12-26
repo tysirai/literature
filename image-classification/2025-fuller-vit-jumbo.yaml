@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Thicker and Quicker: A Jumbo Token for Fast Plain Vision Transformers'
+  authors:
+  - Anthony Fuller
+  - Yousef Yassin
+  - Daniel G. Kyrollos
+  - Evan Shelhamer
+  - James R. Green
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2502.15021'
+method: ViT+Jumbo
+taxonomy:
+  task: image-classification
+code: https://github.com/antofuller/jumbo
+weights: https://github.com/antofuller/jumbo
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT+Jumbo D=96, J=6
+  protocol_stated: No extra data. Resolution 224. Distillation from DeiT III. 400 epochs at 128 px, then 20 epochs at 224 px.
+  protocol_id: null
+  metric: accuracy
+  value: 69.1
+  source: Table 6
+  notes: Best of two learning rates, the rate is not printed. Teachers are DeiT III checkpoints pre-trained on ImageNet-22K.
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT+Jumbo D=128, J=6
+  protocol_stated: No extra data. Resolution 224. Distillation from DeiT III. 400 epochs at 128 px, then 20 epochs at 224 px.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 6
+  notes: Best of two learning rates, the rate is not printed. Teachers are DeiT III checkpoints pre-trained on ImageNet-22K.
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT+Jumbo D=192, J=6
+  protocol_stated: No extra data. Resolution 224. Distillation from DeiT III. 400 epochs at 128 px, then 20 epochs at 224 px.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 6
+  notes: Best of two learning rates, the rate is not printed. Teachers are DeiT III checkpoints pre-trained on ImageNet-22K.
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT+Jumbo D=384, J=6
+  protocol_stated: No extra data. Resolution 224. Distillation from DeiT III. 400 epochs at 128 px, then 20 epochs at 224 px.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 6
+  notes: Best of two learning rates, the rate is not printed. Teachers are DeiT III checkpoints pre-trained on ImageNet-22K.
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT+Jumbo D=768, J=3
+  protocol_stated: No extra data. Resolution 224. Distillation from DeiT III. 400 epochs at 128 px, then 20 epochs at 224 px.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 6
+  notes: Best of two learning rates, the rate is not printed. Teachers are DeiT III checkpoints pre-trained on ImageNet-22K.
+  checked: false
+notes: Read arXiv v4. Table 6 (224 px, final results) is recorded for the five ViT+Jumbo sizes, with ImageNet-Val top-1; the 128 px results of Tables 7 and 8, the ImageNet-21K results, the MAE linear probing, the ImageNet-C test-time adaptation, the other ImageNet test sets (ReaL, v2, R, HR), the segmentation and time series results and the baselines of ViT+Registers, BiXT, EfficientViT, SHViT and MobileNetV4 are not recorded. The code and the weights share one link printed in the abstract.

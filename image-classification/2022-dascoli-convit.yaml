@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ConViT: improving vision transformers with soft convolutional inductive biases*'
+  authors:
+  - Stéphane d’Ascoli
+  - Hugo Touvron
+  - Matthew L Leavitt
+  - Ari S Morcos
+  - Giulio Biroli
+  - Levent Sagun
+  year: 2022
+  venue: 'Journal of Statistical Mechanics: Theory and Experiment'
+  doi: 10.1088/1742-5468/ac9830
+  arxiv: '2103.10697'
+method: ConViT
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/convit
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ConViT-Ti
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 73.1
+  source: Table 1, row ConViT, model Ti (Top-1 column)
+  checked: false
+- dataset: ImageNet-1K
+  method: ConViT-Ti+
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 1, row ConViT, model Ti+ (Top-1 column)
+  checked: false
+- dataset: ImageNet-1K
+  method: ConViT-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 1, row ConViT, model S (Top-1 column)
+  checked: false
+- dataset: ImageNet-1K
+  method: ConViT-S+
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 1, row ConViT, model S+ (Top-1 column)
+  checked: false
+- dataset: ImageNet-1K
+  method: ConViT-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 1, row ConViT, model B (Top-1 column)
+  checked: false
+- dataset: ImageNet-1K
+  method: ConViT-B+
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 1, row ConViT, model B+ (Top-1 column)
+  checked: false
+- dataset: ImageNet-1K
+  method: ConViT-S+
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 4, row Hard distillation, column ConViT-S+ (48M)
+  checked: false
+notes: Read arXiv v2. The paper also reports the subsampled ImageNet-1K experiments (Table 2), CIFAR-100, the ablations (Table 3) and the masked-positional-encoding tests (Tables 5 and 6), which are not recorded. The DeiT baselines of Table 1 are cited from DeiT and are not recorded. The ConViT-S+ value with no distillation (82.2) is the same in Table 1 and Table 4 and is recorded once.

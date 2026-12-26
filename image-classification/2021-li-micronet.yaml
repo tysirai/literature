@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MicroNet: Improving Image Recognition with Extremely Low FLOPs'
+  authors:
+  - Yunsheng Li
+  - Yinpeng Chen
+  - Xiyang Dai
+  - Dongdong Chen
+  - Mengchen Liu
+  - Lu Yuan
+  - Zicheng Liu
+  - Lei Zhang
+  - Nuno Vasconcelos
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00052
+  arxiv: '2108.05894'
+method: MicroNet
+taxonomy:
+  task: image-classification
+code: https://github.com/liyunsheng13/micronet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MicroNet-M0
+  protocol_stated: No extra data. Resolution 224. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 46.6
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: MicroNet-M1#
+  protocol_stated: No extra data. Resolution 224. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 49.4
+  source: Table 7
+  checked: false
+  notes: 'The # variant has fewer MAdds than the MobileNetV3 baseline of the same size.'
+- dataset: ImageNet-1K
+  method: MicroNet-M1
+  protocol_stated: No extra data. Resolution 224. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 51.4
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: MicroNet-M2#
+  protocol_stated: No extra data. Resolution 224. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 58.2
+  source: Table 7
+  checked: false
+  notes: 'The # variant has fewer MAdds than the MobileNetV3 baseline of the same size.'
+- dataset: ImageNet-1K
+  method: MicroNet-M2
+  protocol_stated: No extra data. Resolution 224. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 59.4
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: MicroNet-M3#
+  protocol_stated: No extra data. Resolution 224. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.3
+  source: Table 7
+  checked: false
+  notes: 'The # variant has fewer MAdds than the MobileNetV3 baseline of the same size.'
+- dataset: ImageNet-1K
+  method: MicroNet-M3
+  protocol_stated: No extra data. Resolution 224. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 62.5
+  source: Table 7
+  checked: false
+notes: Read arXiv v1. Table 7 compares the MicroNet models with prior networks of up to 24M FLOPs; the MicroNet rows are recorded, the baseline rows are not. The ImageNet ablations (Tables 2 to 6), the COCO detection and keypoint results (Tables 8 and 9) and the latency results are not recorded. The ablation models of Section 6.1.1 are trained for 300 epochs and are not recorded.

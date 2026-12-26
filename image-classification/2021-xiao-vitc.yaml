@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: Early Convolutions Help Transformers See Better
+  authors:
+  - Tete Xiao
+  - Mannat Singh
+  - Eric Mintun
+  - Trevor Darrell
+  - Piotr Dollár
+  - Ross Girshick
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.14881'
+method: ViTC
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViTC-1GF
+  protocol_stated: No extra data. Resolution 224. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.7.
+- dataset: ImageNet-1K
+  method: ViTC-4GF
+  protocol_stated: No extra data. Resolution 224. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 18.6.
+- dataset: ImageNet-1K
+  method: ViTC-18GF
+  protocol_stated: No extra data. Resolution 224. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 17.0.
+- dataset: ImageNet-1K
+  method: ViTC-36GF
+  protocol_stated: No extra data. Resolution 224. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 16.8.
+- dataset: ImageNet-1K
+  method: ViTC-4GF
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs on ImageNet-21K, fine-tuned for 20 epochs on ImageNet-1k.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 18.8.
+- dataset: ImageNet-1K
+  method: ViTC-18GF
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs on ImageNet-21K, fine-tuned for 20 epochs on ImageNet-1k.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 15.1.
+- dataset: ImageNet-1K
+  method: ViTC-36GF
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs on ImageNet-21K, fine-tuned for 20 epochs on ImageNet-1k.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 14.2.
+- dataset: ImageNet-1K
+  method: ViTC-72GF
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Appendix C (text)
+  checked: false
+  notes: Printed as top-1 error 13.6.
+- dataset: ImageNet-1K
+  method: ViTC-72GF
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.4
+  source: Appendix C (text)
+  checked: false
+  notes: Printed as top-1 error 12.6.
+notes: Read arXiv v3. The 400-epoch and ImageNet-21k columns of Table 2 for the ViTC models are recorded, and the two ViTC-72GF values of Appendix C (text). The 100 and 200 epoch columns, the ViTP baseline, the CNN and transformer rows and the ImageNet-V2 results are not recorded. The stem of the 72GF model is initialized from a ViTC-36GF pre-trained on ImageNet-21k and kept frozen, as the paper states.

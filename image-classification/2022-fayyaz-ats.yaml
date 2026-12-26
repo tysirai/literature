@@ -1,0 +1,82 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Token Sampling for Efficient Vision Transformers
+  authors:
+  - Mohsen Fayyaz
+  - Soroush Abbasi Koohpayegani
+  - Farnoush Rezaei Jafari
+  - Sunando Sengupta
+  - Hamid Reza Vaezi Joze
+  - Eric Sommerlade
+  - Hamed Pirsiavash
+  - Jürgen Gall
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-20083-0_24
+  arxiv: '2111.15667'
+  coverage: partial
+method: ATS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-S + ATS
+  protocol_stated: No extra data. Resolution 224. Trained for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-13 + ATS
+  protocol_stated: No extra data. Resolution 224. Trained for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: PS-ViT-B/14 + ATS
+  protocol_stated: No extra data. Resolution 224. Trained for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: PS-ViT-B/18 + ATS
+  protocol_stated: No extra data. Resolution 224. Trained for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-21 + ATS
+  protocol_stated: No extra data. Resolution 224. Trained for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-13 + ATS
+  protocol_stated: No extra data. Resolution 384. Trained for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CvT-21 + ATS
+  protocol_stated: No extra data. Resolution 384. Trained for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 1
+  checked: false
+notes: Read arXiv v3. The paper adds an adaptive token sampling module to DeiT-S, CvT and PS-ViT, fine-tuned on ImageNet-1K, and also reports action recognition on Kinetics-400 and Kinetics-600, which is not recorded. The compared models of Table 1, the EViT rows of the appendix and the ablations are not recorded.

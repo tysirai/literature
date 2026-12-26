@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Adaptive Spatial Goodness Encoding: Advancing and Scaling Forward-Forward Learning Without Backpropagation'
+  authors:
+  - Qingchun Gong
+  - Robert Bogdan Staszewski
+  - Kai Xu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.12394'
+method: Adaptive Spatial Goodness Encoding
+taxonomy:
+  task: image-classification
+code: https://github.com/KAI-Laboratory/ASGE
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG8 + ASGE
+  protocol_stated: No extra data. Resolution 32. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.5
+  source: Table 4
+  checked: false
+  notes: Mean and std 0.08 over runs. Trained on 45,000 of the 50,000 training images, 5,000 held out for validation (Section Experiments).
+- dataset: CIFAR-10
+  method: VGG11 + ASGE
+  protocol_stated: No extra data. Resolution 32. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.62
+  source: Table 4
+  checked: false
+  notes: Mean and std 0.17 over runs. Trained on 45,000 of the 50,000 training images, 5,000 held out for validation (Section Experiments).
+- dataset: CIFAR-100
+  method: VGG8 + ASGE
+  protocol_stated: No extra data. Resolution 32. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.34
+  source: Table 4
+  checked: false
+  notes: Mean and std 0.31 over runs. Trained on 45,000 of the 50,000 training images, 5,000 held out for validation (Section Experiments).
+- dataset: CIFAR-100
+  method: VGG11 + ASGE
+  protocol_stated: No extra data. Resolution 32. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.42
+  source: Table 4
+  checked: false
+  notes: Mean and std 0.16 over runs. Trained on 45,000 of the 50,000 training images, 5,000 held out for validation (Section Experiments).
+- dataset: ImageNet-1K
+  method: VGG8 + ASGE
+  protocol_stated: No extra data. Resolution 224. 45 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 23.04
+  source: Table 4
+  checked: false
+  notes: Top-1 column of Table 4, the ImageNet part.
+- dataset: ImageNet-1K
+  method: VGG11 + ASGE
+  protocol_stated: No extra data. Resolution 224. 45 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 26.21
+  source: Table 4
+  checked: false
+  notes: Top-1 column of Table 4, the ImageNet part.
+- dataset: ImageNet-1K
+  method: ResNet18-CH x4 + ASGE
+  protocol_stated: No extra data. Resolution 224. 45 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 51.58
+  source: Table 4
+  checked: false
+  notes: ResNet18 with 4 times wider channels than standard ResNet-18.
+notes: 'Read arXiv v2. The paper proposes ASGE, a backpropagation-free training method for forward-forward learning, and reports its test accuracy on CIFAR-10 and CIFAR-100 (VGG8 and VGG11, trained on 45,000 of the 50,000 training images with 5,000 held out) and its ImageNet top-1 with 45 epochs. Not recorded: the cited BP-free methods of Table 4 and the BP reference, the MNIST and Fashion-MNIST values, the pooling and prediction-strategy comparisons (Tables 2 and 3), the hyperparameter searches and the ablations.'

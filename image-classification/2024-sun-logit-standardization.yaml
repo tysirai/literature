@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: Logit Standardization in Knowledge Distillation
+  authors:
+  - Shangquan Sun
+  - Wenqi Ren
+  - Jingzhi Li
+  - Rui Wang
+  - Xiaochun Cao
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.01489
+  arxiv: '2403.01427'
+method: Logit standardization
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: SHN-V2 + MLKD + logit standardization
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 4 runs. Training for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.76
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + MLKD + logit standardization
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 4 runs. Training for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.53
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-2 + MLKD + logit standardization
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 4 runs. Training for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.66
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet8x4 + MLKD + logit standardization
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 4 runs. Training for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.68
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MN-V2 + MLKD + logit standardization
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 4 runs. Training for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.61
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MN-V2 + MLKD + logit standardization
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 4 runs. Training for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.94
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MN-V2 + MLKD + logit standardization
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 4 runs. Training for 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.19
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + MLKD + logit standardization
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34.
+  protocol_id: null
+  metric: accuracy
+  value: 72.08
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MN-V1 + MLKD + logit standardization
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet50.
+  protocol_id: null
+  metric: accuracy
+  value: 73.22
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The rows are the MLKD + logit standardization rows of Table 1 (CIFAR-100, teacher and student with distinct architectures, 480 epochs for MLKD, mean of 4 runs) and of Table 3 (ImageNet-1K). Not recorded: the rows of the same method on KD, CTKD and DKD, the same-architecture study of Table 2 and the ablation of Table 4, the teacher study of Table 5, and the feature-based and cited baseline rows. Table 3 gives top-5 values too, which are not recorded.'

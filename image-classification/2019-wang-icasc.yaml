@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sharpen Focus: Learning With Attention Separability and Consistency'
+  authors:
+  - Lezi Wang
+  - Ziyan Wu
+  - Srikrishna Karanam
+  - Kuan-Chuan Peng
+  - Rajat Vikram Singh
+  - Bo Liu
+  - Dimitris Metaxas
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00060
+  arxiv: '1811.07484'
+method: ICASC
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-110 + ICASC-Ach
+  protocol_stated: No extra data. Resolution 32. Trained for 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.11
+  source: Table 4
+  checked: false
+  notes: Table 4 also lists a Grad-CAM variant of the method (74.02), which is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-18 + ICASC-Ach
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.9
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + tenCrop + ICASC-Ach
+  protocol_stated: No extra data. Resolution 224. 10-crop test. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.04
+  source: Table 6
+  checked: false
+notes: Read arXiv v3. The paper adds the attention separation and consistency supervision (ICASC) to ResNets. The rows of the ICASC-Ach model are recorded for CIFAR-100 and ILSVRC2012. The Grad-CAM variant of the method (74.02 on CIFAR-100, Table 4) is not recorded. Caltech-256, CUB-200-2011 and Pascal VOC 2012 are not recorded, and so are the top-5 values and the ablation of Table 9.

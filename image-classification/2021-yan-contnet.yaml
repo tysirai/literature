@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ConTNet: Why not use convolution and transformer at the same time?'
+  authors:
+  - Haotian Yan
+  - Zhe Li
+  - Weijian Li
+  - Changhu Wang
+  - Ming Wu
+  - Chuang Zhang
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2104.13497'
+method: ConTNet
+taxonomy:
+  task: image-classification
+code: https://github.com/yan-hao-tian/ConTNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ConT-S
+  protocol_stated: No extra data. Resolution 224. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 2, Top1 row, ConT-S (1.5 GFLOPs, 10.1 M)
+  checked: false
+- dataset: ImageNet-1K
+  method: ConT-M
+  protocol_stated: No extra data. Resolution 224. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 2, Top1 row, ConT-M (3.1 GFLOPs, 19.2 M)
+  checked: false
+- dataset: ImageNet-1K
+  method: ConT-B
+  protocol_stated: No extra data. Resolution 224. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.9
+  source: Table 2, Top1 row, ConT-B (6.4 GFLOPs, 39.6 M)
+  checked: false
+- dataset: ImageNet-1K
+  method: ConT-S*
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 3, Top1 row, ConT-S* (1.5 GFLOPs, 10.1 M)
+  checked: false
+  notes: Trained with mixup, auto-augmentation and AdamW (asterisk of Table 3). Epochs not stated for this setting.
+- dataset: ImageNet-1K
+  method: ConT-M*
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 3, Top1 row, ConT-M* (3.1 GFLOPs, 19.2 M); same value in Table 4
+  checked: false
+  notes: Trained with mixup, auto-augmentation and AdamW (asterisk of Table 3). Epochs not stated for this setting.
+- dataset: ImageNet-1K
+  method: ConT-B*
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 3, Top1 row, ConT-B* (6.4 GFLOPs, 39.6 M); same value in Table 4
+  checked: false
+  notes: Trained with mixup, auto-augmentation and AdamW (asterisk of Table 3). Epochs not stated for this setting.
+- dataset: ImageNet-1K
+  method: ConT-Ti*
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 4, Top1 row, ConT-Ti* (0.8 GFLOPs, 5.8 M)
+  checked: false
+  notes: Trained with mixup, auto-augmentation and AdamW (asterisk of Table 4). Epochs not stated for this setting.
+notes: 'Read arXiv v3. The paper says the code will be released at the printed link. Recorded are the ConTNet rows of the ImageNet tables: the ResNet-setting rows of Table 2 and the starred rows of Tables 3 and 4 (strong augmentation, AdamW). The ResNet and DeiT rows are other methods and are not recorded; the detection and segmentation results on COCO and Cityscapes and the ablations are not recorded either.'

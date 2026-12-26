@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FastViT: A Fast Hybrid Vision Transformer using Structural Reparameterization'
+  authors:
+  - Pavan Kumar Anasosalu Vasu
+  - James Gabriel
+  - Jeff Zhu
+  - Oncel Tuzel
+  - Anurag Ranjan
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00532
+  arxiv: '2303.14189'
+method: FastViT
+taxonomy:
+  task: image-classification
+code: https://github.com/apple/ml-fastvit
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: FastViT-T8
+  protocol_stated: No extra data. Resolution 256. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: FastViT-T12
+  protocol_stated: No extra data. Resolution 256. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: FastViT-S12
+  protocol_stated: No extra data. Resolution 256. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: FastViT-SA12
+  protocol_stated: No extra data. Resolution 256. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: FastViT-SA24
+  protocol_stated: No extra data. Resolution 256. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: FastViT-SA36
+  protocol_stated: No extra data. Resolution 256. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: FastViT-MA36
+  protocol_stated: No extra data. Resolution 256. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: FastViT-SA36
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 5
+  checked: false
+  notes: Fine-tuned for 30 epochs at 384x384 according to Section 4.1.
+- dataset: ImageNet-1K
+  method: FastViT-MA36
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 5
+  checked: false
+  notes: Fine-tuned for 30 epochs at 384x384 according to Section 4.1.
+notes: Read arXiv v2. Table 5, the comparison with state-of-the-art models on ImageNet-1k, gives nine FastViT rows, all recorded. Table 6 (the same models trained with a hard distillation objective from RegNetY-16GF, 300 epochs) is not recorded because the cap of 12 rows for one test set is kept for Table 5, as are the robustness results (Table 7), detection and segmentation, and the ablations.

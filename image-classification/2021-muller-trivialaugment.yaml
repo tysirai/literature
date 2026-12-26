@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TrivialAugment: Tuning-free Yet State-of-the-Art Data Augmentation'
+  authors:
+  - Samuel G. Müller
+  - Frank Hutter
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2103.10158'
+method: TrivialAugment
+taxonomy:
+  task: image-classification
+code: https://github.com/automl/trivialaugment
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-40-2 + TrivialAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.32
+  source: Table 2, column TA (Wide), row Wide-ResNet-40-2 (CIFAR-10)
+  checked: false
+  notes: 95% confidence interval ±0.05 over 10 runs.
+- dataset: CIFAR-10
+  method: WRN-28-10 + TrivialAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.46
+  source: Table 2, column TA (Wide), row Wide-ResNet-28-10 (CIFAR-10)
+  checked: false
+  notes: 95% confidence interval ±0.06 over 10 runs.
+- dataset: CIFAR-10
+  method: ShakeShake-26-2x96d + TrivialAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Training 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.21
+  source: Table 2, column TA (Wide), row ShakeShake-26-2x96d (CIFAR-10)
+  checked: false
+  notes: 95% confidence interval ±0.06 over 10 runs.
+- dataset: CIFAR-10
+  method: PyramidNet + TrivialAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.58
+  source: Table 2, column TA (Wide), row PyramidNet (CIFAR-10)
+  checked: false
+  notes: 95% confidence interval ±0.04 over 10 runs. Training length of PyramidNet not stated in the text.
+- dataset: CIFAR-100
+  method: WRN-40-2 + TrivialAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.86
+  source: Table 2, column TA (Wide), row Wide-ResNet-40-2 (CIFAR-100)
+  checked: false
+  notes: 95% confidence interval ±0.19 over 10 runs.
+- dataset: CIFAR-100
+  method: WRN-28-10 + TrivialAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.33
+  source: Table 2, column TA (Wide), row Wide-ResNet-28-10 (CIFAR-100)
+  checked: false
+  notes: 95% confidence interval ±0.17 over 10 runs.
+- dataset: CIFAR-100
+  method: ShakeShake-26-2x96d + TrivialAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Training 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.19
+  source: Table 2, column TA (Wide), row ShakeShake-26-2x96d (CIFAR-100)
+  checked: false
+  notes: 95% confidence interval ±0.15 over 10 runs.
+- dataset: ImageNet-1K
+  method: ResNet-50 + TrivialAugment
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Training 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.07
+  source: Table 2, column TA (Wide), row ResNet-50 (ImageNet), top-1
+  checked: false
+  notes: 95% confidence interval ±0.27 over 5 runs. The text gives the input width as 244 and also 224; the run of Table 2 is not identified. Top-5 (93.92) not recorded.
+notes: 'Read the arXiv copy downloaded on 2026-12-26. Table 3 (the augmented batch setting with Adv. AA, Wide-ResNet-28-10 and ShakeShake-26-2x96d: 98.04, 98.12, 84.62 and 86.02) and Tables 4 to 11 (reproductions in a fixed setup, SVHN and SVHN Core, augmentation space studies, non-standard datasets, cost) are not recorded. The rows of the reproductions of other methods are not recorded either.'

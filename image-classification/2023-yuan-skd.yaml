@@ -1,0 +1,124 @@
+schema: literature/1
+paper:
+  type: method
+  title: Student-friendly Knowledge Distillation
+  authors:
+  - Mengyang Yuan
+  - Bo Lang
+  - Fengnan Quan
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.10893'
+method: SKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet8x4 + SKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.84
+  source: Table 3 (SKD row, first column)
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet32 + SKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.06
+  source: Table 3 (SKD row, second column)
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet20 + SKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.73
+  source: Table 3 (SKD row, third column)
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + SKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.29
+  source: Table 3 (SKD row, fourth column)
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + SKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.52
+  source: Table 3 (SKD row, fifth column)
+  checked: false
+- dataset: CIFAR-100
+  method: VGG8 + SKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.94
+  source: Table 3 (SKD row, sixth column)
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V2 + SKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.96
+  source: Table 4 (SKD row, first column)
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + SKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.96
+  source: Table 4 (SKD row, second column)
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNet-V2 + SKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.99
+  source: Table 4 (SKD row, third column)
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNet-V2 + SKD (VGG13 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.25
+  source: Table 4 (SKD row, fourth column)
+  checked: false
+- dataset: CIFAR-100
+  method: VGG8 + SKD (ResNet32x4 teacher, different architecture)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.59
+  source: Table 4 (SKD row, fifth column)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + SKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.86
+  source: Table 5 (ResNet34 (ResNet18) Top-1, SKD column)
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet-V2 + SKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet50. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.24
+  source: Table 5 (ResNet50 (MobileNet-V2) Top-1, SKD column)
+  checked: false
+notes: Read arXiv v1. The recorded values are the SKD rows of the CIFAR-100 tables (Tables 3 and 4, averaged over five trials) and of the ImageNet table (Table 5, top-1 only, averaged over three trials). The other methods, the combinations with DKD and ReviewKD (Table 6, not recorded because the CIFAR-100 limit of twelve rows is filled by Tables 3 and 4), the analyses and the appendix are not recorded. The resolution of the ImageNet experiments is not stated in the text read.

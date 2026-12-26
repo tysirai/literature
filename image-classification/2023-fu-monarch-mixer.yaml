@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Monarch Mixer: A Simple Sub-Quadratic GEMM-Based Architecture'
+  authors:
+  - Daniel Y. Fu
+  - Simran Arora
+  - Jessica Grogan
+  - Isys Johnson
+  - Sabri Eyuboglu
+  - Armin W. Thomas
+  - Benjamin Spector
+  - Michael Poli
+  - Atri Rudra
+  - Christopher Ré
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2310.12109'
+  coverage: partial
+method: Monarch Mixer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: M2-ViT-b
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: M2-Swin-B
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 12
+  checked: false
+- dataset: CIFAR-10
+  method: HyenaViT-M2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 14
+  checked: false
+notes: Read arXiv v1. The paper is mainly on sequence models (BERT, GPT and speech), which are not recorded; only its image classification results are recorded, so the record is partial. The partial replacements ViT-b + Monarch (78.9 on ImageNet-1K, Table 7; 79.0 on CIFAR-10, Table 14), the baselines (ResNet-152, ViT-b, HyenaViT-b, Swin-V2-B and the others) and the Top-5 values are not recorded. The M2-Swin-B row (Table 12) gives no input size or training length, and the CIFAR-10 model was tuned on a 10% validation split.

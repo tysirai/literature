@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DilateFormer: Multi-Scale Dilated Transformer for Visual Recognition'
+  authors:
+  - Jiayu Jiao
+  - Yu-Ming Tang
+  - Kun-Yu Lin
+  - Yipeng Gao
+  - Andy J. Ma
+  - Yaowei Wang
+  - Wei-Shi Zheng
+  year: 2023
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2023.3243616
+  arxiv: '2302.01791'
+method: DilateFormer
+taxonomy:
+  task: image-classification
+code: https://github.com/JIAOJIAYUASD/dilateformer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Dilate-T
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Dilate-T + token labeling
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Dilate-S
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Dilate-S + token labeling
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Dilate-B
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Dilate-B + token labeling
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Dilate-T 384 + token labeling
+  protocol_stated: No extra data. Resolution 384. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 3
+  checked: false
+  notes: Trained at 224, fine-tuned at 384 for 30 epochs. Token labeling is inferred from the parameter count.
+- dataset: ImageNet-1K
+  method: Dilate-S 384 + token labeling
+  protocol_stated: No extra data. Resolution 384. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 3
+  checked: false
+  notes: Trained at 224, fine-tuned at 384 for 30 epochs. Token labeling is inferred from the parameter count.
+- dataset: ImageNet-1K
+  method: Dilate-B 384 + token labeling
+  protocol_stated: No extra data. Resolution 384. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 3
+  checked: false
+  notes: Trained at 224, fine-tuned at 384 for 30 epochs. Token labeling is inferred from the parameter count.
+notes: Read arXiv v1. Table 3 also lists cited models, which are not recorded. The token labeling mark of that table is lost in the text extraction, so the rows with token labeling are identified from the parameter counts (18M, 22M and 48M, against 17M, 21M and 47M) and from the text, which gives 83.9% for Dilate-S and 84.9% for Dilate-B with token labeling. The COCO and ADE20K results (Tables IV to VI), the ablations (Tables VII to XIII) and the inference table (Table XII) are not recorded.

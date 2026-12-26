@@ -1,0 +1,201 @@
+schema: literature/1
+paper:
+  type: method
+  title: Training data-efficient image transformers & distillation through attention
+  authors:
+  - Hugo Touvron
+  - Matthieu Cord
+  - Matthijs Douze
+  - Francisco Massa
+  - Alexandre Sablayrolles
+  - Hervé Jégou
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2012.12877'
+method: DeiT
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/deit
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-Ti
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.2
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-B 384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-Ti (distilled)
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.5
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S (distilled)
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-B (distilled)
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-Ti (distilled, 1000 epochs)
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S (distilled, 1000 epochs)
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-B (distilled, 1000 epochs)
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-B (distilled) 384
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 5
+  checked: false
+  notes: Table 7 gives 84.4 for the same model; the value of Table 5 is recorded.
+- dataset: ImageNet-1K
+  method: DeiT-B (distilled) 384, 1000 epochs
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 5
+  checked: false
+- dataset: CIFAR-10
+  method: DeiT-B (trained on CIFAR-10 only)
+  protocol_stated: No extra data. Resolution 224. Trained for 7200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.5
+  source: Section 5.4, comparison with training from scratch (text)
+  checked: false
+  notes: Trained from scratch on CIFAR-10 with a longer schedule and images rescaled to 224; the text gives 98.5% against 99.1% with ImageNet pre-training.
+- dataset: CIFAR-10
+  method: DeiT-B (ImageNet-1K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.1
+  source: Table 7
+  checked: false
+  notes: Transfer by fine-tuning on CIFAR-10.
+- dataset: CIFAR-10
+  method: DeiT-B 384 (ImageNet-1K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.1
+  source: Table 7
+  checked: false
+  notes: Transfer by fine-tuning on CIFAR-10.
+- dataset: CIFAR-10
+  method: DeiT-B (distilled) (ImageNet-1K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.1
+  source: Table 7
+  checked: false
+  notes: Transfer by fine-tuning on CIFAR-10.
+- dataset: CIFAR-10
+  method: DeiT-B (distilled) 384 (ImageNet-1K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.2
+  source: Table 7
+  checked: false
+  notes: Transfer by fine-tuning on CIFAR-10.
+- dataset: CIFAR-100
+  method: DeiT-B (ImageNet-1K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.8
+  source: Table 7
+  checked: false
+  notes: Transfer by fine-tuning on CIFAR-100.
+- dataset: CIFAR-100
+  method: DeiT-B 384 (ImageNet-1K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.8
+  source: Table 7
+  checked: false
+  notes: Transfer by fine-tuning on CIFAR-100.
+- dataset: CIFAR-100
+  method: DeiT-B (distilled) (ImageNet-1K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.3
+  source: Table 7
+  checked: false
+  notes: Transfer by fine-tuning on CIFAR-100.
+- dataset: CIFAR-100
+  method: DeiT-B (distilled) 384 (ImageNet-1K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.4
+  source: Table 7
+  checked: false
+  notes: Transfer by fine-tuning on CIFAR-100.
+notes: Read arXiv v2. Table 5 gives the ImageNet-1K results of the paper's models; the ImageNet ReaL and V2 columns and the competitor models are not recorded. The distilled models use RegNetY-16GF as teacher, trained by the authors on ImageNet. Table 7 gives the transfer to CIFAR-10 and CIFAR-100 by fine-tuning and the other transfer sets are not recorded. The distilled DeiT-B 384 model is 84.5 in Table 5 and 84.4 in Table 7; Table 5 is recorded. The from-scratch CIFAR-10 run is quoted in the text, and the transfer rows are recorded with their fine-tuning resolution not stated.

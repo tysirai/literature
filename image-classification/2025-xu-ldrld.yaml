@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: Local Dense Logit Relations for Enhanced Knowledge Distillation
+  authors:
+  - Liuchi Xu
+  - Kang Liu
+  - Jinshuai Liu
+  - Lu Wang
+  - Lisheng Xu
+  - Jun Cheng
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.00432
+  arxiv: '2507.15911'
+method: LDRLD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-20 + LDRLD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. Mean of 3 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.2
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20 + LDRLD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 3 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.98
+  source: Table 1
+  checked: false
+  notes: Second ResNet-20 row of Table 1, with the teacher ResNet-110 instead of ResNet-56.
+- dataset: CIFAR-100
+  method: ResNet-32 + LDRLD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 3 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.16
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-8x4 + LDRLD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 3 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + LDRLD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.35
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + LDRLD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.98
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-8 + LDRLD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Mean of 3 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.06
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + LDRLD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. Mean of 3 runs. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.88
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV1 + LDRLD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. Mean of 3 runs. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.12
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Recorded: Table 1 (CIFAR-100, same architecture, seven students) and Table 3 (ImageNet-1K, two students). Not recorded: Table 2 (CIFAR-100, different architectures), Table 4 (CIFAR-100, ViT-based teachers and students), the Tiny-ImageNet and person re-identification results, the top-5 values and the ablations. Table 1 and Table 2 together would give 13 rows, so only Table 1 is kept under the 12-row limit.'

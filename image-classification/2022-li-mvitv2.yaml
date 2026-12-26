@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MViTv2: Improved Multiscale Vision Transformers for Classification and Detection'
+  authors:
+  - Yanghao Li
+  - Chao-Yuan Wu
+  - Haoqi Fan
+  - Karttikeya Mangalam
+  - Bo Xiong
+  - Jitendra Malik
+  - Christoph Feichtenhofer
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.00476
+  arxiv: '2112.01526'
+method: MViTv2
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/mvit
+weights: https://github.com/facebookresearch/mvit
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MViTv2-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MViTv2-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MViTv2-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MViTv2-B
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MViTv2-L
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MViTv2-L
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 2
+  checked: false
+  notes: Center crop; the resize test of the same row is 86.3.
+- dataset: ImageNet-1K
+  method: MViTv2-L
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MViTv2-H
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MViTv2-L
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.2
+  source: Table 3
+  checked: false
+  notes: Center crop; the resize test of the same row is 88.4.
+- dataset: ImageNet-1K
+  method: MViTv2-H
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 3
+  checked: false
+  notes: Center crop; the resize test of the same row is 88.6, the value the text gives.
+- dataset: ImageNet-1K
+  method: MViTv2-H
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 512.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 3
+  checked: false
+  notes: Center crop; the resize test of the same row is 88.8, the value the text gives.
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper also reports COCO detection and Kinetics video results, which are not recorded here, and its appendix Table A.3 gives a longer ImageNet-1K comparison with top-5 values, which is not recorded. Table 2 and Table 3 print the center-crop value first; the resize (full image) test values of the 384 and 512 rows are not recorded, and the text quotes the resize values (88.6 and 88.8 for MViTv2-H) while the table prints 88.3 center.

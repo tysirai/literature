@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deeply-Supervised Nets
+  authors:
+  - Chen-Yu Lee
+  - Saining Xie
+  - Patrick Gallagher
+  - Zhengyou Zhang
+  - Zhuowen Tu
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1409.5185'
+method: DSN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DSN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 90.22
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 9.78.
+- dataset: CIFAR-10
+  method: DSN
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 91.78
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 8.22. Trained with zero padding of 4 pixels, corner cropping and random flipping.
+- dataset: CIFAR-100
+  method: DSN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 65.43
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 34.57.
+notes: Read arXiv v2. The paper's MNIST (0.39 percent error) and SVHN (1.92 percent error) results are not recorded because those datasets are out of scope. The cited baselines of Table 2 (Stochastic Pooling, Maxout, Network in Network, Tree based Priors, DropConnect) are not recorded. The paper gives no epoch count, only that learning rates are annealed on an epoch schedule chosen on a validation set.

@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Layer-Specific Adaptive Learning Rates for Deep Networks
+  authors:
+  - Bharat Singh
+  - Soham De
+  - Yangmuzi Zhang
+  - Thomas Goldstein
+  - Gavin Taylor
+  year: 2015
+  venue: IEEE 14th International Conference on Machine Learning and Applications (ICMLA)
+  doi: 10.1109/icmla.2015.113
+  arxiv: '1510.04609'
+method: Layer-Specific Adaptive Learning Rates
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- method: CIFAR10 network + layer-specific SGD
+  dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table II
+  checked: false
+  notes: Value at 70,000 iterations, with standard deviation 0.32 over 5 runs. Training length is in iterations, not epochs.
+- method: CIFAR10 network + layer-specific NAG
+  dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.92
+  source: Table II
+  checked: false
+  notes: Value at 70,000 iterations, with standard deviation 0.26 over 5 runs. Training length is in iterations, not epochs.
+- method: CIFAR10 network + layer-specific AdaGrad
+  dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.3
+  source: Table II
+  checked: false
+  notes: Value at 70,000 iterations, with standard deviation 0.39 over 5 runs. Training length is in iterations, not epochs.
+- method: AlexNet + layer-specific SGD
+  dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution not stated. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 55.84
+  source: Table III
+  checked: false
+  notes: Learning-rate step-down after 70,000 iterations (Table III row). Top-1 class accuracy; final accuracy after 350,000 iterations per the text.
+- method: AlexNet + layer-specific SGD
+  dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution not stated. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 56.57
+  source: Table III
+  checked: false
+  notes: Learning-rate step-down after 80,000 iterations (Table III row). Top-1 class accuracy; final accuracy after 350,000 iterations per the text.
+- method: AlexNet + layer-specific SGD
+  dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution not stated. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 57.13
+  source: Table III
+  checked: false
+  notes: Learning-rate step-down after 90,000 iterations (Table III row). Top-1 class accuracy; final accuracy after 350,000 iterations per the text.
+notes: Read arXiv v1. The method is an optimizer applied on top of SGD, NAG and AdaGrad. The MNIST results (Table I and its curves) are not recorded, and the SGD, NAG and AdaGrad baseline values are not recorded. The CIFAR-10 values are the last row of Table II (70,000 iterations) and the ImageNet values are the three rows of Table III; Table III's row labels are the iteration of the learning-rate step-down, and the text gives the final accuracy after 350,000 iterations.

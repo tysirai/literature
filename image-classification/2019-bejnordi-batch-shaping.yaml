@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: Batch-Shaping for Learning Conditional Channel Gated Networks
+  authors:
+  - Babak Ehteshami Bejnordi
+  - Tijmen Blankevoort
+  - Max Welling
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1907.06627'
+method: Batch-Shaping
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50-BAS
+  protocol_stated: No extra data. Resolution not stated. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Abstract
+  checked: false
+  notes: Same model as the 74.40 of Section 5, which is at the average cost of ResNet18; Table 1 gives 75.7.
+- dataset: ImageNet-1K
+  method: ResNet-50-BAS
+  protocol_stated: No extra data. Resolution not stated. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.4
+  source: Section 5 (ImageNet paragraph, text)
+  checked: false
+  notes: The abstract gives 74.60 for the same model, and Table 1 gives 75.7.
+- dataset: ImageNet-1K
+  method: ResNet-50-BAS
+  protocol_stated: No extra data. Resolution not stated. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 1
+  checked: false
+  notes: Printed as 0.757. Average 2.07G MACs per example in Table 1.
+- dataset: ImageNet-1K
+  method: ResNet-34-BAS
+  protocol_stated: No extra data. Resolution not stated. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.55
+  source: Abstract and Section 5 (ImageNet paragraph, text)
+  checked: false
+  notes: The same value is in the abstract and in Section 5. Table 1 gives 72.8 for this model.
+- dataset: ImageNet-1K
+  method: ResNet-34-BAS
+  protocol_stated: No extra data. Resolution not stated. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 1
+  checked: false
+  notes: Printed as 0.728. Average 1.67G MACs per example in Table 1.
+- dataset: ImageNet-1K
+  method: ResNet-34-BAS (Full)
+  protocol_stated: No extra data. Resolution not stated. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.0
+  source: Table 1
+  checked: false
+  notes: Printed as 0.740. The row is labelled Full in Table 1.
+notes: Read arXiv v4. The paper trains channel gated ResNets (ResNet-BAS) with the batch-shaping loss. The ImageNet values differ between the abstract, Section 5 and Table 1, so each is recorded as printed. The CIFAR-10 results are shown only in figures and are not recorded. The baselines and the ConvNet-AIG and ConvNet-FBS rows are not recorded.

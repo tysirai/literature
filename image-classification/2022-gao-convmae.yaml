@@ -1,0 +1,32 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ConvMAE: Masked Convolution Meets Masked Autoencoders'
+  authors:
+  - Peng Gao
+  - Teli Ma
+  - Hongsheng Li
+  - Ziyi Lin
+  - Jifeng Dai
+  - Yu Qiao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.03892'
+method: ConvMAE
+taxonomy:
+  task: image-classification
+code: https://github.com/Alpha-VL/ConvMAE
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ConvMAE-B
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs, fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 1
+  checked: false
+  notes: The model column of this row prints ConViT-B; Section 3.1 and Table 6 name the model ConvMAE-Base with the multi-scale decoder.
+notes: Read arXiv v2. Table 1 is the only classification table with ConvMAE-B alone; Table 8 (labelled an ablation of model scales) gives ConvMAE at 800 epochs for small, base, large and huge sizes and is not recorded, and so are the 84.6 of ConvMAE-Base without the multi-scale decoder (Tables 4 and 6) and the linear probe accuracies. Detection on COCO, segmentation on ADE20K and video results are not recorded.

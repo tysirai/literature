@@ -1,0 +1,112 @@
+schema: literature/1
+paper:
+  type: method
+  title: Practical Block-wise Neural Network Architecture Generation
+  authors:
+  - Zhao Zhong
+  - Junjie Yan
+  - Wei Wu
+  - Jing Shao
+  - Cheng-Lin Liu
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1708.05552'
+method: BlockQNN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Block-QNN-A, N=4
+  protocol_stated: No extra data. Resolution 32. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.4
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.60.
+- dataset: CIFAR-10
+  method: Block-QNN-B, N=4
+  protocol_stated: No extra data. Resolution 32. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.2
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.80.
+- dataset: CIFAR-10
+  method: Block-QNN-S, N=2
+  protocol_stated: No extra data. Resolution 32. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.62
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 4.38.
+- dataset: CIFAR-10
+  method: Block-QNN-S more filters
+  protocol_stated: No extra data. Resolution 32. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.46
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.54.
+- dataset: CIFAR-100
+  method: Block-QNN-A, N=4
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.36
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 18.64.
+- dataset: CIFAR-100
+  method: Block-QNN-B, N=4
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.28
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 18.72.
+- dataset: CIFAR-100
+  method: Block-QNN-S, N=2
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.35
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.65.
+- dataset: CIFAR-100
+  method: Block-QNN-S more filters
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.94
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 18.06.
+- dataset: ImageNet-1K
+  method: Block-QNN-B, N=3
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 24.3.
+- dataset: ImageNet-1K
+  method: Block-QNN-S, N=3
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 22.6.
+notes: Read arXiv v3. Section 5.2 says that the top blocks learned on CIFAR-100 were transferred to CIFAR-10 and gives 3.60% for that transfer; the paper does not say which rows of Table 3 are transfers. The ImageNet rows use the block learned on CIFAR-100 without fine-tuning (Section 5.3). Top-5 errors, the rows of other methods and the search cost of Table 4 are not recorded. The 90 epochs of the CIFAR-10 and ImageNet rows come from the paragraph on the transfer training, which says the settings are the same as on CIFAR-100 but lists other values; the CIFAR-100 rows use the 300 epochs of Section 4.2.

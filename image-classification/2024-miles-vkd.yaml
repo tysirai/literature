@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: '$V_{k}D$: Improving Knowledge Distillation Using Orthogonal Projections'
+  authors:
+  - Roy Miles
+  - Ismail Elezi
+  - Jiankang Deng
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.01488
+  arxiv: '2403.06213'
+  coverage: partial
+method: VkD
+taxonomy:
+  task: image-classification
+code: https://github.com/roymiles/vkd
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-Ti + VkD
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-160. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S + VkD
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-160. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + VkD
+  protocol_stated: No extra data. Resolution 32. Distillation from vgg13.
+  protocol_id: null
+  metric: accuracy
+  value: 70.11
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + VkD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50.
+  protocol_id: null
+  metric: accuracy
+  value: 70.65
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: vgg8 + VkD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50.
+  protocol_id: null
+  metric: accuracy
+  value: 74.95
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNetV1 + VkD
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 77.05
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNetV2 + VkD
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 77.51
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNetV1 + VkD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2.
+  protocol_id: null
+  metric: accuracy
+  value: 77.19
+  source: Table 7
+  checked: false
+notes: Read arXiv v1. The paper proposes VkD, a knowledge distillation loss with an orthogonal projection of the teacher features, and a whitening of the teacher features; it evaluates them on ImageNet-1K, COCO (ViDT, Tables 2 and 3), CIFAR-10 and CIFAR-100 image generation with BigGAN (Tables 4, 5 and 9) and timing (Table 8). The image generation results, the detection results, the timing and the ablation (Table 6) are not recorded. The rows of the other methods in Tables 1 and 7 are not recorded. Table 7 does not state the share of the training images, and the epochs of its models are not stated; the 10% and 20% settings are in Table 4 and are not recorded. The text says that the DeiT distillation setting it follows uses a CNN teacher pre-trained on ImageNet-21K; this is teacher data, and the RegNetY-160 teacher of Table 1 is named in the protocol.

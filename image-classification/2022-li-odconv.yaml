@@ -1,0 +1,117 @@
+schema: literature/1
+paper:
+  type: method
+  title: Omni-Dimensional Dynamic Convolution
+  authors:
+  - Chao Li
+  - Aojun Zhou
+  - Anbang Yao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2209.07947'
+method: ODConv
+taxonomy:
+  task: image-classification
+code: https://github.com/OSVAI/ODConv
+weights: https://github.com/OSVAI/ODConv
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileNetV2 (1.0x) + ODConv (1x)
+  protocol_stated: No extra data. Resolution 224. Trained 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.84
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (1.0x) + ODConv (4x)
+  protocol_stated: No extra data. Resolution 224. Trained 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.42
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (0.75x) + ODConv (1x)
+  protocol_stated: No extra data. Resolution 224. Trained 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.43
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (0.75x) + ODConv (4x)
+  protocol_stated: No extra data. Resolution 224. Trained 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.81
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (0.5x) + ODConv (1x)
+  protocol_stated: No extra data. Resolution 224. Trained 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.26
+  source: Table 1
+  checked: false
+  notes: The gain printed in the text layer of the table reads (3.9.6); the accuracy column is clear.
+- dataset: ImageNet-1K
+  method: MobileNetV2 (0.5x) + ODConv (4x)
+  protocol_stated: No extra data. Resolution 224. Trained 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.01
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + ODConv (1x)
+  protocol_stated: No extra data. Resolution 224. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + ODConv (4x)
+  protocol_stated: No extra data. Resolution 224. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.97
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50 + ODConv (1x)
+  protocol_stated: No extra data. Resolution 224. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.96
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50 + ODConv (4x)
+  protocol_stated: No extra data. Resolution 224. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.52
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet101 + ODConv (1x)
+  protocol_stated: No extra data. Resolution 224. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.98
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet101 + ODConv (2x)
+  protocol_stated: No extra data. Resolution 224. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.27
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The recorded values are the ODConv rows of Tables 1 to 3 (ImageNet-1K, MobileNetV2 trained 150 epochs, ResNet18, ResNet50 and ResNet101 trained 100 epochs); the rows of CondConv, DyConv, DCD, SE, CBAM, ECA, CGC, WeightNet and WE are not recorded. Table 13 (MobileNetV2 with 300 epochs), Table 14 (ResNet18 with SE), the ablations and the MS-COCO detection results are not recorded.

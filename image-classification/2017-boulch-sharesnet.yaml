@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ShaResNet: reducing residual network parameter number by sharing weights'
+  authors:
+  - Alexandre Boulch
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1702.08782'
+method: ShaResNet
+taxonomy:
+  task: image-classification
+code: https://github.com/aboulch/sharesnet
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-164 Share
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.8
+  source: Table 3
+  checked: false
+  notes: Table 2 prints this value under the head Error top 1 (%), but Table 3 gives the same model as accuracy and the paper's text speaks of accuracy; recorded as accuracy.
+- dataset: CIFAR-10
+  method: WRN-40-4 Share
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.9
+  source: Table 3
+  checked: false
+  notes: Table 2 prints this value under the head Error top 1 (%), but Table 3 gives the same model as accuracy and the paper's text speaks of accuracy; recorded as accuracy.
+- dataset: CIFAR-100
+  method: WRN-28-10 Share
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 3
+  checked: false
+  notes: Table 2 prints this value under the head Error top 1 (%), but Table 3 gives the same model as accuracy and the paper's text speaks of accuracy; recorded as accuracy.
+- dataset: ImageNet-1K
+  method: ResNet-34 Share
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.75
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 28.25.
+- dataset: ImageNet-1K
+  method: ResNet-50 Share
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.39
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.61.
+- dataset: ImageNet-1K
+  method: ResNet-101 Share
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.09
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 22.91.
+- dataset: ImageNet-1K
+  method: ResNet-152 Share
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.77
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 22.23.
+notes: Read arXiv v2. The original ResNet and WRN rows of Table 2 and the top-5 errors are not recorded, and neither are the parameter counts and the gaps between the original and the shared networks. Table 2 gives the CIFAR values under an error head that does not match Table 3; the values are recorded as accuracy as Table 3 prints them.

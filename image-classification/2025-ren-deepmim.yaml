@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeepMIM: Deep Supervision for Masked Image Modeling'
+  authors:
+  - Sucheng Ren
+  - Fangyun Wei
+  - Samuel Albanie Zheng Zhang
+  - Han Hu
+  year: 2025
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv61041.2025.00095
+  arxiv: '2303.08817'
+method: DeepMIM
+taxonomy:
+  task: image-classification
+code: https://github.com/OliverRensu/DeepMIM
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeepMIM-MAE, 300 epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 300 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DeepMIM-MAE with hybrid targets, 300 epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 300 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 2
+  checked: false
+  notes: 'Hybrid target generator: an off-the-shelf pre-trained MIM model with pixel targets; its training data is not named.'
+- dataset: ImageNet-1K
+  method: DeepMIM-MAE-CLIP, 300 epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 300 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 2
+  checked: false
+  notes: CLIP features are the reconstruction targets; the paper gives no training data for CLIP.
+- dataset: ImageNet-1K
+  method: DeepMIM-MAE, 1600 epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 1600 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DeepMIM-MAE with hybrid targets, 1600 epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 1600 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 2
+  checked: false
+  notes: 'Hybrid target generator: an off-the-shelf pre-trained MIM model with pixel targets; its training data is not named.'
+- dataset: ImageNet-1K
+  method: DeepMIM-MAE-CLIP, 1600 epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 1600 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 2
+  checked: false
+  notes: CLIP features are the reconstruction targets; the paper gives no training data for CLIP.
+notes: 'Read arXiv v2. Table 2 is the ImageNet-1K comparison with ViT-B/16: the DeepMIM rows are recorded, the MAE, MAE-CLIP and other method rows are not. The 300-epoch values of Table 1 repeat two of these rows and are not recorded again. The input resolution of 224 appears only in the end-to-end fine-tuning experiment of Figure 8. Tables 5 to 12 (video, robustness, segmentation, detection and ablations) are not recorded.'

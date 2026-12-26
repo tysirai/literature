@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: method
+  title: Transformer in Transformer
+  authors:
+  - Kai Han
+  - An Xiao
+  - Enhua Wu
+  - Jianyuan Guo
+  - Chunjing Xu
+  - Yunhe Wang
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2103.00112'
+method: TNT
+taxonomy:
+  task: image-classification
+code: https://github.com/huawei-noah/CV-Backbones
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: TNT-Ti
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.9
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TNT-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TNT-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TNT-S384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: TNT-B384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 9
+  checked: false
+- dataset: CIFAR-10
+  method: TNT-S384
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 384. 64 epochs of fine-tuning.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.7
+  source: Table 9
+  checked: false
+- dataset: CIFAR-10
+  method: TNT-B384
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 384. 64 epochs of fine-tuning.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.1
+  source: Table 9
+  checked: false
+- dataset: CIFAR-100
+  method: TNT-S384
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 384. 64 epochs of fine-tuning.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.1
+  source: Table 9
+  checked: false
+- dataset: CIFAR-100
+  method: TNT-B384
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 384. 64 epochs of fine-tuning.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.1
+  source: Table 9
+  checked: false
+notes: Read arXiv v3. The CIFAR results of Table 9 are fine-tuned from ImageNet-trained models and are recorded with that extra data. The 384 ImageNet values are the fine-tuned models of Table 9. The CNN and ViT baselines of Tables 4 and 9, the Flowers, Pets and iNaturalist results, the detection and segmentation results and the ablations (Tables 5 to 12, including TNT-S with SE) are not recorded.

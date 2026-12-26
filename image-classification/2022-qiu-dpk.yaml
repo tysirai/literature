@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Better Teacher Better Student: Dynamic Prior Knowledge for Knowledge Distillation'
+  authors:
+  - Zengyu Qiu
+  - Xinzhu Ma
+  - Kunlin Yang
+  - Chunya Liu
+  - Jun Hou
+  - Shuai Yi
+  - Wanli Ouyang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.06067'
+method: DPK
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: DPK, WRN-16-2
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.42
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: DPK, WRN-40-1
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.27
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: DPK, ResNet-20 (teacher ResNet-56)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. Trained 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.37
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: DPK, ResNet-20 (teacher ResNet-110)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Trained 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.44
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: DPK, ResNet-32
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Trained 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.89
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: DPK, VGG-8
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Trained 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.96
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DPK, ResNet-18
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet-34. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.51
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DPK, MobileNetV2
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet-50. Trained 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.26
+  source: Table 3
+  checked: false
+  notes: 'Heterogeneous pair: MobileNetV2 student, ResNet-50 teacher.'
+notes: Read arXiv v4. Table 4 (detection on COCO), the ablations of Tables 5 to 9 and the values read from the curves of Figures 3 and 4 are not recorded, and so are the baselines. The paper prints no code link. The CIFAR-100 teachers are trained on the same images, so they are not extra data.

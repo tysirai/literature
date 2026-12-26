@@ -1,0 +1,120 @@
+schema: literature/1
+paper:
+  type: method
+  title: Sharpness-Aware Minimization for Efficiently Improving Generalization
+  authors:
+  - Pierre Foret
+  - Ariel Kleiner
+  - Hossein Mobahi
+  - Behnam Neyshabur
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2010.01412'
+method: SAM
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/sam
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-10 (1800 epochs) + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.4
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.6. The 95% confidence interval is ±0.1.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x96d) + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.4
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.6. The 95% confidence interval is ±<0.1.
+- dataset: CIFAR-10
+  method: PyramidNet + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.4
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.6. The 95% confidence interval is ±0.1.
+- dataset: CIFAR-10
+  method: PyramidNet+ShakeDrop + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.6
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.4. The 95% confidence interval is ±<0.1.
+- dataset: CIFAR-100
+  method: WRN-28-10 (1800 epochs) + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.2
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 12.8. The 95% confidence interval is ±0.2.
+- dataset: CIFAR-100
+  method: Shake-Shake (26 2x96d) + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.2
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 12.8. The 95% confidence interval is ±0.1.
+- dataset: CIFAR-100
+  method: PyramidNet + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 11.6. The 95% confidence interval is ±0.1.
+- dataset: CIFAR-100
+  method: PyramidNet+ShakeDrop + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.7
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 10.3. The 95% confidence interval is ±0.1.
+- dataset: ImageNet-1K
+  method: ResNet-50 + SAM
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 20.9. The 95% confidence interval is ±0.1.
+- dataset: ImageNet-1K
+  method: ResNet-101 + SAM
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 19.0. The 95% confidence interval is ±<0.01.
+- dataset: ImageNet-1K
+  method: ResNet-152 + SAM
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 18.4. The 95% confidence interval is ±<0.01. The text of Section 3.1 states 20.3 to 18.4 for ResNet-152; 20.3 is the standard training at 200 epochs in Table 2.
+notes: Read arXiv v3. One SAM row per backbone is recorded, with the strongest augmentation of Table 1 and the longest schedule of Table 2; the other rows (basic and cutout augmentation, the 200 epoch WideResNet, the standard SGD rows, and the 100 and 200 epoch ResNets) are not recorded. The finetuning of EfficientNet-b7 and EfficientNet-L2 (Table 3, the second pre-trained on JFT), the label-noise results and the sharpness experiments are not recorded.

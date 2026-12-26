@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Visual Transformers: Token-based Image Representation and Processing for Computer Vision'
+  authors:
+  - Bichen Wu
+  - Chenfeng Xu
+  - Xiaoliang Dai
+  - Alvin Wan
+  - Peizhao Zhang
+  - Zhicheng Yan
+  - Masayoshi Tomizuka
+  - Joseph Gonzalez
+  - Kurt Keutzer
+  - Peter Vajda
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.03677'
+method: Visual Transformer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: VT-R18 (regular recipe)
+  protocol_stated: No extra data. Resolution not stated. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.1
+  source: Table 2
+  checked: false
+  notes: Top-1 on the validation set in the table; regular recipe with 90 epochs.
+- dataset: ImageNet-1K
+  method: VT-R34 (regular recipe)
+  protocol_stated: No extra data. Resolution not stated. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 2
+  checked: false
+  notes: Top-1 on the validation set in the table; regular recipe with 90 epochs.
+- dataset: ImageNet-1K
+  method: VT-R18 (advanced recipe)
+  protocol_stated: No extra data. Resolution not stated. Distillation from FBNetV3-G. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.8
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: VT-R34 (advanced recipe)
+  protocol_stated: No extra data. Resolution not stated. Distillation from FBNetV3-G. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: VT-R50 (advanced recipe)
+  protocol_stated: No extra data. Resolution not stated. Distillation from FBNetV3-G. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: VT-R101 (advanced recipe)
+  protocol_stated: No extra data. Resolution not stated. Distillation from FBNetV3-G. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 8
+  checked: false
+notes: Read arXiv v4. Table 2 (regular recipe) and Table 8 (advanced recipe, with distillation) give the VT-ResNet models on ImageNet and both are recorded. The baseline ResNets, the cited attention models of Table 8 and the ablations of Tables 3 to 7 are not recorded, and so are the COCO-Stuff and LIP segmentation results. The input resolution is not stated; Table 11 gives a 56 x 56 first stage.

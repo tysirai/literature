@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VMamba: Visual State Space Model'
+  authors:
+  - Yue Liu
+  - Yunjie Tian
+  - Yuzhong Zhao
+  - Hongtian Yu
+  - Lingxi Xie
+  - Yaowei Wang
+  - Qixiang Ye
+  - Jianbin Jiao
+  - Yunfan Liu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2401.10166'
+method: VMamba
+taxonomy:
+  task: image-classification
+code: https://github.com/MzeroMiko/VMamba
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: VMamba-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 1
+  checked: false
+  notes: Main comparison table; the appendix Table 6 repeats it.
+- dataset: ImageNet-1K
+  method: VMamba-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 1
+  checked: false
+  notes: Main comparison table; the appendix Table 6 gives it as VMamba-S[s2l15].
+- dataset: ImageNet-1K
+  method: VMamba-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 1
+  checked: false
+  notes: Main comparison table; the appendix Table 6 gives it as VMamba-B[s2l15].
+- dataset: ImageNet-1K
+  method: Vanilla-VMamba-T
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 6 (appendix)
+  checked: false
+- dataset: ImageNet-1K
+  method: Vanilla-VMamba-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 6 (appendix)
+  checked: false
+- dataset: ImageNet-1K
+  method: Vanilla-VMamba-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 6 (appendix)
+  checked: false
+- dataset: ImageNet-1K
+  method: VMamba-S[s1l20]
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 6 (appendix)
+  checked: false
+- dataset: ImageNet-1K
+  method: VMamba-B[s1l20]
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 6 (appendix)
+  checked: false
+notes: 'Read arXiv v4. The paper proposes VMamba, a visual state space backbone with a 2D cross-scan traversal, trained from scratch on ImageNet-1K. Table 1 gives the main comparison; the appendix Table 6 gives the Vanilla-VMamba models and the s1l20 and s2l15 variants, of which the distinct models are recorded. The epochs are stated for VMamba-T, -S and -B only in the appendix; the Vanilla rows have no epoch count in the paper. Not recorded: the throughput columns, the COCO and ADE20K results, the accuracy at larger test resolutions without fine-tuning (Table 9 and Figure 5), the linear tuning values and the ablations.'

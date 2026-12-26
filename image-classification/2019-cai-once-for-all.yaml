@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Once-for-All: Train One Network and Specialize it for Efficient Deployment'
+  authors:
+  - Han Cai
+  - Chuang Gan
+  - Tianzhe Wang
+  - Zhekai Zhang
+  - Song Han
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1908.09791'
+method: Once-for-All
+taxonomy:
+  task: image-classification
+code: https://github.com/mit-han-lab/once-for-all
+weights: https://github.com/mit-han-lab/once-for-all
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: OFA
+  protocol_stated: No extra data. Resolution not stated. Full network trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 1, row OFA w/ PS (Pixel1, 230M MACs)
+  checked: false
+- dataset: ImageNet-1K
+  method: 'OFA #25'
+  protocol_stated: No extra data. Resolution not stated. Full network trained for 180 epochs, sub-network fine-tuned for 25 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: 'Table 1, row OFA w/ PS #25; Section 4.2 text'
+  checked: false
+- dataset: ImageNet-1K
+  method: 'OFA #75'
+  protocol_stated: No extra data. Resolution not stated. Full network trained for 180 epochs, sub-network fine-tuned for 75 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: 'Table 1, row OFA w/ PS #75; Section 4.2 text'
+  checked: false
+- dataset: ImageNet-1K
+  method: 'OFA Large #75'
+  protocol_stated: No extra data. Resolution not stated. Full network trained for 180 epochs, sub-network fine-tuned for 75 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: 'Table 1, row OFALarge w/ PS #75 (595M MACs); Section 4.2 text'
+  checked: false
+- dataset: ImageNet-1K
+  method: OFA (389M MACs)
+  protocol_stated: No extra data. Resolution not stated. Full network trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Section 4.2 text, paragraph on OFA under different computational resource constraints (Figure 9)
+  checked: false
+- dataset: ImageNet-1K
+  method: OFA (143 ms Pixel1)
+  protocol_stated: No extra data. Resolution not stated. Full network trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.1
+  source: Section 4.2 text, paragraph on OFA under different computational resource constraints (Figure 9)
+  checked: false
+notes: Read arXiv v5. Table 1 also gives OFA without progressive shrinking (72.4) and the cited NAS methods, which are not recorded. The sub-network accuracies of Figures 7, 9, 10 and 11 are curves and are not recorded; the values printed in the text of Section 4.2 are recorded. The search cost, latency and energy results of Table 1 and Figure 8 are not classification results and are not recorded.

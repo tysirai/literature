@@ -1,0 +1,127 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Multi-Residual Networks: Improving the Speed and Accuracy of Residual Networks'
+  authors:
+  - Masoud Abdi
+  - Saeid Nahavandi
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1609.05672'
+method: Multi-ResNet
+taxonomy:
+  task: image-classification
+code: https://github.com/masoudabd/multi-resnet
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Multi-ResNet-200 (k=5)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.64
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 4.36. Median 4.35, standard deviation 0.04 over five runs.
+- dataset: CIFAR-100
+  method: Multi-ResNet-200 (k=5)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.56
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 20.44. Median 20.42, standard deviation 0.15 over five runs.
+- dataset: CIFAR-10
+  method: Multi-ResNet-398 (k=5)
+  protocol_stated: No extra data. Resolution 32. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.08
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 3.92.
+- dataset: CIFAR-100
+  method: Multi-ResNet-398 (k=5)
+  protocol_stated: No extra data. Resolution 32. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.41
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 20.59.
+- dataset: CIFAR-10
+  method: Multi-ResNet-26 (k=2, widening 10)
+  protocol_stated: No extra data. Resolution 32. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.04
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 3.96.
+- dataset: CIFAR-100
+  method: Multi-ResNet-26 (k=2, widening 10)
+  protocol_stated: No extra data. Resolution 32. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.55
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 19.45.
+- dataset: CIFAR-10
+  method: Multi-ResNet-26 (k=4, widening 10)
+  protocol_stated: No extra data. Resolution 32. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.27
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 3.73.
+- dataset: CIFAR-100
+  method: Multi-ResNet-26 (k=4, widening 10)
+  protocol_stated: No extra data. Resolution 32. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 19.60.
+- dataset: ImageNet-1K
+  method: Multi-ResNet-18 (k=2)
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.61
+  source: Table IV
+  checked: false
+  notes: Printed as top-1 error 27.39.
+- dataset: ImageNet-1K
+  method: Multi-ResNet-101 (k=2)
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.47
+  source: Table IV
+  checked: false
+  notes: Printed as top-1 error 21.53.
+- dataset: ImageNet-1K
+  method: Multi-ResNet-18 (k=2)
+  protocol_stated: No extra data. Resolution 224. 90 epochs. 10-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 74.39
+  source: Table IV
+  checked: false
+  notes: Printed as top-1 error 25.61.
+- dataset: ImageNet-1K
+  method: Multi-ResNet-101 (k=2)
+  protocol_stated: No extra data. Resolution 224. 90 epochs. 10-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 80.07
+  source: Table IV
+  checked: false
+  notes: Printed as top-1 error 19.93.
+notes: Read arXiv v4. The CIFAR results are median(mean ± std) over five runs for the 200-layer row; the mean is recorded. The baselines (NIN, DSN, FitNet, ResNet, pre-ResNet, stochastic depth, swapout, wide ResNet, DenseNet, and the ImageNet pre-ResNet rows) and the effective-range and depth tables (Tables I and II) are not recorded. The ImageNet 10-crop values are recorded with protocol 10-crop test.

@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Meta Pseudo Labels
+  authors:
+  - Hieu Pham
+  - Zihang Dai
+  - Qizhe Xie
+  - Quoc V. Le
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01139
+  arxiv: '2003.10580'
+method: Meta Pseudo Labels
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/google-research/tree/master/meta_pseudo_labels
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + Meta Pseudo Labels
+  protocol_stated: 'Extra data: JFT-300M. Resolution 224. Training about 160 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-L2 + Meta Pseudo Labels
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.2
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B6-Wide + Meta Pseudo Labels
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.0
+  source: Table 4
+  checked: false
+notes: Read arXiv v4. The ImageNet-10%, CIFAR-10-4K and SVHN-1K results (Tables 2 and 9) use a labeled subset and are not recorded, and so are the ImageNet-ReaL values of Table 4 and the cited baselines of Tables 3 and 4. The ResNet-50 row uses 12.8 million JFT images selected with a ResNet-50 teacher; the EfficientNet-L2 model was trained at 512x512 and the paper does not state the test resolution.

@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Vision Permutator: A Permutable MLP-Like Architecture for Visual Recognition'
+  authors:
+  - Qibin Hou
+  - Zihang Jiang
+  - Li Yuan
+  - Ming-Ming Cheng
+  - Shuicheng Yan
+  - Jiashi Feng
+  year: 2023
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2022.3145427
+  arxiv: '2106.12368'
+method: Vision Permutator
+taxonomy:
+  task: image-classification
+code: https://github.com/Andrew-Qibin/VisionPermutator
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViP-Small/14
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 2
+  checked: false
+  notes: Table 4 gives 80.6 for this model, see the second row.
+- dataset: ImageNet-1K
+  method: ViP-Small/14
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 4
+  checked: false
+  notes: Table 2 and Section 4.3 give 80.5 for this model; this value is the one printed in the ablation table.
+- dataset: ImageNet-1K
+  method: ViP-Small/7
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViP-Medium/7
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViP-Large/7
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 3 repeats the three large models of Table 2 next to the CNN and transformer rows, which are not recorded. Table 4 (an ablation table) gives 80.6 for ViP-Small/14, where Table 2 and the text give 80.5; both values are recorded. The other ablations (Tables 4 to 7) are not recorded.

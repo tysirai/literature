@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BlockDrop: Dynamic Inference Paths in Residual Networks'
+  authors:
+  - Zuxuan Wu
+  - Tushar Nagarajan
+  - Abhishek Kumar
+  - Steven Rennie
+  - Larry S. Davis
+  - Kristen Grauman
+  - Rogerio Feris
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1711.08393'
+method: BlockDrop
+taxonomy:
+  task: image-classification
+code: https://goo.gl/NqyNeN
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: BlockDrop-32 (trade-off 5)
+  protocol_stated: No extra data. Resolution 32. Trained for 5000 epochs of curriculum learning and 1600 epochs of joint finetuning.
+  protocol_id: null
+  metric: accuracy
+  value: 91.3
+  source: Table 3
+  checked: false
+  notes: Average 8.66 x 10^7 FLOPs, standard deviation 1.40 x 10^7; 6.9 of 15 blocks; speed-up 37.2%. The column Accuracy is read as top-1; the paper prints no top-5 value.
+- dataset: CIFAR-10
+  method: BlockDrop-110 (trade-off 2)
+  protocol_stated: No extra data. Resolution 32. Trained for 5000 epochs of curriculum learning and 1600 epochs of joint finetuning.
+  protocol_id: null
+  metric: accuracy
+  value: 91.9
+  source: Table 3
+  checked: false
+  notes: Average 1.18 x 10^8 FLOPs, standard deviation 2.46 x 10^7; 10.3 of 54 blocks; speed-up 76.7%. The column Accuracy is read as top-1; the paper prints no top-5 value.
+- dataset: CIFAR-10
+  method: BlockDrop-110 (trade-off 5)
+  protocol_stated: No extra data. Resolution 32. Trained for 5000 epochs of curriculum learning and 1600 epochs of joint finetuning.
+  protocol_id: null
+  metric: accuracy
+  value: 93.0
+  source: Table 3
+  checked: false
+  notes: Average 1.51 x 10^8 FLOPs, standard deviation 3.24 x 10^7; 13.8 of 54 blocks; speed-up 70.1%. The column Accuracy is read as top-1; the paper prints no top-5 value.
+- dataset: CIFAR-10
+  method: BlockDrop-110 (trade-off 10)
+  protocol_stated: No extra data. Resolution 32. Trained for 5000 epochs of curriculum learning and 1600 epochs of joint finetuning.
+  protocol_id: null
+  metric: accuracy
+  value: 93.6
+  source: Table 3
+  checked: false
+  notes: Average 1.81 x 10^8 FLOPs, standard deviation 3.43 x 10^7; 16.9 of 54 blocks; speed-up 64.3%. Same model as Table 1, Ours (ft), ResNet-110. The column Accuracy is read as top-1; the paper prints no top-5 value.
+- dataset: CIFAR-100
+  method: BlockDrop-32
+  protocol_stated: No extra data. Resolution 32. Trained for 5000 epochs of curriculum learning and 1600 epochs of joint finetuning.
+  protocol_id: null
+  metric: accuracy
+  value: 68.7
+  source: Table 1, row Ours (ft), ResNet-32, CIFAR-100
+  checked: false
+  notes: After joint finetuning. Average 13.1 of 15 blocks. The trade-off value and FLOPs are not printed for this row. The column Accuracy is read as top-1; the paper prints no top-5 value.
+- dataset: CIFAR-100
+  method: BlockDrop-110
+  protocol_stated: No extra data. Resolution 32. Trained for 5000 epochs of curriculum learning and 1600 epochs of joint finetuning.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 1, row Ours (ft), ResNet-110, CIFAR-100
+  checked: false
+  notes: After joint finetuning. Average 30.2 of 54 blocks. The trade-off value and FLOPs are not printed for this row. The column Accuracy is read as top-1; the paper prints no top-5 value.
+- dataset: ImageNet-1K
+  method: BlockDrop on ResNet-101 (trade-off 2)
+  protocol_stated: No extra data. Resolution not stated. Trained for 45 epochs of curriculum learning and 10 epochs of joint finetuning.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 4
+  checked: false
+  notes: Average 9.85 x 10^9 FLOPs, standard deviation 3.34 x 10^8; 18.8 of 33 blocks; speed-up 36.9%. Test resolution not stated. The text calls the accuracy top-1.
+- dataset: ImageNet-1K
+  method: BlockDrop on ResNet-101 (trade-off 5)
+  protocol_stated: No extra data. Resolution not stated. Trained for 45 epochs of curriculum learning and 10 epochs of joint finetuning.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: Table 4
+  checked: false
+  notes: Average 1.25 x 10^10 FLOPs, standard deviation 4.26 x 10^8; 24.8 of 33 blocks; speed-up 19.9%. Test resolution not stated. The text calls the accuracy top-1.
+- dataset: ImageNet-1K
+  method: BlockDrop on ResNet-101 (trade-off 10)
+  protocol_stated: No extra data. Resolution not stated. Trained for 45 epochs of curriculum learning and 10 epochs of joint finetuning.
+  protocol_id: null
+  metric: accuracy
+  value: 76.8
+  source: Table 4
+  checked: false
+  notes: Average 1.47 x 10^10 FLOPs, standard deviation 4.02 x 10^8; 29.7 of 33 blocks; speed-up 5.7%. Test resolution not stated. The text calls the accuracy top-1.
+notes: Read arXiv v4. Tables 3 and 4 give the CIFAR-10 and ImageNet results of BlockDrop; the static ResNet rows of these tables are not recorded. Table 1 gives the CIFAR-100 results after joint finetuning, and its heuristic baselines and the rows before finetuning are not recorded. Figure 3 compares with ACT, SACT, PFEC and LCCL in curves only, and these methods are not recorded. The trade-off parameter is printed in the tables but its symbol is not in the text layer, so the number is given in the method name.

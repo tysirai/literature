@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ISTA-NAS: Efficient and Consistent Neural Architecture Search by Sparse Coding'
+  authors:
+  - Yibo Yang
+  - Hongyang Li
+  - Shan You
+  - Fei Wang
+  - Chen Qian
+  - Zhouchen Lin
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2010.06176'
+method: ISTA-NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Two-stage ISTA-NAS + cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.46
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 2.54. Mean of 5 seeds, standard deviation 0.05.
+- dataset: CIFAR-10
+  method: One-stage ISTA-NAS + cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.64
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 2.36. Mean of 5 runs, standard deviation 0.06.
+- dataset: ImageNet-1K
+  method: One-stage ISTA-NAS (ImageNet search)
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 4; Section 4.4
+  checked: false
+  notes: Printed as top-1 error 24.0. The architecture is searched directly on ImageNet. The top-5 error is not recorded.
+- dataset: ImageNet-1K
+  method: One-stage ISTA-NAS (CIFAR-10 search)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 4; Section 4.4
+  checked: false
+  notes: Printed as top-1 error 25.1. The architecture is searched on CIFAR-10 and evaluated on ImageNet; the epoch count of this evaluation is not stated.
+notes: Read arXiv v1. The paper proposes ISTA-NAS, a sparse-coding based neural architecture search with a two-stage and a one-stage version, and reports the searched cells on CIFAR-10 and ImageNet. The cited methods of Tables 3 and 4, the search cost comparisons, the Kendall tau correlations of Table 2 and the search-cost rows of Table 1 are not recorded.

@@ -1,0 +1,135 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scaling Supervised Local Learning with Augmented Auxiliary Networks
+  authors:
+  - Chenxiang Ma
+  - Jibin Wu
+  - Chenyang Si
+  - Kay Chen Tan
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2402.17318'
+method: AugLocal
+taxonomy:
+  task: image-classification
+code: https://github.com/ChenxiangMA/AugLocal
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-32 + AugLocal (d = 2)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.12
+  source: Table 1
+  notes: Standard deviation 0.24 printed in the table.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-32 + AugLocal (d = 3)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.26
+  source: Table 1
+  notes: Standard deviation 0.20 printed in the table.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-32 + AugLocal (d = 4)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.08
+  source: Table 1
+  notes: Standard deviation 0.10 printed in the table.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-32 + AugLocal (d = 5)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.38
+  source: Table 1
+  notes: Standard deviation 0.11 printed in the table.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-32 + AugLocal (d = 6)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.47
+  source: Table 1
+  notes: Standard deviation 0.09 printed in the table.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-110 + AugLocal (d = 2)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.98
+  source: Table 1
+  notes: Standard deviation 0.05 printed in the table.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-110 + AugLocal (d = 3)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.62
+  source: Table 1
+  notes: Standard deviation 0.22 printed in the table.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-110 + AugLocal (d = 4)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.22
+  source: Table 1
+  notes: Standard deviation 0.17 printed in the table.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-110 + AugLocal (d = 5)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.75
+  source: Table 1
+  notes: Standard deviation 0.20 printed in the table.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-110 + AugLocal (d = 6)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.96
+  source: Table 1
+  notes: Standard deviation 0.15 printed in the table.
+  checked: false
+- dataset: ImageNet-1K
+  method: VGG13 + AugLocal (d = 3)
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.92
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-34 + AugLocal (d = 5)
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.95
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + AugLocal (d = 4)
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Table 1 (CIFAR-10 with ResNet-32 and ResNet-110 at each depth limit d) is recorded in full, with the standard deviations of the table in the result notes. Table 2 (VGG19 on CIFAR-10, three depth limits) and the SVHN and STL-10 columns of Table 1 are not recorded, the first for the limit of 12 rows of one test set. The ImageNet values of Table 3 are top-1 accuracies, with the depth limit d named in the text of Section 4.2; the top-5 values, the BP and DGL baselines, the memory and time costs and the detection results are not recorded. The ImageNet values are single values in Table 3 with no deviation printed.

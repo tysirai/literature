@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: An Experimental Study on Exploring Strong Lightweight Vision Transformers via Masked Image Modeling Pre-training
+  authors:
+  - Jin Gao
+  - Shubo Lin
+  - Shaoru Wang
+  - Yutong Kou
+  - Zeming Li
+  - Liang Li
+  - Congxuan Zhang
+  - Xiaoqin Zhang
+  - Yizheng Wang
+  - Weiming Hu
+  year: 2025
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-024-02327-w
+  arxiv: '2404.12210'
+method: D2-MAE
+taxonomy:
+  task: image-classification
+code: https://github.com/wangsr126/mae-lite
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-Tiny + D2-MAE
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE pre-trained ViT-Base. Fine-tuned for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 7 (also Table 1)
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-Tiny + D2-MAE
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE pre-trained ViT-Base. Fine-tuned for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 7
+  checked: false
+  notes: Fine-tuned with the relative position embedding trick of SimMIM, marked with a double dagger in Table 7.
+- dataset: ImageNet-1K
+  method: Hiera-Tiny + D2-MAE
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 7
+  checked: false
+  notes: The text applies the distillation to the MAE pre-training of Hiera-Tiny; the teacher of Hiera-Tiny is not named in the text read.
+notes: Read arXiv v2. The paper also reports ADE20K, COCO, LaSOT, linear probing and transfer results, which are not recorded, as are the MAE, D-MAE and other pre-training baselines and the ablation rows. The data of the MAE pre-trained ViT-Base teacher is not stated in the text read. The 78.7 of Table 1 agrees with Table 7.

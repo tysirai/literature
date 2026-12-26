@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'KernelWarehouse: Rethinking the Design of Dynamic Convolution'
+  authors:
+  - Chao Li
+  - Anbang Yao
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.07879'
+method: KernelWarehouse
+taxonomy:
+  task: image-classification
+code: https://github.com/OSVAI/KernelWarehouse
+weights: https://github.com/OSVAI/KernelWarehouse
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet18 + KW (1/4x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.73
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + KW (1/2x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.33
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + KW (1x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.77
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + KW (2x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.19
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + KW (4x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.05
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50 + KW (1/2x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50 + KW (1x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.38
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50 + KW (4x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.05
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-Tiny + KW (3/4x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.23
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-Tiny + KW (1x)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.55
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 2 (advanced recipe, 300 epochs) is the main ImageNet comparison and is recorded in full. Table 1 (ResNet18, 100 epochs), Table 4 (MobileNetV2, 150 epochs) and Table 11 (DeiT-Tiny and DeiT-Small with KernelWarehouse) give further ImageNet-1K rows of the same method and are not recorded. The MS-COCO detection and instance segmentation results and the ablations are not recorded.

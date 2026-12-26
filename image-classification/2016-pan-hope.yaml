@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Convolutional Neural Networks using Hybrid Orthogonal Projection and Estimation
+  authors:
+  - Hengyue Pan
+  - Hui Jiang
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1606.05929'
+method: HOPE
+taxonomy:
+  task: image-classification
+code: https://github.com/mowangphy/HOPE-CNN
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: HOPE-Input CNN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.19
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 7.81.
+- dataset: CIFAR-10
+  method: HOPE-Pooling CNN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.79
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 8.21.
+- dataset: CIFAR-10
+  method: HOPE-Input + HOPE-Pooling CNN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.43
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 7.57.
+- dataset: CIFAR-100
+  method: HOPE-Input CNN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.04
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 29.96.
+- dataset: CIFAR-100
+  method: HOPE-Pooling CNN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.4
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 30.60.
+- dataset: CIFAR-100
+  method: HOPE-Input + HOPE-Pooling CNN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 29.80.
+notes: Read arXiv v4. The baseline CNN, the LIN variants that drop the orthogonal constraint, and the cited models of Table 3 are not recorded, and Table 2 (learning speed) is not a result. Section 4.4 and the caption of Table 3 call the CIFAR test set the validation set; the values are recorded under the CIFAR test set name.

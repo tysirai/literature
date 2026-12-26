@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ESPNetv2: A Light-Weight, Power Efficient, and General Purpose Convolutional Neural Network'
+  authors:
+  - Sachin Mehta
+  - Mohammad Rastegari
+  - Linda Shapiro
+  - Hannaneh Hajishirzi
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00941
+  arxiv: '1811.11431'
+  coverage: partial
+method: ESPNetv2
+taxonomy:
+  task: image-classification
+code: https://github.com/sacmehta/ESPNetv2
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ESPNetv2 (284 M FLOPs)
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.1
+  source: Figure 3(c); Introduction text (72.1 with 284 MFLOPs)
+  checked: false
+- dataset: ImageNet-1K
+  method: ESPNetv2 (602 M FLOPs)
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Figure 3(c)
+  checked: false
+  notes: This model is printed in Figure 3(c) only; it is not one of the six models of Table 2, whose largest model has 284 M FLOPs.
+notes: Read arXiv v3. Only two ESPNetv2 models have printed top-1 values (Figure 3(c) and the Introduction); the other sizes of Table 2 appear only as curves in Figure 3(b) and are not recorded. Semantic segmentation, object detection, multi-label classification on MS COCO and language modelling are not recorded, and so are the ablations of Tables 5 and 6.

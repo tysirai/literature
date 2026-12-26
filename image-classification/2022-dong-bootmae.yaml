@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Bootstrapped Masked Autoencoders for Vision BERT Pretraining
+  authors:
+  - Xiaoyi Dong
+  - Jianmin Bao
+  - Ting Zhang
+  - Dongdong Chen
+  - Weiming Zhang
+  - Lu Yuan
+  - Dong Chen
+  - Fang Wen
+  - Nenghai Yu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.07116'
+method: BootMAE
+taxonomy:
+  task: image-classification
+code: https://github.com/LightDXY/BootMAE
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: BootMAE ViT-B
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 300 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: BootMAE ViT-L
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 300 epochs, fine-tuned 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: BootMAE ViT-B
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: BootMAE ViT-L
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 6
+  checked: false
+notes: Read arXiv v1. The rows are the BootMAE models of Table 6, pre-trained on ImageNet-1K without labels and fine-tuned with all labels. Table 6 also gives linear probing accuracy, which is not recorded, and the rows of MAE, BEiT, DINO, MoCo v3 and supervised training are other methods. Tables 1 to 5 and 7 to 9 are ablations or transfer results (ADE20K and COCO) and are not recorded.

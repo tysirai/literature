@@ -1,0 +1,133 @@
+schema: literature/1
+paper:
+  type: method
+  title: Decoupled Kullback-Leibler Divergence Loss
+  authors:
+  - Jiequan Cui
+  - Zhuotao Tian
+  - Zhisheng Zhong
+  - Xiaojuan Qi
+  - Bei Yu
+  - Hanwang Zhang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.13948'
+  coverage: partial
+method: IKL
+taxonomy:
+  task: image-classification
+code: https://github.com/jiequancui/DKL
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + IKL-KD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. Mean of 3 runs. Training 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.91
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet + IKL-KD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. Mean of 3 runs. Training 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.84
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20 + IKL-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.44
+  source: Table 13
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-32 + IKL-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.26
+  source: Table 13
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-8x4 + IKL-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.59
+  source: Table 13
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + IKL-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.45
+  source: Table 13
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + IKL-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.98
+  source: Table 13
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-8 + IKL-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.98
+  source: Table 13
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + IKL-KD (ResNet-32x4 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.64
+  source: Table 14
+  checked: false
+  notes: Standard deviation 0.02 over the runs.
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + IKL-KD (WRN-40-2 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.19
+  source: Table 14
+  checked: false
+  notes: Standard deviation 0.01 over the runs.
+- dataset: CIFAR-100
+  method: MobileNet-V2 + IKL-KD (VGG-13 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.4
+  source: Table 14
+  checked: false
+  notes: Standard deviation 0.03 over the runs.
+- dataset: CIFAR-100
+  method: MobileNet-V2 + IKL-KD (ResNet-50 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-50. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.62
+  source: Table 14
+  checked: false
+  notes: Standard deviation 0.08 over the runs.
+- dataset: CIFAR-100
+  method: ShuffleNet-V2 + IKL-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 3 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.16
+  source: Table 14
+  checked: false
+  notes: Standard deviation 0.04 over the runs.
+notes: 'Read arXiv v3. Only the knowledge distillation parts on classification are recorded: the adversarial training results (Tables 1 to 3 and 6 to 12), the ImageNet-LT results (Tables 5 and 18), the semi-supervised and the segmentation results (Tables 16 and 17) are not recorded, and so are the ablations and the rows of the other methods. Tables 13 and 14 call the CIFAR-100 test images validation.'

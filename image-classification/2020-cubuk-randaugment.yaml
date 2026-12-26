@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Randaugment: Practical automated data augmentation with a reduced search space'
+  authors:
+  - Ekin D. Cubuk
+  - Barret Zoph
+  - Jonathon Shlens
+  - Quoc V. Le
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw50498.2020.00359
+  arxiv: '1909.13719'
+method: RandAugment
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-2 + RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.8
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: WRN-28-10 + RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.3
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x96d) + RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.0
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: PyramidNet + ShakeDrop + RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.5
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-2 + RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-10 + RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + RandAugment
+  protocol_stated: No extra data. Resolution 224. Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B5 + RandAugment
+  protocol_stated: No extra data. Resolution 456. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B7 + RandAugment
+  protocol_stated: No extra data. Resolution 600. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Recorded are the RandAugment rows of Table 2 (CIFAR-10 and CIFAR-100) and of Table 3 (ImageNet top-1). The SVHN results, the COCO detection results (Table 4), the reduced CIFAR-10 experiments (Table 6), the baseline and AutoAugment rows and the ablations are not recorded. The appendix prints the ResNet-50 image size as 224 by 244; 224 is recorded.

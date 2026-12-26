@@ -1,0 +1,125 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Evo-ViT: Slow-Fast Token Evolution for Dynamic Vision Transformer'
+  authors:
+  - Yifan Xu
+  - Zhijie Zhang
+  - Mengdan Zhang
+  - Kekai Sheng
+  - Ke Li
+  - Weiming Dong
+  - Liqing Zhang
+  - Changsheng Xu
+  - Xing Sun
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2108.01390'
+method: Evo-ViT
+taxonomy:
+  task: image-classification
+code: https://github.com/YifanXu74/Evo-ViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-T + Evo-ViT
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.0
+  source: Table 1, DeiT-T
+  checked: false
+  notes: Throughput 4027 img/s on a V100 at batch size 256, 58.8% above the baseline (2536 img/s). No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: DeiT-S + Evo-ViT
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 1, DeiT-S
+  checked: false
+  notes: Throughput 1510 img/s on a V100 at batch size 256, 60.6% above the baseline (940 img/s). No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: DeiT-B + Evo-ViT
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 1, DeiT-B
+  checked: false
+  notes: Throughput 462 img/s on a V100 at batch size 256, 54.5% above the baseline (299 img/s). No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: DeiT-B + Evo-ViT (384 input)
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 1, DeiT-B, Evo-ViT* (ours)
+  checked: false
+  notes: Throughput 139 img/s on a V100 at batch size 256, 59.8% above the baseline at 384 (87 img/s). No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: Evo-LeViT-128S
+  protocol_stated: No extra data. Resolution 224. Distillation from the teacher of Graham et al. (2021), not named in this paper. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 2
+  checked: false
+  notes: Throughput 10135 img/s, 7.8 M parameters. No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: Evo-LeViT-128
+  protocol_stated: No extra data. Resolution 224. Distillation from the teacher of Graham et al. (2021), not named in this paper. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.4
+  source: Table 2
+  checked: false
+  notes: Throughput 8323 img/s, 9.2 M parameters. No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: Evo-LeViT-192
+  protocol_stated: No extra data. Resolution 224. Distillation from the teacher of Graham et al. (2021), not named in this paper. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.8
+  source: Table 2
+  checked: false
+  notes: Throughput 6148 img/s, 11.0 M parameters. No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: Evo-LeViT-256
+  protocol_stated: No extra data. Resolution 224. Distillation from the teacher of Graham et al. (2021), not named in this paper. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 2
+  checked: false
+  notes: Throughput 4277 img/s, 19.0 M parameters. No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: Evo-LeViT-256 (384 input)
+  protocol_stated: No extra data. Resolution 384. Distillation from the teacher of Graham et al. (2021), not named in this paper. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 2, Evo-LeViT-256*
+  checked: false
+  notes: Throughput 1285 img/s, 19.2 M parameters. The asterisk of the table marks the 384 × 384 input. No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: Evo-LeViT-384
+  protocol_stated: No extra data. Resolution 224. Distillation from the teacher of Graham et al. (2021), not named in this paper. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.7
+  source: Table 2
+  checked: false
+  notes: Throughput 2412 img/s, 39.3 M parameters. No FLOPs are printed.
+- dataset: ImageNet-1K
+  method: Evo-LeViT-384 (384 input)
+  protocol_stated: No extra data. Resolution 384. Distillation from the teacher of Graham et al. (2021), not named in this paper. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 2, Evo-LeViT-384*
+  checked: false
+  notes: Throughput 712 img/s, 39.6 M parameters. The asterisk of the table marks the 384 × 384 input. No FLOPs are printed.
+notes: Read arXiv v5. Table 1 (DeiT) and Table 2 (the LeViT family, with the Evo-LeViT rows recorded) are the two tables with printed values of the method; 11 rows are recorded. The baseline, the LeViT and other token-pruning rows of these tables are not recorded, and the ablations of Tables 3 and 4 are not recorded. The paper prints throughput and no FLOPs, so the throughput is given in the result notes. The 384 × 384 input is read from the asterisks of the page image, and the Evo-LeViT training distillation is described only as following Graham et al. (2021).

@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BossNAS: Exploring Hybrid CNN-transformers with Block-wisely Self-supervised Neural Architecture Search'
+  authors:
+  - Changlin Li
+  - Tao Tang
+  - Guangrun Wang
+  - Jiefeng Peng
+  - Bing Wang
+  - Xiaodan Liang
+  - Xiaojun Chang
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01206
+  arxiv: '2103.12424'
+method: BossNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/changlin31/BossNAS
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: BossNet-T0 w/o SE
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BossNet-T0
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 1
+  checked: false
+  notes: Equipped with SE and SiLU activation, as the text says.
+- dataset: ImageNet-1K
+  method: BossNet-T0 at 288
+  protocol_stated: No extra data. Resolution 288.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 1
+  checked: false
+  notes: Tested at 288 without fine-tuning, as the footnote of Table 1 says.
+- dataset: ImageNet-1K
+  method: BossNet-T1
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BossNet-T1 at 256
+  protocol_stated: No extra data. Resolution 256.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 1
+  checked: false
+  notes: Tested at 256 without fine-tuning, as the footnote of Table 1 says.
+- dataset: ImageNet-1K
+  method: BossNet-M1 w/o SE
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: BossNet-M2
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Not recorded: the CIFAR-10 and CIFAR-100 accuracies of searched architectures on the NATS-Bench size search space (Table 4), which the paper queries from that benchmark, and the architecture rating and ablation results. The table of ImageNet models of the MBConv search space is recorded in full; the ImageNet retraining settings give no epoch count in the paper.'

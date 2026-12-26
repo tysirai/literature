@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time'
+  authors:
+  - Mitchell Wortsman
+  - Gabriel Ilharco
+  - Samir Yitzhak Gadre
+  - Rebecca Roelofs
+  - Raphael Gontijo-Lopes
+  - Ari S. Morcos
+  - Hongseok Namkoong
+  - Ali Farhadi
+  - Yair Carmon
+  - Simon Kornblith
+  - Ludwig Schmidt
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.05482'
+method: Model soups
+taxonomy:
+  task: image-classification
+code: https://github.com/mlfoundations/model-soups
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CLIP ViT-B/32 + greedy soup
+  protocol_stated: 'Extra data: image-text pairs. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.03
+  source: Table 3, row Greedy soup, column ImageNet
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-G/14 + greedy soup
+  protocol_stated: 'Extra data: JFT-3B. Resolution 518.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.94
+  source: Table 4, row Greedy soup, column Top-1 (also Table 1)
+  checked: false
+notes: Read arXiv v3. The paper also reports the five distribution shifts of ImageNet, the GLUE text results, the BASIC, ALIGN and WILDS experiments and the ImageNet-22k variant, which are not recorded because they are shifted test sets, other datasets or values only in figures. Uniform soup rows of Table 3 are variants and are not recorded.

@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition
+  authors:
+  - Kaiming He
+  - Xiangyu Zhang
+  - Shaoqing Ren
+  - Jian Sun
+  year: 2014
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-319-10578-9_23
+  arxiv: '1406.4729'
+method: SPP-net
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ZF-5 + SPP, single-size training
+  protocol_stated: No extra data. Resolution 224. 10-crop test. Training 70 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.02
+  notes: Printed as top-1 error 34.98. Validation set, standard 10-view testing.
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ZF-5 + SPP, multi-size training
+  protocol_stated: No extra data. Resolution 224. 10-crop test. Training 70 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.4
+  notes: Printed as top-1 error 34.60. Validation set, standard 10-view testing. Training sizes 224 and 180.
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Convnet*-5 + SPP, single-size training
+  protocol_stated: No extra data. Resolution 224. 10-crop test. Training 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.62
+  notes: Printed as top-1 error 34.38. Validation set, standard 10-view testing.
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Convnet*-5 + SPP, multi-size training
+  protocol_stated: No extra data. Resolution 224. 10-crop test. Training 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.06
+  notes: Printed as top-1 error 33.94. Validation set, standard 10-view testing. Training sizes 224 and 180.
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Overfeat-5 + SPP, single-size training
+  protocol_stated: No extra data. Resolution 224. 10-crop test. Training 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.13
+  notes: Printed as top-1 error 32.87. Validation set, standard 10-view testing.
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Overfeat-5 + SPP, multi-size training
+  protocol_stated: No extra data. Resolution 224. 10-crop test. Training 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.74
+  notes: Printed as top-1 error 32.26. Validation set, standard 10-view testing. Training sizes 224 and 180.
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Overfeat-7 + SPP, single-size training
+  protocol_stated: No extra data. Resolution 224. 10-crop test. Training 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.64
+  notes: Printed as top-1 error 30.36. Validation set, standard 10-view testing.
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Overfeat-7 + SPP, multi-size training
+  protocol_stated: No extra data. Resolution 224. 10-crop test. Training 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.32
+  notes: Printed as top-1 error 29.68. Validation set, standard 10-view testing. Training sizes 224 and 180.
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Overfeat-7 + SPP, 6 scales, 96 views and 2 full views
+  protocol_stated: No extra data. Resolution 224, 256, 300, 360, 448, 560. Multi-crop test. Training 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.14
+  notes: Printed as top-1 error 27.86. Validation set, single network. Multi-view testing on the feature maps of 96 views and 2 full-image views.
+  source: Table 4; Section 3.1.5
+  checked: false
+notes: Read arXiv v4. The no-SPP baselines of Table 2 (a), the single-view results of Table 3, the 11-model ILSVRC 2014 entry (Table 5), and the values of other methods in Table 4 are not recorded, and so are the test-set top-5 values. The VOC 2007 classification, Caltech101 and detection results are not recorded. The training length is given in Section 3.1.1 as 70 epochs for ZF-5 and 90 epochs for the other networks.

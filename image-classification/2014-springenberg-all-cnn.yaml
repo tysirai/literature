@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Striving for Simplicity: The All Convolutional Net'
+  authors:
+  - Jost Tobias Springenberg
+  - Alexey Dosovitskiy
+  - Thomas Brox
+  - Martin Riedmiller
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1412.6806'
+method: All-CNN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ALL-CNN-A
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.7
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 10.30.
+- dataset: CIFAR-10
+  method: ALL-CNN-B
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.9
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 9.10.
+- dataset: CIFAR-10
+  method: ALL-CNN-C
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.92
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 9.08.
+- dataset: CIFAR-10
+  method: ALL-CNN-C
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.75
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 7.25. Trained with flips and translations of up to 5 pixels.
+- dataset: CIFAR-10
+  method: Large ALL-CNN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 95.59
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 4.41. Trained with the large augmentation of Section 3.2.3.
+- dataset: CIFAR-100
+  method: ALL-CNN-C
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 66.29
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 33.71.
+- dataset: ImageNet-1K
+  method: Upscaled All-CNN-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 58.8
+  source: Section 3.3
+  checked: false
+  notes: Printed as top-1 error 41.2.
+notes: Read arXiv v3. The CIFAR-10 rows without augmentation are the All-CNN rows of Table 3 (the ALL-CNN-C value also appears in Table 4), and the rows of Strided-CNN and ConvPool-CNN in Table 3 are not recorded. The paper does not say which augmentation the CIFAR-100 row uses, and it does not state the test resolution of the Large ALL-CNN; its CIFAR-100 result of the Large ALL-CNN is announced as pending and is not printed. The rows of the cited methods in Table 4 and the ImageNet training length in iterations are not recorded.

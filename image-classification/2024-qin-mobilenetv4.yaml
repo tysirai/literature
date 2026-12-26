@@ -1,0 +1,113 @@
+schema: literature/1
+paper:
+  type: method
+  title: MobileNetV4 -- Universal Models for the Mobile Ecosystem
+  authors:
+  - Danfeng Qin
+  - Chas Leichner
+  - Manolis Delakis
+  - Marco Fornoni
+  - Shixin Luo
+  - Fan Yang
+  - Weijun Wang
+  - Colby Banbury
+  - Chengxi Ye
+  - Berkin Akin
+  - Vaibhav Aggarwal
+  - Tenghui Zhu
+  - Daniele Moro
+  - Andrew Howard
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.10518'
+method: MobileNetV4
+taxonomy:
+  task: image-classification
+code: https://github.com/tensorflow/models/blob/master/official/vision/modeling/backbones/mobilenet.py
+weights: https://huggingface.co/collections/timm/mobilenetv4-pretrained-weights-6669c22cda4db4244def9637
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MNv4-Conv-S
+  protocol_stated: No extra data. Resolution not stated. Trained 9600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.8
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: MNv4-Conv-M
+  protocol_stated: No extra data. Resolution not stated. Trained 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: MNv4-Hybrid-M
+  protocol_stated: No extra data. Resolution not stated. Trained 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.7
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: MNv4-Conv-L
+  protocol_stated: No extra data. Resolution not stated. Trained 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: MNv4-Hybrid-L
+  protocol_stated: No extra data. Resolution not stated. Trained 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: MNv4-Conv-S (distilled)
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated. Distillation from EfficientNet-L2.'
+  protocol_id: null
+  metric: accuracy
+  value: 75.5
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: MNv4-Conv-M (distilled)
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated. Distillation from EfficientNet-L2.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: MNv4-Hybrid-M (distilled)
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated. Distillation from EfficientNet-L2.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: MNv4-Conv-L (distilled)
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated. Distillation from EfficientNet-L2. Trained 2000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 9
+  checked: false
+  notes: The text gives 2000 epochs for this model.
+- dataset: ImageNet-1K
+  method: MNv4-Hybrid-L (distilled)
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated. Distillation from EfficientNet-L2.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 9
+  checked: false
+  notes: The text gives 87.0% for MNv4-Conv-Hybrid and the abstract gives 87%; Table 9 gives 86.6 for MNv4-Hybrid-L, and the table value is recorded.
+notes: 'Read arXiv v2. Table 6 (training on the ImageNet-1K training split only) and the distilled column of Table 9 (distillation from EfficientNet-L2 on ImageNet-1K replicas and JFT-300M data) are recorded. Not recorded: the latency and hardware results, the object detection results (Table 7), the ablations of the distillation and of the architecture (Tables 1 to 5 and 8), the cited SOTA column of Table 9, and the curves. The text gives 87.0% for MNv4-Conv-Hybrid, Table 9 gives 86.6% for MNv4-Hybrid-L; the epochs of the distilled rows other than MNv4-Conv-L are not stated.'

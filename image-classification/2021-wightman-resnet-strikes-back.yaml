@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ResNet strikes back: An improved training procedure in timm'
+  authors:
+  - Ross Wightman
+  - Hugo Touvron
+  - Hervé Jégou
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.00476'
+method: ResNet strikes back
+taxonomy:
+  task: image-classification
+code: http://github.com/rwightman/pytorch-image-models/
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + A1 procedure
+  protocol_stated: No extra data. Resolution 224. Training 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + A2 procedure
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + A3 procedure
+  protocol_stated: No extra data. Resolution 224. Training 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.1
+  source: Table 1
+  checked: false
+  notes: Trained at 160x160, evaluated at 224x224.
+notes: Read arXiv v1. Table 3 applies the three procedures to other architectures (ResNet, RegNet, EfficientNet, ViT and timm models) and is not recorded; the main table of the procedures (Table 1) is recorded. The transfer results (Table 5), the throughput table (Table 4), the ablations (Tables 6 to 8) and the ImageNet-V2 and ImageNet-Real values are not recorded.

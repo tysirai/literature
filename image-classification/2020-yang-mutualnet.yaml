@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MutualNet: Adaptive ConvNet via Mutual Learning from Network Width and Resolution'
+  authors:
+  - Taojiannan Yang
+  - Sijie Zhu
+  - Chen Chen
+  - Shen Yan
+  - Mi Zhang
+  - Andrew Willis
+  year: 2020
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-58452-8_18
+  arxiv: '1909.12978'
+method: MutualNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileNet v1 + MutualNet (2.3 BFLOPs)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet v2 + MutualNet
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + MutualNet
+  protocol_stated: No extra data. Resolution not stated. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 5
+  checked: false
+- dataset: CIFAR-10
+  method: WideResNet-28-10 + MutualNet
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.2
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + MutualNet
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 4
+  checked: false
+notes: Read arXiv v3. The paper proposes MutualNet, a width and resolution mutual learning method for adaptive networks, and reports single full networks trained with it on ImageNet and CIFAR. The accuracy-FLOPs curves of the adaptive sub-networks (Figures 4, 6, 7 and 8), the EfficientNet, Cutout, AutoAugment, Fast AutoAugment, SENet and knowledge distillation rows of Tables 2, 4 and 5, the baselines, the transfer learning and COCO detection results are not recorded. The test resolution of the ImageNet rows and the training length of the MobileNet rows are not stated in the text.

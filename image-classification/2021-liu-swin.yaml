@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Swin Transformer: Hierarchical Vision Transformer using Shifted Windows'
+  authors:
+  - Ze Liu
+  - Yutong Lin
+  - Yue Cao
+  - Han Hu
+  - Yixuan Wei
+  - Zheng Zhang
+  - Stephen Lin
+  - Baining Guo
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00986
+  arxiv: '2103.14030'
+method: Swin Transformer
+taxonomy:
+  task: image-classification
+code: https://github.com/microsoft/Swin-Transformer
+weights: https://github.com/microsoft/Swin-Transformer
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Swin-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 1 (a)
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 1 (a)
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 1 (a)
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-B at 384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 1 (a)
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-B (ImageNet-22K pre-training) at 224
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 1 (b)
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-B (ImageNet-22K pre-training) at 384
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table 1 (b)
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-L (ImageNet-22K pre-training) at 384
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.3
+  source: Table 1 (b)
+  checked: false
+notes: 'Read arXiv v2. The regular models are trained on ImageNet-1K, the others are pre-trained on ImageNet-22K and fine-tuned on ImageNet-1K; the number of epochs of the 22K models is given in the text (90 pre-training epochs and 30 fine-tuning epochs) and not recorded. Not recorded: the input size study (Table 8 of the appendix), the COCO and ADE20K results, the ablations, and the cited rows of RegNet, EfficientNet, ViT and DeiT in Table 1.'

@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TinyViT: Fast Pretraining Distillation for Small Vision Transformers'
+  authors:
+  - Kan Wu
+  - Jinnian Zhang
+  - Houwen Peng
+  - Mengchen Liu
+  - Bin Xiao
+  - Jianlong Fu
+  - Lu Yuan
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.10666'
+method: TinyViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: TinyViT-5M
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyViT-5M (ImageNet-21K pre-training with distillation)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Distillation from Swin-L, BEiT-L, CLIP-ViT-L/14 and Florence. Trained 90 epochs on ImageNet-21K, then 30 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.7
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyViT-11M
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyViT-11M (ImageNet-21K pre-training with distillation)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Distillation from Swin-L, BEiT-L, CLIP-ViT-L/14 and Florence. Trained 90 epochs on ImageNet-21K, then 30 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyViT-21M
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyViT-21M (ImageNet-21K pre-training with distillation)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Distillation from Swin-L, BEiT-L, CLIP-ViT-L/14 and Florence. Trained 90 epochs on ImageNet-21K, then 30 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyViT-21M 384 (ImageNet-21K pre-training with distillation)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Distillation from Swin-L, BEiT-L, CLIP-ViT-L/14 and Florence. Trained 90 epochs on ImageNet-21K, then 30 epochs on ImageNet-1K at resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.2
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyViT-21M 512 (ImageNet-21K pre-training with distillation)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 512. Distillation from Swin-L, BEiT-L, CLIP-ViT-L/14 and Florence. Trained 90 epochs on ImageNet-21K, then 30 epochs on ImageNet-1K at resolution 512.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. The recorded rows are the TinyViT models of Table 4, the ImageNet-1K comparison; the rows of other methods in that table are not recorded. Tables 2 and 3 are ablations on the pre-training with distillation and on the teacher models, and the linear probe, few-shot, transfer and COCO detection results are not recorded. The distillation teachers Swin-L, BEiT-L, CLIP-ViT-L/14 and Florence are named in the protocol of the pre-trained rows; the last two were fine-tuned on ImageNet-21K by the authors.

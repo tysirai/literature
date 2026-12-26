@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DSD: Dense-Sparse-Dense Training for Deep Neural Networks'
+  authors:
+  - Song Han
+  - Jeff Pool
+  - Sharan Narang
+  - Huizi Mao
+  - Enhao Gong
+  - Shijian Tang
+  - Erich Elsen
+  - Peter Vajda
+  - Manohar Paluri
+  - John Tran
+  - Bryan Catanzaro
+  - William J. Dally
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1607.04381'
+method: DSD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: GoogLeNet + DSD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 69.98
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 30.02.
+- dataset: ImageNet-1K
+  method: VGG-16 + DSD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.81
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 27.19.
+- dataset: ImageNet-1K
+  method: ResNet-18 + DSD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.83
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 29.17.
+- dataset: ImageNet-1K
+  method: ResNet-50 + DSD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.11
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 22.89.
+- dataset: CIFAR-10
+  method: ResNet-20 + DSD
+  protocol_stated: No extra data. Resolution 32. Mean of 16 runs. 90 epochs of DSD after a 164-epoch baseline.
+  protocol_id: null
+  metric: accuracy
+  value: 92.11
+  source: Table 10 (Appendix A)
+  checked: false
+  notes: Printed as top-1 error 7.89. Standard deviation 0.03 over 16 re-training runs.
+notes: Read arXiv v2. The paper states that the models are available at songhan.github.io/DSD, a personal page, so no weights link is recorded. Table 1 gives baseline errors that differ from the baselines of Tables 2 to 4 (VGG-16 31.1% against 31.50%, ResNet-18 31.5% against 30.43%, ResNet-50 30.4% against 24.01%); the DSD values of Tables 2 to 4 are recorded. Speech and caption results (Tables 5, 7, 9), the sparse and LLR rows and the CIFAR-10 baseline are not recorded.

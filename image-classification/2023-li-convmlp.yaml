@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ConvMLP: Hierarchical Convolutional MLPs for Vision'
+  authors:
+  - Jiachen Li
+  - Ali Hassani
+  - Steven Walton
+  - Humphrey Shi
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw59228.2023.00671
+  arxiv: '2109.04454'
+method: ConvMLP
+taxonomy:
+  task: image-classification
+code: https://github.com/SHI-Labs/Convolutional-MLPs
+weights: https://github.com/SHI-Labs/Convolutional-MLPs
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ConvMLP-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.8
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvMLP-M
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvMLP-L
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: ConvMLP-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.0
+  source: Table 4
+  checked: false
+- dataset: CIFAR-10
+  method: ConvMLP-M
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.6
+  source: Table 4
+  checked: false
+- dataset: CIFAR-10
+  method: ConvMLP-L
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.6
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: ConvMLP-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.4
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: ConvMLP-M
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.1
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: ConvMLP-L
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.6
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. The paper prints one link for its code and its pre-trained models, so it is given as code and as weights. The ablations (Table 2), the architecture table (Table 1), the baseline rows of Tables 3 and 4 and the Flowers-102 column of Table 4 are not recorded. The detection and segmentation results on MS COCO and ADE20K (Tables 5 to 7 and Figure 3) are not recorded. The CIFAR-10 and CIFAR-100 values are fine-tuned from ImageNet-1K pre-trained models.

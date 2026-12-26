@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SwGridNet: A Deep Convolutional Neural Network based on Grid Topology for Image Classification'
+  authors:
+  - Atsushi Takeda
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1709.07646'
+method: SwGridNet
+taxonomy:
+  task: image-classification
+code: https://github.com/takedarts/swgridnet
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SwGridNet (N=2, L=4, k=16)
+  protocol_stated: No extra data. Resolution 32. Training 630 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.61
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 4.39. Median of 5 runs, as the caption of Table 3 says. The same value is in Table 2.
+- dataset: CIFAR-10
+  method: SwGridNet (N=2, L=5, k=32)
+  protocol_stated: No extra data. Resolution 32. Training 630 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.45
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.55. Median of 5 runs, as the caption of Table 3 says.
+- dataset: CIFAR-100
+  method: SwGridNet (N=2, L=5, k=32)
+  protocol_stated: No extra data. Resolution 32. Training 630 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.23
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 17.77. Median of 5 runs, as the caption of Table 3 says.
+- dataset: CIFAR-10
+  method: SwGridNet (N=2, L=5, k=32), ensemble
+  protocol_stated: No extra data. Resolution 32. Ensemble of 4 models. Training 630 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.05
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 2.95. Ensemble of four of the five trained models, as Section 4.3 says.
+- dataset: CIFAR-100
+  method: SwGridNet (N=2, L=5, k=32), ensemble
+  protocol_stated: No extra data. Resolution 32. Ensemble of 4 models. Training 630 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.33
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 15.67. Ensemble of four of the five trained models, as Section 4.3 says.
+notes: Read arXiv v3. Table 2 is a study of the grid dimensions and only its N=2, L=4, k=16 row, which is also in Table 3, is recorded; the other rows of Table 2 are not. The cited rows of other models in Table 3 are not recorded. The N=2, L=4, k=16 row has no CIFAR-100 value.

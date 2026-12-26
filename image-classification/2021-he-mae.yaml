@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Masked Autoencoders Are Scalable Vision Learners
+  authors:
+  - Kaiming He
+  - Xinlei Chen
+  - Saining Xie
+  - Yanghao Li
+  - Piotr Dollár
+  - Ross Girshick
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2111.06377'
+method: MAE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MAE ViT-B/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MAE ViT-L/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MAE ViT-H/14
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MAE ViT-H/14
+  protocol_stated: No extra data. Resolution 448. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.8
+  source: Table 3
+  checked: false
+  notes: ViT-H/14 with the extra result at image size 448, as the Table 3 caption says.
+notes: Read arXiv v3. Table 3, the comparison with previous results on ImageNet-1K, is recorded. The ablations of Table 1, the linear probing results, and the detection, segmentation and transfer results are not recorded, and neither are the cited methods of Table 3 (BEiT, DINO, MoCo v3).

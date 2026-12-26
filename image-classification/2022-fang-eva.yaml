@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EVA: Exploring the Limits of Masked Visual Representation Learning at Scale'
+  authors:
+  - Yuxin Fang
+  - Wen Wang
+  - Binhui Xie
+  - Quan Sun
+  - Ledell Wu
+  - Xinggang Wang
+  - Tiejun Huang
+  - Xinlong Wang
+  - Yue Cao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2211.07636'
+method: EVA
+taxonomy:
+  task: image-classification
+code: https://github.com/baaivision/EVA
+weights: https://github.com/baaivision/EVA
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 336. Distillation from CLIP-L/14.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.6
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 560. Distillation from CLIP-L/14.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.7
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. EVA is a masked image modeling pre-training whose targets are the features of a CLIP-L/14 teacher; the ImageNet-1K results (Table 4) use intermediate finetuning on ImageNet-21K and a linear classifier. Only the two EVA rows of Table 4 are recorded. The paper also reports the pilot experiments of Table 2, which are not recorded, robustness on ImageNet variants (Table 5), video, detection, segmentation and EVA-CLIP zero-shot and linear probing results, which are not recorded. Table 11 gives an end-to-end fine-tuning value of 89.4 for the EVA-CLIP vision encoder, not recorded because the table does not state the data of that fine-tuning.

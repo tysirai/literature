@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Procedural Core: A Compact Recurrent Initialization for Vision Transformers'
+  authors:
+  - Zachary Shinnick
+  - Christian Internò
+  - Hemanth Saratchandran
+  - Anton van den Hengel
+  - Damien Teney
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2609.37631'
+method: Procedural Core
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ViT-Tiny + Procedural Core
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 3 (Appendix B.1)
+  checked: false
+  notes: ViT-Tiny trained on CIFAR-100 from the Procedural Core initialization. Mean of the runs with deviation 0.5 (Table 3).
+- dataset: CIFAR-100
+  method: ViT-Base + Procedural Core
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.7
+  source: Table 4 (Appendix B.2)
+  checked: false
+  notes: ViT-Base pre-trained on ImageNet-1K from the Procedural Core initialization, then fine-tuned on CIFAR-100 for 50 epochs (Appendix A.2). Mean over three seeds with deviation 0.1.
+notes: Read arXiv v1. The ImageNet-1K accuracies of ViT-B (79.8 for Procedural Core) are printed only in Figure 2 and the text gives the gain of 2.2 points, so they are not recorded. The DeiT-III recipe result (82.4 against 82.5 for the default, Appendix C) is written in running text as a pair and is not recorded. Linear probing and k-NN results, the comparisons with the mimetic and procedural warm-up initializations, and the segmentation, localization, depth and language results are not recorded. The procedural data are generated token sequences, not images.

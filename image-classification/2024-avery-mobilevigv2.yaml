@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scaling Graph Convolutions for Mobile Vision
+  authors:
+  - William Avery
+  - Mustafa Munir
+  - Radu Marculescu
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw63382.2024.00593
+  arxiv: '2406.05850'
+method: MobileViGv2
+taxonomy:
+  task: image-classification
+code: https://github.com/SLDGroup/MobileViGv2
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileViGv2-Ti
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileViGv2-S
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileViGv2-M
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileViGv2-B
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Table 1 (ImageNet-1K with iPhone 13 Mini latency) is the main classification comparison; its four MobileViGv2 rows are recorded, and the paper states that they are averages of three experiments with about 0.1% fluctuation between seeds. The other models of Table 1 are cited or taken from other papers and are not recorded. Table 3 (ablation on MobileViG-B and MobileViGv2-B) and the COCO detection, instance segmentation and ADE20K results of Table 2 are not recorded.

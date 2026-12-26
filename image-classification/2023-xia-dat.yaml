@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DAT++: Spatially Dynamic Vision Transformer with Deformable Attention'
+  authors:
+  - Zhuofan Xia
+  - Xuran Pan
+  - Shiji Song
+  - Li Erran Li
+  - Gao Huang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2309.01430'
+method: DAT++
+taxonomy:
+  task: image-classification
+code: https://github.com/LeapLabTHU/DAT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DAT-T++
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 3 (DAT-T++ row, 2242)
+  checked: false
+- dataset: ImageNet-1K
+  method: DAT-S++
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 3 (DAT-S++ row, 2242)
+  checked: false
+- dataset: ImageNet-1K
+  method: DAT-B++
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 3 (DAT-B++ row, 2242)
+  checked: false
+- dataset: ImageNet-1K
+  method: DAT-B++ at 384
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs at 384 after 300 epochs at 224.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 3 (DAT-B++ row, 3842)
+  checked: false
+notes: Read arXiv v1. The recorded values are the DAT++ rows of the ImageNet-1K comparison (Table 3). The DAT rows of the earlier version, which the table cites, are not recorded, and neither are the detection, segmentation and ablation results. The 384 model is the 224 model fine-tuned for 30 epochs at 384 (Table 2).

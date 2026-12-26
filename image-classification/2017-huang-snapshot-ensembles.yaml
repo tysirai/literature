@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Snapshot Ensembles: Train 1, get M for free'
+  authors:
+  - Gao Huang
+  - Yixuan Li
+  - Geoff Pleiss
+  - Zhuang Liu
+  - John E. Hopcroft
+  - Kilian Q. Weinberger
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1704.00109'
+method: Snapshot Ensembles
+taxonomy:
+  task: image-classification
+code: https://github.com/gaohuang/SnapshotEnsemble
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-110 + Snapshot Ensembles
+  protocol_stated: No extra data. Resolution 32. Ensemble of 5 models. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.68
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 5.32. alpha0 = 0.2 setting of Table 1, the one setting recorded per backbone.
+- dataset: CIFAR-10
+  method: Wide-ResNet-32 + Snapshot Ensembles
+  protocol_stated: No extra data. Resolution 32. Ensemble of 5 models. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.27
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.73. alpha0 = 0.2 setting of Table 1, the one setting recorded per backbone.
+- dataset: CIFAR-10
+  method: DenseNet-40 + Snapshot Ensembles
+  protocol_stated: No extra data. Resolution 32. Ensemble of 6 models. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.16
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.84. alpha0 = 0.2 setting of Table 1, the one setting recorded per backbone.
+- dataset: CIFAR-10
+  method: DenseNet-100 + Snapshot Ensembles
+  protocol_stated: No extra data. Resolution 32. Ensemble of 6 models. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.56
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.44. alpha0 = 0.2 setting of Table 1, the one setting recorded per backbone.
+- dataset: CIFAR-100
+  method: ResNet-110 + Snapshot Ensembles
+  protocol_stated: No extra data. Resolution 32. Ensemble of 5 models. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.81
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.19. alpha0 = 0.2 setting of Table 1, the one setting recorded per backbone.
+- dataset: CIFAR-100
+  method: Wide-ResNet-32 + Snapshot Ensembles
+  protocol_stated: No extra data. Resolution 32. Ensemble of 5 models. Training 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.44
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 21.56. alpha0 = 0.2 setting of Table 1, the one setting recorded per backbone.
+- dataset: CIFAR-100
+  method: DenseNet-40 + Snapshot Ensembles
+  protocol_stated: No extra data. Resolution 32. Ensemble of 6 models. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.07
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 21.93. alpha0 = 0.2 setting of Table 1, the one setting recorded per backbone.
+- dataset: CIFAR-100
+  method: DenseNet-100 + Snapshot Ensembles
+  protocol_stated: No extra data. Resolution 32. Ensemble of 6 models. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.59
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 17.41. alpha0 = 0.2 setting of Table 1, the one setting recorded per backbone.
+- dataset: ImageNet-1K
+  method: ResNet-50 + Snapshot Ensembles
+  protocol_stated: No extra data. Resolution 224. Ensemble of 2 models. Training 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.67
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 23.33. M = 2 cycles, the value the text calls optimal; the M = 3 value (23.96) is not recorded.
+notes: Read arXiv v1. Table 1 gives two cyclic settings (alpha0 = 0.1 and 0.2) and one setting per backbone is recorded, alpha0 = 0.2, which gives the DenseNet headline numbers of the abstract; the alpha0 = 0.1 rows, and the 1 percent gain on Wide ResNet quoted in the text, are not recorded. The baselines, the Tiny ImageNet and SVHN results, the ensemble-size study of Table 3 and the single-model ImageNet row are not recorded.

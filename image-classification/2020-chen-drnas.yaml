@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DrNAS: Dirichlet Neural Architecture Search'
+  authors:
+  - Xiangning Chen
+  - Ruochen Wang
+  - Minhao Cheng
+  - Xiaocheng Tang
+  - Cho-Jui Hsieh
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.10355'
+method: DrNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/xiangning-chen/DrNAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DrNAS
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.54
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.46. Std 0.03. Test error, as the table prints it for CIFAR-10.
+- dataset: ImageNet-1K
+  method: DrNAS
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.3
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 23.7. Mobile setting, searched on ImageNet (Table 3 footnote).
+notes: Read arXiv v4. Table 2 gives the CIFAR-10 test error of DrNAS and Table 3 its ImageNet top-1 and top-5 errors in the mobile setting, and both are recorded. The rows without progressive learning (Table 2 and Table 3), the CIFAR-100 and NAS-Bench-201 results (Table 4), and the proxy-task and simplified-space results are not recorded. The CIFAR-10 retraining uses the entire 50K training set, and the ImageNet test uses the 50,000 validation images.

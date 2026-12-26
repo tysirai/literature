@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VRM: Knowledge Distillation via Virtual Relation Matching'
+  authors:
+  - Weijia Zhang
+  - Fei Xie
+  - Weidong Cai
+  - Chao Ma
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.00260
+  arxiv: '2502.20760'
+method: VRM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + VRM
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.67
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV1 + VRM
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.16
+  source: Table 2
+  checked: false
+  notes: The table header and the PDF say MobileNetV1; the text calls this student MobileNetV2 and gives 74.0% top-1, while the table gives 74.16, which is recorded.
+notes: Read arXiv v3. The paper also reports CIFAR-100, MS-COCO and cross-architecture results, which are not recorded, and the feature-based and logit-based baselines of Table 2 are not recorded. The student names differ between the table (MobileNetV1) and the text (MobileNetV2), and the text gives 74.0% where the table gives 74.16. The teacher data is not stated.
