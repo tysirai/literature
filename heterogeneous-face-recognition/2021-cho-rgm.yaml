@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Relational Deep Feature Learning for Heterogeneous Face Recognition
+  authors:
+  - MyeongAh Cho
+  - Taeoh Kim
+  - Ig-Jae Kim
+  - Kyungjae Lee
+  - Sangyoun Lee
+  year: 2021
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2020.3013186
+  arxiv: '2003.00697'
+method: RGM
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Ten folds. The paper''s caption says the table gives the 10-fold CASIA NIR-VIS 2.0 results; it follows view 2 of the protocol, in which the training subjects and the testing subjects do not overlap. The gallery holds one VIS image per subject and the probe set holds several NIR images per subject. The backbone is LightCNN-29. The numbers of training subjects and images are not stated in the text. '
+  protocol_id: null
+  metric: accuracy
+  value: 99.3
+  source: Table II
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Ten folds. The paper''s caption says the table gives the 10-fold CASIA NIR-VIS 2.0 results; it follows view 2 of the protocol, in which the training subjects and the testing subjects do not overlap. The gallery holds one VIS image per subject and the probe set holds several NIR images per subject. The backbone is LightCNN-29. The numbers of training subjects and images are not stated in the text. '
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 98.9
+  source: Table II
+  checked: false
+- dataset: BUAA-VisNir
+  protocol_stated: 'Split stated. The training set comprises 50 subjects with 900 images. For testing, 100 subjects with one VIS image each make up the gallery set, with 900 NIR images in the probe set. The text does not say whether the model is trained on this training set. '
+  protocol_id: null
+  metric: accuracy
+  value: 99.67
+  source: Table VII
+  checked: false
+- dataset: BUAA-VisNir
+  protocol_stated: 'Split stated. The training set comprises 50 subjects with 900 images. For testing, 100 subjects with one VIS image each make up the gallery set, with 900 NIR images in the probe set. The text does not say whether the model is trained on this training set. '
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 99.22
+  source: Table VII
+  checked: false
+notes: 'Read arXiv v3. The paper proposes the relational graph module (RGM), used with a node attention unit (NAU) and a conditional margin loss (C-softmax); the final model of Table II and Table VII is the full combination with a LightCNN-29 backbone for CASIA NIR-VIS 2.0. Recorded: Table II (ten-fold CASIA NIR-VIS 2.0; the standard deviations are not recorded) and Table VII (BUAA-VisNir). Not recorded: the ablation rows of Table I, IV, VI and IX; the attentional module comparisons of Table III and Table VI; the angular margin loss comparison of Table VIII (LightCNN-9 with several losses, and the LFW and CASIA WebFace results); the IIIT-D Sketch results of Table V and Table VI (trained on CUFSF, which is not a recorded test set); the rows of other methods in Table II, V, VI and VII, which are cited or re-run. The paper also reports Oulu-CASIA NIR-VIS (ablation rows of Table IV only; the text says the rank-1 accuracy saturates) and TUFTS (rank-1 99.66% given only in the text); neither is recorded. The paper states that all comparison methods of Table II use a backbone pre-trained on MS-Celeb-1M or CASIA WebFace.'

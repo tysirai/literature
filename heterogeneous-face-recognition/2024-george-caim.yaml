@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Modalities to Styles: Rethinking the Domain Gap in Heterogeneous Face Recognition'
+  authors:
+  - Anjith George
+  - Sébastien Marcel
+  year: 2024
+  venue: IEEE Transactions on Biometrics, Behavior, and Identity Science
+  doi: 10.1109/tbiom.2024.3365350
+  arxiv: '2404.14247'
+method: CAIM
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Ten folds. The dataset has 10 sub-protocols and the paper reports the average and standard deviation across the ten folds. 360 identities are set aside for training; the evaluation gallery and probe set comprise 358 distinct individuals (the paper does not say which images are the gallery and which the probe). The pre-trained Iresnet100 layers stay frozen and only the CAIM block is trained.
+  protocol_id: null
+  metric: accuracy
+  value: 99.96
+  source: Table 6
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Ten folds. The dataset has 10 sub-protocols and the paper reports the average and standard deviation across the ten folds. 360 identities are set aside for training; the evaluation gallery and probe set comprise 358 distinct individuals (the paper does not say which images are the gallery and which the probe). The pre-trained Iresnet100 layers stay frozen and only the CAIM block is trained.
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 99.95
+  source: Table 6
+  checked: false
+  notes: Column VR@FAR=0.1% of Table 6.
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Ten folds. The dataset has 10 sub-protocols and the paper reports the average and standard deviation across the ten folds. 360 identities are set aside for training; the evaluation gallery and probe set comprise 358 distinct individuals (the paper does not say which images are the gallery and which the probe). The pre-trained Iresnet100 layers stay frozen and only the CAIM block is trained.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 99.79
+  source: Table 6
+  checked: false
+  notes: Column VR@FAR=0.01% of Table 6.
+- dataset: CUFSF
+  protocol_stated: 'Split stated. Following the protocol of IACycleGAN [48]: 250 identities for training the model and the remaining 944 identities for testing. Sketch to photo recognition; the paper does not say which images are the gallery and which the probe. The model is trained on the 250 training identities, and only the CAIM block is updated.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.38
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. The batch gives the journal version (IEEE TBIOM); the arXiv copy was read. Recorded: CASIA NIR-VIS 2.0 (Table 6, CAIM row only) and CUFSF (Table 5). Not recorded: Tufts (Table 1, VIS-Thermal), MCXFace (Table 2, VIS-Thermal, AUC, EER and rank-1 only), Polathermal (Table 3, average rank-1 over five protocols) and SCFace (Table 4, far protocol); the layer-count ablations on Tufts (Table 7) and CUFSF (Table 8) are not recorded. Rows of other methods (DSU, PDT, DVG-Face, IACycleGAN and others) are not recorded. A footnote on page 2 links a gitlab.idiap.ch repository for the CAIM code; the URL is not copied because the text layer does not show it reliably.'

@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Prepended Domain Transformer: Heterogeneous Face Recognition Without Bells and Whistles'
+  authors:
+  - Anjith George
+  - Amir Mohammadi
+  - Sebastien Marcel
+  year: 2023
+  venue: IEEE Transactions on Information Forensics and Security
+  doi: 10.1109/tifs.2022.3217738
+  arxiv: '2210.06529'
+method: PDT
+taxonomy:
+  task: heterogeneous-face-recognition
+code: https://gitlab.idiap.ch/bob/bob.paper.tifs2022_hfr_prepended_domain_transformer
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Ten folds. The 10-fold cross-validation protocol provided with the dataset, with 360 identities used for training and 358 identities for the gallery and probe sets. The train and test identities are disjoint. Trained on the training identities of this dataset. Gallery and probe images not described.
+  protocol_id: null
+  metric: accuracy
+  value: 99.95
+  source: Table III
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Ten folds. The 10-fold cross-validation protocol provided with the dataset, with 360 identities used for training and 358 identities for the gallery and probe sets. The train and test identities are disjoint. Trained on the training identities of this dataset. Gallery and probe images not described.
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 99.94
+  source: Table III
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Ten folds. The 10-fold cross-validation protocol provided with the dataset, with 360 identities used for training and 358 identities for the gallery and probe sets. The train and test identities are disjoint. Trained on the training identities of this dataset. Gallery and probe images not described.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 99.77
+  source: Table III
+  checked: false
+- dataset: CUFSF
+  protocol_stated: Split stated. 250 identities for training and the remaining 944 identities for testing, the protocol of reference [50] of the paper. Trained on the training identities of this dataset. Gallery and probe not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.08
+  source: Table VII
+  checked: false
+notes: 'Read arXiv v1. Table III (CASIA NIR-VIS 2.0) and Table VII (CUFSF) are recorded. Not recorded: the Pola Thermal, Tufts, SCFace, MCXFace and ARL-VTF results, the CASIA and Tufts rows of other methods (for example IDNet, TRIVET, W-CNN, DVG-Face in Table III) and the other methods'' rows of Table VII (IACycleGAN, DSU-Iresnet100). Gallery and probe images of the CASIA protocol are not described in the paper.'

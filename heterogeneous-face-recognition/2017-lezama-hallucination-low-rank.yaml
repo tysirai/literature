@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Not Afraid of the Dark: NIR-VIS Face Recognition via Cross-Spectral Hallucination and Low-Rank Embedding'
+  authors:
+  - Jose Lezama
+  - Qiang Qiu
+  - Guillermo Sapiro
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2017.720
+  arxiv: '1611.06638'
+method: Cross-spectral hallucination and low-rank embedding
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  method: VGG-S + Low-rank
+  protocol_stated: Ten folds. The 10-fold CASIA NIR-VIS 2.0 benchmark with the evaluation protocol defined in its reference [22], as Table 3 states. The gallery is VIS and the probe NIR images. The single-spectrum DNNs are used without training on this dataset and only their outputs are modified by the low-rank transform (Section 5.3); no hallucination step is applied in this table.
+  protocol_id: null
+  metric: accuracy
+  value: 82.07
+  source: Table 3
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: VGG-face + Low-rank
+  protocol_stated: Ten folds. The 10-fold CASIA NIR-VIS 2.0 benchmark with the evaluation protocol defined in its reference [22], as Table 3 states. The gallery is VIS and the probe NIR images. The single-spectrum DNNs are used without training on this dataset and only their outputs are modified by the low-rank transform (Section 5.3); no hallucination step is applied in this table.
+  protocol_id: null
+  metric: accuracy
+  value: 80.69
+  source: Table 3
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: COTS + Low-rank
+  protocol_stated: Ten folds. The 10-fold CASIA NIR-VIS 2.0 benchmark with the evaluation protocol defined in its reference [22], as Table 3 states. The gallery is VIS and the probe NIR images. The single-spectrum DNNs are used without training on this dataset and only their outputs are modified by the low-rank transform (Section 5.3); no hallucination step is applied in this table.
+  protocol_id: null
+  metric: accuracy
+  value: 89.59
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The paper proposes cross-spectral hallucination of VIS images from NIR inputs and a low-rank embedding of the deep features of single-spectrum DNNs (VGG-S, VGG-face and COTS). Table 2 is an experiment on one fold of the authors'' six-fold split of the CASIA NIR-VIS 2.0 dataset, which the paper says is needed because the standard protocol does not provide enough patches for the hallucination step; the rows without hallucination and the triplet rows are not recorded. Table 3 is the standard 10-fold benchmark with the low-rank embedding only. The rows of other methods in Table 3 (Jin et al., Juefei-Xu et al., Lu et al., Saxena et al., Yi et al., Liu et al., and the triplet embedding) are cited or other methods and are not recorded. The paper does not state a code or weight link. The values of Table 2 are not recorded: they are on a six-fold split of the authors, not on the protocol of the dataset.'

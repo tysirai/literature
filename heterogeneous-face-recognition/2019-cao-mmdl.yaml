@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Margin based Decorrelation Learning for Heterogeneous Face Recognition
+  authors:
+  - Bing Cao
+  - Nannan Wang
+  - Xinbo Gao
+  - Jie Li
+  - Zhifeng Li
+  year: 2019
+  venue: Proceedings of the Twenty-Eighth International Joint Conference on Artificial Intelligence
+  doi: 10.24963/ijcai.2019/96
+  arxiv: '2005.11945'
+method: MMDL
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Folds not stated. The paper follows the partition protocols in [11] with 10-fold experiments. In the training phase there are about 6100 NIR and 2500 VIS images of 360 identities in each protocol. In the testing phase the probe set has about 6100 NIR images and the gallery set 358 VIS images, compared by cosine distance. The network is pre-trained on MS-Celeb-1M and then trained on the training images of each protocol.
+  protocol_id: null
+  metric: accuracy
+  value: 99.9
+  source: Table 2
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Folds not stated. The paper follows the partition protocols in [11] with 10-fold experiments. In the training phase there are about 6100 NIR and 2500 VIS images of 360 identities in each protocol. In the testing phase the probe set has about 6100 NIR images and the gallery set 358 VIS images, compared by cosine distance. The network is pre-trained on MS-Celeb-1M and then trained on the training images of each protocol.
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 99.4
+  source: Table 2
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: 'Split stated. 80 subjects with six expressions. 20 identities are the training set and 20 identities randomly selected from the remaining 60 are the testing set. For each expression 8 NIR-VIS pairs are selected, 96 cross-domain images per identity. Gallery: the VIS images of the testing set. Probe: the corresponding NIR images. The model is trained on the 20 training identities of this database.'
+  protocol_id: null
+  metric: accuracy
+  value: 100
+  source: Table 3
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: 'Split stated. 80 subjects with six expressions. 20 identities are the training set and 20 identities randomly selected from the remaining 60 are the testing set. For each expression 8 NIR-VIS pairs are selected, 96 cross-domain images per identity. Gallery: the VIS images of the testing set. Probe: the corresponding NIR images. The model is trained on the 20 training identities of this database.'
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 97.2
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The values are the MMDL rows of Tables 2 and 3. Table 1 is an ablation whose last row is the full model; its rows are not recorded. Not recorded: the rows of the other methods in Tables 2 and 3 (cited from their papers), and the rank-1 accuracy of 99.7% on the CUHK VIS-NIR database given in the text.'

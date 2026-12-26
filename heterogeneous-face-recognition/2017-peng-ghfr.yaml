@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Graphical Representation for Heterogeneous Face Recognition
+  authors:
+  - Chunlei Peng
+  - Xinbo Gao
+  - Nannan Wang
+  - Jie Li
+  year: 2017
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2016.2542816
+  arxiv: '1503.00488'
+method: G-HFR
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CUFSF
+  protocol_stated: Split stated. 250 persons randomly selected as the representation dataset, 250 persons randomly selected as the training set for the classifiers, and the remaining 694 persons as the testing set; the accuracies are statistical results over 10 random partitions. Probes are sketches and the gallery is made of photos (the paper's algorithm takes a probe sketch and gallery photos). The method is trained on the training set of this dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 96.04
+  source: Table 1 (also Section 4.3)
+  checked: false
+  notes: Rank-1 recognition accuracy of G-HFR, printed with a 95% confidence interval (96.04 +- 0.0076); the interval is not recorded. The rank-10 value (99.86) and the VR at 0.1% FAR (99.14, Section 4.3) are not recorded because the metrics of CUFSF are accuracy only.
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Folds not stated. The standard evaluation protocol of the database, as the paper says (the 'standard evaluation protocols provided in [20]'), on View 2; the paper randomly selects 150 persons of the training set on each sub-experiment of View 2 as the representation dataset, the rest of the training set for training, and the testing images for test. NIR probes against VIS photos. The method is trained on the training part of this dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Section 4.5 (text, not a table)
+  checked: false
+  notes: Rank-1 accuracy printed in the text as (85.30 +- 0.03)% with a 95% confidence interval; the interval is not recorded. The paper does not state the number of folds in this sentence.
+notes: 'Read arXiv v3. The paper proposes G-HFR, a graphical representation of the heterogeneous patches by Markov networks with a coupled representation similarity metric. Besides the values recorded here, it reports: the forensic sketch databases (IIIT-D Sketch, a forensic sketch database of its own, and PRIP-VSGC composite sketches, rank-50 values in Section 4.4), the thermal-visible USTC-NVIE database (Section 4.1.4 and 4.6, rank-1 77.44 +- 2.17 with its own split); none of these sets is recorded in this round. The CUFS database is skipped by the authors, as Section 4.1.1 says. The paper quotes the VR at 0.1% FAR of Zhang et al. (98.70%) in the text of Section 4.3; this is a cited value and is not recorded. The second value on CASIA NIR-VIS 2.0 (54.90, Section 4.5) is not recorded: it is on a split of the authors with an enlarged gallery.'

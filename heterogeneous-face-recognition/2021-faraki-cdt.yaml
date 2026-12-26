@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cross-Domain Similarity Learning for Face Recognition in Unseen Domains
+  authors:
+  - Masoud Faraki
+  - Xiang Yu
+  - Yi-Hsuan Tsai
+  - Yumin Suh
+  - Manmohan Chandraker
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01504
+  arxiv: '2103.07503'
+  coverage: partial
+method: Cross-Domain Triplet (CDT) loss
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Folds not stated. Gallery: visible light face images; probe: near infrared face images, as the paper says. The text does not state the training data or the split of this experiment. '
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 76.41
+  source: Table 5
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Folds not stated. Gallery: visible light face images; probe: near infrared face images, as the paper says. The text does not state the training data or the split of this experiment. '
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 84.53
+  source: Table 5
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Folds not stated. Gallery: visible light face images; probe: near infrared face images, as the paper says. The text does not state the training data or the split of this experiment. '
+  protocol_id: null
+  metric: accuracy
+  value: 97.24
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. The paper is on face recognition from unseen domains (cross-ethnicity and cross-pose). Its NIR-VIS experiment (Table 5, CASIA NIR-VIS 2.0, visible gallery and near infrared probes) is the only part on the matching across modalities; it is recorded as coverage partial. Recorded: the row Ours of Table 5. Not recorded: the competitor rows (CosFace, ArcFace, URFace, MFR), which the paper compares against, and the TAR column at FAR 0.1 (10%). The other experiments are on CEF, RFW (Tables 1 to 4) and Multi-PIE (Table 6), which are not recorded. The training data and the split of the CASIA NIR-VIS 2.0 experiment are not stated in the text.'
