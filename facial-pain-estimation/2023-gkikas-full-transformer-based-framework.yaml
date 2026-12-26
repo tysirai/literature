@@ -1,0 +1,26 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Full Transformer-based Framework for Automatic Pain Estimation using Videos
+  authors:
+  - Stefanos Gkikas
+  - Manolis Tsiknakis
+  year: 2023
+  venue: 45th Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC)
+  doi: 10.1109/EMBC40787.2023.10340872
+  arxiv: '2412.15095'
+method: Full transformer-based framework
+taxonomy:
+  task: facial-pain-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: BioVid-A
+  protocol_stated: Leave one subject out. Part A of the BioVid Heat Pain Database, all 87 subjects, videos of the 87 subjects (8700 videos); all 138 frames of each video; spatial feature extraction pretrained on VGGFace2; binary task NP vs P4 (no pain against very severe pain), the fifth task of the paper being the multi-level task.
+  protocol_id: null
+  metric: accuracy
+  value: 73.28
+  source: Table II
+  checked: false
+notes: 'Read the arXiv copy downloaded on 2026-12-26. The paper proposes a video-only framework with a Transformer in Transformer spatial module and a temporal transformer with cross-attention and self-attention blocks; it has no name in the text, so the method name is descriptive. The paper calls the no pain level NP; NP is the baseline of BioVid. Not recorded: the accuracies of NP vs P1 (65.95), NP vs P2 (66.87), NP vs P3 (69.22) and the multi-level task (31.52), and the precision, recall and F1 values of Table II; the frame study of Table III (138, 69, 46 and 35 frames), which is an ablation; the comparison with other studies on Part A in Table IV, whose values are cited from other papers. The layout of Table II is garbled in the PDF text; the raw text and the text of section IV-A give the same accuracies.'

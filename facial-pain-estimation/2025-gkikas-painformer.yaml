@@ -1,0 +1,27 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PainFormer: A Vision Foundation Model for Automatic Pain Assessment'
+  authors:
+  - Stefanos Gkikas
+  - Raul Fernandez Rojas
+  - Manolis Tsiknakis
+  year: 2025
+  venue: IEEE Transactions on Affective Computing
+  doi: 10.1109/taffc.2025.3605475
+  arxiv: '2505.01571'
+method: PainFormer
+taxonomy:
+  task: facial-pain-estimation
+code: https://github.com/GkikasStefanos/PainFormer
+weights: https://github.com/GkikasStefanos/PainFormer
+tysirai_model: null
+results:
+- dataset: BioVid-A
+  protocol_stated: Leave one subject out. Part A of BioVid, all 87 subjects, binary task NP vs P4 (no pain against very severe pain), RGB, synthetic thermal and depth videos; pre-training on 14 datasets of facial images, EEG, EMG and ECG (10.9 million samples, Table III).
+  protocol_id: null
+  metric: accuracy
+  value: 76.55
+  source: Table XI (row Our)
+  checked: false
+notes: 'Read arXiv v6. The recorded value is the video-based result of PainFormer on Part A of BioVid (Table XI, row Our, RGB, synthetic thermal and depth videos), the row the paper compares with the literature. Not recorded: the other video configurations (Table V, including the RGB-only setting), the fusion settings (Table IX), all biosignal results (Tables VI to VIII, XII and XIII, including the fusion with video) and the AI4Pain results (Tables X and XIV, three classes). The comparison rows of Tables XI to XIII are cited from other papers. The code and the weights are given by one link, printed in the abstract. The paper gives its AI4Pain figures from a validation set (Table X) and a test set (Table XIV). The recorded model takes the colour video and thermal and depth videos generated from it, so its only recorded input is the face video; Table V gives 76.29 for the colour video alone.'

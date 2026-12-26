@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Recurrent Convolutional Neural Network Regression for Continuous Pain Intensity Estimation in Video
+  authors:
+  - Jing Zhou
+  - Xiaopeng Hong
+  - Fei Su
+  - Guoying Zhao
+  year: 2016
+  venue: IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw.2016.191
+  arxiv: '1605.00894'
+method: RCNN regression
+taxonomy:
+  task: facial-pain-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UNBC-McMaster
+  protocol_stated: 'Leave one subject out. 25 subjects, 200 sequences and 48,398 frames of the active tests. One subject is held out in turn: all sequences of that subject form the test set and the sequences of the other 24 subjects the training set. In the words of the paper: "we conducted a leave-one-subject-out strategy which leads to 25-fold cross-validation" and "We left all sequences of one chosen subject as the testing set and the rest sequences of 24 subjects as the training set at the same time." Pretraining data not stated.'
+  protocol_id: null
+  metric: mse
+  value: 1.54
+  source: Table 3
+  checked: false
+- dataset: UNBC-McMaster
+  protocol_stated: 'Leave one subject out. 25 subjects, 200 sequences and 48,398 frames of the active tests. One subject is held out in turn: all sequences of that subject form the test set and the sequences of the other 24 subjects the training set. In the words of the paper: "we conducted a leave-one-subject-out strategy which leads to 25-fold cross-validation" and "We left all sequences of one chosen subject as the testing set and the rest sequences of 24 subjects as the training set at the same time." Pretraining data not stated.'
+  protocol_id: null
+  metric: pcc
+  value: 0.65
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Method paper: frame-level pain intensity regression on the UNBC-McMaster archive with a recurrent convolutional network, the only model the paper proposes (RCNN regression). Ground truth is the PSPI score on its 16 levels (0 to 15), not reduced. The paper reports the mean squared error and the Pearson correlation only; no RMSE, MAE or ICC. Table 3 also lists the methods of other papers (PTS, DC, LBP, DCT+LBP with RVR, 2Standmap, Hessian and gradient histograms, Hess+Grad, VGG-face CNN SVR), which are not recorded. Table 2 gives the network configuration.'

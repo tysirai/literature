@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fusing Deep Learned and Hand-Crafted Features of Appearance, Shape, and Dynamics for Automatic Pain Estimation
+  authors:
+  - Joy Egede
+  - Michel Valstar
+  - Brais Martinez
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1701.04540'
+method: Fused deep learned and hand-crafted features
+taxonomy:
+  task: facial-pain-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UNBC-McMaster
+  protocol_stated: 'Leave one subject out. Leave-one-subject-out cross validation: at each point all the frames from one subject are used for testing while frames from all the other subjects are used for training, and the predictions of all subjects'' frames are concatenated before the performance is computed. 200 video sequences of 25 subjects, 48,398 frames, of the UNBC-McMaster archive. Training: the no-pain frames are undersampled at a ratio of 1:2 for the highest occurring non-zero pain frames; the test set is not modified. Pretraining: AU detection CNNs pretrained with images of the BP4D database.'
+  protocol_id: null
+  metric: rmse
+  value: 0.99
+  source: Table III
+  checked: false
+  notes: Row Our method of Table III. Agrees with the all-features row with thresholding in Table II (0.9926). Thresholding limits the predictions to the pain range (the text gives 0 and 16 as the limits).
+- dataset: UNBC-McMaster
+  protocol_stated: 'Leave one subject out. Leave-one-subject-out cross validation: at each point all the frames from one subject are used for testing while frames from all the other subjects are used for training, and the predictions of all subjects'' frames are concatenated before the performance is computed. 200 video sequences of 25 subjects, 48,398 frames, of the UNBC-McMaster archive. Training: the no-pain frames are undersampled at a ratio of 1:2 for the highest occurring non-zero pain frames; the test set is not modified. Pretraining: AU detection CNNs pretrained with images of the BP4D database.'
+  protocol_id: null
+  metric: pcc
+  value: 0.67
+  source: Table III
+  checked: false
+  notes: Row Our method of Table III. Agrees with the all-features row with thresholding in Table II (0.6728).
+notes: 'Read arXiv v1. The recorded values are the frame-level RMSE and CORR of the paper''s final system on UNBC-McMaster, with the PSPI score as ground truth (Table III, row Our method). The abstract speaks of a 16-level pain scale and the post-processing text clips predictions to 0 and 16, while the PSPI scale of this database is usually given as 0 to 15. Not recorded: the other rows of Table III (Kaltwang et al. 2012 with RMSE 1.18 and CORR 0.59, Neshov and Manolova with 1.13 and 0.59, Kaltwang et al. 2015 with 1.69 and 0.66), the single-feature and combined rows of Table II and Figure 3 (GF, HOG, CNN, HOG+GF), the other post-processing rows of Table II, and Table I (support vector counts). The text compares the result with MSE, while Table III prints RMSE. The text gives a 70 percent reduction in RMSE and a 2 percent increase in CORR against Kaltwang et al. 2015; Table III gives RMSE 1.69 and 0.99 and CORR 0.66 and 0.67. The text names rebased thresholding as the best post-processing; Table II prints no all-features value for it, so the recorded values are the thresholding ones.'

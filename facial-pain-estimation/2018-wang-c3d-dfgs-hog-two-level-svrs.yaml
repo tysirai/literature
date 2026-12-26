@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Pain Intensity Estimation Using Deep Spatiotemporal and Handcrafted Features
+  authors:
+  - Jinwei WANG
+  - Huazhi SUN
+  year: 2018
+  venue: IEICE Transactions on Information and Systems
+  doi: 10.1587/transinf.2017edp7318
+  arxiv: null
+method: C3D+DFGS+HOG two-level SVRs
+taxonomy:
+  task: facial-pain-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: UNBC-McMaster
+  protocol_stated: 'Leave one subject out. Leave-one-subject-out 25-fold cross-validation of the 25 subjects: all sequences of one chosen subject as the testing set and the remaining sequences of 24 subjects as the training set; average RMSE and average PCC over the folds. Pretraining: none stated; the C3D networks are trained from scratch.'
+  protocol_id: null
+  metric: rmse
+  value: 0.94
+  source: Table 3
+  checked: false
+  notes: Row C3D+DFGS+HOG / SVR of Table 3 (the final model of the paper, named in the text as C3D+DFGS+HOG two-level SVRs).
+- dataset: UNBC-McMaster
+  protocol_stated: 'Leave one subject out. Leave-one-subject-out 25-fold cross-validation of the 25 subjects: all sequences of one chosen subject as the testing set and the remaining sequences of 24 subjects as the training set; average RMSE and average PCC over the folds. Pretraining: none stated; the C3D networks are trained from scratch.'
+  protocol_id: null
+  metric: pcc
+  value: 0.68
+  source: Table 3
+  checked: false
+  notes: Row C3D+DFGS+HOG / SVR of Table 3.
+notes: 'Read the open-access copy of the publisher. Records the final model of Table 3 (RMSE 0.94, PCC 0.68) on UNBC-McMaster, the 16-level PSPI score (0 to 15) regressed frame by frame. Table 2 compares feature sets (HOG, C3D, DFGS and their combinations) under the same 25-fold setting: the feature ablation rows are not recorded, but the final model appears there as C3D+DFGS+HOG with RMSE 0.942 and PCC 0.676, which agrees with Table 3 at two decimals. Table 3 also lists cited results of other methods (DCT+LBP / RVR, HoT / SVR, SIFT+PCA / SVR, 2Standmap / SVM, RCNN / Regression), not recorded. Figure 5 (early and late fusion) and Figure 4 (sequence length) are curves, not recorded. The paper reports no other dataset.'
