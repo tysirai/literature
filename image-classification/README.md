@@ -18,7 +18,7 @@ Not recorded: linear probes and nearest neighbours on self-supervised features, 
 Open points.
 
 1. The task has many thousands of papers, and this list is a part of it. The candidates come from a title search (9,216 hits) narrowed to papers on supervised classification with these datasets in the abstract; the most cited of each year were read, and a list of well-known papers was added. A second and a third pass added the further candidates with an arXiv copy. 1,308 candidates are left, none of them with an arXiv copy.
-2. The three test sets have a dataset card in the catalog (`ImageNet-1K`, `CIFAR-10`, `CIFAR-100`) and no protocol yet, so no value is joined with a board and every `protocol_id` is empty.
+2. The three test sets have a dataset card in the catalog (`ImageNet-1K`, `CIFAR-10`, `CIFAR-100`) and a protocol (`cls/imagenet-1k@v1`, `cls/cifar-10@v1`, `cls/cifar-100@v1`). There is no board yet, so no value is joined, and every `protocol_id` is empty: no paper was compared with the protocol.
 3. A paper with more than twelve rows for one test set keeps the ones of its main table; its notes name the tables that are left out.
 4. A few early papers print an error without saying top-1 or top-5; the value is recorded as top-1 when the paper does not speak of top-5 for it, and the notes of the result say so.
 5. Compressed networks (pruned, quantized) can become an own topic; they are not mixed in here.
