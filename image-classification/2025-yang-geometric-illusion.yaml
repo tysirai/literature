@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: Leveraging Geometric Visual Illusions as Perceptual Inductive Biases for Vision Models
+  authors:
+  - Haobo Yang
+  - Minghao Guo
+  - Dequan Yang
+  - Wenyu Wang
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.15156'
+method: Geometric illusion auxiliary task
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: Darknet-53 SINGLE
+  protocol_stated: 'Extra data: geometric illusion dataset. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 61.6
+  source: Table 3
+  checked: false
+  notes: No illusion-recognition loss (Loss column).
+- dataset: CIFAR-100
+  method: Darknet-53 MULTI
+  protocol_stated: 'Extra data: geometric illusion dataset. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 61.16
+  source: Table 3
+  checked: false
+  notes: With illusion-recognition loss (Loss column).
+- dataset: CIFAR-100
+  method: Darknet-53 MIX
+  protocol_stated: 'Extra data: geometric illusion dataset. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 51.4
+  source: Table 3
+  checked: false
+  notes: With illusion-recognition loss (Loss column).
+- dataset: CIFAR-100
+  method: ResNet-50 SINGLE
+  protocol_stated: 'Extra data: geometric illusion dataset. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 54.35
+  source: Table 3
+  checked: false
+  notes: No illusion-recognition loss (Loss column).
+- dataset: CIFAR-100
+  method: ResNet-50 MULTI
+  protocol_stated: 'Extra data: geometric illusion dataset. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 49.34
+  source: Table 3
+  checked: false
+  notes: With illusion-recognition loss (Loss column).
+- dataset: CIFAR-100
+  method: ResNet-50 MIX
+  protocol_stated: 'Extra data: geometric illusion dataset. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 48.09
+  source: Table 3
+  checked: false
+  notes: With illusion-recognition loss (Loss column).
+notes: Read arXiv v1. The main study on ImageNet-100 (Table 2) is not recorded, and neither are the illusion-recognition accuracies or the Top-5 values. The CIFAR-100 rows come from a supplementary experiment on the CNN backbones (Table 3, section 5.3), where the illusion images are extra data. Appendices B to D report illusion-recognition results and are not recorded.

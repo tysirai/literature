@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: method
+  title: Universal Adder Neural Networks
+  authors:
+  - Hanting Chen
+  - Yunhe Wang
+  - Chang Xu
+  - Chao Xu
+  - Chunjing Xu
+  - Tong Zhang
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2105.14202'
+method: AdderNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG-small + 1-AddNN v2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.75
+  source: Table 2
+  checked: false
+  notes: 0 Mul, 1.30G Add.
+- dataset: CIFAR-10
+  method: ResNet-20 + 1-AddNN v2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.31
+  source: Table 2
+  checked: false
+  notes: 0 Mul, 82.34M Add.
+- dataset: CIFAR-10
+  method: ResNet-32 + 1-AddNN v2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.1
+  source: Table 2
+  checked: false
+  notes: 0 Mul, 138.24M Add.
+- dataset: CIFAR-100
+  method: VGG-small + 1-AddNN v2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 74.85
+  source: Table 2
+  checked: false
+  notes: 0 Mul, 1.30G Add.
+- dataset: CIFAR-100
+  method: ResNet-20 + 1-AddNN v2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 67.81
+  source: Table 2
+  checked: false
+  notes: 0 Mul, 82.34M Add.
+- dataset: CIFAR-100
+  method: ResNet-32 + 1-AddNN v2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 69.32
+  source: Table 2
+  checked: false
+  notes: 0 Mul, 138.24M Add.
+- dataset: ImageNet-1K
+  method: ResNet-18 + 1-AddNN v2
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.1
+  source: Table 3
+  checked: false
+  notes: 0 Mul, 3.6G Add. The ResNet-50 row is in the same table; the 1-AddNN and 2-AddNN rows of the tables are not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 + 1-AddNN v2
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 3
+  checked: false
+  notes: 0 Mul, 7.7G Add.
+notes: Read arXiv v5. The paper proposes adder networks (AdderNets), in which the convolution is replaced by an l1 distance, so that no multiplication is needed in the convolutional layers. Recorded are the 1-AddNN v2 rows of Tables 2 and 3, the models without multiplications that the text calls the AdderNets; the 1-AddNN rows (the first variant), the 2-AddNN rows (a variant with multiplications) and the BNN and CNN baselines are not recorded. The ImageNet setup is stated for the AdderNets in Section 5.4 (300 epochs).

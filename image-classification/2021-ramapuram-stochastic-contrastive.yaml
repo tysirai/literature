@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Stochastic Contrastive Learning
+  authors:
+  - Jason Ramapuram
+  - Dan Busbridge
+  - Xavier Suau
+  - Russ Webb
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.00552'
+method: StochCon
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: StochCon Bernoulli (ResNet-50)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 96.42
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: StochCon Isotropic-Gaussian (ResNet-50)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 96.08
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: StochCon Bernoulli (ResNet-50)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 77.49
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: StochCon Bernoulli (ResNet-200)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 80.24
+  source: Table 1
+  checked: false
+notes: Read arXiv v3. The frozen linear-probe values of Table 1 are not recorded, and neither are the rows of SimCLR and the supervised baselines or the ablations of Appendix A.2. The rows are fine-tuned values of the method, with its backbone pre-trained without labels on the training images of each dataset.

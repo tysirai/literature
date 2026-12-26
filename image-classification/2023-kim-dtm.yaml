@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Morphing Tokens Draw Strong Masked Image Models
+  authors:
+  - Taekyung Kim
+  - Byeongho Heo
+  - Dongyoon Han
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2401.00254'
+method: Dynamic Token Morphing (DTM)
+taxonomy:
+  task: image-classification
+code: https://github.com/naver-ai/dtm
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-S/16 (DTM)
+  protocol_stated: No extra data. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-B/16. Resolution 224. Pre-training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16 (DTM)
+  protocol_stated: No extra data. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-B/16. Resolution 224. Pre-training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L/16 (DTM)
+  protocol_stated: No extra data. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-B/16. Resolution 224. Pre-training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 3
+  checked: false
+notes: Read arXiv v4. The paper also reports linear probing and zero-shot results on ImageNet-1K, ADE20K segmentation and transfer fine-tuning, which are not recorded. The masked-token targets come from a CLIP ViT-B/16 teacher, and the paper does not name the data of that teacher. The text gives 85.5 for a pre-training of 800 epochs without naming the model size, so this value is not recorded.

@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LeOCLR: Leveraging Original Images for Contrastive Learning of Visual Representations'
+  authors:
+  - Mohammad Alkhalefi
+  - Georgios Leontidis
+  - Mingjun Zhong
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.06813'
+method: LeOCLR
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-50 + LeOCLR
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-50 + LeOCLR
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.9
+  source: Table 3
+  checked: false
+notes: Read arXiv v4. The main results are linear evaluations (Tables 1, 5, 6, 7 and 8) and the semi-supervised fine-tuning with 1% and 10% of the ImageNet-1K labels (Table 2), which are not recorded, as are the object detection results (Tables 4 and 9) and the Stanford Cars, Birdsnap and Pets columns of Table 3. The CIFAR rows of Table 3 are fine-tuning after pre-training on ImageNet-1K, and the paper gives no test resolution or fine-tuning length for them.

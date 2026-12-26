@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Equal Importance, Not Equal Area: Quantile Tokenization for Vision Backbones'
+  authors:
+  - Shicheng Yin
+  - Kaixuan Yin
+  - Weixing Chen
+  - Yongsen Zheng
+  - Yang Liu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.00817'
+method: EquiTok
+taxonomy:
+  task: image-classification
+code: https://github.com/HCPLab-SYSU/DART
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-Ti + EquiTok
+  protocol_stated: No extra data. Resolution 448 source image.
+  protocol_id: null
+  metric: accuracy
+  value: 73.8
+  source: Table 2, DeiT-Ti
+  checked: false
+  notes: 'With EquiTok: 7M parameters and 1.32G FLOPs (baseline 6M and 1.26G). 196 tokens; the source image is 448 x 448.'
+- dataset: ImageNet-1K
+  method: DeiT-S + EquiTok
+  protocol_stated: No extra data. Resolution 448 source image.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 2, DeiT-S
+  checked: false
+  notes: 'With EquiTok: 24M parameters and 4.84G FLOPs (baseline 22M and 4.61G). 196 tokens; the source image is 448 x 448.'
+- dataset: ImageNet-1K
+  method: Vim-Ti + EquiTok
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 2, Vim-Ti
+  checked: false
+  notes: 'With EquiTok: 8M parameters and 1.68G FLOPs (baseline 7M and 1.60G). 196 tokens.'
+- dataset: ImageNet-1K
+  method: Vim-S + EquiTok
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 2, Vim-S
+  checked: false
+  notes: 'With EquiTok: 29M parameters and 5.55G FLOPs (baseline 26M and 5.30G). 196 tokens.'
+- dataset: ImageNet-1K
+  method: VideoMamba-Ti + EquiTok
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 2, VideoMamba-Ti
+  checked: false
+  notes: 'With EquiTok: 8M parameters and 1.15G FLOPs (baseline 7M and 1.08G). 196 tokens.'
+- dataset: ImageNet-1K
+  method: DINOv3 ViT-S + EquiTok
+  protocol_stated: Extra data not stated. Resolution 448. Trained for 10 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 2, DINOv3 ViT-S
+  checked: false
+  notes: Frozen DeiT-trained scorer; the backbone is fine-tuned with rank-8 LoRA at 196 tokens. Parameters 21M, FLOPs not given. The baseline with uniform tokens is 80.2 in the same table (not recorded).
+- dataset: ImageNet-1K
+  method: DINOv3 ViT-L + EquiTok
+  protocol_stated: Extra data not stated. Resolution 448. Trained for 10 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 2, DINOv3 ViT-L
+  checked: false
+  notes: Frozen DeiT-trained scorer; the backbone is fine-tuned with rank-8 LoRA at 196 tokens. Parameters 300M, FLOPs not given. The baseline with uniform tokens is 85.4 in the same table (not recorded).
+notes: 'Read arXiv v1. Table 2 is the main comparison and gives the rows recorded here: one EquiTok row per backbone, the baseline rows are not recorded. Table 4 adds the token counts 288 and 392 for DeiT-S, 392 for Vim-S and for VideoMamba-Ti, and Table 6 adds 121 tokens for DeiT-Ti and 144 tokens for DeiT-S next to cited methods; they are not recorded so that the ImageNet-1K rows stay within 12. The ablation and control tables (3, 8, 9) and the transfer tables (5, to video, segmentation and detection) are not recorded.'

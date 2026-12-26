@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Image Classification with CondenseNeXt for ARM-Based Computing Platforms
+  authors:
+  - Priyank Kalgaonkar
+  - Mohamed El-Sharkawy
+  year: 2021
+  venue: IEEE International IOT, Electronics and Mechatronics Conference (IEMTRONICS)
+  doi: 10.1109/iemtronics52119.2021.9422541
+  arxiv: '2106.14102'
+method: CondenseNeXt
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CondenseNeXt
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.21
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 4.79. Batch size 64, single crop. FLOPs 26.35M, 0.18M parameters.
+- dataset: CIFAR-100
+  method: CondenseNeXt
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.02
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 21.98. Batch size 64, single crop. FLOPs 26.38M, 0.22M parameters.
+- dataset: ImageNet-1K
+  method: CondenseNeXt
+  protocol_stated: No extra data. Resolution not stated. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 25.8. Single crop, batch size 256, Group Lasso rate 0.00001. FLOPs 273.16M, 3.07M parameters.
+notes: 'Read the arXiv copy downloaded on 2026-12-26. The paper presents CondenseNeXt, a depthwise separable CNN with group-wise pruning, for ARM-based embedded platforms, and the training of it on CIFAR-10, CIFAR-100 and ImageNet. Recorded are its three top-1 rows of Table I. Not recorded: the CondenseNet baseline rows, the top-5 errors and the deployment on the NXP BlueBox. The abstract gives the ImageNet value 7.91% as a top-5 error, which is the top-5 column of the table.'

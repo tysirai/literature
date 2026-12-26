@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: Understanding the Detrimental Class-level Effects of Data Augmentation
+  authors:
+  - Polina Kirichenko
+  - Mark Ibrahim
+  - Randall Balestriero
+  - Diane Bouchacourt
+  - Ramakrishna Vedantam
+  - Hamed Firooz
+  - Andrew Gordon Wilson
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2401.01764'
+method: Class-conditional DA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50, class-conditional DA (m = 10)
+  protocol_stated: No extra data. Resolution 224. Mean of 10 runs. Trained for 88 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 1
+  checked: false
+  notes: Standard error 0.03 (mean of 10 models with different seeds). Trained at resolution 176.
+- dataset: ImageNet-1K
+  method: ResNet-50, class-conditional DA (m = 30)
+  protocol_stated: No extra data. Resolution 224. Mean of 10 runs. Trained for 88 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 1
+  checked: false
+  notes: Standard error 0.03 (mean of 10 models with different seeds). Trained at resolution 176.
+- dataset: ImageNet-1K
+  method: ResNet-50, class-conditional DA (m = 50)
+  protocol_stated: No extra data. Resolution 224. Mean of 10 runs. Trained for 88 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.68
+  source: Table 1
+  checked: false
+  notes: Standard error 0.04 (mean of 10 models with different seeds). Trained at resolution 176.
+notes: Read arXiv v1. The baseline rows of Table 1 (standard augmentation at two strengths and the class-conditional policy of Balestriero et al.), the ReaL-label results, the ViT-S subset accuracies and the CIFAR-100 and Flowers102 results are not recorded. The recorded values are the ResNet-50 models with the class-conditional policy for three values of m, trained at resolution 176 and tested at 224.

@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: 'Beyond Accuracy: What Matters in Designing Well-Behaved Image Classification Models?'
+  authors:
+  - Robin Hesse
+  - Doğukan Bağcı
+  - Bernt Schiele
+  - Simone Schaub-Meyer
+  - Stefan Roth
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.17110'
+method: null
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-S/14-DINOv2-FT
+  protocol_stated: 'Extra data: LVD142m. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Trained for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 82
+  source: Table 12 (appendix E.3)
+  checked: false
+  notes: Printed as 0.82. Fine-tuned by the authors from the official DINOv2 checkpoint (appendix D.2).
+- dataset: ImageNet-1K
+  method: ViT-B/14-DINOv2-FT
+  protocol_stated: 'Extra data: LVD142m. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Trained for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85
+  source: Table 12 (appendix E.3)
+  checked: false
+  notes: Printed as 0.85. Fine-tuned by the authors from the official DINOv2 checkpoint (appendix D.2).
+- dataset: ImageNet-1K
+  method: ViT-L/14-DINOv2-FT
+  protocol_stated: 'Extra data: LVD142m. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Trained for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87
+  source: Table 12 (appendix E.3)
+  checked: false
+  notes: Printed as 0.87. Fine-tuned by the authors from the official DINOv2 checkpoint (appendix D.2).
+- dataset: ImageNet-1K
+  method: ViT-b/16-DINO
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83
+  source: Table 12 (appendix E.3)
+  checked: false
+  notes: Printed as 0.83. Fine-tuned by the authors from the official DINO checkpoint (appendix D.2).
+notes: Read arXiv v3. The paper evaluates 326 published models on several quality dimensions; models that are only tested are not recorded, and neither are its quality scores, the averages of Table 2 or the linear probing rows. The four rows are models that the authors fine-tuned on ImageNet-1K themselves (appendix D.2) and that Table 12 prints.

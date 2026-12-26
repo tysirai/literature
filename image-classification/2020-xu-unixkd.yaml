@@ -1,0 +1,146 @@
+schema: literature/1
+paper:
+  type: method
+  title: Computation-Efficient Knowledge Distillation via Uncertainty-Aware Mixup
+  authors:
+  - Guodong Xu
+  - Ziwei Liu
+  - Chen Change Loy
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2012.09413'
+method: UNIXKD
+taxonomy:
+  task: image-classification
+code: https://github.com/xuguodong03/UNIXKD
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: MobileNetV2 (teacher VGG13) + UNIXKD, k=40
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.46
+  source: Table 1
+  checked: false
+  notes: Computation 64.99% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: MobileNetV2 (teacher VGG13) + UNIXKD, k=48
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.47
+  source: Table 1
+  checked: false
+  notes: Computation 77.49% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: MobileNetV2 (teacher ResNet50) + UNIXKD, k=40
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.78
+  source: Table 1
+  checked: false
+  notes: Computation 63.07% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: MobileNetV2 (teacher ResNet50) + UNIXKD, k=48
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.06
+  source: Table 1
+  checked: false
+  notes: Computation 75.57% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: VGG8 (teacher ResNet50) + UNIXKD, k=40
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.62
+  source: Table 1
+  checked: false
+  notes: Computation 68.93% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: VGG8 (teacher ResNet50) + UNIXKD, k=48
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.24
+  source: Table 1
+  checked: false
+  notes: Computation 81.43% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: ShuffleV1 (teacher resnet32x4) + UNIXKD, k=40
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.44
+  source: Table 1
+  checked: false
+  notes: Computation 65.93% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: ShuffleV1 (teacher resnet32x4) + UNIXKD, k=48
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.41
+  source: Table 1
+  checked: false
+  notes: Computation 78.43% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: ShuffleV2 (teacher resnet32x4) + UNIXKD, k=40
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.23
+  source: Table 1
+  checked: false
+  notes: Computation 66.42% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: ShuffleV2 (teacher resnet32x4) + UNIXKD, k=48
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.65
+  source: Table 1
+  checked: false
+  notes: Computation 78.92% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: ShuffleV1 (teacher WRN-40-2) + UNIXKD, k=40
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.59
+  source: Table 1
+  checked: false
+  notes: Computation 72.29% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: CIFAR-100
+  method: ShuffleV1 (teacher WRN-40-2) + UNIXKD, k=48
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.92
+  source: Table 1
+  checked: false
+  notes: Computation 84.79% of the KD baseline (Table 1). Hard label loss excluded.
+- dataset: ImageNet-1K
+  method: ShuffleV2x0.5 (teacher ResNet18) + UNIXKD, label-free
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet18. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 45.11
+  source: Table 4
+  checked: false
+  notes: Label-free setting, the student is trained on the teacher outputs without labels. Computation 77.23% of KD. Top-5 not recorded.
+- dataset: ImageNet-1K
+  method: ShuffleV2x0.5 (teacher ResNet18) + UNIXKD, with labels
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet18. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 53.64
+  source: Table 4
+  checked: false
+  notes: With the hard label loss. Computation 77.23% of KD. Top-5 not recorded.
+notes: Read arXiv v1. Table 1 (cross-architecture pairs on CIFAR-100) is the main comparison and gives the rows recorded here; its UNIXKD rows are recorded with the computation in the notes, and the KD and Random baselines are not. Table 2 (similar-architecture pairs), Table 3 (UNIXKD with AT and SP) and Table 5 (ablation) are not recorded, Table 2 because the CIFAR-100 rows would exceed 12. Table 6 (TinyImageNet) and the label-free CIFAR-100 results of the appendix are not recorded.

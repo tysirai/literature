@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Heuristic Vision Pre-Training with Self-Supervised and Supervised Multi-Task Learning
+  authors:
+  - Zhiming Qian
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2310.07510'
+method: HVP-MTL
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B, HVP-MTL
+  protocol_stated: 'Extra data: Tencent-ML. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 1
+  checked: false
+  notes: The table prints the method as HVT-MTL. Pre-trained for 30 epochs on Tencent-ML, which holds about 18 million images of Open Images and ImageNet (the Tencent-ML set has 11,166 categories).
+- dataset: ImageNet-1K
+  method: Swin-B, HVP-MTL
+  protocol_stated: 'Extra data: Tencent-ML. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 2
+  checked: false
+  notes: The table prints the method as HVT-MTL. Pre-trained for 30 epochs on Tencent-ML. Table 6, an ablation table, gives 84.2 for Swin-B with the same pre-training; the two values differ and the main comparison value is recorded.
+notes: Read arXiv v1. The paper pre-trains a ViT-B or Swin-B model with a multi-label classification loss, a masked image modelling loss, a contrastive loss and momentum distillation, and reports ImageNet-1K top-1 after fine-tuning. The object detection (Table 3) and segmentation (Table 4) results are outside the topic. Table 5 (ablations) and Table 6 (sizes of Swin in an ablation table, which gives 84.2 where Table 2 gives 85.3 for Swin-B) are not recorded.

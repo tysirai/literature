@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Patch-Level Contrasting without Patch Correspondence for Accurate and Dense Contrastive Representation Learning
+  authors:
+  - Shaofeng Zhang
+  - Feng Zhu
+  - Rui Zhao
+  - Junchi Yan
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2306.13337'
+method: ADCLR
+taxonomy:
+  task: image-classification
+code: https://github.com/Sherrylone/Query_Contrastive
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ADCLR (ViT-B)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 400 epochs, fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ADCLR* (ViT-B)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 400 epochs, fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 1
+  checked: false
+  notes: The asterisk marks the version with the mask image modeling loss of iBOT.
+notes: Read arXiv v1. The linear probing and k-NN results (Tables 1 and 2), the transfer results on CIFAR10, CIFAR100, iNaturalist and Flowers and Cars (Table 5), the detection and segmentation results and the ablations are not recorded. The ViT-S results are printed only as linear probing, so none are recorded.

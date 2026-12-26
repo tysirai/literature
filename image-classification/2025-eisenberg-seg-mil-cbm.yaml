@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spatially Grounded Concept-Based Image Classification
+  authors:
+  - Ran Eisenberg
+  - Amit Rozner
+  - Ethan Fetaya
+  - Ofir Lindenbaum
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2510.04180'
+method: SEG-MIL-CBM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SEG-MIL-CBM, CLIP ViT-B/16
+  protocol_stated: 'Extra data: image and text pairs of CLIP. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 2
+  checked: false
+  notes: Mean with standard deviation 0.2 over independent runs; their number is not stated. Table 13 of the appendix repeats the values.
+- dataset: ImageNet-1K
+  method: SEG-MIL-CBM, CLIP ResNet-50
+  protocol_stated: 'Extra data: image and text pairs of CLIP. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.02
+  source: Table 16
+  checked: false
+- dataset: CIFAR-10
+  method: SEG-MIL-CBM, CLIP ViT-B/16
+  protocol_stated: 'Extra data: image and text pairs of CLIP. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 94.89
+  source: Table 2
+  checked: false
+  notes: Mean with standard deviation 0.12 over independent runs; their number is not stated.
+- dataset: CIFAR-10
+  method: SEG-MIL-CBM, CLIP ResNet-50
+  protocol_stated: 'Extra data: image and text pairs of CLIP. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.8
+  source: Table 16
+  checked: false
+- dataset: CIFAR-100
+  method: SEG-MIL-CBM, CLIP ViT-B/16
+  protocol_stated: 'Extra data: image and text pairs of CLIP. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.26
+  source: Table 2
+  checked: false
+  notes: Mean with standard deviation 0.00 over independent runs; their number is not stated.
+- dataset: CIFAR-100
+  method: SEG-MIL-CBM, CLIP ResNet-50
+  protocol_stated: 'Extra data: image and text pairs of CLIP. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.71
+  source: Table 16
+  checked: false
+notes: Read arXiv v2. The ViT-B/16 values of Table 2 are repeated in Table 13 and the ResNet-50 values are in Table 16 of the appendix. The other rows of these tables are cited or locally run baselines and are not recorded. Places365, CUB and the worst-group results are not recorded. The CLIP image encoder is first fine-tuned on the training images of the test set and then frozen for the training of the concept model (Appendix A.5).

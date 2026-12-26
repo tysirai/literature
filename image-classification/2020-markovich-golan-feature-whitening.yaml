@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Feature Whitening via Gradient Transformation for Improved Convergence
+  authors:
+  - Shmulik Markovich-Golan
+  - Barak Battash
+  - Amit Bleiweiss
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2010.01546'
+method: Feature whitening via gradient transformation
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-110 + EVD feature whitening
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.5
+  source: Section 6, text (converged accuracy)
+  checked: false
+  notes: The paper gives the converged accuracy only in the text; the dataset is CIFAR with 100 classes, which the text does not name as CIFAR-100.
+- dataset: CIFAR-100
+  method: ResNet-110 + recursive feature whitening
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Section 6, text (converged accuracy)
+  checked: false
+  notes: The paper gives the converged accuracy only in the text; the dataset is CIFAR with 100 classes, which the text does not name as CIFAR-100.
+- dataset: ImageNet-1K
+  method: ResNet-50 + EVD feature whitening
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Section 6, text (converged accuracy)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + recursive feature whitening
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Section 6, text (converged accuracy)
+  checked: false
+notes: Read arXiv v2. The paper proposes two gradient-based feature whitening methods (EVD and recursive) and reports their converged test accuracy in the text of Section 6; the curves of its figures are not recorded. The baseline rows (73.0 and 75.7) are not recorded, and the number of runs is not stated.

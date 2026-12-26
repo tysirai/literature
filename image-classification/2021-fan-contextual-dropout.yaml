@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Contextual Dropout: An Efficient Sample-Dependent Dropout Module'
+  authors:
+  - Xinjie Fan
+  - Shujian Zhang
+  - Korawat Tanwisuth
+  - Xiaoning Qian
+  - Mingyuan Zhou
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2103.04181'
+  coverage: partial
+method: Contextual dropout
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN + Bernoulli contextual dropout
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.92
+  source: Table 8
+  checked: false
+  notes: Printed with a deviation of 0.10.
+- dataset: CIFAR-10
+  method: WRN + Gaussian contextual dropout
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.04
+  source: Table 8
+  checked: false
+  notes: Printed with a deviation of 0.10.
+- dataset: CIFAR-100
+  method: WRN + Bernoulli contextual dropout
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.85
+  source: Table 2 (also Table 10)
+  checked: false
+  notes: Printed with a deviation of 0.05.
+- dataset: CIFAR-100
+  method: WRN + Gaussian contextual dropout
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.93
+  source: Table 2 (also Table 10)
+  checked: false
+  notes: Printed with a deviation of 0.18.
+- dataset: ImageNet-1K
+  method: ResNet-18 + contextual dropout (fine-tuned)
+  protocol_stated: No extra data. Resolution not stated. 1 epoch.
+  protocol_id: null
+  metric: accuracy
+  value: 70.03
+  source: Table 3
+  checked: false
+  notes: Fine-tuned from the pretrained ResNet-18 for 1 epoch. Printed with a deviation of 0.07.
+- dataset: ImageNet-1K
+  method: ResNet-18 + contextual dropout (from scratch)
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.29
+  source: Table 3
+  checked: false
+  notes: Trained from random weights. Printed with a deviation of 0.09.
+notes: Read arXiv v1. The paper proposes a sample-dependent dropout module for uncertainty estimation. The MNIST results, the VQA-v2 results and the results on noisy data (accuracy, PAvPU and log likelihood) and the uncertainty analyses are not recorded. The ImageNet baseline without dropout (Table 3) is not recorded. Only the original-data accuracy of the WRN and ResNet-18 models is recorded.

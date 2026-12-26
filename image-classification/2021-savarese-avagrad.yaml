@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: Domain-Independent Dominance of Adaptive Methods
+  authors:
+  - Pedro Savarese
+  - David McAllester
+  - Sudarshan Babu
+  - Michael Maire
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01602
+  arxiv: '1912.01823'
+method: AvaGrad
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-10 + AvaGrad
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.2
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.80. Standard deviation 0.02 over 3 runs.
+- dataset: CIFAR-10
+  method: WRN-28-10 + AvaGradW
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.03
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.97. Standard deviation 0.02 over 3 runs.
+- dataset: CIFAR-100
+  method: WRN-28-10 + AvaGrad
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.24
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 18.76. Standard deviation 0.20 over 3 runs.
+- dataset: CIFAR-100
+  method: WRN-28-10 + AvaGradW
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.96
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 19.04. Standard deviation 0.37 over 3 runs.
+- dataset: ImageNet-1K
+  method: ResNet-50 + AvaGrad
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.42
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 23.58.
+- dataset: ImageNet-1K
+  method: ResNet-50 + AvaGradW
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.51
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 23.49.
+notes: Read arXiv v3. The paper proposes the optimizer AvaGrad and its variant AvaGradW. The rows of SGD, Adam, AMSGrad, AdaBound, AdaShift and AdamW are not recorded, nor the Penn Treebank language modelling results. The ImageNet values are top-1 validation errors, which are the ImageNet-1K validation set, and the CIFAR values are test errors.

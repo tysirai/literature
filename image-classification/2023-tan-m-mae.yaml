@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Information Flow in Self-Supervised Learning
+  authors:
+  - Zhiquan Tan
+  - Jingqin Yang
+  - Weiran Huang
+  - Yang Yuan
+  - Yifan Zhang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2309.17281'
+method: M-MAE
+taxonomy:
+  task: image-classification
+code: https://github.com/yifanzhang-pro/M-MAE
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: M-MAE ViT-Base
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 1, Fine-tuning, M-MAE, ViT-Base
+  checked: false
+- dataset: ImageNet-1K
+  method: M-MAE ViT-Large
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 1, Fine-tuning, M-MAE, ViT-Large
+  checked: false
+- dataset: CIFAR-100
+  method: M-MAE ViT-Base
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 3 (Appendix C.2), M-MAE (vit-base), finetune@1
+  checked: false
+  notes: 'Appendix C.2: hyper-parameters were not searched exhaustively. The U-MAE and MAE rows of this table are not recorded.'
+notes: Read arXiv v3. The linear probing values (ImageNet-1K and CIFAR-100), the top-5 values, and the MAE and U-MAE baseline rows are not recorded. The fine-tuning length is not stated.

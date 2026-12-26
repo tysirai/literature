@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SWNet: Small-World Neural Networks and Rapid Convergence'
+  authors:
+  - Mojan Javaheripi
+  - Bita Darvish Rouhani
+  - Farinaz Koushanfar
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1904.04862'
+method: SWNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ConvNet-C + SWNet
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.56
+  source: Table 2, CIFAR10 block, SWNet row, last column (starred in Figure 8)
+  checked: false
+  notes: Printed as top-1 error 7.44. The value is the point of convergence to the final test accuracy.
+- dataset: CIFAR-100
+  method: ConvNet-C + SWNet
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 70.74
+  source: Table 2, CIFAR100 block, SWNet row, last column (starred in Figure 8)
+  checked: false
+  notes: Printed as top-1 error 29.26. The value is the point of convergence to the final test accuracy.
+- dataset: CIFAR-10
+  method: DenseNet-40 (k=12) + SWNet
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 92.6
+  source: Table 3, SWNet row, Test Error column
+  checked: false
+  notes: Printed as top-1 error 0.074. The error is printed as a fraction, 7.4 percent. Table 3 gives no data augmentation for either model.
+- dataset: ImageNet-1K
+  method: AlexNet + SWNet
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 58.45
+  source: Table 4, SWNet row, last column (starred in Figure 10)
+  checked: false
+  notes: Printed as top-1 error 41.55. The column head says Test Error (%) without top-1 or top-5; the paper gives no top-5 value, so it is taken as top-1.
+- dataset: ImageNet-1K
+  method: ResNet-18 + SWNet
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 68.32
+  source: Table 5, SWNet row, last column (starred in Figure 11)
+  checked: false
+  notes: Printed as top-1 error 31.68. The column head says Test Error (%) without top-1 or top-5; the paper gives no top-5 value, so it is taken as top-1.
+notes: Read arXiv v1. The tables give test error at several points of the training run, and only the last point, where the paper reports convergence to the final accuracy, is recorded. The baseline networks, the DenseNet-40 baseline and the value at the other points are not recorded. The training curves are in figures only. Training lengths are given in iterations, not epochs.

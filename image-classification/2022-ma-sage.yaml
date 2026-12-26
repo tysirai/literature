@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SAGE: Saliency-Guided Mixup with Optimal Rearrangements'
+  authors:
+  - Avery Ma
+  - Nikita Dvornik
+  - Ran Zhang
+  - Leila Pishdad
+  - Konstantinos G. Derpanis
+  - Afsaneh Fazly
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2211.00113'
+method: SAGE
+taxonomy:
+  task: image-classification
+code: https://github.com/SamsungLabs/SAGE
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PreActResNet18 + SAGE
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.95
+  source: Table 1, CIFAR-10 row
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet18 + SAGE
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.91
+  source: Table 1, CIFAR-100 PreActResNet18 row
+  checked: false
+- dataset: CIFAR-100
+  method: WideResNet16 + SAGE
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.45
+  source: Table 1, CIFAR-100 WRN16 row
+  checked: false
+- dataset: CIFAR-100
+  method: ResNext29 + SAGE
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.35
+  source: Table 1, CIFAR-100 ResNext29 row
+  checked: false
+notes: Read arXiv v1. SAGE is a data augmentation method; the rows are its values in Table 1 on CIFAR-10 and CIFAR-100 with three backbones. The baseline augmentations of Table 1 are not recorded. The mini-ImageNet few-shot table (Table 2), the out-of-distribution and noise-robustness tables (Tables 4 and 5 and the OOD figures), the GPU-hours table and the ablations (Tables 3, 6 and 7) are not recorded. The deviations of the three-run means are not printed.

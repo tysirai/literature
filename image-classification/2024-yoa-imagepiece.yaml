@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ImagePiece: Content-aware Re-tokenization for Efficient Image Recognition'
+  authors:
+  - Seungdong Yoa
+  - Seungjun Lee
+  - Hyeseung Cho
+  - Bumsoo Kim
+  - Woohyung Lim
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.16491'
+method: ImagePiece
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-Ti + ImagePiece pruning
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.61
+  source: Table 1 (DeiT-Ti block, last row)
+  checked: false
+  notes: Throughput 9450.2 img/s. No FLOPs printed.
+- dataset: ImageNet-1K
+  method: DeiT-S + ImagePiece pruning
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.22
+  source: Table 1 (DeiT-S block, last row); Table 2 (last row, ImagePiece + Pruning)
+  checked: false
+  notes: Throughput 3891.9 img/s. The same row is printed in Table 1 and Table 2. No FLOPs printed.
+- dataset: ImageNet-1K
+  method: DeiT-S + ImagePiece
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.67
+  source: Table 2 (ImagePiece row)
+  checked: false
+  notes: Without the pruning step. Throughput 3890.1 img/s. No FLOPs printed.
+- dataset: ImageNet-1K
+  method: DeiT-S + DynamicViT + ImagePiece
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.11
+  source: Table 9 (ImagePiece + DynamicViT row)
+  checked: false
+  notes: Base DeiT-S, as the DynamicViT row of Table 9 (79.32) equals the DeiT-S row of Table 1. Baseline row not recorded. Throughput 3857.1 img/s. Training length not stated for this row.
+- dataset: ImageNet-1K
+  method: DeiT-S + ToMe + ImagePiece
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.08
+  source: Table 9 (ImagePiece + ToMe row)
+  checked: false
+  notes: Base DeiT-S, as the ToMe row of Table 9 (79.36) equals the ToMe row of Table 2. Baseline row not recorded. Throughput 3876.5 img/s. Training length not stated for this row.
+- dataset: ImageNet-1K
+  method: DeiT-S + EViT + ImagePiece
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.22
+  source: Table 9 (ImagePiece + EViT row)
+  checked: false
+  notes: Base DeiT-S, as the EViT row of Table 9 (79.37) equals the DeiT-S [CLS] attentiveness row of Table 1. Baseline row not recorded. Throughput 3891.9 img/s. Training length not stated for this row.
+notes: Read arXiv v1. The paper proposes ImagePiece, a retokenization step for vision transformers that can be combined with token pruning and merging, and reports top-1 on ImageNet-1K with DeiT-Ti and DeiT-S trained from scratch. Only the rows of its own method are recorded; the cited baselines of Tables 1, 2 and 9 are not. The paper prints throughput (img/s) but no FLOPs.

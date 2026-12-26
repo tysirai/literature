@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Making Deep Transfer Learning Never Hurt
+  authors:
+  - Ruosi Wan
+  - Haoyi Xiong
+  - Xingjian Li
+  - Zhanxing Zhu
+  - Jun Huan
+  year: 2019
+  venue: IEEE International Conference on Data Mining (ICDM)
+  doi: 10.1109/icdm.2019.00068
+  arxiv: '1911.07489'
+method: DTNH
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + DTNH (L2-SP)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Mean of 5 runs. Trained for 18 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.41
+  source: Table II, CIFAR 10 row, DTNH (L2-SP) column
+  checked: false
+  notes: Standard deviation 0.11 over five runs.
+- dataset: CIFAR-10
+  method: ResNet-18 + DTNH (KnowDist)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Mean of 5 runs. Trained for 18 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.57
+  source: Table II, CIFAR 10 row, DTNH (KnowDist) column
+  checked: false
+  notes: Standard deviation 0.2 over five runs.
+- dataset: CIFAR-10
+  method: ResNet-18 + DTNH (L2-SP)
+  protocol_stated: 'Extra data: Places 365, pre-trained from ImageNet-1K. Resolution 224. Mean of 5 runs. Trained for 18 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.85
+  source: Table III, CIFAR 10 row, DTNH (L2-SP) column
+  checked: false
+  notes: Standard deviation 0.11 over five runs.
+- dataset: CIFAR-10
+  method: ResNet-18 + DTNH (KnowDist)
+  protocol_stated: 'Extra data: Places 365, pre-trained from ImageNet-1K. Resolution 224. Mean of 5 runs. Trained for 18 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 95.02
+  source: Table III, CIFAR 10 row, DTNH (KnowDist) column
+  checked: false
+  notes: Standard deviation 0.13 over five runs.
+- dataset: CIFAR-10
+  method: ResNet-18 + DTNH (L2-SP)
+  protocol_stated: 'Extra data: Stanford Dogs 120, pre-trained from ImageNet-1K. Resolution 224. Mean of 5 runs. Trained for 18 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.39
+  source: Table IV, CIFAR 10 row, DTNH (L2-SP) column
+  checked: false
+  notes: Standard deviation 0.08 over five runs.
+- dataset: CIFAR-10
+  method: ResNet-18 + DTNH (KnowDist)
+  protocol_stated: 'Extra data: Stanford Dogs 120, pre-trained from ImageNet-1K. Resolution 224. Mean of 5 runs. Trained for 18 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.41
+  source: Table IV, CIFAR 10 row, DTNH (KnowDist) column
+  checked: false
+  notes: Standard deviation 0.18 over five runs.
+notes: Read arXiv v1. The paper transfers ResNet-18 weights from ImageNet, Places 365 and Stanford Dogs 120 to five target datasets. Only the CIFAR-10 target is recorded; the Caltech 256, MIT Indoors 67 and Flowers 102 targets are not in the three test sets. The fine-tuning and L2-SP rows are baselines and are not recorded. Places 365 and Stanford Dogs 120 were pre-trained starting from ImageNet.

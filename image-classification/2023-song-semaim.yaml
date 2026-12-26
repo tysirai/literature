@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Semantic-Aware Autoregressive Image Modeling for Visual Representation Learning
+  authors:
+  - Kaiyou Song
+  - Shan Zhang
+  - Tong Wang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2312.10457'
+method: SemAIM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SemAIM ViT-B/16 (400 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 400 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: SemAIM ViT-L/16 (400 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 400 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: SemAIM ViT-B/16 (800 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: SemAIM ViT-L/16 (800 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: SemAIM ViT-B/16 (800 epochs, CLIP features as targets)
+  protocol_stated: No extra data. Resolution 224. Distillation from CLIP. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 4
+  checked: false
+  notes: The prediction target is the CLIP feature (the row is marked in Table 4). The paper does not state the training data of CLIP.
+- dataset: ImageNet-1K
+  method: SemAIM ViT-L/16 (800 epochs, CLIP features as targets)
+  protocol_stated: No extra data. Resolution 224. Distillation from CLIP. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 4
+  checked: false
+  notes: The prediction target is the CLIP feature (the row is marked in Table 4). The paper does not state the training data of CLIP.
+notes: Read arXiv v1. The paper pre-trains ViT models on ImageNet-1K with autoregressive prediction over patches ordered by feature similarity, and reports fine-tuned top-1 accuracy. The rows of the CLIP-target setting use CLIP features as prediction targets. The COCO and ADE20k results, the linear probing and k-NN results and the CLIP backbone comparison in the supplementary material (Table S5) are not recorded.

@@ -1,6 +1,6 @@
 # Image classification
 
-Papers on the classification of natural images, and the results they report: 1040 works (1018 method papers, 21 comparative studies, 1 thesis) and 7391 values (4338 on ImageNet-1K, 1443 on CIFAR-10, 1610 on CIFAR-100). 1008 works have values; the others are on the task and print no top-1 value on the three test sets, which their notes explain. No value is checked by a person yet.
+Papers on the classification of natural images, and the results they report: 1142 works (1112 method papers, 28 comparative studies, 1 dataset paper, 1 thesis) and 7875 values (4551 on ImageNet-1K, 1576 on CIFAR-10, 1748 on CIFAR-100). 1085 works have values; the others are on the task and print no top-1 value on the three test sets, which their notes explain. No value is checked by a person yet.
 
 Three test sets are recorded: `ImageNet-1K` (the validation set of ILSVRC 2012, 50,000 images, 1000 classes), `CIFAR-10` and `CIFAR-100` (the test sets of 10,000 images).
 
@@ -17,7 +17,7 @@ Not recorded: linear probes and nearest neighbours on self-supervised features, 
 
 Open points.
 
-1. The task has many thousands of papers, and this list is a part of it. The candidates come from a title search (9,216 hits) narrowed to papers on supervised classification with these datasets in the abstract; the most cited of each year were read, and a list of well-known papers was added. A second pass added the further candidates with an arXiv copy and a title on the topic. 1,565 candidates are left, 1,308 of them without an arXiv copy.
+1. The task has many thousands of papers, and this list is a part of it. The candidates come from a title search (9,216 hits) narrowed to papers on supervised classification with these datasets in the abstract; the most cited of each year were read, and a list of well-known papers was added. A second and a third pass added the further candidates with an arXiv copy. 1,308 candidates are left, none of them with an arXiv copy.
 2. The three test sets have no dataset card in the catalog yet, so no value is joined with a board and every `protocol_id` is empty.
 3. A paper with more than twelve rows for one test set keeps the ones of its main table; its notes name the tables that are left out.
 4. A few early papers print an error without saying top-1 or top-5; the value is recorded as top-1 when the paper does not speak of top-5 for it, and the notes of the result say so.
@@ -75,6 +75,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2016-li-fbn`](2016-li-fbn.yaml) | method | Li et al. | 2016 | FBN | 9 | 3 | 3 | 3 |
 | [`2016-liao-mim`](2016-liao-mim.yaml) | method | Liao and Carneiro | 2016 | MIM | 2 |  | 1 | 1 |
 | [`2016-loshchilov-sgdr`](2016-loshchilov-sgdr.yaml) | method | Loshchilov and Hutter | 2016 | SGDR | 5 |  | 2 | 3 |
+| [`2016-martinez-relaxed-emd`](2016-martinez-relaxed-emd.yaml) | method | Martinez et al. | 2016 | Relaxed EMD | 0 |  |  |  |
 | [`2016-murdock-blockout`](2016-murdock-blockout.yaml) | method | Murdock et al. | 2016 | Blockout (hard, learned) | 3 | 1 | 1 | 1 |
 | [`2016-pan-hope`](2016-pan-hope.yaml) | method | Pan and Jiang | 2016 | HOPE | 6 |  | 3 | 3 |
 | [`2016-shah-resnet-elu`](2016-shah-resnet-elu.yaml) | method | Shah et al. | 2016 | ResNet with ELU | 6 |  | 5 | 1 |
@@ -162,6 +163,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2018-luo-neural-architecture-optimization`](2018-luo-neural-architecture-optimization.yaml) | method | Luo et al. | 2018 | Neural Architecture Optimization | 9 | 1 | 6 | 2 |
 | [`2018-ma-shufflenet-v2`](2018-ma-shufflenet-v2.yaml) | method | Ma et al. | 2018 | ShuffleNet V2 | 5 | 5 |  |  |
 | [`2018-mahajan-weakly-supervised-pretraining`](2018-mahajan-weakly-supervised-pretraining.yaml) | method | Mahajan et al. | 2018 | Weakly supervised pretraining | 3 | 3 |  |  |
+| [`2018-manjunatha-class-subset-selection`](2018-manjunatha-class-subset-selection.yaml) | method | Manjunatha et al. | 2018 | Class subset selection | 0 |  |  |  |
 | [`2018-nayebi-convrnn`](2018-nayebi-convrnn.yaml) | method | Nayebi et al. | 2018 | ConvRNN | 1 | 1 |  |  |
 | [`2018-pham-enas`](2018-pham-enas.yaml) | method | Pham et al. | 2018 | ENAS | 4 |  | 4 |  |
 | [`2018-real-regularized-evolution`](2018-real-regularized-evolution.yaml) | method | Real et al. | 2018 | Regularized evolution | 4 | 2 | 2 |  |
@@ -169,6 +171,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2018-saha-class2str`](2018-saha-class2str.yaml) | method | Saha et al. | 2018 | Class2Str | 3 | 1 | 1 | 1 |
 | [`2018-sandler-mobilenetv2`](2018-sandler-mobilenetv2.yaml) | method | Sandler et al. | 2018 | MobileNetV2 | 2 | 2 |  |  |
 | [`2018-shaw-base`](2018-shaw-base.yaml) | method | Shaw et al. | 2018 | BASE | 5 | 2 | 3 |  |
+| [`2018-streeter-cascade-generation`](2018-streeter-cascade-generation.yaml) | method | Streeter | 2018 | Cascade generation algorithm | 0 |  |  |  |
 | [`2018-wang-batch-kalman-normalization`](2018-wang-batch-kalman-normalization.yaml) | method | Wang et al. | 2018 | Batch Kalman Normalization | 4 | 2 | 1 | 1 |
 | [`2018-woo-cbam`](2018-woo-cbam.yaml) | method | Woo et al. | 2018 | CBAM | 10 | 10 |  |  |
 | [`2018-wu-group-normalization`](2018-wu-group-normalization.yaml) | method | Wu and He | 2018 | Group Normalization | 1 | 1 |  |  |
@@ -180,6 +183,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2018-zhang-evolved-cnn-topologies`](2018-zhang-evolved-cnn-topologies.yaml) | method | Zhang et al. | 2018 | Evolved CNN topologies | 14 |  | 7 | 7 |
 | [`2018-zhang-graph-hypernetwork`](2018-zhang-graph-hypernetwork.yaml) | method | Zhang et al. | 2018 | GHN | 3 | 1 | 2 |  |
 | [`2018-zhang-prognet`](2018-zhang-prognet.yaml) | method | Zhang et al. | 2018 | ProgNet | 5 | 5 |  |  |
+| [`2019-abai-densenet`](2019-abai-densenet.yaml) | method | Abai and Rajmalwar | 2019 | DenseNet-based models | 0 |  |  |  |
 | [`2019-asif-ekd`](2019-asif-ekd.yaml) | method | Asif et al. | 2019 | EKD | 3 |  | 2 | 1 |
 | [`2019-assuncao-denser`](2019-assuncao-denser.yaml) | method | Assunção et al. | 2019 | DENSER | 4 |  | 2 | 2 |
 | [`2019-azim-dilated-vgg`](2019-azim-dilated-vgg.yaml) | method | Azim and Ratul | 2019 | Dilated VGG | 4 |  | 2 | 2 |
@@ -200,6 +204,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2019-chen-p-darts`](2019-chen-p-darts.yaml) | method | Chen et al. | 2019 | P-DARTS | 10 | 2 | 4 | 4 |
 | [`2019-cheng-msnet`](2019-cheng-msnet.yaml) | method | Cheng et al. | 2019 | MSNet | 12 | 12 |  |  |
 | [`2019-cheng-swiftnet`](2019-cheng-swiftnet.yaml) | method | Cheng et al. | 2019 | SwiftNet | 12 | 12 |  |  |
+| [`2019-chitta-ensemble-active-learning`](2019-chitta-ensemble-active-learning.yaml) | method | Chitta et al. | 2019 | Ensemble Active Learning | 0 |  |  |  |
 | [`2019-chu-fair-darts`](2019-chu-fair-darts.yaml) | method | Chu et al. | 2019 | Fair DARTS | 7 | 5 | 2 |  |
 | [`2019-dai-chamnet`](2019-dai-chamnet.yaml) | method | Dai et al. | 2019 | ChamNet | 5 | 5 |  |  |
 | [`2019-dogan-lcl`](2019-dogan-lcl.yaml) | method | Dogan et al. | 2019 | Label-similarity curriculum learning (LCL) | 15 | 9 |  | 6 |
@@ -219,6 +224,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2019-howard-mobilenetv3`](2019-howard-mobilenetv3.yaml) | method | Howard et al. | 2019 | MobileNetV3 | 4 | 4 |  |  |
 | [`2019-hundt-sharpdarts`](2019-hundt-sharpdarts.yaml) | method | Hundt et al. | 2019 | sharpDARTS | 9 | 3 | 6 |  |
 | [`2019-inoue-multi-sample-dropout`](2019-inoue-multi-sample-dropout.yaml) | method | Inoue | 2019 | Multi-sample dropout | 5 | 1 | 2 | 2 |
+| [`2019-javaheripi-swnet`](2019-javaheripi-swnet.yaml) | method | Javaheripi et al. | 2019 | SWNet | 5 | 2 | 2 | 1 |
 | [`2019-jin-rc-darts`](2019-jin-rc-darts.yaml) | method | Jin et al. | 2019 | RC-DARTS | 7 | 4 | 3 |  |
 | [`2019-jin-rco`](2019-jin-rco.yaml) | method | Jin et al. | 2019 | RCO | 2 | 1 |  | 1 |
 | [`2019-kang-kdas`](2019-kang-kdas.yaml) | method | Kang et al. | 2019 | KDAS | 4 |  |  | 4 |
@@ -259,6 +265,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2019-tan-mnasnet`](2019-tan-mnasnet.yaml) | method | Tan et al. | 2019 | MnasNet | 3 | 3 |  |  |
 | [`2019-tian-crd`](2019-tian-crd.yaml) | method | Tian et al. | 2019 | CRD | 8 | 1 |  | 7 |
 | [`2019-touvron-train-test-resolution-adaptation`](2019-touvron-train-test-resolution-adaptation.yaml) | method | Touvron et al. | 2019 | Train-test resolution adaptation | 6 | 6 |  |  |
+| [`2019-wan-dtnh`](2019-wan-dtnh.yaml) | method | Wan et al. | 2019 | DTNH | 6 |  | 6 |  |
 | [`2019-wang-a-darts`](2019-wang-a-darts.yaml) | method | Wang et al. | 2019 | A-DARTS | 3 | 2 | 1 |  |
 | [`2019-wang-eca-net`](2019-wang-eca-net.yaml) | method | Wang et al. | 2019 | ECA-Net | 6 | 6 |  |  |
 | [`2019-wang-elastic`](2019-wang-elastic.yaml) | method | Wang et al. | 2019 | ELASTIC | 7 | 7 |  |  |
@@ -291,6 +298,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2020-berman-aows`](2020-berman-aows.yaml) | method | Berman et al. | 2020 | AOWS | 11 | 11 |  |  |
 | [`2020-biswas-tanhsoft`](2020-biswas-tanhsoft.yaml) | method | Biswas et al. | 2020 | TanhSoft | 20 |  | 8 | 12 |
 | [`2020-can-data-ordering`](2020-can-data-ordering.yaml) | comparative | Can and Ezen-Can | 2020 |  | 0 |  |  |  |
+| [`2020-cenggoro-incorporating-knowledge`](2020-cenggoro-incorporating-knowledge.yaml) | method | Cenggoro | 2020 | Transfer learning with knowledge distillation | 7 |  | 7 |  |
 | [`2020-chen-drnas`](2020-chen-drnas.yaml) | method | Chen et al. | 2020 | DrNAS | 2 | 1 | 1 |  |
 | [`2020-chen-dy-cnn`](2020-chen-dy-cnn.yaml) | method | Chen et al. | 2020 | DY-CNN | 7 | 7 |  |  |
 | [`2020-chen-dy-relu`](2020-chen-dy-relu.yaml) | method | Chen et al. | 2020 | DY-ReLU | 10 | 10 |  |  |
@@ -327,10 +335,12 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2020-lee-s3nas`](2020-lee-s3nas.yaml) | method | Lee et al. | 2020 | S3NAS | 5 | 5 |  |  |
 | [`2020-li-autonl`](2020-li-autonl.yaml) | method | Li et al. | 2020 | AutoNL | 2 | 2 |  |  |
 | [`2020-li-gaea`](2020-li-gaea.yaml) | method | Li et al. | 2020 | GAEA | 3 | 2 | 1 |  |
+| [`2020-li-hexa`](2020-li-hexa.yaml) | method | Li et al. | 2020 | HEXA | 17 | 7 | 5 | 5 |
 | [`2020-li-micronet`](2020-li-micronet.yaml) | method | Li et al. | 2020 | MicroNet | 8 | 8 |  |  |
 | [`2020-li-pc-nas`](2020-li-pc-nas.yaml) | method | Li et al. | 2020 | PC-NAS | 2 | 2 |  |  |
 | [`2020-li-san`](2020-li-san.yaml) | method | Li et al. | 2020 | SAN | 3 | 3 |  |  |
 | [`2020-liu-adarem`](2020-liu-adarem.yaml) | method | Liu et al. | 2020 | AdaRem | 7 | 7 |  |  |
+| [`2020-long-conditionally-deep`](2020-long-conditionally-deep.yaml) | method | Long et al. | 2020 | Conditionally deep hybrid network | 0 |  |  |  |
 | [`2020-lu-muxconv`](2020-lu-muxconv.yaml) | method | Lu et al. | 2020 | MUXConv | 6 | 4 | 1 | 1 |
 | [`2020-lu-nat`](2020-lu-nat.yaml) | method | Lu et al. | 2020 | NAT | 4 | 4 |  |  |
 | [`2020-lu-nsganetv2`](2020-lu-nsganetv2.yaml) | method | Lu et al. | 2020 | NSGANetV2 | 4 | 4 |  |  |
@@ -339,12 +349,15 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2020-lyu-autoshufflenet`](2020-lyu-autoshufflenet.yaml) | method | Lyu et al. | 2020 | AutoShuffleNet | 4 | 4 |  |  |
 | [`2020-ma-dcanet`](2020-ma-dcanet.yaml) | method | Ma et al. | 2020 | DCANet | 11 | 11 |  |  |
 | [`2020-machida-msr-darts`](2020-machida-msr-darts.yaml) | method | Machida et al. | 2020 | MSR-DARTS | 2 | 1 | 1 |  |
+| [`2020-markovich-golan-feature-whitening`](2020-markovich-golan-feature-whitening.yaml) | method | Markovich-Golan et al. | 2020 | Feature whitening via gradient transformation | 4 | 2 |  | 2 |
 | [`2020-merchant-weak-augment`](2020-merchant-weak-augment.yaml) | method | Merchant et al. | 2020 | Weak Augment | 5 | 1 | 2 | 2 |
 | [`2020-neyshabur-beta-lasso`](2020-neyshabur-beta-lasso.yaml) | method | Neyshabur | 2020 | β-lasso | 2 |  | 1 | 1 |
+| [`2020-olmo-not-all`](2020-olmo-not-all.yaml) | method | Olmo et al. | 2020 | EKL | 4 | 1 | 2 | 1 |
 | [`2020-osawa-sp-ngd`](2020-osawa-sp-ngd.yaml) | method | Osawa et al. | 2020 | SP-NGD | 6 | 6 |  |  |
 | [`2020-ottelander-local-search`](2020-ottelander-local-search.yaml) | method | Ottelander et al. | 2020 | Local Search | 0 |  |  |  |
 | [`2020-qi-isonet`](2020-qi-isonet.yaml) | method | Qi et al. | 2020 | ISONet | 8 | 8 |  |  |
 | [`2020-radosavovic-regnet`](2020-radosavovic-regnet.yaml) | method | Radosavovic et al. | 2020 | RegNet | 12 | 12 |  |  |
+| [`2020-safayenikoo-wus`](2020-safayenikoo-wus.yaml) | method | Safayenikoo and Akturk | 2020 | WUS | 16 |  | 8 | 8 |
 | [`2020-saini-ulsam`](2020-saini-ulsam.yaml) | method | Saini et al. | 2020 | ULSAM | 4 | 4 |  |  |
 | [`2020-shao-channel-equilibrium`](2020-shao-channel-equilibrium.yaml) | method | Shao et al. | 2020 | Channel Equilibrium | 6 | 6 |  |  |
 | [`2020-shen-bs-nas`](2020-shen-bs-nas.yaml) | method | Shen et al. | 2020 | BS-NAS | 2 | 2 |  |  |
@@ -362,6 +375,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2020-wang-dc-nas`](2020-wang-dc-nas.yaml) | method | Wang et al. | 2020 | DC-NAS | 5 | 5 |  |  |
 | [`2020-wang-gfnet`](2020-wang-gfnet.yaml) | method | Wang et al. | 2020 | GFNet | 0 |  |  |  |
 | [`2020-wang-moarr`](2020-wang-moarr.yaml) | method | Wang et al. | 2020 | MoARR | 7 | 1 | 5 | 1 |
+| [`2020-wang-srsgd`](2020-wang-srsgd.yaml) | method | Wang et al. | 2020 | SRSGD | 22 | 4 | 8 | 10 |
 | [`2020-wei-autoaugment-knowledge-distillation`](2020-wei-autoaugment-knowledge-distillation.yaml) | method | Wei et al. | 2020 | AutoAugment with knowledge distillation | 13 | 5 | 5 | 3 |
 | [`2020-weinstein-mmr`](2020-weinstein-mmr.yaml) | method | Weinstein et al. | 2020 | MMR | 5 | 1 | 2 | 2 |
 | [`2020-wong-attendnets`](2020-wong-attendnets.yaml) | method | Wong et al. | 2020 | AttendNets | 0 |  |  |  |
@@ -369,7 +383,9 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2020-wu-visual-transformer`](2020-wu-visual-transformer.yaml) | method | Wu et al. | 2020 | Visual Transformer | 6 | 6 |  |  |
 | [`2020-xia-lc-net`](2020-xia-lc-net.yaml) | method | Xia et al. | 2020 | LC-Net | 4 | 1 | 3 |  |
 | [`2020-xu-learning-in-the-frequency-domain`](2020-xu-learning-in-the-frequency-domain.yaml) | method | Xu et al. | 2020 | Learning in the Frequency Domain | 12 | 12 |  |  |
+| [`2020-xu-pkkd`](2020-xu-pkkd.yaml) | method | Xu et al. | 2020 | PKKD | 8 | 2 | 3 | 3 |
 | [`2020-xu-sskd`](2020-xu-sskd.yaml) | method | Xu et al. | 2020 | SSKD | 12 | 1 |  | 11 |
+| [`2020-xu-unixkd`](2020-xu-unixkd.yaml) | method | Xu et al. | 2020 | UNIXKD | 14 | 2 |  | 12 |
 | [`2020-yang-gradaug`](2020-yang-gradaug.yaml) | method | Yang et al. | 2020 | GradAug | 9 | 3 | 1 | 5 |
 | [`2020-yang-ista-nas`](2020-yang-ista-nas.yaml) | method | Yang et al. | 2020 | ISTA-NAS | 4 | 2 | 2 |  |
 | [`2020-yang-mutualnet`](2020-yang-mutualnet.yaml) | method | Yang et al. | 2020 | MutualNet | 5 | 3 | 1 | 1 |
@@ -382,6 +398,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2020-zhang-dynet`](2020-zhang-dynet.yaml) | method | Zhang et al. | 2020 | DyNet | 6 | 6 |  |  |
 | [`2020-zhang-exemplar-normalization`](2020-zhang-exemplar-normalization.yaml) | method | Zhang et al. | 2020 | Exemplar Normalization | 8 | 2 | 3 | 3 |
 | [`2020-zhang-resnest`](2020-zhang-resnest.yaml) | method | Zhang et al. | 2020 | ResNeSt | 3 | 3 |  |  |
+| [`2020-zhao-event-based`](2020-zhao-event-based.yaml) | method | Zhao et al. | 2020 | D-EB E/PD | 6 |  | 3 | 3 |
 | [`2020-zhou-batch-group-normalization`](2020-zhou-batch-group-normalization.yaml) | method | Zhou et al. | 2020 | Batch Group Normalization | 9 | 7 | 2 |  |
 | [`2020-zhou-channel-distillation`](2020-zhou-channel-distillation.yaml) | method | Zhou et al. | 2020 | Channel Distillation | 2 | 1 |  | 1 |
 | [`2020-zhou-pgnas`](2020-zhou-pgnas.yaml) | method | Zhou et al. | 2020 | PGNAS | 5 | 2 | 2 | 1 |
@@ -395,8 +412,10 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-bao-beit`](2021-bao-beit.yaml) | method | Bao et al. | 2021 | BEiT | 9 | 9 |  |  |
 | [`2021-baozhou-aw-convolution`](2021-baozhou-aw-convolution.yaml) | method | Baozhou et al. | 2021 | AW-convolution | 17 | 10 |  | 7 |
 | [`2021-bello-resnet-rs`](2021-bello-resnet-rs.yaml) | method | Bello et al. | 2021 | ResNet-RS | 11 | 11 |  |  |
+| [`2021-bhojanapalli-reproducibility-neural`](2021-bhojanapalli-reproducibility-neural.yaml) | method | Bhojanapalli et al. | 2021 | Co-distillSKL | 12 | 4 | 4 | 4 |
 | [`2021-brock-nfnet`](2021-brock-nfnet.yaml) | method | Brock et al. | 2021 | NFNet | 8 | 8 |  |  |
 | [`2021-cai-netaug`](2021-cai-netaug.yaml) | method | Cai et al. | 2021 | NetAug | 8 | 8 |  |  |
+| [`2021-chen-addernet`](2021-chen-addernet.yaml) | method | Chen et al. | 2021 | AdderNet | 8 | 2 | 3 | 3 |
 | [`2021-chen-autoformer`](2021-chen-autoformer.yaml) | method | Chen et al. | 2021 | AutoFormer | 6 | 4 | 1 | 1 |
 | [`2021-chen-cyclemlp`](2021-chen-cyclemlp.yaml) | method | Chen et al. | 2021 | CycleMLP | 10 | 10 |  |  |
 | [`2021-chen-dpt`](2021-chen-dpt.yaml) | method | Chen et al. | 2021 | DPT | 3 | 3 |  |  |
@@ -417,13 +436,17 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-cui-paco`](2021-cui-paco.yaml) | method | Cui et al. | 2021 | PaCo | 5 | 4 |  | 1 |
 | [`2021-d-ascoli-transformed-cnns`](2021-d-ascoli-transformed-cnns.yaml) | method | d'Ascoli et al. | 2021 | Transformed CNNs | 6 | 6 |  |  |
 | [`2021-dai-coatnet`](2021-dai-coatnet.yaml) | method | Dai et al. | 2021 | CoAtNet | 12 | 12 |  |  |
+| [`2021-dan-dynamics-local`](2021-dan-dynamics-local.yaml) | method | Dan et al. | 2021 | Srel | 0 |  |  |  |
 | [`2021-ding-diverse-branch-block`](2021-ding-diverse-branch-block.yaml) | method | Ding et al. | 2021 | Diverse Branch Block | 6 | 4 | 1 | 1 |
 | [`2021-ding-repvgg`](2021-ding-repvgg.yaml) | method | Ding et al. | 2021 | RepVGG | 12 | 12 |  |  |
 | [`2021-dong-peco`](2021-dong-peco.yaml) | method | Dong et al. | 2021 | PeCo | 5 | 5 |  |  |
 | [`2021-el-nouby-xcit`](2021-el-nouby-xcit.yaml) | method | El-Nouby et al. | 2021 | XCiT | 12 | 12 |  |  |
+| [`2021-fan-contextual-dropout`](2021-fan-contextual-dropout.yaml) | method | Fan et al. | 2021 | Contextual dropout | 6 | 2 | 2 | 2 |
 | [`2021-fan-mvit`](2021-fan-mvit.yaml) | method | Fan et al. | 2021 | MViT | 5 | 5 |  |  |
+| [`2021-fan-spatial-shuffle`](2021-fan-spatial-shuffle.yaml) | method | Fan et al. | 2021 | Spatial shuffle and GAP+FC | 7 | 6 |  | 1 |
 | [`2021-fang-eat-nas`](2021-fang-eat-nas.yaml) | method | Fang et al. | 2021 | EAT-NAS | 3 | 3 |  |  |
 | [`2021-fang-intra-model-collaborative-learning`](2021-fang-intra-model-collaborative-learning.yaml) | method | Fang and Lin | 2021 | Intra-model collaborative learning | 8 |  | 4 | 4 |
+| [`2021-feng-rethinking-supervised`](2021-feng-rethinking-supervised.yaml) | method | Feng et al. | 2021 | LOOK | 0 |  |  |  |
 | [`2021-gala-lfm-cw`](2021-gala-lfm-cw.yaml) | method | Gala and Xie | 2021 | LFM-CW | 13 | 5 | 4 | 4 |
 | [`2021-gao-res2net`](2021-gao-res2net.yaml) | method | Gao et al. | 2021 | Res2Net | 16 | 10 |  | 6 |
 | [`2021-ge-bake`](2021-ge-bake.yaml) | method | Ge et al. | 2021 | BAKE | 11 | 9 |  | 2 |
@@ -432,6 +455,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-goyal-parnet`](2021-goyal-parnet.yaml) | method | Goyal et al. | 2021 | ParNet | 11 | 5 | 3 | 3 |
 | [`2021-graham-levit`](2021-graham-levit.yaml) | method | Graham et al. | 2021 | LeViT | 5 | 5 |  |  |
 | [`2021-guo-dna`](2021-guo-dna.yaml) | method | Guo et al. | 2021 | DNA | 7 | 7 |  |  |
+| [`2021-hamdi-signature-graph`](2021-hamdi-signature-graph.yaml) | method | Hamdi et al. | 2021 | Signature-Graph Networks | 2 |  | 1 | 1 |
 | [`2021-han-dwnet`](2021-han-dwnet.yaml) | method | Han et al. | 2021 | DWNet | 9 | 9 |  |  |
 | [`2021-han-knowledge-consistent-distillation`](2021-han-knowledge-consistent-distillation.yaml) | method | Han et al. | 2021 | Knowledge consistent distillation | 20 | 10 |  | 10 |
 | [`2021-han-tnt`](2021-han-tnt.yaml) | method | Han et al. | 2021 | TNT | 9 | 5 | 2 | 2 |
@@ -441,10 +465,13 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-huang-cmab-nas`](2021-huang-cmab-nas.yaml) | method | Huang et al. | 2021 | CMAB-NAS | 4 | 1 | 3 |  |
 | [`2021-huang-group-whitening`](2021-huang-group-whitening.yaml) | method | Huang et al. | 2021 | Group Whitening | 6 | 6 |  |  |
 | [`2021-huang-ponas`](2021-huang-ponas.yaml) | method | Huang and Chu | 2021 | PONAS | 3 | 3 |  |  |
+| [`2021-inkawhich-untapped-potential`](2021-inkawhich-untapped-potential.yaml) | method | Inkawhich et al. | 2021 | inference-time-dynamic (ITD) models | 0 |  |  |  |
 | [`2021-inturrisi-pilu`](2021-inturrisi-pilu.yaml) | method | Inturrisi et al. | 2021 | PiLU | 2 |  | 1 | 1 |
 | [`2021-jha-lightlayers`](2021-jha-lightlayers.yaml) | method | Jha et al. | 2021 | LightLayers | 10 |  | 5 | 5 |
 | [`2021-jiang-token-labeling`](2021-jiang-token-labeling.yaml) | method | Jiang et al. | 2021 | Token labeling | 9 | 9 |  |  |
 | [`2021-jung-mdt-kd`](2021-jung-mdt-kd.yaml) | method | Jung et al. | 2021 | mDT-KD | 4 |  | 2 | 2 |
+| [`2021-kalgaonkar-condensenext`](2021-kalgaonkar-condensenext.yaml) | method | Kalgaonkar and El-Sharkawy | 2021 | CondenseNeXt | 3 | 1 | 1 | 1 |
+| [`2021-kalgaonkar-effcnet-efficient`](2021-kalgaonkar-effcnet-efficient.yaml) | method | Kalgaonkar and El-Sharkawy | 2021 | EffCNet | 2 |  | 1 | 1 |
 | [`2021-lan-couplformer`](2021-lan-couplformer.yaml) | method | Lan et al. | 2021 | Couplformer | 13 | 6 | 3 | 4 |
 | [`2021-lee-spt-lsa`](2021-lee-spt-lsa.yaml) | method | Lee et al. | 2021 | SPT and LSA | 17 | 3 | 7 | 7 |
 | [`2021-li-bossnas`](2021-li-bossnas.yaml) | method | Li et al. | 2021 | BossNAS | 7 | 7 |  |  |
@@ -472,6 +499,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-moons-donna`](2021-moons-donna.yaml) | method | Moons et al. | 2021 | DONNA | 1 | 1 |  |  |
 | [`2021-muller-trivialaugment`](2021-muller-trivialaugment.yaml) | method | Müller and Hutter | 2021 | TrivialAugment | 8 | 1 | 4 | 3 |
 | [`2021-na-proxy-data-selection`](2021-na-proxy-data-selection.yaml) | method | Na et al. | 2021 | Proxy data selection | 8 | 2 | 6 |  |
+| [`2021-neill-semantically-conditioned`](2021-neill-semantically-conditioned.yaml) | method | Neill and Bollegala | 2021 | Semantically-Conditioned Negative Sampling with Latent Mixup | 6 |  | 6 |  |
 | [`2021-ozerov-ipkd-ta-m`](2021-ozerov-ipkd-ta-m.yaml) | method | Ozerov and Duong | 2021 | IPKD-TA-M | 22 |  | 11 | 11 |
 | [`2021-pan-afinet`](2021-pan-afinet.yaml) | method | Pan et al. | 2021 | AFINet | 10 | 5 |  | 5 |
 | [`2021-pan-hvt`](2021-pan-hvt.yaml) | method | Pan et al. | 2021 | HVT | 3 | 3 |  |  |
@@ -479,6 +507,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-pham-meta-pseudo-labels`](2021-pham-meta-pseudo-labels.yaml) | method | Pham et al. | 2021 | Meta Pseudo Labels | 3 | 3 |  |  |
 | [`2021-pouransari-xcl`](2021-pouransari-xcl.yaml) | method | Pouransari et al. | 2021 | Extracurricular learning (XCL) | 6 | 3 |  | 3 |
 | [`2021-qiu-slimconv`](2021-qiu-slimconv.yaml) | method | Qiu et al. | 2021 | SlimConv | 16 | 8 |  | 8 |
+| [`2021-ramapuram-stochastic-contrastive`](2021-ramapuram-stochastic-contrastive.yaml) | method | Ramapuram et al. | 2021 | StochCon | 4 | 2 | 2 |  |
 | [`2021-rame-mixmo`](2021-rame-mixmo.yaml) | method | Rame et al. | 2021 | MixMo | 10 | 2 | 4 | 4 |
 | [`2021-rao-dynamicvit`](2021-rao-dynamicvit.yaml) | method | Rao et al. | 2021 | DynamicViT | 10 | 10 |  |  |
 | [`2021-rao-gfnet`](2021-rao-gfnet.yaml) | method | Rao et al. | 2021 | GFNet | 14 | 10 | 2 | 2 |
@@ -486,6 +515,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-rezagholizadeh-pro-kd`](2021-rezagholizadeh-pro-kd.yaml) | method | Rezagholizadeh et al. | 2021 | Pro-KD | 2 |  | 1 | 1 |
 | [`2021-ridnik-tresnet`](2021-ridnik-tresnet.yaml) | method | Ridnik et al. | 2021 | TResNet | 8 | 6 | 1 | 1 |
 | [`2021-riquelme-v-moe`](2021-riquelme-v-moe.yaml) | method | Riquelme et al. | 2021 | V-MoE | 4 | 4 |  |  |
+| [`2021-savarese-avagrad`](2021-savarese-avagrad.yaml) | method | Savarese et al. | 2021 | AvaGrad | 6 | 2 | 2 | 2 |
 | [`2021-shao-dtn`](2021-shao-dtn.yaml) | method | Shao et al. | 2021 | DTN | 11 | 11 |  |  |
 | [`2021-shen-fkd`](2021-shen-fkd.yaml) | method | Shen and Xing | 2021 | FKD | 4 | 4 |  |  |
 | [`2021-shen-sret`](2021-shen-sret.yaml) | method | Shen et al. | 2021 | SReT | 9 | 9 |  |  |
@@ -500,6 +530,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-tan-efficientnetv2`](2021-tan-efficientnetv2.yaml) | method | Tan and Le | 2021 | EfficientNetV2 | 13 | 7 | 3 | 3 |
 | [`2021-tang-smlpnet`](2021-tang-smlpnet.yaml) | method | Tang et al. | 2021 | sMLPNet | 4 | 4 |  |  |
 | [`2021-tanveer-fine-tuned-darts`](2021-tanveer-fine-tuned-darts.yaml) | method | Tanveer et al. | 2021 | Fine-tuned DARTS | 2 |  | 1 | 1 |
+| [`2021-tendle-generalizability`](2021-tendle-generalizability.yaml) | comparative | Tendle and Hasan | 2021 |  | 20 |  | 10 | 10 |
 | [`2021-tolstikhin-mlp-mixer`](2021-tolstikhin-mlp-mixer.yaml) | method | Tolstikhin et al. | 2021 | MLP-Mixer | 12 | 12 |  |  |
 | [`2021-touvron-cait`](2021-touvron-cait.yaml) | method | Touvron et al. | 2021 | CaiT | 16 | 8 | 4 | 4 |
 | [`2021-tsaregorodtsev-particleaugment`](2021-tsaregorodtsev-particleaugment.yaml) | method | Tsaregorodtsev and Belagiannis | 2021 | ParticleAugment | 6 | 1 | 3 | 2 |
@@ -541,6 +572,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-zhang-rlnas`](2021-zhang-rlnas.yaml) | method | Zhang et al. | 2021 | RLNAS | 6 | 6 |  |  |
 | [`2021-zhang-sa-net`](2021-zhang-sa-net.yaml) | method | Zhang and Yang | 2021 | SA-Net | 2 | 2 |  |  |
 | [`2021-zhao-stkd`](2021-zhao-stkd.yaml) | method | Zhao et al. | 2021 | STKD | 9 |  | 3 | 6 |
+| [`2021-zhmoginov-compositional-models`](2021-zhmoginov-compositional-models.yaml) | method | Zhmoginov et al. | 2021 | Compositional models | 2 | 2 |  |  |
 | [`2021-zhou-deepvit`](2021-zhou-deepvit.yaml) | method | Zhou et al. | 2021 | DeepViT | 8 | 8 |  |  |
 | [`2021-zhou-elsa`](2021-zhou-elsa.yaml) | method | Zhou et al. | 2021 | ELSA | 9 | 9 |  |  |
 | [`2021-zhou-fixnorm`](2021-zhou-fixnorm.yaml) | method | Zhou et al. | 2021 | FixNorm | 9 | 9 |  |  |
@@ -552,6 +584,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2021-zong-sit`](2021-zong-sit.yaml) | method | Zong et al. | 2021 | SiT | 9 | 9 |  |  |
 | [`2022-amik-dr-kd`](2022-amik-dr-kd.yaml) | method | Amik et al. | 2022 | DR-KD | 8 |  | 4 | 4 |
 | [`2022-arizumi-inductive-biases`](2022-arizumi-inductive-biases.yaml) | comparative | Arizumi | 2022 |  | 5 | 5 |  |  |
+| [`2022-avidor-lasgd`](2022-avidor-lasgd.yaml) | method | Avidor and Israel | 2022 | LASGD | 8 | 8 |  |  |
 | [`2022-azadbakht-kernel-sharing`](2022-azadbakht-kernel-sharing.yaml) | method | Azadbakht et al. | 2022 | Kernel-sharing | 8 |  | 5 | 3 |
 | [`2022-belhasin-transboost`](2022-belhasin-transboost.yaml) | method | Belhasin et al. | 2022 | TransBoost | 13 | 11 | 1 | 1 |
 | [`2022-beyer-better-plain-vit`](2022-beyer-better-plain-vit.yaml) | method | Beyer et al. | 2022 | Better plain ViT baselines | 3 | 3 |  |  |
@@ -559,11 +592,14 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2022-bingham-pangaea`](2022-bingham-pangaea.yaml) | method | Bingham and Miikkulainen | 2022 | PANGAEA | 7 |  | 1 | 6 |
 | [`2022-cai-revcol`](2022-cai-revcol.yaml) | method | Cai et al. | 2022 | RevCol | 12 | 12 |  |  |
 | [`2022-cao-idmm`](2022-cao-idmm.yaml) | method | Cao et al. | 2022 | IDMM | 4 | 4 |  |  |
+| [`2022-chatterjee-lpp-sgd`](2022-chatterjee-lpp-sgd.yaml) | method | Chatterjee et al. | 2022 | LPP-SGD | 22 | 2 | 12 | 8 |
 | [`2022-chebykin-encas`](2022-chebykin-encas.yaml) | method | Chebykin et al. | 2022 | ENCAS | 6 | 2 | 2 | 2 |
 | [`2022-chen-as-vit`](2022-chen-as-vit.yaml) | method | Chen et al. | 2022 | As-ViT | 3 | 3 |  |  |
 | [`2022-chen-dearkd`](2022-chen-dearkd.yaml) | method | Chen et al. | 2022 | DearKD | 12 | 6 | 3 | 3 |
 | [`2022-chen-jigsaw-vit`](2022-chen-jigsaw-vit.yaml) | method | Chen et al. | 2022 | Jigsaw-ViT | 6 | 6 |  |  |
+| [`2022-chen-lomar`](2022-chen-lomar.yaml) | method | Chen et al. | 2022 | LoMaR | 5 | 5 |  |  |
 | [`2022-chen-mobile-former`](2022-chen-mobile-former.yaml) | method | Chen et al. | 2022 | Mobile-Former | 7 | 7 |  |  |
+| [`2022-chen-qb-heat`](2022-chen-qb-heat.yaml) | method | Chen et al. | 2022 | QB-Heat | 6 | 6 |  |  |
 | [`2022-chen-sdae`](2022-chen-sdae.yaml) | method | Chen et al. | 2022 | SdAE | 3 | 3 |  |  |
 | [`2022-chen-tri-level-diversity`](2022-chen-tri-level-diversity.yaml) | method | Chen et al. | 2022 | Tri-level diversity regularization | 7 | 7 |  |  |
 | [`2022-chen-vit-p`](2022-chen-vit-p.yaml) | method | Chen et al. | 2022 | ViT-P | 9 | 3 | 3 | 3 |
@@ -600,13 +636,16 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2022-ko-ggem`](2022-ko-ggem.yaml) | method | Ko et al. | 2022 | GGeM | 9 | 9 |  |  |
 | [`2022-kwan-ssbnet`](2022-kwan-ssbnet.yaml) | method | Kwan and Song | 2022 | SSBNet | 10 | 10 |  |  |
 | [`2022-lee-mpvit`](2022-lee-mpvit.yaml) | method | Lee et al. | 2022 | MPViT | 4 | 4 |  |  |
+| [`2022-lee-rc-mae`](2022-lee-rc-mae.yaml) | method | Lee et al. | 2022 | RC-MAE | 3 | 3 |  |  |
 | [`2022-lee-ssm`](2022-lee-ssm.yaml) | method | Lee et al. | 2022 | SSM | 5 | 5 |  |  |
+| [`2022-lee-ttma-du`](2022-lee-ttma-du.yaml) | method | Lee et al. | 2022 | TTMA-DU | 0 |  |  |  |
 | [`2022-li-efficientformer`](2022-li-efficientformer.yaml) | method | Li et al. | 2022 | EfficientFormer | 4 | 4 |  |  |
 | [`2022-li-mc-beit`](2022-li-mc-beit.yaml) | method | Li et al. | 2022 | mc-BEiT | 5 | 5 |  |  |
 | [`2022-li-mvitv2`](2022-li-mvitv2.yaml) | method | Li et al. | 2022 | MViTv2 | 11 | 11 |  |  |
 | [`2022-li-odconv`](2022-li-odconv.yaml) | method | Li et al. | 2022 | ODConv | 12 | 12 |  |  |
 | [`2022-li-sepvit`](2022-li-sepvit.yaml) | method | Li et al. | 2022 | SepViT | 4 | 4 |  |  |
 | [`2022-li-simvit`](2022-li-simvit.yaml) | method | Li et al. | 2022 | SimViT | 5 | 5 |  |  |
+| [`2022-li-sswp-nas`](2022-li-sswp-nas.yaml) | method | Li et al. | 2022 | SSWP-NAS | 6 | 2 | 2 | 2 |
 | [`2022-li-uniformer`](2022-li-uniformer.yaml) | method | Li et al. | 2022 | UniFormer | 11 | 11 |  |  |
 | [`2022-liang-evit`](2022-liang-evit.yaml) | method | Liang et al. | 2022 | EViT | 12 | 12 |  |  |
 | [`2022-liang-nal`](2022-liang-nal.yaml) | method | Liang and Sun | 2022 | NAL | 2 | 1 | 1 |  |
@@ -615,10 +654,12 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2022-liu-convnext`](2022-liu-convnext.yaml) | method | Liu et al. | 2022 | ConvNeXt | 12 | 12 |  |  |
 | [`2022-liu-focusformer`](2022-liu-focusformer.yaml) | method | Liu et al. | 2022 | FocusFormer | 3 | 3 |  |  |
 | [`2022-liu-meta-knowledge-distillation`](2022-liu-meta-knowledge-distillation.yaml) | method | Liu et al. | 2022 | Meta Knowledge Distillation (MKD) | 14 | 6 |  | 8 |
+| [`2022-liu-nommer`](2022-liu-nommer.yaml) | method | Liu et al. | 2022 | NomMer | 8 | 8 |  |  |
 | [`2022-liu-slak`](2022-liu-slak.yaml) | method | Liu et al. | 2022 | SLaK | 4 | 4 |  |  |
 | [`2022-liu-swin-transformer-v2`](2022-liu-swin-transformer-v2.yaml) | method | Liu et al. | 2022 | Swin Transformer V2 | 3 | 3 |  |  |
 | [`2022-liu-tokenmix`](2022-liu-tokenmix.yaml) | method | Liu et al. | 2022 | TokenMix | 6 | 6 |  |  |
 | [`2022-ma-fcvit`](2022-ma-fcvit.yaml) | method | Ma et al. | 2022 | FCViT | 6 | 6 |  |  |
+| [`2022-ma-sage`](2022-ma-sage.yaml) | method | Ma et al. | 2022 | SAGE | 4 |  | 1 | 3 |
 | [`2022-maaz-edgenext`](2022-maaz-edgenext.yaml) | method | Maaz et al. | 2022 | EdgeNeXt | 7 | 7 |  |  |
 | [`2022-mai-metamixup`](2022-mai-metamixup.yaml) | method | Mai et al. | 2022 | MetaMixUp | 9 | 3 | 3 | 3 |
 | [`2022-mcdanel-pss`](2022-mcdanel-pss.yaml) | method | McDanel and Huynh | 2022 | PSS | 6 | 6 |  |  |
@@ -626,7 +667,10 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2022-mehta-rangeaugment`](2022-mehta-rangeaugment.yaml) | method | Mehta et al. | 2022 | RangeAugment | 12 | 12 |  |  |
 | [`2022-meng-adavit`](2022-meng-adavit.yaml) | method | Meng et al. | 2022 | AdaViT | 1 | 1 |  |  |
 | [`2022-min-pervit`](2022-min-pervit.yaml) | method | Min et al. | 2022 | PerViT | 3 | 3 |  |  |
+| [`2022-nakata-knn-system`](2022-nakata-knn-system.yaml) | method | Nakata et al. | 2022 | kNN-based image classification system | 0 |  |  |  |
+| [`2022-nia-pareto-frontier`](2022-nia-pareto-frontier.yaml) | comparative | Nia et al. | 2022 |  | 0 |  |  |  |
 | [`2022-ouderaa-soft-equivariance`](2022-ouderaa-soft-equivariance.yaml) | method | Ouderaa et al. | 2022 | Soft equivariance | 16 |  | 8 | 8 |
+| [`2022-pan-coin`](2022-pan-coin.yaml) | method | Pan et al. | 2022 | COIN | 4 |  | 2 | 2 |
 | [`2022-park-hmix-gmix`](2022-park-hmix-gmix.yaml) | method | Park et al. | 2022 | HMix and GMix | 12 | 2 |  | 10 |
 | [`2022-peiwen-anact`](2022-peiwen-anact.yaml) | method | Peiwen et al. | 2022 | ANAct | 2 |  |  | 2 |
 | [`2022-peng-beitv2`](2022-peng-beitv2.yaml) | method | Peng et al. | 2022 | BEiT v2 | 8 | 8 |  |  |
@@ -643,6 +687,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2022-si-iformer`](2022-si-iformer.yaml) | method | Si et al. | 2022 | iFormer | 6 | 6 |  |  |
 | [`2022-tang-ghostnetv2`](2022-tang-ghostnetv2.yaml) | method | Tang et al. | 2022 | GhostNetV2 | 3 | 3 |  |  |
 | [`2022-tang-quadtree`](2022-tang-quadtree.yaml) | method | Tang et al. | 2022 | QuadTree Attention | 6 | 6 |  |  |
+| [`2022-tang-wsebp`](2022-tang-wsebp.yaml) | method | Tang et al. | 2022 | WSEBP | 4 |  | 2 | 2 |
 | [`2022-tatsunami-sequencer`](2022-tatsunami-sequencer.yaml) | method | Tatsunami and Taki | 2022 | Sequencer | 4 | 4 |  |  |
 | [`2022-touvron-deit-iii`](2022-touvron-deit-iii.yaml) | method | Touvron et al. | 2022 | DeiT III | 12 | 12 |  |  |
 | [`2022-touvron-three-things`](2022-touvron-three-things.yaml) | comparative | Touvron et al. | 2022 |  | 8 | 8 |  |  |
@@ -652,6 +697,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2022-tuggener-is-it-enough`](2022-tuggener-is-it-enough.yaml) | comparative | Tuggener et al. | 2022 |  | 4 |  | 4 |  |
 | [`2022-utasi-pea`](2022-utasi-pea.yaml) | method | Utasi | 2022 | PEA | 5 | 5 |  |  |
 | [`2022-wadekar-mobilevitv3`](2022-wadekar-mobilevitv3.yaml) | method | Wadekar and Chaurasia | 2022 | MobileViTv3 | 12 | 12 |  |  |
+| [`2022-wang-attndistill`](2022-wang-attndistill.yaml) | method | Wang et al. | 2022 | AttnDistill | 2 | 2 |  |  |
 | [`2022-wang-beit-3`](2022-wang-beit-3.yaml) | method | Wang et al. | 2022 | BEIT-3 | 1 | 1 |  |  |
 | [`2022-wang-cetnet`](2022-wang-cetnet.yaml) | method | Wang et al. | 2022 | CETNet | 6 | 6 |  |  |
 | [`2022-wang-dnc`](2022-wang-dnc.yaml) | method | Wang et al. | 2022 | Deep Nearest Centroids (DNC) | 12 | 7 | 3 | 2 |
@@ -670,6 +716,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2022-xia-trt-vit`](2022-xia-trt-vit.yaml) | method | Xia et al. | 2022 | TRT-ViT | 4 | 4 |  |  |
 | [`2022-xie-giaug`](2022-xie-giaug.yaml) | method | Xie et al. | 2022 | GIAug | 1 | 1 |  |  |
 | [`2022-xie-simmim`](2022-xie-simmim.yaml) | method | Xie et al. | 2022 | SimMIM | 6 | 6 |  |  |
+| [`2022-xu-covt`](2022-xu-covt.yaml) | method | Xu et al. | 2022 | COVT | 2 | 2 |  |  |
 | [`2022-xu-eurnet`](2022-xu-eurnet.yaml) | method | Xu et al. | 2022 | EurNet | 6 | 6 |  |  |
 | [`2022-xu-uada`](2022-xu-uada.yaml) | method | Xu and Zhao | 2022 | UADA | 10 | 2 | 4 | 4 |
 | [`2022-xue-bamboo`](2022-xue-bamboo.yaml) | method | Xue et al. | 2022 | Bamboo | 3 | 3 |  |  |
@@ -704,6 +751,9 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2023-azizi-fine-tuned-imagen`](2023-azizi-fine-tuned-imagen.yaml) | method | Azizi et al. | 2023 | Fine-tuned Imagen | 12 | 12 |  |  |
 | [`2023-bae-selfcon`](2023-bae-selfcon.yaml) | method | Bae et al. | 2023 | SelfCon | 7 | 3 | 2 | 2 |
 | [`2023-bai-dmae`](2023-bai-dmae.yaml) | method | Bai et al. | 2023 | DMAE | 6 | 6 |  |  |
+| [`2023-bhardwaj-steerable-equivariant`](2023-bhardwaj-steerable-equivariant.yaml) | method | Bhardwaj et al. | 2023 | Steerable equivariant representation learning | 1 | 1 |  |  |
+| [`2023-borji-d2o`](2023-borji-d2o.yaml) | dataset | Borji | 2023 |  | 0 |  |  |  |
+| [`2023-bosnjak-semppl`](2023-bosnjak-semppl.yaml) | method | Bošnjak et al. | 2023 | SEMPPL | 4 | 4 |  |  |
 | [`2023-cai-leni`](2023-cai-leni.yaml) | method | Cai et al. | 2023 | LENI | 12 | 6 | 3 | 3 |
 | [`2023-chen-fasternet`](2023-chen-fasternet.yaml) | method | Chen et al. | 2023 | FasterNet | 6 | 6 |  |  |
 | [`2023-chen-lion`](2023-chen-lion.yaml) | method | Chen et al. | 2023 | Lion | 11 | 11 |  |  |
@@ -713,6 +763,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2023-chen-smmix`](2023-chen-smmix.yaml) | method | Chen et al. | 2023 | SMMix | 10 | 10 |  |  |
 | [`2023-chen-supervised-mim`](2023-chen-supervised-mim.yaml) | method | Chen et al. | 2023 | Supervised MIM | 5 | 5 |  |  |
 | [`2023-chi-normkd-normalized`](2023-chi-normkd-normalized.yaml) | method | Chi et al. | 2023 | NormKD | 13 | 2 |  | 11 |
+| [`2023-chiu-flowaug`](2023-chiu-flowaug.yaml) | method | Chiu et al. | 2023 | FlowAug | 12 |  | 6 | 6 |
 | [`2023-chu-dualtoken-vit`](2023-chu-dualtoken-vit.yaml) | method | Chu et al. | 2023 | DualToken-ViT | 3 | 3 |  |  |
 | [`2023-chu-mixpath`](2023-chu-mixpath.yaml) | method | Chu et al. | 2023 | MixPath | 5 | 2 | 3 |  |
 | [`2023-cui-cs-mixer`](2023-cui-cs-mixer.yaml) | method | Cui et al. | 2023 | CS-Mixer | 12 | 4 | 4 | 4 |
@@ -735,20 +786,25 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2023-han-revcolv2`](2023-han-revcolv2.yaml) | method | Han et al. | 2023 | RevColV2 | 9 | 9 |  |  |
 | [`2023-hao-vanilla-kd`](2023-hao-vanilla-kd.yaml) | comparative | Hao et al. | 2023 |  | 14 | 12 |  | 2 |
 | [`2023-hassani-nat`](2023-hassani-nat.yaml) | method | Hassani et al. | 2023 | NAT | 4 | 4 |  |  |
+| [`2023-hong-ldl`](2023-hong-ldl.yaml) | method | Hong et al. | 2023 | LDL | 36 | 12 | 12 | 12 |
 | [`2023-horton-byteformer`](2023-horton-byteformer.yaml) | method | Horton et al. | 2023 | ByteFormer | 5 | 5 |  |  |
 | [`2023-hou-vision-permutator`](2023-hou-vision-permutator.yaml) | method | Hou et al. | 2023 | Vision Permutator | 5 | 5 |  |  |
 | [`2023-hu-dsm`](2023-hu-dsm.yaml) | method | Hu and Yu | 2023 | DSM | 3 | 3 |  |  |
 | [`2023-hu-rwe`](2023-hu-rwe.yaml) | method | Hu et al. | 2023 | RWE | 5 | 1 | 4 |  |
 | [`2023-huang-large-kernel-teachers`](2023-huang-large-kernel-teachers.yaml) | comparative | Huang et al. | 2023 |  | 11 | 11 |  |  |
 | [`2023-huang-mirl`](2023-huang-mirl.yaml) | method | Huang et al. | 2023 | MIRL | 7 | 7 |  |  |
+| [`2023-iakovleva-modulation-adapters`](2023-iakovleva-modulation-adapters.yaml) | method | Iakovleva et al. | 2023 | Modulation Adapters | 0 |  |  |  |
 | [`2023-jeong-genas`](2023-jeong-genas.yaml) | method | Jeong et al. | 2023 | GeNAS | 4 | 4 |  |  |
 | [`2023-jiang-dualformer`](2023-jiang-dualformer.yaml) | method | Jiang et al. | 2023 | DualFormer | 4 | 4 |  |  |
 | [`2023-jiang-layer-grafted-pre-training`](2023-jiang-layer-grafted-pre-training.yaml) | method | Jiang et al. | 2023 | Layer Grafted Pre-training | 2 | 2 |  |  |
 | [`2023-jiao-dilateformer`](2023-jiao-dilateformer.yaml) | method | Jiao et al. | 2023 | DilateFormer | 9 | 9 |  |  |
 | [`2023-kao-stablekd`](2023-kao-stablekd.yaml) | method | Kao et al. | 2023 | StableKD | 6 | 3 |  | 3 |
+| [`2023-kim-dtm`](2023-kim-dtm.yaml) | method | Kim et al. | 2023 | Dynamic Token Morphing (DTM) | 3 | 3 |  |  |
 | [`2023-kim-padchannel`](2023-kim-padchannel.yaml) | method | Kim | 2023 | PadChannel | 4 | 4 |  |  |
+| [`2023-kirichenko-class-conditional-da`](2023-kirichenko-class-conditional-da.yaml) | method | Kirichenko et al. | 2023 | Class-conditional DA | 3 | 3 |  |  |
 | [`2023-kuriyama-latentaugment`](2023-kuriyama-latentaugment.yaml) | method | Kuriyama | 2023 | LatentAugment | 10 | 1 | 6 | 3 |
 | [`2023-kurtulus-tied-augment`](2023-kurtulus-tied-augment.yaml) | method | Kurtulus et al. | 2023 | Tied-Augment | 14 | 6 | 4 | 4 |
+| [`2023-lee-mixed-precision`](2023-lee-mixed-precision.yaml) | method | Lee et al. | 2023 | Mixed-precision floating-point assignment | 0 |  |  |  |
 | [`2023-li-convmlp`](2023-li-convmlp.yaml) | method | Li et al. | 2023 | ConvMLP | 9 | 3 | 3 | 3 |
 | [`2023-li-efficientformerv2`](2023-li-efficientformerv2.yaml) | method | Li et al. | 2023 | EfficientFormerV2 | 11 | 11 |  |  |
 | [`2023-li-kernelwarehouse`](2023-li-kernelwarehouse.yaml) | method | Li and Yao | 2023 | KernelWarehouse | 9 | 9 |  |  |
@@ -761,30 +817,42 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2023-liu-patchdropout`](2023-liu-patchdropout.yaml) | method | Liu et al. | 2023 | PatchDropout | 6 | 3 |  | 3 |
 | [`2023-liu-soft-augmentation`](2023-liu-soft-augmentation.yaml) | method | Liu et al. | 2023 | Soft Augmentation | 12 | 2 | 5 | 5 |
 | [`2023-long-schane`](2023-long-schane.yaml) | method | Long et al. | 2023 | SCHaNe | 2 | 1 |  | 1 |
+| [`2023-lu-tformer`](2023-lu-tformer.yaml) | method | Lu et al. | 2023 | TFormer | 3 | 3 |  |  |
 | [`2023-luo-dynamical-isometry`](2023-luo-dynamical-isometry.yaml) | method | Luo et al. | 2023 | Dynamical isometry based rigorous fair neural architecture search | 2 | 2 |  |  |
 | [`2023-ma-dit`](2023-ma-dit.yaml) | method | Ma et al. | 2023 | DiT | 5 | 5 |  |  |
 | [`2023-munir-mobilevig`](2023-munir-mobilevig.yaml) | method | Munir et al. | 2023 | MobileViG | 4 | 4 |  |  |
 | [`2023-n-sae`](2023-n-sae.yaml) | method | N | 2023 | SaE | 4 |  |  | 4 |
 | [`2023-pan-img2vec`](2023-pan-img2vec.yaml) | method | Pan et al. | 2023 | Img2Vec | 3 | 3 |  |  |
 | [`2023-patro-svt`](2023-patro-svt.yaml) | method | Patro and Agneeswaran | 2023 | SVT | 13 | 11 | 1 | 1 |
+| [`2023-peychev-automated-error-analysis`](2023-peychev-automated-error-analysis.yaml) | comparative | Peychev et al. | 2023 |  | 0 |  |  |  |
+| [`2023-qi-jcc`](2023-qi-jcc.yaml) | method | Qi et al. | 2023 | JCC | 0 |  |  |  |
 | [`2023-qi-lipsformer`](2023-qi-lipsformer.yaml) | method | Qi et al. | 2023 | LipsFormer | 7 | 7 |  |  |
+| [`2023-qian-hvp-mtl`](2023-qian-hvp-mtl.yaml) | method | Qian | 2023 | HVP-MTL | 2 | 2 |  |  |
 | [`2023-quezada-ravitt`](2023-quezada-ravitt.yaml) | method | Quezada et al. | 2023 | RaViTT | 3 | 1 |  | 2 |
 | [`2023-ramesh-mabvit`](2023-ramesh-mabvit.yaml) | method | Ramesh and Ramkumar | 2023 | MABViT | 6 | 6 |  |  |
+| [`2023-ren-d-igpt`](2023-ren-d-igpt.yaml) | method | Ren et al. | 2023 | D-iGPT | 4 | 4 |  |  |
 | [`2023-ren-sg-former`](2023-ren-sg-former.yaml) | method | Ren et al. | 2023 | SG-Former | 6 | 6 |  |  |
 | [`2023-ren-tinymim`](2023-ren-tinymim.yaml) | method | Ren et al. | 2023 | TinyMIM | 4 | 4 |  |  |
 | [`2023-rohlfs-problem-dependent`](2023-rohlfs-problem-dependent.yaml) | comparative | Rohlfs | 2023 |  | 16 | 12 | 4 |  |
+| [`2023-rojas-gomez-sassl`](2023-rojas-gomez-sassl.yaml) | method | Rojas-Gomez et al. | 2023 | SASSL | 1 | 1 |  |  |
+| [`2023-rosales-confidence-based-ensembling`](2023-rosales-confidence-based-ensembling.yaml) | method | Rosales et al. | 2023 | Confidence-based ensembling | 0 |  |  |  |
 | [`2023-ryali-hiera`](2023-ryali-hiera.yaml) | method | Ryali et al. | 2023 | Hiera | 6 | 6 |  |  |
+| [`2023-seo-dckd`](2023-seo-dckd.yaml) | method | Seo et al. | 2023 | DCKD | 14 | 1 | 1 | 12 |
 | [`2023-shahadat-phm`](2023-shahadat-phm.yaml) | method | Shahadat and Maida | 2023 | PHM | 18 |  | 9 | 9 |
 | [`2023-shahadat-rans`](2023-shahadat-rans.yaml) | method | Shahadat and Maida | 2023 | RANs | 16 |  | 8 | 8 |
 | [`2023-shaker-swiftformer`](2023-shaker-swiftformer.yaml) | method | Shaker et al. | 2023 | SwiftFormer | 4 | 4 |  |  |
 | [`2023-shao-tst`](2023-shao-tst.yaml) | method | Shao et al. | 2023 | TST | 12 | 3 |  | 9 |
 | [`2023-shen-deepmad`](2023-shen-deepmad.yaml) | method | Shen et al. | 2023 | DeepMAD | 11 | 11 |  |  |
 | [`2023-shen-ferkd`](2023-shen-ferkd.yaml) | method | Shen | 2023 | FerKD | 5 | 5 |  |  |
+| [`2023-shen-patchmix`](2023-shen-patchmix.yaml) | method | Shen et al. | 2023 | PatchMix | 13 | 3 | 5 | 5 |
 | [`2023-shrivastava-mimkd`](2023-shrivastava-mimkd.yaml) | method | Shrivastava et al. | 2023 | MIMKD | 8 | 1 |  | 7 |
 | [`2023-smith-convnets-match`](2023-smith-convnets-match.yaml) | comparative | Smith et al. | 2023 |  | 2 | 2 |  |  |
+| [`2023-song-semaim`](2023-song-semaim.yaml) | method | Song et al. | 2023 | SemAIM | 6 | 6 |  |  |
+| [`2023-su-m3i-pre-training`](2023-su-m3i-pre-training.yaml) | method | Su et al. | 2023 | M3I Pre-training | 3 | 3 |  |  |
 | [`2023-sun-vvt`](2023-sun-vvt.yaml) | method | Sun et al. | 2023 | VVT | 6 | 4 | 1 | 1 |
 | [`2023-takashima-visual-atoms`](2023-takashima-visual-atoms.yaml) | method | Takashima et al. | 2023 | VisualAtom | 5 | 5 |  |  |
 | [`2023-tan-fmvit`](2023-tan-fmvit.yaml) | method | Tan et al. | 2023 | FMViT | 5 | 5 |  |  |
+| [`2023-tan-m-mae`](2023-tan-m-mae.yaml) | method | Tan et al. | 2023 | M-MAE | 3 | 2 |  | 1 |
 | [`2023-tan-relativenas`](2023-tan-relativenas.yaml) | method | Tan et al. | 2023 | RelativeNAS | 3 | 1 | 1 | 1 |
 | [`2023-tang-elasticvit`](2023-tang-elasticvit.yaml) | method | Tang et al. | 2023 | ElasticViT | 16 | 10 | 3 | 3 |
 | [`2023-tian-resformer`](2023-tian-resformer.yaml) | method | Tian et al. | 2023 | ResFormer | 6 | 6 |  |  |
@@ -804,6 +872,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2023-wang-ma2ml`](2023-wang-ma2ml.yaml) | method | Wang et al. | 2023 | MA2ML | 13 | 9 | 2 | 2 |
 | [`2023-wang-scsc`](2023-wang-scsc.yaml) | method | Wang et al. | 2023 | SCSC | 5 | 5 |  |  |
 | [`2023-wang-transhp-hierarchical`](2023-wang-transhp-hierarchical.yaml) | method | Wang et al. | 2023 | TransHP | 7 | 5 |  | 2 |
+| [`2023-wang-twist`](2023-wang-twist.yaml) | method | Wang et al. | 2023 | TWIST | 3 | 3 |  |  |
 | [`2023-wei-dmformer`](2023-wei-dmformer.yaml) | method | Wei et al. | 2023 | DMFormer | 2 | 2 |  |  |
 | [`2023-wei-sparsifiner`](2023-wei-sparsifiner.yaml) | method | Wei et al. | 2023 | Sparsifiner | 7 | 7 |  |  |
 | [`2023-woo-convnext-v2`](2023-woo-convnext-v2.yaml) | method | Woo et al. | 2023 | ConvNeXt V2 | 8 | 8 |  |  |
@@ -818,22 +887,29 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2023-yang-angleloss`](2023-yang-angleloss.yaml) | method | Yang et al. | 2023 | AngleLoss | 6 | 4 | 2 |  |
 | [`2023-yang-exmobilevit`](2023-yang-exmobilevit.yaml) | method | Yang et al. | 2023 | ExMobileViT | 9 | 9 |  |  |
 | [`2023-yang-nkd-uskd`](2023-yang-nkd-uskd.yaml) | method | Yang et al. | 2023 | NKD and USKD | 17 | 12 |  | 5 |
+| [`2023-yang-sector-patch-embedding`](2023-yang-sector-patch-embedding.yaml) | method | Yang et al. | 2023 | Sector Patch Embedding | 0 |  |  |  |
+| [`2023-yao-asp`](2023-yao-asp.yaml) | method | Yao et al. | 2023 | ASP | 2 | 1 | 1 |  |
 | [`2023-yu-cdarts`](2023-yu-cdarts.yaml) | method | Yu et al. | 2023 | CDARTS | 8 | 5 | 2 | 1 |
 | [`2023-yu-corsd`](2023-yu-corsd.yaml) | method | Yu et al. | 2023 | CORSD | 13 | 3 |  | 10 |
 | [`2023-yu-irepresnet`](2023-yu-irepresnet.yaml) | method | Yu et al. | 2023 | IrepResNet | 5 | 3 | 2 |  |
 | [`2023-yuan-skd`](2023-yuan-skd.yaml) | method | Yuan et al. | 2023 | SKD | 13 | 2 |  | 11 |
 | [`2023-yun-dynamic-mobile-former`](2023-yun-dynamic-mobile-former.yaml) | method | Yun and Ro | 2023 | Dynamic Mobile-Former | 3 | 3 |  |  |
+| [`2023-zeng-mpcvit`](2023-zeng-mpcvit.yaml) | method | Zeng et al. | 2023 | MPCViT | 2 |  | 1 | 1 |
+| [`2023-zhang-adclr`](2023-zhang-adclr.yaml) | method | Zhang et al. | 2023 | ADCLR | 2 | 2 |  |  |
 | [`2023-zhang-emo`](2023-zhang-emo.yaml) | method | Zhang et al. | 2023 | EMO | 4 | 4 |  |  |
 | [`2023-zhang-epsanet`](2023-zhang-epsanet.yaml) | method | Zhang et al. | 2023 | EPSANet | 4 | 4 |  |  |
 | [`2023-zhang-fcaformer`](2023-zhang-fcaformer.yaml) | method | Zhang et al. | 2023 | FcaFormer | 5 | 5 |  |  |
+| [`2023-zhang-positional-label`](2023-zhang-positional-label.yaml) | method | Zhang and Gong | 2023 | Positional label | 10 | 10 |  |  |
 | [`2023-zhang-set-adam`](2023-zhang-set-adam.yaml) | method | Zhang | 2023 | SET-Adam | 5 | 1 | 2 | 2 |
 | [`2023-zhang-tic`](2023-zhang-tic.yaml) | method | Zhang et al. | 2023 | TiC | 5 | 2 |  | 3 |
 | [`2023-zhao-dot`](2023-zhao-dot.yaml) | method | Zhao et al. | 2023 | DOT | 4 | 4 |  |  |
 | [`2023-zhao-mixpro`](2023-zhao-mixpro.yaml) | method | Zhao et al. | 2023 | MixPro | 12 | 12 |  |  |
+| [`2023-zhao-stl`](2023-zhao-stl.yaml) | method | Zhao et al. | 2023 | STL | 4 | 4 |  |  |
 | [`2023-zheng-cagevit`](2023-zheng-cagevit.yaml) | method | Zheng et al. | 2023 | CageViT | 4 | 4 |  |  |
 | [`2023-zheng-cone`](2023-zheng-cone.yaml) | method | Zheng et al. | 2023 | CoNe | 15 | 12 | 1 | 2 |
 | [`2023-zhu-dynamickd`](2023-zhu-dynamickd.yaml) | method | Zhu et al. | 2023 | DynamicKD | 8 | 1 |  | 7 |
 | [`2024-adigun-soft-diamond`](2024-adigun-soft-diamond.yaml) | method | Adigun and Kosko | 2024 | Soft diamond regularizers | 2 |  | 1 | 1 |
+| [`2024-alkhalefi-leoclr`](2024-alkhalefi-leoclr.yaml) | method | Alkhalefi et al. | 2024 | LeOCLR | 2 |  | 1 | 1 |
 | [`2024-annavajjala-dps`](2024-annavajjala-dps.yaml) | method | Annavajjala et al. | 2024 | DpS | 5 | 5 |  |  |
 | [`2024-avery-mobilevigv2`](2024-avery-mobilevigv2.yaml) | method | Avery et al. | 2024 | MobileViGv2 | 4 | 4 |  |  |
 | [`2024-bae-mvformer`](2024-bae-mvformer.yaml) | method | Bae et al. | 2024 | MVFormer | 6 | 6 |  |  |
@@ -843,6 +919,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2024-chen-carelu`](2024-chen-carelu.yaml) | method | Chen and Pan | 2024 | CAReLU | 6 |  |  | 6 |
 | [`2024-chen-pelk`](2024-chen-pelk.yaml) | method | Chen et al. | 2024 | PeLK | 5 | 5 |  |  |
 | [`2024-cui-gpaco`](2024-cui-gpaco.yaml) | method | Cui et al. | 2024 | GPaCo | 4 | 3 |  | 1 |
+| [`2024-cunningham-mrconv`](2024-cunningham-mrconv.yaml) | method | Cunningham et al. | 2024 | MRConv | 3 | 3 |  |  |
 | [`2024-dhakad-sha-cnn`](2024-dhakad-sha-cnn.yaml) | method | Dhakad et al. | 2024 | SHA-CNN | 2 |  | 1 | 1 |
 | [`2024-everett-mcae`](2024-everett-mcae.yaml) | method | Everett et al. | 2024 | MCAE | 2 |  | 2 |  |
 | [`2024-fan-scalekd`](2024-fan-scalekd.yaml) | method | Fan et al. | 2024 | ScaleKD | 11 | 11 |  |  |
@@ -882,6 +959,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2024-miles-vkd`](2024-miles-vkd.yaml) | method | Miles et al. | 2024 | VkD | 8 | 2 |  | 6 |
 | [`2024-morgan-nos`](2024-morgan-nos.yaml) | method | Morgan and Hougen | 2024 | NOS (neural optimizer search) | 20 |  | 10 | 10 |
 | [`2024-munir-greedyvig`](2024-munir-greedyvig.yaml) | method | Munir et al. | 2024 | GreedyViG | 3 | 3 |  |  |
+| [`2024-obadage-re-network`](2024-obadage-re-network.yaml) | comparative | Obadage et al. | 2024 |  | 6 | 6 |  |  |
 | [`2024-ou-fngd`](2024-ou-fngd.yaml) | method | Ou et al. | 2024 | FNGD | 0 |  |  |  |
 | [`2024-papachristodoulou-cfse-cwc`](2024-papachristodoulou-cfse-cwc.yaml) | method | Papachristodoulou et al. | 2024 | CFSE-CwC | 2 |  | 1 | 1 |
 | [`2024-park-aekt`](2024-park-aekt.yaml) | method | Park and Lee | 2024 | AEKT | 17 | 6 |  | 11 |
@@ -907,14 +985,17 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2024-yang-crate-alpha`](2024-yang-crate-alpha.yaml) | method | Yang et al. | 2024 | CRATE-α | 6 | 6 |  |  |
 | [`2024-yao-hiri`](2024-yao-hiri.yaml) | method | Yao et al. | 2024 | HIRI-ViT | 12 | 12 |  |  |
 | [`2024-yin-visiongru`](2024-yin-visiongru.yaml) | method | Yin et al. | 2024 | VisionGRU | 2 | 2 |  |  |
+| [`2024-yoa-imagepiece`](2024-yoa-imagepiece.yaml) | method | Yoa et al. | 2024 | ImagePiece | 6 | 6 |  |  |
 | [`2024-yu-decef`](2024-yu-decef.yaml) | method | Yu et al. | 2024 | DeCEF | 9 | 6 | 3 |  |
 | [`2024-yu-inceptionnext`](2024-yu-inceptionnext.yaml) | method | Yu et al. | 2024 | InceptionNeXt | 5 | 5 |  |  |
 | [`2024-yun-shvit`](2024-yun-shvit.yaml) | method | Yun and Ro | 2024 | SHViT | 6 | 6 |  |  |
+| [`2024-zakarias-bissl`](2024-zakarias-bissl.yaml) | method | Zakarias et al. | 2024 | BiSSL | 5 | 1 | 2 | 2 |
 | [`2024-zhang-bav2`](2024-zhang-bav2.yaml) | method | Zhang et al. | 2024 | BAv2 | 18 | 10 | 4 | 4 |
 | [`2024-zhang-crld`](2024-zhang-crld.yaml) | method | Zhang et al. | 2024 | CRLD | 16 | 4 |  | 12 |
 | [`2024-zhang-eatformer`](2024-zhang-eatformer.yaml) | method | Zhang et al. | 2024 | EATFormer | 10 | 10 |  |  |
 | [`2024-zhang-lakd`](2024-zhang-lakd.yaml) | method | Zhang et al. | 2024 | LAKD | 7 | 1 |  | 6 |
 | [`2024-zhao-ce-nas`](2024-zhao-ce-nas.yaml) | method | Zhao et al. | 2024 | CE-NAS | 4 | 2 | 2 |  |
+| [`2024-zhao-h4h-nas`](2024-zhao-h4h-nas.yaml) | method | Zhao et al. | 2024 | H4H-NAS | 0 |  |  |  |
 | [`2024-zhao-lamoo`](2024-zhao-lamoo.yaml) | method | Zhao et al. | 2024 | LaMOO | 6 | 4 | 2 |  |
 | [`2024-zhao-repnext`](2024-zhao-repnext.yaml) | method | Zhao et al. | 2024 | RepNeXt | 10 | 10 |  |  |
 | [`2024-zhou-rcka`](2024-zhou-rcka.yaml) | method | Zhou et al. | 2024 | RCKA | 11 | 2 |  | 9 |
@@ -934,7 +1015,9 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2025-cheng-sosr`](2025-cheng-sosr.yaml) | method | Cheng et al. | 2025 | SOSR | 13 | 2 |  | 11 |
 | [`2025-dey-hyb-kan`](2025-dey-hyb-kan.yaml) | method | Dey et al. | 2025 | Hyb-KAN ViT | 9 | 9 |  |  |
 | [`2025-digiugno-neural-attention`](2025-digiugno-neural-attention.yaml) | method | DiGiugno and Mahmood | 2025 | Neural Attention | 2 |  | 1 | 1 |
+| [`2025-eisenberg-seg-mil-cbm`](2025-eisenberg-seg-mil-cbm.yaml) | method | Eisenberg et al. | 2025 | SEG-MIL-CBM | 6 | 2 | 2 | 2 |
 | [`2025-fuller-vit-jumbo`](2025-fuller-vit-jumbo.yaml) | method | Fuller et al. | 2025 | ViT+Jumbo | 5 | 5 |  |  |
+| [`2025-gadzicki-smt`](2025-gadzicki-smt.yaml) | method | Gadzicki et al. | 2025 | Sensorimotor Transformer (SMT) | 4 | 4 |  |  |
 | [`2025-gambella-a2m`](2025-gambella-a2m.yaml) | method | Gambella et al. | 2025 | A2M | 14 |  | 7 | 7 |
 | [`2025-gao-d2-mae`](2025-gao-d2-mae.yaml) | method | Gao et al. | 2025 | D2-MAE | 3 | 3 |  |  |
 | [`2025-gong-adaptive-spatial-goodness-encoding`](2025-gong-adaptive-spatial-goodness-encoding.yaml) | method | Gong et al. | 2025 | Adaptive Spatial Goodness Encoding | 7 | 3 | 2 | 2 |
@@ -943,6 +1026,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2025-hasan-evcc-enhanced`](2025-hasan-evcc-enhanced.yaml) | method | Hasan et al. | 2025 | EVCC | 1 |  |  | 1 |
 | [`2025-hatamizadeh-mambavision`](2025-hatamizadeh-mambavision.yaml) | method | Hatamizadeh and Kautz | 2025 | MambaVision | 10 | 10 |  |  |
 | [`2025-hernandez-gvit`](2025-hernandez-gvit.yaml) | method | Hernandez et al. | 2025 | GViT | 2 | 2 |  |  |
+| [`2025-hesse-beyond-accuracy`](2025-hesse-beyond-accuracy.yaml) | comparative | Hesse et al. | 2025 |  | 4 | 4 |  |  |
 | [`2025-huang-partialnet`](2025-huang-partialnet.yaml) | method | Huang et al. | 2025 | PartialNet | 6 | 6 |  |  |
 | [`2025-huang-patnet`](2025-huang-patnet.yaml) | method | Huang et al. | 2025 | PATNet | 6 | 6 |  |  |
 | [`2025-huo-iwin`](2025-huo-iwin.yaml) | method | Huo and Li | 2025 | Iwin | 12 | 12 |  |  |
@@ -950,7 +1034,9 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2025-kang-convnn`](2025-kang-convnn.yaml) | method | Kang and Neto | 2025 | ConvNN | 7 | 7 |  |  |
 | [`2025-khadka-coswin`](2025-khadka-coswin.yaml) | method | Khadka et al. | 2025 | CoSwin | 2 |  | 1 | 1 |
 | [`2025-kim-lut`](2025-kim-lut.yaml) | method | Kim et al. | 2025 | LUT | 3 | 3 |  |  |
+| [`2025-krishna-kamim`](2025-krishna-kamim.yaml) | method | Krishna and Subramanyam | 2025 | KAMIM | 5 | 5 |  |  |
 | [`2025-kutscher-reorder`](2025-kutscher-reorder.yaml) | method | Kutscher et al. | 2025 | REOrder | 2 | 2 |  |  |
+| [`2025-lee-seit-plus-plus`](2025-lee-seit-plus-plus.yaml) | method | Lee et al. | 2025 | SeiT++ | 5 | 5 |  |  |
 | [`2025-li-dvhgnn`](2025-li-dvhgnn.yaml) | method | Li et al. | 2025 | DVHGNN | 4 | 4 |  |  |
 | [`2025-li-geometry-aware-distance`](2025-li-geometry-aware-distance.yaml) | method | Li et al. | 2025 | Geometry-aware distance measure | 4 |  | 1 | 3 |
 | [`2025-li-noprop`](2025-li-noprop.yaml) | method | Li et al. | 2025 | NoProp | 18 |  | 9 | 9 |
@@ -965,6 +1051,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2025-nauen-foraug`](2025-nauen-foraug.yaml) | method | Nauen et al. | 2025 | ForAug | 10 | 10 |  |  |
 | [`2025-oh-orthogonal-residual-update`](2025-oh-orthogonal-residual-update.yaml) | method | Oh et al. | 2025 | Orthogonal Residual Update | 22 | 2 | 10 | 10 |
 | [`2025-patro-spectformer`](2025-patro-spectformer.yaml) | method | Patro et al. | 2025 | SpectFormer | 11 | 11 |  |  |
+| [`2025-pay-spartan`](2025-pay-spartan.yaml) | method | Pay et al. | 2025 | SpaRTAN | 4 | 4 |  |  |
 | [`2025-pu-vca`](2025-pu-vca.yaml) | method | Pu et al. | 2025 | VCA | 10 | 10 |  |  |
 | [`2025-qi-balance-divergence-distillation`](2025-qi-balance-divergence-distillation.yaml) | method | Qi et al. | 2025 | Balance Divergence Distillation | 13 | 2 |  | 11 |
 | [`2025-rao-dnad`](2025-rao-dnad.yaml) | method | Rao et al. | 2025 | DNAD | 16 | 8 | 8 |  |
@@ -993,6 +1080,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2025-xu-ldrld`](2025-xu-ldrld.yaml) | method | Xu et al. | 2025 | LDRLD | 9 | 2 |  | 7 |
 | [`2025-xu-nepa`](2025-xu-nepa.yaml) | method | Xu et al. | 2025 | NEPA | 4 | 4 |  |  |
 | [`2025-xu-s2aformer`](2025-xu-s2aformer.yaml) | method | Xu et al. | 2025 | S2AFormer | 12 | 12 |  |  |
+| [`2025-yang-geometric-illusion`](2025-yang-geometric-illusion.yaml) | method | Yang et al. | 2025 | Geometric illusion auxiliary task | 6 |  |  | 6 |
 | [`2025-yilmaz-efficient-transformations`](2025-yilmaz-efficient-transformations.yaml) | method | Yilmaz et al. | 2025 | Signal processing transformation layers (WHT, DCT, FFT) in ResNet-50 | 9 |  |  | 9 |
 | [`2025-yu-atconv`](2025-yu-atconv.yaml) | method | Yu et al. | 2025 | ATConv | 12 | 12 |  |  |
 | [`2025-zhang-hcnet`](2025-zhang-hcnet.yaml) | method | Zhang and Gong | 2025 | HcNet | 3 | 3 |  |  |
@@ -1007,16 +1095,20 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2025-zhou-rethinking-vision`](2025-zhou-rethinking-vision.yaml) | method | Zhou et al. | 2025 | Re-parameterized ViT (D-arch-l-R) | 18 | 6 | 6 | 6 |
 | [`2025-zhou-siamnas`](2025-zhou-siamnas.yaml) | method | Zhou et al. | 2025 | SiamNAS | 0 |  |  |  |
 | [`2025-zhu-ckd`](2025-zhu-ckd.yaml) | method | Zhu et al. | 2025 | CKD | 13 | 2 |  | 11 |
+| [`2025-zhu-fmce-net`](2025-zhu-fmce-net.yaml) | method | Zhu et al. | 2025 | FMCE-Net++ | 4 |  | 2 | 2 |
 | [`2026-a-fact`](2026-a-fact.yaml) | method | A | 2026 | FAct | 1 | 1 |  |  |
 | [`2026-akazan-vitrm`](2026-akazan-vitrm.yaml) | method | Akazan et al. | 2026 | ViTRM | 10 |  | 5 | 5 |
 | [`2026-albool-pbn`](2026-albool-pbn.yaml) | method | Albool et al. | 2026 | PBN | 7 | 2 | 3 | 2 |
 | [`2026-alharbi-dian-kd`](2026-alharbi-dian-kd.yaml) | method | Alharbi et al. | 2026 | DIAN-KD | 11 | 2 |  | 9 |
 | [`2026-ameer-mfspnet`](2026-ameer-mfspnet.yaml) | method | Ameer et al. | 2026 | MFSPNet | 5 | 1 | 2 | 2 |
+| [`2026-bai-aot-admm`](2026-bai-aot-admm.yaml) | method | Bai et al. | 2026 | AoT-ADMM | 2 |  | 1 | 1 |
 | [`2026-bassam-treemapmix`](2026-bassam-treemapmix.yaml) | method | Bassam et al. | 2026 | TreemapMix | 8 | 4 |  | 4 |
 | [`2026-berreby-canvit`](2026-berreby-canvit.yaml) | method | Berreby et al. | 2026 | CanViT | 2 | 2 |  |  |
 | [`2026-bulat-revit`](2026-bulat-revit.yaml) | method | Bulat et al. | 2026 | reViT | 3 | 3 |  |  |
 | [`2026-chan-hace`](2026-chan-hace.yaml) | method | Chan et al. | 2026 | HACE | 6 |  |  | 6 |
+| [`2026-chauhan-failure-universality`](2026-chauhan-failure-universality.yaml) | comparative | Chauhan | 2026 |  | 0 |  |  |  |
 | [`2026-christensen-ctrl-a`](2026-christensen-ctrl-a.yaml) | method | Christensen et al. | 2026 | ControlAugment (Ctrl-A) | 3 |  | 2 | 1 |
+| [`2026-corti-reds`](2026-corti-reds.yaml) | method | Corti et al. | 2026 | REDS | 3 | 3 |  |  |
 | [`2026-cui-gkl`](2026-cui-gkl.yaml) | method | Cui et al. | 2026 | Generalized Kullback-Leibler Divergence Loss (GKL) | 14 | 3 |  | 11 |
 | [`2026-demidovich-distance-aware-muon`](2026-demidovich-distance-aware-muon.yaml) | method | Demidovich et al. | 2026 | Distance-Aware Muon | 3 |  |  | 3 |
 | [`2026-ding-dct-rep`](2026-ding-dct-rep.yaml) | method | Ding et al. | 2026 | DCT-Rep | 2 | 2 |  |  |
@@ -1034,13 +1126,19 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2026-jiang-ar-kd`](2026-jiang-ar-kd.yaml) | method | Jiang et al. | 2026 | AR-KD | 12 | 2 |  | 10 |
 | [`2026-jung-scalestate`](2026-jung-scalestate.yaml) | method | Jung et al. | 2026 | ScaleState | 2 | 2 |  |  |
 | [`2026-khadka-mfil-mamba`](2026-khadka-mfil-mamba.yaml) | method | Khadka and Santosh | 2026 | MFil-Mamba | 3 | 3 |  |  |
+| [`2026-khazem-msvp`](2026-khazem-msvp.yaml) | method | Khazem | 2026 | Multi-Scale Visual Prompting (MSVP) | 3 |  | 3 |  |
 | [`2026-kong-tailprop`](2026-kong-tailprop.yaml) | method | Kong and Li | 2026 | TailProp | 3 | 3 |  |  |
+| [`2026-kurinov-tape-ml`](2026-kurinov-tape-ml.yaml) | method | Kurinov and Upatov | 2026 | TAPe+ML | 2 | 2 |  |  |
 | [`2026-kyuroson-tide`](2026-kyuroson-tide.yaml) | method | Kyuroson et al. | 2026 | TIDE | 5 | 2 | 1 | 2 |
 | [`2026-lee-softmor`](2026-lee-softmor.yaml) | method | Lee and Park | 2026 | Soft Mixture-of-Recursions (SoftMoR) | 7 | 7 |  |  |
 | [`2026-li-flag`](2026-li-flag.yaml) | method | Li et al. | 2026 | FLaG | 2 |  | 1 | 1 |
 | [`2026-li-regla`](2026-li-regla.yaml) | method | Li et al. | 2026 | ReGLA | 8 | 8 |  |  |
 | [`2026-liu-mg-darts`](2026-liu-mg-darts.yaml) | method | Liu et al. | 2026 | MG-DARTS | 7 | 3 | 2 | 2 |
+| [`2026-liu-star`](2026-liu-star.yaml) | method | Liu et al. | 2026 | STAR | 2 | 2 |  |  |
 | [`2026-lou-a2mamba-attention`](2026-lou-a2mamba-attention.yaml) | method | Lou et al. | 2026 | A2Mamba | 7 | 7 |  |  |
+| [`2026-mishra-xray-visual`](2026-mishra-xray-visual.yaml) | method | Mishra et al. | 2026 | X-Ray Visual | 0 |  |  |  |
+| [`2026-mohammed-gem-fi`](2026-mohammed-gem-fi.yaml) | method | Mohammed et al. | 2026 | GEM-FI | 1 |  | 1 |  |
+| [`2026-osband-horizon-loss`](2026-osband-horizon-loss.yaml) | method | Osband | 2026 | Horizon loss | 12 | 12 |  |  |
 | [`2026-patro-qit`](2026-patro-qit.yaml) | method | Patro and Agneeswaran | 2026 | QiT | 5 | 3 | 1 | 1 |
 | [`2026-patro-rlpf`](2026-patro-rlpf.yaml) | method | Patro and Agneeswaran | 2026 | Riemannian-Lorentz Parameter Fusion (RLPF) | 2 | 1 | 1 |  |
 | [`2026-rahman-wtconv`](2026-rahman-wtconv.yaml) | method | Rahman | 2026 | WTConv | 1 |  | 1 |  |
@@ -1055,6 +1153,7 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2026-singh-ghs`](2026-singh-ghs.yaml) | method | Singh et al. | 2026 | Gaussian-Hermite Sampling (GHS) | 5 |  | 4 | 1 |
 | [`2026-song-psd`](2026-song-psd.yaml) | method | Song et al. | 2026 | PSD | 27 | 15 |  | 12 |
 | [`2026-tareen-unify`](2026-tareen-unify.yaml) | method | Tareen and Yuan | 2026 | UNIFY | 12 |  | 6 | 6 |
+| [`2026-usatyuk-ksse`](2026-usatyuk-ksse.yaml) | method | Usatyuk et al. | 2026 | Kohn-Sham Spectral Embedding (KSSE) | 0 |  |  |  |
 | [`2026-wang-dusam`](2026-wang-dusam.yaml) | method | Wang et al. | 2026 | DuSAM | 2 | 2 |  |  |
 | [`2026-wang-loopsight`](2026-wang-loopsight.yaml) | method | Wang et al. | 2026 | LoopSight | 0 |  |  |  |
 | [`2026-wang-v-hmn`](2026-wang-v-hmn.yaml) | method | Wang et al. | 2026 | V-HMN | 3 | 1 | 1 | 1 |
@@ -1064,7 +1163,10 @@ The works are candidates with an open copy on arXiv (search of 2026-12-26), whic
 | [`2026-xue-smemnas`](2026-xue-smemnas.yaml) | method | Xue et al. | 2026 | SMEMNAS | 9 | 3 | 3 | 3 |
 | [`2026-yan-era`](2026-yan-era.yaml) | method | Yan et al. | 2026 | ERA | 15 | 6 |  | 9 |
 | [`2026-yang-looped-convnext`](2026-yang-looped-convnext.yaml) | method | Yang et al. | 2026 | Looped ConvNeXt | 11 | 11 |  |  |
+| [`2026-ye-dci`](2026-ye-dci.yaml) | method | Ye et al. | 2026 | Divide-and-Conquer Inference (DCI) | 0 |  |  |  |
 | [`2026-ye-ncmi`](2026-ye-ncmi.yaml) | method | Ye et al. | 2026 | Normalized Conditional Mutual Information surrogate loss (NCMI) | 6 | 2 |  | 4 |
+| [`2026-yin-equitok`](2026-yin-equitok.yaml) | method | Yin et al. | 2026 | EquiTok | 7 | 7 |  |  |
 | [`2026-zhang-cas-vit`](2026-zhang-cas-vit.yaml) | method | Zhang et al. | 2026 | CAS-ViT | 8 | 8 |  |  |
 | [`2026-zhang-klein`](2026-zhang-klein.yaml) | method | Zhang et al. | 2026 | Klein-HNN++ | 7 | 2 | 2 | 3 |
 | [`2026-zhang-mhla`](2026-zhang-mhla.yaml) | method | Zhang et al. | 2026 | MHLA | 6 | 6 |  |  |
+| [`2027-harel-when-frequency`](2027-harel-when-frequency.yaml) | comparative | Harel et al. | 2027 |  | 0 |  |  |  |

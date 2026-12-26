@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Scale Visual Prompting for Lightweight Small-Image Classification
+  authors:
+  - Salim Khazem
+  year: 2026
+  venue: IEEE Conference on Artificial Intelligence (CAI)
+  doi: 10.1109/cai68641.2026.11536201
+  arxiv: '2512.03663'
+method: Multi-Scale Visual Prompting (MSVP)
+taxonomy:
+  task: image-classification
+code: https://github.com/salimkhazem/msvp.git
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CNN + MS-VP
+  protocol_stated: No extra data. Resolution 32. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.1
+  source: Table I, CIFAR-10, CNN row, MS-VP column
+  checked: false
+  notes: Trained on 90% of the training set, 10% held out for validation.
+- dataset: CIFAR-10
+  method: ResNet-18 + MS-VP
+  protocol_stated: No extra data. Resolution 32. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.2
+  source: Table I, CIFAR-10, ResNet-18 row, MS-VP column
+  checked: false
+  notes: Trained on 90% of the training set, 10% held out for validation.
+- dataset: CIFAR-10
+  method: ViT-Tiny + MS-VP
+  protocol_stated: No extra data. Resolution 32. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table I, CIFAR-10, ViT-Tiny row, MS-VP column
+  checked: false
+  notes: Trained on 90% of the training set, 10% held out for validation.
+notes: Read arXiv v1. The table also gives MNIST and Fashion-MNIST, which are outside the topic, and the baseline columns without MS-VP, which are not recorded. The models are trained from scratch on the CIFAR-10 training images; the prompt maps are the only added parameters.

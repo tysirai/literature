@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Attention Distillation: self-supervised vision transformer students need more guidance'
+  authors:
+  - Kai Wang
+  - Fei Yang
+  - Joost van de Weijer
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.00944'
+method: AttnDistill
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: AttnDistill ViT-T/16
+  protocol_stated: No extra data. Resolution 224. Distillation from Mugs (ViT-S/16). Self-supervised pre-training, then fine-tuning with all labels. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: AttnDistill ViT-S/16
+  protocol_stated: No extra data. Resolution 224. Distillation from Mugs (ViT-B/16). Self-supervised pre-training, then fine-tuning with all labels. 800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The teacher of the ViT-S/16 student is Mugs (ViT-B/16) in the method section and in the caption of Table 4, but Section 6 says Mugs (ViT-S); the value follows Table 3 and the method section. The k-NN and linear probing results (Tables 1 and 2), the semi-supervised results (Table 4) and the transfer results (Tables 5 and 6) are not recorded.

@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: '[Re] Network Deconvolution'
+  authors:
+  - Rochana R. Obadage
+  - Kumushini Thennakoon
+  - Sarah M. Rajtmajer
+  - Jian Wu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2410.01189'
+method: null
+taxonomy:
+  task: image-classification
+code: https://github.com/lamps-lab/rep-network-deconvolution
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: VGG-11 with BN
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.35
+  source: Table 6 (VGG-11, BN Rep. column, ImageNet top 1)
+  checked: false
+  notes: Reproduced by the paper. The original study's values are not recorded.
+- dataset: ImageNet-1K
+  method: VGG-11 with network deconvolution
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.95
+  source: Table 6 (VGG-11, Deconv Rep. column, ImageNet top 1)
+  checked: false
+  notes: Reproduced by the paper. The original study's values are not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-18 with BN
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.72
+  source: Table 7 (ResNet-18, BN Rep. column, ImageNet top 1)
+  checked: false
+  notes: Reproduced by the paper. The original study's values are not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-18 with network deconvolution
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.58
+  source: Table 7 (ResNet-18, Deconv Rep. column, ImageNet top 1)
+  checked: false
+  notes: Reproduced by the paper. The original study's values are not recorded.
+- dataset: ImageNet-1K
+  method: DenseNet-121 with BN
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.88
+  source: Table 7 (DenseNet-121, BN Rep. column, ImageNet top 1)
+  checked: false
+  notes: Reproduced by the paper. The original study's values are not recorded.
+- dataset: ImageNet-1K
+  method: DenseNet-121 with network deconvolution
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.67
+  source: Table 7 (DenseNet-121, Deconv Rep. column, ImageNet top 1)
+  checked: false
+  notes: Reproduced by the paper. The original study's values are not recorded.
+notes: Read arXiv v1. The paper is a reproduction of the network deconvolution study, which claims better accuracy than batch normalization. Its ImageNet-1K values (Tables 6 and 7, 90 epochs) are recorded. The reproduced CIFAR-10 and CIFAR-100 values (Tables 4 and 5, 60 values per dataset, several of them near 99 percent at 100 epochs where the original study prints values near 94 percent) are not recorded, and neither are the top-5 values and the training times of Tables 8 and 9.
