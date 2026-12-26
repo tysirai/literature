@@ -1,0 +1,126 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CS-Mixer: A Cross-Scale Vision MLP Model with Spatial-Channel Mixing'
+  authors:
+  - Jonathan Cui
+  - David A. Araujo
+  - Suman Saha
+  - Md. Faisal Kabir
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2308.13363'
+method: CS-Mixer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CS-Mixer-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: CS-Mixer-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: CS-Mixer-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: CS-Mixer-L
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 2
+  checked: false
+  notes: The column is headed Accuracy; read as top-1, as the abstract gives 83.2 for CS-Mixer-L.
+- dataset: CIFAR-10
+  method: CS-Mixer-T
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.36
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned on CIFAR-10.
+- dataset: CIFAR-100
+  method: CS-Mixer-T
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.86
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned on CIFAR-100.
+- dataset: CIFAR-10
+  method: CS-Mixer-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.21
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned on CIFAR-10.
+- dataset: CIFAR-100
+  method: CS-Mixer-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.03
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned on CIFAR-100.
+- dataset: CIFAR-10
+  method: CS-Mixer-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.59
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned on CIFAR-10.
+- dataset: CIFAR-100
+  method: CS-Mixer-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.41
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned on CIFAR-100.
+- dataset: CIFAR-10
+  method: CS-Mixer-L
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.63
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned on CIFAR-10.
+- dataset: CIFAR-100
+  method: CS-Mixer-L
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.73
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-1K and fine-tuned on CIFAR-100.
+notes: Read arXiv v2. The other models of Table 2 (MLP-Mixer, gMLP, ConvMLP, Hire-MLP, PoolFormer, S2-MLP, RaftMLP) and the other models of Table 3 are not recorded; Figure 1 and Figure 4 are plots and not recorded. Table 3 applies the recipe of Section 4.1 with changed hyperparameters and gives no epoch count for the transfer.

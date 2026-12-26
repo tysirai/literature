@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Student Helping Teacher: Teacher Evolution via Self-Knowledge Distillation'
+  authors:
+  - Zheng Li
+  - Xiang Li
+  - Lingfeng Yang
+  - Jian Yang
+  - Zhigeng Pan
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.00329'
+method: TESKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: VGG-16 + TESKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.17 over 3 runs.
+- dataset: CIFAR-100
+  method: VGG-19 + TESKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.01
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.22 over 3 runs.
+- dataset: CIFAR-100
+  method: ResNet-18 + TESKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.14
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.11 over 3 runs.
+- dataset: CIFAR-100
+  method: ResNet-34 + TESKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.16 over 3 runs.
+- dataset: CIFAR-100
+  method: SENet-34 + TESKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.97
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.06 over 3 runs.
+- dataset: CIFAR-100
+  method: ResNeXt-18 + TESKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.65
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.12 over 3 runs.
+- dataset: CIFAR-100
+  method: ResNeXt-34 + TESKD
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.77
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.08 over 3 runs.
+- dataset: ImageNet-1K
+  method: ResNet-18 + TESKD
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.14
+  source: Table 2
+  checked: false
+  notes: The paper states means over 3 runs for its evaluations, but Table 2 prints one value.
+notes: Read arXiv v3. The method trains a teacher and its auxiliary students in one stage, with no extra teacher network. Table 1 rows of the baselines (ONE, CS-KD, BYOT, FRSKD) and the variant without feature distillation (Ours w/o F) are not recorded, and neither are the traditional distillation rows of Table 3, whose Ours values repeat Table 1. Table 4 and Table 5 are ablations.

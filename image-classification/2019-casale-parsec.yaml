@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Probabilistic Neural Architecture Search
+  authors:
+  - Francesco Paolo Casale
+  - Jonathan Gordon
+  - Nicolo Fusi
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1902.05116'
+method: PARSEC
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PARSEC (search on small network) + cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.14
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.86. Standard deviation 0.06 over five runs.
+- dataset: CIFAR-10
+  method: PARSEC (fine-tuning on large network) + cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.19
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.81. Standard deviation 0.03 over five runs.
+- dataset: ImageNet-1K
+  method: PARSEC (search small network on CIFAR10)
+  protocol_stated: No extra data. Resolution not stated. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 26.3. Top-5 error 8.4 is not recorded.
+- dataset: ImageNet-1K
+  method: PARSEC (fine-tuning large network on CIFAR10)
+  protocol_stated: No extra data. Resolution not stated. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 26.0. Top-5 error 8.4 is not recorded.
+notes: Read arXiv v1. The rows of other search methods and architectures in Tables 1 and 2, the random-search baseline and the comparison of search costs are not recorded. The ImageNet rows use the networks searched on CIFAR-10, which is no extra data for the ImageNet test set.

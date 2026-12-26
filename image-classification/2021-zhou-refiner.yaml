@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Refiner: Refining Self-attention for Vision Transformers'
+  authors:
+  - Daquan Zhou
+  - Yujun Shi
+  - Bingyi Kang
+  - Weihao Yu
+  - Zihang Jiang
+  - Yuan Li
+  - Xiaojie Jin
+  - Qibin Hou
+  - Jiashi Feng
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.03714'
+method: Refiner
+taxonomy:
+  task: image-classification
+code: https://github.com/zhoudaquan/Refiner_ViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Refined-ViT-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 7
+  checked: false
+  notes: 25M parameters, 7.2B FLOPs as printed.
+- dataset: ImageNet-1K
+  method: Refined-ViT-S384
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 7
+  checked: false
+  notes: Trained at 224 and fine-tuned at the test resolution 384 (Appendix A.2). 24.5B FLOPs as printed.
+- dataset: ImageNet-1K
+  method: Refined-ViT-M
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 7
+  checked: false
+  notes: 55M parameters, 13.5B FLOPs as printed.
+- dataset: ImageNet-1K
+  method: Refined-ViT-M384
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 7
+  checked: false
+  notes: Trained at 224 and fine-tuned at the test resolution 384 (Appendix A.2). 49.2B FLOPs as printed.
+- dataset: ImageNet-1K
+  method: Refined-ViT-L
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 7
+  checked: false
+  notes: 81M parameters, 19.1B FLOPs as printed.
+- dataset: ImageNet-1K
+  method: Refined-ViT-L384
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 7
+  checked: false
+  notes: Trained at 224 and fine-tuned at the test resolution 384 (Appendix A.2). 69.1B FLOPs as printed.
+- dataset: ImageNet-1K
+  method: Refined-ViT-L448
+  protocol_stated: No extra data. Resolution 448. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 7
+  checked: false
+  notes: Trained at 224 and fine-tuned at the test resolution 448 (Appendix A.2). 98.0B FLOPs as printed.
+notes: Read arXiv v1. The seven rows are the Refined-ViT models of Table 7, each with its training and test size. The CNN and transformer rows of Table 7, the ImageNet Real column, the ablations of Tables 1 to 4 and 11 and the RFC results of Table 5 are not recorded. The text gives 86% for the 448 model, and Table 7 prints 85.9.

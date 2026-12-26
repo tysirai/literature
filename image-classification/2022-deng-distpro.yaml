@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DistPro: Searching A Fast Knowledge Distillation Process via Meta Optimization'
+  authors:
+  - Xueqing Deng
+  - Dawei Sun
+  - Shawn Newsam
+  - Peng Wang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.05547'
+method: DistPro
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-16-2 + DistPro
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.36
+  source: Table 1
+  checked: false
+  notes: Variance 0.005 in the table. The process was searched on a split of the CIFAR-100 training set.
+- dataset: CIFAR-100
+  method: ShuffleNet-v1 + DistPro
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.24
+  source: Table 1
+  checked: false
+  notes: Variance 0.063 in the table. The process was searched on a split of the CIFAR-100 training set.
+- dataset: CIFAR-100
+  method: ShuffleNet-v1 + DistPro
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.18
+  source: Table 1
+  checked: false
+  notes: Variance 0.047 in the table. The process was searched on a split of the CIFAR-100 training set.
+- dataset: CIFAR-100
+  method: ShuffleNet-v2 + DistPro
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.54
+  source: Table 1
+  checked: false
+  notes: Variance 0.059 in the table. The process was searched on a split of the CIFAR-100 training set.
+- dataset: CIFAR-100
+  method: ResNet20 + DistPro
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.03
+  source: Table 1
+  checked: false
+  notes: Variance 0.022 in the table. The process was searched on a split of the CIFAR-100 training set.
+- dataset: CIFAR-100
+  method: ResNet32 + DistPro
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.74
+  source: Table 1
+  checked: false
+  notes: Variance 0.011 in the table. The process was searched on a split of the CIFAR-100 training set.
+- dataset: ImageNet-1K
+  method: MobileNet + DistPro
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 73.26
+  source: Table 4 (a)
+  checked: false
+  notes: The process was searched on Tiny-ImageNet for 20 epochs. The data of the teacher is not stated.
+- dataset: ImageNet-1K
+  method: ResNet18 + DistPro
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 71.89
+  source: Table 4 (b)
+  checked: false
+  notes: The process was searched on Tiny-ImageNet for 20 epochs. The data of the teacher is not stated.
+- dataset: ImageNet-1K
+  method: DeiT-tiny + DistPro
+  protocol_stated: No extra data. Resolution not stated. Distillation from ViT-B.
+  protocol_id: null
+  metric: accuracy
+  value: 73.51
+  source: Table 4 (c)
+  checked: false
+  notes: The process was searched on Tiny-ImageNet for 20 epochs. The data of the teacher is not stated.
+notes: Read the arXiv copy downloaded on 2026-12-26. The text has no arXiv stamp. Table 2 (epochs to reach the same accuracy), Table 3 (transfer of the searched process), the Top-5 values of Table 4 and Tables 5 to 7 (segmentation, depth estimation, ablation) are not recorded, and so are the rows of other methods.

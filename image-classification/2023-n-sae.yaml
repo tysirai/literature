@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Squeeze aggregated excitation network
+  authors:
+  - Mahendran N
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2308.13343'
+method: SaE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: SaE Resnet
+  protocol_stated: No extra data. Resolution 224. 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 6.07
+  source: Table 2
+  checked: false
+  notes: Printed as Top-1 with Top-5 8.65 in the same row, not recorded. The value is close to chance for 100 classes.
+- dataset: CIFAR-100
+  method: BLresnet + SaE
+  protocol_stated: No extra data. Resolution 224. 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 29.55
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Aggregated resnet + SaE
+  protocol_stated: No extra data. Resolution 224. 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 5.71
+  source: Table 2
+  checked: false
+  notes: The value is close to chance for 100 classes.
+- dataset: CIFAR-100
+  method: BL Aggregated resnet + SaE module
+  protocol_stated: No extra data. Resolution 224. 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 28.39
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The ImageNet results of Table 3 use a modified ImageNet with 250 training images per class, which is not ImageNet-1K, so they are not recorded. The rows without the SaE module (baselines, SE variants) of Table 2 are not recorded, and the paper does not state an ImageNet-1K result.

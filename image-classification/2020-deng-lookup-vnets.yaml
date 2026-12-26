@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Deep Collective Learning: Learning Optimal Inputs and Weights Jointly in Deep Neural Networks'
+  authors:
+  - Xiang Deng
+  - ' Zhongfei'
+  - ' Zhang'
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2009.07988'
+method: Lookup-VNets
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-20 + Lookup-VNets (dim 1)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.52
+  source: Table I
+  checked: false
+- dataset: CIFAR-10
+  method: VGG-16 + Lookup-VNets (dim 1)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.29
+  source: Table I
+  checked: false
+- dataset: CIFAR-10
+  method: WRN-40-4 + Lookup-VNets (dim 1)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.26
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20 + Lookup-VNets (dim 1)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.37
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-16 + Lookup-VNets (dim 1)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.17
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-4 + Lookup-VNets (dim 1)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + Lookup-VNets (dim 1)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.1
+  source: Table III
+  checked: false
+  notes: Validation accuracy. Standard ResNet-18 at 69.4 is a baseline and not recorded. Adds 768 parameters.
+- dataset: ImageNet-1K
+  method: ResNet-34 + Lookup-VNets (dim 1)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.4
+  source: Table III
+  checked: false
+  notes: Validation accuracy. Standard ResNet-34 at 73.0 is a baseline and not recorded. Adds 768 parameters.
+notes: Read arXiv v1. The standard DNN rows (baselines), the Tiny ImageNet results (Table II), the other vector dimensions of Tables I, the compressed color spaces (Tables IV and V) and the cross-network tables (VI and VII) are not recorded. The paper uses vector dimension 1 for its main ImageNet result (Table III), and the dimension 1 values of Table I are recorded for the CIFAR rows. The text states that every experiment is repeated three times and the average is reported.

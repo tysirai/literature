@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Residual Knowledge Distillation
+  authors:
+  - Mengya Gao
+  - Yujun Shen
+  - Quanquan Li
+  - Chen Change Loy
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2002.09168'
+method: RKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: RKD (ResNet-18)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 72.82
+  source: Table 3
+  checked: false
+  notes: Student ResNet-18 at 1.6888 GFLOPs.
+- dataset: CIFAR-100
+  method: RKD + AT (ResNet-18)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 72.96
+  source: Table 3
+  checked: false
+  notes: Student ResNet-18 at 1.6888 GFLOPs.
+- dataset: ImageNet-1K
+  method: RKD (ResNet-18)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 71.46
+  source: Table 3
+  checked: false
+  notes: Student ResNet-18 at 1.6888 GFLOPs.
+- dataset: ImageNet-1K
+  method: RKD + AT (ResNet-18)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 71.54
+  source: Table 3
+  checked: false
+  notes: Student ResNet-18 at 1.6888 GFLOPs.
+notes: Read arXiv v1. The paper is a knowledge distillation method, and only its RKD rows of Table 3 are recorded; the teacher and the KD, FitNets and AT rows of that table are not recorded. The ablations of Tables 1 and 2 on ImageNet are not recorded. The implementation details give 100 epochs without naming a dataset, so no epoch count is recorded.

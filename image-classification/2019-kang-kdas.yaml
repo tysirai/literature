@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Oracle Knowledge Distillation with Neural Architecture Search
+  authors:
+  - Minsoo Kang
+  - Jonghwan Mun
+  - Bohyung Han
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.13019'
+method: KDAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: KDAS, ResNet-110
+  protocol_stated: No extra data. Resolution 32. Distillation from an ensemble teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 79.01
+  source: Table 3
+  checked: false
+  notes: Plus or minus 0.28 in the table. Architecture searched on CIFAR-100 with the oracle distillation loss.
+- dataset: CIFAR-100
+  method: KDAS, WideResNet-40-1
+  protocol_stated: No extra data. Resolution 32. Distillation from an ensemble teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 3
+  checked: false
+  notes: Plus or minus 0.25 in the table.
+- dataset: CIFAR-100
+  method: KDAS, WideResNet-16-2
+  protocol_stated: No extra data. Resolution 32. Distillation from an ensemble teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 77.83
+  source: Table 3
+  checked: false
+  notes: Plus or minus 0.23 in the table.
+- dataset: CIFAR-100
+  method: KDAS, WideResNet-16-4
+  protocol_stated: No extra data. Resolution 32. Distillation from an ensemble teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 79.79
+  source: Table 3
+  checked: false
+  notes: Plus or minus 0.24 in the table.
+notes: Read arXiv v1. Table 2 is an ablation and Table 4 compares with other distillation methods under a single ResNet-110 teacher; neither is recorded. The TinyImageNet results are outside the topic. The main experiments use an ensemble of five ResNet-32 models as the teacher; the teacher row of Table 3 is printed with its own memory.

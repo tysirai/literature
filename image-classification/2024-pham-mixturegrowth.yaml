@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MixtureGrowth: Growing Neural Networks by Recombining Learned Parameters'
+  authors:
+  - Chau Pham
+  - Piotr Teterwak
+  - Soren Nelson
+  - Bryan A. Plummer
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv57701.2024.00278
+  arxiv: '2311.04251'
+method: MixtureGrowth
+taxonomy:
+  task: image-classification
+code: https://github.com/chaudatascience/mixturegrowth
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-10 + MixtureGrowth
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.66
+  source: Table 1 (b)
+  checked: false
+  notes: Cost 0.45X FLOPs of the target network.
+- dataset: CIFAR-100
+  method: WRN-28-10 + MixtureGrowth
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 1 (b)
+  checked: false
+  notes: Cost 0.45X FLOPs of the target network.
+- dataset: ImageNet-1K
+  method: ResNet-50 + MixtureGrowth
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.51
+  source: Table 1 (b)
+  checked: false
+  notes: Cost 0.35X FLOPs of the target network.
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper records the MixtureGrowth row of its network growing comparison (Table 1 b), with the FLOPs of the grown network. The target and small networks trained from scratch (Table 1 a), the other growing methods, the variant without fusion, the growth point, coefficient and template ablations (Tables 2 to 6) are not recorded.

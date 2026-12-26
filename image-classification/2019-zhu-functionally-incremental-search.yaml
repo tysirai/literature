@@ -1,0 +1,149 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking the Number of Channels for the Convolutional Neural Network
+  authors:
+  - Hui Zhu
+  - Zhulin An
+  - Chuanguang Yang
+  - Xiaolong Hu
+  - Kaiqiang Xu
+  - Yongjun Xu
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1909.01861'
+method: Functionally incremental search
+taxonomy:
+  task: image-classification
+code: https://github.com/Search-Width/Search-the-Number-of-Channels
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 modified (6.98M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.31
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.69.
+- dataset: CIFAR-10
+  method: ResNet-18 modified (9.94M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.6
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.40.
+- dataset: CIFAR-10
+  method: ResNet-18 modified (10.57M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.57
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.43.
+- dataset: CIFAR-10
+  method: ResNet-18 modified, decreasing channels (9.96M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.46
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 3.54.
+- dataset: CIFAR-10
+  method: ResNet-34 modified (13.00M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.61
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.39.
+- dataset: CIFAR-10
+  method: VGG-16 modified (7.24M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.57
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 5.43.
+- dataset: CIFAR-10
+  method: SE-ResNet-50 modified (11.96M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.62
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.38.
+- dataset: CIFAR-10
+  method: PyramidNet-110 modified, fluctuating channels (3.86M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.46
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.54.
+- dataset: CIFAR-100
+  method: ResNet-18 modified (6.98M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 20.60.
+- dataset: CIFAR-100
+  method: ResNet-18 modified (9.94M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.26
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 20.74.
+- dataset: CIFAR-100
+  method: ResNet-18 modified (10.57M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.54
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 20.46.
+- dataset: CIFAR-100
+  method: ResNet-34 modified (13.00M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.56
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.44.
+- dataset: CIFAR-100
+  method: VGG-16 modified (7.24M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.15
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 27.85.
+- dataset: CIFAR-100
+  method: SE-ResNet-50 modified (11.96M params)
+  protocol_stated: No extra data. Resolution 32. 511 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.03
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 19.97.
+notes: Read arXiv v1. The modified networks of Tables 1 to 3 are recorded, and their original networks, retrained by the authors as baselines, are not. The increasing-channel ResNet-18 of Table 2 repeats the second ResNet-18 row of Table 1, so it is not recorded twice. Training uses Cutout for all networks, which the protocol does not list. The channel tables of Table 4 and the fixed-rule rows of Tables 2 and 3 are not recorded.

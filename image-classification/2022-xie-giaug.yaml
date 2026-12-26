@@ -1,0 +1,31 @@
+schema: literature/1
+paper:
+  type: method
+  title: Architecture Augmentation for Performance Predictor Based on Graph Isomorphism
+  authors:
+  - Xiangning Xie
+  - Yuqiao Liu
+  - Yanan Sun
+  - Mengjie Zhang
+  - Kay Chen Tan
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.00987'
+method: GIAug
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: RFGIAug
+  protocol_stated: No extra data. Resolution not stated. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.4
+  source: Table VII
+  checked: false
+  notes: The cell was searched on CIFAR-10 (the search dataset) and transferred to ImageNet, as the NAS community does. The column is printed as Test(%); the text calls it test accuracy, and top-1 is not named. The DARTS, NASNet-A and AmoebaNet rows are cited and not recorded.
+notes: Read arXiv v1. The paper proposes GIAug, an architecture augmentation based on graph isomorphism for performance predictors in NAS. The only ImageNet result is the network found by RFGIAug on the DARTS search space, whose cell was searched on CIFAR-10 and whose network was trained from scratch on ImageNet. The accuracies of the NAS-Bench-101 and NAS-Bench-201 experiments are benchmark lookups and are not recorded.

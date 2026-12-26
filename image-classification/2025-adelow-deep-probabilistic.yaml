@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Probabilistic Supervision for Image Classification
+  authors:
+  - Anton Adelöw
+  - Matteo Gamba
+  - Atsuto Maki
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2512.24162'
+method: Deep Probabilistic Supervision (DPS)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + DPS
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.61
+  source: Table 1
+  checked: false
+  notes: Std 0.11.
+- dataset: CIFAR-10
+  method: DenseNet-121 + DPS
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.15
+  source: Table 1
+  checked: false
+  notes: Std 0.11.
+- dataset: CIFAR-10
+  method: ViT-B/16 + DPS
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Mean of 3 runs. 40 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.34
+  source: Table 1
+  checked: false
+  notes: Std 0.01.
+- dataset: CIFAR-100
+  method: ResNet-50 + DPS
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.41
+  source: Table 1
+  checked: false
+  notes: Std 0.27.
+- dataset: CIFAR-100
+  method: DenseNet-169 + DPS
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.06
+  source: Table 1
+  checked: false
+  notes: Std 0.09.
+- dataset: CIFAR-100
+  method: ViT-B/16 + DPS
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Mean of 3 runs. 40 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.52
+  source: Table 1
+  checked: false
+  notes: Std 0.21.
+- dataset: ImageNet-1K
+  method: ResNet-152 + DPS
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 1
+  checked: false
+  notes: Std 0.10.
+- dataset: ImageNet-1K
+  method: DenseNet-264 + DPS
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.94
+  source: Table 1
+  checked: false
+  notes: Std 0.13.
+notes: Read arXiv v3. The DPS column of the main comparison (Table 1) is recorded for each backbone, with the deviation of three runs in the result notes. The other columns (LS, TE, DLB, PS-KD, KD, the ensemble) are compared methods and are not recorded. TinyImageNet, the CutMix and CutOut runs (Table 5), the calibration, corruption, label-noise and out-of-distribution results are not recorded. The ViT-B/16 is pre-trained on ImageNet-1K (Appendix A.1), so its CIFAR rows carry that extra data.

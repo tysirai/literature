@@ -1,0 +1,156 @@
+schema: literature/1
+paper:
+  type: method
+  title: Perturbed Gradients Updating within Unit Space for Deep Learning
+  authors:
+  - Ching-Hsun Tseng
+  - Hsueh-Cheng Liu
+  - Shin-Jye Lee
+  - Xiaojun Zeng
+  year: 2022
+  venue: International Joint Conference on Neural Networks (IJCNN)
+  doi: 10.1109/ijcnn55064.2022.9892245
+  arxiv: '2110.00199'
+method: PUGD
+taxonomy:
+  task: image-classification
+code: https://github.com/hanktseng131415go/PUGD
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PUGD + VGG-16
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.6
+  source: Table IV
+  checked: false
+  notes: Standard deviation 0.06 over three runs. Epoch count follows the setting of Section IV.A.1.
+- dataset: CIFAR-10
+  method: PUGD + ResNet-18
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.91
+  source: Table IV
+  checked: false
+  notes: Standard deviation 0.01 over three runs.
+- dataset: CIFAR-10
+  method: PUGD + DenseNet-121
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.03
+  source: Table IV
+  checked: false
+  notes: Standard deviation 0.02 over three runs. Growth rate 16, as the table footnote says.
+- dataset: CIFAR-10
+  method: PUGD + UPANet-16
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.41
+  source: Table IV
+  checked: false
+  notes: Standard deviation 0.02 over three runs.
+- dataset: CIFAR-100
+  method: PUGD + VGG-16
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.77
+  source: Table V
+  checked: false
+  notes: Standard deviation 0.09 over three runs. Epoch count follows the setting of Section IV.A.1.
+- dataset: CIFAR-100
+  method: PUGD + ResNet-18
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.46
+  source: Table V
+  checked: false
+  notes: Standard deviation 0.07 over three runs.
+- dataset: CIFAR-100
+  method: PUGD + DenseNet-121
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.77
+  source: Table V
+  checked: false
+  notes: Standard deviation 0.04 over three runs. Growth rate 16, as the table footnote says.
+- dataset: CIFAR-100
+  method: PUGD + UPANet-16
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.19
+  source: Table V
+  checked: false
+  notes: Standard deviation 0.06 over three runs.
+- dataset: CIFAR-10
+  method: PUGD + ResNet-18 (fine-tuned)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.46
+  source: Table I
+  checked: false
+  notes: Fine-tuned from ImageNet-1K weights, learning rate 0.01 as printed in the row label.
+- dataset: CIFAR-10
+  method: PUGD + ResNet-50 (fine-tuned)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.95
+  source: Table I
+  checked: false
+  notes: Fine-tuned from ImageNet-1K weights, learning rate 0.01 as printed in the row label.
+- dataset: CIFAR-10
+  method: PUGD + ResNet-101 (fine-tuned)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.4
+  source: Table I
+  checked: false
+  notes: Fine-tuned from ImageNet-1K weights, learning rate 0.01 as printed in the row label.
+- dataset: CIFAR-10
+  method: PUGD + ResNet-152 (fine-tuned)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.5
+  source: Table I
+  checked: false
+  notes: Fine-tuned from ImageNet-1K weights, learning rate 0.01 as printed in the row label.
+- dataset: CIFAR-10
+  method: PUGD + ViT-B/16 (fine-tuned)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.13
+  source: Table I
+  checked: false
+  notes: Learning rate 0.001. The asterisk in the table refers to a leaderboard check dated June 29, 2021, as printed.
+- dataset: CIFAR-10
+  method: PUGD + DeiT-B/16 (fine-tuned)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.74
+  source: Table I
+  checked: false
+  notes: Learning rate 0.005.
+- dataset: CIFAR-100
+  method: PUGD + ViT-B/16 (fine-tuned)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.95
+  source: Table II
+  checked: false
+  notes: Learning rate 0.001. The asterisk refers to the leaderboard check of June 29, 2021, as printed.
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper proposes an optimizer (PUGD) and records its rows per backbone. The cited SAM row of Tables I and II, the optimizer rows of Tables IV and V (SGD, Adagrad, UGD, NGD-CW, AMP, SAM, ASAM), the Tiny ImageNet results of Table III and the Overall and Average columns are not recorded. The text layer garbles Tables I and II, so their values were read from the rendered text of the table.

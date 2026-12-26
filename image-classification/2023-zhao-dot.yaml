@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DOT: A Distillation-Oriented Trainer'
+  authors:
+  - Borui Zhao
+  - Quan Cui
+  - Renjie Song
+  - Jiajun Liang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00569
+  arxiv: '2307.08436'
+method: DOT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileNetV1 + KD+DOT
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet-50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.09
+  source: Table 3 (c)
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV1 + DKD+DOT
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet-50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.33
+  source: Table 3 (c)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + KD+DOT
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet-34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.72
+  source: Table 3 (c)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + DKD+DOT
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet-34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.03
+  source: Table 3 (c)
+  checked: false
+notes: Read arXiv v1. The rows are the KD+DOT and DKD+DOT rows of Table 3 (c), with the student as the backbone. The rows of KD, AT, OFD, CRD and DKD alone, the teacher accuracies, and the CIFAR-100 and Tiny-ImageNet rows of Table 3 (a) and (b) are not recorded. The paper says the code will be made publicly available, and it prints no link.

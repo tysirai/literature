@@ -1,0 +1,155 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Explicit Knowledge Transfer for Knowledge Distillation
+  authors:
+  - Hyungkeun Park
+  - Jong-Seok Lee
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.01679'
+method: AEKT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: AEKT (ResNet56 to ResNet20)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.15
+  source: Table 1, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (ResNet110 to ResNet32)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.29
+  source: Table 1, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (ResNet32x4 to ResNet8x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.03
+  source: Table 1, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (WRN-40-2 to WRN-16-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.34
+  source: Table 1, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (WRN-40-2 to WRN-40-1)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.11
+  source: Table 1, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (VGG13 to VGG8)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.79
+  source: Table 1, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (ResNet32x4 to ShuffleNet-V1)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.03
+  source: Table 2, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (WRN-40-2 to ShuffleNet-V1)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.21
+  source: Table 2, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (VGG13 to MobileNet-V2)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.41
+  source: Table 2, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (ResNet50 to MobileNet-V2)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.09
+  source: Table 2, row AEKT
+  checked: false
+- dataset: CIFAR-100
+  method: AEKT (ResNet32x4 to ShuffleNet-V2)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.39
+  source: Table 2, row AEKT
+  checked: false
+- dataset: ImageNet-1K
+  method: AEKT (ResNet34 to ResNet18)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.86
+  source: Table 3, row AEKT
+  checked: false
+- dataset: ImageNet-1K
+  method: AEKT (ResNet50 to MobileNet-V1)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.3
+  source: Table 3, row AEKT
+  checked: false
+- dataset: ImageNet-1K
+  method: AEKT (DeiT-T to ResNet18)
+  protocol_stated: No extra data. Resolution not stated. Distillation from DeiT-T. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.2
+  source: Table 4, row AEKT
+  checked: false
+- dataset: ImageNet-1K
+  method: AEKT (DeiT-T to MobileNet-V1)
+  protocol_stated: No extra data. Resolution not stated. Distillation from DeiT-T. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.25
+  source: Table 4, row AEKT
+  checked: false
+- dataset: ImageNet-1K
+  method: AEKT (Swin-T to ResNet18)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-T. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.43
+  source: Table 4, row AEKT
+  checked: false
+- dataset: ImageNet-1K
+  method: AEKT (Swin-T to MobileNet-V1)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-T. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.62
+  source: Table 4, row AEKT
+  checked: false
+notes: Read arXiv v2. AEKT is a logit-based knowledge distillation method, evaluated on CIFAR-100 and ImageNet with the teacher models of DKD. The AEKT rows of Tables 1 to 4 are recorded (11 rows on CIFAR-100, 6 on ImageNet-1K). The compared methods, the variant without task serialization and the ablations are not recorded. The text reports a tuned ImageNet value of 72.20 for ResNet34 to ResNet18, which is not in a table and is not recorded.

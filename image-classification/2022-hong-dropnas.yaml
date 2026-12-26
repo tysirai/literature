@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DropNAS: Grouped Operation Dropout for Differentiable Architecture Search'
+  authors:
+  - Weijun Hong
+  - Guilin Li
+  - Weinan Zhang
+  - Ruiming Tang
+  - Yunhe Wang
+  - Zhenguo Li
+  - Yong Yu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.11679'
+method: DropNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/wiljohnhong/DropNAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DropNAS
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.74
+  source: Table 1, DropNAS3 (value 2.26); text of the paper
+  checked: false
+  notes: Printed as top-1 error 2.26. The architecture was searched on CIFAR-10 and is the best one found, as the text says. The mean over eight seeds is in the next row. Without AutoAugment.
+- dataset: CIFAR-10
+  method: DropNAS
+  protocol_stated: No extra data. Resolution 32. Mean of 8 runs. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.42
+  source: Table 1, DropNAS3 (2.58 ± 0.14)
+  checked: false
+  notes: Printed as top-1 error 2.58. Mean of eight seeds; the standard deviation is 0.14. Searched on CIFAR-10.
+- dataset: CIFAR-10
+  method: DropNAS (Augmented)
+  protocol_stated: No extra data. Resolution 32. Trained for 1200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.12
+  source: Table 1, DropNAS (Augmented) (value 1.88)
+  checked: false
+  notes: Printed as top-1 error 1.88. Trained with AutoAugment for 1,200 epochs. Searched on CIFAR-10.
+- dataset: CIFAR-100
+  method: DropNAS
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.61
+  source: Table 2, DropNAS3 (value 16.39); text of the paper
+  checked: false
+  notes: Printed as top-1 error 16.39. The architecture was searched on CIFAR-100 and is the best one found, as the text says. The mean over eight seeds is in the next row. Without AutoAugment.
+- dataset: CIFAR-100
+  method: DropNAS
+  protocol_stated: No extra data. Resolution 32. Mean of 8 runs. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.05
+  source: Table 2, DropNAS3 (16.95 ± 0.41)
+  checked: false
+  notes: Printed as top-1 error 16.95. Mean of eight seeds; the standard deviation is 0.41. Searched on CIFAR-100.
+- dataset: CIFAR-100
+  method: DropNAS (Augmented)
+  protocol_stated: No extra data. Resolution 32. Trained for 1200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 2, DropNAS (Augmented) (value 14.10)
+  checked: false
+  notes: Printed as top-1 error 14.10. Trained with AutoAugment for 1,200 epochs. Searched on CIFAR-100.
+- dataset: ImageNet-1K
+  method: DropNAS (CIFAR-10)
+  protocol_stated: No extra data. Resolution 224. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 3, DropNAS (CIFAR-10), Top-1 column (value 23.4)
+  checked: false
+  notes: Printed as top-1 error 23.4. The architecture was searched on CIFAR-10 and trained on ImageNet with AutoAugment, mixup, SE, an auxiliary tower and label smoothing,. 5.7M parameters.
+- dataset: ImageNet-1K
+  method: DropNAS (CIFAR-100)
+  protocol_stated: No extra data. Resolution 224. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 3, DropNAS (CIFAR-100), Top-1 column (value 23.5)
+  checked: false
+  notes: Printed as top-1 error 23.5. The architecture was searched on CIFAR-100 and trained on ImageNet with the same recipe as the CIFAR-10 one. 6.1M parameters.
+notes: Read arXiv v1. The paper is a search method for differentiable architecture search; its CIFAR-10 and CIFAR-100 networks are trained in full, and its ImageNet rows are the architectures found on CIFAR-10 and CIFAR-100 trained on ImageNet. The rows of the other NAS methods in Tables 1 to 3 are cited values and are not recorded, and so are the ablation and search-space results of the paper.

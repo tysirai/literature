@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RaViTT: Random Vision Transformer Tokens'
+  authors:
+  - Felipe A. Quezada
+  - Carlos F. Navarro
+  - Cristian Muñoz
+  - Manuel Zamorano
+  - Jorge Jara-Wilde
+  - Violeta Chang
+  - Cristóbal A. Navarro
+  - Mauricio Cerda
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2306.10959'
+method: RaViTT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-S/16 + RaViTT (Mode A, r = 4)
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 59.86
+  source: Table 5, column ImageNet-1k, row RaViTT [r = 4]; Table 1, Mode A r = 4
+  checked: false
+  notes: Inference 22.6 GFLOPs as printed.
+- dataset: CIFAR-100
+  method: ViT-S/16 + RaViTT (Mode A, r = 1)
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 58.69
+  source: Table 2, Mode A column, row r = 1
+  checked: false
+  notes: Differs from Table 5, which gives 59.74 for CIFAR-100 at r = 1. Inference 4.6 GFLOPs as printed.
+- dataset: CIFAR-100
+  method: ViT-S/16 + RaViTT (Mode B, r = 1)
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 60.16
+  source: Table 2, Mode B column, row r = 1
+  checked: false
+  notes: Differs from Table 5, which gives 59.74 for CIFAR-100 at r = 1. Inference 4.6 GFLOPs as printed.
+notes: 'Read arXiv v1. RaViTT trains a ViT with a random subset of its tokens (r times the base length of 196); Mode A samples at training and test time, Mode B uses the ViT backbone sampling at test time. Table 5 gives the best RaViTT setting per dataset; its ImageNet-1K value and its CIFAR-100 value are recorded. The CIFAR-100 value of Table 5 is labelled r = 1, but Table 2 gives 58.69 for Mode A at r = 1, 60.16 for Mode B at r = 1 and 59.74 for Mode A at r = 2, so the two rows for r = 1 from Table 2 are recorded as well. The r sweeps of Tables 1 and 2, the RaViTT with RandAugment and the RaViTT with RandAugment and MixUp rows of Table 5 and the ViT-S/16 baseline rows are not recorded. G. CANCER-3 and DeFungi are not recorded. The value 59.74 of Table 5 is not recorded: its mode is not named, and Table 2 prints it for Mode A at r = 2.'

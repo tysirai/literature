@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HS-ResNet: Hierarchical-Split Block on Convolutional Neural Network'
+  authors:
+  - Pengcheng Yuan
+  - Shufei Lin
+  - Cheng Cui
+  - Yuning Du
+  - Ruoyu Guo
+  - Dongliang He
+  - Errui Ding
+  - Shumin Han
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2010.07621'
+method: HS-ResNet
+taxonomy:
+  task: image-classification
+code: https://github.com/PaddlePaddle/PaddleClas
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: HS-ResNet50
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 1
+  checked: false
+  notes: Top-5 accuracy 95.09 not recorded. 27.00M parameters. Trained without the extra tricks of the starred row.
+- dataset: ImageNet-1K
+  method: HS-ResNet50 with CutMix, RandAugment and Random Erasing
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.28
+  source: Table 1
+  checked: false
+  notes: 'The starred row of Table 1: CutMix, RandAugment and Random Erasing, training for 300 epochs. Top-5 accuracy 95.53 not recorded.'
+notes: Read arXiv v1. Table 1 gives the two HS-ResNet50 rows recorded here; the cited models of Table 1 are not recorded. The width and groups study of Table 4 is an ablation and is not recorded. The COCO detection and instance segmentation results (Tables 2 and 3) and the Cityscapes segmentation results (Table 5) are off the topic.

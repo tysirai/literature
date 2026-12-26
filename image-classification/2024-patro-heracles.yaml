@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Heracles: A Hybrid SSM-Transformer Model for High-Resolution Image and Time-Series Analysis'
+  authors:
+  - Badri N. Patro
+  - Suhas Ranganath
+  - Vinay P. Namboodiri
+  - Vijay S. Agneeswaran
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.18063'
+method: Heracles
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Heracles-C-S
+  protocol_stated: No extra data. Resolution 224. Trained for 310 epochs after 10 warm-up epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 1, Small
+  checked: false
+  notes: Trained with Token Labeling and MixToken (star in Table 1). Top-5 97.0 in the table. 21.7M parameters, 4.1 GFLOPs. The appendix gives 10 warm-up epochs and 310 cosine epochs.
+- dataset: ImageNet-1K
+  method: Heracles-C-B
+  protocol_stated: No extra data. Resolution 224. Trained for 310 epochs after 10 warm-up epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 1, Base
+  checked: false
+  notes: Trained with Token Labeling and MixToken (star in Table 1). Top-5 97.3 in the table. 32.5M parameters, 6.5 GFLOPs. The appendix gives 10 warm-up epochs and 310 cosine epochs.
+- dataset: ImageNet-1K
+  method: Heracles-C-L
+  protocol_stated: No extra data. Resolution 224. Trained for 310 epochs after 10 warm-up epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 1, Large
+  checked: false
+  notes: Trained with Token Labeling and MixToken (star in Table 1). Top-5 97.6 in the table. 54.1M parameters, 13.4 GFLOPs. The appendix gives 10 warm-up epochs and 310 cosine epochs.
+notes: 'Read the arXiv copy downloaded on 2026-12-26. The paper proposes Heracles, a hybrid of state-space and transformer blocks for high-resolution images and time series. The recorded rows are the three Heracles-C models of the main ImageNet-1K comparison (Table 1, small, base and large); they are trained with the Token Labeling objective, as the table marks them with a star. Not recorded: the Heracles-Cosine-H model of Table 3 (86.4, 156.7M parameters, 39.3 GFLOPs), because the paper does not state its training data in the text; the Heracles-C models of Table 16 at 224 and 384 pixels, which repeat the Table 1 family (the twelve-row limit applies to the main table); the SSM comparison (Table 2) and the ablations (Tables 7 to 10). Transfer to CIFAR-10, CIFAR-100, Flowers-102 and Stanford Cars (Table 4), COCO (Table 5) and the time series results are not recorded.'

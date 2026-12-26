@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TiC: Exploring Vision Transformer in Convolution'
+  authors:
+  - Song Zhang
+  - Qingzhong Wang
+  - Jiang Bian
+  - Haoyi Xiong
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2310.04134'
+method: TiC
+taxonomy:
+  task: image-classification
+code: https://github.com/zs670980918/MSA-Conv
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: TiC-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 2
+  checked: false
+  notes: Trained from scratch on ImageNet-1K.
+- dataset: ImageNet-1K
+  method: TiC-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.71
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-1K, then fine-tuned on ImageNet-1K.
+- dataset: CIFAR-100
+  method: TiC-B
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 56.88
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet18+MSA-Conv
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 60.45
+  source: Table 5
+  checked: false
+  notes: Printed lower than its ResNet18 baseline (75.61), which is not recorded.
+- dataset: CIFAR-100
+  method: ResNet50+MSA-Conv
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 61.91
+  source: Table 5
+  checked: false
+  notes: Printed lower than its ResNet50 baseline (77.39), which is not recorded.
+notes: Read arXiv v2. The text layer of Table 2 places the labels in another order; the PDF page (page 7) was read and gives ViT-B/16 76.45, Swin-B 80.48 and TiC-B 79.00. Table 3 is pre-training and fine-tuning on ImageNet-1K, both with the same labels. Table 5 caption reads "pretraining on Cifar-100"; the text describes training on CIFAR-100, and no other data is named either way. The baselines of Tables 2, 3 and 5, the ablation Table 1 and the top-5 values are not recorded. The code link is printed with the words "Code will be released at".

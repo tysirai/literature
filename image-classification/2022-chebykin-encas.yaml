@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: Evolutionary neural cascade search across supernetworks
+  authors:
+  - Alexander Chebykin
+  - Tanja Alderliesten
+  - Peter A. N. Bosman
+  year: 2022
+  venue: Proceedings of the Genetic and Evolutionary Computation Conference
+  doi: 10.1145/3512290.3528749
+  arxiv: '2203.04011'
+method: ENCAS
+taxonomy:
+  task: image-classification
+code: https://github.com/AwesomeLemon/ENCAS
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ENCAS (1 supernet)
+  protocol_stated: No extra data. Resolution not stated. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.78
+  source: Table 1
+  checked: false
+  notes: Maximum accuracy of the cascades on the trade-off front, plus or minus 0.05 over 10 runs. The supernetworks are pretrained on the ImageNet training set; the ILSVRC2012 validation set is reported as the test set.
+- dataset: ImageNet-1K
+  method: ENCAS (5 supernets)
+  protocol_stated: No extra data. Resolution not stated. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.72
+  source: Table 1
+  checked: false
+  notes: Maximum accuracy of the cascades on the trade-off front, plus or minus 0.10 over 10 runs. The supernetworks are pretrained on the ImageNet training set; the ILSVRC2012 validation set is reported as the test set.
+- dataset: CIFAR-10
+  method: ENCAS (1 supernet)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. Mean of 10 runs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.45
+  source: Table 3
+  checked: false
+  notes: Maximum accuracy of the cascades on the trade-off front, plus or minus 0.09 over 10 runs. The supernetworks are pretrained on ImageNet and adapted to CIFAR-10 with NAT. The paper gives no input size for CIFAR, 32 is the CIFAR image size.
+- dataset: CIFAR-10
+  method: ENCAS (5 supernets)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. Mean of 10 runs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.6
+  source: Table 3
+  checked: false
+  notes: Maximum accuracy of the cascades on the trade-off front, plus or minus 0.09 over 10 runs. The supernetworks are pretrained on ImageNet and adapted to CIFAR-10 with NAT.
+- dataset: CIFAR-100
+  method: ENCAS (1 supernet)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. Mean of 10 runs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.09
+  source: Table 2
+  checked: false
+  notes: Maximum accuracy of the cascades on the trade-off front, plus or minus 0.21 over 10 runs. The supernetworks are pretrained on ImageNet and adapted to CIFAR-100 with NAT.
+- dataset: CIFAR-100
+  method: ENCAS (5 supernets)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. Mean of 10 runs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.96
+  source: Table 2
+  checked: false
+  notes: Maximum accuracy of the cascades on the trade-off front, plus or minus 0.17 over 10 runs. The supernetworks are pretrained on ImageNet and adapted to CIFAR-100 with NAT.
+notes: Read arXiv v2. The paper proposes ENCAS, an evolutionary search for cascades of subnetworks of supernetworks. The recorded values are the maximum top-1 accuracies of the cascades with one and with five supernetworks on ImageNet-1K, CIFAR-10 and CIFAR-100 (Tables 1 to 3). The cascade is not one network, and the value is the best accuracy on the trade-off front, averaged over 10 runs. The joint variants, the 518-model timm cascade of section 4.6 and the baselines are not recorded.

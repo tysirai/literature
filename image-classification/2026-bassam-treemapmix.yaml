@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TreemapMix: Dirichlet-Controlled Multi-Image Augmentation for Probability and Ordinal Supervision'
+  authors:
+  - Ejafa Bassam
+  - Konstantin Garbers
+  - Yingsheng Geng
+  - Dalton Jens
+  - Jiaxu Qian
+  - Guyue Liu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2610.38265'
+method: TreemapMix
+taxonomy:
+  task: image-classification
+code: https://github.com/Ejafa/treemapmix
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-Wee + TreemapMix-PL
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 110 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.01
+  source: Table 1
+  checked: false
+  notes: Mean of three seeds, sample standard deviation 0.13. The paper gives no evaluation split or test resolution.
+- dataset: ImageNet-1K
+  method: ViT-Little + TreemapMix-PL
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 110 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.12
+  source: Table 1
+  checked: false
+  notes: Mean of three seeds, sample standard deviation 0.04. The paper gives no evaluation split or test resolution.
+- dataset: ImageNet-1K
+  method: ViT-Medium + TreemapMix-PL
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 110 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.05
+  source: Table 1
+  checked: false
+  notes: Mean of three seeds, sample standard deviation 0.14. The paper gives no evaluation split or test resolution.
+- dataset: ImageNet-1K
+  method: ViT-Betwixt + TreemapMix-PL
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 110 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.69
+  source: Table 1
+  checked: false
+  notes: Mean of three seeds, sample standard deviation 0.16. The paper gives no evaluation split or test resolution.
+- dataset: CIFAR-100
+  method: ViT-Wee + TreemapMix-PL
+  protocol_stated: No extra data. Resolution 256. Mean of 3 runs. Approximately 210 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.72
+  source: Table 15
+  checked: false
+  notes: Mean of three seeds, sample standard deviation 0.29. Includes 10 warm-up epochs.
+- dataset: CIFAR-100
+  method: ViT-Little + TreemapMix-PL
+  protocol_stated: No extra data. Resolution 256. Mean of 3 runs. Approximately 210 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.42
+  source: Table 15
+  checked: false
+  notes: Mean of three seeds, sample standard deviation 0.45. Includes 10 warm-up epochs.
+- dataset: CIFAR-100
+  method: ViT-Medium + TreemapMix-PL
+  protocol_stated: No extra data. Resolution 256. Mean of 3 runs. Approximately 210 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.97
+  source: Table 15
+  checked: false
+  notes: Mean of three seeds, sample standard deviation 0.29. Includes 10 warm-up epochs.
+- dataset: CIFAR-100
+  method: ViT-Betwixt + TreemapMix-PL
+  protocol_stated: No extra data. Resolution 256. Mean of 3 runs. Approximately 210 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.39
+  source: Table 15
+  checked: false
+  notes: Mean of three seeds, sample standard deviation 0.35. Includes 10 warm-up epochs.
+notes: Read arXiv v1. The rows are the PL objective, the variant the abstract names for top-1 accuracy; the SCE and mixed variants of Tables 1 and 15 are not recorded, nor are the ECE, NLL and Brier values, the 320-epoch runs (Table 6), ImageNet-LT (Table 4), the ConvNeXtV2, DeiT and Swin rows (Table 3), the optimizer study and the COCO transfer results. The paper does not name the evaluation split of the ImageNet-1K runs.

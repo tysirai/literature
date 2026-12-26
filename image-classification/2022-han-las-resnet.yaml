@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Latency-aware Spatial-wise Dynamic Networks
+  authors:
+  - Yizeng Han
+  - Zhihang Yuan
+  - Yifan Pu
+  - Chenhao Xue
+  - Shiji Song
+  - Guangyu Sun
+  - Gao Huang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.06223'
+method: LAS-ResNet
+taxonomy:
+  task: image-classification
+code: https://github.com/LeapLabTHU/LASNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: LAS-ResNet-50 (Snet=4-4-2-1)
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Appendix C.2 (text)
+  checked: false
+  notes: Printed in the text of Appendix C.2, not in a table. The average FLOPs of this setting are not printed in the text. The backbone is initialized from torchvision weights (Appendix B.2).
+- dataset: ImageNet-1K
+  method: LAS-ResNet-50 (Snet=56-28-14-7)
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.1
+  source: Appendix C.2 (text)
+  checked: false
+  notes: Printed in the text of Appendix C.2, a layer-skipping setting. The average FLOPs of this setting are not printed in the text.
+notes: Read arXiv v1. Most ImageNet results are plotted in Figures 7 and 11 and are not recorded. The two values are printed in the text of Appendix C.2, and the paper does not print the average FLOPs of these settings in the text.

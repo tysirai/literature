@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Attentive Pooling for Efficient Deep Learning
+  authors:
+  - Fang Chen
+  - Gourav Datta
+  - Souvik Kundu
+  - Peter A. Beerel
+  year: 2023
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv56688.2023.00396
+  arxiv: '2209.07659'
+method: Self-attentive pooling
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileNetV2 (s1 = 1)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.88
+  source: Table 5
+  checked: false
+  notes: s1 is the stride of the first pooling layer, as in the table header.
+- dataset: ImageNet-1K
+  method: MobileNetV2 (s1 = 2)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 62.89
+  source: Table 5
+  checked: false
+  notes: s1 is the stride of the first pooling layer, as in the table header.
+- dataset: ImageNet-1K
+  method: MobileNetV2-0.35x (s1 = 1)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 60.92
+  source: Table 5
+  checked: false
+  notes: s1 is the stride of the first pooling layer, as in the table header.
+- dataset: ImageNet-1K
+  method: MobileNetV2-0.35x (s1 = 2)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 51.16
+  source: Table 5
+  checked: false
+  notes: s1 is the stride of the first pooling layer, as in the table header.
+notes: Read arXiv v3. The table caption of Table 5 names MobileNetV2-0.35x only, but the table also has MobileNetV2 rows, and both are recorded. The STL-10, VWW and COCO results, and the rows of the other pooling methods (strided convolution, LIP, GaussianPool, RNNPool), are not recorded. The ImageNet input size and the training length are only given in the supplementary material, which was not read.

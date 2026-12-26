@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Fast-iTPN: Integrally Pre-Trained Transformer Pyramid Network With Token Migration'
+  authors:
+  - Yunjie Tian
+  - Lingxi Xie
+  - Jihao Qiu
+  - Jianbin Jiao
+  - Yaowei Wang
+  - Qi Tian
+  - Qixiang Ye
+  year: 2024
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2024.3429508
+  arxiv: '2211.12735'
+method: Fast-iTPN
+taxonomy:
+  task: image-classification
+code: https://github.com/sunsmarterjie/iTPN
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Fast-iTPN-T
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 4, Fast-iTPN-T, input 224/16
+  checked: false
+- dataset: ImageNet-1K
+  method: Fast-iTPN-T
+  protocol_stated: No extra data. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.2
+  source: Table 4, Fast-iTPN-T, input 384/16
+  checked: false
+- dataset: ImageNet-1K
+  method: Fast-iTPN-T
+  protocol_stated: No extra data. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 4, Fast-iTPN-T, input 512/16
+  checked: false
+- dataset: ImageNet-1K
+  method: Fast-iTPN-S
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table 4, Fast-iTPN-S, input 224/16
+  checked: false
+- dataset: ImageNet-1K
+  method: Fast-iTPN-S
+  protocol_stated: No extra data. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.95
+  source: Table 4, Fast-iTPN-S, input 384/16
+  checked: false
+- dataset: ImageNet-1K
+  method: Fast-iTPN-S
+  protocol_stated: No extra data. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.8
+  source: Table 4, Fast-iTPN-S, input 512/16
+  checked: false
+- dataset: ImageNet-1K
+  method: Fast-iTPN-B
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.4
+  source: Table 4, Fast-iTPN-B, input 224/16
+  checked: false
+- dataset: ImageNet-1K
+  method: Fast-iTPN-B
+  protocol_stated: No extra data. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.5
+  source: Table 4, Fast-iTPN-B, input 512/16
+  checked: false
+- dataset: ImageNet-1K
+  method: Fast-iTPN-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.75
+  source: Table 4, Fast-iTPN-B, input 512/16, 21K column Y
+  checked: false
+  notes: Intermediate fine-tuning on ImageNet-22K, as marked Y in the 21K column of Table 4.
+- dataset: ImageNet-1K
+  method: Fast-iTPN-L
+  protocol_stated: No extra data. Resolution 640. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP-L. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.5
+  source: Table 4, Fast-iTPN-L, input 640/16
+  checked: false
+notes: Read arXiv v2. The recorded rows are the Fast-iTPN rows of Table 4 (without the acceleration strategies); the iTPN rows of Tables 3 and 4 are not recorded, to stay within 12 rows. The models are pre-trained on ImageNet-1K images without labels with CLIP-L as the supervision target, which is recorded as a distillation teacher. Fine-tuning runs for 100 epochs for the tiny and small models and for 20 epochs for the base and large models. The rows of other methods in Table 4 are cited and not recorded.

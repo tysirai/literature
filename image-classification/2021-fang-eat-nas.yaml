@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EAT-NAS: elastic architecture transfer for accelerating large-scale neural architecture search'
+  authors:
+  - Jiemin Fang
+  - Yukang Chen
+  - Xinbang Zhang
+  - Qian Zhang
+  - Chang Huang
+  - Gaofeng Meng
+  - Wenyu Liu
+  - Xinggang Wang
+  year: 2021
+  venue: Science China Information Sciences
+  doi: 10.1007/s11432-020-3112-8
+  arxiv: '1901.05884'
+method: EAT-NAS
+taxonomy:
+  task: image-classification
+code: https://github.com/JaminFong/EAT-NAS
+weights: https://github.com/JaminFong/EAT-NAS
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EATNet-A
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EATNet-B
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EATNet-S
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.7
+  source: Table 1
+  checked: false
+  notes: The row is printed as EATNet-S in Table 1.
+notes: 'Read arXiv v3. The three EATNet models of Table 1 are recorded: they are searched on CIFAR-10 and transferred to ImageNet, with the search on the ImageNet training set, and the evaluation trains them on ImageNet only. The contrast models of Table 2 (the CIFAR-10 basic model applied directly and Model-B) are ablation rows and are not recorded, and the MnasNet reproduction of Table 1 is a run of another method and is not recorded.'

@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: MABViT -- Modified Attention Block Enhances Vision Transformers
+  authors:
+  - Mahesh Ramesh
+  - Aswinkumar Ramkumar
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2312.01324'
+method: MABViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MABViT GLU-Base Ti/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.292
+  source: Unnumbered table 'Comparison Between Standard and Parallel GLU variants', row Ti/16, column GLU-Base
+  checked: false
+  notes: Validation accuracy. 6.2 M parameters as printed in the architecture table.
+- dataset: ImageNet-1K
+  method: MABViT GLU-Base S/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.956
+  source: Unnumbered table 'Comparison Between Standard and Parallel GLU variants', row S/16, column GLU-Base
+  checked: false
+  notes: Validation accuracy. 24 M parameters as printed in the architecture table.
+- dataset: ImageNet-1K
+  method: MABViT GLU-Base B/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.35
+  source: Unnumbered table 'Comparison Between Standard and Parallel GLU variants', row B/16, column GLU-Base
+  checked: false
+  notes: Validation accuracy. 94 M parameters as printed in the architecture table. The paper reports overfitting for this variant.
+- dataset: ImageNet-1K
+  method: MABViT GLU-PR-Base Ti/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.604
+  source: Unnumbered table 'Comparison Between Parameter Reduced GLU and Parameter Reduced Parallel GLU variants', row Ti/16, column GLU-PR-Base
+  checked: false
+  notes: Validation accuracy. 5.3 M parameters as printed in the architecture table.
+- dataset: ImageNet-1K
+  method: MABViT GLU-PR-Base S/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.44
+  source: Unnumbered table 'Comparison Between Parameter Reduced GLU and Parameter Reduced Parallel GLU variants', row S/16, column GLU-PR-Base
+  checked: false
+  notes: Validation accuracy. 20.4 M parameters as printed in the architecture table.
+- dataset: ImageNet-1K
+  method: MABViT GLU-PR-Base B/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.448
+  source: Unnumbered table 'Comparison Between Parameter Reduced GLU and Parameter Reduced Parallel GLU variants', row B/16, column GLU-PR-Base
+  checked: false
+  notes: Validation accuracy. 80 M parameters as printed in the architecture table. The paper reports overfitting for this variant.
+notes: Read arXiv v2. The paper proposes MABViT, a GLU-type activation applied to the Value tensor inside the attention block. The paper has no numbered tables. The values are validation accuracies on ImageNet-1K from its unnumbered comparison tables; the GLU-Base and GLU-PR-Base variants are recorded for Ti/16, S/16 and B/16. The standard and parallel variants, the GELU variant, the M/16 and 18-layer experiments and the baseline rows are not recorded. The paper reports overfitting for the GLU B/16 variants. The input size is not stated.

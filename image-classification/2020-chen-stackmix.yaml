@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'StackMix: A complementary Mix algorithm'
+  authors:
+  - John Chen
+  - Samarth Sinha
+  - Anastasios Kyrillidis
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2011.12618'
+method: StackMix
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 StackMix
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.74
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 23.26. The column is 'Test error' without top-1 or top-5; read as top-1. The MixUp→StackMix (22.08) and CutMix→StackMix (22.68) variants are not recorded.
+- dataset: CIFAR-100
+  method: VGG-16 StackMix
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.5
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 26.50. Table 4 prints a deviation of 0.11 for this value.
+- dataset: CIFAR-100
+  method: PreActResNet-18 StackMix
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.71
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 25.29.
+- dataset: CIFAR-10
+  method: ResNet-20 StackMix
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.49
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 7.51.
+- dataset: CIFAR-10
+  method: SeResNet-18 StackMix
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.05
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 4.95.
+notes: Read arXiv v2. The rows are StackMix alone for each backbone and dataset, from Tables 2 and 3, and the Table 4 value for VGG-16 with all the data. The combinations with MixUp or CutMix, the controls, the Tiny ImageNet and STL-10 rows, the robustness results and the label-fraction study are not recorded.

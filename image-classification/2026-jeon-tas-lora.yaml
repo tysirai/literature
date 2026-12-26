@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TAS-LoRA: Transformer Architecture Search with Mixture-of-LoRA Experts'
+  authors:
+  - Jeimin Jeon
+  - Hyunju Lee
+  - Bumsub Ham
+  year: 2026
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr54509.2026.01890
+  arxiv: '2605.07256'
+method: TAS-LoRA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: TAS-LoRA-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.1
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: TAS-LoRA-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.0
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: TAS-LoRA-Ti
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.1. The searched subnet uses the shared weights of the AutoFormer supernet with the LoRA experts of the paper.
+- dataset: ImageNet-1K
+  method: TAS-LoRA-S
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.1. The searched subnet uses the shared weights of the AutoFormer supernet with the LoRA experts of the paper.
+- dataset: ImageNet-1K
+  method: TAS-LoRA-B
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.0. The searched subnet uses the shared weights of the AutoFormer supernet with the LoRA experts of the paper.
+- dataset: ImageNet-1K
+  method: TAS-LoRA + DYNAS (Ti)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.0. The searched subnet uses the shared weights of the DYNAS supernet with the LoRA experts of the paper.
+notes: 'Read the arXiv copy downloaded on 2026-12-26. The ImageNet rows are the TAS-LoRA rows of Table 3: the supernet is frozen and the LoRA experts and the router are trained for 50 epochs. The two CIFAR rows are the transfer results of the searched TAS-LoRA-S subnet, fine-tuned from ImageNet-pretrained weights. The cited baselines, the router ablations (Table 5) and the appendix tables are not recorded.'

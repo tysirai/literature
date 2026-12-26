@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NOAH: Learning Pairwise Object Category Attentions for Image Classification'
+  authors:
+  - Chao Li
+  - Aojun Zhou
+  - Anbang Yao
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2402.02377'
+method: NOAH
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + NOAH
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.81
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + NOAH
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.25
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + NOAH
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.22
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-152 + NOAH
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.57
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (1.0x) + NOAH
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 73.35
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (0.75x) + NOAH
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.44
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (0.5x) + NOAH
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 67.44
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (0.35x) + NOAH
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 63.4
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: ShuffleNetV2 (1.0x) + NOAH
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 70.72
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. NOAH is a classification head that replaces global average pooling and the fully connected layer, trained from scratch with the settings of each baseline. Recorded: the NOAH rows of the CNN table (Table I, nine backbones, ImageNet-1K). Not recorded: the baseline rows of Table I, the ViT rows of Table II (DeiT and PVT, with the GAP variant), the MLP rows of Table III (Mixer and gMLP), the iNaturalist results, the multi-label results on MS-COCO and the ablations. The paper calls the GitHub link a project page, so it is not given as code.'

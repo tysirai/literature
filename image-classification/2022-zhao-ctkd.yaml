@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Highlight Every Step: Knowledge Distillation via Collaborative Teaching'
+  authors:
+  - Haoran Zhao
+  - Xin Sun
+  - Junyu Dong
+  - Changrui Chen
+  - Zihe Dong
+  year: 2022
+  venue: IEEE Transactions on Cybernetics
+  doi: 10.1109/tcyb.2020.3007506
+  arxiv: '1907.09643'
+method: CTKD
+taxonomy:
+  task: image-classification
+code: https://github.com/ouc-ocean-group/CTKD
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-16-1 + CTKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-1. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.5
+  source: Table I
+  checked: false
+  notes: Median of 5 runs. The expert teacher is WRN-40-1 trained on the same data.
+- dataset: CIFAR-10
+  method: WRN-16-2 + CTKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.42
+  source: Table I
+  checked: false
+  notes: Median of 5 runs. The expert teacher is WRN-40-2 trained on the same data.
+- dataset: CIFAR-100
+  method: WRN-16-2 + CTKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.7
+  source: Table IV
+  checked: false
+  notes: Median of 5 runs, as the text states for all experiments. The expert teacher is WRN-40-2 trained on the same data.
+notes: Read arXiv v1. The paper uses two teachers, a scratch teacher trained with the student and a pre-trained expert teacher of the same dataset. Table I also has the teacher rows (93.43 and 94.70), the baseline and cited distillation rows, and Table II and Table III are ablations of the teacher combinations and of the intermediate knowledge (the other CTKD row of Table III, 91.89 and 94.20, is not recorded). The SVHN rows of Table IV and the Tiny ImageNet results of Table V are not recorded, because the topic is on CIFAR and ImageNet-1K.

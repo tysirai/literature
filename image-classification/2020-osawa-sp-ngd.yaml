@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scalable and Practical Natural Gradient for Large-Scale Deep Learning
+  authors:
+  - Kazuki Osawa
+  - Yohei Tsuji
+  - Yuichiro Ueno
+  - Akira Naruse
+  - Chuan-Sheng Foo
+  - Rio Yokota
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2002.06015'
+method: SP-NGD
+taxonomy:
+  task: image-classification
+code: https://github.com/tyohei/chainerkfac
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + SP-NGD
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 1
+  checked: false
+  notes: Batch size 4,096.
+- dataset: ImageNet-1K
+  method: ResNet-50 + SP-NGD
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 1
+  checked: false
+  notes: Batch size 8,192.
+- dataset: ImageNet-1K
+  method: ResNet-50 + SP-NGD
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 1
+  checked: false
+  notes: Batch size 16,384.
+- dataset: ImageNet-1K
+  method: ResNet-50 + SP-NGD
+  protocol_stated: No extra data. Resolution 224. Trained for 45 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 1
+  checked: false
+  notes: Batch size 32,768.
+- dataset: ImageNet-1K
+  method: ResNet-50 + SP-NGD
+  protocol_stated: No extra data. Resolution 224. Trained for 60 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 1
+  checked: false
+  notes: Batch size 65,536.
+- dataset: ImageNet-1K
+  method: ResNet-50 + SP-NGD
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 1
+  checked: false
+  notes: Batch size 131,072.
+notes: Read arXiv v1. Only ImageNet is tested, with ResNet-50 trained by the proposed optimizer at several batch sizes. Table 2 prints a second top-1 value for the batch sizes 4K to 32K that the paper does not label; the second value agrees with Table 1 and the first is not recorded. The cited SGD and other rows of Table 1 are not recorded.

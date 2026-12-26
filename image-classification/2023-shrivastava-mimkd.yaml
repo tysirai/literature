@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Estimating and Maximizing Mutual Information for Knowledge Distillation
+  authors:
+  - Aman Shrivastava
+  - Yanjun Qi
+  - Vicente Ordonez
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw59228.2023.00010
+  arxiv: '2110.15946'
+method: MIMKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: MIMKD, WRN-16-1 (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MIMKD, WRN-16-2 (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.16
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MIMKD, ResNet-8 (teacher ResNet-110)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.81
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MIMKD, ResNet-20 (teacher ResNet-110)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.43
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MIMKD, ResNet-20 (teacher ResNet-56)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.31
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MIMKD, ResNet-8x4 (teacher ResNet-32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.83
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MIMKD, VGG-8 (teacher VGG-19)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-19. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.27
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MIMKD, ResNet-18 (teacher ResNet-34)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 70.32
+  source: Table 10 (appendix A.5)
+  checked: false
+  notes: The teacher is a ResNet-34 pre-trained on ImageNet; the training length is not stated.
+notes: Read arXiv v3. Table 1 is the main comparison and its seven student rows are recorded; Table 2 (six pairs with different architectures), Table 11 (shallow students) and Table 3 (transfer to STL-10 and TinyImageNet) are not recorded, and so are the baseline rows of KD, FitNets, AT, VID and CRD. The ImageNet row is the only ImageNet value of the paper.

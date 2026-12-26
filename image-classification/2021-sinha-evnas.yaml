@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: Evolving neural architecture using one shot model
+  authors:
+  - Nilotpal Sinha
+  - Kuan-Wen Chen
+  year: 2021
+  venue: Proceedings of the Genetic and Evolutionary Computation Conference
+  doi: 10.1145/3449639.3459275
+  arxiv: '2012.12540'
+method: EvNAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: EvNAS-A
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.53
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.47. Deviation 0.06. Architecture searched on CIFAR-10.
+- dataset: CIFAR-10
+  method: EvNAS-B
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.38
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.62. Deviation 0.06. Architecture searched on CIFAR-10.
+- dataset: CIFAR-10
+  method: EvNAS-C
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.37
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.63. Deviation 0.05. Architecture searched on CIFAR-10.
+- dataset: CIFAR-100
+  method: EvNAS-A
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.63
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 16.37. Architecture searched on CIFAR-10 and transferred to CIFAR-100.
+- dataset: CIFAR-100
+  method: EvNAS-B
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.49
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 16.51. Architecture searched on CIFAR-10 and transferred to CIFAR-100.
+- dataset: CIFAR-100
+  method: EvNAS-C
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.14
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 16.86. Architecture searched on CIFAR-10 and transferred to CIFAR-100.
+- dataset: ImageNet-1K
+  method: EvNAS-A
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.4. Architecture searched on CIFAR-10 and transferred to ImageNet (mobile setting, under 600M multiply-adds).
+- dataset: ImageNet-1K
+  method: EvNAS-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.4. Architecture searched on CIFAR-10 and transferred to ImageNet (mobile setting, under 600M multiply-adds).
+- dataset: ImageNet-1K
+  method: EvNAS-C
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.1. Architecture searched on CIFAR-10 and transferred to ImageNet (mobile setting, under 600M multiply-adds).
+notes: Read arXiv v1. The three EvNAS models of Table 1 and Table 2 are recorded on CIFAR-10, CIFAR-100 and ImageNet; all were searched on CIFAR-10. The other NAS methods, the hand-crafted models, the ablation rows (EvNAS-Rand, -ND, -NDF, -NDT, -Mut and -Cross) and the top-5 errors are not recorded.

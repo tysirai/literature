@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MSR-DARTS: Minimum Stable Rank of Differentiable Architecture Search'
+  authors:
+  - Kengo Machida
+  - Kuniaki Uto
+  - Koichi Shinoda
+  - Taiji Suzuki
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2009.09209'
+method: MSR-DARTS
+taxonomy:
+  task: image-classification
+code: https://github.com/mtaecchhi/msrdarts.git
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MSR-DARTS + cutout
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.46
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.54. Trained with cutout (c/o), 4.0 M parameters.
+- dataset: ImageNet-1K
+  method: MSR-DARTS (CIFAR-10)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.1
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 23.9. Architecture searched on CIFAR-10 and trained on ImageNet.
+notes: 'Read arXiv v2. Not recorded: the toy experiment of Table 1 (a comparison with DARTS in a shallow setting), the top-5 error of 7.3 on ImageNet, and the cited methods of Tables 2 and 3.'

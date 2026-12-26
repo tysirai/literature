@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FerKD: Surgical Label Adaptation for Efficient Distillation'
+  authors:
+  - Zhiqiang Shen
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00160
+  arxiv: '2312.17473'
+method: FerKD
+taxonomy:
+  task: image-classification
+code: https://github.com/szq0214/FKD/tree/main/FerKD
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50
+  protocol_stated: No extra data. Resolution 224. Distillation from an ensemble of four teachers. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 8
+  checked: false
+  notes: Table 8 prints +0.7 after the value; the paper does not define it.
+- dataset: ImageNet-1K
+  method: ResNet-50
+  protocol_stated: No extra data. Resolution 224. Distillation from an ensemble of four teachers. Training 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 8
+  checked: false
+  notes: Table 8 prints +0.9 after the value; the paper does not define it.
+- dataset: ImageNet-1K
+  method: ResNet-50
+  protocol_stated: Extra data not stated. Resolution 224. Fine-tuning from pre-trained weights. Training 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.06
+  source: Table 9
+  checked: false
+  notes: Fine-tuned from the Timm supervised ResNet-50 weights, 150 epochs (footnote of Table 9).
+- dataset: ImageNet-1K
+  method: RegNetY-128GF
+  protocol_stated: Extra data not stated. Resolution 224. Fine-tuning from pre-trained weights.
+  protocol_id: null
+  metric: accuracy
+  value: 87.76
+  source: Table 9
+  checked: false
+  notes: Fine-tuned from the SWAG RegNetY-128GF weights with the EVA recipe (footnote of Table 9).
+- dataset: ImageNet-1K
+  method: ViT-G14
+  protocol_stated: Extra data not stated. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 89.86
+  source: Table 9
+  checked: false
+  notes: Fine-tuned from the EVA ViT-G14 weights (Table 9).
+notes: Read arXiv v1. The ResNet-50 rows are the final results of Section 4 with the teacher ensemble of Table 6; the paper does not restate the teachers for Table 8. Teachers are EfficientNet-L2 475, RegNetY-128GF 384, ViT-L/16 512 and ViT-H/14 518; their training data is not described in the text. Table 9 rows are fine-tuning distillation from pre-trained weights, and the Table 11 transfer and Table 12 ReaL results are not recorded.

@@ -1,0 +1,101 @@
+schema: literature/1
+paper:
+  type: method
+  title: Sliced Recursive Transformer
+  authors:
+  - Zhiqiang Shen
+  - Zechun Liu
+  - Eric Xing
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2111.05297'
+method: SReT
+taxonomy:
+  task: image-classification
+code: https://github.com/szq0214/SReT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SReT-ExT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.0
+  source: Table 5
+  checked: false
+  notes: 4.0 M parameters, 0.7 B FLOPs. No epoch count is printed for this model.
+- dataset: ImageNet-1K
+  method: SReT-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 5
+  checked: false
+  notes: 4.8 M parameters, 1.1 B FLOPs.
+- dataset: ImageNet-1K
+  method: SReT-T Distill
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 5
+  checked: false
+  notes: 4.8 M parameters, 1.1 B FLOPs. Soft labels of the teacher.
+- dataset: ImageNet-1K
+  method: SReT-T Distill&384
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 5
+  checked: false
+  notes: Fine-tuned at 384 from the distilled weights, 4.9 M parameters, 4.3 B FLOPs. No epoch count is printed for the fine-tuning.
+- dataset: ImageNet-1K
+  method: SReT-TL
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 5
+  checked: false
+  notes: 5.0 M parameters, 1.2 B FLOPs.
+- dataset: ImageNet-1K
+  method: SReT-TL Distill
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.7
+  source: Table 5
+  checked: false
+  notes: 5.0 M parameters, 1.2 B FLOPs. Soft labels of the teacher.
+- dataset: ImageNet-1K
+  method: SReT-TL Distill&384
+  protocol_stated: No extra data. Resolution 384. Distillation from RegNetY-16GF.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 5
+  checked: false
+  notes: Fine-tuned at 384 from the distilled weights, 5.1 M parameters, 4.4 B FLOPs. No epoch count is printed for the fine-tuning.
+- dataset: ImageNet-1K
+  method: SReT-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 5
+  checked: false
+  notes: 20.9 M parameters, 4.2 B FLOPs.
+- dataset: ImageNet-1K
+  method: SReT-S Distill
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 5
+  checked: false
+  notes: 20.9 M parameters, 4.2 B FLOPs. Soft labels of the teacher.
+notes: Read arXiv v3. Table 5 is the main comparison and holds 19 rows of the paper's own models. The nine rows without the star mark are recorded; the ten starred rows (trained without the group self-attention approximation) are not, to stay within 12 rows per test set. The cited methods, Table 6 (ReaL and ImageNetV2) and the ablations are not recorded.

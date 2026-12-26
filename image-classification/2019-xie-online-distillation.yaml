@@ -1,0 +1,156 @@
+schema: literature/1
+paper:
+  type: method
+  title: Training convolutional neural networks with cheap convolutions and online distillation
+  authors:
+  - Jiao Xie
+  - Shaohui Lin
+  - Yichen Zhang
+  - Linkai Luo
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1909.13063'
+method: Online distillation (OD)
+taxonomy:
+  task: image-classification
+code: https://github.com/EthanZhangYC/OD-cheap-convolution
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-56 + OD-Depthwise
+  protocol_stated: No extra data. Resolution 32. Distillation from an online teacher. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.42
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 6.58.
+- dataset: CIFAR-10
+  method: ResNet-56 + OD-Group-16
+  protocol_stated: No extra data. Resolution 32. Distillation from an online teacher. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.88
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 6.12.
+- dataset: CIFAR-10
+  method: WRN-40-1 + OD-Shift
+  protocol_stated: No extra data. Resolution 32. Distillation from an online teacher. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.99
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 8.01.
+- dataset: CIFAR-10
+  method: WRN-40-1 + OD-Depthwise
+  protocol_stated: No extra data. Resolution 32. Distillation from an online teacher. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.04
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 6.96.
+- dataset: CIFAR-10
+  method: WRN-40-1 + OD-Group-16
+  protocol_stated: No extra data. Resolution 32. Distillation from an online teacher. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.29
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 6.71.
+- dataset: CIFAR-10
+  method: DenseNet-40-12 + OD-Shift
+  protocol_stated: No extra data. Resolution 32. Distillation from an online teacher. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.59
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 6.41.
+- dataset: CIFAR-10
+  method: DenseNet-40-12 + OD-Depthwise
+  protocol_stated: No extra data. Resolution 32. Distillation from an online teacher. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.21
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 5.79.
+- dataset: CIFAR-10
+  method: MobileNetV2 + OD-S4
+  protocol_stated: No extra data. Resolution 32. Distillation from an online teacher. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.01
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 5.99.
+- dataset: ImageNet-1K
+  method: ResNet-18 + OD-Shift
+  protocol_stated: No extra data. Resolution 224. Distillation from an online teacher. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 60.78
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 39.22.
+- dataset: ImageNet-1K
+  method: ResNet-18 + OD-Depthwise
+  protocol_stated: No extra data. Resolution 224. Distillation from an online teacher. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 64.27
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 35.73.
+- dataset: ImageNet-1K
+  method: ResNet-18 + OD-Group-2
+  protocol_stated: No extra data. Resolution 224. Distillation from an online teacher. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.35
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 31.65.
+- dataset: ImageNet-1K
+  method: ResNet-18 + OD-Group-4
+  protocol_stated: No extra data. Resolution 224. Distillation from an online teacher. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.94
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 34.06.
+- dataset: ImageNet-1K
+  method: ResNet-50 + OD-Shift
+  protocol_stated: No extra data. Resolution 224. Distillation from an online teacher. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.19
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 28.81.
+- dataset: ImageNet-1K
+  method: ResNet-50 + OD-Depthwise
+  protocol_stated: No extra data. Resolution 224. Distillation from an online teacher. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.63
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 26.37.
+- dataset: ImageNet-1K
+  method: ResNet-50 + OD-Group-16
+  protocol_stated: No extra data. Resolution 224. Distillation from an online teacher. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.46
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 26.54.
+notes: Read arXiv v3. The CIFAR-10 values are for the 10,000 test images, which the paper names as its test set, while 10% of the training images are its validation set; the ImageNet-1K values are on the validation set. Table 3 and Table 4 (other distillation methods and convolution types), the cited pruning methods, the baselines and the OD-S1 to OD-S3 and OD-T rows of MobileNetV2 are not recorded.

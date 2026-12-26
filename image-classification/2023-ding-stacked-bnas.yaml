@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Stacked BNAS: Rethinking Broad Convolutional Neural Network for Neural Architecture Search'
+  authors:
+  - Zixiang Ding
+  - Yaran Chen
+  - Nannan Li
+  - Dongbin Zhao
+  - C. L. Philip Chen
+  year: 2023
+  venue: 'IEEE Transactions on Systems, Man, and Cybernetics: Systems'
+  doi: 10.1109/tsmc.2023.3275128
+  arxiv: '2111.07722'
+method: Stacked BNAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Stacked BNAS w/o KES
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.29
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 2.71. Architecture searched on CIFAR-10.
+- dataset: CIFAR-10
+  method: Stacked BNAS w/ KES
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.27
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 2.73. Architecture searched on CIFAR-10.
+- dataset: ImageNet-1K
+  method: Stacked BNAS
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.6
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 26.4. Architecture searched on CIFAR-10 and transferred to ImageNet-1K.
+notes: Read arXiv v4. The records are the two CIFAR-10 architectures of Table I (with and without knowledge embedding) and the ImageNet-1K result of the architecture searched on CIFAR-10 (Table II). The other NAS methods of both tables are not recorded, and so are the transfers to MNIST, FashionMNIST, NORB and SVHN.

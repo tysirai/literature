@@ -1,0 +1,31 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sandwich Batch Normalization: A Drop-In Replacement for Feature Distribution Heterogeneity'
+  authors:
+  - Xinyu Gong
+  - Wuyang Chen
+  - Tianlong Chen
+  - Zhangyang Wang
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2102.11382'
+  coverage: partial
+method: Sandwich Batch Normalization (SaBN)
+taxonomy:
+  task: image-classification
+code: https://github.com/VITA-Group/Sandwich-Batch-Normalization
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: DARTS-SaBN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.56
+  source: Table 2
+  checked: false
+  notes: Mean of the runs, standard deviation 1.39. Ground truth accuracy of the final searched architecture on NAS-Bench-201. The table does not say on which dataset the search ran.
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper applies SaBN to conditional GANs, neural architecture search, adversarial training and style transfer, so only part of it is on classification. Only the NAS-Bench-201 CIFAR-100 value of the searched architecture is recorded. The ImageNet16-120 column of Table 2 is not ImageNet-1K. The adversarial training tables (clean and robust accuracy) and the GAN tables are not recorded.

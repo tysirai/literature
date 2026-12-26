@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Revisiting Training-free NAS Metrics: An Efficient Training-based Method'
+  authors:
+  - Taojiannan Yang
+  - Linjie Yang
+  - Xiaojie Jin
+  - Chen Chen
+  year: 2023
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv56688.2023.00473
+  arxiv: '2211.08666'
+method: AngleLoss
+taxonomy:
+  task: image-classification
+code: https://github.com/taoyang1122/Revisit_TrainingFree_NAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: AngleLoss, searched on CIFAR-10
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.37
+  source: Table 7
+  checked: false
+- dataset: CIFAR-10
+  method: AngleLoss+#Param, searched on CIFAR-10
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.44
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: AngleLoss, searched on CIFAR-10
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 8
+  checked: false
+  notes: 'Upper half of Table 8: searched on CIFAR-10 and evaluated on ImageNet-1K.'
+- dataset: ImageNet-1K
+  method: AngleLoss+#Param, searched on CIFAR-10
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 8
+  checked: false
+  notes: 'Upper half of Table 8: searched on CIFAR-10 and evaluated on ImageNet-1K.'
+- dataset: ImageNet-1K
+  method: AngleLoss, searched on ImageNet-1K
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.5
+  source: Table 8
+  checked: false
+  notes: 'Lower half of Table 8: searched on ImageNet-1K.'
+- dataset: ImageNet-1K
+  method: AngleLoss+#Param, searched on ImageNet-1K
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 8
+  checked: false
+  notes: 'Lower half of Table 8: searched on ImageNet-1K.'
+notes: 'Read arXiv v1. The records are the networks found with the AngleLoss search and trained in the DARTS-style evaluation: the CIFAR-10 results of Table 7 and the ImageNet-1K results of Table 8, both top-1 accuracy as printed. The NAS-Bench-101 and NAS-Bench-201 results (Tables 1 to 6) are search benchmark accuracies and are not recorded. The text gives no training epochs for these networks, so none is written.'

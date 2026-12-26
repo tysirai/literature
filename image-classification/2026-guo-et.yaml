@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ET: Efficient Transfer from Softmax to Hybrid Attention'
+  authors:
+  - Guangfu Guo
+  - Xiaoqian Lu
+  - Linsey Pang
+  - Weiran Yao
+  - Haolin Chen
+  - Long Cheng
+  - Kunpeng Liu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.31770'
+method: ET
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-T, ET+G
+  protocol_stated: No extra data. Resolution not stated. Gradient-free conversion of a pretrained DeiT with 1,024 unlabeled training images. 0 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.66
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S, ET+G
+  protocol_stated: No extra data. Resolution not stated. Gradient-free conversion of a pretrained DeiT with 1,024 unlabeled training images. 0 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.64
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-B, ET+G
+  protocol_stated: No extra data. Resolution not stated. Gradient-free conversion of a pretrained DeiT with 1,024 unlabeled training images. 0 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.55
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The rows are the gradient-free conversion of pretrained DeiT models on ImageNet-1K (Table 1 and Table 2, the ET+G rows). Not recorded: the baselines (T5, MA, FNA, Nystromformer and the one-epoch controls), and Table 3, whose teachers (DeiT-III-L, DINOv2-L, CLIP-L, SigLIP-L, DeiT-B at 384) are pretrained on other data or are zero-shot heads. The paper also reports class-conditional and text-to-image generation, which are not recorded.'

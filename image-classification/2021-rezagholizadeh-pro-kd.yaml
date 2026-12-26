@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Pro-KD: Progressive Distillation by Following the Footsteps of the Teacher'
+  authors:
+  - Mehdi Rezagholizadeh
+  - Aref Jafari
+  - Puneeth Salad
+  - Pranav Sharma
+  - Ali Saheb Pasand
+  - Ali Ghodsi
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.08532'
+  coverage: partial
+method: Pro-KD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110.
+  protocol_id: null
+  metric: accuracy
+  value: 90.01
+  source: Table 2
+  checked: false
+  notes: Student ResNet-8; the teacher ResNet-110 is trained on the same training set.
+- dataset: CIFAR-100
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110.
+  protocol_id: null
+  metric: accuracy
+  value: 63.43
+  source: Table 3
+  checked: false
+  notes: Student ResNet-8; the teacher ResNet-110 is trained on the same training set.
+notes: Read arXiv v1. The paper is mostly on BERT-based models for GLUE and SQuAD, which are not recorded. Table 2 caption says the comparison covers ResNet and CNN models, but only the ResNet rows are printed, so only those are recorded. The teacher ResNet-110 was trained for 160 epochs; the total number of student epochs is not stated.

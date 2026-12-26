@@ -1,0 +1,117 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Solving ImageNet: a Unified Scheme for Training any Backbone to Top Results'
+  authors:
+  - Tal Ridnik
+  - Hussam Lawen
+  - Emanuel Ben-Baruch
+  - Asaf Noy
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.03475'
+method: USI
+taxonomy:
+  task: image-classification
+code: https://github.com/Alibaba-MIIL/Solving_ImageNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet50 + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: TResNet-M + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNext-S + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: RegNetY-32 + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: LeViT-384 + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-S + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: TNT-S + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: OFA-595m + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientnetB0 + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV3 + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Mixer-B + USI
+  protocol_stated: No extra data. Resolution 224. Distillation from TResNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Table 2 lists 13 backbones trained with USI; the limit of 12 rows leaves out the last one (ResMLP-S12, 78.8 with USI). The other methods of Table 2, Table 4 (other teachers) and the ablations (Tables 3 and 5 to 10) are not recorded. The paper does not state the training data of the teacher TResNet-L.

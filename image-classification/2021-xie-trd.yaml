@@ -1,0 +1,347 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Temporally Resolution Decrement: Utilizing the Shape Consistency for Higher Computational Efficiency'
+  authors:
+  - Tianshu Xie
+  - Xuan Cheng
+  - Minghui Liu
+  - Jiali Deng
+  - Xiaomin Wang
+  - Ming Liu
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2112.00954'
+method: TRD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (112&224, P=0.5)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.16
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 2.6 G (-37%).
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (112&224, P=0.7)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.96
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 2.0 G (-52%).
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (112&224, P=0.9)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.71
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 1.3 G (-67%).
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (84&224, P=0.5)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.18
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 2.4 G (-43%).
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (84&224, P=0.7)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 1.6 G (-60%).
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (84&224, P=0.9)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.26
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 0.9 G (-77%).
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (56&224, P=0.5)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.62
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 2.2 G (-47%).
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (56&224, P=0.7)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.75
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 1.4 G (-66%).
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (56&224, P=0.9)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 0.6 G (-84%).
+- dataset: ImageNet-1K
+  method: ResNet-50 + Procedure D + TRD (112&224, P=0.5)
+  protocol_stated: No extra data. Resolution 224. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.42
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 2.6 G (-37%). Procedure D baseline 80.01 is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-101 + TRD (112&224, P=0.5)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.34
+  source: Table 1
+  checked: false
+  notes: Training mFLOPs 4.9 G (-37%). Table 1 gives no epoch count for this row. Baseline 78.06 not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 + TRD (112, P=0.3)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.94
+  source: Table 5
+  checked: false
+  notes: Appendix C.2 setting (reduced resolution 112 on 30% of epochs), training FLOPs 3.2 G. Table 5 gives no epoch count. The P=0.5 row of Table 5 (78.16) repeats Table 1 and is not recorded twice.
+- dataset: CIFAR-10
+  method: ResNet-56 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.76
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: ResNet-56 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.37
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: ResNet-110 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.32
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: ResNet-110 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.07
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: VGGNet-19-BN + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.28
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: VGGNet-19-BN + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.94
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: DenseNet-100-12 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.73
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: DenseNet-100-12 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.65
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: DenseNet-190-40 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.93
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: DenseNet-190-40 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.84
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: Wide ResNet-28 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.4
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-10
+  method: Wide ResNet-28 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.22
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: ResNet-56 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: ResNet-56 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 74.57
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: ResNet-110 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 76.54
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: ResNet-110 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: VGGNet-19-BN + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 73.52
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: VGGNet-19-BN + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 72.67
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: DenseNet-100-12 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 78.22
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: DenseNet-100-12 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 78.11
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: DenseNet-190-40 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 84.06
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: DenseNet-190-40 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.77
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: Wide ResNet-28 + TRD (P=0.3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 81.45
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 30% of epochs. Vanilla baseline not recorded.
+- dataset: CIFAR-100
+  method: Wide ResNet-28 + TRD (P=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 80.06
+  source: Table 4
+  checked: false
+  notes: Appendix C.1. Training reduced to 16x16 on 50% of epochs. Vanilla baseline not recorded.
+notes: Read arXiv v2. TRD trains a network with the images of randomly chosen epochs reduced in resolution. The paper gives no code link. Table 2 (TRD-ResNet-50 tested at 140, 168 and 196 pixels, with no training setting given for those rows) and the detection and fine-grained results of Table 5 and Table 6 are not recorded. The text of C.1 names ResNet-100 where Table 4 prints ResNet-110, and the CIFAR-10 and CIFAR-100 ResNet-110 values of Table 5 repeat Table 4.

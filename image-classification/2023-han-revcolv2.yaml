@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RevColV2: Exploring Disentangled Representations in Masked Image Modeling'
+  authors:
+  - Qi Han
+  - Yuxuan Cai
+  - Xiangyu Zhang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2309.01005'
+method: RevColV2
+taxonomy:
+  task: image-classification
+code: https://github.com/megvii-research/RevCol
+weights: https://github.com/megvii-research/RevCol
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: RevColV2-B (224 input)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 2 (left)
+  checked: false
+- dataset: ImageNet-1K
+  method: RevColV2-L (224 input)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 2 (left)
+  checked: false
+- dataset: ImageNet-1K
+  method: RevColV2-B (ImageNet-22K intermediate fine-tuning, 224 input)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.2
+  source: Table 2 (right)
+  checked: false
+- dataset: ImageNet-1K
+  method: RevColV2-B (ImageNet-22K intermediate fine-tuning, 384 input)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.3
+  source: Table 2 (right)
+  checked: false
+- dataset: ImageNet-1K
+  method: RevColV2-B (ImageNet-22K intermediate fine-tuning, 512 input)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 2 (right)
+  checked: false
+- dataset: ImageNet-1K
+  method: RevColV2-L (ImageNet-22K intermediate fine-tuning, 224 input)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.4
+  source: Table 2 (right)
+  checked: false
+- dataset: ImageNet-1K
+  method: RevColV2-L (ImageNet-22K intermediate fine-tuning, 384 input)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 2 (right)
+  checked: false
+- dataset: ImageNet-1K
+  method: RevColV2-L (ImageNet-22K intermediate fine-tuning, 512 input)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table 2 (right)
+  checked: false
+- dataset: ImageNet-1K
+  method: RevColV2-L (LAION-400M and ImageNet-1K pre-training)
+  protocol_stated: 'Extra data: LAION-400M. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from OpenCLIP-L. 800 epochs on LAION-400M, then 300 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.7
+  source: Section 3.2.2 (text)
+  checked: false
+  notes: The value is printed in the text of Section 3.2.2, not in a table.
+notes: Read arXiv v1. The rows are the RevColV2 rows of Table 2 and the joint pre-training result of Section 3.2.2. The cited models of Table 2, the linear probing results of Figure 3, the ablations of Table 6 and the dense prediction results are not recorded. The text gives the 224 input of the joint pre-training result, and the table gives the input of each row. Table 2 marks some rows with a symbol that the text read does not explain.

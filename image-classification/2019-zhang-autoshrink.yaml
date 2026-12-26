@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AutoShrink: A Topology-aware NAS for Discovering Efficient Neural Architecture'
+  authors:
+  - Tunhou Zhang
+  - Hsin-Pai Cheng
+  - Zhenwen Li
+  - Feng Yan
+  - Chengyu Huang
+  - Hai Li
+  - Yiran Chen
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.09251'
+method: AutoShrink
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ShrinkCNN-A
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 73.9
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 26.1.
+- dataset: ImageNet-1K
+  method: ShrinkCNN-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.9.
+- dataset: CIFAR-10
+  method: ShrinkCNN
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.22
+  source: Table 4
+  checked: false
+  notes: Same hyperparameters as the other topologies of Table 4, which are not recorded.
+notes: Read arXiv v1. The cell is searched on a 5,000-image subset of CIFAR-10 and the resulting networks ShrinkCNN-A and -B are trained on ImageNet-1K. The cited rows of Table 2, the RNN results on Penn Treebank and the topology rows of Table 4 other than ShrinkCNN (ablation) are not recorded.

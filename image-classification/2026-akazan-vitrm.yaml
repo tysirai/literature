@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Vision Tiny Recursion Model (ViTRM): Parameter-Efficient Image Classification via Recursive State Refinement'
+  authors:
+  - Ange-Clément Akazan
+  - Abdoulaye Koroko
+  - Verlon Roel Mbingui
+  - Choukouriyah Arinloye
+  - Hassan Fifen
+  - Rose Bandolo
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.19503'
+method: ViTRM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ViTRM, batch size 64
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.6
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: ViTRM, batch size 128
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.1
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: ViTRM, batch size 256
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.8
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: ViTRM, batch size 512
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.1
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: ViTRM, batch size 1024
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.2
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ViTRM, batch size 64
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.8
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ViTRM, batch size 128
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.1
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ViTRM, batch size 256
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.0
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ViTRM, batch size 512
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.3
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ViTRM, batch size 1024
+  protocol_stated: No extra data. Resolution 32. Up to 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.8
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Tables 1 and 2 give ViTRM at five batch sizes; each batch size is one row, and the batch size is in the method name. The ViT and ResNet baselines of Tables 1 and 2 are not recorded, and the paper's batch size sweep is the only setting varied. Section 4.1 says the checkpoint is selected by the validation accuracy on the standard test set, and training uses random augmentations, Mixup and CutMix.

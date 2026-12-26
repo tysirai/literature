@@ -1,0 +1,112 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Directional Anchored Knowledge Distillation: Decoupling Input Difficulty from Target Reliability'
+  authors:
+  - Yazeed Alharbi
+  - Asma Ibrahim
+  - Daulet Toibazar
+  - Fahad Alotaibi
+  - Haneen Alhomoud
+  - Pedro Mengibar
+  - Murtadha Aljubran
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.03713'
+method: DIAN-KD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: DIAN-KD, ResNet-20 (teacher ResNet-56)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.21
+  source: Table 3, column R56/R20, row DIAN-KD
+  checked: false
+- dataset: CIFAR-100
+  method: DIAN-KD, ResNet-8x4 (teacher ResNet-32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.33
+  source: Table 3, column R32x4/R8x4, row DIAN-KD
+  checked: false
+- dataset: CIFAR-100
+  method: DIAN-KD, WRN-16-2 (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 3, column WRN40-2/WRN16-2, row DIAN-KD
+  checked: false
+- dataset: CIFAR-100
+  method: DIAN-KD, WRN-40-1 (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.95
+  source: Table 3, column WRN40-2/WRN40-1, row DIAN-KD
+  checked: false
+- dataset: CIFAR-100
+  method: DIAN-KD, VGG8 (teacher VGG13)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.25
+  source: Table 3, column VGG13/VGG8, row DIAN-KD
+  checked: false
+- dataset: CIFAR-100
+  method: DIAN-KD, ShuffleNetV2 (teacher ResNet-32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.95
+  source: Table 3, column R32x4/SV2, row DIAN-KD
+  checked: false
+- dataset: CIFAR-100
+  method: DIAN-KD, MobileNetV2 (teacher VGG13)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.94
+  source: Table 3, column VGG13/MV2, row DIAN-KD
+  checked: false
+- dataset: CIFAR-100
+  method: DIAN-KD, MobileNetV2 (teacher ResNet-50)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-50. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.42
+  source: Table 3, column R50/MV2, row DIAN-KD
+  checked: false
+- dataset: CIFAR-100
+  method: DIAN-KD, ShuffleNetV1 (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.91
+  source: Table 3, column WRN40-2/SV1, row DIAN-KD
+  checked: false
+- dataset: ImageNet-1K
+  method: DIAN-KD, MobileNet V1 (teacher ResNet-50)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 73.83
+  source: Table 4, column R50 MV1 (top-1), row DIAN-KD
+  checked: false
+- dataset: ImageNet-1K
+  method: DIAN-KD, ResNet-18 (teacher ResNet-34)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 72.48
+  source: Table 4, column R34 R18 (top-1), row DIAN-KD
+  checked: false
+notes: Read arXiv v1. The paper proposes a distillation objective and trains it with the student-teacher pairs of the public CIFAR-100 and ImageNet benchmarks, with the standard teacher checkpoints. The rows of the baselines, the ablations of Table 1, the preservation and rescue decomposition of Table 2 and the analysis of Table 5 are not recorded. The teacher checkpoints are those of the public implementations, and the paper does not say which data they were trained on; the data of a teacher is not extra data of the student. The paper says the mean of three runs is reported for the main results table, and it is not stated for Table 4.

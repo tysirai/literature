@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TG-NAS: Generalizable Zero-Cost Proxies with Operator Description Embedding and Graph Learning for Efficient Neural Architecture Search'
+  authors:
+  - Ye Qiao
+  - Jingcheng Li
+  - Haocheng Xu
+  - Sitao Huang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.00271'
+method: TG-NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: TG-NAS (mobile setting, Table 4)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 4 (also the text of Sec. 4.4)
+  checked: false
+  notes: 'Architecture found on CIFAR-10 (footnote of Table 4: all results are searched on CIFAR-10 and evaluated on ImageNet unless specified), then trained on ImageNet. Top-1 as printed; Top-5 92.2. Table 7 of the appendix prints 74.5 for TG-NAS, which the text does not mention; both are recorded.'
+notes: 'Read arXiv v2. TG-NAS is a zero-cost proxy for neural architecture search, built on a graph convolutional predictor over operator descriptions. Recorded: the ImageNet-1K accuracy of the architecture found on the DARTS space, in Table 4 (74.9) and in the appendix Table 7 (74.5), which differ and are both given. Not recorded: the NAS-Bench-201 results of Table 3 (CIFAR-10, CIFAR-100 and ImageNet16-120 values are looked up in a search benchmark), the proxy correlation tables, and the search costs. The paper gives 150 epochs only for the predictor training, not for the final networks. The value 74.5 of Table 7 is named here and not recorded as a result.'

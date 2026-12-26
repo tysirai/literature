@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MULLER: Multilayer Laplacian Resizer for Vision'
+  authors:
+  - Zhengzhong Tu
+  - Peyman Milanfar
+  - Hossein Talebi
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00633
+  arxiv: '2304.02859'
+method: MULLER
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MaxViT-T + MULLER
+  protocol_stated: No extra data. Resolution 512. Trained for 300 epochs of ImageNet-1K pre-training, then 30 more with the resizer.
+  protocol_id: null
+  metric: accuracy
+  value: 83.95
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MaxViT-S + MULLER
+  protocol_stated: No extra data. Resolution 512. Trained for 300 epochs of ImageNet-1K pre-training, then 30 more with the resizer.
+  protocol_id: null
+  metric: accuracy
+  value: 84.95
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MaxViT-B + MULLER
+  protocol_stated: No extra data. Resolution 512. Trained for 300 epochs of ImageNet-1K pre-training, then 30 more with the resizer.
+  protocol_id: null
+  metric: accuracy
+  value: 85.58
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MaxViT-L + MULLER
+  protocol_stated: No extra data. Resolution 512. Trained for 300 epochs of ImageNet-1K pre-training, then 30 more with the resizer.
+  protocol_id: null
+  metric: accuracy
+  value: 85.68
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B0 + MULLER
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet-v2 + MULLER
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 71.8
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + MULLER
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Table 1 is the main comparison and Table 3 the other backbones, both recorded. The MULLER rows of Table 2 (ImageNet-21K and JFT-300M pre-training, 12 values) are not recorded, because this test set would pass the limit of 12 rows; the MaxViT baseline rows, the rows of other resizers and the cross-model validation of Table 5 are not recorded.

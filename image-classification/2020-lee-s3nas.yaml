@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'S3NAS: Fast NPU-aware Neural Architecture Search Methodology'
+  authors:
+  - Jaeseong Lee
+  - Duseok Kang
+  - Soonhoi Ha
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2009.02009'
+method: S3NAS
+taxonomy:
+  task: image-classification
+code: https://github.com/cap-lab/S3NAS
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ours-M
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.35
+  source: Table 6, ours-M
+  checked: false
+- dataset: ImageNet-1K
+  method: ours-M+
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.28
+  source: Table 6, ours-M+
+  checked: false
+- dataset: ImageNet-1K
+  method: ours-L+
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.49
+  source: Table 6, ours-L+
+  checked: false
+- dataset: ImageNet-1K
+  method: ours-XL+
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.67
+  source: Table 6, ours-XL+
+  checked: false
+- dataset: ImageNet-1K
+  method: ours-XL-rmSE+
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.72
+  source: Table 6, ours-XL-rmSE+
+  checked: false
+notes: Read arXiv v1. Recorded the five models of the paper's search in Table 6 (FP32 top-1, without quantization). Each was searched on ImageNet and then trained for 350 epochs on ImageNet. The baseline rows of Table 6 (EdgeTPU, EfficientNet, Once-For-All, random selection, random search) and the ablations of Tables 4, 5, 7 and 8 are not recorded.

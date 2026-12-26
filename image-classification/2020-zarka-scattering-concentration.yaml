@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Separation and Concentration in Deep Networks
+  authors:
+  - John Zarka
+  - Florentin Guth
+  - Stéphane Mallat
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2012.10424'
+method: Scattering concentration network
+taxonomy:
+  task: image-classification
+code: https://github.com/j-zarka/separation_concentration_deepnets
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SC (soft-thresholding)
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 8.0.
+- dataset: CIFAR-10
+  method: SC (thresholded rectifier)
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.4
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 7.6.
+- dataset: ImageNet-1K
+  method: SC (soft-thresholding)
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 31.4.
+- dataset: ImageNet-1K
+  method: SC (thresholded rectifier)
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 29.7.
+notes: Read arXiv v2. The rows of the scattering tree (ST) and of the projected scattering (SP) in Table 2, the Fisher ratios of Tables 1 to 3 and the ResNet errors, which the paper cites from other sources, are not recorded. The ImageNet top-1 errors are read from the lower block of Table 2, where the top-5 and top-1 rows are printed one after the other in the text layer.

@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Closed-Form Learned Pooling for Deep Classification Networks
+  authors:
+  - Vighnesh Birodkar
+  - Hossein Mobahi
+  - Dilip Krishnan
+  - Samy Bengio
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1906.03808'
+method: Closed-Form Learned Pooling
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CNN + closed-form pooling
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.92
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 16.08. Standard deviation 0.191 over five trials. Pooling replaces the 3rd pooling layer.
+- dataset: CIFAR-100
+  method: CNN + closed-form pooling
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 54.87
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 45.13. Standard deviation 0.483 over five trials. Pooling replaces the 3rd pooling layer; the paper reports no gain on CIFAR-100 for this model.
+- dataset: CIFAR-10
+  method: ResNet-18 + closed-form pooling
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.7
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.3. Standard deviation 0.151 over five trials. Pooling replaces the 3rd and the 1st pooling layers.
+- dataset: CIFAR-100
+  method: ResNet-18 + closed-form pooling
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 21.5. Standard deviation 0.145 over five trials. Pooling replaces the 2nd pooling layer.
+notes: Read arXiv v1. Table 1 gives the rows recorded here; its SVHN rows are not recorded. The corruption and perturbation tests on CIFAR-10-C and CIFAR-10-P (Tables 2 and 3), the pooling learned by SGD (Table 4) and the ablations are not recorded. The ResNet baselines of Table 1 are not recorded.

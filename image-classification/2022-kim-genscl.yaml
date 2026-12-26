@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Generalized Supervised Contrastive Learning
+  authors:
+  - Jaewon Kim
+  - Hyukjong Lee
+  - Jooyoung Chang
+  - Sang Min Park
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.00384'
+method: GenSCL
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. Distillation from PyramidNet272. Linear classifier on the frozen encoder. Trained for 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.2
+  source: Table 2, GenSCL w/ CutMix & KD, CIFAR10 row
+  checked: false
+- dataset: CIFAR-100
+  protocol_stated: No extra data. Resolution 32. Distillation from PyramidNet272. Linear classifier on the frozen encoder. Trained for 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.0
+  source: Table 2, GenSCL w/ CutMix & KD, CIFAR100 row
+  checked: false
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution not stated. Distillation from ConvNeXt-large. Linear classifier on the frozen encoder. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 2, GenSCL w/ CutMix & KD, ImageNet row
+  checked: false
+notes: 'Read arXiv v2. GenSCL is generalized supervised contrastive learning with CutMix and knowledge distillation; the recorded values are its column "w/ CutMix & KD" of Table 2 (ResNet-50). The teacher on CIFAR is a PyramidNet272 trained on CIFAR only, and on ImageNet a ConvNeXt-large trained on ImageNet-1K only (Section 4); their data is not extra data of the model. The ImageNet values use the Momentum Contrast technique trained from scratch, as the paper states. Not recorded: the SupCon and self-supervised baselines of Table 2, the single-technique columns w/ CutMix and w/ KD (ablations), and the ablations of Tables 3 and 4.'

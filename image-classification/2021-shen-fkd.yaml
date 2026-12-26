@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Fast Knowledge Distillation Framework for Visual Recognition
+  authors:
+  - Zhiqiang Shen
+  - Eric Xing
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2112.01528'
+method: FKD
+taxonomy:
+  task: image-classification
+code: https://github.com/szq0214/FKD
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + FKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-L2-ns-475. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 3
+  checked: false
+  notes: The paper does not state the training data of the teacher. The printed gain over ReLabel is +0.9.
+- dataset: ImageNet-1K
+  method: ResNet-101 + FKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-L2-ns-475. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 3
+  checked: false
+  notes: The paper does not state the training data of the teacher. The printed gain over ReLabel is +1.0.
+- dataset: ImageNet-1K
+  method: ViT-T + FKD
+  protocol_stated: No extra data. Resolution 224. Distillation from EfficientNet-L2-ns-475. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 5
+  checked: false
+  notes: Teacher named for the FKD runs in Section 4 (all except MEAL V2). Teacher training data not stated.
+- dataset: ImageNet-1K
+  method: SReT-LT + FKD
+  protocol_stated: No extra data. Resolution 224. Distillation from EfficientNet-L2-ns-475. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 5
+  checked: false
+  notes: Teacher named for the FKD runs in Section 4 (all except MEAL V2). Teacher training data not stated.
+notes: Read arXiv v1. The four rows are the FKD results of Tables 3 and 5, all trained from scratch on ImageNet-1K. The teacher is a distillation teacher, so its data is not counted as extra data, and the paper does not state its training data. Table 4 (MEAL V2 with FKD, trained from pre-trained parameters) is not recorded because the symbols that mark its training variants are missing in the printed text. The linear evaluations, the transfer results and the ImageNet ReaL and ImageNetV2 results are not recorded.

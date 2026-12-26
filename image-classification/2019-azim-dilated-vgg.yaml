@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Inspect Transfer Learning Architecture with Dilated Convolution
+  authors:
+  - Syeda Noor Jaha Azim
+  - Md. Aminur Rab Ratul
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.08769'
+method: Dilated VGG
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG-16 with dilated convolution
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.75
+  source: Table I
+  checked: false
+  notes: 'Row: freeze freeze 2 4 4, 8 (proposed).'
+- dataset: CIFAR-100
+  method: VGG-16 with dilated convolution
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.28
+  source: Table I
+  checked: false
+  notes: 'Row: freeze freeze 2 4 4, 8 (proposed).'
+- dataset: CIFAR-10
+  method: VGG-19 with dilated convolution
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.85
+  source: Table I
+  checked: false
+  notes: 'Row: freeze freeze 2 2 2, 4 (proposed).'
+- dataset: CIFAR-100
+  method: VGG-19 with dilated convolution
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.38
+  source: Table I
+  checked: false
+  notes: 'Row: freeze freeze 2 2 2, 4 (proposed).'
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper adapts ImageNet-pretrained VGG-16 and VGG-19 with dilated convolutions and fine-tunes them on CIFAR-10 and CIFAR-100 at 32 by 32 pixels. Only the proposed combinations of Table I are recorded; the other combinations of Table I are ablations, and the cited methods of Tables II and III are not recorded.

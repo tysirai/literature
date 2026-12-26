@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exemplar Normalization for Learning Deep Representation
+  authors:
+  - Ruimao Zhang
+  - Zhanglin Peng
+  - Lingyun Wu
+  - Zhen Li
+  - Ping Luo
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2003.08761'
+method: Exemplar Normalization
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ShuffleNet v2 x0.5 + EN
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 62.2
+  source: Table 2, EN row, ShuffleNet v2 x0.5
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + EN
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.1
+  source: Table 2, EN row, ResNet50
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-20 + EN
+  protocol_stated: No extra data. Resolution 32. 165 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.41
+  source: Table 5, CIFAR-10, ResNet20 EN
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-56 + EN
+  protocol_stated: No extra data. Resolution 32. 165 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.73
+  source: Table 5, CIFAR-10, ResNet56 EN
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-110 + EN
+  protocol_stated: No extra data. Resolution 32. 165 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.22
+  source: Table 5, CIFAR-10, ResNet110 EN
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20 + EN
+  protocol_stated: No extra data. Resolution 32. 165 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.78
+  source: Table 5, CIFAR-100, ResNet20 EN
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-56 + EN
+  protocol_stated: No extra data. Resolution 32. 165 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.01
+  source: Table 5, CIFAR-100, ResNet56 EN
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-110 + EN
+  protocol_stated: No extra data. Resolution 32. 165 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.32
+  source: Table 5, CIFAR-100, ResNet110 EN
+  checked: false
+notes: Read arXiv v2. Recorded the EN rows of Table 2 (ImageNet, two backbones) and Table 5 (CIFAR-10 and CIFAR-100, three depths each). Table 3 (WebVision, noisy labels), Table 4 (cross-dataset), Table 6 (segmentation) and the ablations of Tables 7 to 9 are not recorded. The paper gives no number of training epochs for ImageNet. The abstract says the code and models will be released, with no link.

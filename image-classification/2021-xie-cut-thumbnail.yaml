@@ -1,0 +1,114 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Cut-Thumbnail: A Novel Data Augmentation for Convolutional Neural Network'
+  authors:
+  - Tianshu Xie
+  - Xuan Cheng
+  - Xiaomin Wang
+  - Minghui Liu
+  - Jiali Deng
+  - Tao Zhou
+  - Ming Liu
+  year: 2021
+  venue: Proceedings of the 29th ACM International Conference on Multimedia
+  doi: 10.1145/3474085.3475302
+  arxiv: '2103.05342'
+method: Cut-Thumbnail
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + ST
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.92
+  source: Table 2
+  checked: false
+  notes: Mean of 3 runs; deviation 0.04. Highest validation accuracy over the training course is reported.
+- dataset: ImageNet-1K
+  method: ResNet-18 + MST
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.34
+  source: Table 2
+  checked: false
+  notes: Mean of 3 runs; deviation 0.07. Highest validation accuracy over the training course is reported.
+- dataset: ImageNet-1K
+  method: ResNet-50 + ST
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.74
+  source: Table 2
+  checked: false
+  notes: Mean of 3 runs; deviation 0.05. Highest validation accuracy over the training course is reported.
+- dataset: ImageNet-1K
+  method: ResNet-50 + MST
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.21
+  source: Table 2
+  checked: false
+  notes: Mean of 3 runs; deviation 0.04. Highest validation accuracy over the training course is reported.
+- dataset: CIFAR-100
+  method: ResNet-56 + ST
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 75.58
+  source: Table 4
+  checked: false
+  notes: Deviation 0.11. The paper calls this set the CIFAR100 validation set.
+- dataset: CIFAR-100
+  method: ResNet-56 + MST
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 76.78
+  source: Table 4
+  checked: false
+  notes: Deviation 0.08. The paper calls this set the CIFAR100 validation set.
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + ST
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 81.41
+  source: Table 4
+  checked: false
+  notes: Deviation 0.04. The paper calls this set the CIFAR100 validation set.
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + MST
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.35
+  source: Table 4
+  checked: false
+  notes: Deviation 0.05. The paper calls this set the CIFAR100 validation set.
+- dataset: CIFAR-10
+  method: ResNet-56 + ST
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.03
+  source: Table 5
+  checked: false
+  notes: Deviation 0.09.
+- dataset: CIFAR-10
+  method: ResNet-56 + MST
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.24
+  source: Table 5
+  checked: false
+  notes: Deviation 0.12.
+notes: Read arXiv v2. The ST and MST rows of Tables 2, 4 and 5 are recorded; the other augmentation methods, and the Tiny ImageNet, CUB-200-2011 and Pascal VOC results (Tables 3, 6, 7 and 8), are not. The text gives 70.10% for the ResNet-18 baseline on ImageNet, while Table 2 prints 69.90. The ImageNet input size is not stated.

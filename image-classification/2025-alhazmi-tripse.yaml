@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: Achieving 3D Attention via Triplet Squeeze and Excitation Block
+  authors:
+  - Maan Alhazmi
+  - Abdulrahman Altahhan
+  year: 2025
+  venue: International Joint Conference on Neural Networks (IJCNN)
+  doi: 10.1109/ijcnn64981.2025.11229332
+  arxiv: '2505.05943'
+method: TripSE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet18 + TripSE
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.74
+  source: Table II
+  checked: false
+  notes: Trained from scratch (footnote 1 of Table II). Accuracy column not labelled; read as top-1.
+- dataset: ImageNet-1K
+  method: ConvNeXt-T + TripSE
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table II
+  checked: false
+  notes: Trained from scratch with the training procedure of the ConvNeXt paper (footnote 1 of Table II). Text calls it the tiny ConvNeXt. Accuracy column read as top-1.
+- dataset: CIFAR-100
+  method: ResNet18 + TripSE
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 67.08
+  source: Table II
+  checked: false
+  notes: Trained from scratch (footnote 1 of Table II).
+- dataset: CIFAR-100
+  method: DenseNet121 + TripSE
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.57
+  source: Table II
+  checked: false
+  notes: 'Fine-tuned from the ImageNet-pre-trained DenseNet121 (Table II caption: pre-training on ImageNet).'
+- dataset: CIFAR-100
+  method: ConvNeXt-T + TripSE
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.53
+  source: Table II
+  checked: false
+  notes: Trained from scratch (footnote 1 of Table II). Text calls it the tiny ConvNeXt; Table II caption says ConvNeXt-S.
+notes: Read arXiv v1. Only the rows with TripSE are recorded; the plain models are the baselines of the block. The FER2013 and AffectNet columns and Table III are not recorded, since they are facial expression sets and not one of the three test sets. The Table II caption says ConvNeXt-S but the text and the rows follow the tiny ConvNeXt, so the method name is ConvNeXt-T.

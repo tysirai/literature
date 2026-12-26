@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FastMIM: Expediting Masked Image Modeling Pre-training for Vision'
+  authors:
+  - Jianyuan Guo
+  - Kai Han
+  - Han Wu
+  - Yehui Tang
+  - Yunhe Wang
+  - Chang Xu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2212.06593'
+method: FastMIM
+taxonomy:
+  task: image-classification
+code: https://github.com/ggjy/FastMIM.pytorch
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B + FastMIM, 800 pre-training epochs
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + FastMIM, 400 pre-training epochs
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 400 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-B + FastMIM
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 400 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-L + FastMIM, 400 pre-training epochs
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 400 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-L + FastMIM, 800 pre-training epochs
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-L + FastMIM-P
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 400 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 2
+  checked: false
+  notes: FastMIM-P pre-trains at growing input resolution (1282, 1602, 1922 for 200, 100 and 100 epochs).
+- dataset: ImageNet-1K
+  method: Twins-L + FastMIM
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 10
+  checked: false
+- dataset: ImageNet-1K
+  method: PVTv1-L + FastMIM
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 10
+  checked: false
+- dataset: ImageNet-1K
+  method: PVTv2-B2 + FastMIM
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 10
+  checked: false
+- dataset: ImageNet-1K
+  method: CMT-S + FastMIM
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 10
+  checked: false
+notes: Read arXiv v1. Tables 2 and 10 also list other methods (MAE, SimMIM, BEiT, iBOT and others), which are not recorded, and the object detection, segmentation and ablation results are not recorded. The pre-training and the fine-tuning use the ImageNet-1K training images only.

@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Objective Neural Architecture Search by Learning Search Space Partitions
+  authors:
+  - Yiyang Zhao
+  - Linnan Wang
+  - Tian Guo
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.00291'
+  coverage: partial
+method: LaMOO
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: LaMOONet-P1
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.36
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 2.64. Printed error deviation ±0.03. Vanilla NAS, evaluated by training.
+- dataset: CIFAR-10
+  method: LaMOONet-P2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.77
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 2.23. Printed error deviation ±0.06. Vanilla NAS, evaluated by training.
+- dataset: ImageNet-1K
+  method: LaMOONet-F0
+  protocol_stated: No extra data. Resolution 224. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.0
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: LaMOONet-F1
+  protocol_stated: No extra data. Resolution 224. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: LaMOONet-G0
+  protocol_stated: No extra data. Resolution 320. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 6
+  checked: false
+  notes: Searched with TensorRT latency as objective.
+- dataset: ImageNet-1K
+  method: LaMOONet-G1
+  protocol_stated: No extra data. Resolution 320. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 6
+  checked: false
+  notes: Searched with TensorRT latency as objective.
+notes: Read arXiv v2. The Pareto architectures whose accuracy comes from training (Tables 4, 5 and 6) are recorded. The one-shot and few-shot LaMOONet rows of Table 4 are not recorded, because their accuracies come from supernet estimation. The cited baselines are not recorded. The Penn Treebank and COCO detection results, which are also in the paper, are not recorded, so the classification part is partial.

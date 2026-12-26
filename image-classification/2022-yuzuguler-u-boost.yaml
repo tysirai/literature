@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'U-Boost NAS: Utilization-Boosted Differentiable Neural Architecture Search'
+  authors:
+  - Ahmet Caner Yüzügüler
+  - Nikolaos Dimitriadis
+  - Pascal Frossard
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.12412'
+method: U-Boost
+taxonomy:
+  task: image-classification
+code: https://github.com/yuezuegu/UBoostNAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: U-Boost, latency coefficient 0.1
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.9
+  source: Table 4 (appendix C.1)
+  checked: false
+  notes: Architecture searched on CIFAR-10, a proxy dataset, then trained from scratch on CIFAR-10. Plus or minus 0.88 over 3 random seeds. Simulated runtime 73 plus or minus 8 in the unit of Table 4, utilisation coefficient 1.
+- dataset: CIFAR-10
+  method: U-Boost, latency coefficient 0.5
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.4
+  source: Table 4 (appendix C.1)
+  checked: false
+  notes: Architecture searched on CIFAR-10, then trained from scratch on CIFAR-10. Plus or minus 0.90 over 3 random seeds. Simulated runtime 51 plus or minus 10 in the unit of Table 4.
+- dataset: CIFAR-10
+  method: U-Boost, latency coefficient 1.0
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.3
+  source: Table 4 (appendix C.1)
+  checked: false
+  notes: Architecture searched on CIFAR-10, then trained from scratch on CIFAR-10. Plus or minus 0.24 over 3 random seeds. Simulated runtime 39 plus or minus 9 in the unit of Table 4.
+- dataset: CIFAR-10
+  method: U-Boost, latency coefficient 5.0
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.5
+  source: Table 4 (appendix C.1)
+  checked: false
+  notes: Architecture searched on CIFAR-10, then trained from scratch on CIFAR-10. Plus or minus 1.14 over 3 random seeds. Simulated runtime 30 plus or minus 0 in the unit of Table 4.
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper proposes U-Boost, a hardware-aware NAS that also optimises the utilisation of a systolic array. The recorded values are the CIFAR-10 accuracies of the networks found by U-Boost for four latency coefficients, trained from scratch. The ImageNet100 results (a subset with 100 classes) are not ImageNet-1K and are not recorded, nor are the FLOPS, Roofline and Blackbox baselines.

@@ -1,0 +1,97 @@
+schema: literature/1
+paper:
+  type: method
+  title: Similarity Transfer for Knowledge Distillation
+  authors:
+  - Haoran Zhao
+  - Kun Gong
+  - Xin Sun
+  - Junyu Dong
+  - Hui Yu
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2103.10047'
+method: STKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-40-1 (student) with WRN-40-2 teacher
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.44
+  source: Table I (CIFAR-10, STKD column, WRN-40-1 row)
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-20 (student) with ResNet-110 teacher
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.52
+  source: Table I (CIFAR-10, STKD column, ResNet-20 row)
+  checked: false
+- dataset: CIFAR-10
+  method: VGG-8 (student) with VGG-13 teacher
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.68
+  source: Table I (CIFAR-10, STKD column, VGG-8 row)
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 (student) with WRN-40-2 teacher
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.63
+  source: Table I (CIFAR-100, STKD column, WRN-40-1 row)
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20 (student) with ResNet-110 teacher
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.14
+  source: Table I (CIFAR-100, STKD column, ResNet-20 row)
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-8 (student) with VGG-13 teacher
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.65
+  source: Table I (CIFAR-100, STKD column, VGG-8 row)
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 (student) with ResNet-50 teacher
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 69.07
+  source: Table IV (CIFAR-100, STKD row, ResNet-50 teacher, MobileNetV2 student)
+  checked: false
+  notes: Additional experiment on different architecture families. The training length is not stated for this table.
+- dataset: CIFAR-100
+  method: VGG-8 (student) with ResNet-50 teacher
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 73.81
+  source: Table IV (CIFAR-100, STKD row, ResNet-50 teacher, VGG-8 student)
+  checked: false
+  notes: Additional experiment on different architecture families. The training length is not stated for this table.
+- dataset: CIFAR-100
+  method: MobileNetV2 (student) with VGG-13 teacher
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13.
+  protocol_id: null
+  metric: accuracy
+  value: 68.22
+  source: Table IV (CIFAR-100, STKD row, VGG-13 teacher, MobileNetV2 student)
+  checked: false
+  notes: Additional experiment on different architecture families. The training length is not stated for this table.
+notes: Read arXiv v1. The accuracies are the median of 5 runs according to the text (the table title says 5 runs). On CIFAR-100 the text claims gains of 1.6, 1.7 and 1.8 points over vanilla KD, which the table values do not match (for WRN-40-1 the table gives 74.63 against 73.34 for KD); the table values are recorded. Tiny-ImageNet (Table III), CINIC-10 (Table II), the mixup coefficient study (Table V) and the teacher columns are not recorded.

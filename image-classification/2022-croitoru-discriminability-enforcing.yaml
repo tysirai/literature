@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Discriminability-enforcing loss to improve representation learning
+  authors:
+  - Florinel-Alin Croitoru
+  - Diana-Nicoleta Grigore
+  - Radu Tudor Ionescu
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw56347.2022.00292
+  arxiv: '2202.07073'
+method: Discriminability-enforcing loss
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-17 + discriminability-enforcing loss
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.20 over the five trials.
+- dataset: CIFAR-100
+  method: ResNet-18 + discriminability-enforcing loss
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.34
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.13 over the five trials.
+- dataset: CIFAR-100
+  method: ResNet-50 + discriminability-enforcing loss
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.92
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.61 over the five trials.
+- dataset: CIFAR-100
+  method: CvT-7 + discriminability-enforcing loss
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 63.76
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.25 over the five trials.
+notes: Read arXiv v2. The paper proposes a loss that is added to the cross-entropy and reports CIFAR-100 accuracies of ResNet-17, ResNet-18, ResNet-50 and CvT-7 trained with it (Table 1), which are recorded; the baseline rows are not. The Caltech 101 subset of 12 classes, which is a cross-domain test of models trained on CIFAR-100, and the loss ablation of Table 2 are not recorded.

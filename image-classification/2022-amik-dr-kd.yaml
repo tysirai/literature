@@ -1,0 +1,90 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dynamic Rectification Knowledge Distillation
+  authors:
+  - Fahad Rahman Amik
+  - Ahnaf Ismat Tasin
+  - Silvia Ahmed
+  - M. M. Lutfe Elahi
+  - Nabeel Mohammed
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.11319'
+method: DR-KD
+taxonomy:
+  task: image-classification
+code: https://github.com/Amik-TJ/dynamic rectification knowledge distillation
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MobileNetV2 + DR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from a baseline model of the same architecture.
+  protocol_id: null
+  metric: accuracy
+  value: 91.77
+  source: Table II
+  checked: false
+- dataset: CIFAR-10
+  method: ShuffleNetV2 + DR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from a baseline model of the same architecture.
+  protocol_id: null
+  metric: accuracy
+  value: 92.74
+  source: Table II
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet18 + DR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from a baseline model of the same architecture.
+  protocol_id: null
+  metric: accuracy
+  value: 95.3
+  source: Table II
+  checked: false
+- dataset: CIFAR-10
+  method: GoogLeNet + DR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from a baseline model of the same architecture.
+  protocol_id: null
+  metric: accuracy
+  value: 95.63
+  source: Table II
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + DR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from a baseline model of the same architecture. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.66
+  source: Table III
+  checked: false
+  notes: Printed as 71.66 plus or minus 0.21.
+- dataset: CIFAR-100
+  method: ShuffleNetV2 + DR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from a baseline model of the same architecture. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.59
+  source: Table III
+  checked: false
+  notes: Printed as 72.59 plus or minus 0.25.
+- dataset: CIFAR-100
+  method: ResNet18 + DR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from a baseline model of the same architecture. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.47
+  source: Table III
+  checked: false
+  notes: Printed as 77.47 plus or minus 0.13.
+- dataset: CIFAR-100
+  method: GoogLeNet + DR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from a baseline model of the same architecture. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.25
+  source: Table III
+  checked: false
+  notes: Printed as 80.25 plus or minus 0.39.
+notes: 'Read arXiv v1. DR-KD distills a model into a student of the same architecture, using as teacher a baseline model trained on the same training set with its wrong top logit swapped (dynamic rectification). Recorded: the DR-KD column of Table II (CIFAR-10) and Table III (CIFAR-100). Not recorded: the Tiny ImageNet results of Table V (not one of the test sets recorded here), the baseline, Tf-KD, LSR and Normal KD columns, and the gains of Table IV. The printed code link contains a space, as printed in the paper; the CIFAR-100 values carry a plus or minus value in the paper, recorded here as a note per value. The paper does not state the input size for CIFAR, so 32 is taken from the CIFAR convention.'

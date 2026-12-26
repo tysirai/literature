@@ -1,0 +1,27 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learn, Freeze, and Transfer an Activation Function Across Architectures
+  authors:
+  - Arun Prakash A
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.26201'
+method: FAct
+taxonomy:
+  task: image-classification
+code: https://github.com/AI4Bharat/LeFT-activation-transfer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-d6 + Frozen FAct
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 63.91
+  source: Table 1
+  checked: false
+  notes: Sample standard deviation 0.15 over five target runs, as printed in Table 1. The activation coefficients were learned on the ImageNet-1K training set in a source network with GELU initialization; no source weights are transferred. The values are on the ILSVRC validation set.
+notes: Read arXiv v1. The recorded value is the same-task ImageNet-1K result of a depth-6 ViT trained from scratch with the frozen activation, the only test set of the paper with the whole training set. The transfer tables (Tables 2 to 4), the MLP-Mixer results and the Fashion-MNIST and Food-101 values are not recorded, because the target networks are trained on a set of 5,000 training images held out as a validation set, and their size is stated in two ways in the paper. The paper also reports the GELU baseline of Table 1, which is not recorded.

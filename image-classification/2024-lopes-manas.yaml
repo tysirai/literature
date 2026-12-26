@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Manas: multi-agent neural architecture search'
+  authors:
+  - Vasco Lopes
+  - Fabio Maria Carlucci
+  - Pedro M. Esperança
+  - Marco Singh
+  - Antoine Yang
+  - Victor Gabillon
+  - Hang Xu
+  - Zewei Chen
+  - Jun Wang
+  year: 2024
+  venue: Machine Learning
+  doi: 10.1007/s10994-023-06379-w
+  arxiv: '1909.01051'
+method: MANAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MANAS (8 cells)
+  protocol_stated: No extra data. Resolution 32. Best of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.95
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.05. Eight cells instead of twenty.
+- dataset: CIFAR-10
+  method: MANAS
+  protocol_stated: No extra data. Resolution 32. Best of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.37
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.63.
+- dataset: CIFAR-10
+  method: MANAS-LS
+  protocol_stated: No extra data. Resolution 32. Best of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.48
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.52.
+- dataset: CIFAR-10
+  method: MANAS + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Best of 4 runs. 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.03
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.97. Retrained with AutoAugment and extended training.
+- dataset: CIFAR-10
+  method: MANAS-LS + AutoAugment
+  protocol_stated: No extra data. Resolution 32. Best of 4 runs. 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.15
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.85. Retrained with AutoAugment and extended training.
+- dataset: ImageNet-1K
+  method: MANAS (search on C10)
+  protocol_stated: No extra data. Resolution not stated. Best of 4 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.53
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 26.47. Searched on CIFAR-10, trained on ImageNet.
+- dataset: ImageNet-1K
+  method: MANAS (search on IN)
+  protocol_stated: No extra data. Resolution not stated. Best of 4 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.85
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 26.15. Searched on ImageNet.
+- dataset: ImageNet-1K
+  method: MANAS (search on C10) + AutoAugment
+  protocol_stated: No extra data. Resolution not stated. Best of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.19
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 26.81. Searched on CIFAR-10, retrained with AutoAugment.
+- dataset: ImageNet-1K
+  method: MANAS (search on IN) + AutoAugment
+  protocol_stated: No extra data. Resolution not stated. Best of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.74
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.26. Searched on ImageNet, retrained with AutoAugment.
+notes: Read arXiv v4. The paper records MANAS architectures trained in full on CIFAR-10 (Table 1) and ImageNet (Table 2) in the mobile setting, with a CIFAR-10 search and an ImageNet search. The random sampling and random search baselines, the synthetic regret experiment and the ablations are not recorded. The ImageNet training crop is 224 and the test images are resized to 256 and cropped at the center, which the paper does not state as a test size.

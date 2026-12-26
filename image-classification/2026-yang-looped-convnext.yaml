@@ -1,0 +1,108 @@
+schema: literature/1
+paper:
+  type: method
+  title: ConvNets Beat Transformers in Parameter-Matched Looped Vision Models
+  authors:
+  - Chaohao Yang
+  - Jin Hong Moon
+  - Anand Bhattad
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.37755'
+method: Looped ConvNeXt
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: LC-U1 (1 pass)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.62
+  source: Table 2, Looped ConvNeXt, r = 1; LC-U1 in Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-U2 (2 passes)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.01
+  source: Table 2, Looped ConvNeXt, r = 2; LC-U2 in Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-U3 (3 passes)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.26
+  source: Table 2, Looped ConvNeXt, r = 3; LC-U3 in Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-U4 (4 passes)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.53
+  source: Table 2, Looped ConvNeXt, r = 4; LC-U4 in Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-U5 (5 passes)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.46
+  source: Table 2, Looped ConvNeXt, r = 5; LC-U5 in Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-U6 (6 passes)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.55
+  source: Table 2, Looped ConvNeXt, r = 6; LC-U6 in Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-A
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.37
+  source: Table 3, LC-A
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-F
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.14
+  source: Table 3, LC-F
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-P
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.89
+  source: Table 3, LC-P
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-N-
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.64
+  source: Table 3, LC-N-
+  checked: false
+- dataset: ImageNet-1K
+  method: LC-N
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.17
+  source: Table 3, LC-N
+  checked: false
+notes: 'Read arXiv v1. The paper trains Looped ConvNeXt, a ConvNet that applies its blocks several times, on ImageNet-1K for 300 epochs, and reports the best validation accuracy with raw weights. The Table 2 rows are the looped ViT-5 baselines, which are not recorded, and Table 3 holds the published ConvNeXt V2 values, which are not recorded either. Not recorded: the DINO results (20-NN and linear probing, Tables 5 and the DINO text), the image generation results, the ablation rows of Table 4, and the fine-tuning of FCMAE-pretrained ConvNeXt V2 encoders in Table 7, which would pass the twelve-row limit.'

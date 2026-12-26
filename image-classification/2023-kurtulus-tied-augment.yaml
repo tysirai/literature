@@ -1,0 +1,141 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Tied-Augment: Controlling Representation Similarity Improves Data Augmentation'
+  authors:
+  - Emirhan Kurtulus
+  - Zichao Li
+  - Yann Dauphin
+  - Ekin Dogus Cubuk
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.13520'
+method: Tied-Augment
+taxonomy:
+  task: image-classification
+code: https://github.com/ekurtulus/tied-augment/tree/main
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-2 + Tied-CropFlip
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.5
+  source: Table 1, CIFAR-10 WRN-28-2, Tied-CF
+  checked: false
+  notes: Standard deviation at most 0.1 (caption of Table 1).
+- dataset: CIFAR-10
+  method: WRN-28-2 + Tied-RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.9
+  source: Table 1, CIFAR-10 WRN-28-2, Tied-RA
+  checked: false
+  notes: Standard deviation at most 0.1 (caption of Table 1).
+- dataset: CIFAR-10
+  method: WRN-28-10 + Tied-CropFlip
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.5
+  source: Table 1, CIFAR-10 WRN-28-10, Tied-CF
+  checked: false
+  notes: Standard deviation at most 0.1 (caption of Table 1).
+- dataset: CIFAR-10
+  method: WRN-28-10 + Tied-RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 1, CIFAR-10 WRN-28-10, Tied-RA
+  checked: false
+  notes: Standard deviation at most 0.1 (caption of Table 1).
+- dataset: CIFAR-100
+  method: WRN-28-2 + Tied-CropFlip
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 1, CIFAR-100 WRN-28-2, Tied-CF
+  checked: false
+  notes: Standard deviation at most 0.1 (caption of Table 1).
+- dataset: CIFAR-100
+  method: WRN-28-2 + Tied-RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 1, CIFAR-100 WRN-28-2, Tied-RA
+  checked: false
+  notes: Standard deviation at most 0.1 (caption of Table 1).
+- dataset: CIFAR-100
+  method: WRN-28-10 + Tied-CropFlip
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 1, CIFAR-100 WRN-28-10, Tied-CF
+  checked: false
+  notes: Standard deviation at most 0.1 (caption of Table 1).
+- dataset: CIFAR-100
+  method: WRN-28-10 + Tied-RandAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 1, CIFAR-100 WRN-28-10, Tied-RA
+  checked: false
+  notes: Standard deviation at most 0.1 (caption of Table 1).
+- dataset: ImageNet-1K
+  method: ResNet-50 + Tied-CropFlip, 90 epochs
+  protocol_stated: No extra data. Resolution not stated. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 4, ResNet-50 90, Tied-CF
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + Tied-RandAugment, 90 epochs
+  protocol_stated: No extra data. Resolution not stated. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 4, ResNet-50 90, Tied-RA
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + Tied-CropFlip, 360 epochs
+  protocol_stated: No extra data. Resolution not stated. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 4, ResNet-50 360, Tied-CF
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + Tied-RandAugment, 360 epochs
+  protocol_stated: No extra data. Resolution not stated. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 4, ResNet-50 360, Tied-RA
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-200 + Tied-CropFlip, 180 epochs
+  protocol_stated: No extra data. Resolution not stated. Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 4, ResNet-200 180, Tied-CF
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-200 + Tied-RandAugment, 180 epochs
+  protocol_stated: No extra data. Resolution not stated. Trained for 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 4, ResNet-200 180, Tied-RA
+  checked: false
+notes: Read arXiv v1. The CIFAR-4K results, the few-epoch runs of Table 2, the fine-tuning and self-supervised comparisons, the FixMatch results and the baseline rows are not recorded. The mixup value of the text (78.8) is not recorded, because the text does not give its training length.

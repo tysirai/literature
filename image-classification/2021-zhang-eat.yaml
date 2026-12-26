@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Analogous to Evolutionary Algorithm: Designing a Unified Sequence Model'
+  authors:
+  - Jiangning Zhang
+  - Chao Xu
+  - Jian Li
+  - Wenzhou Chen
+  - Yabiao Wang
+  - Ying Tai
+  - Shuo Chen
+  - Chengjie Wang
+  - Feiyue Huang
+  - Yong Liu
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2105.15089'
+  coverage: partial
+method: EAT
+taxonomy:
+  task: image-classification
+code: https://github.com/TencentYoutuResearch/BaseArchitecture-EAT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EAT-Ti
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EAT-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EAT-M
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EAT-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EAT-Ti (distilled)
+  protocol_stated: No extra data. Resolution 224. Distillation from teacher not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 1
+  checked: false
+  notes: Marked with the distillation symbol in Table 1. The teacher is not named in the text.
+- dataset: ImageNet-1K
+  method: EAT-Ti (distilled, 1000 epochs)
+  protocol_stated: No extra data. Resolution 224. Distillation from teacher not stated. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 1
+  checked: false
+  notes: Marked with the distillation symbol and the 1ke (1000 epochs) note in Table 1. The teacher is not named in the text.
+notes: Read arXiv v3. The main rows are trained from scratch for 300 epochs without pre-training or distillation (Section 5.1). The two distilled rows are the paper's own, with a teacher that the text does not name. The DeiT baseline rows, the throughput and memory columns, and the ablation tables (Tables 2 to 5) are not recorded. Classification on ImageNet-1k is one of several tasks; the paper also covers text-image retrieval and vision-language navigation (not recorded).

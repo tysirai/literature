@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NetAdaptV2: Efficient Neural Architecture Search with Fast Super-Network Training and Architecture Optimization'
+  authors:
+  - Tien-Ju Yang
+  - Yi-Lun Liao
+  - Vivienne Sze
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00243
+  arxiv: '2104.00031'
+  coverage: partial
+method: NetAdaptV2
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: NetAdaptV2 (guided by latency)
+  protocol_stated: No extra data. Resolution 224. Distillation from Once-for-All network.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 1
+  checked: false
+  notes: Latency 51 ms on a Google Pixel 1 CPU, 225 M MACs (Table 1). Trained with knowledge distillation from the Once-for-All initial network.
+- dataset: ImageNet-1K
+  method: NetAdaptV2 (guided by MACs)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Once-for-All network.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 2
+  checked: false
+  notes: 314 M MACs (Table 2). Trained with AutoAugment and stochastic depth, and with knowledge distillation from the Once-for-All initial network.
+notes: Read arXiv v1. The paper also applies NetAdaptV2 to depth estimation on NYU Depth V2 (Table 7, not recorded). The ablation tables (Tables 3, 4, 5, 6 and 11) and the comparison rows of other methods are not recorded. Classification on ImageNet is one of two applications; the paper also covers depth estimation on NYU Depth V2 (not recorded).

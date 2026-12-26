@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Collaboration of Experts: Achieving 80% Top-1 Accuracy on ImageNet with 100M FLOPs'
+  authors:
+  - Yikang Zhang
+  - Zhuo Chen
+  - Zhao Zhong
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2107.03815'
+method: CoE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CoE-Small
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-B2.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 1
+  checked: false
+  notes: 16 experts; early termination; FLOPs are averages per image, as printed in Table 1.
+- dataset: ImageNet-1K
+  method: CoE-Small + CondConv
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-B2.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 1
+  checked: false
+  notes: 16 experts; early termination; FLOPs are averages per image, as printed in Table 1.
+- dataset: ImageNet-1K
+  method: CoE-Small + CondConv + PWLU
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-B2.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 1
+  checked: false
+  notes: 16 experts; early termination; FLOPs are averages per image, as printed in Table 1.
+- dataset: ImageNet-1K
+  method: CoE-Large
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-B2.
+  protocol_id: null
+  metric: accuracy
+  value: 80.7
+  source: Table 1
+  checked: false
+  notes: 16 experts; early termination; FLOPs are averages per image, as printed in Table 1.
+- dataset: ImageNet-1K
+  method: CoE-Large + CondConv
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-B2.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 1
+  checked: false
+  notes: 16 experts; early termination; FLOPs are averages per image, as printed in Table 1.
+notes: Read arXiv v2. The paper proposes collaboration of experts (CoE), a delegator that selects one of several experts per image with early termination. The five points of Table 1 are recorded; the training ran for 313,000 iterations with batch size 4096 and no epoch count is given. The appendix ablations (Tables 8 and 9), the latency table (Table 2) and the ReaL results (Table 10) are not recorded; Table 9 gives other FLOP points of the same models.

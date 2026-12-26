@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ReGLA: Efficient Receptive-Field Modeling with Gated Linear Attention Network'
+  authors:
+  - Junzhou Li
+  - Manqi Zhao
+  - Yilin Gao
+  - Zhiheng Yu
+  - Yin Li
+  - Dongsheng Jiang
+  - Li Xiao
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2602.05262'
+method: ReGLA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ReGLA-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ReGLA-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ReGLA-M
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.85
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ReGLA-L
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ReGLA-X
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ReGLA-M
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Distillation from seven teacher models. 230 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 3
+  checked: false
+  notes: '30 epochs of distillation on ImageNet-21K, then 200 epochs on ImageNet-1K. Teachers: dBOT-ft, DeiT-III, DINOv2, SAM2, iBOT, ViTamin, AIMv2. Printed with +0.8.'
+- dataset: ImageNet-1K
+  method: ReGLA-L
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Distillation from seven teacher models. 230 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 3
+  checked: false
+  notes: '30 epochs of distillation on ImageNet-21K, then 200 epochs on ImageNet-1K. Teachers: dBOT-ft, DeiT-III, DINOv2, SAM2, iBOT, ViTamin, AIMv2. Printed with +1.6.'
+- dataset: ImageNet-1K
+  method: ReGLA-X
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Distillation from seven teacher models. 230 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 3
+  checked: false
+  notes: '30 epochs of distillation on ImageNet-21K, then 200 epochs on ImageNet-1K. Teachers: dBOT-ft, DeiT-III, DINOv2, SAM2, iBOT, ViTamin, AIMv2. Printed with +0.6. The text says 0.5 percent above FastViT-MA36, the table gives 84.6 for that model.'
+notes: Read arXiv v1. The ImageNet-1K results of Table 2 are said to come from models trained from scratch, but the text says most models; the ReGLA rows are taken as trained from scratch. The distilled rows (Table 3) use ImageNet-21K in the distillation phase. The text gives 0.5 percent over FastViT-MA36 while Table 3 gives 0.6. Detection, segmentation, the KNN studies (Figures 3 and 4), the teacher ablation (Table 8) and the cited baselines are not recorded.

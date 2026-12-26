@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AutoHAS: Efficient Hyperparameter and Architecture Search'
+  authors:
+  - Xuanyi Dong
+  - Mingxing Tan
+  - Adams Wei Yu
+  - Daiyi Peng
+  - Bogdan Gabrys
+  - Quoc V. Le
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.03656'
+method: AutoHAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MobileNetV2 + AutoHAS (weight decay and MixUp)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.0
+  source: Table 3, bold row, CIFAR-10 column
+  checked: false
+  notes: Standard deviation about 0.2 per cent (Table 3 caption). The search space is weight decay and MixUp only, with no architecture search.
+- dataset: CIFAR-100
+  method: MobileNetV2 + AutoHAS (weight decay and MixUp)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 3, bold row, CIFAR-100 column
+  checked: false
+  notes: Standard deviation about 0.2 per cent (Table 3 caption). The search space is weight decay and MixUp only, with no architecture search.
+- dataset: ImageNet-1K
+  method: ResNet-50 + AutoHAS (learning rate and mixup ratio)
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.83
+  source: Table 4, ResNet-50, AutoHAS row
+  checked: false
+  notes: Only the hyperparameters are searched. The baseline strategy trains for 200 epochs (Appendix C.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B0 + AutoHAS (architecture and hyperparameters)
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.92
+  source: Table 4, EfficientNet-B0, AutoHAS row
+  checked: false
+  notes: Searched model with 5.2M parameters and 418M FLOPs. The baseline strategy trains for 600 epochs (Appendix C.4).
+notes: 'Read arXiv v3. AutoHAS searches hyperparameters and architectures with shared weights, and the recorded values are the searched models trained in full: MobileNetV2 on CIFAR-10 and CIFAR-100 (bold row of Table 3, the search space of weight decay and MixUp), and ResNet-50 and EfficientNet-B0 on ImageNet (Table 4). The other search spaces of Table 3, the search algorithm comparison (Table 2), the ablation (Table 5), the Places365 result (Figure 2b) and the 73.9 per cent at 300M FLOPs quoted in the text are not recorded. The Table 3 caption gives a standard deviation of about 0.2 per cent over three runs.'

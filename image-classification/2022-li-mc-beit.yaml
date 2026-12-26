@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'mc-BEiT: Multi-choice Discretization for Image BERT Pre-training'
+  authors:
+  - Xiaotong Li
+  - Yixiao Ge
+  - Kun Yi
+  - Zixuan Hu
+  - Ying Shan
+  - Ling-Yu Duan
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.15371'
+method: mc-BEiT
+taxonomy:
+  task: image-classification
+code: https://github.com/lixiaotong97/mc-BEiT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B/16 + mc-BEiT
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 100 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 2
+  checked: false
+  notes: 'Pre-training data: ImageNet-1K without labels; tokenizer pre-trained on OpenImages.'
+- dataset: ImageNet-1K
+  method: ViT-B/16 + mc-BEiT
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 300 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 2
+  checked: false
+  notes: 'Pre-training data: ImageNet-1K without labels; tokenizer pre-trained on OpenImages.'
+- dataset: ImageNet-1K
+  method: ViT-B/16 + mc-BEiT
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 800 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 1, Table 2
+  checked: false
+  notes: 'Pre-training data: ImageNet-1K without labels; tokenizer pre-trained on OpenImages.'
+- dataset: ImageNet-1K
+  method: ViT-L/16 + mc-BEiT
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 300 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 2
+  checked: false
+  notes: 'Pre-training data: ImageNet-1K without labels; tokenizer pre-trained on OpenImages.'
+- dataset: ImageNet-1K
+  method: ViT-L/16 + mc-BEiT
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 800 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 1, Table 2
+  checked: false
+  notes: 'Pre-training data: ImageNet-1K without labels; tokenizer pre-trained on OpenImages.'
+notes: Read arXiv v4. The pre-training uses ImageNet-1K without labels, and its VQGAN tokenizer is pre-trained on OpenImages (Section 5.1), so the tokenizer data is named here and not counted as extra data of the model. The rows of the other methods in Tables 1 and 2 are not recorded, and so are the detection, segmentation (Tables 3 and 4) and ablation (Tables 5 and 6) results.

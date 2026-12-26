@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GeNAS: Neural Architecture Search with Better Generalization'
+  authors:
+  - Joonhyun Jeong
+  - Joonsang Yu
+  - Geondo Park
+  - Dongyoon Han
+  - YoungJoon Yoo
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.08611'
+method: GeNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/clovaai/GeNAS
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: GeNAS (Flatness), searched on CIFAR-10
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 3, CIFAR-10 block, GeNAS (Ours) Flatness
+  checked: false
+- dataset: ImageNet-1K
+  method: GeNAS (Angle + Flatness), searched on CIFAR-10
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.1
+  source: Table 3, CIFAR-10 block, GeNAS (Ours) Angle + Flatness
+  checked: false
+- dataset: ImageNet-1K
+  method: GeNAS (Flatness), searched on CIFAR-100
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.1
+  source: Table 3, CIFAR-100 block, GeNAS (Ours) Flatness
+  checked: false
+- dataset: ImageNet-1K
+  method: GeNAS (Angle + Flatness), searched on CIFAR-100
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 3, CIFAR-100 block, GeNAS (Ours) Angle + Flatness
+  checked: false
+notes: Read arXiv v2. The search metrics of Table 2 (an ablation) and the ImageNet variant and detection results of Table 4 are not recorded, and so are the rows of the other NAS methods of Table 3. The text gives no training length for the ImageNet models.

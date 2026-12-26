@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Exploring the Hierarchical Reasoning Model for Small Natural-Image Classification Without Augmentation
+  authors:
+  - Alexander V. Mantzaris
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2510.03598'
+method: null
+taxonomy:
+  task: image-classification
+code: https://github.com/mantzaris/ImagesHRM
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: HRM
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 25 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.04
+  source: Table 2
+  checked: false
+  notes: Printed as 0.6504. Test accuracy at epoch 25, the last epoch.
+- dataset: CIFAR-10
+  method: Conv-BN-ReLU CNN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 25 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.22
+  source: Table 2
+  checked: false
+  notes: Printed as 0.7722. Test accuracy at epoch 25, the last epoch.
+- dataset: CIFAR-100
+  method: HRM
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 25 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 29.7
+  source: Table 3
+  checked: false
+  notes: Printed as 0.2970. Test accuracy at epoch 25, the last epoch.
+- dataset: CIFAR-100
+  method: Conv-BN-ReLU CNN
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. 25 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 45.28
+  source: Table 3
+  checked: false
+  notes: Printed as 0.4528. Test accuracy at epoch 25, the last epoch.
+notes: 'Read arXiv v1. The paper trains HRM and a small Conv-BN-ReLU CNN itself under one raw recipe: no data augmentation, label smoothing and 25 epochs. The MNIST results (Table 1) are not recorded.'

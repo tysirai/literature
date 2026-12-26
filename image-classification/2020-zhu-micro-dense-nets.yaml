@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'When Residual Learning Meets Dense Aggregation: Rethinking the Aggregation of Deep Neural Networks'
+  authors:
+  - Zhiyu Zhu
+  - Zhen-Peng Bian
+  - Junhui Hou
+  - Yi Wang
+  - Lap-Pui Chau
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2004.08796'
+method: Micro-Dense Nets
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Micro-Dense Net-3064
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.59
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.41.
+- dataset: CIFAR-10
+  method: Micro-Dense Net-3064+
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.72
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.28. The '+' rows use dynamic regularization (Wang et al., 2019), as the table caption says.
+- dataset: CIFAR-10
+  method: Micro-Dense Net-60115
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.42
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 2.58.
+- dataset: CIFAR-10
+  method: Micro-Dense Net-60115+
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.84
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 2.16. The '+' rows use dynamic regularization (Wang et al., 2019), as the table caption says.
+- dataset: CIFAR-100
+  method: Micro-Dense Net-3064
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.15
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.85.
+- dataset: CIFAR-100
+  method: Micro-Dense Net-3064+
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 80.53
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 19.47. The '+' rows use dynamic regularization (Wang et al., 2019), as the table caption says.
+- dataset: CIFAR-100
+  method: Micro-Dense Net-60115
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.08
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 16.92.
+- dataset: CIFAR-100
+  method: Micro-Dense Net-60115+
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 84.64
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 15.36. The '+' rows use dynamic regularization (Wang et al., 2019), as the table caption says.
+- dataset: ImageNet-1K
+  method: Micro-Dense-EfficientNet
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.8
+  source: Table 5
+  checked: false
+  notes: Top-1 accuracy printed directly. The 8th to 10th MBConv blocks of EfficientNet-B0 are replaced by the micro-dense block.
+notes: Read arXiv v2. The cited models of Tables 3 and 4, the EfficientNet-B0 rows of Table 5 and the top-5 column of Table 5 are not recorded. Table 6 compares Micro-Dense Net at 1.8M parameters with Res2Net and ResNeXt and is not recorded. The text says that AutoAugment is used to train the networks, and no epoch count is given in the text.

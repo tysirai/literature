@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Prioritized Architecture Sampling with Monto-Carlo Tree Search
+  authors:
+  - Xiu Su
+  - Tao Huang
+  - Yanxi Li
+  - Shan You
+  - Fei Wang
+  - Chen Qian
+  - Changshui Zhang
+  - Chang Xu
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01082
+  arxiv: '2103.11922'
+method: MCT-NAS
+taxonomy:
+  task: image-classification
+code: https://github.com/xiusu/NAS-Bench-Macro
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MCT-NAS-C
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.3
+  source: Table 2, MCT-NAS-C
+  checked: false
+  notes: Printed as top-1 accuracy 76.3 (top-5 92.6), 280M FLOPs. The architecture is searched on ImageNet with 20 sampled paths.
+- dataset: ImageNet-1K
+  method: MCT-NAS-B
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 2, MCT-NAS-B
+  checked: false
+  notes: Top-5 93.4, 327M FLOPs. The architecture is searched on ImageNet with 20 sampled paths.
+- dataset: ImageNet-1K
+  method: MCT-NAS-A
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.0
+  source: Table 2, MCT-NAS-A; text of Section 4.2
+  checked: false
+  notes: Top-5 93.9, 442M FLOPs. The architecture is searched on ImageNet with 20 sampled paths, with a 50k held-out subset of the training images for validation.
+notes: Read arXiv v1. The printed code link is the code of the NAS-Bench-Macro benchmark that the paper introduces. The recorded rows are the three architectures that the paper searches on ImageNet and trains in full, at 280M, 327M and 442M FLOPs budgets. The cited rows of Table 2 are not recorded. The CIFAR-10 and NAS-Bench-Macro results, the ablations of Tables 3 and 8 and the rank correlations are not recorded.

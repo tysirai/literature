@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: Locally Shifted Attention With Early Global Integration
+  authors:
+  - Shelly Sheynin
+  - Sagie Benaim
+  - Adam Polyak
+  - Lior Wolf
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2112.05080'
+method: Locally Shifted Attention With Early Global Integration
+taxonomy:
+  task: image-classification
+code: https://github.com/shellysheynin/Locally-SAG-Transformer
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Our-T
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.0
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: Our-S
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.64
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: Our-B
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.75
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: Our-T
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: Our-S
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.66
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: Our-B
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Our-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 4
+  checked: false
+  notes: The column is headed Acc(%) with no top-5 column; read as top-1. Throughput of this model 797.2 images per second on one GPU, 9.9M parameters, 3.1 GFLOPs.
+- dataset: ImageNet-1K
+  method: Our-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 4
+  checked: false
+  notes: The column is headed Acc(%) with no top-5 column; read as top-1. 22.0M parameters, 7.6 GFLOPs.
+notes: Read arXiv v2. The paper gives its own models at three sizes on CIFAR-10 and CIFAR-100 (Table 3) and two sizes on ImageNet (Table 4), because the authors could not run the larger model on ImageNet. The baseline rows (CNNs and transformers) are not recorded, and neither are the ablations of Tables 5 and 6. The paper's models are named Our-T, Our-S and Our-B, and the title is the only name of the method in the text.

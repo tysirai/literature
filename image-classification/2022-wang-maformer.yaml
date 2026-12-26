@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MAFormer: A Transformer Network with Multi-scale Attention Fusion for Visual Recognition'
+  authors:
+  - Yunhao Wang
+  - Huixin Sun
+  - Xiaodi Wang
+  - Bin Zhang
+  - Chao Li
+  - Ying Xin
+  - Baochang Zhang
+  - Errui Ding
+  - Shumin Han
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2209.01620'
+method: MAFormer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MAFormer-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 1
+  checked: false
+  notes: Trained with Token Labeling, the default setting of the paper.
+- dataset: ImageNet-1K
+  method: MAFormer-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 1
+  checked: false
+  notes: Trained with Token Labeling, the default setting of the paper.
+- dataset: ImageNet-1K
+  method: MAFormer-L
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 1
+  checked: false
+  notes: Trained with Token Labeling, the default setting of the paper.
+- dataset: ImageNet-1K
+  method: MAFormer-S without Token Labeling
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 4
+  checked: false
+  notes: Table 4 row without the Token Labeling mark; the same model is 83.7 in Table 1 with Token Labeling.
+notes: Read arXiv v1. Tables 2 and 3 are ablations and are not recorded, and neither are the detection and segmentation results of Tables 5 to 7. Table 4 gives MAFormer-S without Token Labeling (83.0), which is recorded next to the Table 1 value with Token Labeling (83.7).

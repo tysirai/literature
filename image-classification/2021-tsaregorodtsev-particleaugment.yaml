@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ParticleAugment: Sampling-Based Data Augmentation'
+  authors:
+  - Alexander Tsaregorodtsev
+  - Vasileios Belagiannis
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.08693'
+method: ParticleAugment
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WideResNet-28-2 + ParticleAugment
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.4
+  source: Table 1 (CIFAR-10, WideResNet-28-2, PA (Ours))
+  checked: false
+- dataset: CIFAR-10
+  method: WideResNet-28-10 + ParticleAugment
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.8
+  source: Table 1 (CIFAR-10, WideResNet-28-10, PA (Ours))
+  checked: false
+- dataset: CIFAR-10
+  method: ShakeShake-26x96 + ParticleAugment
+  protocol_stated: No extra data. Resolution 32. 750 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.2
+  source: Table 1 (CIFAR-10, ShakeShake-26x96, PA (Ours))
+  checked: false
+- dataset: CIFAR-100
+  method: WideResNet-28-2 + ParticleAugment
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 1 (CIFAR-100, WideResNet-28-2, PA (Ours))
+  checked: false
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + ParticleAugment
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 1 (CIFAR-100, WideResNet-28-10, PA (Ours))
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + ParticleAugment
+  protocol_stated: No extra data. Resolution 224. 210 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table 1 (ImageNet, ResNet50, PA (Ours))
+  checked: false
+  notes: The column is headed accuracy without top-1 or top-5; taken as top-1.
+notes: Read arXiv v3. The values are the PA (Ours) column of Table 1; the AA, FAA, RA and DADA columns are cited from prior work and are not recorded. Tables 2 and 3 (particle number, search cost) are ablation and cost analyses and are not recorded. The ImageNet column is headed accuracy without top-1 or top-5; it is taken as top-1 accuracy. The paper says its code will be made publicly available, without a link.

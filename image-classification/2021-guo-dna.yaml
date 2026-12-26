@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Differentiable Network Adaption with Elastic Search Space
+  authors:
+  - Shaopeng Guo
+  - Yujie Wang
+  - Kun Yuan
+  - Quanquan Li
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2103.16350'
+method: DNA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + DNA
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.5
+  source: Table 6
+  checked: false
+  notes: Target FLOPs 1.08G.
+- dataset: ImageNet-1K
+  method: ResNet-18 + DNA
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.6
+  source: Table 6
+  checked: false
+  notes: Target FLOPs 1.8G.
+- dataset: ImageNet-1K
+  method: ResNet-18 to ResNet-34 + DNA
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 6
+  checked: false
+  notes: Target FLOPs 3.7G.
+- dataset: ImageNet-1K
+  method: ResNet-50 + DNA
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 6
+  checked: false
+  notes: Target FLOPs 2.3G.
+- dataset: ImageNet-1K
+  method: ResNet-50 + DNA
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 6
+  checked: false
+  notes: Target FLOPs 3.0G.
+- dataset: ImageNet-1K
+  method: ResNet-50 + DNA
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 6
+  checked: false
+  notes: Target FLOPs 4.1G.
+- dataset: ImageNet-1K
+  method: ResNet-50 to ResNet-101 + DNA
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 6
+  checked: false
+  notes: Target FLOPs 7.8G.
+notes: Read arXiv v1. DNA adapts the width and depth of a base network to a target FLOPs budget, and the target networks are trained from scratch with 100 epochs for ResNet. Only the ResNet rows of the comparison in Table 6 are recorded, because the twelve-row limit of the topic applies; the MobileNet v1 and v2 rows of Table 7 and the MobileNet v3 and EfficientNet rows of Table 8 (for example EfficientNet-B0 at 385M, 76.7, and B0 to B1 at 685M, 78.2) are left out, and so are the expansion, condensing and ablation experiments of Tables 1 to 5. The baselines of the other methods are not recorded.

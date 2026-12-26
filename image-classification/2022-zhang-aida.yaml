@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: A DNN Optimizer that Improves over AdaBelief by Suppression of the Adaptive Stepsize Range
+  authors:
+  - Guoqiang Zhang
+  - Kenta Niwa
+  - W. Bastiaan Kleijn
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.13273'
+method: Aida
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG11 + Aida
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.68
+  source: Table III
+  checked: false
+  notes: Printed as validation accuracy in the table; the paper gives no separate test set for CIFAR. Plus or minus 0.16 over three repetitions. The K=1 variant is not recorded.
+- dataset: CIFAR-10
+  method: ResNet34 + Aida
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.57
+  source: Table III
+  checked: false
+  notes: Printed as validation accuracy in the table. Plus or minus 0.13 over three repetitions. The K=1 variant is not recorded.
+- dataset: CIFAR-100
+  method: VGG11 + Aida
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.02
+  source: Table III
+  checked: false
+  notes: Printed as validation accuracy in the table. Plus or minus 0.11 over three repetitions. The K=1 variant is not recorded.
+- dataset: CIFAR-100
+  method: ResNet34 + Aida
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.86
+  source: Table III
+  checked: false
+  notes: Printed as validation accuracy in the table. Plus or minus 0.12 over three repetitions. The K=1 variant is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet18 + Aida
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.7
+  source: Table V
+  checked: false
+  notes: Printed as validation accuracy in the table. Plus or minus 0.08 over three repetitions. The AdaBelief row of the same table (69.65) is a baseline and is not recorded.
+notes: Read arXiv v5. The paper proposes Aida, an optimizer that suppresses the range of the adaptive stepsizes of AdaBelief. The recorded values are the validation accuracies of Aida with K=2 on CIFAR-10, CIFAR-100 and ImageNet. The paper also reports LSTM perplexities, WGAN-GP FID scores and time per epoch, which are not recorded.

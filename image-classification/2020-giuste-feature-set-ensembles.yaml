@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: CIFAR-10 Image Classification Using Feature Ensembles
+  authors:
+  - Felipe O. Giuste
+  - Juan C. Vizcarra
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2002.03846'
+method: Feature set ensembles
+taxonomy:
+  task: image-classification
+code: https://github.com/jvizcar/feature_ensembles_clf
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Feature set ensemble, top 1000 PCA of five feature sets
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 94.6
+  source: Figure 5 (b) and Section III.C
+  checked: false
+  notes: The ensemble uses VGG16 and Inception ResNet v2 with ImageNet starting weights, and a CIFAR-VGG model trained on CIFAR-10 by others. Horizontal flips of the training images were added.
+notes: Read arXiv v2. The paper combines five feature sets (HOG, pixel intensities, two transfer-learned ImageNet networks and a CIFAR-10 VGG) and trains a fully connected classifier on their top 1000 principal components. The individual feature sets (53, 59, 60, 85, 90.74 and 93.43 per cent) and the combinations with fewer sets (85 and 91.12 per cent) are not recorded, as they are baselines and ablations. Table 1 lists cited leaderboard entries and is not recorded. The reported accuracy is the validation accuracy of the final epoch on the test set, which the paper also uses for early stopping.

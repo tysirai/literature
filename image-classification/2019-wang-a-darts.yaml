@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scalable NAS with Factorizable Architectural Parameters
+  authors:
+  - Lanfei Wang
+  - Lingxi Xie
+  - Tianyi Zhang
+  - Jun Guo
+  - Qi Tian
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1912.13256'
+method: A-DARTS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: A-DARTS
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.62
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.38. Deviation 0.06 in Table 1.
+- dataset: ImageNet-1K
+  method: A-DARTS
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 24.1. Cell searched on CIFAR-10 and transferred.
+- dataset: ImageNet-1K
+  method: A-PC-DARTS
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 23.8. Searched on a 10 percent subset of the ImageNet training images, 6.3 GPU-days.
+notes: Read arXiv v2. The factorized search is run on CIFAR-10 with the cell transferred to ImageNet (A-DARTS), and directly on a subset of the ImageNet training images (A-PC-DARTS, proxyless setting). The CIFAR-10 value is the mean of three search runs with the deviation printed in Table 1. The ablations of Tables 2 and 4 and the cited architectures of Tables 1 and 3 are not recorded.

@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-slimmed Vision Transformer
+  authors:
+  - Zhuofan Zong
+  - Kunchang Li
+  - Guanglu Song
+  - Yali Wang
+  - Yu Qiao
+  - Biao Leng
+  - Yu Liu
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2111.12624'
+method: SiT
+taxonomy:
+  task: image-classification
+code: https://github.com/Sense-X/SiT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SiT-Ti
+  protocol_stated: No extra data. Resolution 224. Distillation from LV-ViT teacher models trained on ImageNet-1K by the authors. Trained for 125 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.1
+  source: Table 3, first SiT-Ti row; Table 2, student
+  checked: false
+  notes: 15.9M parameters, 1.0 GFLOPs, 5896 image/s on a 16GB V100 GPU, as printed in Table 3.
+- dataset: ImageNet-1K
+  method: SiT-XS
+  protocol_stated: No extra data. Resolution 224. Distillation from LV-ViT teacher models trained on ImageNet-1K by the authors. Trained for 125 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 3, first SiT-XS row; Table 2, student
+  checked: false
+  notes: 25.6M parameters, 1.5 GFLOPs, 4839 image/s on a 16GB V100 GPU, as printed in Table 3.
+- dataset: ImageNet-1K
+  method: SiT-S
+  protocol_stated: No extra data. Resolution 224. Distillation from LV-ViT teacher models trained on ImageNet-1K by the authors. Trained for 125 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 3, first SiT-S row; Table 2, student
+  checked: false
+  notes: 25.6M parameters, 4.0 GFLOPs, 1892 image/s on a 16GB V100 GPU, as printed in Table 3.
+- dataset: ImageNet-1K
+  method: SiT-M
+  protocol_stated: No extra data. Resolution 224. Distillation from LV-ViT teacher models trained on ImageNet-1K by the authors. Trained for 125 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 3, first SiT-M row; Table 2, student
+  checked: false
+  notes: 55.6M parameters, 8.1 GFLOPs, 1197 image/s on a 16GB V100 GPU, as printed in Table 3.
+- dataset: ImageNet-1K
+  method: SiT-L
+  protocol_stated: No extra data. Resolution 288. Distillation from LV-ViT teacher models trained on ImageNet-1K by the authors. Trained for 125 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 3, SiT-L row; Table 2, student
+  checked: false
+  notes: 148.2M parameters, 34.4 GFLOPs, 346 image/s on a 16GB V100 GPU, as printed in Table 3.
+- dataset: ImageNet-1K
+  method: SiT-Ti (extra CNN teacher)
+  protocol_stated: No extra data. Resolution 224. Distillation from LV-ViT teacher models trained on ImageNet-1K by the authors and an extra CNN teacher. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 2, student
+  checked: false
+  notes: The paper does not name the data of the CNN teacher in this table.
+- dataset: ImageNet-1K
+  method: SiT-XS (extra CNN teacher)
+  protocol_stated: No extra data. Resolution 224. Distillation from LV-ViT teacher models trained on ImageNet-1K by the authors and an extra CNN teacher. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 2, student
+  checked: false
+  notes: The paper does not name the data of the CNN teacher in this table.
+- dataset: ImageNet-1K
+  method: SiT-S (extra CNN teacher)
+  protocol_stated: No extra data. Resolution 224. Distillation from LV-ViT teacher models trained on ImageNet-1K by the authors and an extra CNN teacher. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 2, student
+  checked: false
+  notes: The paper does not name the data of the CNN teacher in this table.
+- dataset: ImageNet-1K
+  method: SiT-M (extra CNN teacher)
+  protocol_stated: No extra data. Resolution 224. Distillation from LV-ViT teacher models trained on ImageNet-1K by the authors and an extra CNN teacher. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 2, student
+  checked: false
+  notes: The paper does not name the data of the CNN teacher in this table.
+notes: Read arXiv v3. The recorded rows are the SiT models trained for 125 epochs without an extra CNN teacher, from the main comparison of Table 3. The rows trained with an additional CNN teacher for 300 epochs are not recorded, because the paper does not name that teacher in its main text. The rows of the other methods in Table 3 are cited values and are not recorded. The efficiency analysis, the ablations and the robustness study on LV-ViT-S are not recorded, and so are the detection and segmentation results, which the paper does not give. The rows with the extra CNN teacher are recorded with that teacher in the method name.

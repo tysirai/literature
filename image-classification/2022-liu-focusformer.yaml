@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FocusFormer: Focusing on What We Need via Architecture Sampler'
+  authors:
+  - Jing Liu
+  - Jianfei Cai
+  - Bohan Zhuang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2208.10861'
+method: FocusFormer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: FocusFormer-Ti
+  protocol_stated: No extra data. Resolution 224. Weights inherited from a supernet trained for 500 epochs, with no fine-tuning.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 1
+  checked: false
+  notes: Top-5 not recorded. Params 6.2 M, FLOPs 1.4 G.
+- dataset: ImageNet-1K
+  method: FocusFormer-S
+  protocol_stated: No extra data. Resolution 224. Weights inherited from a supernet trained for 500 epochs, with no fine-tuning.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 1
+  checked: false
+  notes: Top-5 not recorded. Params 23.7 M, FLOPs 5.0 G.
+- dataset: ImageNet-1K
+  method: FocusFormer-B
+  protocol_stated: No extra data. Resolution 224. Weights inherited from a supernet trained for 500 epochs, with no fine-tuning.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 1
+  checked: false
+  notes: Top-5 not recorded. Params 52.7 M, FLOPs 11.0 G.
+notes: Read arXiv v1. Table 1 is the main ImageNet comparison, and its three FocusFormer rows are the sub-networks of one supernet, recorded as the final models of the paper. The paper states that the searched architectures inherit weights from the supernet without any fine-tuning. The CIFAR-100 values appear only in the ablation Tables 2 to 5 and are not recorded. The other methods of Table 1 (ResNet, RegNetY, DeiT, AutoFormer and others) are cited or run again by the paper and are not recorded.

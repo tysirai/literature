@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MixMo: Mixing Multiple Inputs for Multiple Outputs via Deep Subnetworks'
+  authors:
+  - Alexandre Rame
+  - Remy Sun
+  - Matthieu Cord
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00086
+  arxiv: '2103.06132'
+method: MixMo
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-28-10 Cut-MixMo (time 2/1)
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.38
+  source: Table 1 (MIMO 2/1 group)
+  checked: false
+- dataset: CIFAR-10
+  method: WRN-28-10 Cut-MixMo (time 2/1)
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.31
+  source: Table 1 (MIMO 2/1 group)
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-10 Cut-MixMo + CutMix (time 2/1)
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.18
+  source: Table 1 (MIMO 2/1 group)
+  checked: false
+- dataset: CIFAR-10
+  method: WRN-28-10 Cut-MixMo + CutMix (time 2/1)
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.45
+  source: Table 1 (MIMO 2/1 group)
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-10 Cut-MixMo (time 4/1)
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 1 (MIMO 4/1 group)
+  checked: false
+- dataset: CIFAR-10
+  method: WRN-28-10 Cut-MixMo (time 4/1)
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.51
+  source: Table 1 (MIMO 4/1 group)
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-10 Cut-MixMo + CutMix (time 4/1)
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.77
+  source: Table 1 (MIMO 4/1 group)
+  checked: false
+- dataset: CIFAR-10
+  method: WRN-28-10 Cut-MixMo + CutMix (time 4/1)
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.73
+  source: Table 1 (MIMO 4/1 group)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18-5 Cut-MixMo
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Section 6.9 (text, no table)
+  checked: false
+  notes: Preliminary experiment, width factor 5 of ResNet-18. The paper gives the vanilla (76.47) and CutMix (77.40) baselines, not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-18-7 Cut-MixMo
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.55
+  source: Section 6.9 (text, no table)
+  checked: false
+  notes: Preliminary experiment, width factor 7 of ResNet-18. The paper gives the vanilla (76.86) and CutMix (77.18) baselines, not recorded.
+notes: Read arXiv v3. The CIFAR rows are the Cut-MixMo rows of Table 1 (WRN-28-10), and the ImageNet values are printed in the text of Section 6.9 without a table. The Linear-MixMo rows (a different mixing rule), the MIMO, CutMix and other cited rows of Table 1, the Tiny ImageNet results (Table 5) and the width study (Table 9) are not recorded. The paper reports CIFAR results at the epoch with the best test accuracy (Section 6.5, early stopping on the test set), and Table 8 without early stopping is not recorded.

@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Visual Confusion Label Tree for Image Classification
+  authors:
+  - Yuntao Liu
+  - Yong Dou
+  - Ruochun Jin
+  - Rongchun Li
+  year: 2018
+  venue: IEEE International Conference on Multimedia and Expo (ICME)
+  doi: 10.1109/icme.2018.8486612
+  arxiv: '1906.02012'
+method: VCLT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: AlexNet + VCLT
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 58.63
+  source: Table 2
+  checked: false
+  notes: Metric defined as Mean Accuracy in section 4.1. Test time 0.0275 ms against 3.4215 ms for the AlexNet FC layers, speedup 124x (Table 2).
+- dataset: CIFAR-100
+  method: VGG16 + VCLT
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 72.23
+  source: Table 2
+  checked: false
+  notes: Metric defined as Mean Accuracy in section 4.1. Test time 0.0381 ms against 4.3713 ms, speedup 115x (Table 2).
+- dataset: ImageNet-1K
+  method: AlexNet + VCLT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 61.18
+  source: Table 3
+  checked: false
+  notes: Metric defined as Mean Accuracy in section 4.1. Test time 0.1493 ms against 5.5263 ms, speedup 37x (Table 3).
+- dataset: ImageNet-1K
+  method: VGG16 + VCLT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 66.71
+  source: Table 3
+  checked: false
+  notes: Metric defined as Mean Accuracy in section 4.1. Test time 0.2427 ms against 6.7981 ms, speedup 28x (Table 3).
+notes: Read arXiv v1. The paper proposes a visual confusion label tree on top of the features of a CNN. Section 4.1 defines the metric as Mean Accuracy (MA); Tables 2 and 3 print Accuracy, which is recorded here as accuracy (a doubt for the second reader). Table 1 (other tree classifiers, MA), the CNN baseline rows of Tables 2 and 3, and the compressed networks of Table 4 (BWN, XNOR, DeepCompression, which are binary or pruned) are not recorded, nor their VCLT rows.

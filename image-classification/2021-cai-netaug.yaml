@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Network Augmentation for Tiny Deep Learning
+  authors:
+  - Han Cai
+  - Chuang Gan
+  - Ji Lin
+  - Song Han
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.08890'
+method: NetAug
+taxonomy:
+  task: image-classification
+code: https://github.com/mit-han-lab/tinyml
+weights: https://github.com/mit-han-lab/tinyml
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileNetV2-Tiny + NetAug
+  protocol_stated: No extra data. Resolution 144. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 53.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MCUNet + NetAug
+  protocol_stated: No extra data. Resolution 176. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 62.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV3 (w0.35) + NetAug
+  protocol_stated: No extra data. Resolution 160. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 60.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ProxylessNAS (w0.35) + NetAug
+  protocol_stated: No extra data. Resolution 160. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 60.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ProxylessNAS (w1.0) + NetAug
+  protocol_stated: No extra data. Resolution 160. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (w0.35) + NetAug
+  protocol_stated: No extra data. Resolution 160. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 57.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (w1.0) + NetAug
+  protocol_stated: No extra data. Resolution 160. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50 + NetAug
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Table 1 gives the NetAug rows of the eight networks recorded. The NetAug combined with knowledge distillation (Table 2), the 300-epoch row of Table 3, the ablations of Tables 6 and 7, the ImageNet-21K-P curves (Figure 3) and the transfer and detection results are not recorded. The code and weights link is printed in the first-page footnote.

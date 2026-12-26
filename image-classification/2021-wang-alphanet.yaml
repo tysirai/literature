@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AlphaNet: Improved Training of Supernets with Alpha-Divergence'
+  authors:
+  - Dilin Wang
+  - Chengyue Gong
+  - Meng Li
+  - Qiang Liu
+  - Vikas Chandra
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2102.07954'
+method: AlphaNet
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/AlphaNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: AlphaNet-A0 (203M FLOPs)
+  protocol_stated: No extra data. Resolution not stated. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 3, w/ Adaptive-KD (ours - AlphaNet), A0
+  checked: false
+  notes: Sub-network of the AttentiveNAS search space, evaluated with the weights of the supernet trained with adaptive KD; the 360 epochs are the supernet's training length.
+- dataset: ImageNet-1K
+  method: AlphaNet-A1 (279M FLOPs)
+  protocol_stated: No extra data. Resolution not stated. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 3, w/ Adaptive-KD (ours - AlphaNet), A1
+  checked: false
+  notes: Sub-network of the AttentiveNAS search space, evaluated with the weights of the supernet trained with adaptive KD; the 360 epochs are the supernet's training length.
+- dataset: ImageNet-1K
+  method: AlphaNet-A2 (317M FLOPs)
+  protocol_stated: No extra data. Resolution not stated. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 3, w/ Adaptive-KD (ours - AlphaNet), A2
+  checked: false
+  notes: Sub-network of the AttentiveNAS search space, evaluated with the weights of the supernet trained with adaptive KD; the 360 epochs are the supernet's training length.
+- dataset: ImageNet-1K
+  method: AlphaNet-A3 (357M FLOPs)
+  protocol_stated: No extra data. Resolution not stated. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 3, w/ Adaptive-KD (ours - AlphaNet), A3
+  checked: false
+  notes: Sub-network of the AttentiveNAS search space, evaluated with the weights of the supernet trained with adaptive KD; the 360 epochs are the supernet's training length.
+- dataset: ImageNet-1K
+  method: AlphaNet-A4 (444M FLOPs)
+  protocol_stated: No extra data. Resolution not stated. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 3, w/ Adaptive-KD (ours - AlphaNet), A4
+  checked: false
+  notes: Sub-network of the AttentiveNAS search space, evaluated with the weights of the supernet trained with adaptive KD; the 360 epochs are the supernet's training length.
+- dataset: ImageNet-1K
+  method: AlphaNet-A5 (491M FLOPs)
+  protocol_stated: No extra data. Resolution not stated. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 3, w/ Adaptive-KD (ours - AlphaNet), A5
+  checked: false
+  notes: Sub-network of the AttentiveNAS search space, evaluated with the weights of the supernet trained with adaptive KD; the 360 epochs are the supernet's training length.
+- dataset: ImageNet-1K
+  method: AlphaNet-A6 (709M FLOPs)
+  protocol_stated: No extra data. Resolution not stated. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 3, w/ Adaptive-KD (ours - AlphaNet), A6
+  checked: false
+  notes: Sub-network of the AttentiveNAS search space, evaluated with the weights of the supernet trained with adaptive KD; the 360 epochs are the supernet's training length.
+- dataset: ImageNet-1K
+  method: MobileNetV3 0.75x (Adaptive-KD)
+  protocol_stated: No extra data. Resolution not stated. Distillation from a fixed MobileNetV3 1.0x teacher (75.4% top-1). Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.9
+  source: Table 5, MobileNetV3 0.75x, Adaptive-KD (Ours)
+  checked: false
+  notes: Student trained with the adaptive KD loss of the paper; the rows of the KL-based KD and of the model without KD are not recorded.
+- dataset: ImageNet-1K
+  method: MobileNetV3 0.5x (Adaptive-KD)
+  protocol_stated: No extra data. Resolution not stated. Distillation from a fixed MobileNetV3 1.0x teacher (75.4% top-1). Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.0
+  source: Table 5, MobileNetV3 0.5x, Adaptive-KD (Ours)
+  checked: false
+  notes: Student trained with the adaptive KD loss of the paper; the rows of the KL-based KD and of the model without KD are not recorded.
+notes: Read arXiv v2. The recorded rows are the seven AlphaNets of Table 3, one per FLOPs budget, and the adaptive-KD students of Table 5. The ImageNet results of Tables 1 and 2 (slimmable MobileNets) and the additional KD results of Table 6 are not recorded, because the 12-row limit for ImageNet-1K is kept for the main comparison and Table 5. The rows of the other KD strategies and the ablations in Tables 3 and 5, the transfer results of Table 4 and the curves of Figures 3 to 5 are not recorded.

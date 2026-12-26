@@ -1,0 +1,137 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DeepSquare: Boosting the Learning Power of Deep Convolutional Neural Networks with Elementwise Square Operators'
+  authors:
+  - Sheng Chen
+  - Xu Wang
+  - Chao Chen
+  - Yifan Lu
+  - Xijin Zhang
+  - Linfu Wen
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1906.04979'
+method: DeepSquare
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Vanilla CNN + Square-Pooling
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.77
+  source: Table 2
+  checked: false
+  notes: Position 3_4 of the table (DeepSquare3).
+- dataset: CIFAR-10
+  method: Vanilla CNN + Square-Softmin
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.76
+  source: Table 2
+  checked: false
+  notes: Position 5s- of the table (DeepSquare5s-).
+- dataset: ImageNet-1K
+  method: ResNet-18 + Square-Pooling
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.41
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + Square-Softmin
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.21
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + Square-Softmin, 200 epochs
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.92
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + Square-Excitation
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.38
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + Square-Encoding
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.56
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + Square-Pooling and Square-Excitation
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.6
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + Square-Pooling and Square-Encoding
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.4
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + Square-Pooling, Square-Excitation and Square-Encoding
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.74
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + Square-Pooling
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.39
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + Square-Softmin
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.25
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + Square-Encoding
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.35
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + Square-Pooling and Square-Excitation
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.14
+  source: Table 5
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-26. The Square modules are added to a small vanilla CNN on CIFAR-10 and to ResNet-18 and ResNet-50 on ImageNet. The other positions of Table 2, the ShuffleNetV2 rows of Table 7 and the comparison with cited methods in Table 6 are not recorded, because of the twelve-row limit for ImageNet-1K and because they are ablations or cited values.

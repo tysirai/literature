@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Data-Driven Neuron Allocation for Scale Aggregation Networks
+  authors:
+  - Yi Li
+  - Zhanghui Kuang
+  - Yimin Chen
+  - Wayne Zhang
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.01179
+  arxiv: '1904.09460'
+method: ScaleNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ScaleNet-50-light
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.96
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 23.04. Light variant built from ResNet-50, 2.9 GFLOPs as printed.
+- dataset: ImageNet-1K
+  method: ScaleNet-50
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 22.2.
+- dataset: ImageNet-1K
+  method: ScaleNet-101
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.03
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 20.97.
+- dataset: ImageNet-1K
+  method: ScaleNet-152
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.38
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 20.62.
+- dataset: CIFAR-100
+  method: ScaleNet-38
+  protocol_stated: No extra data. Resolution 32. Best of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 24.60. The baseline ResNet-38 of the same table is 26.88, not recorded.
+- dataset: CIFAR-100
+  method: ScaleNet-56
+  protocol_stated: No extra data. Resolution 32. Best of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.17
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 23.83. The baseline ResNet-56 of the same table is 26.19, not recorded.
+- dataset: CIFAR-100
+  method: ScaleNet-101
+  protocol_stated: No extra data. Resolution 32. Best of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.23
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 22.77. The baseline ResNet-101 of the same table is 24.54, not recorded.
+notes: Read arXiv v1. The paper proposes ScaleNet, ResNets with scale aggregation blocks whose neuron allocation is learned from data. The even-allocation comparisons and the other ablations (Table 1, Table 8, Figure 5), the MS COCO detection results and the ImageNet top-5 values are not recorded. The ResNet, ResNeXt, SE-ResNet and DenseNet rows of Table 3 and Table 4 are other models and are not recorded. The CIFAR-100 ScaleNets of Table 5 are smaller networks of the same family, for tiny images, and are not the ImageNet ScaleNets with the same names. The ImageNet ScaleNet-50 value also appears in Table 3, where it is printed with the same error.

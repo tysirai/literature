@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SP-ViT: Learning 2D Spatial Priors for Vision Transformers'
+  authors:
+  - Yuxuan Zhou
+  - Wangmeng Xiang
+  - Chao Li
+  - Biao Wang
+  - Xihan Wei
+  - Lei Zhang
+  - Margret Keuper
+  - Xiansheng Hua
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.07662'
+method: SP-ViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SP-ViT-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: SP-ViT-M
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: SP-ViT-L
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: SP-ViT-S384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 1
+  checked: false
+  notes: Trained at 224 x 224 and fine-tuned at 384 x 384 for 30 epochs (Section 4.1.1).
+- dataset: ImageNet-1K
+  method: SP-ViT-M384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 1
+  checked: false
+  notes: Trained at 224 x 224 and fine-tuned at 384 x 384 for 30 epochs (Section 4.1.1).
+- dataset: ImageNet-1K
+  method: SP-ViT-L384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 1
+  checked: false
+  notes: Trained at 224 x 224 and fine-tuned at 384 x 384 for 30 epochs (Section 4.1.1).
+notes: Read arXiv v1. The six SP-ViT rows of Table 1 are recorded; the other models of Table 1 are cited values and are not. Tables 2, 4, 5 and 6 are ablations on ImageNet-100, which is not recorded, and Table 3 is an ablation on the hidden dimension. The text states that SP-ViT-L384 reaches its accuracy without extra data. The training schedule of the 224 models follows LV-ViT and is not repeated in the text.

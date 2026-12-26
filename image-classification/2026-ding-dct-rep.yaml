@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: Why Adaptive Optimizers Struggle with Large Convolution Kernels
+  authors:
+  - Tianyu Ding
+  - Jiachen Jiang
+  - Jinxin Zhou
+  - Yong Ma
+  - Zhihui Zhu
+  - Luming Liang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.29232'
+  coverage: partial
+method: DCT-Rep
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ConvNeXt-T (31-29-27-13 kernels), tuned learning rate
+  protocol_stated: No extra data. Resolution not stated. 120 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.22
+  source: Table 4, Image classification, ConvNeXt-T, each at its tuned rate, DCT-Rep column; text Section 4.2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S/16 (patch embedding as DCT coefficients), tuned learning rate
+  protocol_stated: No extra data. Resolution not stated. 90 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.14
+  source: Table 4, Image classification, ViT-S/16, each at its tuned rate, DCT-Rep column; text Section 4.2
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper is about the optimizer and the basis of large depthwise kernels, with DCT-Rep as a reparameterization; the main experiments are super-resolution and image deblurring, and the object detection, semantic segmentation and classification results are the part on the task. At the baseline learning rate the same models reach 80.96 (ConvNeXt-T, 4e-3) and 77.09 (ViT-S/16, 1e-3), which are not recorded as separate rows; the baseline rows of Table 4 are not recorded, and each Table 4 entry is the mean of three runs with a standard deviation of at most 0.2 points.

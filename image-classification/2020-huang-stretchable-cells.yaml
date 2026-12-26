@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Stretchable Cells Help DARTS Search Better
+  authors:
+  - Tao Huang
+  - Shan You
+  - Yibo Yang
+  - Zhuozhuo Tu
+  - Fei Wang
+  - Chen Qian
+  - Changshui Zhang
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2011.09300'
+method: Stretchable cells
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MiLeNAS-SC-L8
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.42
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.58. Deviation 0.11 as printed. Trained with cutout.
+- dataset: CIFAR-10
+  method: MiLeNAS-SC-L12
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.64
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.36. Deviation 0.07 as printed. Trained with cutout.
+- dataset: CIFAR-10
+  method: MiLeNAS-SC-L16
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.49
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.51. Deviation 0.09 as printed. Trained with cutout.
+- dataset: ImageNet-1K
+  method: MiLeNAS-SC-L12 (CIFAR-10)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.2. Searched on CIFAR-10 and transferred with 14 cells in evaluation.
+- dataset: ImageNet-1K
+  method: MiLeNAS-SC-L8 (ImageNet)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 23.8. Searched directly on ImageNet with 3% of the training images, split for the search only.
+notes: 'Read arXiv v2. Not recorded: the DARTS w/o SC rows (the same method without the stretchable cells, an ablation), the random-operation control and random search rows, the top-5 errors, Tables 3 to 5 (ablations), and the cited methods. The training length of the evaluation networks is not in the paper text.'

@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Isometric Learning for Visual Recognition
+  authors:
+  - Haozhi Qi
+  - Chong You
+  - Xiaolong Wang
+  - Yi Ma
+  - Jitendra Malik
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.16992'
+method: ISONet
+taxonomy:
+  task: image-classification
+code: https://github.com/HaozhiQi/ISONet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: R-ISONet-18
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.06
+  source: Table 5 (f)
+  checked: false
+  notes: No dropout. Top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: R-ISONet-34
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.17
+  source: Table 5 (f)
+  checked: false
+  notes: No dropout. Top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: R-ISONet-50
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 5 (f)
+  checked: false
+  notes: No dropout. Top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: R-ISONet-101
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.44
+  source: Table 5 (f)
+  checked: false
+  notes: No dropout. Top-1 accuracy as printed.
+- dataset: ImageNet-1K
+  method: R-ISONet-18 + dropout
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.17
+  source: Table 5 (g)
+  checked: false
+  notes: Dropout with probability 0.4 before the final classifier.
+- dataset: ImageNet-1K
+  method: R-ISONet-34 + dropout
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.43
+  source: Table 5 (g)
+  checked: false
+  notes: Dropout with probability 0.4 before the final classifier.
+- dataset: ImageNet-1K
+  method: R-ISONet-50 + dropout
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.18
+  source: Table 5 (g)
+  checked: false
+  notes: Dropout with probability 0.4 before the final classifier.
+- dataset: ImageNet-1K
+  method: R-ISONet-101 + dropout
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.08
+  source: Table 5 (g)
+  checked: false
+  notes: Dropout with probability 0.4 before the final classifier.
+notes: Read arXiv v2. The paper proposes ISONet, a network without normalization layers and skip connections, and R-ISONet, a practical version with skip connections. The 8 R-ISONet rows of Table 5, the main ImageNet comparison, are recorded; the 8 ISONet rows of Table 4 are not recorded because of the 12-row limit per test set. The ResNet, Fixup and vanilla baselines, the ablations of Tables 1 to 3 and the COCO detection results of Table 6 are not recorded.

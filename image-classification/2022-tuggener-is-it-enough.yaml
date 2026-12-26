@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Is it enough to optimize CNN architectures on ImageNet?
+  authors:
+  - Lukas Tuggener
+  - Jürgen Schmidhuber
+  - Thilo Stadelmann
+  year: 2022
+  venue: Frontiers in Computer Science
+  doi: 10.3389/fcomp.2022.1041703
+  arxiv: '2103.09108'
+method: null
+taxonomy:
+  task: image-classification
+code: https://github.com/tuggeluk/pycls/tree/tnnls
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-56
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.09
+  source: Table V
+  checked: false
+  notes: Printed as top-1 error 5.91.
+- dataset: CIFAR-10
+  method: ResNet-110
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.77
+  source: Table V
+  checked: false
+  notes: Printed as top-1 error 5.23.
+- dataset: CIFAR-10
+  method: AnyNet-56
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.32
+  source: Table V
+  checked: false
+  notes: Printed as top-1 error 5.68.
+- dataset: CIFAR-10
+  method: AnyNet-110
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.41
+  source: Table V
+  checked: false
+  notes: Printed as top-1 error 5.59.
+notes: Read arXiv v4. The study trains 500 sampled architectures on ImageNet and other datasets and reports error correlations (Tables III and IV) and plots, which are not recorded. Table V gives the CIFAR-10 errors of four reference networks that the paper trained with the baseline code of Radosavovic et al.; these four are recorded.

@@ -1,0 +1,120 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deeply-Supervised Knowledge Synergy
+  authors:
+  - Dawei Sun
+  - Anbang Yao
+  - Aojun Zhou
+  - Hao Zhao
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00716
+  arxiv: '1906.00675'
+method: DKS
+taxonomy:
+  task: image-classification
+code: https://github.com/sundw2014/DKS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-32 + DKS
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.19
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 26.81. Standard deviation 0.36 over five runs.
+- dataset: CIFAR-100
+  method: ResNet-110 + DKS
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.02
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.98. Standard deviation 0.35 over five runs.
+- dataset: CIFAR-100
+  method: DenseNet-40 (k = 12) + DKS
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.39
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 23.61. Standard deviation 0.20 over five runs.
+- dataset: CIFAR-100
+  method: DenseNet-100 (k = 12) + DKS
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.33
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 19.67. Standard deviation 0.29 over five runs.
+- dataset: CIFAR-100
+  method: WRN-28-4 + DKS
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.09
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 18.91. Standard deviation 0.08 over five runs.
+- dataset: CIFAR-100
+  method: WRN-28-10 + DKS
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.76
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 17.24. Standard deviation 0.22 over five runs.
+- dataset: CIFAR-100
+  method: WRN-28-10 (0.3 dropout) + DKS
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.29
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 16.71. Standard deviation 0.17 over five runs.
+- dataset: CIFAR-100
+  method: MobileNet + DKS
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.74
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 21.26. Standard deviation 0.16 over five runs.
+- dataset: ImageNet-1K
+  method: ResNet-18 + DKS
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.32
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 28.68. Top-5 error 9.55 is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 + DKS
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.47
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 23.53. Top-5 error 6.40 is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-152 + DKS
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.02
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 20.98. Top-5 error 5.28 is not recorded.
+notes: Read arXiv v2. The baseline and DS rows of Tables 1 and 2, the ablations of the auxiliary classifiers and of the synergy loss (Tables 3 to 6) and the comparison with the released models of others are not recorded. The CIFAR-100 values are means over five runs; the ImageNet values are the top-1 errors of DKS in Table 2.

@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Design and Scaffolded Training of an Efficient DNN Operator for Computer Vision on the Edge
+  authors:
+  - Vinod Ganesan
+  - Pratyush Kumar
+  year: 2022
+  venue: ACM Transactions on Embedded Computing Systems
+  doi: 10.1145/3511212
+  arxiv: '2108.11441'
+method: FuSeConv
+taxonomy:
+  task: image-classification
+code: https://github.com/iitm-sysdl/SCALE-Sim-FuSe
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MnasNet-B1 FuSe-Half
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.4
+  source: Table 4
+  checked: false
+  notes: Table 3 prints 71.48 for MnasNet-B1 FuSe-Half in the in-place setting, which is not the setting of this row. The table does not say for each row whether NOS was used; section 5.3.2 names MnasNet-B1 and MobileNetV3-Large as the pretrained teachers of NOS.
+- dataset: ImageNet-1K
+  method: MnasNet-B1 FuSe-Half-Hybrid
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.8
+  source: Table 4
+  checked: false
+  notes: Hybrid network found by evolutionary search (section 6.4). The table does not say for each row whether NOS was used.
+- dataset: ImageNet-1K
+  method: MobileNet-V3-Large FuSe-Half
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.8
+  source: Table 4
+  checked: false
+  notes: Table 3 prints 73.02 for MobileNet-V3 Large FuSe-Half in the in-place setting, which is not the setting of this row.
+- dataset: ImageNet-1K
+  method: MobileNet-V3-Large FuSe-Half-Hybrid
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 4
+  checked: false
+  notes: Hybrid network found by evolutionary search with NOS (sections 6.3 and 6.4; the text in section 6.4 gives 74.9 for the most accurate FuSeConv network).
+- dataset: ImageNet-1K
+  method: FuSe-OFA-1
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 4
+  checked: false
+  notes: Network found by once-for-all search with the FuSeConv choice added (section 6.5).
+- dataset: ImageNet-1K
+  method: FuSe-OFA-2
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 4
+  checked: false
+  notes: Network found by once-for-all search with NOS (section 6.5 gives 77.2 with NOS and OFA).
+notes: Read arXiv v1. The paper proposes the FuSeConv operator, a replacement for depthwise-separable convolution, and neural operator scaffolding (NOS) to train it. The recorded values are the ImageNet top-1 accuracies of the FuSeConv networks of the main comparison (Table 4). The in-place replacement variants of Table 3 are not recorded, since that table has more than 12 rows for ImageNet and is not the main comparison. The link printed in the paper is to the systolic-array simulator, not to the network code.

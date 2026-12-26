@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'StableKD: Breaking Inter-block Optimization Entanglement for Stable Knowledge Distillation'
+  authors:
+  - Shiu-hong Kao
+  - Jierun Chen
+  - S. H. Gary Chan
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2312.13223'
+method: StableKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Swin-T + StableKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-S. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.51
+  source: Table 1, Swin-T from Swin-S, 90 epochs, StableKD-5/3
+  checked: false
+  notes: Teacher Swin-S printed at 83.33%. The data of the teacher is not stated.
+- dataset: ImageNet-1K
+  method: Swin-T + StableKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-S. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.61
+  source: Table 1, Swin-T from Swin-S, 300 epochs, StableKD-5/3
+  checked: false
+  notes: Teacher Swin-S printed at 83.33%. The data of the teacher is not stated.
+- dataset: ImageNet-1K
+  method: ViT-S/8 + StableKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ViT-S/16. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.72
+  source: Table 1, ViT-S/8 from ViT-S/16, 90 epochs, StableKD-5/3
+  checked: false
+  notes: Student of depth 8 derived from ViT-S/16, printed at 74.03%. The data of the teacher is not stated.
+- dataset: CIFAR-100
+  method: ResNet-18 + StableKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-34. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.41
+  source: Table 2, CIFAR100 ResNet18, 100% column, StableKD-5/2
+  checked: false
+  notes: Full training set (100% column of Table 2). Teacher ResNet-34 printed at 78.39%. The data of the teacher is not stated.
+- dataset: CIFAR-100
+  method: ViT-T/8 + StableKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ViT-T/16. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.18
+  source: Table 3, ViT-T/8 from ViT-T/16, StableKD-5/2
+  checked: false
+  notes: Trained from scratch without pre-training on external data, as the paper states. Teacher ViT-T/16 printed at 88.98%.
+- dataset: CIFAR-100
+  method: Swin-T + StableKD
+  protocol_stated: No extra data. Resolution 32. Distillation from Swin-S. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.92
+  source: Table 3, Swin-T from Swin-S, StableKD-5/2
+  checked: false
+  notes: Trained from scratch without pre-training on external data, as the paper states. Teacher Swin-S printed at 90.39%.
+notes: Read arXiv v2. The recorded rows are the StableKD rows of Tables 1, 2 and 3. The baselines (w/o KD, KD, DeiT, the other KD methods of Table 2) and the ablations of Tables 4 and 5 are not recorded. Table 6 (heterogeneous Wide ResNet students on CIFAR-100, 200 epochs) is not recorded because its two-line layout in the text does not show unambiguously which values belong to which student. The data of the teacher networks is not stated.

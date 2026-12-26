@@ -1,0 +1,148 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PatchUp: A Feature-Space Block-Level Regularization Technique for Convolutional Neural Networks'
+  authors:
+  - Mojtaba Faramarzi
+  - Mohammad Amini
+  - Akilesh Badrinaaraayanan
+  - Vikas Verma
+  - Sarath Chandar
+  year: 2022
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v36i1.19938
+  arxiv: '2006.07794'
+method: PatchUp
+taxonomy:
+  task: image-classification
+code: https://github.com/chandar-lab/PatchUp
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Soft PatchUp + PreActResNet18
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.05
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.95. Standard deviation 0.12 over five runs.
+- dataset: CIFAR-10
+  method: Hard PatchUp + PreActResNet18
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.08
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.92. Standard deviation 0.13 over five runs.
+- dataset: CIFAR-10
+  method: Soft PatchUp + PreActResNet34
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.43
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.57. Standard deviation 0.06 over five runs.
+- dataset: CIFAR-10
+  method: Hard PatchUp + PreActResNet34
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.47
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.53. Standard deviation 0.05 over five runs.
+- dataset: CIFAR-10
+  method: Soft PatchUp + WideResNet-28-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.39
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.61. Standard deviation 0.05 over five runs.
+- dataset: CIFAR-10
+  method: Hard PatchUp + WideResNet-28-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.47
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.53. Standard deviation 0.07 over five runs.
+- dataset: CIFAR-100
+  method: Soft PatchUp + PreActResNet18
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.05
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 19.95. Standard deviation 0.18 over five runs.
+- dataset: CIFAR-100
+  method: Hard PatchUp + PreActResNet18
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.88
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 19.12. Standard deviation 0.17 over five runs.
+- dataset: CIFAR-100
+  method: Soft PatchUp + PreActResNet34
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.37
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 18.63. Standard deviation 0.15 over five runs.
+- dataset: CIFAR-100
+  method: Hard PatchUp + PreActResNet34
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.31
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 17.69. Standard deviation 0.13 over five runs.
+- dataset: CIFAR-100
+  method: Soft PatchUp + WideResNet-28-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.27
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 16.73. Standard deviation 0.11 over five runs.
+- dataset: CIFAR-100
+  method: Hard PatchUp + WideResNet-28-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.87
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 16.13. Standard deviation 0.19 over five runs.
+- dataset: ImageNet-1K
+  method: Soft PatchUp
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.94
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 21.06.
+- dataset: ImageNet-1K
+  method: Hard PatchUp
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.25
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.75.
+notes: Read arXiv v2. The CIFAR-10 and CIFAR-100 rows are the Soft and Hard PatchUp variants of Table 2, one per backbone. The ImageNet2012 rows come from Table 3, which does not name the backbone; the compared methods of Tables 2 and 3 are not recorded. Tiny-ImageNet, SVHN, the common corruption and deformed-image tests, and the adversarial results are not recorded.

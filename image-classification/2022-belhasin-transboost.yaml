@@ -1,0 +1,126 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TransBoost: Improving the Best ImageNet Performance using Deep Transduction'
+  authors:
+  - Omer Belhasin
+  - Guy Bar-Shalom
+  - Ran El-Yaniv
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.13331'
+method: TransBoost
+taxonomy:
+  task: image-classification
+code: https://github.com/omerb01/TransBoost
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet18 + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 73.36
+  source: Table 1, ResNet18 row
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet34 + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 1, ResNet34 row
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50 + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 79.03
+  source: Table 1, ResNet50 row
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet101 + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 79.86
+  source: Table 1, ResNet101 row
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet152 + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.64
+  source: Table 1, ResNet152 row
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNetB0 + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 1, EfficientNetB0 row
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV3-L + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.81
+  source: Table 1, MobileNetV3-L row
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50-StrikesBack + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.15
+  source: Table 1, ResNet50-StrikesBack row
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNext-T + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.46
+  source: Table 1, ConvNext-T row
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.67
+  source: Table 1, ViT-S row
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-T + TransBoost
+  protocol_stated: 'No extra data. Resolution not stated. Transductive: trained with the unlabeled test images. Trained for 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.16
+  source: Table 1, Swin-T row
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet50 + TransBoost
+  protocol_stated: 'No extra data. Resolution 32. Transductive: trained with the unlabeled test images.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.61
+  source: Table 3 (Appendix D)
+  checked: false
+  notes: ResNet50 trained from random initialization with the first max-pooling layer turned off (Appendix D.1).
+- dataset: CIFAR-100
+  method: ResNet50 + TransBoost
+  protocol_stated: 'No extra data. Resolution 32. Transductive: trained with the unlabeled test images.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.29
+  source: Table 3 (Appendix D)
+  checked: false
+  notes: ResNet50 trained from random initialization with the first max-pooling layer turned off (Appendix D.1).
+notes: 'Read arXiv v4. TransBoost fine-tunes a pretrained model on the labeled training set together with the unlabeled test images of the same dataset (transduction), so the recorded values are transductive results; the 120 epochs are those of this fine-tuning. Not recorded: the inductive baselines, the SSL and few-shot rows of Table 1, the ImageNet training and test subsets of Table 4, the loss variants of Table 2, and the other datasets of Table 3 (Food-101, Stanford Cars, Flowers-102, SUN-397, FGVC Aircraft, DTD), which are not in the test sets recorded here. The paper applies Timm test-time augmentations to some advanced architectures without saying which rows.'

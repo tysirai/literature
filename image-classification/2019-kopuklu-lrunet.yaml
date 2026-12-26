@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Convolutional Neural Networks with Layer Reuse
+  authors:
+  - Okan Köpüklü
+  - Maryam Babaee
+  - Stefan Hormann
+  - Gerhard Rigoll
+  year: 2019
+  venue: IEEE International Conference on Image Processing (ICIP)
+  doi: 10.1109/icip.2019.8802998
+  arxiv: '1901.09615'
+method: LruNet
+taxonomy:
+  task: image-classification
+code: https://github.com/okankop/CNN-layer-reuse
+weights: https://github.com/okankop/CNN-layer-reuse
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: 14-LruNet-1x
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.34
+  source: Table 7
+  checked: false
+  notes: Column printed as Acc.(%) without top-5; taken as top-1.
+- dataset: CIFAR-100
+  method: 14-LruNet-2x
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.87
+  source: Table 7
+  checked: false
+  notes: Column printed as Acc.(%) without top-5; taken as top-1.
+notes: Read arXiv v2. The captions of Tables 2 to 6 call the CIFAR images a validation set, while Section 3 describes 10k testing images; only the comparison in Table 7 is recorded. The text says 14-LruNet-2x is 5.14% better than 1-LruNet-2x, while Table 5 gives 68.87 and 63.02, a difference of 5.85 points. The Fashion-MNIST results and the other networks of Table 7 are not recorded.

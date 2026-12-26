@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scheduled Differentiable Architecture Search for Visual Recognition
+  authors:
+  - Zhaofan Qiu
+  - Ting Yao
+  - Yiheng Zhang
+  - Yongdong Zhang
+  - Tao Mei
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1909.10236'
+  coverage: partial
+method: SDAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SDAS-A + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.19
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 2.81. Deviation 0.07.
+- dataset: CIFAR-10
+  method: SDAS-B + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.26
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 2.74. Deviation 0.11.
+- dataset: CIFAR-10
+  method: SDAS-C + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.16
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 2.84. Deviation 0.12.
+- dataset: ImageNet-1K
+  method: SDAS-A
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 27.0. Cells searched on CIFAR-10 and transferred.
+- dataset: ImageNet-1K
+  method: SDAS-B
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.4
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 26.6. Cells searched on CIFAR-10 and transferred.
+- dataset: ImageNet-1K
+  method: SDAS-C
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.3
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 26.7. Cells searched on CIFAR-10 and transferred.
+notes: Read arXiv v1. The cells are searched on CIFAR-10 and transferred to ImageNet in the mobile setting, and the paper also covers video recognition on Kinetics, which is not recorded. Table 4 (CIFAR-10) and Table 5 (ImageNet) give the schedule variants SDAS-A, SDAS-B and SDAS-C; the DAS baseline, the random baseline and the cited networks are not recorded. The printed deviations of Table 4 are recorded in the notes of each row and the number of runs behind them is not stated.

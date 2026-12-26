@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SCS-SupCon: Sigmoid-based Common and Style Supervised Contrastive Learning with Adaptive Decision Boundaries'
+  authors:
+  - Bin Wang
+  - Fadi Dornaika
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2512.17954'
+method: SCS-SupCon
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-50 + SCS-SupCon
+  protocol_stated: Extra data not stated. Resolution 32. Linear classifier on the frozen encoder. Trained for 1000 epochs in stage 1 and 100 in stage 2.
+  protocol_id: null
+  metric: accuracy
+  value: 95.9
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-50 + SCS-SupCon
+  protocol_stated: Extra data not stated. Resolution 32. Linear classifier on the frozen encoder. Trained for 1000 epochs in stage 1 and 100 in stage 2.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-18 + SCS-SupCon
+  protocol_stated: Extra data not stated. Resolution 32. Linear classifier on the frozen encoder. Trained for 1000 epochs in stage 1 and 100 in stage 2.
+  protocol_id: null
+  metric: accuracy
+  value: 95.4
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-18 + SCS-SupCon
+  protocol_stated: Extra data not stated. Resolution 32. Linear classifier on the frozen encoder. Trained for 1000 epochs in stage 1 and 100 in stage 2.
+  protocol_id: null
+  metric: accuracy
+  value: 75.5
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. The paper proposes SCS-SupCon, a sigmoid-based supervised contrastive loss with a style term, followed by a linear classifier on the frozen common features. The CIFAR-10 and CIFAR-100 rows of Table 3 (ResNet-50) and Table 4 (ResNet-18) are recorded. The CUB200-2011, Stanford Dogs, Tiny-ImageNet and PASCAL VOC rows are not in the topic. The five-fold cross-validation of Table 5 is not the standard test set and is not recorded. The baselines of Tables 3 and 4 are not recorded. The paper says the CNN and TinyViT encoders are pretrained and names no pre-training data.

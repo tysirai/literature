@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Extracurricular Learning: Knowledge Transfer Beyond Empirical Distribution'
+  authors:
+  - Hadi Pouransari
+  - Mojan Javaheripi
+  - Vinay Sharma
+  - Oncel Tuzel
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw53098.2021.00338
+  arxiv: '2007.00051'
+method: Extracurricular learning (XCL)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-18 + XCL-Mix
+  protocol_stated: No extra data. Resolution 32. Distillation from an ensemble of 8 ResNet-18 models. Mean of 8 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 4 (CIFAR-100, XCL-Mix row)
+  checked: false
+  notes: Standard deviation 0.2. Teacher top-1 84.6. The GAN (BigGAN) was trained on CIFAR-100, so no extra data is used.
+- dataset: CIFAR-100
+  method: ResNet-18 + XCL-GAN
+  protocol_stated: No extra data. Resolution 32. Distillation from an ensemble of 8 ResNet-18 models. Mean of 8 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 4 (CIFAR-100, XCL-GAN row)
+  checked: false
+  notes: Standard deviation 0.2. Teacher top-1 84.6. The GAN (BigGAN) was trained on CIFAR-100, so no extra data is used.
+- dataset: CIFAR-100
+  method: PyramidNet-200 + XCL-Mix
+  protocol_stated: No extra data. Resolution 32. Distillation from an ensemble of 8 models trained with CutMix. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 5 (CIFAR-100, PyramidNet-200, XCL-Mix row)
+  checked: false
+  notes: Standard deviation 0.1. Teacher top-1 87.5. The number of runs is not stated for this table.
+- dataset: ImageNet-1K
+  method: ResNet-101 + XCL-Mix
+  protocol_stated: No extra data. Resolution 224. Distillation from an ensemble of 4 ResNet-152-D models. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 7 (val top-1, XCL-Mix row)
+  checked: false
+  notes: Standard deviation 0.1. Teacher top-1 83.3. The GAN (BigGAN) was trained on ImageNet, so no extra data is used.
+- dataset: ImageNet-1K
+  method: ResNet-101 + XCL-GAN
+  protocol_stated: No extra data. Resolution 224. Distillation from an ensemble of 4 ResNet-152-D models. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 7 (val top-1, XCL-GAN row)
+  checked: false
+  notes: Teacher top-1 83.3. The GAN (BigGAN) was trained on ImageNet, so no extra data is used.
+- dataset: ImageNet-1K
+  method: ResNet-50 + XCL-Mix
+  protocol_stated: No extra data. Resolution 224. Distillation from a ResNet-152-D model. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 9 (appendix B, val top-1, XCL-Mix row)
+  checked: false
+  notes: Standard deviation 0.1. Teacher ResNet-152-D trained with CutMix, top-1 81.6.
+notes: Read arXiv v2. The values are the XCL-Mix and XCL-GAN rows of Tables 4, 5, 7 and the ResNet-50 row of Table 9 (appendix B). Table 6 (binary-weight ResNet-18) is a quantized network and is not recorded, and so are the ImageNetV2 columns, the gaze experiments and the analyses (Tables 8, 10 and 11). The CIFAR-100 ResNet-18 values are the average over 8 runs of the median over the last 10 epochs, and the ImageNet and PyramidNet-200 values have standard deviations of 0.1 to 0.2 in the table.

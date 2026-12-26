@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Profiling Neural Blocks and Design Spaces for Mobile Neural Architecture Search
+  authors:
+  - Keith G. Mills
+  - Fred X. Han
+  - Jialin Zhang
+  - Seyed Saeed Changiz Rezaei
+  - Fabian Chudak
+  - Wei Lu
+  - Shuo Lian
+  - Shangling Jui
+  - Di Niu
+  year: 2021
+  venue: Proceedings of the 30th ACM International Conference on Information & Knowledge Management
+  doi: 10.1145/3459637.3481944
+  arxiv: '2109.12426'
+method: Insight-driven search
+taxonomy:
+  task: image-classification
+code: https://github.com/Ascend-Research/BlockProfile
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: OFA search space, insight-driven search
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.04 over 5 random seeds. The found network uses the shared weights of the supernet without fine-tuning.
+- dataset: ImageNet-1K
+  method: ProxylessNAS search space, insight-driven search
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.9
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.04 over 5 random seeds. The found network uses the shared weights of the supernet without fine-tuning.
+- dataset: ImageNet-1K
+  method: ResNet50 search space, insight-driven search
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.03 over 5 random seeds. The found network uses the shared weights of the supernet without fine-tuning.
+notes: Read arXiv v1. The paper profiles the blocks and design spaces of OFA, ProxylessNAS and ResNet50 and uses the insights in an evolutionary search. The recorded values are the insight rows of Table 2, whose networks are evaluated with the shared weights of the supernet. The base rows of the same table (search without the insights) and the cited rows (MobileNet, OFA) are not recorded.

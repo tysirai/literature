@@ -1,0 +1,101 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'sharpDARTS: Faster and More Accurate Differentiable Architecture Search'
+  authors:
+  - Andrew Hundt
+  - Varun Jain
+  - Gregory D. Hager
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1903.09900'
+method: sharpDARTS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SharpSepConvDARTS
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.02
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 1.98. Median of at least three runs, with plus or minus 0.07 as half the range (the paper's definition for this section). AutoAugment and cosine power annealing are used. The text gives 1.93 for this row; the table value is recorded.
+- dataset: CIFAR-10
+  method: DARTS+SSC, no search
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.95
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.05. Median of at least three runs, with plus or minus 0.14 as half the range. AutoAugment and cosine power annealing are used.
+- dataset: CIFAR-10
+  method: sharpDARTS
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.71
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.29. Median of at least three runs, with plus or minus 0.06 as half the range. AutoAugment and cosine power annealing are used.
+- dataset: CIFAR-10
+  method: SharpSepConvDARTS
+  protocol_stated: No extra data. Resolution 32. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.55
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.45. Single value; AutoAugment disabled and 1000 epochs, to match earlier work.
+- dataset: CIFAR-10
+  method: DARTS+SSC, no search
+  protocol_stated: No extra data. Resolution 32. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.45
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.55. Single value; AutoAugment disabled and 1000 epochs, to match earlier work.
+- dataset: CIFAR-10
+  method: sharpDARTS
+  protocol_stated: No extra data. Resolution 32. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.03
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.97. Single value; AutoAugment disabled and 1000 epochs, to match earlier work.
+- dataset: ImageNet-1K
+  method: SharpSepConvDARTS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 25.1. Top-5 error 7.8 is not recorded. The paper does not name the ImageNet split; read as the validation set.
+- dataset: ImageNet-1K
+  method: sharpDARTS cmid 96
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.2
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 27.8. Top-5 error 9.2 is not recorded. The paper does not name the ImageNet split; read as the validation set.
+- dataset: ImageNet-1K
+  method: sharpDARTS cmid 32
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 68.7
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 31.3. Top-5 error 11.34 is not recorded. The paper does not name the ImageNet split; read as the validation set.
+notes: Read arXiv v1. The CIFAR-10.1 test set (Table 2) is a different test set and is not recorded, and so are the search-space and training ablations (Table 4) and the cited rows of other methods. The CIFAR-10 column is named validation error in the paper, see the row notes.

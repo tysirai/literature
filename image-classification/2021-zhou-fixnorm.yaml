@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FixNorm: Dissecting Weight Decay for Training Deep Neural Networks'
+  authors:
+  - Yucong Zhou
+  - Yunxiao Sun
+  - Zhao Zhong
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2103.15345'
+method: FixNorm
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileNetV2 (150 epochs)
+  protocol_stated: No extra data. Resolution not stated. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.2
+  source: Table 2 (Top-1, row MobileNetV2 150); same value in Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 (350 epochs)
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.97
+  source: Table 2 (Top-1, row MobileNetV2 350)
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B0
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.72
+  source: Table 2 (Top-1, row EfficientNet-B0 350)
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B1
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.52
+  source: Table 2 (Top-1, row EfficientNet-B1 350)
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 x1.12 with tricks
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 2 (Top-1, row MobileNetV2x1.12*)
+  checked: false
+  notes: Trained with the tricks of EfficientNet (SE layer, swish, stochastic depth, AutoAugment), as the asterisk in Table 2 marks.
+- dataset: ImageNet-1K
+  method: MobileNetV2 x1.54 with tricks
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.18
+  source: Table 2 (Top-1, row MobileNetV2x1.54*)
+  checked: false
+  notes: Trained with the tricks of EfficientNet (SE layer, swish, stochastic depth, AutoAugment), as the asterisk in Table 2 marks.
+- dataset: ImageNet-1K
+  method: ResNet-50-D (120 epochs)
+  protocol_stated: No extra data. Resolution not stated. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.62
+  source: Table 2 (Top-1, row ResNet50-D 120); same value in Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50-D (350 epochs)
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.29
+  source: Table 2 (Top-1, row ResNet50-D 350)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50-D with tricks (350 epochs)
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.27
+  source: Table 2 (Top-1, row ResNet50-D*)
+  checked: false
+  notes: Trained with the tricks of EfficientNet (SE layer, swish, stochastic depth, AutoAugment), as the asterisk in Table 2 marks.
+notes: Read arXiv v1. The values are the tuned FixNorm rows of Table 2; two of them (MobileNetV2 150 epochs and ResNet-50-D 120 epochs) also appear in Table 1. The reference top-1 values, the BO+WD baseline of Table 1 and the training curves are not recorded. The paper gives no input size for ImageNet, and the rows marked with an asterisk in Table 2 use the tricks of EfficientNet (SE layer, swish, stochastic depth and AutoAugment).

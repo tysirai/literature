@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LBMamba: Locally Bi-directional Mamba'
+  authors:
+  - Jingwei Zhang
+  - Xi Han
+  - Hong Qin
+  - Mahdi S. Hosseini
+  - Dimitris Samaras
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2506.15976'
+method: LBMamba
+taxonomy:
+  task: image-classification
+code: https://github.com/cvlab-stonybrook/LBMamba
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: LBVim-Ti
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 1
+  checked: false
+  notes: Params 6 M, FLOPs 1.4 G, throughput 1621 images/s.
+- dataset: ImageNet-1K
+  method: LBVim-300
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.7
+  source: Table 1
+  checked: false
+  notes: Params 15 M, FLOPs 3.1 G, throughput 906 images/s.
+- dataset: ImageNet-1K
+  method: LBVim-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 1
+  checked: false
+  notes: Params 24 M, FLOPs 4.9 G, throughput 663 images/s.
+- dataset: ImageNet-1K
+  method: LBVim-528
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 1
+  checked: false
+  notes: Params 44 M, FLOPs 9.0 G, throughput 398 images/s.
+notes: Read arXiv v2. The paper proposes LBMamba, a locally bi-directional scan for Mamba models, and the vision backbone LBVim. The four LBVim rows of Table 1 are recorded. The DeiT, Vim and Vim (GAP) rows of Table 1 are baselines and are not recorded, nor are the ablations of Table 4, the segmentation results on ADE20K and the detection results.

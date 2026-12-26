@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: Accurate Shift Invariant Convolutional Neural Networks Using Gaussian-Hermite Moments
+  authors:
+  - Jaspreet Singh
+  - Petra Bosilj
+  - Grzegorz Cielniak
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.17098'
+  coverage: partial
+method: Gaussian-Hermite Sampling (GHS)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + GHS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.54
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.13 over 10 seeds.
+- dataset: CIFAR-10
+  method: ResNet-20 + GHS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.72
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.18 over 10 seeds.
+- dataset: CIFAR-10
+  method: ResNet-50 + GHS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.4
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.17 over 10 seeds.
+- dataset: CIFAR-10
+  method: ResNet-56 + GHS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.13
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.20 over 10 seeds.
+- dataset: CIFAR-100
+  method: ResNet-18 + GHS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.92
+  source: Table 3
+  checked: false
+  notes: No standard deviation is printed in Table 3.
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper is about the shift invariance of a downsampling layer, and its clean classification accuracy on CIFAR-10 (four ResNets) and CIFAR-100 (ResNet-18) is recorded; the consistency values of Tables 1 and 3, the out-of-distribution results (patch erasures, vertical flips), the rotated MNIST results of Table 5 and the timing of Table 6 are not recorded. The baseline, LPF and APS rows of Tables 2 and 3 are not recorded. Table 3 prints no standard deviation for CIFAR-100.

@@ -1,0 +1,30 @@
+schema: literature/1
+paper:
+  type: method
+  title: GMML is All You Need
+  authors:
+  - Sara Atito
+  - Muhammed Awais
+  - Srinivasa Nandam
+  - Josef Kittler
+  year: 2023
+  venue: IEEE International Conference on Image Processing (ICIP)
+  doi: 10.1109/icip49359.2023.10222150
+  arxiv: '2205.14986'
+method: GMML
+taxonomy:
+  task: image-classification
+code: https://github.com/Sara-Ahmed/GMML
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-T
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 400 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 76.36
+  source: Table 5
+  checked: false
+  notes: Table 5 names no metric; read as top-1, the metric of the paper's text.
+notes: Read arXiv v1. The main results are on small datasets (Flowers, Pets, CUB, Aircraft, Cars, MNIST), which are not recorded. The only ImageNet-1K value of the paper's own method is the ViT-T row of the transfer table, pre-trained on ImageNet-1K without labels for 400 epochs. The supervised DeiT row of the same table is cited from another paper and is not recorded.

@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-perspective Contrastive Logit Distillation
+  authors:
+  - Qi Wang
+  - Jinjia Zhou
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2411.10693'
+method: MCLD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: MCLD, ResNet8x4
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.19
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: MCLD, VGG8
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.36
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: MCLD, WRN-40-1
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.18
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: MCLD, WRN-16-2
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.37
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: MCLD, ResNet20 (ResNet56 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.75
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: MCLD, ResNet32
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.27
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: MCLD, ResNet20 (ResNet110 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.28
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MCLD, ResNet18
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MCLD, MobileNetV1
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.63
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Table 1 gives seven more teacher-student pairs on CIFAR-100 in a heterogeneous structure (mean of three trials), not recorded so that the CIFAR-100 rows stay within twelve. The transfer results (Tables 6 and 7), the ablations and the baselines are not recorded. The Top-5 values of Table 3 are not recorded.

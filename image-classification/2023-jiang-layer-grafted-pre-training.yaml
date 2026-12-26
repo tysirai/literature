@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Layer Grafted Pre-training: Bridging Contrastive Learning And Masked Image Modeling For Label-Efficient Representations'
+  authors:
+  - Ziyu Jiang
+  - Yinpeng Chen
+  - Mengchen Liu
+  - Dongdong Chen
+  - Xiyang Dai
+  - Lu Yuan
+  - Zicheng Liu
+  - Zhangyang Wang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2302.14138'
+method: Layer Grafted Pre-training
+taxonomy:
+  task: image-classification
+code: https://github.com/VITA-Group/layerGraftedPretraining_ICLR23.git
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B/16 + Layer Grafted Pre-training
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L/16 + Layer Grafted Pre-training
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The paper reports linear evaluation, 1% and 10% few-shot results (Tables 1, 2 and 4), partial fine-tuning (Figure 5) and ADE20K segmentation (Table 6), which are not recorded here. Only the fine-tuning rows of its own method are recorded from Table 3; the MAE, MoCo V3, SIM and ConMIM rows are other methods.

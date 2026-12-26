@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dynamic Resolution Network
+  authors:
+  - Mingjian Zhu
+  - Kai Han
+  - Enhua Wu
+  - Qiulin Zhang
+  - Ying Nie
+  - Zhenzhong Lan
+  - Yunhe Wang
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.02898'
+method: DRNet
+taxonomy:
+  task: image-classification
+code: https://gitee.com/mindspore/models/tree/master/research/cv/DRNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DR-ResNet-50
+  protocol_stated: No extra data. Resolution not stated. Trained for 70 epochs of pre-training and 100 of fine-tuning.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table 3
+  checked: false
+  notes: Average 3.7 G FLOPs, 10% reduction as printed. The row has no FLOPs target.
+- dataset: ImageNet-1K
+  method: DR-ResNet-50 2.0
+  protocol_stated: No extra data. Resolution not stated. Trained for 70 epochs of pre-training and 100 of fine-tuning.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 3
+  checked: false
+  notes: Average 2.3 G FLOPs, 44% reduction as printed.
+- dataset: ImageNet-1K
+  method: DR-ResNet-50 2.5
+  protocol_stated: No extra data. Resolution not stated. Trained for 70 epochs of pre-training and 100 of fine-tuning.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 3
+  checked: false
+  notes: Average 2.7 G FLOPs, 34% reduction as printed.
+- dataset: ImageNet-1K
+  method: DR-ResNet-50 3.0
+  protocol_stated: No extra data. Resolution not stated. Trained for 70 epochs of pre-training and 100 of fine-tuning.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 3
+  checked: false
+  notes: Average 3.2 G FLOPs, 22% reduction as printed.
+- dataset: ImageNet-1K
+  method: DR-ResNet-50 3.5
+  protocol_stated: No extra data. Resolution not stated. Trained for 70 epochs of pre-training and 100 of fine-tuning.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 3
+  checked: false
+  notes: Average 3.7 G FLOPs, 10% reduction as printed.
+- dataset: ImageNet-1K
+  method: DR-ResNet-101
+  protocol_stated: No extra data. Resolution not stated. Trained for 70 epochs of pre-training and 100 of fine-tuning.
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 3
+  checked: false
+  notes: Average 7.0 G FLOPs, 10% reduction as printed.
+- dataset: ImageNet-1K
+  method: DR-MobileNetV2
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.7
+  source: Table 6
+  checked: false
+  notes: Average 268 M FLOPs, 10% reduction as printed. The training follows the original MobileNetV2 paper.
+notes: Read arXiv v3. The rows are the ImageNet-1K results of Tables 3 and 6, where the number after DR-ResNet-50 is the second column of Table 3 (the FLOPs target of the regularizer, Table 2). The candidate resolutions of the ResNet rows are 224, 168 and 112 chosen per image. The ResNet baselines, the compression comparison of Table 4, the random-resolution comparison of Table 5 and the ImageNet-100 results are not recorded.

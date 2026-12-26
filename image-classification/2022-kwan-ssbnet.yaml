@@ -1,0 +1,109 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SSBNet: Improving Visual Recognition Efficiency by Adaptive Sampling'
+  authors:
+  - Ho Man Kwan
+  - Shenghui Song
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.11511'
+method: SSBNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SSB-ResNet-D-50
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.1
+  source: Table 1, top left block
+  checked: false
+  notes: Trained with the training and testing settings of ResNet-D with batch size 1024 (section 4.1). Same accuracy as ResNet-D-50 with about 30 percent fewer FLOPs.
+- dataset: ImageNet-1K
+  method: SSB-ResNet-D-101
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 1, top left block
+  checked: false
+  notes: Trained with the settings of ResNet-D with batch size 1024 (section 4.1).
+- dataset: ImageNet-1K
+  method: SSB-ResNet-D-152
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.1
+  source: Table 1, top left block
+  checked: false
+  notes: Trained with the settings of ResNet-D with batch size 1024 (section 4.1).
+- dataset: ImageNet-1K
+  method: SSB-ResNet-RS-50
+  protocol_stated: No extra data. Resolution 160.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 1, right block
+  checked: false
+  notes: Trained with the training settings of ResNet-RS of the original paper (section 4.1). The sampling sizes are scaled to (12, 6, 3).
+- dataset: ImageNet-1K
+  method: SSB-ResNet-RS-101
+  protocol_stated: No extra data. Resolution 160.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 1, right block
+  checked: false
+  notes: Trained with the training settings of ResNet-RS of the original paper (section 4.1).
+- dataset: ImageNet-1K
+  method: SSB-ResNet-RS-101
+  protocol_stated: No extra data. Resolution 192.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 1, right block
+  checked: false
+  notes: Trained with the training settings of ResNet-RS of the original paper (section 4.1).
+- dataset: ImageNet-1K
+  method: SSB-ResNet-RS-152
+  protocol_stated: No extra data. Resolution 192.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 1, right block
+  checked: false
+  notes: Trained with the training settings of ResNet-RS of the original paper (section 4.1).
+- dataset: ImageNet-1K
+  method: SSB-ResNet-RS-152
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 1, right block
+  checked: false
+  notes: Trained with the training settings of ResNet-RS of the original paper (section 4.1).
+- dataset: ImageNet-1K
+  method: SSB-ResNet-RS-152
+  protocol_stated: No extra data. Resolution 256.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 1, right block
+  checked: false
+  notes: Trained with the training settings of ResNet-RS of the original paper (section 4.1).
+- dataset: ImageNet-1K
+  method: SSB-ResNet-RS-200
+  protocol_stated: No extra data. Resolution 256.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 1, right block
+  checked: false
+  notes: Trained with the training settings of ResNet-RS of the original paper (section 4.1). The ResNet-RS values of the same table are cited from the original paper and are not recorded.
+notes: Read arXiv v1. The paper proposes SSBNet, a network whose sampling of the input is adaptive, and builds SSB-ResNet-D, SSB-ResNet-RS, SSB-EfficientNet and SSB-BoTNet-S1. The recorded values are the ImageNet top-1 accuracies of the SSB-ResNet-D and SSB-ResNet-RS models of Table 1 without RandAugment, which is the main comparison. The RandAugment rows of Table 1, the rows of Table 2, the comparison with SSIN and the uniform versus adaptive ablations are not recorded, since the ImageNet rows would be more than 12.

@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Budgeted Training: Rethinking Deep Neural Network Training Under Resource Constraints'
+  authors:
+  - Mengtian Li
+  - Ersin Yumer
+  - Deva Ramanan
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1905.04753'
+method: linear schedule
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + linear schedule
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.33
+  source: Table 3
+  checked: false
+  notes: Printed as 0.6933. Standard deviation 0.0012 over three runs. The paper reports the top-1 accuracy on the validation set with the best epoch, at the full budget of 100 epochs.
+notes: Read arXiv v4. Only the full-budget row of the linear schedule for ResNet-18 on ImageNet is recorded; the 1% to 50% budget rows of Table 3 are not recorded as separate rows. The CIFAR-10 results are validation accuracies on 5,000 held-out training images, so they are not recorded, and the detection, segmentation and video results are outside the topic.

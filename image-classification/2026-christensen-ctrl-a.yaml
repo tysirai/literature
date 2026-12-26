@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Ctrl-A: Control-Driven Machine Learning using Adaptive Online Data Augmentation'
+  authors:
+  - Jesper B. Christensen
+  - Ciaran Bench
+  - Spencer A. Thomas
+  - Hüsnü Aslan
+  - David Balslev-Harder
+  - Nadia A. S. Smith
+  - Alessandra Manzin
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.21819'
+method: ControlAugment (Ctrl-A)
+taxonomy:
+  task: image-classification
+code: https://github.com/jbcdfm/ControlAugment
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-10, Ctrl-A (N = 2), standard benchmark protocol
+  protocol_stated: No extra data. Resolution 32. 200 epochs. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.53
+  source: Table 1, This work, Ctrl-Ac(N = 2), CIFAR-10 row
+  checked: false
+  notes: Expanded uncertainty with 95 % coverage is 0.08.
+- dataset: CIFAR-100
+  method: WRN-28-10, Ctrl-A (N = 2), standard benchmark protocol
+  protocol_stated: No extra data. Resolution 32. 200 epochs. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.39
+  source: Table 1, This work, Ctrl-Ac(N = 2), CIFAR-100 row
+  checked: false
+  notes: Expanded uncertainty with 95 % coverage is 0.23.
+- dataset: CIFAR-10
+  method: WRN-28-10, Ctrl-A (N = 2), modified protocol, control space
+  protocol_stated: No extra data. Resolution 32. 500 epochs. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.2
+  source: Table 2, Control, Ctrl-A(2) column
+  checked: false
+  notes: Modified benchmark protocol of Section 4.5.3 (500 epochs, learning rate 0.05, weight decay 2.5 × 10-4). Expanded uncertainty with 95 % coverage is 0.09.
+notes: 'Read arXiv v2. Ctrl-A is an online augmentation controller that trains WRN-28-10 with a fixed operating regime on CIFAR-10, CIFAR-100 and SVHN-core. Recorded are the Ctrl-A rows of Table 1 (standard protocol, 200 epochs) and the control-space row of Table 2 (modified protocol, 500 epochs); the uncertainties are expanded uncertainties with 95 % coverage. Not recorded: the baseline, AA, RA and TA rows of Table 1, the SVHN-core values, the Tiny ImageNet results of Table 3, the Standard and Wide space rows of Table 2 and Ctrl-A(1), and the Section 4.5 value of 97.87 for Ctrl-A(1) after 500 epochs, which the text does not tie to a table and which differs from Table 2.'

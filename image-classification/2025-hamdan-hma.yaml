@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking Multiplication in Neural Networks with Hadamard Transform-Assisted Operators
+  authors:
+  - Emadeldeen Hamdan
+  - Marouane Tliba
+  - Ulas Bagci
+  - Ahmet Enis Cetin
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.23103'
+method: HMA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + HMA
+  protocol_stated: No extra data. Resolution 32. Distillation from a conventional CNN teacher. Trained for 100 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.2
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.2 over three seeds in the table.
+- dataset: CIFAR-100
+  method: ResNet-18 + HMA
+  protocol_stated: No extra data. Resolution 32. Distillation from a conventional CNN teacher. Trained for 100 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.9
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.2 over three seeds in the table.
+- dataset: CIFAR-10
+  method: ResNet-50 + HMA
+  protocol_stated: No extra data. Resolution 32. Distillation from a conventional CNN teacher. Trained for 100 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.0
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.3 over three seeds in the table.
+- dataset: CIFAR-100
+  method: ResNet-50 + HMA
+  protocol_stated: No extra data. Resolution 32. Distillation from a conventional CNN teacher. Trained for 100 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.4 over three seeds in the table.
+- dataset: CIFAR-10
+  method: MobileNetV2 + HMA
+  protocol_stated: No extra data. Resolution 32. Distillation from a conventional CNN teacher. Trained for 100 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.7
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.2 over three seeds in the table.
+- dataset: CIFAR-100
+  method: MobileNetV2 + HMA
+  protocol_stated: No extra data. Resolution 32. Distillation from a conventional CNN teacher. Trained for 100 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.4
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.1 over three seeds in the table.
+notes: Read arXiv v3. The paper proposes HMA, a hybrid of Hadamard-domain channel mixing and sign-based operations that avoids multiplications, trained with knowledge distillation. The HMA + KD rows of Table 2 for CIFAR-10 and CIFAR-100 (ResNet-18, ResNet-50, MobileNetV2) are recorded. The Tiny-ImageNet values, the conventional baselines of Table 2, the operation counts of Table 1 and the ablations of Table 3 are not recorded.

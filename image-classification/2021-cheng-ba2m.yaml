@@ -1,0 +1,129 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BA^2M: A Batch Aware Attention Module for Image Classification'
+  authors:
+  - Qishang Cheng
+  - Hongliang Li
+  - Qingbo Wu
+  - King Ngi Ngan
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2103.15099'
+method: BA^2M
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-50 + BA^2M
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 17.60. Median of five runs.
+- dataset: CIFAR-100
+  method: ResNet-101 + BA^2M
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.12
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 17.88. Median of five runs.
+- dataset: CIFAR-100
+  method: PreResNet-110 + BA^2M
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 78.59
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 21.41. Median of five runs.
+- dataset: CIFAR-100
+  method: WRN-28 (w=8) + BA^2M
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.05
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 17.95. Median of five runs.
+- dataset: CIFAR-100
+  method: WRN-28 (w=10) + BA^2M
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 17.30. Median of five runs.
+- dataset: CIFAR-100
+  method: ResNeXt-29 + BA^2M
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 16.10. Median of five runs.
+- dataset: ImageNet-1K
+  method: ResNet-18 + BA^2M
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.38
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 28.62. Median of five runs.
+- dataset: ImageNet-1K
+  method: ResNet-34 + BA^2M
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.85
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 25.15. Median of five runs.
+- dataset: ImageNet-1K
+  method: WRN-18 (w=1.5) + BA^2M
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 23.60. Median of five runs.
+- dataset: ImageNet-1K
+  method: WRN-18 (w=2) + BA^2M
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 23.60. Median of five runs. The same error as the WRN-18 (w=1.5) row, as printed.
+- dataset: ImageNet-1K
+  method: ResNeXt-50 + BA^2M
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.02
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 20.98. Median of five runs.
+- dataset: ImageNet-1K
+  method: ResNeXt-101 + BA^2M
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.95
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 20.05. Median of five runs.
+notes: Read arXiv v1. Table I (CIFAR-100) and Table II (ImageNet-1K) give the top-1 error of the networks with and without the module; the baseline rows are not recorded. The text cites these tables with other numbers (Tables XI and XII). The detection results (RetinaNet and Faster R-CNN on VOC, Tables III and IV) and the sample-wise attention comparison (Table V, an ablation) are not recorded.

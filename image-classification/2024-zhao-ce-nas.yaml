@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CE-NAS: An End-to-End Carbon-Efficient Neural Architecture Search Framework'
+  authors:
+  - Yiyang Zhao
+  - Yunzhuo Liu
+  - Bo Jiang
+  - Tian Guo
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.01414'
+method: CE-NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CE-Net-P1
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.35
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 2.65. Standard deviation 0.03. Searched on CIFAR-10.
+- dataset: CIFAR-10
+  method: CE-Net-P2
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.84
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 2.16. Standard deviation 0.06. Searched on CIFAR-10.
+- dataset: ImageNet-1K
+  method: CE-Net-G1
+  protocol_stated: No extra data. Resolution not stated. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 21.0. Searched on ImageNet directly.
+- dataset: ImageNet-1K
+  method: CE-Net-G2
+  protocol_stated: No extra data. Resolution not stated. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 19.4. Searched on ImageNet directly.
+notes: Read arXiv v2. The paper records its CE-Net architectures trained in full on CIFAR-10 (Table 3) and ImageNet (Table 4). The baseline NAS rows, the search costs, the carbon and hypervolume results (Tables 5 and 6) and the time-series forecasting study are not recorded. The CIFAR-10 search controller was pre-trained on NAS-Bench-201 data; this is search data, not data of the final networks.

@@ -1,0 +1,120 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Teaching What You Should Teach: A Data-Based Distillation Method'
+  authors:
+  - Shitong Shao
+  - Huanran Chen
+  - Zhen Huang
+  - Linrui Gong
+  - Shuai Wang
+  - Xinxiao Wu
+  year: 2023
+  venue: Proceedings of the Thirty-Second International Joint Conference on Artificial Intelligence
+  doi: 10.24963/ijcai.2023/150
+  arxiv: '2212.05422'
+method: TST
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-20 + TST
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.44
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-32 + TST
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.04
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + TST
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.32
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + TST
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.75
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet8x4 + TST
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.72
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-8 + TST
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 5 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.03
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + TST
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.38
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + TST
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.71
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNet-V2 + TST
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 5 runs. Training 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.82
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + TST
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. Mean of 3 runs. Training 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.22
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet-V1 + TST
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. Mean of 3 runs. Training 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.31
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-Tiny + TST
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-Large. Mean of 3 runs. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.21
+  source: Table 2
+  checked: false
+  notes: The teacher is Swin-Large as released by Liu et al. (2021); the text does not name its training data.
+notes: Read arXiv v6. Table 1 (CIFAR-100) has one Accuracy column with no top-1 or top-5 label, recorded as top-1; Table 2 labels Top-1 and Top-5, and only Top-1 is recorded. The CIFAR-100 results are averages over five trials and the ImageNet-1K results over three trials, as the text says. Detection and segmentation (Tables 3 and 4) and the ablations are not recorded.

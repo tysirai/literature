@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'The Principle of Diversity: Training Stronger Vision Transformers Calls for Reducing All Levels of Redundancy'
+  authors:
+  - Tianlong Chen
+  - Zhenyu Zhang
+  - Yu Cheng
+  - Ahmed Awadallah
+  - Zhangyang Wang
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01171
+  arxiv: '2203.06345'
+method: Tri-level diversity regularization
+taxonomy:
+  task: image-classification
+code: https://github.com/VITA-Group/Diverse-ViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-Small + diversity regularization
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 1, ViT-Small + Ours
+  checked: false
+  notes: 'Printed gain over ViT-Small: 2.04 points. 22M parameters.'
+- dataset: ImageNet-1K
+  method: ViT-Base + diversity regularization
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.96
+  source: Table 1, ViT-Base + Ours
+  checked: false
+  notes: 'Printed gain over ViT-Base: 2.06 points. 86M parameters.'
+- dataset: ImageNet-1K
+  method: DeiT-Small + diversity regularization
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.61
+  source: Table 1, DeiT-Small + Ours
+  checked: false
+  notes: 'Printed gain over DeiT-Small: 0.83 points. 22M parameters.'
+- dataset: ImageNet-1K
+  method: DeiT-Base + diversity regularization
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.68
+  source: Table 1, DeiT-Base + Ours
+  checked: false
+  notes: 'Printed gain over DeiT-Base: 0.70 points. 86M parameters.'
+- dataset: ImageNet-1K
+  method: DeiT-Small24 + diversity regularization
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.79
+  source: Table 1, DeiT-Small24 + Ours
+  checked: false
+  notes: 'Printed gain over DeiT-Small24: 1.76 points. 24 layers, 43M parameters.'
+- dataset: ImageNet-1K
+  method: Swin-Small + diversity regularization
+  protocol_stated: Extra data not stated. Resolution not stated. Fine-tuned for 30 epochs from the released Swin-Small checkpoint.
+  protocol_id: null
+  metric: accuracy
+  value: 83.33
+  source: Table 1, Swin-Small + Ours
+  checked: false
+  notes: 'Printed gain over Swin-Small: 0.15 points. The paper does not name the data of the released checkpoint. 50M parameters.'
+- dataset: ImageNet-1K
+  method: Swin-Base + diversity regularization
+  protocol_stated: Extra data not stated. Resolution not stated. Fine-tuned for 30 epochs from the released Swin-Base checkpoint.
+  protocol_id: null
+  metric: accuracy
+  value: 83.72
+  source: Table 1, Swin-Base + Ours
+  checked: false
+  notes: 'Printed gain over Swin-Base: 0.32 points. The paper does not name the data of the released checkpoint. 88M parameters.'
+notes: Read arXiv v1. The paper adds a diversity regularizer to ViT, DeiT and Swin training; Table 1 is the main table, and its rows with the regularizer are recorded. The vanilla baselines and the cited methods of Table 1 (CNN, CVT, DiversePatch and DLA) are not recorded, and so are the ablations of Tables 2 and 3. The Swin rows are fine-tuned from released checkpoints, so their pre-training data is not stated in the text.

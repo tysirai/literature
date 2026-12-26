@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Centroid-centered Modeling for Efficient Vision Transformer Pre-training
+  authors:
+  - Xin Yan
+  - Zuchao Li
+  - Lefei Zhang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2303.04664'
+method: CCViT
+taxonomy:
+  task: image-classification
+code: https://github.com/Cakeyan/CCViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 300 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 1
+  checked: false
+  notes: Also printed in Table 2 (column ViT-B).
+- dataset: ImageNet-1K
+  method: ViT-B/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 2
+  checked: false
+  notes: Column +Longer. The abstract gives 84.4 for ViT-B. The pre-training length of 800 epochs is taken from the Table 2 caption.
+- dataset: ImageNet-1K
+  method: ViT-L/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 2
+  checked: false
+  notes: Column +Larger. The pre-training length is not stated for this row.
+notes: Read arXiv v2. The abstract gives 84.4 for ViT-B, which is the longer pre-training value of Table 2; the body gives 84.3 for 300 epochs, and both are recorded. Table 1 lists the other pre-training methods, which are not recorded, and the ADE20K results and ablations (Tables 3 and 4) are not recorded. The ViT-L row has no stated pre-training length; the Table 2 caption gives 800 epochs for the longer-pre-training column.

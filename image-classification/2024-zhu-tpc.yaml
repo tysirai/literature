@@ -1,0 +1,81 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TPC-ViT: Token Propagation Controller for Efficient Vision Transformer'
+  authors:
+  - Wentao Zhu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2401.01470'
+method: TPC-ViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-T + TPC-ViT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 2
+  checked: false
+  notes: 0.6 GFLOPs as printed in Table 2.
+- dataset: ImageNet-1K
+  method: DeiT-S + TPC-ViT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 3 (also Table 4)
+  checked: false
+  notes: Top-5 96.1 as printed; 2.8 GFLOPs; 22 M parameters.
+- dataset: ImageNet-1K
+  method: DeiT-B + TPC-ViT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 5
+  checked: false
+  notes: 10.7 GFLOPs; 86.6 M parameters, as printed in Table 5.
+- dataset: ImageNet-1K
+  method: Swin-T + TPC-ViT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 6
+  checked: false
+  notes: 3.6 GFLOPs; 29 M parameters, as printed in Table 6.
+- dataset: ImageNet-1K
+  method: LV-ViT-T + TPC-ViT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 7
+  checked: false
+  notes: 1.5 GFLOPs; 8.5 M parameters, as printed in Table 7.
+- dataset: ImageNet-1K
+  method: LV-ViT-S + TPC-ViT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 7
+  checked: false
+  notes: 4.3 GFLOPs; 26.3 M parameters, as printed in Table 7.
+- dataset: ImageNet-1K
+  method: LV-ViT-M + TPC-ViT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 7
+  checked: false
+  notes: 10.5 GFLOPs; 55.8 M parameters, as printed in Table 7.
+notes: 'Read the arXiv copy downloaded on 2026-12-26; the file is the anonymous WACV review version of the paper (same title, authors hidden, no arXiv stamp). The paper proposes TPC-ViT, a token propagation controller that lets a vision transformer drop tokens in early layers and reactivate them later, trained on ImageNet-1K only. Recorded: the TPC-ViT rows of Tables 2, 3, 5, 6 and 7 for one backbone each (the DeiT-S row is the same in Tables 3 and 4). Not recorded: the baselines and other token reduction methods of the comparison tables, the throughput of Table 4 as a separate row, and the ablations of the stabilizer and the token distribution regularizer (Tables 8, 9 and 10).'

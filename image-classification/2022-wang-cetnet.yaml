@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: Convolutional Embedding Makes Hierarchical Vision Transformer Stronger
+  authors:
+  - Cong Wang
+  - Hongmin Xu
+  - Xiong Zhang
+  - Li Wang
+  - Zhitong Zheng
+  - Haifeng Liu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.13317'
+method: CETNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CETNet-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CETNet-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CETNet-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CETNet-T at 384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 1
+  checked: false
+  notes: Fine-tuned at 384 input for 30 epochs (Section 4.1).
+- dataset: ImageNet-1K
+  method: CETNet-S at 384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 1
+  checked: false
+  notes: Fine-tuned at 384 input for 30 epochs (Section 4.1).
+- dataset: ImageNet-1K
+  method: CETNet-B at 384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 1
+  checked: false
+  notes: Fine-tuned at 384 input for 30 epochs (Section 4.1). The abstract gives 84.9% as training from scratch.
+notes: Read arXiv v2. The abstract gives 84.9% for CETNets trained from scratch, while Table 1 gives 84.9 for CETNet-B at 384 input after fine-tuning. The other models of Table 1, the ablations (Tables 4 to 8) and the detection and segmentation results are not recorded.

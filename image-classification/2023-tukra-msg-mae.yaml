@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Visual Representation Learning Through Perceptual Understanding
+  authors:
+  - Samyakh Tukra
+  - Frederick Hoffman
+  - Ken Chatfield
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.01392
+  arxiv: '2212.14504'
+method: MSG-MAE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B + MSG-MAE (StyleGANv2-ADA-P)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Trained for 300 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 86.2
+  source: Table 2, fine-tuning ViT-B, row MSG-MAE StyleGANv2-ADA-P
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L + MSG-MAE (StyleGANv2-ADA-P)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Trained for 1600 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 88.1
+  source: Table 2, fine-tuning ViT-L, row MSG-MAE StyleGANv2-ADA-P
+  checked: false
+notes: Read arXiv v2. The linear probe result (78.1) and the fine-tuning rows of the other losses and of the MAE and BEiT baselines are not recorded. The 88.6 of the text is obtained with the DALL-E data of another model and is not recorded. Detection and segmentation results are not recorded.

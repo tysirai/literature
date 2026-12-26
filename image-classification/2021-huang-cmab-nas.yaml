@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Neural Architecture Search via Combinatorial Multi-Armed Bandit
+  authors:
+  - Hanxun Huang
+  - Xingjun Ma
+  - Sarah M. Erfani
+  - James Bailey
+  year: 2021
+  venue: International Joint Conference on Neural Networks (IJCNN)
+  doi: 10.1109/ijcnn52387.2021.9533655
+  arxiv: '2101.00336'
+method: CMAB-NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CMAB-NAS
+  protocol_stated: No extra data. Resolution 32. 650 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.42
+  source: Table III (Test Error, CIFAR-10, row CMAB-NAS, 0.58 GPU days)
+  checked: false
+  notes: Printed as top-1 error 2.58. Cutout is used for augmentation.
+- dataset: ImageNet-1K
+  method: CMAB-NAS
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table IV (Top-1, row CMAB-NAS, 0.58 GPU days)
+  checked: false
+  notes: Printed as top-1 error 25.8. The cell was searched on CIFAR-10 and transferred to ImageNet. The top-5 error of 8.4 is not recorded.
+- dataset: CIFAR-10
+  method: CMAB-NAS (S2 search space)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.16
+  source: Table VI (row S2, CMAB-NAS)
+  checked: false
+  notes: Printed as top-1 error 2.84 plus or minus 0.17, over three search runs with different random seeds. The training length of these networks is not stated in the table or the text.
+- dataset: CIFAR-10
+  method: CMAB-NAS (S4 search space)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.22
+  source: Table VI (row S4, CMAB-NAS)
+  checked: false
+  notes: Printed as top-1 error 3.78 plus or minus 0.27, over three search runs with different random seeds. The training length of these networks is not stated in the table or the text.
+notes: Read arXiv v2. The AlphaX and other tree-search rows of Tables III and IV are other methods and are not recorded. Table V (selection policies for the simple regret) is an ablation and is not recorded. The ImageNet row is the CIFAR-10 cell transferred to ImageNet, so the architecture was searched on CIFAR-10.

@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: Stage-Wise Neural Architecture Search
+  authors:
+  - Artur Jordao
+  - Fernando Akio
+  - Maiko Lie
+  - William Robson Schwartz
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2004.11178'
+method: Stage-Wise Neural Architecture Search
+taxonomy:
+  task: image-classification
+code: https://github.com/arturjordao/StageWiseArchitectureSearch
+weights: https://github.com/arturjordao/StageWiseArchitectureSearch
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Ours (it=1), scratch
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.38
+  source: Table III
+  checked: false
+- dataset: CIFAR-10
+  method: Ours (it=1), weight transfer
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.32
+  source: Table III
+  checked: false
+  notes: Weights transferred from a ResNet-110 trained on CIFAR-10, the same dataset, so no extra data.
+- dataset: CIFAR-10
+  method: Ours (it=3), scratch
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.36
+  source: Table III
+  checked: false
+- dataset: CIFAR-10
+  method: Ours (it=3), weight transfer
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.61
+  source: Table III
+  checked: false
+  notes: Weights transferred from a ResNet-110 trained on CIFAR-10, the same dataset, so no extra data.
+- dataset: CIFAR-10
+  method: Ours (it=5), scratch
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.27
+  source: Table III
+  checked: false
+  notes: Same value as Ours (Res. modules) in Table V.
+- dataset: CIFAR-10
+  method: Ours (it=5), weight transfer
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.51
+  source: Table III
+  checked: false
+  notes: Weights transferred from a ResNet-110 trained on CIFAR-10, the same dataset, so no extra data.
+- dataset: CIFAR-10
+  method: Ours (cell modules, it=1)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.55
+  source: Table IV
+  checked: false
+  notes: Cell modules discovered by NAS, not the residual modules of Table III. Training epochs not stated for this table.
+- dataset: CIFAR-10
+  method: Ours (cell modules, it=3)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.63
+  source: Table IV
+  checked: false
+  notes: Cell modules discovered by NAS. Training epochs not stated for this table.
+- dataset: CIFAR-10
+  method: Ours (cell modules, it=5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.74
+  source: Table IV
+  checked: false
+  notes: Cell modules discovered by NAS. Same value as Ours (Cell modules) in Table V. Training epochs not stated for this table.
+notes: 'Read arXiv v2. Not recorded: the top-5 results (ImageNet 90.23 in the text, Table VI on Tiny ImageNet and ImageNet 32 x 32), the ensemble of 95.68 (the number of models is not printed), the ablations of Tables I and II, the cited NAS rows of Table V and the NASNet and ResNet rows. The CIFAR-10 test set is recorded with the paper''s own accuracy column.'

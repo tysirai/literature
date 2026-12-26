@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EurNet: Efficient Multi-Range Relational Modeling of Spatial Multi-Relational Data'
+  authors:
+  - Minghao Xu
+  - Yuanfan Guo
+  - Yi Xu
+  - Jian Tang
+  - Xinlei Chen
+  - Yuandong Tian
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2211.12941'
+method: EurNet
+taxonomy:
+  task: image-classification
+code: https://github.com/hirl-team/EurNet-Image
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EurNet-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 1
+  checked: false
+  notes: Params 29 M, FLOPs 4.6 G.
+- dataset: ImageNet-1K
+  method: EurNet-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 1
+  checked: false
+  notes: Params 50 M, FLOPs 8.8 G.
+- dataset: ImageNet-1K
+  method: EurNet-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 1
+  checked: false
+  notes: Params 89 M, FLOPs 15.6 G.
+- dataset: ImageNet-1K
+  method: EurNet-B (fine-tuned at 384)
+  protocol_stated: No extra data. Resolution 384. Fine-tuned at 384 for 30 epochs after 300 epochs at 224.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 1 (row with the 384 fine-tuning mark)
+  checked: false
+  notes: Params 90 M, FLOPs 46.6 G.
+- dataset: ImageNet-1K
+  method: EurNet-B (ImageNet-22K pre-training)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained 90 epochs, fine-tuned 30 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 1 (pre-trained section)
+  checked: false
+  notes: Params 89 M, FLOPs 15.6 G.
+- dataset: ImageNet-1K
+  method: EurNet-B (ImageNet-22K pre-training, fine-tuned at 384)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained 90 epochs, fine-tuned 30 epochs at 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.0
+  source: Table 1 (pre-trained section)
+  checked: false
+  notes: Params 90 M, FLOPs 46.6 G.
+notes: 'Read arXiv v1. Table 1 gives the ImageNet-1K results: the models trained from scratch at 224, the same model fine-tuned at 384, and the models pre-trained on ImageNet-22K. The baseline rows (Swin, ConvNeXt, FocalNet, FocalAttention, PVT, ViT, DeiT, EfficientNet and others) are cited or run by the paper and are not recorded. The COCO detection, ADE20K segmentation, knowledge graph, protein and ablation results are not recorded.'

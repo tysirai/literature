@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: Advancing Vision Transformer With Enhanced Spatial Priors
+  authors:
+  - Qihang Fan
+  - Huaibo Huang
+  - Mingrui Chen
+  - Hongmin Liu
+  - Ran He
+  year: 2026
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2026.3683127
+  arxiv: '2604.18549'
+method: EVT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EVT-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: EVT-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: EVT-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: EVT-S, fine-tuned at 384
+  protocol_stated: No extra data. Resolution 384. 300 epochs at 224, then 30 epochs at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: EVT-B, fine-tuned at 384
+  protocol_stated: No extra data. Resolution 384. 300 epochs at 224, then 30 epochs at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 86.2
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: EVT-L, fine-tuned at 384
+  protocol_stated: No extra data. Resolution 384. 300 epochs at 224, then 30 epochs at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: EVT-XL
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 7
+  checked: false
+  notes: The resolution is not marked in Table 7 for this row; the 384 fine-tuning is marked on the other large rows.
+notes: 'Read arXiv v1. The rows are the EVT models of Table 7, all trained on ImageNet-1K only (the abstract says without additional training data); the models marked as fine-tuned at 384 are fine-tuned on ImageNet-1K from the 224 pretraining. The row EVT-XL is recorded with its resolution not stated, because Table 7 marks no resolution for it. Not recorded: the cited models of Table 7, the robustness results on ImageNet-V2, -A and -R, the detection, segmentation and ADE20K results, and the ablations.'

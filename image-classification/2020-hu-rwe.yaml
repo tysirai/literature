@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-objective Neural Architecture Search with Almost No Training
+  authors:
+  - Shengran Hu
+  - Ran Cheng
+  - Cheng He
+  - Zhichao Lu
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2011.13591'
+method: RWE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Ours-s
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.95
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.05. Architecture searched on CIFAR-10 and trained on CIFAR-10 with cutout.
+- dataset: CIFAR-10
+  method: Ours-m
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.63
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.37. Architecture searched on CIFAR-10 and trained on CIFAR-10 with cutout. 1.2M parameters.
+- dataset: CIFAR-10
+  method: Ours-l
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.02
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.98. Architecture searched on CIFAR-10 and trained on CIFAR-10 with cutout. 340M FLOPs.
+- dataset: CIFAR-10
+  method: Ours + macro space
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.73
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.27. Search on the macro search space of NSGA-Net; the epochs are not stated for this row.
+- dataset: ImageNet-1K
+  method: Ours-l (searched on CIFAR-10)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.4
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 27.6. Architecture searched on CIFAR-10 and transferred to ImageNet; 363M FLOPs.
+notes: Read arXiv v1. The searched architectures of Table 1 and the ImageNet transfer of Table 2 are recorded. The baseline architectures and NAS methods of Tables 1 and 2 are not recorded. The search itself uses an accuracy predicted by the RWE metric from few epochs; these values are not recorded. The paper names no code or weights.

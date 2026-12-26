@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PONAS: Progressive One-shot Neural Architecture Search for Very Efficient Deployment'
+  authors:
+  - Sian-Yao Huang
+  - Wei-Ta Chu
+  year: 2021
+  venue: International Joint Conference on Neural Networks (IJCNN)
+  doi: 10.1109/ijcnn52387.2021.9533470
+  arxiv: '2003.05112'
+method: PONAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: PONAS-A
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.67
+  source: Table 2
+  checked: false
+  notes: Searched on ImageNet from a one-shot supernet; the final training length is not stated. Validation split of 50,000 training images held out, test set is the original validation set.
+- dataset: ImageNet-1K
+  method: PONAS-B
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.95
+  source: Table 2
+  checked: false
+  notes: Searched on ImageNet from a one-shot supernet; the final training length is not stated. Validation split of 50,000 training images held out, test set is the original validation set.
+- dataset: ImageNet-1K
+  method: PONAS-C
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 2
+  checked: false
+  notes: Searched on ImageNet from a one-shot supernet; the final training length is not stated. Validation split of 50,000 training images held out, test set is the original validation set.
+notes: Read arXiv v2. The paper specializes three networks (PONAS-A, -B and -C) from a one-shot supernet by an accuracy loss table, then trains each of them on ImageNet. The cited comparison rows of Table 2, the search curves and the ablations of Table 3 are not recorded, and the appendix gives no epoch count for the final training.

@@ -1,0 +1,145 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TopKD: Top-scaled Knowledge Distillation'
+  authors:
+  - Qi Wang
+  - Jinjia Zhou
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2508.04539'
+method: TopKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: SHN-V2 + TopKD (teacher ResNet32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.83
+  source: Table 1
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: WRN-16-2 + TopKD (teacher ResNet32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.47
+  source: Table 1
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: WRN-40-2 + TopKD (teacher ResNet32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.09
+  source: Table 1
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: ResNet8x4 + TopKD (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.88
+  source: Table 1
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: MN-V2 + TopKD (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.42
+  source: Table 1
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: MN-V2 + TopKD (teacher VGG13)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.6
+  source: Table 1
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: MN-V2 + TopKD (teacher ResNet50)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.54
+  source: Table 1
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: ResNet8x4 + TopKD (teacher ResNet32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.18
+  source: Table 2
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: VGG8 + TopKD (teacher VGG13)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.19
+  source: Table 2
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: WRN-40-1 + TopKD (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.09
+  source: Table 2
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: WRN-16-2 + TopKD (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.32
+  source: Table 2
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: CIFAR-100
+  method: ResNet20 + TopKD (teacher ResNet56)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.99
+  source: Table 2
+  checked: false
+  notes: Teacher accuracy printed in the table header; CIFAR-100 validation set (10,000 images).
+- dataset: ImageNet-1K
+  method: ResNet-18 + TopKD (teacher ResNet-34)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.52
+  source: Table 3 (a)
+  checked: false
+  notes: Top-1 of setting (a), homogeneous. Top-5 not recorded.
+- dataset: ImageNet-1K
+  method: MobileNet-V1 + TopKD (teacher ResNet-50)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.51
+  source: Table 3 (b)
+  checked: false
+  notes: Top-1 of setting (b), heterogeneous. Top-5 not recorded.
+notes: Read the arXiv copy downloaded on 2026-12-26. The TopKD rows of Tables 1 to 3 are recorded. The CIFAR-100 tables give fourteen pairs, so the limit of twelve rows per test set keeps the seven pairs of Table 1 and the first five of Table 2; the ResNet32 and ResNet20 students of Table 2 (teacher ResNet110) are not recorded for that reason. The paper calls the CIFAR-100 test images its validation set. The teacher accuracies, the compared methods, the Top-5 values, the STL-10 and Tiny-ImageNet transfer, and the ablation and teacher-capacity tables (4 to 8) are not recorded.

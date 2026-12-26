@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Differentiable Top-k Classification Learning
+  authors:
+  - Felix Petersen
+  - Hilde Kuehne
+  - Christian Borgelt
+  - Oliver Deussen
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.07290'
+method: Differentiable top-k classification learning
+taxonomy:
+  task: image-classification
+code: https://github.com/Felix-Petersen/difftopk
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet18 + top-k NeuralSort
+  protocol_stated: No extra data. Resolution 32. Mean of 2 runs. Trained for up to 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.46
+  source: Table 1, Ours, Top-k NeuralSort
+  checked: false
+  notes: Top-1 accuracy with the top-k loss of PK = [.2, .2, .2, .2, .2]. Top-5 of this row (86.03) is not recorded.
+- dataset: CIFAR-100
+  method: ResNet18 + top-k SoftSort
+  protocol_stated: No extra data. Resolution 32. Mean of 2 runs. Trained for up to 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.53
+  source: Table 1, Ours, Top-k SoftSort
+  checked: false
+  notes: Top-1 accuracy with the top-k loss of PK = [.2, .2, .2, .2, .2]. Top-5 of this row (82.39) is not recorded.
+- dataset: CIFAR-100
+  method: ResNet18 + top-k SinkhornSort
+  protocol_stated: No extra data. Resolution 32. Mean of 2 runs. Trained for up to 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.89
+  source: Table 1, Ours, Top-k SinkhornSort
+  checked: false
+  notes: Top-1 accuracy with the top-k loss of PK = [.2, .2, .2, .2, .2]. Top-5 of this row (86.94) is not recorded.
+- dataset: CIFAR-100
+  method: ResNet18 + top-k DiffSortNets
+  protocol_stated: No extra data. Resolution 32. Mean of 2 runs. Trained for up to 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 62.0
+  source: Table 1, Ours, Top-k DiffSortNets
+  checked: false
+  notes: Top-1 accuracy with the top-k loss of PK = [.2, .2, .2, .2, .2]. Top-5 of this row (86.73) is not recorded.
+notes: Read arXiv v1. The paper proposes a top-k classification loss built on differentiable sorting. Only its CIFAR-100 results with a ResNet18 trained from scratch are recorded (Table 1, the mean of two seeds, as printed). The fine-tuning results on ImageNet-1K and ImageNet-21K-P (Tables 2 and 5) train only the head on frozen embeddings of pre-trained backbones and are not recorded, and so are the distribution ablation (Table 4), the baselines and the cited methods.

@@ -1,0 +1,110 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Morphisms with Gauss-Newton Approximation for Growing Networks
+  authors:
+  - Neal Lawton
+  - Aram Galstyan
+  - Greg Ver Steeg
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2411.05855'
+method: Gauss-Newton morphisms
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Gauss-Newton morphisms, Seed VGG-19, p=3e-7
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.4
+  source: Table 1, row Ours
+  checked: false
+  notes: Printed as top-1 error 5.6. 1.2 M parameters; search 0.7 GPU days.
+- dataset: CIFAR-10
+  method: Gauss-Newton morphisms, Seed VGG-19, p=1e-6
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.5
+  source: Table 1, row Ours
+  checked: false
+  notes: Printed as top-1 error 6.5. 0.6 M parameters; search 0.5 GPU days.
+- dataset: CIFAR-10
+  method: Gauss-Newton morphisms, Seed MobileNetV1, p=3e-8
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.2
+  source: Table 1, row Ours
+  checked: false
+  notes: Printed as top-1 error 5.8. 0.8 M parameters; search 1.0 GPU days.
+- dataset: CIFAR-10
+  method: Gauss-Newton morphisms, Seed MobileNetV1, p=3e-7
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.0
+  source: Table 1, row Ours
+  checked: false
+  notes: Printed as top-1 error 6.0. 0.5 M parameters; search 1.0 GPU days.
+- dataset: CIFAR-10
+  method: Gauss-Newton morphisms, Seed MobileNetV1, p=1e-6
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.8
+  source: Table 1, row Ours
+  checked: false
+  notes: Printed as top-1 error 6.2. 0.4 M parameters; search 0.7 GPU days.
+- dataset: CIFAR-100
+  method: Gauss-Newton morphisms, Seed VGG-19, p=3e-7
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 2, row Ours
+  checked: false
+  notes: Printed as top-1 error 27.2. 2.2 M parameters; search 0.7 GPU days.
+- dataset: CIFAR-100
+  method: Gauss-Newton morphisms, Seed VGG-19, p=6e-7
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 72.0
+  source: Table 2, row Ours
+  checked: false
+  notes: Printed as top-1 error 28.0. 1.6 M parameters; search 0.6 GPU days.
+- dataset: CIFAR-100
+  method: Gauss-Newton morphisms, Seed MobileNetV1, p=1e-6
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 2, row Ours
+  checked: false
+  notes: Printed as top-1 error 27.2. 0.8 M parameters; search 0.8 GPU days.
+- dataset: CIFAR-100
+  method: Gauss-Newton morphisms, Seed MobileNetV1, p=6e-7
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 73.1
+  source: Table 2, row Ours
+  checked: false
+  notes: Printed as top-1 error 26.9. 1.3 M parameters; search 1.0 GPU days.
+- dataset: CIFAR-100
+  method: Gauss-Newton morphisms, Seed MobileNetV1, p=3e-7
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 2, row Ours
+  checked: false
+  notes: Printed as top-1 error 25.9. 1.4 M parameters; search 1.0 GPU days.
+notes: Read arXiv v1. The method grows a network from a seed network with channel-splitting and pruning morphisms during training, and the grown networks are retrained from scratch. The rows named Ours in Tables 1 and 2 are recorded (5 per dataset). The baseline rows and the other NAS methods are not recorded. The retraining length is not stated in the paper.

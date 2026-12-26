@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Saturated Non-Monotonic Activation Functions
+  authors:
+  - Junjia Chen
+  - Zhibin Pan
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.07537'
+method: SGELU
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: MobileNet + SGELU
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 71.8
+  source: Table 1, row SGELU, column MobileNet
+  checked: false
+  notes: Standard deviation 0.36 as printed.
+- dataset: CIFAR-100
+  method: MobileNetV2 + SGELU
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 71.81
+  source: Table 1, row SGELU, column MobileNet V2
+  checked: false
+  notes: Standard deviation 0.19 as printed.
+- dataset: CIFAR-100
+  method: ShuffleNetV2 + SGELU
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 73.05
+  source: Table 1, row SGELU, column ShuffleNet V2
+  checked: false
+  notes: Standard deviation 0.09 as printed.
+- dataset: CIFAR-100
+  method: SqueezeNet + SGELU
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 70.38
+  source: Table 1, row SGELU, column SqueezeNet
+  checked: false
+  notes: Standard deviation 0.47 as printed.
+- dataset: CIFAR-100
+  method: VGG-11 + SGELU
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 69.47
+  source: Table 1, row SGELU, column VGG-11
+  checked: false
+  notes: Standard deviation 0.26 as printed.
+- dataset: CIFAR-100
+  method: VGG-13 + SGELU
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 73.28
+  source: Table 1, row SGELU, column VGG-13
+  checked: false
+  notes: Standard deviation 0.36 as printed.
+notes: Read arXiv v2. The paper proposes three activation functions, SGELU, SSiLU and SMish. Table 1 (CIFAR-100, the only test set) is recorded for SGELU, which the paper names its best variant; the SSiLU and SMish rows of the same table and the baseline activations are not recorded. The values are means with a deviation printed in the table; the number of runs is not stated. The learning rate is divided by 5 at epochs 50, 120 and 160; the total training length is not stated.

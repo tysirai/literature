@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Evolving Search Space for Neural Architecture Search
+  authors:
+  - Yuanzheng Ci
+  - Chen Lin
+  - Ming Sun
+  - Boyu Chen
+  - Hongwen Zhang
+  - Wanli Ouyang
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00659
+  arxiv: '2011.10904'
+method: NSENet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: NSENet-27
+  protocol_stated: No extra data. Resolution not stated. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 1, NSENet-27
+  checked: false
+  notes: 4.6M parameters, 325M FLOPs. Found in the 27 operations search space.
+- dataset: ImageNet-1K
+  method: NSENet
+  protocol_stated: No extra data. Resolution not stated. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.5
+  source: Table 1, NSENet
+  checked: false
+  notes: 4.6M parameters, 330M FLOPs. Found after three more rounds in a second search space.
+- dataset: ImageNet-1K
+  method: NSENet (swish activation and SE module)
+  protocol_stated: No extra data. Resolution not stated. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 1, NSENet with the dagger mark
+  checked: false
+  notes: '7.6M parameters, 333M FLOPs. The dagger in Table 1 marks the extra modules: swish activation and SE module, with the training configs of EfficientNet.'
+- dataset: ImageNet-1K
+  method: NSENet-GPU
+  protocol_stated: No extra data. Resolution not stated. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.9
+  source: Table 2, NSENet-GPU
+  checked: false
+  notes: 15.7M parameters, 8.9 ms latency at batch size 16 on a GTX TITAN Xp GPU with TensorRT3. Found in the 19 operations search space of PC-NAS, under a latency constraint of 8 ms.
+notes: 'Read arXiv v2. The recorded rows are the networks that the paper finds and trains in full on ImageNet: Table 1 (mobile setting, FLOPs constraint) and Table 2 (latency setting). The cited rows of Tables 1 and 2 are not recorded. Table 3 compares the search algorithms with averages of runs and the figures give curves, so none of them is recorded. The code link printed in the abstract is split across two words in the text layer, so it is not recorded. The detection results of Table 7 are not recorded.'

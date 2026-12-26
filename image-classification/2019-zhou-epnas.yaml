@@ -1,0 +1,123 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EPNAS: Efficient Progressive Neural Architecture Search'
+  authors:
+  - Yanqi Zhou
+  - Peng Wang
+  - Sercan Arik
+  - Haonan Yu
+  - Syed Zawad
+  - Feng Yan
+  - Greg Diamos
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1907.04648'
+method: EPNAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: EPNAS Module Search
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.68
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 3.32.
+- dataset: CIFAR-10
+  method: EPNAS Layer-by-Layer Search
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.13
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 3.87.
+- dataset: CIFAR-10
+  method: EPNAS Module Search w prediction
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.8
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 3.2.
+- dataset: CIFAR-10
+  method: EPNAS Layer-by-Layer Search w prediction
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.98
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 3.02.
+- dataset: CIFAR-10
+  method: EPNAS Module Search (constraint sz 3M)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.02
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 3.98.
+- dataset: CIFAR-10
+  method: EPNAS Layer-by-Layer Search (constraint sz 2M, c.i. 80)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.69
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 4.31.
+- dataset: CIFAR-10
+  method: EPNAS Layer-by-Layer Search (constraint c.i. 100, c.c. 200)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.05
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 2.95.
+- dataset: CIFAR-10
+  method: EPNAS Layer-by-Layer Search (constraint sz 8M, c.i. 80, c.c. 80)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.52
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 3.48.
+- dataset: CIFAR-10
+  method: EPNAS Layer-by-Layer Search (constraint sz 1M, c.i. 30, c.c. 15)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.05
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 5.95.
+- dataset: ImageNet-1K
+  method: EPNAS-mobile
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 6
+  checked: false
+  notes: 'Printed as top-1 error 25.2. Mobile setting: model size under 5M parameters, transferred from the module search model of Table 4.'
+- dataset: ImageNet-1K
+  method: EPNAS-large
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.51
+  source: Table 6
+  checked: false
+  notes: 'Printed as top-1 error 21.49. Large setting: no model size constraint, transferred from the module search model of Table 4.'
+notes: Read arXiv v1. The search runs on CIFAR-10 and the module search models are transferred to ImageNet (Section 4.2). The Cutout column of Table 4, the search accuracies of Figure 4 and the cited rows of Tables 4 to 6 are not recorded. The signs of the constraints in Table 5 are lost in the text layer, so the constraint names follow the table as printed. The final training epochs are not stated.

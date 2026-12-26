@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'P 2 HCT: Plug-and-Play Hierarchical C2F Transformer for Multi-Scale Feature Fusion'
+  authors:
+  - Junyi Hu
+  - Tian Bai
+  - Fengyi Wu
+  - Zhenming Peng
+  - Yi Zhang
+  year: 2026
+  venue: IEEE International Conference on Multimedia and Expo (ICME)
+  doi: 10.1109/icme66108.2026.11791810
+  arxiv: '2505.12772'
+  coverage: partial
+method: P2HCT
+taxonomy:
+  task: image-classification
+code: https://github.com/inlmouse/P2HCT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + P2HCT-N
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table III
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + P2HCT-N
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.9
+  source: Table III
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + P2HCT-S
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table III
+  checked: false
+- dataset: ImageNet-1K
+  method: YOLOv11-cls + P2HCT-N
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.9
+  source: Table III
+  checked: false
+- dataset: ImageNet-1K
+  method: YOLOv11-cls + P2HCT-S
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table III
+  checked: false
+notes: Read arXiv v3. The paper is mainly on object detection on COCO 2017, which is not recorded. Table III gives the rows of the paper's own classification models on ImageNet; the cited classifiers (YOLOv8-cls, EfficientNet-B0, PVTv2, Swin, ViT-B) and the baseline rows (ResNet and YOLOv11-cls without P2HCT) are not recorded.

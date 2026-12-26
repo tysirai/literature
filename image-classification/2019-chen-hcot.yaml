@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning with Hierarchical Complement Objective
+  authors:
+  - Hao-Yun Chen
+  - Li-Huang Tsai
+  - Shih-Chieh Chang
+  - Jia-Yu Pan
+  - Yu-Ting Chen
+  - Wei Wei
+  - Da-Cheng Juan
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.07257'
+method: HCOT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-56 + HCOT
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.7
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 27.3.
+- dataset: CIFAR-100
+  method: ResNet-110 + HCOT
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.54
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 26.46.
+- dataset: CIFAR-100
+  method: SE-ResNet-56 + HCOT
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.46
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 26.54.
+- dataset: CIFAR-100
+  method: SE-ResNet-110 + HCOT
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.51
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 25.49.
+- dataset: CIFAR-100
+  method: PreAct ResNet-18 + HCOT
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 23.8.
+- dataset: CIFAR-100
+  method: ResNeXt-29 (2x64d) + HCOT
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.36
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 21.64.
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + HCOT
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.68
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 20.32.
+- dataset: CIFAR-100
+  method: SE-PreAct ResNet-18 + HCOT
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 77.36
+  source: Table 3, fine labels
+  checked: false
+  notes: Printed as top-1 error 22.64. Error on the 100 fine labels of the same model; the coarse labels are not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 + HCOT
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 24.0. With 52 coarse categories (Section 4.2).
+notes: Read arXiv v1. The HCOT rows of Table 1, the fine-label error of Table 3 and the ImageNet result of Table 5 are recorded; the baseline and COT columns, the Cutout and Mixup rows of Table 2, the WRN-HCOT row of Table 4 (same value as Table 1), the coarse-label errors, the sweep over coarse classes of Table 6 and the segmentation results are not recorded. The WideResNet rows give no epoch count in the text.

@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: Visual Tree Convolutional Neural Network in Image Classification
+  authors:
+  - Yuntao Liu
+  - Yong Dou
+  - Ruochun Jin
+  - Peng Qiao
+  year: 2018
+  venue: 24th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr.2018.8546126
+  arxiv: '1906.01536'
+method: VT-CNN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VT-CNN A
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.07
+  source: Table II
+  checked: false
+  notes: Built on the AlexNet-like Base A.
+- dataset: CIFAR-10
+  method: VT-CNN B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.51
+  source: Table II
+  checked: false
+  notes: Built on VGG16 (Base B), fine-tuned from VGG16 weights pre-trained on ImageNet.
+- dataset: CIFAR-100
+  method: VT-CNN A
+  protocol_stated: No extra data. Resolution 32. 80 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 58.73
+  source: Table III
+  checked: false
+  notes: Built on the AlexNet model.
+- dataset: CIFAR-100
+  method: VT-CNN B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. 80 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 72.04
+  source: Table III
+  checked: false
+  notes: Built on VGG16, fine-tuned from VGG16 weights pre-trained on ImageNet.
+- dataset: CIFAR-100
+  method: VT-CNN C
+  protocol_stated: No extra data. Resolution 32. 80 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.13
+  source: Table III
+  checked: false
+  notes: Built on ResNet-56.
+notes: Read arXiv v1. The Base and B-CNN baselines and the tree-structure comparison of Table IV are not recorded. The 80 epochs of the CIFAR-100 text apply to the three CIFAR-100 models; the CIFAR-10 text gives no epoch count.

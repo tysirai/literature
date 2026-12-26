@@ -1,0 +1,155 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CoNe: Contrast Your Neighbours for Supervised Image Classification'
+  authors:
+  - Mingkai Zheng
+  - Shan You
+  - Lang Huang
+  - Xiu Su
+  - Fei Wang
+  - Chen Qian
+  - Xiaogang Wang
+  - Chang Xu
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2308.10761'
+method: CoNe
+taxonomy:
+  task: image-classification
+code: https://github.com/mingkai-zheng/CoNe
+weights: https://github.com/mingkai-zheng/CoNe
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CoNe
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.0
+  source: Table 1
+  checked: false
+  notes: Mean over 5 runs; standard deviation 0.11.
+- dataset: CIFAR-100
+  method: CoNe
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.08
+  source: Table 1
+  checked: false
+  notes: Mean over 5 runs; standard deviation 0.09.
+- dataset: CIFAR-100
+  method: ResNet-50
+  protocol_stated: No extra data. Resolution 32. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 2
+  checked: false
+  notes: Stronger augmentation of the PaCo codebase; a different setting from Table 1.
+- dataset: ImageNet-1K
+  method: ResNet-18
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.5
+  source: Table 3
+  checked: false
+  notes: Cross-entropy baseline (70.7) not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-34
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-152
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-200
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 4
+  checked: false
+  notes: AutoAug augmentation.
+- dataset: ImageNet-1K
+  method: ResNet-101
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 4
+  checked: false
+  notes: StackedAug augmentation.
+- dataset: ImageNet-1K
+  method: ResNet-200
+  protocol_stated: No extra data. Resolution not stated. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 4
+  checked: false
+  notes: StackedAug augmentation.
+- dataset: ImageNet-1K
+  method: ResNet-50
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 5
+  checked: false
+  notes: Adds label smoothing, EMA and train/test resize tuning (train 176, test 224 center crop); other settings as Table 4.
+- dataset: ImageNet-1K
+  method: ResNet-101
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 5
+  checked: false
+  notes: Same recipe as the ResNet-50 row of Table 5.
+- dataset: ImageNet-1K
+  method: ResNet-152
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 5
+  checked: false
+  notes: Same recipe as the ResNet-50 row of Table 5.
+notes: 'Read arXiv v1. Recorded: Table 1 (CIFAR), Table 2 (CIFAR-100 with stronger augmentation), Table 3 and Table 4 (six and three backbones on ImageNet-1K) and three rows of Table 5 (ResNet-50, -101, -152), which makes the twelve ImageNet rows allowed. Not recorded: the ResNet-18 and ResNet-34 rows of Table 5 (74.3 and 78.0), the four rows of Table 8 (RegNetX-400MF, MobileNet V2, ShuffleNet v2, DeiT-Tiny), the transfer results of Tables 6 and 7 and the ablations. The text gives 80.8 for ResNet-50 with the Table 5 recipe, as in the table.'

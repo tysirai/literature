@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Riemannian--Lorentz Fusion of Vision Transformers and State-Space Models
+  authors:
+  - Badri N. Patro
+  - Vijay S. Agneeswaran
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2609.19384'
+method: Riemannian-Lorentz Parameter Fusion (RLPF)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.37
+  source: Table 1, RLPF, fine-tuned, CIFAR-10 column; also Table 2 and Section 4.2
+  checked: false
+  notes: The column is headed Accuracy (%) without top-1 or top-5; the paper reports no top-5 value, so this is read as top-1.
+- dataset: ImageNet-1K
+  protocol_stated: Extra data not stated. Resolution not stated. 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.58
+  source: Table 1, RLPF, fine-tuned, ImageNet column; Section 4.2 and Figure 4
+  checked: false
+  notes: Top-1 accuracy as the paper states. The parents are pre-trained with a source the paper does not give, and the 50 epochs of the records do not separate parent training, fusion and fine-tuning. The value after fusion initialization, 77.80, is not recorded as a separate row.
+notes: Read arXiv v1. The paper fuses a ViT-Tiny and a PlainMamba-L1 into a gated two-branch hybrid that is trained after the fusion, so it is not a training-free merge. Table 1 also holds the parents, the baselines and the Oxford-IIIT Pet results, which are not recorded here. The paper states that its parameter counts, timing and run statistics are incomplete and that the convergence percentages are not reported, and its Table 3 model sizes differ from the CIFAR-10 counts.

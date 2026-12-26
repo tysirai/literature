@@ -1,0 +1,111 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ENAS4D: Efficient Multi-stage CNN Architecture Search for Dynamic Inference'
+  authors:
+  - Zhihang Yuan
+  - Xin Liu
+  - Bingzhe Wu
+  - Guangyu Sun
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2009.09182'
+method: ENAS4D
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ENAS4D-A
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.5
+  source: Table 1
+  checked: false
+  notes: Dynamic multi-stage network, average 92M MACs over the test set, taken from a once-for-all network without additional training.
+- dataset: ImageNet-1K
+  method: ENAS4D-B
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.8
+  source: Table 1
+  checked: false
+  notes: Dynamic multi-stage network, average 123M MACs over the test set, taken from a once-for-all network without additional training.
+- dataset: ImageNet-1K
+  method: ENAS4D-C
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.1
+  source: Table 1
+  checked: false
+  notes: Dynamic multi-stage network, average 153M MACs over the test set, taken from a once-for-all network without additional training.
+- dataset: ImageNet-1K
+  method: ENAS4D-D
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.4
+  source: Table 1
+  checked: false
+  notes: Dynamic multi-stage network, average 185M MACs over the test set, taken from a once-for-all network without additional training.
+- dataset: ImageNet-1K
+  method: ENAS4D, desktop, 10 ms target
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 4
+  checked: false
+  notes: Dynamic multi-stage network; average latency 9.8 ms on the desktop; no FLOPs printed in this table.
+- dataset: ImageNet-1K
+  method: ENAS4D, desktop, 8 ms target
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.9
+  source: Table 4
+  checked: false
+  notes: Dynamic multi-stage network; average latency 8.0 ms on the desktop; no FLOPs printed in this table.
+- dataset: ImageNet-1K
+  method: ENAS4D, desktop, 6 ms target
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.2
+  source: Table 4
+  checked: false
+  notes: Dynamic multi-stage network; average latency 6.4 ms on the desktop; no FLOPs printed in this table.
+- dataset: ImageNet-1K
+  method: ENAS4D, GPU server, 30 ms target
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 4
+  checked: false
+  notes: Dynamic multi-stage network; average latency 30.2 ms on the GPU server; no FLOPs printed in this table.
+- dataset: ImageNet-1K
+  method: ENAS4D, GPU server, 25 ms target
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.3
+  source: Table 4
+  checked: false
+  notes: Dynamic multi-stage network; average latency 25.4 ms on the GPU server; no FLOPs printed in this table.
+- dataset: ImageNet-1K
+  method: ENAS4D, GPU server, 20 ms target
+  protocol_stated: No extra data. Resolution not stated. 24 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 4
+  checked: false
+  notes: Dynamic multi-stage network; average latency 20.6 ms on the GPU server; no FLOPs printed in this table.
+notes: Read arXiv v1. The dynamic multi-stage networks of Tables 1 and 4 are recorded; the networks exit early for easy images. The once-for-all network is pre-trained by Cai et al. (2020) on ImageNet and then fine-tuned for 24 epochs according to the training details. The comparisons with other dynamic inference methods (SkipNet, FBS, RANet) and the per-stage accuracies of Table 3 are not recorded. The paper names no code or weights.

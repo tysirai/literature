@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HyperNAS: Enhancing Architecture Representation for NAS Predictor via Hypernetwork'
+  authors:
+  - Jindi Lv
+  - Yuhao Zhou
+  - Yuxin Tian
+  - Qing Ye
+  - Wentao Feng
+  - Jiancheng Lv
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.18151'
+method: HyperNAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: HyperNAS-P
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.55
+  source: Table 3
+  checked: false
+  notes: Average acc column, standard deviation 0.00. Best acc (97.61) is not recorded because the paper does not say how it is taken.
+- dataset: CIFAR-10
+  method: HyperNAS
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.48
+  source: Table 3
+  checked: false
+  notes: Average acc column, standard deviation 0.01. Best acc (97.60) is not recorded because the paper does not say how it is taken.
+- dataset: ImageNet-1K
+  method: HyperNAS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 4
+  checked: false
+  notes: Architecture searched on CIFAR-10 in the DARTS search space, then retrained on ImageNet with the DARTS transfer configuration. Top-5 not recorded.
+notes: Read arXiv v1. The ViT results of Table 4 (81.8 and 82.4) are not recorded because those networks are fine-tuned for 30 epochs from supernet weights, not trained in full. The MobileNetV3-space result of Table 7 (77.9) is not recorded because its training setup is not stated, and the NAS-Bench-201 results (Table 6) are lookups. The competing methods, ablations and top-5 values are not recorded.

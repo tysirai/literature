@@ -1,0 +1,166 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SlimConv: Reducing Channel Redundancy in Convolutional Neural Networks by Weights Flipping'
+  authors:
+  - Jiaxiong Qiu
+  - Cai Chen
+  - Shuaicheng Liu
+  - Heng-Yu Zhang
+  - Bing Zeng
+  year: 2021
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2021.3093795
+  arxiv: '2003.07469'
+method: SlimConv
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Sc-ResNet-50
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.71
+  source: Table 1, Sc-ResNet-50(ours)
+  checked: false
+  notes: Printed as top-1 error 23.29. FLOPs 2.69 x 10^9, 16.76 x 10^6 parameters.
+- dataset: ImageNet-1K
+  method: Sc-ResNet-101
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.84
+  source: Table 1, Sc-ResNet-101(ours)
+  checked: false
+  notes: Printed as top-1 error 22.16. FLOPs 4.87 x 10^9, 27.96 x 10^6 parameters.
+- dataset: ImageNet-1K
+  method: Sc-ResNeXt-50 (32x4d)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.97
+  source: Table 1, Sc-ResNeXt-50(32x4d)(ours)
+  checked: false
+  notes: Printed as top-1 error 22.03. FLOPs 3.86 x 10^9, 22.49 x 10^6 parameters.
+- dataset: ImageNet-1K
+  method: Sc-ResNeXt-101 (32x3d, k=2)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.82
+  source: Table 1, Sc-ResNeXt-101(32x3d,k=2)(ours)
+  checked: false
+  notes: Printed as top-1 error 21.18. FLOPs 4.64 x 10^9, 23.70 x 10^6 parameters.
+- dataset: ImageNet-1K
+  method: Sc-bL-ResNet-50 (alpha=2, beta=4)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.66
+  source: Table 2, Sc-bL-ResNet-50(ours)
+  checked: false
+  notes: Printed as top-1 error 22.34. FLOPs 2.19 x 10^9, 17.77 x 10^6 parameters.
+- dataset: ImageNet-1K
+  method: Sc-DLA-46-C (r=8, L=16)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 64.31
+  source: Table 3, Sc-DLA-46-C(r=8, L=16)(ours)
+  checked: false
+  notes: Printed as top-1 error 35.69. FLOPs 4.98 x 10^8, 0.97 x 10^6 parameters.
+- dataset: ImageNet-1K
+  method: Sc-ShuffleNet v2 1.0x
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 68.92
+  source: Table 3, 1.0 Sc-ShuffleNet(v2)(ours)
+  checked: false
+  notes: Printed as top-1 error 31.08. FLOPs 1.47 x 10^8, 2.25 x 10^6 parameters.
+- dataset: ImageNet-1K
+  method: Sc-MobileNet v2 1.0x (k=8/3, r=24, L=6)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.74
+  source: Table 3, 1.0 Sc-MobileNet(v2, k=8/3, r=24, L=6)(ours)
+  checked: false
+  notes: Printed as top-1 error 28.26. FLOPs 2.56 x 10^8, 3.38 x 10^6 parameters. The k value is printed as 8/3 in the table.
+- dataset: CIFAR-100
+  method: Sc-ShuffleNet v2 1.0x
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 72.26
+  source: Appendix A, Table 8, 1.0 Sc-ShuffleNet(v2)(ours)
+  checked: false
+  notes: Printed as top-1 error 27.74. FLOPs 44.58 x 10^6, 1.34 x 10^6 parameters.
+- dataset: CIFAR-100
+  method: Sc-MobileNet v2 1.0x
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 73.27
+  source: Appendix A, Table 8, 1.0 Sc-MobileNet(v2)(ours)
+  checked: false
+  notes: Printed as top-1 error 26.73. FLOPs 74.80 x 10^6, 2.19 x 10^6 parameters.
+- dataset: CIFAR-100
+  method: Sc-NasNet
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.44
+  source: Appendix A, Table 8, Sc-NasNet(ours)
+  checked: false
+  notes: Printed as top-1 error 20.56. FLOPs 644.71 x 10^6, 5.05 x 10^6 parameters.
+- dataset: CIFAR-100
+  method: Sc-ResNet-50
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 78.49
+  source: Appendix A, Table 9, Sc-ResNet-50(ours)
+  checked: false
+  notes: Printed as top-1 error 21.51. FLOPs 0.836 x 10^9, 14.91 x 10^6 parameters.
+- dataset: CIFAR-100
+  method: Sc-Oct-ResNet-50 (alpha=0.5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 80.59
+  source: Appendix A, Table 9, Sc-Oct-ResNet-50(alpha=0.5)(ours)
+  checked: false
+  notes: Printed as top-1 error 19.41. FLOPs 0.876 x 10^9, 20.04 x 10^6 parameters.
+- dataset: CIFAR-100
+  method: Sc-ResNeXt-50
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 80.21
+  source: Appendix A, Table 9, Sc-ResNeXt-50(ours)
+  checked: false
+  notes: Printed as top-1 error 19.79. FLOPs 1.221 x 10^9, 20.64 x 10^6 parameters.
+- dataset: CIFAR-100
+  method: Sc-SE-ResNet-50
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 78.37
+  source: Appendix A, Table 9, Sc-SE-ResNet-50(ours)
+  checked: false
+  notes: Printed as top-1 error 21.63. FLOPs 0.847 x 10^9, 17.61 x 10^6 parameters.
+- dataset: CIFAR-100
+  method: Sc-SE-ResNet-101
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.04
+  source: Appendix A, Table 9, Sc-SE-ResNet-101(ours)
+  checked: false
+  notes: Printed as top-1 error 20.96. FLOPs 1.564 x 10^9, 31.08 x 10^6 parameters.
+notes: Read arXiv v1 (the paper is in IEEE Transactions on Image Processing). The rows are the models that embed the SlimConv module, on ImageNet (Tables 1 to 3) and on CIFAR-100 (Tables 8 and 9 of the appendix). The baselines and the cited models of the same tables, such as AutoSlim, DenseNet and SKNet, are not recorded. The ablation of Table 7, the compressibility study of Table 10 and the segmentation and detection results are not recorded.

@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cyclic Differentiable Architecture Search
+  authors:
+  - Hongyuan Yu
+  - Houwen Peng
+  - Yan Huang
+  - Jianlong Fu
+  - Hao Du
+  - Liang Wang
+  - Haibin Ling
+  year: 2023
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2022.3153065
+  arxiv: '2006.10724'
+method: CDARTS
+taxonomy:
+  task: image-classification
+code: https://github.com/microsoft/Cream
+weights: https://github.com/microsoft/Cream
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CDARTS
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.52
+  source: Table 4
+  checked: false
+  notes: Standard deviation 0.04 printed. The paper says the architecture was searched on the CIFAR-10 test set.
+- dataset: CIFAR-10
+  method: CDARTS (big model)
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.32
+  source: Table 10
+  checked: false
+  notes: 'Big model: the channels are enlarged from 36 to 50, as the text states.'
+- dataset: CIFAR-100
+  method: CDARTS
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.31
+  source: Table 4
+  checked: false
+  notes: Architecture searched on CIFAR-10 and trained on CIFAR-100.
+- dataset: ImageNet-1K
+  method: CDARTS(MS)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 5
+  checked: false
+  notes: 'Mobile setting: channels reduced from 48 to 44, 571M multiply-adds. Searched on 10% of the ImageNet data, as the table marks it.'
+- dataset: ImageNet-1K
+  method: CDARTS
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.3
+  source: Table 5
+  checked: false
+  notes: Standard deviation 0.3 printed. Searched on 10% of the ImageNet data, as the table marks it.
+- dataset: ImageNet-1K
+  method: CDARTS (big model)
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.12
+  source: Table 10
+  checked: false
+  notes: 'Big model: the text says the channels go from 48 to 96 and the input size from 224 to 320 for it.'
+- dataset: ImageNet-1K
+  method: CDARTS-a
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 8
+  checked: false
+  notes: Chain-structured search space (MBConv). Table 8 marks it with the SE module and a kernel-size-7 operation. The rows are read from the page image, the text layer does not carry them.
+- dataset: ImageNet-1K
+  method: CDARTS-b
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 8
+  checked: false
+  notes: Chain-structured search space (MBConv). Table 8 marks it with the SE module and a kernel-size-7 operation. The rows are read from the page image, the text layer does not carry them.
+notes: Read arXiv v4. The five-run tables (Tables 3 and 6), the NATS-Bench comparison (Table 2), the ablations and the detection and segmentation results (Tables 9, 11 and 12) are not recorded. The paper says the CIFAR-10 architecture was searched on the CIFAR-10 test set, and the ImageNet architectures of Table 5 were searched on 10% of the ImageNet data.

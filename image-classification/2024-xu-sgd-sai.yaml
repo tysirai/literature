@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'No More Adam: Learning Rate Scaling at Initialization is All You Need'
+  authors:
+  - Minghao Xu
+  - Lichuan Xiang
+  - Xu Cai
+  - Hongkai Wen
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.11768'
+  coverage: partial
+method: SGD-SaI
+taxonomy:
+  task: image-classification
+code: https://github.com/AnonymousAlethiometer/SGD_SaI/
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-S/16 + SGD-SaI
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.92
+  source: Table 2
+  checked: false
+  notes: Peak@top1 over the hyperparameter grid, mean of three seeds, standard deviation 0.07. The average over the grid (57.55 ± 18.46) is not recorded.
+- dataset: CIFAR-10
+  method: ResNet-18 + SGD-SaI
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.36
+  source: Section 5.4 text; appendix A.3
+  checked: false
+  notes: Peak accuracy of the grid over learning rate and weight decay, each setting averaged over three seeds; the epoch count is from appendix A.3.
+notes: Read arXiv v2. The SGD-SaI values of Table 2 (ViT-S/16 on ImageNet-1K) and the ResNet-18 peak on CIFAR-10 in the text are recorded. The other optimizers of Table 2, the LLM, LoRA and diffusion results, the NATS-Bench CNN distributions (figures only) and the profiling tables are not recorded, so the classification part is partial. The paper prints a link to its PyTorch implementation.

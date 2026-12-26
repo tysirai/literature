@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RelativeNAS: Relative Neural Architecture Search via Slow-Fast Learning'
+  authors:
+  - Hao Tan
+  - Ran Cheng
+  - Shihua Huang
+  - Cheng He
+  - Changxiao Qiu
+  - Fan Yang
+  - Ping Luo
+  year: 2023
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2021.3096658
+  arxiv: '2009.06193'
+method: RelativeNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/EMI-Group/RelativeNAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.66
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 2.34. Cell searched on CIFAR-10, with Cutout.
+- dataset: CIFAR-100
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.14
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 15.86. Cell searched on CIFAR-10 and transferred without search.
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.12
+  source: Table IV
+  checked: false
+  notes: Printed as top-1 error 24.88. Cell searched on CIFAR-10 and transferred without search.
+notes: Read arXiv v3. The cell searched on CIFAR-10 is transferred without further search to CIFAR-100 and ImageNet. The detection, segmentation and keypoint results of Section IV-E are not recorded, and neither are the cited rows of Tables II to IV.

@@ -1,0 +1,129 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Making EfficientNet More Efficient: Exploring Batch-Independent Normalization, Group Convolutions and Reduced Resolution Training'
+  authors:
+  - Dominic Masters
+  - Antoine Labatie
+  - Zach Eaton-Rosen
+  - Carlo Luschi
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.03640'
+method: EfficientNet with group convolutions, LN+PN and half-resolution training
+taxonomy:
+  task: image-classification
+code: https://github.com/graphcore/graphcore-research/tree/main/Making_EfficientNet_More_Efficient
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EfficientNet-B0 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 224. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 4
+  checked: false
+  notes: Tested at the native resolution; standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B1 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 240. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 4
+  checked: false
+  notes: Tested at the native resolution; standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B2 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 260. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 4
+  checked: false
+  notes: Tested at the native resolution; standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B3 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 300. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 4
+  checked: false
+  notes: Tested at the native resolution; standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B4 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 380. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 4
+  checked: false
+  notes: Tested at the native resolution; standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B5 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 456. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 4
+  checked: false
+  notes: Tested at the native resolution; standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B0 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 384. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 5
+  checked: false
+  notes: Tested at the best image resolution of the table (384); standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B1 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 400. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 5
+  checked: false
+  notes: Tested at the best image resolution of the table (400); standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B2 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 420. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 5
+  checked: false
+  notes: Tested at the best image resolution of the table (420); standard deviation 0.0 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B3 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 396. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 5
+  checked: false
+  notes: Tested at the best image resolution of the table (396); standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B4 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 444. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 5
+  checked: false
+  notes: Tested at the best image resolution of the table (444); standard deviation 0.1 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+- dataset: ImageNet-1K
+  method: EfficientNet-B5 + G16-LN+PN-Half
+  protocol_stated: No extra data. Resolution 488. 350 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 5
+  checked: false
+  notes: Tested at the best image resolution of the table (488); standard deviation 0.0 over the three runs. Trained at half resolution; two more epochs of fine-tuning at the test resolution (Section 3.4).
+notes: Read arXiv v4. Only the G16-LN+PN-Half configuration (all three proposed techniques) of Tables 4 and 5 is recorded, six rows per table and twelve in all; the baselines and the other configurations of these tables and the comparisons of Tables 2, 3 and 6 are not recorded. The test resolution of Table 5 is the best one printed in brackets for each size, and the native sizes of Table 4 are those of Table 1.

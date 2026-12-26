@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: The Quest for Universal Master Key Filters in DS-CNNs
+  authors:
+  - Zahra Babaiee
+  - Peyman M. Kiassari
+  - Daniela Rus
+  - Radu Grosu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.11711'
+method: Universal Master Key Filters
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ConvNeXtv2-Pico + 8 frozen filters
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 2
+  checked: false
+  notes: Filters restricted to the 8 unique filters plus learnable bias terms.
+- dataset: ImageNet-1K
+  method: ConvNeXtv2-Tiny + 8 frozen filters
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 2
+  checked: false
+  notes: Filters restricted to the 8 unique filters plus learnable bias terms.
+- dataset: ImageNet-1K
+  method: ConvNeXtv2-Base + 8 frozen filters
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 2
+  checked: false
+  notes: Filters restricted to the 8 unique filters plus learnable bias terms.
+- dataset: ImageNet-1K
+  method: ConvNeXtv2-Large + 8 frozen filters
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 2
+  checked: false
+  notes: Filters restricted to the 8 unique filters plus learnable bias terms.
+- dataset: ImageNet-1K
+  method: Hornet-Tiny + 8 frozen filters
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 2
+  checked: false
+  notes: Filters restricted to the 8 unique filters plus learnable bias terms. The epoch count is not stated for this row.
+- dataset: CIFAR-10
+  method: ConvNeXt-Femto + 8 frozen filters
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.3
+  source: Table 3
+  checked: false
+  notes: Trained from scratch with the 8 frozen filters on the 50,000 training images. The baseline of 96.9 in the same table is not recorded.
+notes: Read arXiv v1. The paper finds eight filters that the trained depthwise filters of ConvNeXtv2 and Hornet reduce to, and trains networks from scratch with these eight frozen filters and learnable biases. The rows of Table 2 (ImageNet-1K, trained from scratch) and of Table 3 (CIFAR-10, ConvNeXt-Femto) are recorded. The post-hoc replacement of Table 1 uses no training and is not recorded. The original and FCMAE-pretrained rows of Table 2, the STL-10, Flowers and Pets rows of Table 3 and the ImageNet transfer rows are not recorded. The eight filters were derived from trained ConvNeXt and ConvNeXtv2 models; each recorded network is trained from scratch on its own dataset.

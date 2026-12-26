@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'm2mKD: Module-to-Module Knowledge Distillation for Modular Transformers'
+  authors:
+  - Ka Man Lo
+  - Yiming Liang
+  - Wenyu Du
+  - Yuantao Fan
+  - Zili Wang
+  - Wenhao Huang
+  - Lei Ma
+  - Jie Fu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2402.16918'
+method: m2mKD
+taxonomy:
+  task: image-classification
+code: https://github.com/kamanphoebe/m2mKD
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: NAC (Scale-Free prior) + m2mKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from DeiT-Huge. 110 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.63
+  source: Table 2
+  checked: false
+  notes: End-to-end training of the distilled NAC for 110 epochs (appendix B, Table 5, ImageNet column). The reproduced baseline is 75.61.
+- dataset: ImageNet-1K
+  method: NAC (Planted-Partition prior) + m2mKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from DeiT-Huge. 110 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.49
+  source: Table 2
+  checked: false
+  notes: End-to-end training of the distilled NAC for 110 epochs (appendix B, Table 5, ImageNet column). The reproduced baseline is 75.71.
+- dataset: ImageNet-1K
+  method: NAC (Ring-of-Cliques prior) + m2mKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from DeiT-Huge. 110 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.89
+  source: Table 2
+  checked: false
+  notes: End-to-end training of the distilled NAC for 110 epochs (appendix B, Table 5, ImageNet column). The reproduced baseline is 76.12.
+- dataset: ImageNet-1K
+  method: NAC (Erdos-Renyi prior) + m2mKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from DeiT-Huge. 110 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.56
+  source: Table 2
+  checked: false
+  notes: End-to-end training of the distilled NAC for 110 epochs (appendix B, Table 5, ImageNet column). The reproduced baseline is 75.71.
+- dataset: ImageNet-1K
+  method: V-MoE-B + m2mKD
+  protocol_stated: Extra data not stated. Resolution not stated. Distillation from DeiT-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 3
+  checked: false
+  notes: The paper does not name the training data of the DeiT-L teacher.
+notes: Read arXiv v3. The m2mKD rows of Table 2 (NACs on ImageNet-1K) and Table 3 (V-MoE-B on ImageNet-1K) are recorded. The Tiny-ImageNet and ImageNet-R results, the end-to-end baselines, the few-shot CIFAR-100 results and the ablations are not recorded. The paper prints a link to code.

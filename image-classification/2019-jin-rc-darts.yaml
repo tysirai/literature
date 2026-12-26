@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RC-DARTS: Resource Constrained Differentiable Architecture Search'
+  authors:
+  - Xiaojie Jin
+  - Jiang Wang
+  - Joshua Slocum
+  - Ming-Hsuan Yang
+  - Shengyang Dai
+  - Shuicheng Yan
+  - Jiashi Feng
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1912.12814'
+method: RC-DARTS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: RC-DARTS-C42
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.19
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.81, plus or minus 0.03 in the table. Trained with cutout, path dropout and auxiliary towers.
+- dataset: CIFAR-10
+  method: RC-DARTS-C22
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.98
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.02. Trained with cutout, path dropout and auxiliary towers.
+- dataset: CIFAR-10
+  method: RC-DARTS-C14
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.83
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.17. Trained with cutout, path dropout and auxiliary towers.
+- dataset: ImageNet-1K
+  method: RC-DARTS-C58
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.1. Architecture searched on CIFAR-10.
+- dataset: ImageNet-1K
+  method: RC-DARTS-C28
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.1
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 32.9. Architecture searched on CIFAR-10.
+- dataset: ImageNet-1K
+  method: RC-DARTS-C46
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.4
+  source: Section 4.3.2 (text)
+  checked: false
+  notes: Printed as top-1 error 27.6 in the text, with 380M FLOPs and 3.2M parameters.
+- dataset: ImageNet-1K
+  method: RC-DARTS-C54
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Section 4.3.1 (text)
+  checked: false
+  notes: Printed as top-1 error 25.7 in the text, with 520M FLOPs and 4.4M parameters.
+notes: Read arXiv v1. The architectures are searched on CIFAR-10 and trained on CIFAR-10 and on ImageNet, so both are recorded as no extra data. The DARTS rows of Tables 1 and 2 are other methods (DARTS, and DARTS run by the authors), and the RL and evolution rows are cited. Table 3 is an ablation. The two ImageNet rows C46 and C54 are printed only in the text, not in Table 2. The CIFAR-10 mean of four runs is printed for RC-DARTS-C42.

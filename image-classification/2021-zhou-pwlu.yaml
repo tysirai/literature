@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning specialized activation functions with the Piecewise Linear Unit
+  authors:
+  - Yucong Zhou
+  - Zezhou Zhu
+  - Zhao Zhong
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01188
+  arxiv: '2104.03693'
+method: PWLU
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + PWLU
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.57
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + PWLU
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.78
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet-V2 + PWLU
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.69
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet-V3 + PWLU
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.65
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B0 + PWLU
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.22
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Only the PWLU row of Table 2 is recorded; the other activation functions of Table 2 are rows of other methods, and the ablations of Tables 5 to 7 (layer-wise, channel-wise and piece-number variants) are not recorded. The test input size of the ImageNet models is not stated; the 224 input of Table 4 belongs to the timing measurement.

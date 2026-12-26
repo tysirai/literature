@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Connection Reduction of DenseNet for Image Recognition
+  authors:
+  - Rui-Yang Ju
+  - Jen-Shiun Chiang
+  - Chih-Chia Chen
+  - Yu-Shian Lin
+  year: 2022
+  venue: International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS)
+  doi: 10.1109/ispacs57703.2022.10082842
+  arxiv: '2208.01424'
+method: ShortNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ShortNet1-43
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 86.41
+  source: Table II, C10 Error column, ShortNet 1-43 row
+  checked: false
+  notes: Printed as top-1 error 13.59.
+- dataset: CIFAR-10
+  method: ShortNet2-43
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 85.91
+  source: Table II, C10 Error column, ShortNet 2-43 row
+  checked: false
+  notes: Printed as top-1 error 14.09.
+- dataset: CIFAR-10
+  method: ShortNet1-53
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 86.64
+  source: Table II, C10 Error column, ShortNet 1-53 row
+  checked: false
+  notes: Printed as top-1 error 13.36.
+- dataset: CIFAR-10
+  method: ShortNet2-53
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 85.92
+  source: Table II, C10 Error column, ShortNet 2-53 row
+  checked: false
+  notes: Printed as top-1 error 14.08.
+notes: 'Read arXiv v3. The paper removes connections from DenseNet blocks (ShortNet1 and ShortNet2) and trains the models from scratch on CIFAR-10 and SVHN, without pre-training or augmentation. Recorded: the CIFAR-10 rows of Table II, printed as a test error and recorded as 100 minus the error. Not recorded: the SVHN results (not one of the test sets recorded here), the Baseline-43 and Baseline-53 rows, and the GPU times, FLOPs and parameters. The layout of Table II puts the row labels one line above the data rows; the rows were matched to the text (for example ShortNet1-53 has 2.16M parameters, as the text says). The training section gives the batch size as "100 epochs", which is not recorded.'

@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ViTAS: Vision Transformer Architecture Search'
+  authors:
+  - Xiu Su
+  - Shan You
+  - Jiyang Xie
+  - Mingkai Zheng
+  - Fei Wang
+  - Chen Qian
+  - Changshui Zhang
+  - Xiaogang Wang
+  - Chang Xu
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.13700'
+method: ViTAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViTAS-Twins-T
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 3, ViTAS-Twins-T
+  checked: false
+  notes: Top-5 94.8, 1.4G FLOPs.
+- dataset: ImageNet-1K
+  method: ViTAS-Twins-S
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 3, ViTAS-Twins-S
+  checked: false
+  notes: Top-5 95.7, 3.0G FLOPs.
+- dataset: ImageNet-1K
+  method: ViTAS-Twins-B
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 3, ViTAS-Twins-B
+  checked: false
+  notes: Top-5 96.5, 8.8G FLOPs.
+- dataset: ImageNet-1K
+  method: ViTAS-Twins-L
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 3, ViTAS-Twins-L
+  checked: false
+  notes: Top-5 96.9, 16.1G FLOPs.
+- dataset: ImageNet-1K
+  method: ViTAS-DeiT-A (1.4G)
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 6, ViTAS-DeiT-A
+  checked: false
+  notes: Top-5 92.5. The same value is printed in Table 11.
+- dataset: ImageNet-1K
+  method: ViTAS-DeiT-A (1.3G)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.5
+  source: Table 11, ViTAS-DeiT-A 1.3
+  checked: false
+  notes: Top-5 92.4. Trained with the same training recipe as AutoFormer, as the table caption says; the epochs of this recipe are not stated in the paper.
+- dataset: ImageNet-1K
+  method: ViTAS-DeiT-B (4.9G)
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 6, ViTAS-DeiT-B
+  checked: false
+  notes: Top-5 95.1.
+- dataset: ImageNet-1K
+  method: ViTAS (ResNet-50 space, 1.4G)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 12, ViTAS 1.4G
+  checked: false
+  notes: Dimension search in the ResNet-50 space of BCNet, 15.7M parameters. The training recipe of the table is the paper's own, with epochs not stated.
+- dataset: ImageNet-1K
+  method: ViTAS (ResNet-50 space, 2.4G)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 12, ViTAS 2.4G
+  checked: false
+  notes: Dimension search in the ResNet-50 space of BCNet, 22.1M parameters. The training recipe of the table is the paper's own, with epochs not stated.
+notes: 'Read arXiv v2. The recorded rows are the architectures that the paper searches and trains in full on ImageNet-1K: the Twins-based ViT of Table 3, the DeiT-based ViT of Table 6, the DeiT-tiny comparison of Table 11 and the ResNet-50 space of Table 12. The cited rows of these tables (ResNet, DeiT, Twins, Swin, AutoFormer, BCNet, DS-ResNet, AutoSlim and others) are not recorded, and so are the re-implementation rows of Table 13, which repeat Table 3. The COCO and ADE20K transfer results (Tables 7, 8, 14 and 15) are detection and segmentation, and the ablations (Tables 4, 9 and 10) are not recorded.'

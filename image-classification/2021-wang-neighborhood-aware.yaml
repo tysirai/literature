@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: Neighborhood-Aware Neural Architecture Search
+  authors:
+  - Xiaofang Wang
+  - Shengcao Cao
+  - Mengtian Li
+  - Kris M. Kitani
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2105.06369'
+method: Neighborhood-aware NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: NA-DARTS
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.37
+  source: Table 3 (Top-1 Test Error, CIFAR-10)
+  checked: false
+  notes: Printed as top-1 error 2.63. The standard deviation is 0.12. The architecture was searched on CIFAR-10.
+- dataset: CIFAR-100
+  method: NA-DARTS
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.52
+  source: Table 3 (Top-1 Test Error, CIFAR-100)
+  checked: false
+  notes: Printed as top-1 error 16.48. The standard deviation is 0.13. The architecture was searched on CIFAR-10 and trained on CIFAR-100.
+- dataset: ImageNet-1K
+  method: NA-DARTS
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.5
+  source: Table 3 (ImageNet column); Table 5 (Top-1 25.5)
+  checked: false
+  notes: Printed as top-1 error 25.5. The architecture was searched on CIFAR-10 and transferred to ImageNet with 14 cells.
+- dataset: CIFAR-10
+  method: NA-DARTS (S3 search space)
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.03
+  source: Table 6 (top block, CIFAR-10)
+  checked: false
+  notes: Printed as top-1 error 2.97 plus or minus 0.18. Searched in the S3 search space on CIFAR-10. The training length is the one stated for the CIFAR evaluation.
+- dataset: CIFAR-100
+  method: NA-DARTS (S3 search space)
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.14
+  source: Table 6 (top block, CIFAR-100)
+  checked: false
+  notes: Printed as top-1 error 18.86 plus or minus 0.49. Searched in the S3 search space on CIFAR-10.
+- dataset: CIFAR-10
+  method: NA-DARTS-ES (S3 search space)
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.51
+  source: Table 6 (bottom-middle block, CIFAR-10)
+  checked: false
+  notes: Printed as top-1 error 2.49 plus or minus 0.02. Our formulation applied to DARTS-ES. Searched in the S3 search space on CIFAR-10.
+- dataset: CIFAR-100
+  method: NA-DARTS-ES (S3 search space)
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.97
+  source: Table 6 (bottom-middle block, CIFAR-100)
+  checked: false
+  notes: Printed as top-1 error 17.03 plus or minus 0.41. Searched in the S3 search space on CIFAR-10.
+- dataset: CIFAR-10
+  method: NA-PC-DARTS (S3 search space)
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.31
+  source: Table 6 (bottom block, CIFAR-10)
+  checked: false
+  notes: Printed as top-1 error 2.69 plus or minus 0.08. Our formulation applied to PC-DARTS. Searched in the S3 search space on CIFAR-10.
+- dataset: CIFAR-100
+  method: NA-PC-DARTS (S3 search space)
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.34
+  source: Table 6 (bottom block, CIFAR-100)
+  checked: false
+  notes: Printed as top-1 error 16.66 plus or minus 0.39. Searched in the S3 search space on CIFAR-10.
+notes: Read arXiv v2. Table 2 (NA-RS on NAS-Bench-201) reports accuracies from a search benchmark and Table 1 is an analysis, so neither is recorded. Tables 4 and 5 repeat the NA-DARTS values of Table 3, and the baselines (DARTS, P-DARTS, PC-DARTS and others) are not recorded. Each architecture was searched on CIFAR-10; the rows for CIFAR-100 and ImageNet are architectures trained in full on those sets, and the rows of Table 6 use the S3 search space.

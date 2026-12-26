@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning with Unmasked Tokens Drives Stronger Vision Learners
+  authors:
+  - Taekyung Kim
+  - Sanghyuk Chun
+  - Byeongho Heo
+  - Dongyoon Han
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-72754-2_20
+  arxiv: '2310.13593'
+method: LUT
+taxonomy:
+  task: image-classification
+code: https://github.com/naver-ai/lut
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: LUT ViT-S/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 1, Ours row
+  checked: false
+- dataset: ImageNet-1K
+  method: LUT ViT-B/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 1, Ours row
+  checked: false
+- dataset: ImageNet-1K
+  method: LUT ViT-L/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 1, Ours row
+  checked: false
+notes: Read arXiv v3. Table 1 is the ImageNet-1K comparison and gives the rows recorded here; its competing methods are not recorded. The linear probing results, the 400-epoch ablation (Table 4), the transfer results on iNaturalist and FGVC and the ADE20K segmentation are not recorded. The 83.6 top-1 at 400 epochs in the text is an ablation-type number and is not recorded.

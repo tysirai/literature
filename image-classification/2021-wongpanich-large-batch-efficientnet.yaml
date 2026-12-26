@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Training EfficientNets at Supercomputer Scale: 83% ImageNet Top-1 Accuracy in One Hour'
+  authors:
+  - Arissa Wongpanich
+  - Hieu Pham
+  - James Demmel
+  - Mingxing Tan
+  - Quoc Le
+  - Yang You
+  - Sameer Kumar
+  year: 2021
+  venue: IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW)
+  doi: 10.1109/ipdpsw52791.2021.00146
+  arxiv: '2011.00071'
+method: Large-batch training of EfficientNets
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EfficientNet-B2
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 2
+  checked: false
+  notes: Printed as 0.797. Peak top-1 accuracy during training, on 1024 TPU-v3 cores with a global batch size of 32768 and LARS.
+- dataset: ImageNet-1K
+  method: EfficientNet-B5
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 2
+  checked: false
+  notes: Printed as 0.830. Peak top-1 accuracy during training, on 1024 TPU-v3 cores with a global batch size of 65536 and LARS.
+notes: Read arXiv v2. The paper trains EfficientNet on ImageNet with large global batch sizes and reports the peak top-1 accuracy reached during training. One row per backbone is recorded, the batch size named in the text. The other global batch sizes of Table 2 are not recorded, for example EfficientNet-B5 with a global batch of 32768 at 0.832. Table 1 gives throughput and is not recorded.

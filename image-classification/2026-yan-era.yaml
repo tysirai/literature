@@ -1,0 +1,141 @@
+schema: literature/1
+paper:
+  type: method
+  title: Expandable Residual Approximation for Knowledge Distillation
+  authors:
+  - Zhaoyi Yan
+  - Binghui Chen
+  - Yunfan Liu
+  - Qixiang Ye
+  year: 2026
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2025.3602118
+  arxiv: '2508.16050'
+method: ERA
+taxonomy:
+  task: image-classification
+code: https://github.com/Zhaoyi-Yan/ERA
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-40-1, Ours-S
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.63
+  source: Table II
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1, Ours-T
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.71
+  source: Table II
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1, Ours-ST
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.74
+  source: Table II
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20, Ours-S
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.85
+  source: Table II
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20, Ours-T
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.9
+  source: Table II
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20, Ours-ST
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.93
+  source: Table II
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-8x4, Ours-S
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.47
+  source: Table II
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-8x4, Ours-T
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.77
+  source: Table II
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-8x4, Ours-ST
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.89
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18, Ours-S
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.98
+  source: Table III
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18, Ours-T
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.45
+  source: Table III
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18, Ours-ST
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.49
+  source: Table III
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet V1, Ours-S
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.25
+  source: Table III
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet V1, Ours-T
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.89
+  source: Table III
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet V1, Ours-ST
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.05
+  source: Table III
+  checked: false
+notes: Read arXiv v1. The paper also reports object detection on COCO and semantic segmentation on Cityscapes, which are not recorded. Table II (CIFAR-100) has nine rows of the same-architecture columns recorded, the three different-architecture columns (MobileNetV2, ShuffleNetV1, ShuffleNetV2 students) are not recorded because of the cap of 12 rows per test set. Table III (ImageNet, standard training) is recorded; Table IV (other teachers) and Table V (strong teachers and advanced recipes, with a Swin-L teacher pre-trained on ImageNet-22K) are not recorded because of the same cap. The cited methods in all tables are not recorded, and the ResNet-50 teacher is printed as 76.16 in Table III and as 76.13 in Table IV.

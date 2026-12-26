@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Norm Loss: An efficient yet effective regularization method for deep neural networks'
+  authors:
+  - Theodoros Georgiou
+  - Sebastian Schmitt
+  - Thomas Back
+  - Wei Chen
+  - Michael Lew
+  year: 2021
+  venue: 25th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr48806.2021.9412171
+  arxiv: '2103.06583'
+method: Norm Loss
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-110 + Norm Loss
+  protocol_stated: No extra data. Resolution 32. Best of 5 runs. Trained for 164 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.1
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 5.9. Best of five runs; the mean over the runs is error 5.996 in parentheses.
+- dataset: CIFAR-10
+  method: WRN-28-10 + Norm Loss
+  protocol_stated: No extra data. Resolution 32. Best of 5 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.53
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 4.47. Best of five runs; the mean over the runs is error 4.662 in parentheses.
+- dataset: CIFAR-100
+  method: ResNet-110 + Norm Loss
+  protocol_stated: No extra data. Resolution 32. Best of 5 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.76
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 26.24. Best of five runs; the mean over the runs is error 26.526 in parentheses.
+- dataset: CIFAR-100
+  method: WRN-28-10 + Norm Loss
+  protocol_stated: No extra data. Resolution 32. Best of 5 runs. Trained for 448 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.43
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 18.57. Best of five runs; the mean over the runs is error 18.648 in parentheses.
+- dataset: ImageNet-1K
+  method: ResNet-50 + Norm Loss
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.66
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 24.34. The top-5 error 7.44 is not recorded.
+notes: Read arXiv v1. The baseline rows (weight decay) and the rows marked with an asterisk, which are cited from other papers, are not recorded, and neither are the curves of Figures 2 to 6. The paper states that its ResNet-50 baseline on ImageNet is much worse than the literature and that its numbers are not directly comparable with the cited ones.

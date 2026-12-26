@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'G-EvoNAS: Evolutionary Neural Architecture Search Based on Network Growth'
+  authors:
+  - Juan Zou
+  - Weiwei Jiang
+  - Yizhang Xia
+  - Yuan Liu
+  - Zhanglu Hou
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.02667'
+method: G-EvoNAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: G-EvoNAS, CIFAR-10 model
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.52
+  source: Table 1, row G-EvoNAS, CIFAR10 Acc
+  checked: false
+  notes: Architecture found by the search on CIFAR-10 (training images split 40,000 and 10,000 for search); 3.2 M parameters; search 0.2 GPU days.
+- dataset: CIFAR-100
+  method: G-EvoNAS, CIFAR-100 model
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.38
+  source: Table 1, row G-EvoNAS, CIFAR100 Acc
+  checked: false
+  notes: Architecture found by the search on CIFAR-100 (training images split 40,000 and 10,000 for search); 3.3 M parameters; search 0.2 GPU days.
+- dataset: ImageNet-1K
+  method: G-EvoNAS, ImageNet model
+  protocol_stated: No extra data. Resolution 224. Maximum of 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.5
+  source: Table 2, row G-EvoNAS, Top-1
+  checked: false
+  notes: Architecture taken from the CIFAR search (the paper does not say which of the two); 4.6 M parameters; search 0.2 GPU days.
+notes: Read arXiv v1. G-EvoNAS is an evolutionary architecture search. The CIFAR-10, CIFAR-100 and ImageNet-1K rows are the architectures found by the search and trained in full. The baseline rows, the search costs and the top-5 values are not recorded. The ImageNet model is searched on CIFAR, which the paper states as transfer; it is recorded as no extra data.

@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Fcaformer: Forward Cross Attention in Hybrid Vision Transformer'
+  authors:
+  - Haokui Zhang
+  - Wenze Hu
+  - Xiaoyu Wang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00557
+  arxiv: '2211.07198'
+method: FcaFormer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: FcaFormer-L0 (plain)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 2
+  checked: false
+  notes: Trained with the DeiT recipe without knowledge distillation.
+- dataset: ImageNet-1K
+  method: FcaFormer-L1 (hybrid)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 2
+  checked: false
+  notes: Trained with the ConvNext recipe, batch size 1024 and initial learning rate 2e-3.
+- dataset: ImageNet-1K
+  method: FcaFormer-L2 (hybrid)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 2
+  checked: false
+  notes: Trained with the ConvNext recipe, batch size 1024 and initial learning rate 2e-3.
+- dataset: ImageNet-1K
+  method: FcaFormer-L3 (hybrid)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 6
+  checked: false
+  notes: Only in Table 6, column Acc, read as top-1 because the same column gives 80.3 and 83.1 for L1 and L2.
+- dataset: ImageNet-1K
+  method: FcaFormer-L4 (hybrid)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 6
+  checked: false
+  notes: Only in Table 6, column Acc, read as top-1 because the same column gives 80.3 and 83.1 for L1 and L2.
+notes: Read arXiv v2. Table 2 also gives the cited models (DeiT, LeViT, EfficientFormer, ResNet, Swin, ConvNext and others), and Table 1 repeats the FcaFormer values next to its baselines; neither is recorded. Table 5 is an ablation on ImageNet-1K, and the latency and memory columns of Tables 5 and 6 are not recorded. The segmentation and detection results use an ImageNet-1K pre-trained backbone and are outside the topic.

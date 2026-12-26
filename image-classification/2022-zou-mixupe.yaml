@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MixupE: Understanding and Improving Mixup from Directional Derivative Perspective'
+  authors:
+  - Yingtian Zou
+  - Vikas Verma
+  - Sarthak Mittal
+  - Wai Hoh Tang
+  - Hieu Pham
+  - Juho Kannala
+  - Yoshua Bengio
+  - Arno Solin
+  - Kenji Kawaguchi
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2212.13381'
+method: MixupE
+taxonomy:
+  task: image-classification
+code: https://github.com/oneHuster/MixupE
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + MixupE
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.7
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.2 in the table.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + MixupE
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.1 in the table.
+- dataset: ImageNet-1K
+  method: CoAtNet-0 + MixupE
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.2 in the table.
+- dataset: CIFAR-10
+  method: PreActResNet50 + MixupE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.47
+  source: Table 1 (a)
+  checked: false
+  notes: Printed as top-1 error 3.53. Standard deviation 0.047 in the table.
+- dataset: CIFAR-10
+  method: PreActResNet101 + MixupE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.65
+  source: Table 1 (a)
+  checked: false
+  notes: Printed as top-1 error 3.35. Standard deviation 0.049 in the table.
+- dataset: CIFAR-10
+  method: Wide-ResNet-28-10 + MixupE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.06
+  source: Table 1 (a)
+  checked: false
+  notes: Printed as top-1 error 2.94. Standard deviation 0.048 in the table.
+- dataset: CIFAR-100
+  method: PreActResNet50 + MixupE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.77
+  source: Table 1 (b)
+  checked: false
+  notes: Printed as top-1 error 20.23. Standard deviation 0.507 in the table.
+- dataset: CIFAR-100
+  method: PreActResNet101 + MixupE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.14
+  source: Table 1 (b)
+  checked: false
+  notes: Printed as top-1 error 18.86. Standard deviation 0.376 in the table.
+- dataset: CIFAR-100
+  method: Wide-ResNet-28-10 + MixupE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.88
+  source: Table 1 (b)
+  checked: false
+  notes: Printed as top-1 error 17.12. Standard deviation 0.111 in the table.
+notes: Read arXiv v5. The paper also reports Tiny-ImageNet, SVHN, tabular, speech and graph results, which are not recorded, and the ERM and Mixup baseline rows are not recorded. The ImageNet-1K training is given in 100K steps at batch size 4096, not in epochs. The paper does not say whether ViT-B/16 and CoAtNet-0 were pre-trained on other data.

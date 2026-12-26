@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: Grafting Vision Transformers
+  authors:
+  - Jongwoo Park
+  - Kumara Kahatapitiya
+  - Donghyun Kim
+  - Shivchander Sudalairaj
+  - Quanfu Fan
+  - Michael S. Ryoo
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv57701.2024.00118
+  arxiv: '2210.15943'
+method: GrafT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-T+GrafT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.1
+  source: Table 1, DeiT-T+GrafT
+  checked: false
+  notes: Homogeneous backbone with window-based local attention in the backbone. 7.9M parameters, 1.2G FLOPs. The text says the slightly modified DeiT without GrafT reaches 70.2%.
+- dataset: ImageNet-1K
+  method: MobileViT-XXS+GrafT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.9
+  source: Table 2, MobileViT-XXS+GrafT
+  checked: false
+  notes: Hybrid. 1.43M parameters, 0.44G FLOPs. Gain of 1.9 printed in the table.
+- dataset: ImageNet-1K
+  method: MobileViTv2-0.5+GrafT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.6
+  source: Table 2, MobileViTv2-0.5+GrafT
+  checked: false
+  notes: Hybrid. 1.53M parameters, 0.49G FLOPs. Gain of 1.4 printed in the table.
+- dataset: ImageNet-1K
+  method: MobileViT-XS+GrafT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 2, MobileViT-XS+GrafT
+  checked: false
+  notes: Hybrid. 2.65M parameters, 1.10G FLOPs. Gain of 1.4 printed in the table.
+- dataset: ImageNet-1K
+  method: MobileViT-S+GrafT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 2, MobileViT-S+GrafT
+  checked: false
+  notes: Hybrid. 6.38M parameters, 2.13G FLOPs. Gain of 0.8 printed in the table.
+- dataset: ImageNet-1K
+  method: MobileViTv2-1.0+GrafT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 2, MobileViTv2-1.0+GrafT
+  checked: false
+  notes: Hybrid. 5.52M parameters, 1.90G FLOPs. Gain of 1.0 printed in the table.
+- dataset: ImageNet-1K
+  method: CSWin-XT+GrafT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.0
+  source: Table 2, CSWin-XT+GrafT
+  checked: false
+  notes: Transformer. 8M parameters, 1.3G FLOPs. Gain of 0.6 printed in the table. The CSWin-XT baseline is marked with an asterisk in the table.
+- dataset: ImageNet-1K
+  method: Swin-T+GrafT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 2, Swin-T+GrafT
+  checked: false
+  notes: Transformer. 34M parameters, 5.1G FLOPs. Gain of 1.4 printed in the table.
+- dataset: ImageNet-1K
+  method: CSWin-T+GrafT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 2, CSWin-T+GrafT
+  checked: false
+  notes: Transformer. 29M parameters, 4.7G FLOPs. Gain of 0.5 printed in the table.
+notes: Read arXiv v2. The paper proposes GrafT, a branch that adds multi-scale high-level features to a vision transformer backbone. The recorded rows are the GrafT models of Table 1 (DeiT-T) and Table 2 (pyramid and hybrid backbones) on ImageNet-1K. The baselines of these tables are not recorded. Table 3 (single-shot detection on COCO), Table 4 (two-stage detection and instance segmentation) and Table 5 (ADE20K segmentation) are not classification results and are not recorded. The training settings are said to follow the standard settings of the cited works and to be given in an appendix that is not in the text; the test resolution and the number of epochs are not stated in the text.

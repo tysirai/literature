@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving One-Shot NAS by Suppressing the Posterior Fading
+  authors:
+  - Xiang Li
+  - Chen Lin
+  - Chuming Li
+  - Ming Sun
+  - Wei Wu
+  - Junjie Yan
+  - Wanli Ouyang
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.01385
+  arxiv: '1910.02543'
+method: PC-NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: PC-NAS-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.8
+  source: Table 1
+  checked: false
+  notes: Searched on the ImageNet training images (50,000 of them held out for the search); 10 ms latency on GTX 1080Ti, 5.1M parameters.
+- dataset: ImageNet-1K
+  method: PC-NAS-L
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.1
+  source: Table 1
+  checked: false
+  notes: Searched on the ImageNet training images (50,000 of them held out for the search); 11 ms latency on GTX 1080Ti, 15.3M parameters.
+notes: Read arXiv v1. Table 1 gives the two ImageNet rows recorded here. The transfer results to COCO detection and Market-1501 re-identification (Table 2) are not classification, and the ablations (Table 3 and Figure 2) use shared-weight or alternative search settings, so none are recorded.
