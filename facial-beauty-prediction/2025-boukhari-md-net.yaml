@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SynergyNet: Fusing Generative Priors and State-Space Models for Facial Beauty Prediction'
+  authors:
+  - Djamel Eddine Boukhari
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2509.17172'
+method: MD-Net
+taxonomy:
+  task: facial-beauty-prediction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SCUT-FBP5500
+  protocol_stated: Other split. The paper uses the official split file cross_validation_5 of the dataset, which gives a fixed training set and a disjoint test set; the number of images of each set is not stated.
+  protocol_id: null
+  metric: pcc
+  value: 0.9235
+  source: Table 2
+  checked: false
+- dataset: SCUT-FBP5500
+  protocol_stated: Other split. The paper uses the official split file cross_validation_5 of the dataset, which gives a fixed training set and a disjoint test set; the number of images of each set is not stated.
+  protocol_id: null
+  metric: mae
+  value: 0.2006
+  source: Table 2
+  checked: false
+- dataset: SCUT-FBP5500
+  protocol_stated: Other split. The paper uses the official split file cross_validation_5 of the dataset, which gives a fixed training set and a disjoint test set; the number of images of each set is not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.258
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The arXiv title is SynergyNet; the paper names the model MD-Net (Mamba-Diffusion Network) in its text and tables. Table 2 lists other methods with values from their papers, not recorded; only the MD-Net row is recorded. Table 3 is an ablation (rows B, C and D are not recorded); its full-model row repeats Table 2. Algorithm 1 computes the Pearson correlation on the test set (Dtest) at each epoch and keeps the checkpoint with the best value, so the reported checkpoint is chosen with the test set. The paper does not state the number of images of the training and test sets.

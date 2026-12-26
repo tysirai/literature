@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Regression Guided Strategy to Automated Facial Beauty Optimization through Image Synthesis
+  authors:
+  - Erik Nguyen
+  - Spencer Htin
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2501.00811'
+  coverage: partial
+method: Regression Guided Strategy
+taxonomy:
+  task: facial-beauty-prediction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SCUT-FBP5500
+  protocol_stated: Five folds. 5-fold cross validation on SCUT-FBP5500 (5,500 images); the numbers of training and test images are not stated.
+  protocol_id: null
+  metric: mae
+  value: 0.188
+  source: Table I
+  checked: false
+  method: FaceNet Ensemble
+- dataset: SCUT-FBP5500
+  protocol_stated: Five folds. 5-fold cross validation on SCUT-FBP5500 (5,500 images); the numbers of training and test images are not stated.
+  protocol_id: null
+  metric: rmse
+  value: 0.252
+  source: Table I
+  checked: false
+  method: FaceNet Ensemble
+- dataset: SCUT-FBP5500
+  protocol_stated: Five folds. 5-fold cross validation on SCUT-FBP5500 (5,500 images); the numbers of training and test images are not stated.
+  protocol_id: null
+  metric: pcc
+  value: 0.931
+  source: Table I
+  checked: false
+  method: FaceNet Ensemble
+notes: 'Read arXiv v1. The paper proposes a strategy that moves the latent code of a pre-trained StyleGAN2 towards higher beauty scores, guided by a beauty regression model (FaceNet Ensemble). The recorded values are those of this beauty regression model in Table I; the paper names the model only in its text and figures. The generated images are assessed by visual comparison (Figure 3) and no measure is given for them. Coverage is partial: the image generation part is not on the task. The other rows of Table I (Gabor PCA + GR, GNN-SVR, AlexNet, ResNet-18, ResNeXt-50, CNN-ER, NMFA) are other methods and are not recorded. No link to code or weights.'

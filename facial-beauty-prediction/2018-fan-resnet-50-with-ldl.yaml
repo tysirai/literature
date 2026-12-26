@@ -1,0 +1,31 @@
+schema: literature/1
+paper:
+  type: method
+  title: Label Distribution-Based Facial Attractiveness Computation by Deep Residual Learning
+  authors:
+  - Yang-Yu Fan
+  - Shu Liu
+  - Bo Li
+  - Zhe Guo
+  - Ashok Samal
+  - Jun Wan
+  - Stan Z. Li
+  year: 2018
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2017.2780762
+  arxiv: '1609.00496'
+method: ResNet-50 with LDL
+taxonomy:
+  task: facial-beauty-prediction
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: SCUT-FBP
+  protocol_stated: Other split. 400 images are randomly selected as the training set and the remaining 100 images as the testing set, following the data partition setting in [11]; the training data are enlarged to 8,000 images by augmentation.
+  protocol_id: null
+  metric: pcc
+  value: 0.92
+  source: Table 2; Section 3 (text)
+  checked: false
+notes: Read arXiv v2. The paper reports the Pearson correlation only, on SCUT-FBP (500 faces); no MAE or RMSE is printed. Table 1 compares the same network in the regression setting with ResNet-101 (0.85), VGG-19 (0.84) and the baseline of [11] (0.83, cited); these are not recorded. The 0.87 and 0.89 of Table 2 are the intermediate rows of an improvement table and are not recorded. The paper does not report other datasets.
