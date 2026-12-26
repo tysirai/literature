@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fine-Tuning DARTS for Image Classification
+  authors:
+  - Muhammad Suhaib Tanveer
+  - Muhammad Umar Karim Khan
+  - Chong-Min Kyung
+  year: 2021
+  venue: 25th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr48806.2021.9412221
+  arxiv: '2006.09042'
+method: Fine-tuned DARTS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Fine-tuned DARTS + cutout
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.52
+  source: Table I, Ours + cutout
+  checked: false
+  notes: 3.9M parameters. The architecture is searched on CIFAR-10 for 50 epochs.
+- dataset: CIFAR-100
+  method: Fine-tuned DARTS + cutout
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table II, Ours + cutout
+  checked: false
+  notes: 3.9M parameters. The architecture is searched on CIFAR-10, not on CIFAR-100, and then trained on CIFAR-100 with the settings of the CIFAR-10 final training.
+notes: Read arXiv v1. The recorded rows are the architecture that the paper finds with DARTS on CIFAR-10 and trains in full on CIFAR-10 and on CIFAR-100. The results on Fashion-MNIST, CompCars and MIO-TCD are not recorded, and so are the cited rows of Tables I and II. The search costs of the paper are not recorded.

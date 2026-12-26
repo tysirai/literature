@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Masked Capsule Autoencoders
+  authors:
+  - Miles Everett
+  - Mingjun Zhong
+  - Georgios Leontidis
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.04724'
+method: MCAE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MCAE
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 350 fine-tuning epochs after 50 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.8
+  source: Table 1, row MCAE
+  checked: false
+  notes: Table 1 gives no metric label; the text calls the values classification accuracy.
+- dataset: CIFAR-10
+  method: MCAE no PT
+  protocol_stated: No extra data. Resolution 32. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.9
+  source: Table 1, row MCAE no PT
+  checked: false
+  notes: Without the masked pretraining stage.
+notes: Read arXiv v2. MCAE is a capsule network with a masked autoencoder pretraining stage; the paper reports its CIFAR-10 accuracy with and without the pretraining (Table 1). The other capsule networks, the three baselines trained by the authors, the Imagenette and Imagewoof values, the ablation tables and the SmallNORB novel viewpoint results are not recorded. The pretraining uses the training images of the same dataset, so it is not extra data.

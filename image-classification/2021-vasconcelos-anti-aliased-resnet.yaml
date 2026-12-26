@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Impact of Aliasing on Generalization in Deep Convolutional Networks
+  authors:
+  - Cristina Vasconcelos
+  - Hugo Larochelle
+  - Vincent Dumoulin
+  - Rob Romijnders
+  - Nicolas Le Roux
+  - Ross Goroshin
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01036
+  arxiv: '2108.03489'
+  coverage: partial
+method: Anti-aliased ResNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + anti-aliasing
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.47
+  source: Section 5.1 (text)
+  checked: false
+  notes: Final combined model of Section 5.1 (post-filters at the strided layers except the first). Table 7 prints 77.5 for the anti-aliased model. Mean of 3 seeds as the Table 1 caption states.
+- dataset: ImageNet-1K
+  method: ResNet-50 + anti-aliasing + Swish + RandAugment
+  protocol_stated: No extra data. Resolution not stated. 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 21.2. Clean error column; trained with data augmentation and Swish. Value of the median run over 3 seeds, as the Table 6 caption states.
+notes: 'Read arXiv v1. Coverage partial: the paper is mainly on robustness to corruptions (ImageNet-C) and few-shot learning (Meta-Dataset), which are not recorded. Only the clean ImageNet accuracy of its own ResNet-50 variants is recorded. The placement grid of Table 1, the corruption errors of Tables 2, 5 and 6, and the ImageNet-R and ImageNet-V2 results of Table 7 are not recorded.'

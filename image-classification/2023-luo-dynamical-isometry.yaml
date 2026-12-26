@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dynamical Isometry based Rigorous Fair Neural Architecture Search
+  authors:
+  - Jianxiang Luo
+  - Junyi Hu
+  - Tianji Pang
+  - Weihao Huang
+  - Chuang Liu
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2307.02263'
+method: Dynamical isometry based rigorous fair neural architecture search
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Ours (without BN layer)
+  protocol_stated: No extra data. Resolution not stated. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.76
+  source: Table 1, Ours (without BN layer)
+  checked: false
+  notes: MobileNetV2-block search space; FLOPs 468 M, 4.9 M parameters; supernet cost 2.8 GPU days (80 epochs), as printed.
+- dataset: ImageNet-1K
+  method: Ours (with BN layer)
+  protocol_stated: No extra data. Resolution not stated. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.22
+  source: Table 1, Ours (with BN layer)
+  checked: false
+  notes: MobileNetV2-block search space; FLOPs 468 M, 4.9 M parameters; supernet cost 4.1 GPU days (120 epochs), as printed.
+notes: Read arXiv v2. The search runs on the ImageNet training set and the searched subnet is trained for 240 epochs; the paper reports its accuracy on the ImageNet validation set (Section 4.3). Table 2 prints the same two values for its ShuffleNetV2 comparison; the SPOS and BNNAS rows are cited or re-run baselines and are not recorded, and the shared-weight supernet accuracies are not recorded.

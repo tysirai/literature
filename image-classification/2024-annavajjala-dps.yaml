@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DεpS: Delayed ε-Shrinking for Faster Once-For-All Training'
+  authors:
+  - Aditya Annavajjala
+  - Alind Khare
+  - Animesh Agrawal
+  - Igor Fedorov
+  - Hugo Latapie
+  - Myungjin Lee
+  - Alexey Tumanov
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.06167'
+method: DpS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DpS, 67 M MACs subnet
+  protocol_stated: No extra data. Resolution not stated. Distillation from the full model of the same supernet.
+  protocol_id: null
+  metric: accuracy
+  value: 72.3
+  source: Table 1, group 0-100 (M), row DpS
+  checked: false
+- dataset: ImageNet-1K
+  method: DpS, 141 M MACs subnet
+  protocol_stated: No extra data. Resolution not stated. Distillation from the full model of the same supernet.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 1, group 100-200 (M), row DpS
+  checked: false
+- dataset: ImageNet-1K
+  method: DpS, 230 M MACs subnet
+  protocol_stated: No extra data. Resolution not stated. Distillation from the full model of the same supernet.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 1, group 200-300 (M), row DpS
+  checked: false
+- dataset: ImageNet-1K
+  method: DpS, smallest subnet, 150 M MACs
+  protocol_stated: No extra data. Resolution not stated. Distillation from the full model of the same supernet. 270 epochs in total.
+  protocol_id: null
+  metric: accuracy
+  value: 73.8
+  source: Table 2, Smallest Subnet, row DpS
+  checked: false
+  notes: MobileNetV3 space; the same supernet gives the largest subnet below.
+- dataset: ImageNet-1K
+  method: DpS, largest subnet, 230 M MACs
+  protocol_stated: No extra data. Resolution not stated. Distillation from the full model of the same supernet. 270 epochs in total.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 2, Largest Subnet, row DpS
+  checked: false
+  notes: MobileNetV3 space; same value as the 230 M row of Table 1.
+notes: Read arXiv v1. DpS is a training schedule for once-for-all supernets. The DpS rows of Table 1 (ImageNet-1K, by MAC group) and of Table 2 (ImageNet-1K, smallest and largest subnet) are recorded. The OFA, BigNAS, CompOFA and NAS baseline rows, the training cost columns and the mean Pareto accuracy are not recorded. The CIFAR-10, CIFAR-100 and ImageNet-100 results are figures only and are not recorded.

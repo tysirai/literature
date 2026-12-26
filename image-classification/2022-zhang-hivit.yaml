@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HiViT: Hierarchical Vision Transformer Meets Masked Image Modeling'
+  authors:
+  - Xiaosong Zhang
+  - Yunjie Tian
+  - Wei Huang
+  - Qixiang Ye
+  - Qi Dai
+  - Lingxi Xie
+  - Qi Tian
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.14949'
+method: HiViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: HiViT-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 2, HiViT-T (Ours)
+  checked: false
+  notes: Fully supervised. 19.2M parameters, 4.6 GFLOPs.
+- dataset: ImageNet-1K
+  method: HiViT-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 2, HiViT-S (Ours)
+  checked: false
+  notes: Fully supervised. 37.5M parameters, 9.1 GFLOPs.
+- dataset: ImageNet-1K
+  method: HiViT-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 2, HiViT-B (Ours); also Table 8
+  checked: false
+  notes: Fully supervised. 66.4M parameters, 15.9 GFLOPs.
+- dataset: ImageNet-1K
+  method: HiViT-B + masked image modeling, 300 pre-training epochs
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 4, Ours HiViT-B, 300 epochs, FT (%)
+  checked: false
+  notes: 'Masked image modeling on ImageNet-1K without labels for 300 epochs, then fine-tuning for 100 epochs. The same value is the default setting #0 of Table 6.'
+- dataset: ImageNet-1K
+  method: HiViT-B + masked image modeling, 800 pre-training epochs
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 4, Ours HiViT-B, 800 epochs, FT (%)
+  checked: false
+  notes: Masked image modeling on ImageNet-1K without labels for 800 epochs, then fine-tuning for 100 epochs. The linear probing result (71.3) is not recorded.
+notes: Read arXiv v1. The paper proposes HiViT, a hierarchical vision transformer, and its fully supervised models (Table 2) and its masked image modeling pre-training (Table 4) are recorded. The cited models of Tables 2, 4 and 8, the linear probing results, the transfer results on COCO and ADE20K, and the ablations (Tables 3, 5 and 6) are not recorded. The code is announced in the abstract with no link.

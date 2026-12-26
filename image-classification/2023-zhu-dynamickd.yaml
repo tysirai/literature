@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DynamicKD: An Effective Knowledge Distillation via Dynamic Entropy Correction-Based Distillation for Gap Optimizing'
+  authors:
+  - Songling Zhu
+  - Ronghua Shang
+  - Bo Yuan
+  - Weitong Zhang
+  - Yangyang Li
+  - Licheng Jiao
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.05233'
+method: DynamicKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: VGG-8 + DynamicKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.13
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.07.
+- dataset: CIFAR-100
+  method: ResNet-8x4 + DynamicKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.06
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.20.
+- dataset: CIFAR-100
+  method: ResNet-20 + DynamicKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.82
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.23.
+- dataset: CIFAR-100
+  method: ResNet-20 + DynamicKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.71
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.12.
+- dataset: CIFAR-100
+  method: VGG-8 + DynamicKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.74
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.21.
+- dataset: CIFAR-100
+  method: ResNet-20 + DynamicKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.81
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.23.
+- dataset: CIFAR-100
+  method: ResNet-8x4 + DynamicKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.01
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.28.
+- dataset: ImageNet-1K
+  method: ResNet-18 + DynamicKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.55
+  source: Table 4
+  checked: false
+  notes: Top-5 accuracy 90.86 not recorded.
+notes: Read arXiv v1. The method is a knowledge distillation loss, so each row names its student and the teacher. Tables 1 and 2 (weighting factor), Table 5 (self-knowledge distillation), Table 6 (cross-validation on a merged split), Tables 7 and 8 (analysis) and Figure 9 (teacher sizes) are not recorded, and the competitor rows of Tables 3 and 4 are cited or re-run baselines.

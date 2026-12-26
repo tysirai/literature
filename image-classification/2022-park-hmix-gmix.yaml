@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'A Unified Analysis of Mixed Sample Data Augmentation: A Loss Function Perspective'
+  authors:
+  - Chanwoo Park
+  - Sangdoo Yun
+  - Sanghyuk Chun
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2208.09913'
+method: HMix and GMix
+taxonomy:
+  task: image-classification
+code: https://github.com/naver-ai/hmix-gmix
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-56 + HMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.99
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-56 + GMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.75
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-2 + HMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.68
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-2 + GMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.15
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet-18 + HMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.25
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet-18 + GMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.17
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet-34 + HMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.07
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet-34 + GMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.52
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet-50 + HMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.38
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet-50 + GMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.45
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + HMix
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.38
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + GMix
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.13
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The CIFAR-100 rows are averages of three runs, and the ImageNet-1K rows give top-1 accuracy with the gain over the vanilla model in parentheses, which is not recorded. The baselines and PuzzleMix rows of Tables 2 and 3, the robustness benchmarks (Table 5) and the hyperparameter study (Table 6) are not recorded. The paper gives no input size for CIFAR-100 (recorded as 32) or ImageNet-1K; 64 x 64 applies only to the toy scenarios of Tables 1 and 4.

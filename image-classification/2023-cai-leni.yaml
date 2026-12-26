@@ -1,0 +1,122 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learn to Enhance the Negative Information in Convolutional Neural Network
+  authors:
+  - Zhicheng Cai
+  - Chenglei Peng
+  - Qiu Shen
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2306.10536'
+method: LENI
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: VGGNet-16 + LENI (layer 1)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.82
+  source: Table 1, row VGGNet-16 layer 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + LENI (layer 1)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.29
+  source: Table 1, row ResNet-18 layer 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV1 + LENI (layer 1)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.44
+  source: Table 1, row MobileNetV1 layer 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 + LENI (layer 1)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.99
+  source: Table 1, row MobileNetV2 layer 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV3-S + LENI (layer 1)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 63.19
+  source: Table 1, row MobileNetV3-S layer 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV3-L + LENI (layer 1)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.98
+  source: Table 1, row MobileNetV3-L layer 1
+  checked: false
+- dataset: CIFAR-10
+  method: VGGNet-11 + LENI
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 91.8
+  source: Table 2, row VGGNet-11, LENI
+  checked: false
+  notes: All ReLUs replaced by LENI. 6.02M parameters as printed.
+- dataset: CIFAR-10
+  method: VGGNet-16 + LENI
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.17
+  source: Table 2, row VGGNet-16, LENI
+  checked: false
+  notes: All ReLUs replaced by LENI. 21.52M parameters as printed.
+- dataset: CIFAR-10
+  method: ResNet-34 + LENI
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.73
+  source: Table 2, row ResNet-34, LENI
+  checked: false
+  notes: All ReLUs replaced by LENI. 28.44M parameters as printed.
+- dataset: CIFAR-100
+  method: VGGNet-11 + LENI
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 68.41
+  source: Table 2, row VGGNet-11, LENI
+  checked: false
+  notes: All ReLUs replaced by LENI.
+- dataset: CIFAR-100
+  method: VGGNet-16 + LENI
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 70.77
+  source: Table 2, row VGGNet-16, LENI
+  checked: false
+  notes: All ReLUs replaced by LENI.
+- dataset: CIFAR-100
+  method: ResNet-34 + LENI
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 76.56
+  source: Table 2, row ResNet-34, LENI
+  checked: false
+  notes: All ReLUs replaced by LENI.
+notes: Read arXiv v1. The paper proposes LENI, an activation mechanism for CNNs. Table 1 (ImageNet) gives LENI in one, two or three shallow layers; only the rows with LENI in the first layer are recorded, one per backbone. The rows with two or three LENI layers, the baseline rows, the comparison with other activation functions in Table 2 (where all ReLUs are replaced) and the half-width study of Table 3 are not recorded. The ImageNet training configuration follows a benchmark cited by the paper, and its length is not stated. The input size of the CIFAR runs is not stated; 32 is the native size of the images.

@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dynamic Group Convolution for Accelerating Convolutional Neural Networks
+  authors:
+  - Zhuo Su
+  - Linpu Fang
+  - Wenxiong Kang
+  - Dewen Hu
+  - Matti Pietikäinen
+  - Li Liu
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.04242'
+method: DGC
+taxonomy:
+  task: image-classification
+code: https://github.com/zhuogege1943/dgc
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + DGC
+  protocol_stated: No extra data. Resolution not stated. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.78
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 31.22. Top-5 error 11.38 not recorded. MAC saving 2.04x (Table 1).
+- dataset: ImageNet-1K
+  method: ResNet-18 + DGC-G
+  protocol_stated: No extra data. Resolution not stated. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.63
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 31.37. Global threshold variant. Top-5 error 11.56 not recorded. MAC saving 2.08x (Table 1).
+- dataset: ImageNet-1K
+  method: MobileNetV2 + DGC
+  protocol_stated: No extra data. Resolution not stated. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.7
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 29.3. Top-5 error not recorded. 245M MACs (Table 2).
+- dataset: ImageNet-1K
+  method: CondenseNet + DGC
+  protocol_stated: No extra data. Resolution not stated. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.4. Top-5 error not recorded. 549M MACs (Table 2).
+- dataset: ImageNet-1K
+  method: CondenseNet + DGC-G
+  protocol_stated: No extra data. Resolution not stated. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.2. Global threshold variant. Top-5 error not recorded. 543M MACs (Table 2).
+notes: Read arXiv v2. The ImageNet rows of Tables 1 and 2 are recorded here. The CIFAR results are only in figures (Figures 4 and 5), so they are not recorded. The cited methods of Tables 1, 2 and 3 (filter pruning, group convolutions, SGC, FLGC) and the top-5 errors are not recorded. Table 1 gives MAC savings, not MACs.

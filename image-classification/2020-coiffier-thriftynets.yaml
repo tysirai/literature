@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ThriftyNets : Convolutional Neural Networks with Tiny Parameter Budget'
+  authors:
+  - Guillaume Coiffier
+  - Ghouthi Boukli Hacene
+  - Vincent Gripon
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.10106'
+method: ThriftyNets
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ThriftyNet h=5, T=15
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.15
+  source: Table III
+  checked: false
+  notes: Standard deviation 0.42 over 5 runs. 39.6K parameters, 130M MACs.
+- dataset: CIFAR-10
+  method: ThriftyNet h=5, T=45
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.95
+  source: Table III
+  checked: false
+  notes: Standard deviation 0.45 over 5 runs. 39.6K parameters, 300M MACs.
+- dataset: CIFAR-100
+  method: ThriftyNet h=5, T=40
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.37
+  source: Table IV
+  checked: false
+  notes: 600K parameters, 2740M MACs. The table gives no number of runs.
+notes: Read arXiv v1. The cited and run-again baselines of Tables III and IV (ResNet, DenseNet, Wide-ResNet, FitNet and others, including the 'Tiny' models run by the authors) are not recorded. The augmentation study (Table II), the filter, iteration and downsampling studies and the shortcut experiment (Table V) are not recorded, and neither are the SVHN results. Table III gives a mean and a standard deviation over 5 runs; the text names the Residual ThriftyNet, while the rows print ThriftyNet.

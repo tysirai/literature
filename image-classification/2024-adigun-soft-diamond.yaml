@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Soft Diamond Regularizers for Deep Learning
+  authors:
+  - Olaoluwa Adigun
+  - Bart Kosko
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.20724'
+method: Soft diamond regularizers
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CNN with soft diamond prior, alpha 1.5, dispersion 0.5
+  protocol_stated: No extra data. Resolution 32. Trained for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.88
+  source: Table 1, CIFAR-10, SαS alpha = 1.5 row, gamma = 0.5 column
+  checked: false
+  notes: Best of the 24 soft diamond entries for CIFAR-10 in Table 1, without post-training weight pruning.
+- dataset: CIFAR-100
+  method: CNN with soft diamond prior, alpha 0.5, dispersion 0.5
+  protocol_stated: No extra data. Resolution 32. Trained for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.01
+  source: Table 1, CIFAR-100, SαS alpha = 0.5 row, gamma = 0.5 column
+  checked: false
+  notes: Best of the 24 soft diamond entries for CIFAR-100 in Table 1, without post-training weight pruning.
+notes: 'Read the arXiv copy downloaded on 2026-12-26. Table 1 has 24 soft diamond settings per test set (four alpha values by six dispersions); one value is recorded per test set, the best printed entry, in each case from a setting that the paper''s Table 1 highlights. The Gaussian and Laplacian rows are baselines and the no-regularizer baseline is not recorded. Not recorded: the combinations with dropout, batch normalization and augmentation (Table 2), the translation results (Tables 3 and 4), the pruning figures and the Caltech-256 values, which are not a recorded test set.'

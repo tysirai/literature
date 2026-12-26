@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Training Vision Transformers with Only 2040 Images
+  authors:
+  - Yun-Hao Cao
+  - Hao Yu
+  - Jianxin Wu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.10728'
+method: IDMM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: PVTv2-B0 + IDMM
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training on SIN-10k, a balanced subset of 10,000 ImageNet training images, then fine-tuning with all labels. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.5
+  source: Table 7, PVTv2-B0, IDMM (SIN-10k), 100 epochs
+  checked: false
+- dataset: ImageNet-1K
+  method: PVTv2-B0 + IDMM
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training on SIN-10k, a balanced subset of 10,000 ImageNet training images, then fine-tuning with all labels. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.9
+  source: Table 7, PVTv2-B0, IDMM (SIN-10k), 300 epochs
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-Tiny + IDMM
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training on SIN-10k, a balanced subset of 10,000 ImageNet training images, then fine-tuning with all labels. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.8
+  source: Table 7, DeiT-Tiny, IDMM (SIN-10k), 100 epochs
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-Tiny + IDMM
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training on SIN-10k, a balanced subset of 10,000 ImageNet training images, then fine-tuning with all labels. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.9
+  source: Table 7, DeiT-Tiny, IDMM (SIN-10k), 300 epochs
+  checked: false
+notes: Read arXiv v1. The paper is on training ViTs from scratch on small datasets, and Table 7 is its result on ImageNet-1K after pre-training on 10,000 ImageNet images without labels. The random-initialization and MoCov3 rows of Table 7 are baselines and are not recorded, and so is IDMM (SIN-total 10k), 69.5 for PVTv2-B0 at 100 epochs, which samples without labels. The transfer results on the seven small datasets are not recorded because they are not on the three test sets of this topic.

@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MG-DARTS: Multigranularity Differentiable Architecture Search for Tradeoff Between Model Effectiveness and Efficiency'
+  authors:
+  - Xiaoyun Liu
+  - Divya Saxena
+  - Jiannong Cao
+  - Yuqing Zhao
+  - Penghui Ruan
+  year: 2026
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2025.3625978
+  arxiv: '2310.15074'
+method: MG-DARTS
+taxonomy:
+  task: image-classification
+code: https://github.com/lxy12357/MG_DARTS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MG-DARTS large
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.47
+  source: Table I
+  checked: false
+- dataset: CIFAR-10
+  method: MG-DARTS small
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.84
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: MG-DARTS large
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.79
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: MG-DARTS small
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 81.76
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: MG-DARTS large, DARTS search space
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: MG-DARTS small, DARTS search space
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 64.89
+  source: Table II
+  checked: false
+  notes: Architecture searched on CIFAR-10 and trained on ImageNet-1K.
+- dataset: ImageNet-1K
+  method: MG-DARTS, MobileNet-like search space
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table III
+  checked: false
+notes: 'Read arXiv v4. The rows are the networks that the paper''s search finds and then trains, as printed in Tables I to III; the search itself is not a test result. Not recorded: the cited search methods and the DASS rows, the ablation tables (V to X), the search costs and the accuracy densities. The ImageNet small model is the architecture found on CIFAR-10 and trained on ImageNet-1K, and the ImageNet large model was searched on 10 percent of the ImageNet training data.'

@@ -1,0 +1,136 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning from Mistakes based on Class Weighting with Application to Neural Architecture Search
+  authors:
+  - Jay Gala
+  - Pengtao Xie
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2112.00275'
+method: LFM-CW
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: LFM-CW-BigGAN-DARTS-1st
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.45
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.55. Standard deviation 0.06 over 10 runs. Searched on the same dataset.
+- dataset: CIFAR-10
+  method: LFM-CW-BigGAN-DARTS-2nd
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.46
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.54. Standard deviation 0.10 over 10 runs. Searched on the same dataset.
+- dataset: CIFAR-10
+  method: LFM-CW-BigGAN-PCDARTS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.52
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.48. Standard deviation 0.06 over 10 runs. Searched on the same dataset.
+- dataset: CIFAR-10
+  method: LFM-CW-BigGAN-PDARTS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.47
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.53. Standard deviation 0.05 over 10 runs. Searched on the same dataset.
+- dataset: CIFAR-100
+  method: LFM-CW-BigGAN-DARTS-1st
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.41
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 16.59. Standard deviation 0.08 over 10 runs. Searched on the same dataset.
+- dataset: CIFAR-100
+  method: LFM-CW-BigGAN-DARTS-2nd
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.58
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 16.42. Standard deviation 0.12 over 10 runs. Searched on the same dataset.
+- dataset: CIFAR-100
+  method: LFM-CW-BigGAN-PCDARTS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 16.4. Standard deviation 0.16 over 10 runs. Searched on the same dataset.
+- dataset: CIFAR-100
+  method: LFM-CW-BigGAN-PDARTS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.04
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 15.96. Standard deviation 0.17 over 10 runs. Searched on the same dataset.
+- dataset: ImageNet-1K
+  method: LFM-CW-BigGAN-DARTS-1st-CIFAR100
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.5
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 25.5. Cell searched on CIFAR-100; the evaluation trains on the ImageNet training set.
+- dataset: ImageNet-1K
+  method: LFM-CW-BigGAN-DARTS-2nd-CIFAR10
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.7
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 25.3. Cell searched on CIFAR-10; the evaluation trains on the ImageNet training set.
+- dataset: ImageNet-1K
+  method: LFM-CW-BigGAN-DARTS-2nd-CIFAR100
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.7
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 25.3. Cell searched on CIFAR-100; the evaluation trains on the ImageNet training set.
+- dataset: ImageNet-1K
+  method: LFM-CW-BigGAN-PDARTS-CIFAR10
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 23.6. Cell searched on CIFAR-10; the evaluation trains on the ImageNet training set.
+- dataset: ImageNet-1K
+  method: LFM-CW-BigGAN-PCDARTS-ImageNet
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 22.6. Cell searched on ImageNet (10% subset); the evaluation trains on the ImageNet training set.
+notes: Read arXiv v2. The synthetic BigGAN images are used in the architecture search phase only (Appendix A), and the evaluated networks are trained on the training data. The ImageNet rows of Table 3 with the CIFAR-10 or CIFAR-100 search are evaluated on ImageNet, which is not extra data. The NAS baselines marked with an asterisk, the search-phase results and the ablations of Tables 4 and 5 are not recorded. The paper gives no test resolution for ImageNet.

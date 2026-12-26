@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Progressive Neural Networks for Image Classification
+  authors:
+  - Zhi Zhang
+  - Guanghan Ning
+  - Yigang Cen
+  - Yang Li
+  - Zhiqun Zhao
+  - Hao Sun
+  - Zhihai He
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1804.09803'
+method: ProgNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ProgNet-p4-dynamic
+  protocol_stated: No extra data. Resolution 224. 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.9
+  source: Table 2
+  checked: false
+  notes: Dynamic early termination. MACC 1.87G and 13.12M parameters (Table 2).
+- dataset: ImageNet-1K
+  method: ProgNet-s6-dynamic
+  protocol_stated: No extra data. Resolution 224. 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 2
+  checked: false
+  notes: Dynamic early termination. MACC 1.31G and 14.3M parameters (Table 2).
+- dataset: ImageNet-1K
+  method: ProgNet-p4-fixed @t=0.5
+  protocol_stated: No extra data. Resolution 224. 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.9
+  source: Table 2
+  checked: false
+  notes: Fixed mode with threshold 0.5. 13.12M parameters, MACC not printed (Table 2).
+- dataset: ImageNet-1K
+  method: ProgNet-p4-fixed @t=0.6
+  protocol_stated: No extra data. Resolution 224. 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.5
+  source: Table 2
+  checked: false
+  notes: Fixed mode with threshold 0.6. 13.12M parameters, MACC not printed (Table 2).
+- dataset: ImageNet-1K
+  method: ProgNet-s6-fixed @t=0.3
+  protocol_stated: No extra data. Resolution 224. 180 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.1
+  source: Table 2
+  checked: false
+  notes: Fixed mode with threshold 0.3. 14.3M parameters, MACC not printed (Table 2).
+notes: Read arXiv v1. The ImageNet results are the rows of Table 2; the CIFAR-10 results are curves only (Fig. 6) and are not recorded. The baseline networks of Table 2 (ResNet, DenseNet, MobileNet, NasNet, ShuffleNet) and the random controller of Fig. 8 are not recorded.

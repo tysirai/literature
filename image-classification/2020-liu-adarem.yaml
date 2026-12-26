@@ -1,0 +1,82 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adaptive Gradient Method with Resilience and Momentum
+  authors:
+  - Jie Liu
+  - Chen Lin
+  - Chuming Li
+  - Lu Sheng
+  - Ming Sun
+  - Junjie Yan
+  - Wanli Ouyang
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2010.11041'
+method: AdaRem
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet50 + AdaRem-S
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + AdaRem-S
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.89
+  source: Table 1
+  checked: false
+  notes: Table 2 gives 70.67 for AdaRem (the method, not AdaRem-S) on the same network.
+- dataset: ImageNet-1K
+  method: MobileNetV2-1.0 + AdaRem-S
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.71
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2-0.5 + AdaRem-S
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 64.01
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ShuffleNetV2-1.0 + AdaRem-S
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.33
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ShuffleNetV2-0.5 + AdaRem-S
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 60.15
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + AdaRem
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.67
+  source: Table 2
+  checked: false
+  notes: Table 1 gives 70.89 for AdaRem-S on the same network.
+notes: 'Read arXiv v1. The SGDM baselines, the Adam, AdamW, AdaBound and RMSprop rows of Table 2, the top-5 accuracies (Table 6), the LSTM perplexities (Table 3) and the training curves are not recorded. Table 1 and Table 2 disagree on ResNet-18: 70.89 for AdaRem-S in Table 1 and 70.67 for AdaRem in Table 2; both are recorded.'

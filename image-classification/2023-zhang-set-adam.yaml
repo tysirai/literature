@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: On Suppressing Range of Adaptive Stepsizes of Adam to Improve Generalisation Performance
+  authors:
+  - Guoqiang Zhang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2302.01029'
+method: SET-Adam
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG11 + SET-Adam
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.89
+  source: Table III
+  checked: false
+  notes: Standard deviation 0.17. The column reads val. acc. (no top-1 label), read as top-1 on the 10,000-image CIFAR test set, as the paper names no other split.
+- dataset: CIFAR-10
+  method: ResNet34 + SET-Adam
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.47
+  source: Table III
+  checked: false
+  notes: Standard deviation 0.06. Same column reading as the VGG11 row.
+- dataset: CIFAR-100
+  method: VGG11 + SET-Adam
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.93
+  source: Table III
+  checked: false
+  notes: Standard deviation 0.20. Same column reading as the CIFAR-10 rows.
+- dataset: CIFAR-100
+  method: ResNet34 + SET-Adam
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.75
+  source: Table III
+  checked: false
+  notes: Standard deviation 0.45. Same column reading as the CIFAR-10 rows.
+- dataset: ImageNet-1K
+  method: ResNet18 + SET-Adam
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.77
+  source: Table V
+  checked: false
+  notes: Printed as validation accuracy, no Top-1 or Top-5 label, taken as top-1. No standard deviation given.
+notes: 'Read arXiv v3. SET-Adam is an optimizer, and only its rows are recorded: the nine other optimizers of Tables III and V, and the perplexity, GAN and FID results (Tables I, II and IV) are not recorded. The paper gives its CIFAR runs as three repetitions and reports the column as validation accuracy, and it names no split other than that.'

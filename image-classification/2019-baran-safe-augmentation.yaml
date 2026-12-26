@@ -1,0 +1,123 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Safe Augmentation: Learning Task-Specific Transformations from Data'
+  authors:
+  - Irynei Baran
+  - Orest Kupyn
+  - Arseny Kravchenko
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1907.12896'
+  coverage: partial
+method: Safe Augmentation
+taxonomy:
+  task: image-classification
+code: https://github.com/Irynei/SafeAugmentation
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DenseNet-121 + Safe
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.85
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: DenseNet-121 + Safe
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 64.17
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: DenseNet-169 + Safe
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.84
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: DenseNet-121 + fine-tuned on Safe
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.38
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: DenseNet-121 + fine-tuned on Safe
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.93
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: DenseNet-169 + fine-tuned on Safe
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.21
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: DenseNet-121 + fine-tuned on Safe v2
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.59
+  source: Table 2
+  checked: false
+  notes: Safe v2 is defined by the authors by removing RandomCrop and CenterCrop from Safe.
+- dataset: CIFAR-100
+  method: DenseNet-121 + fine-tuned on Safe v2
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.99
+  source: Table 2
+  checked: false
+  notes: Safe v2 is defined by the authors by removing RandomCrop and CenterCrop from Safe.
+- dataset: CIFAR-10
+  method: DenseNet-169 + fine-tuned on Safe v2
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.46
+  source: Table 2
+  checked: false
+  notes: Safe v2 is defined by the authors by removing RandomCrop and CenterCrop from Safe.
+- dataset: CIFAR-10
+  method: DenseNet-121 + Safe v2 with baseline and Cutout
+  protocol_stated: No extra data. Resolution 32. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.16
+  source: Table 5
+  checked: false
+  notes: 'Table 5 caption: Safe* means Safe v2 for CIFAR-10 and CIFAR-100. Table 5 gives no number of runs.'
+- dataset: CIFAR-100
+  method: DenseNet-121 + Safe v2 with baseline and Cutout
+  protocol_stated: No extra data. Resolution 32. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.39
+  source: Table 5
+  checked: false
+  notes: 'Table 5 caption: Safe* means Safe v2 for CIFAR-10 and CIFAR-100. Table 5 gives no number of runs.'
+- dataset: CIFAR-10
+  method: DenseNet-169 + Safe v2 with baseline and Cutout
+  protocol_stated: No extra data. Resolution 32. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.32
+  source: Table 5
+  checked: false
+  notes: 'Table 5 caption: Safe* means Safe v2 for CIFAR-10 and CIFAR-100. Table 5 gives no number of runs.'
+notes: Read arXiv v1. The paper selects augmentations for classification on CIFAR-10, CIFAR-100, SVHN and Tiny ImageNet, and for segmentation on Cityscapes, which is not recorded. Only the CIFAR-10 and CIFAR-100 rows of the paper's Safe variants are recorded; the SVHN and Tiny ImageNet rows, the baselines (Without, Baseline, All), AutoAugment and Cutout are not. The Safe v2 fine-tuning row of Table 2 is repeated as Finetuned Safe* in Table 5 with the same values and is recorded once.

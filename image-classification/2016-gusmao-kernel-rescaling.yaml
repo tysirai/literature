@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fast Training of Convolutional Neural Networks via Kernel Rescaling
+  authors:
+  - Pedro Porto Buarque de Gusmão
+  - Gianluca Francini
+  - Skjalg Lepsøy
+  - Enrico Magli
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1610.03623'
+method: Kernel rescaling
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: OverFeat-fast + kernel rescaling
+  protocol_stated: No extra data. Resolution 231. 55 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 59.25
+  source: Table 2
+  checked: false
+  notes: The paper does not say top-1 or top-5; read as top-1. Row Resized at Epoch 17 of Table 2; the other resizing epochs of Tables 2 to 4 are not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-34 + kernel rescaling
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.91
+  source: Table 4
+  checked: false
+  notes: The paper does not say top-1 or top-5; read as top-1. Row Resized at Epoch 29 of Table 4, the setting the text uses for its training-time claim.
+notes: Read arXiv v1. The values are the best accuracies over the training epochs, as printed, on the ImageNet 2012 validation set, which the paper calls the test set. One row per backbone is recorded; the other resizing epochs, the continued training of Table 3, the pre-train and target baselines and the training time columns are not recorded.

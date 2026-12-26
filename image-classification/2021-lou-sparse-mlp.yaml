@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cross-token Modeling with Conditional Computation
+  authors:
+  - Yuxuan Lou
+  - Fuzhao Xue
+  - Zangwei Zheng
+  - Yang You
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2109.02008'
+method: Sparse-MLP
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Sparse-S
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 71.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Sparse-B
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 77.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Sparse-L
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: Sparse-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.9
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: Sparse-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.2
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: Sparse-L
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 95.4
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Sparse-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Sparse-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.2
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Sparse-L
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.4
+  source: Table 2
+  checked: false
+notes: Read arXiv v3. The models are pre-trained with MoCo v3 on ImageNet-1K for 300 epochs at resolution 224 (Appendix B and C); the length of the fine-tuning is not stated. The CIFAR rows are fine-tuned from the ImageNet-1K pre-training. The Mixer and ViT baselines, the cost columns and the ablation tables (Tables 3 to 6) are not recorded.

@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: Building efficient CNNs using Depthwise Convolutional Eigen-Filters (DeCEF)
+  authors:
+  - Yinan Yu
+  - Samuel Scheidegger
+  - Tomas McKelvey
+  year: 2024
+  venue: Neurocomputing
+  doi: 10.1016/j.neucom.2024.128461
+  arxiv: '1910.09359'
+method: DeCEF
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeCEF-ResNet-50 (linear decay)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.61
+  source: Table 2
+  checked: false
+  notes: Std over runs is in the supplementary material.
+- dataset: ImageNet-1K
+  method: DeCEF-ResNet-50 (logarithmic decay)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.46
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DeCEF-DenseNet-121 (linear decay)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.85
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DeCEF-DenseNet-121 (logarithmic decay)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DeCEF-HRNet-W18-C (linear decay)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.17
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DeCEF-HRNet-W18-C (logarithmic decay)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.11
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: DeCEF-ResNet-32 (32, 64, 128)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.19
+  source: Table 1 (a)
+  checked: false
+  notes: Std over 10 runs 0.16 as printed.
+- dataset: CIFAR-10
+  method: DeCEF-ResNet-32 (24, 48, 96)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.64
+  source: Table 1 (a)
+  checked: false
+- dataset: CIFAR-10
+  method: DeCEF-ResNet-32 (16, 32, 64)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.45
+  source: Table 1 (a)
+  checked: false
+notes: 'Read arXiv v3. The paper proposes the DeCEF layer, a filter parameterization that lowers the number of parameters and FLOPs, and trains networks made of it on CIFAR-10 and ImageNet. Recorded: the DeCEF networks of Table 1 (a) on CIFAR-10 and of Table 2 on ImageNet-1K, where the ImageNet rows also appear in Table 3 (a). Not recorded: the baseline rows (Conv2D), the lists of other methods in Table 1 (b) and Table 3 (b), the ablations of the figures, and the compression of a pre-trained network (Sec. 2.5, supplementary), which the paper says is not its focus. The standard deviations over runs are printed in parentheses in some tables and are not transcribed.'

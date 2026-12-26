@@ -1,0 +1,108 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LatentAugment: Dynamically Optimized Latent Probabilities of Data Augmentation'
+  authors:
+  - Koichi Kuriyama
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.02668'
+method: LatentAugment
+taxonomy:
+  task: image-classification
+code: https://github.com/KoichiKuriyama/LatentAugment
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Wide-ResNet-40-2 + LatentAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.27
+  source: Table 2, row CIFAR-10 WRN40-2, column LA
+  checked: false
+  notes: Standard deviation 0.09 as printed.
+- dataset: CIFAR-10
+  method: Wide-ResNet-28-10 + LatentAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.25
+  source: Table 2, row CIFAR-10 WRN28-10, column LA
+  checked: false
+  notes: Standard deviation 0.08 as printed.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x32d) + LatentAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.68
+  source: Table 2, row CIFAR-10 S-S (26 2x32d), column LA
+  checked: false
+  notes: Standard deviation 0.03 as printed.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x96d) + LatentAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.42
+  source: Table 2, row CIFAR-10 S-S (26 2x96d), column LA
+  checked: false
+  notes: Standard deviation 0.02 as printed.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x112d) + LatentAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.44
+  source: Table 2, row CIFAR-10 S-S (26 2x112d), column LA
+  checked: false
+  notes: Standard deviation 0.02 as printed.
+- dataset: CIFAR-10
+  method: PyramidNet + ShakeDrop + LatentAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.72
+  source: Table 2, row CIFAR-10 PyramidNet, column LA
+  checked: false
+  notes: Standard deviation 0.02 as printed.
+- dataset: CIFAR-100
+  method: Wide-ResNet-40-2 + LatentAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 2, row CIFAR-100 WRN40-2, column LA
+  checked: false
+  notes: Standard deviation 0.15 as printed.
+- dataset: CIFAR-100
+  method: Wide-ResNet-28-10 + LatentAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.98
+  source: Table 2, row CIFAR-100 WRN28-10, column LA
+  checked: false
+  notes: Standard deviation 0.12 as printed.
+- dataset: CIFAR-100
+  method: Shake-Shake (26 2x96d) + LatentAugment
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 1800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.88
+  source: Table 2, row CIFAR-100 S-S (26 2x96d), column LA
+  checked: false
+  notes: Standard deviation 0.10 as printed.
+- dataset: ImageNet-1K
+  method: ResNet-50 + LatentAugment
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.02
+  source: Table 2, row ImageNet ResNet-50 (Top 1), column LA
+  checked: false
+  notes: Standard deviation 0.10 as printed. Top-1 accuracy.
+notes: 'Read arXiv v1. The paper proposes LatentAugment, a data augmentation method. Table 2 is recorded for the LatentAugment column only: six CIFAR-10 models, three CIFAR-100 models and ResNet-50 on ImageNet, each value the average of five runs with its standard deviation in the notes. The baselines, the AutoAugment, AdvAA, UBS and MetaAugment columns, the SVHN row, the ImageNet top-5 row, Table 1 (training cost), Table 5 (AutoAugment transformations) and the subset-size and inverse-scale studies are not recorded. The code link is printed in the reproducibility statement. The ImageNet input size is not stated.'

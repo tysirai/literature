@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: Interleaving Learning, with Application to Neural Architecture Search
+  authors:
+  - Hao Ban
+  - Pengtao Xie
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2103.07018'
+method: Interleaving learning
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: IL-DARTS2nd (cell searched jointly on CIFAR-10 and CIFAR-100)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.88
+  source: Table 2, IL rows (ours)
+  checked: false
+  notes: Printed as top-1 error 17.12. Standard deviation 0.08 over 10 runs.
+- dataset: CIFAR-100
+  method: IL-PDARTS (cell searched jointly on CIFAR-10 and CIFAR-100)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.86
+  source: Table 2, IL rows (ours)
+  checked: false
+  notes: Printed as top-1 error 16.14. Standard deviation 0.17 over 10 runs.
+- dataset: CIFAR-100
+  method: IL-PCDARTS (cell searched jointly on CIFAR-10 and CIFAR-100)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.17
+  source: Table 2, IL rows (ours)
+  checked: false
+  notes: Printed as top-1 error 17.83. Standard deviation 0.14 over 10 runs.
+- dataset: CIFAR-10
+  method: IL-DARTS2nd (cell searched jointly on CIFAR-10 and CIFAR-100)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.38
+  source: Table 3, IL rows (ours)
+  checked: false
+  notes: Printed as top-1 error 2.62. Standard deviation 0.04 over 10 runs.
+- dataset: CIFAR-10
+  method: IL-PCDARTS (cell searched jointly on CIFAR-10 and CIFAR-100)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.45
+  source: Table 3, IL rows (ours)
+  checked: false
+  notes: Printed as top-1 error 2.55. Standard deviation 0.11 over 10 runs.
+- dataset: CIFAR-10
+  method: IL-PDARTS (cell searched jointly on CIFAR-10 and CIFAR-100)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.49
+  source: Table 3, IL rows (ours)
+  checked: false
+  notes: Printed as top-1 error 2.51. Standard deviation 0.10 over 10 runs.
+- dataset: ImageNet-1K
+  method: IL-DARTS2nd-CIFAR10/100 (cell searched on CIFAR-10 and CIFAR-100)
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.5
+  source: Table 4, IL-DARTS2nd-CIFAR10/100 (ours)
+  checked: false
+  notes: Printed as top-1 error 25.5. Top-5 error 8.0 is not recorded.
+- dataset: ImageNet-1K
+  method: IL-PDARTS-CIFAR10/100 (cell searched on CIFAR-10 and CIFAR-100)
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 4, IL-PDARTS-CIFAR10/100 (ours)
+  checked: false
+  notes: Printed as top-1 error 24.1. Top-5 error 7.1 is not recorded.
+notes: Read arXiv v1. Interleaving learning searches the cells of DARTS, P-DARTS and PC-DARTS on CIFAR-10 and CIFAR-100 jointly, and the cells are then trained in full. The rows of the cited methods (marked with an asterisk), the multi-task learning baselines (MTL), the ablations on task order, number of rounds and trade-off, and the search costs are not recorded.

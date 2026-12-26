@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TokenMixup: Efficient Attention-guided Token-level Data Augmentation for Transformers'
+  authors:
+  - Hyeong Kyu Choi
+  - Joonmyung Choi
+  - Hyunwoo J. Kim
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.07562'
+method: TokenMixup
+taxonomy:
+  task: image-classification
+code: https://github.com/mlvlab/TokenMixup
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CCT-7/3x1(1500) + Horizontal TokenMixup
+  protocol_stated: No extra data. Resolution 32. 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.57
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: CCT-7/3x1(1500) + Horizontal TokenMixup
+  protocol_stated: No extra data. Resolution 32. 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.56
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: CCT-7/3x1(1500) + Vertical TokenMixup
+  protocol_stated: No extra data. Resolution 32. 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.78
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: CCT-7/3x1(1500) + Vertical TokenMixup
+  protocol_stated: No extra data. Resolution 32. 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.54
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: CCT-7/3x1(1500) + Horizontal and Vertical TokenMixup
+  protocol_stated: No extra data. Resolution 32. 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.75
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: CCT-7/3x1(1500) + Horizontal and Vertical TokenMixup
+  protocol_stated: No extra data. Resolution 32. 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.57
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16-224 + Horizontal TokenMixup
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.37
+  source: Table 2
+  checked: false
+  notes: Starts from the officially released ViT-B/16 weights (pre-trained on ImageNet-21K, fine-tuned on ImageNet-1K), then fine-tuned further with the augmentation; the number of epochs is not stated.
+- dataset: ImageNet-1K
+  method: ViT-B/16-224 + Vertical TokenMixup
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 2
+  checked: false
+  notes: Starts from the officially released ViT-B/16 weights (pre-trained on ImageNet-21K, fine-tuned on ImageNet-1K), then fine-tuned further with the augmentation; the number of epochs is not stated.
+- dataset: ImageNet-1K
+  method: ViT-B/16-224 + Horizontal and Vertical TokenMixup
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.32
+  source: Table 2
+  checked: false
+  notes: Starts from the officially released ViT-B/16 weights (pre-trained on ImageNet-21K, fine-tuned on ImageNet-1K), then fine-tuned further with the augmentation; the number of epochs is not stated.
+notes: Read arXiv v1. The CIFAR values are called validation accuracies in the paper. The baselines of Tables 1 and 2 (the retrained CCT, the cited ResNet, DenseNet, ViT and other rows) are not recorded, and neither are the top-5 accuracies, the saliency comparison (Table 3), the ablation (Table 4) and the mixup combinations (Table 5).

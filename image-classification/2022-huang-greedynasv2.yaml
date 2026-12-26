@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GreedyNASv2: Greedier Search with a Greedy Path Filter'
+  authors:
+  - Tao Huang
+  - Shan You
+  - Fei Wang
+  - Chen Qian
+  - Changshui Zhang
+  - Xiaogang Wang
+  - Chang Xu
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01160
+  arxiv: '2111.12609'
+method: GreedyNASv2
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: GreedyNASv2-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table 3
+  checked: false
+  notes: Top-5 93.5 in the same row. The training epochs and the search number of Table 3 are supernet settings.
+- dataset: ImageNet-1K
+  method: GreedyNASv2-L
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 3
+  checked: false
+  notes: Res-50-SE search space. Table 10 prints the same value with the same settings. Top-5 95.4 in the same row.
+- dataset: ImageNet-1K
+  method: GreedyNASv2 (MB-SE)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 2
+  checked: false
+  notes: Retraining accuracy (ACC column) of the architecture searched under 330M FLOPs in the MB-SE space.
+- dataset: ImageNet-1K
+  method: GreedyNASv2 (MB-SE+MixConv)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 2
+  checked: false
+  notes: Retraining accuracy (ACC column) of the architecture searched under 330M FLOPs in the MB-SE+MixConv space.
+- dataset: ImageNet-1K
+  method: GreedyNASv2 (MB-SE+MixConv+Shuffle)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table 2
+  checked: false
+  notes: Retraining accuracy (ACC column) in the largest space. The same search space as GreedyNASv2-S of Table 3, which prints 77.5 for it.
+notes: Read arXiv v2. The recorded values are the retrained accuracies of the searched models in Tables 2, 3 and 10. Table 3 also lists the cited NAS methods and handcrafted models, and Table 12 and the NAS-Bench-Macro study (Table 4) are ablations or search-benchmark results; none of these is recorded. The transfer to COCO in Table 11 repeats the two ImageNet values and is not recorded again.

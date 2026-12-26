@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HourNAS: Extremely Fast Neural Architecture Search Through an Hourglass Lens'
+  authors:
+  - Zhaohui Yang
+  - Yunhe Wang
+  - Xinghao Chen
+  - Jianyuan Guo
+  - Wei Zhang
+  - Chao Xu
+  - Chunjing Xu
+  - Dacheng Tao
+  - Chang Xu
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01075
+  arxiv: '2005.14446'
+method: HourNAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: HourNAS-FBNetSS-A
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.1 over three search seeds (Section 4.2).
+- dataset: ImageNet-1K
+  method: HourNAS-FBNetSS-B
+  protocol_stated: No extra data. Resolution not stated. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: HourNAS-EFBNetSS-C
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 1
+  checked: false
+  notes: Searched in the enlarged FBNet search space (Section 4.2).
+- dataset: ImageNet-1K
+  method: HourNAS-EFBNetSS-D
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 1
+  checked: false
+  notes: Searched in the enlarged FBNet search space (Section 4.2).
+- dataset: ImageNet-1K
+  method: HourNAS-MnasNetSS-E
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 1
+  checked: false
+  notes: Searched in the MnasNet search space (Section 4.2).
+- dataset: ImageNet-1K
+  method: HourNAS-EfficientNetSS-F
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 1
+  checked: false
+  notes: Searched in the EfficientNet search space, with Swish and EMA and without AutoAugment (Section 4.2).
+notes: Read arXiv v3. The six HourNAS rows of Table 1 are recorded; all are searched on the ImageNet training set. The CIFAR-10 comparison of the proposal number m (Table 2), the variants without the vital block prior and with Gumbel softmax (Tables 4 and 5) and the most complex models FBNet-Max and EfficientNet-Max (Table 3) are not recorded. The text gives a standard deviation of 0.1 over three search seeds for HourNAS-FBNetSS-A.

@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: '$\mathcal{G}$ -Softmax: Improving Intraclass Compactness and Interclass Separability of Features'
+  authors:
+  - Yan Luo
+  - Yongkang Wong
+  - Mohan Kankanhalli
+  - Qi Zhao
+  year: 2020
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2019.2909737
+  arxiv: '1904.04317'
+method: G-softmax
+taxonomy:
+  task: image-classification
+code: https://gitlab.com/luoyan/gsoftmax
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG-16 + G-softmax
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.46
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 5.54.
+- dataset: CIFAR-10
+  method: DenseNet-100-24 + G-softmax
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.33
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 3.67. The text gives 3.70 for this row.
+- dataset: CIFAR-10
+  method: Wide ResNet-40-14 + G-softmax
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.64
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 3.36.
+- dataset: CIFAR-10
+  method: Wide ResNet-40-14 + G-softmax (malleable learning rates)
+  protocol_stated: No extra data. Resolution 32. Trained for 1100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.86
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 3.14. Malleable learning rates, 1100 epochs.
+- dataset: CIFAR-100
+  method: VGG-16 + G-softmax
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.08
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 24.92.
+- dataset: CIFAR-100
+  method: DenseNet-100-24 + G-softmax
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.11
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 18.89.
+- dataset: CIFAR-100
+  method: Wide ResNet-40-14 + G-softmax
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.59
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 17.41.
+- dataset: CIFAR-100
+  method: Wide ResNet-40-14 + G-softmax (malleable learning rates)
+  protocol_stated: No extra data. Resolution 32. Trained for 1100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.96
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 17.04. Malleable learning rates, 1100 epochs.
+notes: 'Read arXiv v2. The CIFAR models are trained from scratch, and the 1100-epoch row uses malleable learning rates. Not recorded: Tiny ImageNet (Table II, ImageNet pretrained weights), the multi-label results on MS COCO and NUS-WIDE (Table III), the softmax and L-softmax baseline rows and the ablations. The text gives 3.70 for DenseNet with G-softmax on CIFAR-10 and Table I gives 3.67; the table value is recorded.'

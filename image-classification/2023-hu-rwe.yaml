@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: Accelerating multi-objective neural architecture search by random-weight evaluation
+  authors:
+  - Shengran Hu
+  - Ran Cheng
+  - Cheng He
+  - Zhichao Lu
+  - Jing Wang
+  - Miao Zhang
+  year: 2023
+  venue: Complex & Intelligent Systems
+  doi: 10.1007/s40747-021-00594-5
+  arxiv: '2110.05242'
+method: RWE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Micro-S
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.95
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.05. Searched on CIFAR-10 in the micro search space.
+- dataset: CIFAR-10
+  method: Micro-M
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.63
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.37. Searched on CIFAR-10 in the micro search space.
+- dataset: CIFAR-10
+  method: Micro-L
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.02
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.98. Searched on CIFAR-10 in the micro search space.
+- dataset: CIFAR-10
+  method: Macro-L
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.73
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.27. Searched on CIFAR-10 in the macro search space.
+- dataset: ImageNet-1K
+  method: Micro-L (CIFAR-10 search, transferred)
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.4
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 27.6. Searched on CIFAR-10 and transferred to ImageNet with 14 layers and 48 initial channels.
+notes: Read arXiv v1. The cited architectures of Tables 1 and 2 are not recorded, and so are the search stage and the NAS-Bench-301 ablations. The CIFAR-10 rows use cut-out and scheduled path dropout. The ImageNet row is the CIFAR-10 search of Micro-L transferred to ImageNet.

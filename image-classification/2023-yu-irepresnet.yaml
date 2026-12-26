@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficient Re-parameterization Operations Search for Easy-to-Deploy Network Based on Directional Evolutionary Strategy
+  authors:
+  - Xinyi Yu
+  - Xiaowei Wang
+  - Jintao Rong
+  - Mingyang Zhang
+  - Linlin Ou
+  year: 2023
+  venue: Neural Processing Letters
+  doi: 10.1007/s11063-023-11184-6
+  arxiv: '2204.06403'
+method: IrepResNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: IrepResNet-18
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.61
+  source: Table 2
+  checked: false
+  notes: Searched on CIFAR-10 for 500 epochs and retrained on CIFAR-10. Table 5 prints 96.52 for the full setting.
+- dataset: CIFAR-10
+  method: IrepVgg-16
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.65
+  source: Table 2
+  checked: false
+  notes: Table 5 prints 95.64 for the full setting. The text gives 1.02 above RepVGG (94.62), which matches 95.64.
+- dataset: ImageNet-1K
+  method: IrepResNet-18
+  protocol_stated: No extra data. Resolution not stated. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.57
+  source: Table 3
+  checked: false
+  notes: Searched on ImageNet-1K for 100 epochs, then the SuperNet structure was retrained for 120 epochs. Table 4 prints 71.27 for this model.
+- dataset: ImageNet-1K
+  method: IrepResNet-34
+  protocol_stated: No extra data. Resolution not stated. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.91
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: IrepResNet-50
+  protocol_stated: No extra data. Resolution not stated. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.92
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Table 2 and Table 3 are printed with their rows out of line in the text layer; the PDF pages (11 and 12) were read. Table 5 (resource constraints, an ablation) prints 95.64 and 96.52 for the full setting of IRepVGG-16 and IRepResNet-18, which differ from Table 2 (95.65 and 96.61); the Table 2 and Table 3 values are recorded. The NAS baselines (DARTS, P-DARTS, GoldNAS, CARS, DyRep, DDB, RepVGG, RepNAS, ACNet) and the detection results are not recorded. The ImageNet search ran on ImageNet-1K itself, so the protocol is "No extra data". The value 71.27 of Table 4 is not recorded.

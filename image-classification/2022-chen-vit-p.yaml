@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ViT-P: Rethinking Data-efficient Vision Transformers from Locality'
+  authors:
+  - Bin Chen
+  - Ran Wang
+  - Di Ming
+  - Xin Feng
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.02358'
+method: ViT-P
+taxonomy:
+  task: image-classification
+code: https://github.com/freder-chen/vitp
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ViT-P-T/2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.91
+  source: Table 4
+  checked: false
+  notes: Printed as Our-T/2. Params 5.4 M.
+- dataset: CIFAR-10
+  method: ViT-P-S/2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.98
+  source: Table 4
+  checked: false
+  notes: Printed as Our-S/2. Params 21.4 M.
+- dataset: CIFAR-10
+  method: ViT-P-B/2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.2
+  source: Table 4
+  checked: false
+  notes: Printed as Our-B/2. Params 85.3 M.
+- dataset: CIFAR-100
+  method: ViT-P-T/2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 81.36
+  source: Table 4
+  checked: false
+  notes: Printed as Our-T/2. Params 5.4 M.
+- dataset: CIFAR-100
+  method: ViT-P-S/2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 81.93
+  source: Table 4
+  checked: false
+  notes: Printed as Our-S/2. Params 21.4 M.
+- dataset: CIFAR-100
+  method: ViT-P-B/2
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.16
+  source: Table 4
+  checked: false
+  notes: Printed as Our-B/2. Params 85.3 M.
+- dataset: ImageNet-1K
+  method: ViT-P-T/16
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.4
+  source: Table 5
+  checked: false
+  notes: Printed as Our-T/16. Params 6 M. Training hyperparameters as MAE.
+- dataset: ImageNet-1K
+  method: ViT-P-S/16
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 5
+  checked: false
+  notes: Printed as Our-S/16. Params 22 M. Training hyperparameters as MAE.
+- dataset: ImageNet-1K
+  method: ViT-P-B/16
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 5
+  checked: false
+  notes: Printed as Our-B/16. Params 87 M. Training hyperparameters as MAE.
+notes: Read arXiv v1. The paper proposes ViT-P, a single-stage vision transformer with a locality initialization, and its models are printed as Our-T, Our-S and Our-B. Table 4 gives the models trained from scratch on CIFAR-10 and CIFAR-100, and Table 5 gives the ImageNet results. Tables 1 to 3 are ablations on CIFAR and are not recorded, and the cited Convnet, Swin, NesT, DeiT, ResNet and RegNetY rows are not recorded. The ViT-B/16 row of Table 5 is an MAE implementation and is not recorded.

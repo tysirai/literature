@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Self-Contrastive Learning: Single-Viewed Supervised Contrastive Framework Using Sub-network'
+  authors:
+  - Sangmin Bae
+  - Sungnyun Kim
+  - Jongwoo Ko
+  - Gihun Lee
+  - Seungjong Noh
+  - Se-Young Yun
+  year: 2023
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v37i1.25091
+  arxiv: '2106.15499'
+method: SelfCon
+taxonomy:
+  task: image-classification
+code: https://github.com/raymin0223/self-contrastive-learning
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18
+  protocol_stated: No extra data. Resolution 32. Linear classifier on the frozen encoder. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.3
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.2.
+- dataset: CIFAR-100
+  method: ResNet-18
+  protocol_stated: No extra data. Resolution 32. Linear classifier on the frozen encoder. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.1.
+- dataset: CIFAR-10
+  method: ResNet-50
+  protocol_stated: No extra data. Resolution 32. Linear classifier on the frozen encoder. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.7
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.2.
+- dataset: CIFAR-100
+  method: ResNet-50
+  protocol_stated: No extra data. Resolution 32. Linear classifier on the frozen encoder. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.3.
+- dataset: ImageNet-1K
+  method: ResNet-18
+  protocol_stated: No extra data. Resolution 224. Linear classifier on the frozen encoder. 800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-34
+  protocol_stated: No extra data. Resolution 224. Linear classifier on the frozen encoder. 800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50
+  protocol_stated: No extra data. Resolution 224. Linear classifier on the frozen encoder. 800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 2
+  checked: false
+notes: Read arXiv v6. The rows are the SelfCon row of the linear evaluation tables, which is the paper's own method, and the cited CE and SupCon rows are not recorded. Tiny-ImageNet, ImageNet-100, the ensemble and sub-network rows, the 1-stage and unsupervised results, and the downstream tasks are not recorded. The ImageNet values of Table 2 are printed without a deviation.

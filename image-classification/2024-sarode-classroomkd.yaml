@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Classroom-Inspired Multi-Mentor Distillation with Adaptive Learning Strategies
+  authors:
+  - Shalini Sarode
+  - Muhammad Saif Ullah Khan
+  - Tahira Shehzadi
+  - Didier Stricker
+  - Muhammad Zeshan Afzal
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.20237'
+method: ClassroomKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WR16x2 + ClassroomKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WR40x2 and peers. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.74
+  source: Table 2 (a), Same Archs, WR40x2 to WR16x2
+  checked: false
+  notes: Offline multi-mentor distillation with a complete classroom in the appendix. The student is WRN-16-2.
+- dataset: CIFAR-100
+  method: R20 + ClassroomKD (teacher R110)
+  protocol_stated: No extra data. Resolution 32. Distillation from R110 and peers. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.06
+  source: Table 2 (a), Same Archs, R110 to R20
+  checked: false
+  notes: Offline multi-mentor distillation with a complete classroom in the appendix. The student is ResNet-20.
+- dataset: CIFAR-100
+  method: R20 + ClassroomKD (teacher R56)
+  protocol_stated: No extra data. Resolution 32. Distillation from R56 and peers. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.13
+  source: Table 2 (a), Same Archs, R56 to R20
+  checked: false
+  notes: Offline multi-mentor distillation with a complete classroom in the appendix. The student is ResNet-20.
+- dataset: CIFAR-100
+  method: VGG8 + ClassroomKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13 and peers. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.29
+  source: Table 2 (a), Same Archs, VGG13 to VGG8
+  checked: false
+  notes: Offline multi-mentor distillation with a complete classroom in the appendix.
+- dataset: CIFAR-100
+  method: MobileNetV2 + ClassroomKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13 and peers. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.26
+  source: Table 2 (a), Mixed Archs, VGG13 to MBV2
+  checked: false
+  notes: Offline multi-mentor distillation with mixed architectures; the classroom is in the appendix.
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + ClassroomKD
+  protocol_stated: No extra data. Resolution 32. Distillation from W-40x2 and peers. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.81
+  source: Table 2 (a), Mixed Archs, W-40x2 to SN-V1
+  checked: false
+  notes: Offline multi-mentor distillation with mixed architectures; the classroom is in the appendix.
+- dataset: ImageNet-1K
+  method: ResNet-18 + ClassroomKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34 and four peers. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.49
+  source: Table 2 (b), Ours
+  checked: false
+  notes: Teacher R34, student R18, 4 peers. The student baseline without distillation (NOKD) is 69.75 in the same table; SHAKE, the online method, is 72.07 and higher, as the paper states. The metric is not named in Table 2 (b); the caption of part (a) says top-1 accuracy, and the table is read as top-1.
+notes: 'Read arXiv v2. The paper proposes ClassroomKD, an offline multi-mentor distillation that ranks mentors per sample and adapts the temperature. The recorded rows are the student results of ClassroomKD in Table 2 (a) on CIFAR-100 with a teacher and peers, and in Table 2 (b) on ImageNet with a ResNet-34 teacher and four peers. Table 1 (single-teacher distillation on CIFAR-100, with the paper''s own rows) is not recorded because of the twelve-row limit: the main multi-mentor table is kept; Table 1 is the other table. Not recorded: the pose estimation results (Table 2 (c), not classification), the ablations and mentor studies (Tables 3 to 6), the distilled CIFAR-100 dataset study (Table 8), and the mentor accuracies of Table 7, which are the accuracies of the pre-trained mentors.'

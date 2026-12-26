@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'evMLP: An Efficient Event-Driven MLP Architecture for Vision'
+  authors:
+  - Zhentan Zheng
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.01927'
+  coverage: partial
+method: evMLP
+taxonomy:
+  task: image-classification
+code: https://github.com/i-evi/evMLP
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: evMLP
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: evMLP-C
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.8
+  source: Table 4
+  checked: false
+  notes: Parameter-efficient variant of evMLP with 12.40M parameters, trained with the same recipe.
+- dataset: ImageNet-1K
+  method: evMLP (distilled)
+  protocol_stated: No extra data. Resolution 224. Distillation from EfficientNetV2-S. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 3
+  checked: false
+  notes: Distilled with the CNN teacher as printed in Table 3.
+- dataset: ImageNet-1K
+  method: evMLP800ep (distilled)
+  protocol_stated: No extra data. Resolution 224. Distillation from EfficientNetV2-S. 800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 3
+  checked: false
+  notes: Trained for 800 epochs; the paper says this row is not directly comparable with the 300-epoch rows.
+notes: Read arXiv v3. The paper also reports video experiments on UCF101, UCF-Crime and MSVD, and throughput measurements, which are not recorded. The rows are the ImageNet-1K classification results of the paper's own models, and the cited models of Tables 2 and 3 are not recorded.

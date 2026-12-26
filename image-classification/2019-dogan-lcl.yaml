@@ -1,0 +1,141 @@
+schema: literature/1
+paper:
+  type: method
+  title: Label-similarity Curriculum Learning
+  authors:
+  - Urun Dogan
+  - Aniket Anand Deshmukh
+  - Marcin Machura
+  - Christian Igel
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.06902'
+method: Label-similarity curriculum learning (LCL)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + LCL, cooling 0.9
+  protocol_stated: No extra data. Resolution not stated. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.71
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + LCL, cooling 0.99
+  protocol_stated: No extra data. Resolution not stated. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.75
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + LCL, cooling 0.999
+  protocol_stated: No extra data. Resolution not stated. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.89
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNeXt-101 + LCL, cooling 0.9
+  protocol_stated: No extra data. Resolution not stated. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.31
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNeXt-101 + LCL, cooling 0.99
+  protocol_stated: No extra data. Resolution not stated. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNeXt-101 + LCL, cooling 0.999
+  protocol_stated: No extra data. Resolution not stated. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.64
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: SENet-154 + LCL, cooling 0.9
+  protocol_stated: No extra data. Resolution not stated. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.11
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: SENet-154 + LCL, cooling 0.99
+  protocol_stated: No extra data. Resolution not stated. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.03
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: SENet-154 + LCL, cooling 0.999
+  protocol_stated: No extra data. Resolution not stated. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.21
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: WRN + LCL, cooling 0.9
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.17
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: WRN + LCL, cooling 0.99
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.15
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: WRN + LCL, cooling 0.999
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.25
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: DenseNet-BC + LCL, cooling 0.9
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.96
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: DenseNet-BC + LCL, cooling 0.99
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.11
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: DenseNet-BC + LCL, cooling 0.999
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 5
+  checked: false
+notes: Read arXiv v2. The paper proposes label-similarity curriculum learning (LCL) and reports, for each backbone, the values of the three cooling settings; only the full training sets (DR 100%) of ImageNet and CIFAR-100 are recorded, and the 5, 10 and 20 percent subsets, the AWA2, CUB and NABirds results, and the top-5 tables are not recorded. The baselines (SL, LS, KD, CN, DML) are not recorded. The epochs and the test resolution of the ImageNet and CIFAR-100 runs are not stated here, and the ImageNet runs use distributed SGD with Horovod. The word embedding of the labels is a doc2vec model trained on Wikipedia text, which is text and not extra image data.

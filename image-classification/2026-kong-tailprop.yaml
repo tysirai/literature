@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TailProp: content-adaptive light- and heavy-tailed propagation for vision'
+  authors:
+  - Jiahao Kong
+  - Zihan Li
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2609.11081'
+method: TailProp
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: TailProp-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 1, TailProp-T row
+  checked: false
+  notes: 29M parameters, 4.5 GFLOPs, 1468 images/s on an NVIDIA A100 80GB.
+- dataset: ImageNet-1K
+  method: TailProp-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 1, TailProp-S row
+  checked: false
+  notes: 50M parameters, 8.0 GFLOPs, 927 images/s on an NVIDIA A100 80GB.
+- dataset: ImageNet-1K
+  method: TailProp-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 1, TailProp-B row
+  checked: false
+  notes: 68M parameters, 11.0 GFLOPs, 639 images/s on an NVIDIA A100 80GB.
+notes: Read arXiv v1, a preprint marked as work in progress. Table 1 is the main ImageNet-1K table; the TailProp rows are recorded and the other methods in it are not. Detection and segmentation (Tables 2 and 3), robustness on ImageNet-Sketch and ImageNet-A (Table 4) and the core ablation (Table 5) are not recorded. The paper gives its 300-epoch main runs in Appendix D.

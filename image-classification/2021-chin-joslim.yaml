@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Joslim: Joint Widths and Weights Optimization for Slimmable Neural Networks'
+  authors:
+  - Ting-Wu Chin
+  - Ari S. Morcos
+  - Diana Marculescu
+  year: 2021
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-86523-8_8
+  arxiv: '2007.11752'
+method: Joslim
+taxonomy:
+  task: image-classification
+code: https://github.com/cmu-enyac/Joslim
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Joslim MobileNetV2, 59 MFLOPs
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.5
+  source: Table 1, MobileNetV2 panel, Joslim column
+  checked: false
+- dataset: ImageNet-1K
+  method: Joslim MobileNetV2, 84 MFLOPs
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 64.6
+  source: Table 1, MobileNetV2 panel, Joslim column
+  checked: false
+- dataset: ImageNet-1K
+  method: Joslim MobileNetV2, 102 MFLOPs
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.5
+  source: Table 1, MobileNetV2 panel, Joslim column
+  checked: false
+- dataset: ImageNet-1K
+  method: Joslim MobileNetV2, 136 MFLOPs
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.2
+  source: Table 1, MobileNetV2 panel, Joslim column
+  checked: false
+- dataset: ImageNet-1K
+  method: Joslim MobileNetV2, 149 MFLOPs
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.1
+  source: Table 1, MobileNetV2 panel, Joslim column
+  checked: false
+- dataset: ImageNet-1K
+  method: Joslim MobileNetV2, 169 MFLOPs
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.9
+  source: Table 1, MobileNetV2 panel, Joslim column
+  checked: false
+- dataset: ImageNet-1K
+  method: Joslim MobileNetV2, 212 MFLOPs
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.6
+  source: Table 1, MobileNetV2 panel, Joslim column
+  checked: false
+- dataset: ImageNet-1K
+  method: Joslim MobileNetV2, 300 MFLOPs
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.1
+  source: Table 1, MobileNetV2 panel, Joslim column
+  checked: false
+notes: Read arXiv v4. Table 1 has three ImageNet-1K panels (MobileNetV2, MobileNetV3, ResNet18) of eight Joslim rows each. The eight MobileNetV2 rows are recorded, because the text centers on that network, and the other sixteen are left out to keep the test set within 12 rows. Each row is one width of a slimmable network trained once with shared weights, so the rows are the paper's own networks at the printed sizes. The CIFAR-10 and CIFAR-100 results are only plotted in Figure 2 and are not recorded; the Slim and BigNAS columns are baselines.

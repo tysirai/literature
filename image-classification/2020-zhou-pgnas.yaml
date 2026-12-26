@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: Posterior-Guided Neural Architecture Search
+  authors:
+  - Yizhou Zhou
+  - Xiaoyan Sun
+  - Chong Luo
+  - Zheng-Jun Zha
+  - Wenjun Zeng
+  year: 2020
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v34i04.6181
+  arxiv: '1906.09557'
+method: PGNAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PGNAS-MI
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.94
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.06. Weights from the search without fine-tuning, which is the method. 6.5 GPU days, 33.4M parameters, 1500 candidates.
+- dataset: CIFAR-10
+  method: PGNAS-MI* (10000 sampled candidates)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.02
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.98. The asterisk marks the architecture searched by sampling 10000 candidates. 11.1 GPU days, 32.8M parameters. Weights from the search without fine-tuning.
+- dataset: CIFAR-100
+  method: PGNAS-MI
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.72
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 14.28. Weights from the search without fine-tuning. 11 GPU days, 46.4M parameters.
+- dataset: ImageNet-1K
+  method: PGNAS-D-121
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 8
+  checked: false
+  notes: Printed as top-1 error 24.8. Searched directly on ImageNet and not fine-tuned after the search. 26 GPU days, 6.6M parameters. The column is Error(%)(Top1/Top5); the first value is taken.
+- dataset: ImageNet-1K
+  method: PGNAS-R-50
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.27
+  source: Table 9
+  checked: false
+  notes: Printed as top-1 error 22.73. The Error column of Table 9 has no top-1 or top-5 label; read as top-1, since the text gives the gain over ResNet50 (23.96) as 1.23 points, which matches top-1 errors. Inflated search space; weights from the search without fine-tuning.
+notes: 'Read arXiv v2. The CIFAR-10, CIFAR-100 and ImageNet rows are the networks found by PGNAS. They are not fine-tuned after the search, which is the method (captions of Tables 1, 2 and 8), so these are its final results. Not recorded: the ablation tables (3 to 7), the PGNAS-MI with constant L2 term row of Table 2 (a variant of the method used in the comparison), the baseline rows, and the Inflated ResNet-50 row of Table 9.'

@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DiT: Efficient Vision Transformers with Dynamic Token Routing'
+  authors:
+  - Yuchen Ma
+  - Zhengcong Fei
+  - Junshi Huang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2308.03409'
+method: DiT
+taxonomy:
+  task: image-classification
+code: https://github.com/Maycbj/DiT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DiT-B1
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 1
+  checked: false
+  notes: Average GFLOPs 2.0 over several experiments, as the paper notes for DiT.
+- dataset: ImageNet-1K
+  method: DiT-B2
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 1
+  checked: false
+  notes: Average GFLOPs 3.8 over several experiments, as the paper notes for DiT.
+- dataset: ImageNet-1K
+  method: DiT-B3
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 1
+  checked: false
+  notes: Average GFLOPs 6.8 over several experiments, as the paper notes for DiT.
+- dataset: ImageNet-1K
+  method: DiT-B4
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 1
+  checked: false
+  notes: Average GFLOPs 9.9 over several experiments, as the paper notes for DiT.
+- dataset: ImageNet-1K
+  method: DiT-B5
+  protocol_stated: No extra data. Resolution 224. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 1
+  checked: false
+  notes: Average GFLOPs 10.3 over several experiments, as the paper notes for DiT.
+notes: Read arXiv v2. Section 4.1 says the models are evaluated with the top-1 error, but Table 1 and the introduction print top-1 accuracy (84.8% top-1 Acc.); the values are recorded as printed. The dynamic token routing gives an average cost per image, given in the result notes. Detection and instance segmentation (Table 3), semantic segmentation (Table 5) and ablations (Tables 6 to 8) are not recorded.

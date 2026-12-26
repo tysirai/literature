@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Accelerating Evolutionary Neural Architecture Search via Multifidelity Evaluation
+  authors:
+  - Shangshang Yang
+  - Ye Tian
+  - Xiaoshu Xiang
+  - Shichen Peng
+  - Xingyi Zhang
+  year: 2022
+  venue: IEEE Transactions on Cognitive and Developmental Systems
+  doi: 10.1109/tcds.2022.3179482
+  arxiv: '2108.04541'
+method: MFENAS
+taxonomy:
+  task: image-classification
+code: https://github.com/DevilYangS/MFENAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MFENAS
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.61
+  source: Table IV
+  checked: false
+  notes: Printed as top-1 error 2.39. The architecture was searched on CIFAR-10.
+- dataset: CIFAR-100
+  method: MFENAS
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.58
+  source: Table V
+  checked: false
+  notes: Printed as top-1 error 16.42. The architecture was searched on CIFAR-10 and transferred to CIFAR-100.
+- dataset: ImageNet-1K
+  method: MFENAS
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.94
+  source: Table VI
+  checked: false
+  notes: Printed as top-1 error 26.06. The architecture was searched on CIFAR-10 and transferred to ImageNet. The test set is the validation set of ImageNet.
+notes: Read arXiv v1. MFENAS(baseline), the same framework without multi-fidelity evaluation, is a comparison inside the paper (Tables III and VII) and is not recorded, and neither are the rows of the 22 competitors. The values are accuracies computed from the printed top-1 errors. The parameters and the search costs of Table III are not part of the values.

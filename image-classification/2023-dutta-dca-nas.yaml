@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Search-time Efficient Device Constraints-Aware Neural Architecture Search
+  authors:
+  - Oshin Dutta
+  - Tanu Kanvar
+  - Sumeet Agarwal
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2307.04443'
+method: DCA-NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DCA-NAS
+  protocol_stated: No extra data. Resolution 224. Training 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.1. Searched on CIFAR-10 and evaluated on ImageNet-1K, as the table label says.
+- dataset: ImageNet-1K
+  method: DCA-NAS-5.5M
+  protocol_stated: No extra data. Resolution 224. Training 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.4. Searched on ImageNet-1K, as the (Imagenet) label says.
+- dataset: CIFAR-10
+  method: DCA-NAS-3.5M
+  protocol_stated: No extra data. Resolution 32. Training 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.2
+  source: Table 1
+  checked: false
+  notes: Searched on CIFAR-10. Deviation of plus or minus 0.09 printed after the value. Column headed Accuracy (%) without top-1 or top-5, taken as top-1.
+notes: Read arXiv v1. The table of ImageNet-1K gives the top-1 error and is recorded as 100 minus the error. Tiny ImageNet results (Table 1), the NAS-Bench-201 results and the DARTS search comparisons are not recorded, as are the other methods in Table 2. Evaluation on ImageNet-1K resizes the input from 224 to 28 with strided convolutions; the input size is taken as 224.

@@ -1,0 +1,108 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Model Generalization by Agreement of Learned Representations from Data Augmentation
+  authors:
+  - Rowel Atienza
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.10536'
+method: AgMax
+taxonomy:
+  task: image-classification
+code: https://github.com/roatienza/agmax
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WideResNet-40-2 + AgMax
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.6
+  source: Table 2
+  checked: false
+  notes: Standard augmentation row of the AgMax block.
+- dataset: CIFAR-10
+  method: WideResNet-28-10 + AgMax
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.4
+  source: Table 2
+  checked: false
+  notes: Standard augmentation row of the AgMax block.
+- dataset: CIFAR-100
+  method: WideResNet-40-2 + AgMax
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 2
+  checked: false
+  notes: Standard augmentation row of the AgMax block.
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + AgMax
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 2
+  checked: false
+  notes: Standard augmentation row of the AgMax block.
+- dataset: ImageNet-1K
+  method: ResNet50 + AgMax
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 2
+  checked: false
+  notes: Standard augmentation row of the AgMax block; also Table 1.
+- dataset: ImageNet-1K
+  method: ResNet50 + AgMax
+  protocol_stated: No extra data. Resolution 224. 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 2
+  checked: false
+  notes: Standard augmentation row of the AgMax block.
+- dataset: ImageNet-1K
+  method: ResNet101 + AgMax
+  protocol_stated: No extra data. Resolution 224. 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 9
+  checked: false
+  notes: AgMax-MI (column AM) with standard augmentation.
+- dataset: ImageNet-1K
+  method: RegNetX-200MF + AgMax
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.1
+  source: Table 9
+  checked: false
+  notes: AgMax-MI (column AM) with standard augmentation.
+- dataset: ImageNet-1K
+  method: RegNetY-400MF + AgMax
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 9
+  checked: false
+  notes: AgMax-MI (column AM) with standard augmentation.
+- dataset: ImageNet-1K
+  method: EfficientNet-B0 + AgMax-MSE
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 9
+  checked: false
+  notes: The caption of Table 9 calls this column AgMax-MSE, not AgMax-MI.
+notes: Read arXiv v1. The paper proposes AgMax, a regularizer that maximizes the mutual information between the predictions for two augmented views of one image. One row per backbone is recorded, with the standard augmentation; the rows with CutOut, MixUp, CutMix and AutoAugment (Tables 1, 2 and 9), the baselines, the label smoothing comparison, the robustness and detection results, and the other agreement functions are not recorded.

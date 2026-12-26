@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: Accelerating Neural Architecture Search via Proxy Data
+  authors:
+  - Byunggook Na
+  - Jisoo Mok
+  - Hyeokjun Choe
+  - Sungroh Yoon
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.04784'
+method: Proxy data selection
+taxonomy:
+  task: image-classification
+code: https://github.com/nabk89/NAS-with-Proxy-data
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DARTS + proposed selection (searched on ImageNet)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.6. Searched on ImageNet with the proposed selection (128K proxy images). Same architecture as the Introduction result on ImageNet.
+- dataset: ImageNet-1K
+  method: PC-DARTS + proposed selection (searched on ImageNet)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.3. Searched on ImageNet with the proposed selection.
+- dataset: CIFAR-10
+  method: DARTS + proposed selection
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.06
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.94. Searched on a 5K proxy subset of CIFAR-10.
+- dataset: CIFAR-10
+  method: PC-DARTS + proposed selection
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.09
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.91. Searched on a 5K proxy subset of CIFAR-10.
+- dataset: CIFAR-10
+  method: EcoDARTS-c4r2 + proposed selection
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.19
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.81. Searched on a 5K proxy subset of CIFAR-10.
+- dataset: CIFAR-10
+  method: SDARTS-RS + proposed selection
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.17
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.83. Searched on a 5K proxy subset of CIFAR-10.
+- dataset: CIFAR-10
+  method: SGAS-Cri.1 + proposed selection
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.28
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.72. Searched on a 5K proxy subset of CIFAR-10.
+- dataset: CIFAR-10
+  method: DARTS + proposed selection (searched on ImageNet)
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.6
+  source: Table A3, last row; also the abstract
+  checked: false
+  notes: Printed as top-1 error 2.4. The architecture was searched on ImageNet and trained on CIFAR-10.
+notes: Read arXiv v1. The proxy selections are computed with models trained on the target data (CIFAR-10) or with the ImageNet torchvision ResNet-50, so no extra data is used. The ImageNet rows are trained for 250 epochs on the full training set, and the CIFAR-10 rows for 600 epochs. Table 1 (proxy sizes), Table 3 (restricted search spaces with varying proxy fractions), Table A1 (search-benchmark lookups) and the other appendix tables are not recorded.

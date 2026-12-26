@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: Margin-Based Regularization and Selective Sampling in Deep Neural Networks
+  authors:
+  - Berry Weinstein
+  - Shai Fine
+  - Yacov Hel-Or
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2009.06011'
+method: MMR
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-44 + MMR
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.83
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: VGG + MMR
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.34
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-10 + auto-augment + cutout + MMR
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.52
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: VGG + auto-augment + cutout + MMR
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 74.19
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet + MMR
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.44
+  source: Table 1
+  checked: false
+  notes: The caption gives top-1 for CIFAR only; the ImageNet column is read as top-1.
+notes: Read arXiv v1. The rows are the Our MMR column of Table 1, one per backbone and dataset; the baseline values, the NLP results and the selection results of Figures 2 and 3 are not recorded. The text says WRN-28-20 for the CIFAR-100 gain of 5.77 percent, but Table 1 names WRN-28-10 for that row; the table is read here.

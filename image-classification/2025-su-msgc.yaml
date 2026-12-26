@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: Boosting Convolutional Neural Networks With Middle Spectrum Grouped Convolution
+  authors:
+  - Zhuo Su
+  - Jiehua Zhang
+  - Tianpeng Liu
+  - Zhen Liu
+  - Shuanghui Zhang
+  - Matti Pietikäinen
+  - Li Liu
+  year: 2025
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2024.3355489
+  arxiv: '2304.06305'
+method: MSGC
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + MSGC
+  protocol_stated: Extra data not stated. Resolution not stated. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.51
+  source: Table II, ResNet-18 block, row MSGC (ImageNet section IV-A); the same numbers in Table III
+  checked: false
+  notes: Baseline 69.76 in the same row, change +1.75. MAC 0.88B, MAC reduction 51.3%. Top-1 of the pruned model, not the baseline. Top-5 not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 + MSGC
+  protocol_stated: Extra data not stated. Resolution not stated. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.76
+  source: Table II, ResNet-50 block, row MSGC (ImageNet section IV-A); the same numbers in Table III
+  checked: false
+  notes: Baseline 76.13 in the same row, change +0.63. MAC 1.89B, MAC reduction 53.8%. Top-1 of the pruned model, not the baseline. Top-5 not recorded.
+- dataset: ImageNet-1K
+  method: MobileNetV2 + MSGC
+  protocol_stated: Extra data not stated. Resolution not stated. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.59
+  source: Table II, MobileNetV2 block, row MSGC (ImageNet section IV-A); the same numbers in Table III
+  checked: false
+  notes: Baseline 71.88 in the same row, change +0.71. MAC 197M, MAC reduction 35.8%. Top-1 of the pruned model, not the baseline. Top-5 not recorded.
+- dataset: ImageNet-1K
+  method: CondenseNet + MSGC
+  protocol_stated: Extra data not stated. Resolution not stated. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table V (ImageNet section IV-A; the CondenseNet row is printed as CondenseNet-MSGC)
+  checked: false
+  notes: MAC 523M. The paper's own MSGC variant of CondenseNet, the LGC module of CondenseNet replaced by MSGC. The other CondenseNet rows of Table V are not recorded. Top-5 92.2 not recorded.
+notes: 'Read arXiv v1. The paper is a plug-in module for pre-trained backbones: the training setup starts from the pre-trained weights of the backbone (Section IV-A), and the data of those weights is not named, so the protocol says Extra data not stated. Not recorded: the MSGC w/o Attention rows of Tables II and III (a variant without the attention MLPs, read as an ablation), the prior methods'' rows, the COCO detection results of Table IV, and the ablations of Tables VI to IX. The paper has no CIFAR results.'

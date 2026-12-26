@@ -1,0 +1,31 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MALI: A memory efficient and reverse accurate integrator for Neural ODEs'
+  authors:
+  - Juntang Zhuang
+  - Nicha C. Dvornek
+  - Sekhar Tatikonda
+  - James S. Duncan
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2102.04668'
+  coverage: partial
+method: MALI
+taxonomy:
+  task: image-classification
+code: https://github.com/juntang-zhuang/TorchDiffEqPack
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Neural-ODE18
+  protocol_stated: No extra data. Resolution 256. Trained for 80 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.59
+  source: Table 2 (MALI row, stepsize 0.25); also in Appendix B.1.2
+  checked: false
+  notes: Neural ODE built from ResNet-18, trained with MALI at fixed stepsize 0.25 and tested with the same stepsize.
+notes: Read arXiv v2. The paper proposes a gradient integrator for Neural ODEs, and image classification is one of its application areas (coverage partial). The only recorded value is the accuracy of the Neural ODE trained with MALI at the stepsize it was trained with; the ResNet-18 baseline, the other test solvers of Table 2 and the rounded "70%" of the text are not recorded. The paper does not state the number of classes of its ImageNet experiment.

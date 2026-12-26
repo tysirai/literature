@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Study on Transformer Configuration and Training Objective
+  authors:
+  - Fuzhao Xue
+  - Jianghai Chen
+  - Aixin Sun
+  - Xiaozhe Ren
+  - Zangwei Zheng
+  - Xiaoxin He
+  - Yongming Chen
+  - Xin Jiang
+  - Yang You
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.10505'
+method: Bamboo
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Bamboo-Base
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 1600 epochs, fine-tuning 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Bamboo-Large
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-training 800 epochs, fine-tuning 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Bamboo-Huge
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuning 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.1
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. The MAE baseline rows and the other rows of Table 3, the GLUE results of Table 4 and the scaling curves of Figure 4 are not recorded. The ImageNet-1K rows are the Bamboo configurations trained with masked autoencoder pre-training on ImageNet-1K, and the paper does not state the pre-training epochs of the huge model in the parts read.

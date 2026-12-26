@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Img2Vec: A Teacher of High Token-Diversity Helps Masked AutoEncoders'
+  authors:
+  - Heng Pan
+  - Chenyang Liu
+  - Wenxiao Wang
+  - Li Yuan
+  - Hongfa Wang
+  - Zhifeng Li
+  - Wei Liu
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2304.12535'
+method: Img2Vec
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Img2Vec ViT-B
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 2
+  checked: false
+  notes: Top-1 fine-tuning accuracy in the column ViT-B of Table 2.
+- dataset: ImageNet-1K
+  method: Img2Vec ViT-L
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 2
+  checked: false
+  notes: Top-1 fine-tuning accuracy in the column ViT-L of Table 2.
+- dataset: ImageNet-1K
+  method: Img2Vec ViT-H
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 2
+  checked: false
+  notes: Top-1 fine-tuning accuracy in the column ViT-H of Table 2.
+notes: Read arXiv v1. The linear probing result (75.8 with ViT-B) is not recorded, and so are the rows of the compared methods in Table 2, the COCO and ADE20K transfer results and the ablations of Tables 1, 3 and 4. The fine-tuning length is not stated in the text that was read.

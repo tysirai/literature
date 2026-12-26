@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Bytes Are All You Need: Transformers Operating Directly On File Bytes'
+  authors:
+  - Maxwell Horton
+  - Sachin Mehta
+  - Ali Farhadi
+  - Mohammad Rastegari
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2306.00238'
+method: ByteFormer
+taxonomy:
+  task: image-classification
+code: https://github.com/apple/corenet/tree/main/projects/byteformer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: BF-Ti (TIFF files)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.33
+  source: Table 1a
+  checked: false
+- dataset: ImageNet-1K
+  method: BF-Ti (fHWC input)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.06
+  source: Table 1a
+  checked: false
+- dataset: ImageNet-1K
+  method: BF-Ti (fCHW input)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.65
+  source: Table 1a
+  checked: false
+- dataset: ImageNet-1K
+  method: BF-Ti (PNG files)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.94
+  source: Table 1a
+  checked: false
+- dataset: ImageNet-1K
+  method: BF-Ti (JPEG files)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.92
+  source: Table 1a
+  checked: false
+  notes: Convolution kernel size k = 8 for JPEG, as stated in the text.
+notes: Read arXiv v2. ByteFormer classifies the file bytes of ImageNet images, so each row names the input format of its tiny model BF-Ti. The paper prints 77.33 for the TIFF model in Table 1a and 77.27 for the same model in Table 1b and Table 5, and both are recorded. The ablations (Tables 2 and 4), the masking and obfuscation experiments (Figures 5 and 6), the speech results, the masking variants of Table 5 and the cited or re-run ViT, Perceiver and other models are not recorded. Only 77.33, the value of the abstract, is recorded for the TIFF model.

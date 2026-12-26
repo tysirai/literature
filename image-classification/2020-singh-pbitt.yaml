@@ -1,0 +1,101 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Passive Batch Injection Training Technique: Boosting Network Performance by Injecting Mini-Batches from a different Data Distribution'
+  authors:
+  - Pravendra Singh
+  - Pratik Mazumder
+  - Vinay P. Namboodiri
+  year: 2020
+  venue: International Joint Conference on Neural Networks (IJCNN)
+  doi: 10.1109/ijcnn48605.2020.9206622
+  arxiv: '2006.04406'
+method: PBITT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + PBITT
+  protocol_stated: 'Extra data: CIFAR-100. Resolution 224. 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.8
+  source: Table I
+  checked: false
+  notes: Single-crop accuracy. Passive dataset CIFAR-100, g = 100. Top-5 not recorded.
+- dataset: ImageNet-1K
+  method: WideResNet-18-2 + PBITT
+  protocol_stated: 'Extra data: CIFAR-100. Resolution 224. 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table I
+  checked: false
+  notes: Single-crop accuracy. Passive dataset CIFAR-100, g = 100. Top-5 not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 + PBITT
+  protocol_stated: 'Extra data: SVHN. Resolution 224. 120 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table VI
+  checked: false
+  notes: Passive dataset SVHN, g = 100, as the table caption says. Table VI also gives 76.8 with CIFAR-100, the same value as Table I.
+- dataset: CIFAR-10
+  method: ResNet-56 + PBITT
+  protocol_stated: 'Extra data: SVHN. Resolution 32. 250 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 94.4
+  source: Table II
+  checked: false
+  notes: Passive dataset SVHN, g = 100.
+- dataset: CIFAR-10
+  method: WideResNet-22-10 + PBITT
+  protocol_stated: 'Extra data: SVHN. Resolution 32. 250 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.0
+  source: Table II
+  checked: false
+  notes: Passive dataset SVHN, g = 100.
+- dataset: CIFAR-10
+  method: VGG-16 + PBITT
+  protocol_stated: 'Extra data: SVHN. Resolution 32. 250 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 94.1
+  source: Table II
+  checked: false
+  notes: Passive dataset SVHN, g = 100.
+- dataset: CIFAR-100
+  method: ResNet-56 + PBITT
+  protocol_stated: 'Extra data: SVHN. Resolution 32. 250 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 71.7
+  source: Table II
+  checked: false
+  notes: Passive dataset SVHN, g = 100.
+- dataset: CIFAR-100
+  method: WideResNet-22-10 + PBITT
+  protocol_stated: 'Extra data: SVHN. Resolution 32. 250 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table II
+  checked: false
+  notes: Passive dataset SVHN, g = 100.
+- dataset: CIFAR-100
+  method: VGG-16 + PBITT
+  protocol_stated: 'Extra data: SVHN. Resolution 32. 250 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table II
+  checked: false
+  notes: Passive dataset SVHN, g = 100.
+notes: Read arXiv v1. The baseline and SRIP rows of Tables I and II, the g = 1 rows, the detection results (Table III) and the ablations (Tables IV, V and VII) are not recorded. The passive dataset is extra data in every row, so each row names it.

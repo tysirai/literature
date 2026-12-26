@@ -1,0 +1,114 @@
+schema: literature/1
+paper:
+  type: method
+  title: Local Patch AutoAugment With Multi-Agent Collaboration
+  authors:
+  - Shiqi Lin
+  - Tao Yu
+  - Ruoyu Feng
+  - Xin Li
+  - Xiaoyuan Yu
+  - Lei Xiao
+  - Zhibo Chen
+  year: 2024
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2023.3270635
+  arxiv: '2103.11099'
+method: Patch AutoAugment
+taxonomy:
+  task: image-classification
+code: https://github.com/LinShiqi047/PatchAutoAugment
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-10 + PAA
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.1.
+- dataset: CIFAR-10
+  method: SS(26 2x32d) + PAA
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.6
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.1.
+- dataset: CIFAR-10
+  method: SS(26 2x96d) + PAA
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.1.
+- dataset: CIFAR-10
+  method: SS(26 2x112d) + PAA
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.1.
+- dataset: CIFAR-10
+  method: Pyramid+SD + PAA
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.6
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.1.
+- dataset: CIFAR-100
+  method: WRN-28-10 + PAA
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.3.
+- dataset: CIFAR-100
+  method: SS(26 2x96d) + PAA
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.2.
+- dataset: CIFAR-100
+  method: Pyramid+SD + PAA
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.2
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.1.
+- dataset: ImageNet-1K
+  method: ResNet-50 + PAA
+  protocol_stated: No extra data. Resolution 224. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 2
+  checked: false
+  notes: Top-1 of Top-1 / Top-5. Standard deviation 0.3.
+- dataset: ImageNet-1K
+  method: ResNet-200 + PAA
+  protocol_stated: No extra data. Resolution 224. Mean of 4 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 2
+  checked: false
+  notes: Top-1 of Top-1 / Top-5. Standard deviation 0.3.
+notes: Read arXiv v2. The paper records the PAA rows of its augmentation tables, one per backbone, with the standard deviations of four runs in the row notes. The baseline, CutOut, Mixup, CutMix, AA and FastAA rows, the ablations, the fine-grained datasets (CUB-200-2011, Stanford Cars, FGVC-Aircraft) and the search cost of Table 3 are not recorded.

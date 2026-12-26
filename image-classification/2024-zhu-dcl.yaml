@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Deep Companion Learning: Enhancing Generalization Through Historical Consistency'
+  authors:
+  - Ruizhao Zhu
+  - Venkatesh Saligrama
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.18821'
+method: DCL
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: DCL, ResNet18
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 1
+  checked: false
+  notes: Standard errors within 0.26 on CIFAR-100 (Table 1 caption).
+- dataset: CIFAR-100
+  method: DCL, ResNet34
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 1
+  checked: false
+  notes: Standard errors within 0.26 on CIFAR-100 (Table 1 caption).
+- dataset: CIFAR-100
+  method: DCL, ResNet50
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 1
+  checked: false
+  notes: Standard errors within 0.26 on CIFAR-100 (Table 1 caption).
+- dataset: CIFAR-100
+  method: DCL, ShuffleNetV2
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.0
+  source: Table 1
+  checked: false
+  notes: Standard errors within 0.26 on CIFAR-100 (Table 1 caption).
+- dataset: CIFAR-100
+  method: DCL, WRN-28-10
+  protocol_stated: 'No extra data. Resolution 32. Setup of GAM: basic augmentations, batch size 256.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 2
+  checked: false
+  notes: Mean and standard deviation 0.10 (Table 2). Setup of the GAM paper, which the table compares with.
+- dataset: ImageNet-1K
+  method: DCL, ResNet18
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.5
+  source: Table 1
+  checked: false
+  notes: Standard errors within 0.2 on ImageNet (Table 1 caption).
+- dataset: ImageNet-1K
+  method: DCL, ResNet50
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 1
+  checked: false
+  notes: Standard errors within 0.2 on ImageNet (Table 1 caption). Table 2 gives the same value in the GAM setup.
+- dataset: ImageNet-1K
+  method: DCL, ViT-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.5
+  source: Table 1
+  checked: false
+  notes: Standard errors within 0.2 on ImageNet (Table 1 caption). The paper states 300 epochs for its ViT models.
+- dataset: ImageNet-1K
+  method: DCL, Swin-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 1
+  checked: false
+  notes: Standard errors within 0.2 on ImageNet (Table 1 caption). The paper states 300 epochs for its ViT models.
+notes: Read arXiv v1. Table 1 also gives the cross-entropy baselines and a PT baseline pre-trained on ImageNet, which are not recorded. Tiny-ImageNet, fine-tuning, semi-supervised learning, self-supervised pre-training and ensemble comparisons are not recorded.

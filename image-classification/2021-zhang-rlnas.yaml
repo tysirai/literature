@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: Neural Architecture Search with Random Labels
+  authors:
+  - Xuanyang Zhang
+  - Pengfei Hou
+  - Xiangyu Zhang
+  - Jian Sun
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01076
+  arxiv: '2101.11834'
+method: RLNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/megvii-model/RLNAS
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: RLNAS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 3, CIFAR-10 block
+  checked: false
+  notes: Searched on CIFAR-10 in the DARTS space, trained on ImageNet. 5.7 M parameters, 629 M FLOPs as printed.
+- dataset: ImageNet-1K
+  method: RLNAS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 3, CIFAR-10 block
+  checked: false
+  notes: Searched on CIFAR-10 in the DARTS space, trained on ImageNet. 5.3 M parameters, 581 M FLOPs as printed.
+- dataset: ImageNet-1K
+  method: RLNAS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 3, ImageNet block
+  checked: false
+  notes: Searched on ImageNet in the DARTS space. 5.5 M parameters, 597 M FLOPs as printed.
+- dataset: ImageNet-1K
+  method: RLNAS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 4
+  checked: false
+  notes: Searched on ImageNet with no FLOPs limit in the search. 6.6 M parameters, 724 M FLOPs as printed, while the text says 600M.
+- dataset: ImageNet-1K
+  method: RLNAS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 4
+  checked: false
+  notes: Searched on ImageNet with no FLOPs limit in the search. 5.2 M parameters, 561 M FLOPs as printed.
+- dataset: ImageNet-1K
+  method: RLNAS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 5
+  checked: false
+  notes: Searched on ImageNet in the MobileNet-like space (SuperNet trained 120 epochs on ImageNet). 5.3 M parameters, 473 M FLOPs as printed.
+notes: Read arXiv v2. The six rows are the ImageNet-1K results of architectures found by RLNAS and then trained on ImageNet-1K in Tables 3, 4 and 5; the result notes say where each search ran. The NAS-Bench-201 results (Tables 1, 2, 6, 7 and 12), the detection and segmentation results (Tables 8 to 11) and the cited UnNAS and other NAS rows are not recorded. The retraining length is not stated in the paper (it follows PC-DARTS), and the text gives a 600M FLOPs limit for the Table 4 models while the 76.7 row prints 724 M.

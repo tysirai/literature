@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: Drastically Reducing the Number of Trainable Parameters in Deep CNNs by Inter-layer Kernel-sharing
+  authors:
+  - Alireza Azadbakht
+  - Saeed Reza Kheradpisheh
+  - Ismail Khalfaoui-Hassani
+  - Timothée Masquelier
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.14151'
+method: Kernel-sharing
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ConvMixer-283/4 + kernel-sharing
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.29
+  source: Table 1, Kernel-Shared depth 4 row
+  checked: false
+- dataset: CIFAR-10
+  method: ConvMixer-410/8 + kernel-sharing
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.76
+  source: Table 1, Kernel-Shared depth 8 row
+  checked: false
+- dataset: CIFAR-10
+  method: SE-ResNet-d4 + kernel-sharing (all stages)
+  protocol_stated: No extra data. Resolution 32. Trained for 256 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.5
+  source: Section 3.3, text (all stages, optimum model)
+  checked: false
+- dataset: CIFAR-10
+  method: SE-ResNet-d4 + kernel-sharing (second and third stages)
+  protocol_stated: No extra data. Resolution 32. Trained for 256 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.7
+  source: Section 3.3, text (second and third stages, optimum model)
+  checked: false
+- dataset: CIFAR-10
+  method: SE-ResNet-d6 + kernel-sharing (third stage)
+  protocol_stated: No extra data. Resolution 32. Trained for 256 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.1
+  source: Section 3.3, text (third stage)
+  checked: false
+- dataset: CIFAR-100
+  method: SE-ResNet-d4 + kernel-sharing (all stages)
+  protocol_stated: No extra data. Resolution 32. Trained for 256 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Section 3.3, text (iso-channel study, all stages)
+  checked: false
+- dataset: CIFAR-100
+  method: SE-ResNet-d3 + kernel-sharing (second and third stages)
+  protocol_stated: No extra data. Resolution 32. Trained for 256 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Section 3.3, text (second and third stages)
+  checked: false
+  notes: Printed as 75%.
+- dataset: CIFAR-100
+  method: SE-ResNet-d6 + kernel-sharing (third stage)
+  protocol_stated: No extra data. Resolution 32. Trained for 256 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Section 3.3, text (third stage)
+  checked: false
+notes: 'Read arXiv v1. The paper shares kernels between isomorphic layers of CNNs (ConvMixer and SE-ResNet) and trains the models on CIFAR-10 and CIFAR-100 from scratch. Recorded: the two kernel-shared ConvMixer rows of Table 1 (CIFAR-10) and the kernel-shared SE-ResNet optima printed in the text of Section 3.3; the SE-ResNet depth of each row is in its method name. Not recorded: the baseline models (Table 1 and the SE-ResNet baselines printed in the text), the iso-depth and iso-channel results that appear only in Figures 3 to 5, and the parameter and FLOP counts. The paper gives no test-set augmentation statement and no pre-training.'

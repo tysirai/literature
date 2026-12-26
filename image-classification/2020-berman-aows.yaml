@@ -1,0 +1,121 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AOWS: Adaptive and optimal network width search with latency constraints'
+  authors:
+  - Maxim Berman
+  - Leonid Pishchulin
+  - Ning Xu
+  - Matthew B. Blaschko
+  - Gerard Medioni
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2005.10481'
+method: AOWS
+taxonomy:
+  task: image-classification
+code: http://github.com/bermanmaxim/AOWS
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: AOWS (MobileNet-v1, TensorRT 0.04 ms)
+  protocol_stated: No extra data. Resolution not stated. 480 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.5
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 27.5. Trained with a 480 epoch schedule, unlike the 200 epoch row of Table 2 for the same target.
+- dataset: ImageNet-1K
+  method: AOWS (MobileNet-v1, TensorRT 0.04 ms)
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.2
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 27.8. Same latency target as Table 1, trained with 200 epochs.
+- dataset: ImageNet-1K
+  method: AOWS 150 MFLOPs
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 64.1
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 35.9. FLOPs target 150 MFLOPs.
+- dataset: ImageNet-1K
+  method: AOWS 325 MFLOPs
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.3
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 29.7. FLOPs target 325 MFLOPs.
+- dataset: ImageNet-1K
+  method: AOWS 572 MFLOPs
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.3
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 26.7. FLOPs target 572 MFLOPs.
+- dataset: ImageNet-1K
+  method: AOWS @ 15ms (CPU)
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.2
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 33.8. CPU latency target 15 ms, measured 13.8 ms/fr.
+- dataset: ImageNet-1K
+  method: AOWS @ 20ms (CPU)
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.7
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 30.3. CPU latency target 20 ms, measured 18.2 ms/fr.
+- dataset: ImageNet-1K
+  method: AOWS @ 30ms (CPU)
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.7
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 27.3. CPU latency target 30 ms, measured 27.7 ms/fr.
+- dataset: ImageNet-1K
+  method: AOWS @ 2.2ms (GPU)
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.5
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 28.5. GPU latency target 2.2 ms, measured 2.25 ms/fr.
+- dataset: ImageNet-1K
+  method: AOWS @ 2.4ms (GPU)
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.3
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 27.7. GPU latency target 2.4 ms, measured 2.34 ms/fr.
+- dataset: ImageNet-1K
+  method: AOWS @ 2.6ms (GPU)
+  protocol_stated: No extra data. Resolution not stated. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 27.2. GPU latency target 2.6 ms, measured 2.57 ms/fr.
+notes: Read the arXiv copy downloaded on 2026-12-26. The rows are networks of the paper's own search trained in full on ImageNet, for MobileNet-v1 with TensorRT and for the FLOPs, CPU and GPU targets. The greedy and OWS rows, the cited AutoSlim and other NAS rows, the search study of Table 3 (number of epochs of AOWS) and the proxy comparison of Figure 4 are not recorded.

@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Piecewise Bernstein Networks: Scalable, Compatible and Universal Learnable Activations'
+  authors:
+  - Ibrahim Albool
+  - Siqi Li
+  - Yasser Shoukry
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.36615'
+method: PBN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + PBN (K=0)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.86
+  source: Section 5.1, text (selected configuration)
+  checked: false
+  notes: The text prints this value for the configuration selected on validation; the figures use the median of three seeds.
+- dataset: CIFAR-10
+  method: ViT-T/4 + PBN (K→K̄)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.87
+  source: Section 5.1, text (selected configuration)
+  checked: false
+  notes: The text prints this value for the configuration selected on validation; the figures use the median of three seeds.
+- dataset: CIFAR-10
+  method: ViT-T/4 + PBN (K=0)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.86
+  source: Section 5.1, text (selected configuration)
+  checked: false
+  notes: The text prints this value for the configuration selected on validation; the figures use the median of three seeds.
+- dataset: CIFAR-100
+  method: ResNet-18 + PBN (K=1)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 75.61
+  source: Section 5.1, text (selected configuration)
+  checked: false
+  notes: The text prints this value for the configuration selected on validation; the figures use the median of three seeds.
+- dataset: CIFAR-100
+  method: ViT-T/4 + PBN (K=0)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 72.17
+  source: Section 5.1, text (selected configuration)
+  checked: false
+  notes: The text prints this value for the configuration selected on validation; the figures use the median of three seeds.
+- dataset: ImageNet-1K
+  method: ResNet-34 + PBN (K→K̄)
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.07
+  source: Section 5.1, text
+  checked: false
+  notes: One seed. Peak validation top-1 over training, the same split as the monitor of training.
+- dataset: ImageNet-1K
+  method: ResNet-50 + PBN (K→K̄)
+  protocol_stated: No extra data. Resolution 224. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.76
+  source: Section 5.1, text
+  checked: false
+  notes: One seed. Peak validation top-1 over training, the same split as the monitor of training.
+notes: Read the arXiv copy downloaded on 2026-12-26. The values are the ones that Section 5.1 prints in the text for the selected configurations, as test top-1 on CIFAR and as peak validation top-1 on ImageNet; the ImageNet values are single-seed and the validation split is also the monitor of the training. The CIFAR runs train on 45,000 of the 50,000 training images, with 5,000 held out for validation. The ReLU and other activation rows, the ImageNet values of the other forms (the text prints only their differences from ReLU) and the appendix sweep tables are not recorded.

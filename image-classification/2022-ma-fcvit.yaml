@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'A Close Look at Spatial Modeling: From Attention to Convolution'
+  authors:
+  - Xu Ma
+  - Huan Wang
+  - Can Qin
+  - Kunpeng Li
+  - Xingchen Zhao
+  - Jie Fu
+  - Yun Fu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2212.12552'
+method: FCViT
+taxonomy:
+  task: image-classification
+code: https://github.com/ma-xu/FCViT
+weights: https://github.com/ma-xu/FCViT
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: FCViT-Tiny
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: FCViT-B12
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: FCViT-B24
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: FCViT-B48
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 7
+  checked: false
+  notes: Larger models of the appendix (section B); the training setting is not repeated there.
+- dataset: ImageNet-1K
+  method: Iso.-FCViT-256/12
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 2
+  checked: false
+  notes: Isotropic model; the text says it is trained with the same settings as the models of section 4.1.
+- dataset: ImageNet-1K
+  method: Iso.-FCViT-384/16
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 2
+  checked: false
+  notes: Isotropic model; the text says it is trained with the same settings as the models of section 4.1.
+notes: Read arXiv v1. The paper also reports object detection, instance segmentation and semantic segmentation results and the ablations (Tables 3, 4, 5, 8, 9 and 10), which are not recorded. The rows of other methods in Tables 1, 2 and 7 are not recorded, only the paper's own models.

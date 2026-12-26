@@ -1,0 +1,28 @@
+schema: literature/1
+paper:
+  type: method
+  title: Neural Architecture Search by Learning a Hierarchical Search Space
+  authors:
+  - Mehraveh Javan Roshtkhari
+  - Matthew Toews
+  - Marco Pedersoli
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.21061'
+method: MCTS + Learned
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 5, Ours row
+  checked: false
+  notes: Searched on ImageNet in a MobileNetV2-based space with a budget of 280 MFLOPs (Section 5.4). The column is printed as Best Acc. and no top-5 is named, so it is read as top-1.
+notes: 'Read arXiv v1. Table 5 gives the one ImageNet model of the paper, found by MCTS + Learned in a MobileNetV2-based space with a budget of 280 MFLOPs. Not recorded: Table 1 (Pooling benchmark of 36 architectures on CIFAR-10) and Table 4 (NAS-Bench-Macro), which rank architectures of fixed search spaces; the other NAS methods of Table 5; and the Uniform, Boltzmann and MCTS + Reg. rows of Table 5, the last one a re-implementation of another paper''s method.'

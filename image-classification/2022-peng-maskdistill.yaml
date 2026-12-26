@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Unified View of Masked Image Modeling
+  authors:
+  - Zhiliang Peng
+  - Li Dong
+  - Hangbo Bao
+  - Qixiang Ye
+  - Furu Wei
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.10615'
+method: MaskDistill
+taxonomy:
+  task: image-classification
+code: https://aka.ms/unimim
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MaskDistill ViT-B/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-Base. 300 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 2, base-size models
+  checked: false
+- dataset: ImageNet-1K
+  method: MaskDistill ViT-B/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-Base. 800 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 2, base-size models
+  checked: false
+- dataset: ImageNet-1K
+  method: MaskDistill ViT-L/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-Base. 300 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.8
+  source: Table 2, large-size models
+  checked: false
+- dataset: ImageNet-1K
+  method: MaskDistill ViT-L/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-Base. 800 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.1
+  source: Table 2, large-size models
+  checked: false
+- dataset: ImageNet-1K
+  method: MaskDistill ViT-B/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-Large/14. 300 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MaskDistill ViT-L/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-Large/14. 300 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MaskDistill ViT-H/14
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-Large/14. 300 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The rows are the MaskDistill models of Tables 2 and 3, one per backbone and pre-training length, with the teacher named in protocol_stated. The compared methods of Tables 2 and 3, the robustness results of Table 4, the comparison with knowledge distillation in Table 5 and the teacher ablations are not recorded. The paper does not describe the training data of the CLIP teachers.

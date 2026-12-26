@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: Intra-Model Collaborative Learning of Neural Networks
+  authors:
+  - Shijie Fang
+  - Tong Lin
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2105.09590'
+method: Intra-model collaborative learning
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG-16 + Lout + Lmid + Lpull-push
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.66
+  source: Table I, CIFAR-10, VGG-16, column Lout + Lmid + Lpull-push
+  checked: false
+  notes: Printed as top-1 error 5.34. Single run; the lowest test error over all epochs.
+- dataset: CIFAR-10
+  method: VGG-16 + Lpull-push + Lmid + Lkernel
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.58
+  source: Table I, CIFAR-10, VGG-16, column Lpull-push + Lmid + Lkernel
+  checked: false
+  notes: Printed as top-1 error 5.42. Single run; the lowest test error over all epochs.
+- dataset: CIFAR-10
+  method: ResNet-18 + Lout + Lmid + Lpull-push
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.58
+  source: Table I, CIFAR-10, ResNet-18, column Lout + Lmid + Lpull-push
+  checked: false
+  notes: Printed as top-1 error 4.42. Single run; the lowest test error over all epochs.
+- dataset: CIFAR-10
+  method: ResNet-18 + Lpull-push + Lmid + Lkernel
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.69
+  source: Table I, CIFAR-10, ResNet-18, column Lpull-push + Lmid + Lkernel
+  checked: false
+  notes: Printed as top-1 error 4.31. Single run; the lowest test error over all epochs.
+- dataset: CIFAR-100
+  method: VGG-16 + Lout + Lmid + Lpull-push
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.82
+  source: Table I, CIFAR-100, VGG-16, column Lout + Lmid + Lpull-push
+  checked: false
+  notes: Printed as top-1 error 24.18. Single run; the lowest test error over all epochs.
+- dataset: CIFAR-100
+  method: VGG-16 + Lpull-push + Lmid + Lkernel
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.87
+  source: Table I, CIFAR-100, VGG-16, column Lpull-push + Lmid + Lkernel
+  checked: false
+  notes: Printed as top-1 error 25.13. Single run; the lowest test error over all epochs.
+- dataset: CIFAR-100
+  method: ResNet-18 + Lout + Lmid + Lpull-push
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.97
+  source: Table I, CIFAR-100, ResNet-18, column Lout + Lmid + Lpull-push
+  checked: false
+  notes: Printed as top-1 error 22.03. Single run; the lowest test error over all epochs.
+- dataset: CIFAR-100
+  method: ResNet-18 + Lpull-push + Lmid + Lkernel
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.07
+  source: Table I, CIFAR-100, ResNet-18, column Lpull-push + Lmid + Lkernel
+  checked: false
+  notes: Printed as top-1 error 20.93. Single run; the lowest test error over all epochs.
+notes: Read arXiv v1. Only the two combinations of collaborations of Table I (the last two columns) are recorded; the single collaborations, the 2x baseline, the search over combinations of Table III and the ImageNet32 and STL-10 results of Table II are not recorded. The column head of Table I reads test error, taken here as top-1 error on CIFAR. Each value is a single run, the lowest test error over all epochs, as the paper states.

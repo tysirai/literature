@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning to Learn Parameterized Classification Networks for Scalable Input Images
+  authors:
+  - Duo Li
+  - Anbang Yao
+  - Qifeng Chen
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.06181'
+method: SAN
+taxonomy:
+  task: image-classification
+code: https://github.com/d-li14/SAN
+weights: https://github.com/d-li14/SAN
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + SAN
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.65
+  source: Table 1, right panel, ResNet-18 SAN, train 224 / test 224
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 + SAN
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 1, right panel, MobileNetV2 SAN, train 224 / test 224
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + SAN
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.57
+  source: Table 1, right panel, ResNet-50 SAN, train 224 / test 224
+  checked: false
+notes: Read arXiv v1. One SAN network is trained for five input resolutions (224, 192, 160, 128, 96). The recorded values are the training row 224 at test resolution 224 of the right panel of Table 1 (ResNet-18, MobileNetV2, ResNet-50). The text of Section 4.1 calls these values top-1 validation error, but they are accuracies (the axis of Figure 1 and the size of the values), so they are recorded as accuracy. The baselines, the other cells of Table 1, and Tables 2 to 14 are not recorded.

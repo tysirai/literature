@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FLaG: Frequency-Domain Latent-attention Gated Pooling for Token Aggregation'
+  authors:
+  - Kewei Li
+  - Rongying Zhang
+  - Xueli Wang
+  - Xiwen Gong
+  - Zhongjian Wang
+  - Qiuchen Zhao
+  - Lan Huang
+  - Ruochi Zhang
+  - Fengfeng Zhou
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2609.00831'
+  coverage: partial
+method: FLaG
+taxonomy:
+  task: image-classification
+code: https://github.com/Kewei2023/AMPCliff/tree/FLaG
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet18 + FLaG
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.01
+  source: Table 2 (rendered page 13)
+  checked: false
+  notes: Standard deviation 0.17 points over 10 seeds. Each test value comes from the checkpoint selected on validation top-1.
+- dataset: CIFAR-100
+  method: ResNet18 + FLaG
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 2 (rendered page 13)
+  checked: false
+  notes: Standard deviation 0.14 points over 10 seeds. Each test value comes from the checkpoint selected on validation top-1.
+notes: Read the arXiv copy downloaded on 2026-12-26. The image classification part is a pooling module on a CIFAR-adapted ResNet18, recorded here with its mean over 10 seeds (standard deviation 0.17 and 0.14 points, in the notes of the values). The protein regression (AMP activity) and the RoBERTa language tasks are not recorded, and neither are the top-5 accuracies or the pooling baselines of Table 2. The row is copied from the rendered page 13, because the text layer of Table 2 scrambles the row labels.

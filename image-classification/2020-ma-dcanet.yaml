@@ -1,0 +1,123 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DCANet: Learning Connected Attentions for Convolutional Neural Networks'
+  authors:
+  - Xu Ma
+  - Jingda Guo
+  - Sihai Tang
+  - Zhinan Qiao
+  - Qi Chen
+  - Qing Yang
+  - Song Fu
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.05099'
+method: DCANet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DCA-SE-MobileNetV2
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.24
+  source: Table 1, MobileNetV2 + SE, DCANet column
+  checked: false
+  notes: GFLOPs 0.32, 3.65M parameters.
+- dataset: ImageNet-1K
+  method: DCA-SK-MobileNetV2
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.45
+  source: Table 1, MobileNetV2 + SK, DCANet column
+  checked: false
+  notes: GFLOPs 0.36, 5.91M parameters.
+- dataset: ImageNet-1K
+  method: DCA-GE-MobileNetV2
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.47
+  source: Table 1, MobileNetV2 + GE-, DCANet column
+  checked: false
+  notes: GFLOPs 0.32, 3.59M parameters. GE- is the name printed in the table.
+- dataset: ImageNet-1K
+  method: DCA-CBAM-MobileNetV2
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.04
+  source: Table 1, MobileNetV2 + CBAM, DCANet column
+  checked: false
+  notes: GFLOPs 0.34, 3.65M parameters.
+- dataset: ImageNet-1K
+  method: DCA-SE-MnasNet1.0
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.76
+  source: Table 1, Mnas1_0 + SE, DCANet column
+  checked: false
+  notes: GFLOPs 0.33, 4.48M parameters.
+- dataset: ImageNet-1K
+  method: DCA-GE-MnasNet1.0
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.82
+  source: Table 1, Mnas1_0 + GE-, DCANet column
+  checked: false
+  notes: GFLOPs 0.33, 4.48M parameters. GE- is the name printed in the table.
+- dataset: ImageNet-1K
+  method: DCA-CBAM-MnasNet1.0
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.0
+  source: Table 1, Mnas1_0 + CBAM, DCANet column
+  checked: false
+  notes: GFLOPs 0.33, 4.56M parameters.
+- dataset: ImageNet-1K
+  method: DCA-SE-ResNet50
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.55
+  source: Table 1, ResNet50 + SE, DCANet column
+  checked: false
+  notes: GFLOPs 4.13, 28.65M parameters.
+- dataset: ImageNet-1K
+  method: DCA-SK-ResNet50
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.94
+  source: Table 1, ResNet50 + SK, DCANet column
+  checked: false
+  notes: GFLOPs 5.98, 37.48M parameters.
+- dataset: ImageNet-1K
+  method: DCA-GE-ResNet50
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.75
+  source: Table 1, ResNet50 + GE-, DCANet column
+  checked: false
+  notes: GFLOPs 4.13, 26.12M parameters. GE- is the name printed in the table.
+- dataset: ImageNet-1K
+  method: DCA-CBAM-ResNet50
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.83
+  source: Table 1, ResNet50 + CBAM, DCANet column
+  checked: false
+  notes: GFLOPs 4.14, 30.90M parameters.
+notes: Read arXiv v1. DCANet connects the attention blocks of a network, and the recorded values are the DCANet variants of Table 1 (DCA-SE, DCA-SK, DCA-GE- and DCA-CBAM on MobileNetV2, MnasNet1.0 and ResNet50), trained by the paper. The re-implemented baselines, the ablations of Table 2 and the detection results of Table 3 are not recorded. The text says DCA-CBAM-ResNet50 improves top-1 by 0.51 per cent over CBAM-ResNet50, while Table 1 gives 77.83 and 77.28, a difference of 0.55.

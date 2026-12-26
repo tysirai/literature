@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EENA: Efficient Evolution of Neural Architecture'
+  authors:
+  - Hui Zhu
+  - Zhulin An
+  - Chuanguang Yang
+  - Kaiqiang Xu
+  - Erhu Zhao
+  - Yongjun Xu
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision Workshop (ICCVW)
+  doi: 10.1109/iccvw.2019.00238
+  arxiv: '1905.07320'
+method: EENA
+taxonomy:
+  task: image-classification
+code: https://github.com/ICCV-5-EENA/EENA
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: EENA (8.47M params)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.44
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.56. Architecture searched on CIFAR-10.
+- dataset: CIFAR-10
+  method: EENA (adjusted number of channels, 54.14M params)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.79
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.21. Architecture searched on CIFAR-10, widened by changing the channel numbers.
+- dataset: CIFAR-100
+  method: EENA (transferred from CIFAR-10, 8.49M params)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.29
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 17.71. Architecture searched on CIFAR-10 and trained on CIFAR-100.
+notes: Read arXiv v3. The architecture is searched on CIFAR-10 and the search result is trained on CIFAR-10 (with Cutout and Mixup) and on CIFAR-100 (the transferred architecture with changed hyperparameters, block_size 3, DropBlock, Cutout of 8 by 8). The epochs of the post-training (511 or 1023) are not tied to one row, so no epoch count is recorded. The baselines of Tables 1 and 4 and the mutation and crossover studies are not recorded.

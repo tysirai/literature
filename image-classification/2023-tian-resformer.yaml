@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ResFormer: Scaling ViTs with Multi-Resolution Training'
+  authors:
+  - Rui Tian
+  - Zuxuan Wu
+  - Qi Dai
+  - Han Hu
+  - Yu Qiao
+  - Yu-Gang Jiang
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.02176
+  arxiv: '2212.00776'
+method: ResFormer
+taxonomy:
+  task: image-classification
+code: https://github.com/ruitian12/resformer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResFormer-T-MR
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.85
+  source: Table 1
+  checked: false
+  notes: Test resolution 224 column. Trained with multi-resolution training at 128, 160 and 224.
+- dataset: ImageNet-1K
+  method: ResFormer-S-128
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.89
+  source: Table 1
+  checked: false
+  notes: Test resolution 224 column. Trained at resolution 128.
+- dataset: ImageNet-1K
+  method: ResFormer-S-160
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.19
+  source: Table 1
+  checked: false
+  notes: Test resolution 224 column. Trained at resolution 160.
+- dataset: ImageNet-1K
+  method: ResFormer-S-224
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.83
+  source: Table 1
+  checked: false
+  notes: Test resolution 224 column. Trained at resolution 224.
+- dataset: ImageNet-1K
+  method: ResFormer-S-MR
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.16
+  source: Table 1
+  checked: false
+  notes: Test resolution 224 column. Trained with multi-resolution training at 128, 160 and 224.
+- dataset: ImageNet-1K
+  method: ResFormer-B-MR
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.72
+  source: Table 1
+  checked: false
+  notes: Test resolution 224 column. Trained with multi-resolution training at 128, 160 and 224. The base model uses 200 epochs in Table 11.
+notes: Read arXiv v2. Table 1 gives eleven test resolutions; only the value at 224 is recorded. The other columns, the high-resolution study (Table 8), the transfer results (Tables 2 to 4 and 9) and the ablations are not recorded, and the DeiT rows are other methods.

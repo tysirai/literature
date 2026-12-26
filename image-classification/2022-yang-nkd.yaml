@@ -1,0 +1,175 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking Knowledge Distillation via Cross-Entropy
+  authors:
+  - Zhendong Yang
+  - Zhe Li
+  - Yuan Gong
+  - Tianke Zhang
+  - Shanshan Lao
+  - Chun Yuan
+  - Yu Li
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2208.10139'
+method: NKD
+taxonomy:
+  task: image-classification
+code: https://github.com/yzd-v/cls_KD
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: VGG8 + NKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13.
+  protocol_id: null
+  metric: accuracy
+  value: 74.86
+  source: Table 1
+  checked: false
+  notes: Table 1 is titled CIFAR-100 validation; it is the 10,000-image test set of CIFAR-100. The input size is not stated, 32 is the CIFAR size.
+- dataset: CIFAR-100
+  method: ResNet8x4 + NKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 76.35
+  source: Table 1
+  checked: false
+  notes: Table 1 is titled CIFAR-100 validation; it is the 10,000-image test set of CIFAR-100. The input size is not stated, 32 is the CIFAR size.
+- dataset: CIFAR-100
+  method: MobileNetV2 + NKD (VGG13 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13.
+  protocol_id: null
+  metric: accuracy
+  value: 70.22
+  source: Table 1
+  checked: false
+  notes: Table 1 is titled CIFAR-100 validation; it is the 10,000-image test set of CIFAR-100. The input size is not stated, 32 is the CIFAR size.
+- dataset: CIFAR-100
+  method: MobileNetV2 + NKD (ResNet50 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50.
+  protocol_id: null
+  metric: accuracy
+  value: 70.67
+  source: Table 1
+  checked: false
+  notes: Table 1 is titled CIFAR-100 validation; it is the 10,000-image test set of CIFAR-100. The input size is not stated, 32 is the CIFAR size.
+- dataset: CIFAR-100
+  method: ShuffleNetV1 + NKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 76.54
+  source: Table 1
+  checked: false
+  notes: Table 1 is titled CIFAR-100 validation; it is the 10,000-image test set of CIFAR-100. The input size is not stated, 32 is the CIFAR size.
+- dataset: ImageNet-1K
+  method: ResNet-18 + NKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 71.96
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet + NKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 72.58
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + NKD + MGD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 72.01
+  source: Table 2
+  checked: false
+  notes: NKD combined with the feature method MGD, as the paper reports it (Ours+MGD).
+- dataset: ImageNet-1K
+  method: MobileNet + NKD + MGD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 73.1
+  source: Table 2
+  checked: false
+  notes: NKD combined with the feature method MGD, as the paper reports it (Ours+MGD).
+- dataset: ImageNet-1K
+  method: MobileNet + tf-NKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.04
+  source: Table 4
+  checked: false
+  notes: Teacher-free training (tf-NKD).
+- dataset: ImageNet-1K
+  method: MobileNetV2 + tf-NKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.08
+  source: Table 4
+  checked: false
+  notes: Teacher-free training (tf-NKD).
+- dataset: ImageNet-1K
+  method: ShuffleNetV2 + tf-NKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 69.93
+  source: Table 4
+  checked: false
+  notes: Teacher-free training (tf-NKD).
+- dataset: ImageNet-1K
+  method: ResNet-18 + tf-NKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.76
+  source: Table 4
+  checked: false
+  notes: Teacher-free training (tf-NKD). The same value is printed in Table 3.
+- dataset: ImageNet-1K
+  method: ResNet-50 + tf-NKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.93
+  source: Table 4
+  checked: false
+  notes: Teacher-free training (tf-NKD). The same value is printed in Table 3.
+- dataset: ImageNet-1K
+  method: ResNet-101 + tf-NKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 4
+  checked: false
+  notes: Teacher-free training (tf-NKD).
+- dataset: ImageNet-1K
+  method: Swin-Tiny + tf-NKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.48
+  source: Table 4
+  checked: false
+  notes: Teacher-free training (tf-NKD).
+- dataset: ImageNet-1K
+  method: Swin-Small + tf-NKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 83.08
+  source: Table 4
+  checked: false
+  notes: Teacher-free training (tf-NKD).
+notes: Read arXiv v1. The teacher-based NKD rows of Tables 1 and 2 and the teacher-free tf-NKD rows of Table 4 are recorded. The Swin-Base row of Table 4 (83.36 with tf-NKD, the same as its baseline) is not recorded, to keep the ImageNet-1K rows within 12; the ResNet-18 and ResNet-50 values of Table 3 repeat Table 4. Tables 5 to 8 are analyses and are not recorded. The CIFAR-100 test set is called validation in the paper.

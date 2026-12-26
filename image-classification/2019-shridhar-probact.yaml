@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ProbAct: A Probabilistic Activation Function for Deep Neural Networks'
+  authors:
+  - Kumar Shridhar
+  - Joonho Lee
+  - Hideaki Hayashi
+  - Purvanshi Mehta
+  - Brian Kenji Iwana
+  - Seokjun Kang
+  - Seiichi Uchida
+  - Sheraz Ahmed
+  - Andreas Dengel
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1905.10761'
+method: ProbAct
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG-16 + ProbAct
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Without data augmentation. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.92
+  source: Table 1
+  checked: false
+  notes: Printed as 88.92. Element-wise trainable sigma, bound.
+- dataset: CIFAR-100
+  method: VGG-16 + ProbAct
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Without data augmentation. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 55.83
+  source: Table 1
+  checked: false
+  notes: Printed as 55.83. Element-wise trainable sigma, bound.
+notes: Read arXiv v2. Only the ProbAct setting with the element-wise trainable sigma, bound, is recorded, with VGG-16 as the backbone. The other ProbAct settings of Table 1 (mean, fixed sigma, one trainable sigma, unbounded) are variants of the method and are not recorded. The STL-10 and IMDB results, the reduced-data experiments of Table 2, and the Bayesian VGG and the activation baselines are outside the recorded rows.

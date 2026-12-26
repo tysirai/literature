@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'QiT: Quantum-Inspired Transformer for Visual Recognition Task'
+  authors:
+  - Badri N. Patro
+  - Vijay Agneeswaran
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2609.17789'
+method: QiT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: QiT-XS
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: QiT-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: QiT-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 4
+  checked: false
+- dataset: CIFAR-10
+  method: QiT (depth 12, width 256)
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.84
+  source: Table 5
+  checked: false
+  notes: The paper does not name the evaluation split of the Acc column; the value is as printed.
+- dataset: CIFAR-100
+  method: QiT (depth 12, width 256)
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 51.52
+  source: Table 5
+  checked: false
+  notes: The paper does not name the evaluation split of the Acc column; the value is as printed.
+notes: Read arXiv v1. The paper trains QiT on ImageNet-1K (XS, S and B) and on an eight-dataset study (Table 5). Table 5 also gives SVHN (95.94), STL-10 (63.50), Pets (71.23), Food-101 (72.00), Flowers-102 (65.00) and Caltech-256 (68.23), which are not recorded; the one-epoch simulator diagnostics (Table 2) and the other architectures of Table 4, cited from their papers, are not recorded either. The ImageNet-1K runs state no epoch count and no evaluation split.

@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SepViT: Separable Vision Transformer'
+  authors:
+  - Wei Li
+  - Xing Wang
+  - Xin Xia
+  - Jie Wu
+  - Jiashi Li
+  - Xuefeng Xiao
+  - Min Zheng
+  - Shiping Wen
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.15380'
+method: SepViT
+taxonomy:
+  task: image-classification
+code: https://github.com/liwei109/SepViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SepViT-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 2, SepViT-T (ours)
+  checked: false
+  notes: 31.2M parameters, 4.5 GFLOPs, throughput 729 img/s, latency 24.5 ms.
+- dataset: ImageNet-1K
+  method: SepViT-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 2, SepViT-S (ours)
+  checked: false
+  notes: 46.6M parameters, 7.5 GFLOPs, throughput 471 img/s, latency 34.9 ms.
+- dataset: ImageNet-1K
+  method: SepViT-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 2, SepViT-B (ours)
+  checked: false
+  notes: 82.3M parameters, 13.1 GFLOPs, throughput 302 img/s, latency 46.6 ms.
+- dataset: ImageNet-1K
+  method: SepViT-Lite
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.3
+  source: Table 9, SepViT-Lite
+  checked: false
+  notes: 3.7M parameters, 0.6 GFLOPs. The text gives the same 300-epoch training to all SepViT variants; the table does not repeat it.
+notes: Read arXiv v4. The four SepViT models are the paper's own, trained on ImageNet-1K from scratch, with the throughput and latency of Table 2 kept in the notes. The rows of the other networks in Tables 2 and 9 are cited values and are not recorded. The detection, segmentation and ablation results of the paper (Tables 3 to 7) are not on this topic or not recorded.

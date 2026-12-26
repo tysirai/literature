@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Width transfer: on the (in)variance of width optimization'
+  authors:
+  - Ting-Wu Chin
+  - Diana Marculescu
+  - Ari S. Morcos
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw53098.2021.00334
+  arxiv: '2104.13255'
+method: Width transfer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + width transfer
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.07
+  source: Table 1
+  checked: false
+  notes: Mean of three runs; the standard deviation in the table is 0.12. Widths searched on a proxy (width 0.707, depth 0.5, resolution 160, 20% of the training images) and transferred. Resolution 224 from section 4.1 (unless stated otherwise).
+- dataset: ImageNet-1K
+  method: ResNet-101 + width transfer
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.54
+  source: Table 1
+  checked: false
+  notes: Mean of three runs; the standard deviation in the table is 0.07. Widths searched on a proxy (width 0.707, depth 0.5, resolution 160, 20% of the training images) and transferred. Resolution 224 from section 4.1 (unless stated otherwise).
+- dataset: ImageNet-1K
+  method: EfficientNet-B3 + width transfer
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.19
+  source: Table 1
+  checked: false
+  notes: Mean of three runs; the standard deviation in the table is 0.10. Widths searched on a proxy (width 0.707, depth 0.5, resolution 160, 20% of the training images) and transferred. Resolution 224 from section 4.1 (unless stated otherwise).
+notes: 'Read arXiv v1. Table 1 gives the mean and standard deviation of three runs for the widths transferred to three target networks. Not recorded: the baseline and DMCP columns, the overhead column, and the ResNet18 and MobileNetV2 results, which are curves in Figures 4 to 9.'

@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Accuracy Prediction with Non-neural Model for Neural Architecture Search
+  authors:
+  - Renqian Luo
+  - Xu Tan
+  - Rui Wang
+  - Tao Qin
+  - Enhong Chen
+  - Tie-Yan Liu
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.04785'
+method: GBDT-NAS
+taxonomy:
+  task: image-classification
+code: https://github.com/renqianluo/GBDT-NAS
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: GBDT-NAS
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 3, GBDT-NAS
+  checked: false
+  notes: Printed as top-1 error 24.2. Top-5 error 7.1 not recorded.
+- dataset: ImageNet-1K
+  method: GBDT-NAS-S3 (first-order SHAP pruning)
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 3, GBDT-NAS-S3 (1st)
+  checked: false
+  notes: Printed as top-1 error 23.8. Top-5 error 6.9 not recorded.
+- dataset: ImageNet-1K
+  method: GBDT-NAS-S3 (second-order SHAP pruning)
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 3, GBDT-NAS-S3 (2nd)
+  checked: false
+  notes: Printed as top-1 error 23.4. Top-5 error 6.7 not recorded.
+notes: Read arXiv v3. Recorded the three GBDT-NAS rows of Table 3 (ImageNet). The architectures were searched on ImageNet with a weight-sharing super-net, and the final networks were trained for 300 epochs. The NASBench-101 results, the super-net search accuracies, and the comparison rows of Table 3 (other methods, random search, manual pruning) are not recorded.

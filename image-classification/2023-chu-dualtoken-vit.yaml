@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DualToken-ViT: Position-aware Efficient Vision Transformer with Dual Token Fusion'
+  authors:
+  - Zhenzhen Chu
+  - Jiayu Chen
+  - Cen Chen
+  - Chengyu Wang
+  - Ziheng Wu
+  - Jun Huang
+  - Weining Qian
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2309.12424'
+method: DualToken-ViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DualToken-ViT-T (mix)
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 2, row DualToken-ViT-T (mix)
+  checked: false
+  notes: 0.5 GFLOPs and 5.8 M parameters as printed. MixMLP variant.
+- dataset: ImageNet-1K
+  method: DualToken-ViT-S (mix)
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 2, row DualToken-ViT-S (mix)
+  checked: false
+  notes: 1.0 GFLOPs and 11.4 M parameters as printed. MixMLP variant.
+- dataset: ImageNet-1K
+  method: DualToken-ViT-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 2, row DualToken-ViT-S
+  checked: false
+  notes: 1.1 GFLOPs and 11.9 M parameters as printed. Normal MLP instead of MixMLP.
+notes: Read arXiv v1. Table 2 also lists baseline models (MobileNetV2, MobileViT, PVTv2, EdgeViT, LightViT and others), which are not recorded. The detection and segmentation results (Tables 3 to 5) and the ablations (Tables 6 to 9) are not recorded. The paper states that its ImageNet-1K models use no extra data and no pre-trained models.

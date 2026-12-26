@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-scale Unified Network for Image Classification
+  authors:
+  - Wenzhuo Liu
+  - Fei Zhu
+  - Cheng-Lin Liu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.18294'
+method: Multi-scale Unified Network (MSUN)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + MSUN
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.06
+  source: Table II (input size 224)
+  checked: false
+  notes: Column Accuracy at input size 224, not labelled top-1 or top-5; read as top-1. The model is trained at the scales 224, 128 and 32; the other test sizes of Table II are not recorded.
+- dataset: ImageNet-1K
+  method: DenseNet-121 + MSUN
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.12
+  source: Table II (input size 224)
+  checked: false
+  notes: Column Accuracy at input size 224, not labelled top-1 or top-5; read as top-1.
+- dataset: ImageNet-1K
+  method: VGG-16 + MSUN
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.03
+  source: Table II (input size 224)
+  checked: false
+  notes: Column Accuracy at input size 224, not labelled top-1 or top-5; read as top-1.
+- dataset: ImageNet-1K
+  method: MobileNetV2 + MSUN
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.24
+  source: Table II (input size 224)
+  checked: false
+  notes: Column Accuracy at input size 224, not labelled top-1 or top-5; read as top-1.
+notes: 'Read arXiv v1. The paper proposes MSUN, which splits the shallow layers of a CNN into subnetworks for three input scales (224, 128 and 32) and a shared high-level network, trained with a scale-invariance constraint. Recorded: the MSUN models at the standard input size 224 on ImageNet-1K (Table II). Not recorded: the other input sizes of Table II (multi-scale testing), the Vanilla and MST rows, the linear-probe and fine-tuning transfer results (Table III and the tables on other datasets), and the ablations (Tables IV and V). The paper states that its code will be released after acceptance, so no code link is given.'

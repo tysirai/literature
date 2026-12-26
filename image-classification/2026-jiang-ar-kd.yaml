@@ -1,0 +1,117 @@
+schema: literature/1
+paper:
+  type: method
+  title: Discovering and Preserving Category Correlation Knowledge via Adaptive Reciprocal Knowledge Distillation
+  authors:
+  - Dawen Jiang
+  - Zhishu Shen
+  - Zeyu Liu
+  - Tiehua Zhang
+  year: 2026
+  venue: Proceedings of the 35th ACM International Conference on Information and Knowledge Management
+  doi: 10.1145/3799682.3840624
+  arxiv: '2609.13199'
+method: AR-KD
+taxonomy:
+  task: image-classification
+code: https://anonymous.4open.science/r/ARKD/
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet8x4 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.29
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet20 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.08
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.51
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.78
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: VGG8 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.22
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNetV1 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.63
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNetV1 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.52
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.12
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.02
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNetV2 + AR-KD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + AR-KD
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet34. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.13
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 + AR-KD
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet50. Mean of 5 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.95
+  source: Table 2
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-26. The rows are students trained by AR-KD, each with the teacher named in its protocol; the teacher was trained on the same training images, so it is not extra data. The Avg. column, the gap rows, the teacher rows, the baseline KD methods of Tables 1 and 2, the ablations (Tables 3 and 4) and the KL comparison are not recorded. The method has a second stage in which the teacher is fine-tuned for 40 epochs, and the table values are reported after the full pipeline. The code link is an anonymous repository printed by the paper.

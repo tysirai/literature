@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MAGDrop: Momentum Adaptive Gradient Dropout With Provable Generalization Guarantees'
+  authors:
+  - Adeel Safder
+  - Bum Jun Kim
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2510.18410'
+  coverage: partial
+method: MAGDrop
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-Base/16 + MAGDrop
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.57
+  source: Table VII
+  checked: false
+  notes: Single run; the table gives the best accuracy over training with EMA weights.
+- dataset: ImageNet-1K
+  method: ConvNeXt-Base + MAGDrop
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.14
+  source: Table VII
+  checked: false
+  notes: Single run; the table gives the best accuracy over training with EMA weights.
+- dataset: CIFAR-10
+  method: 13-layer CNN + MAGDrop-Subspace
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 30 epochs in Phase 1 and 100 in Phase 2.
+  protocol_id: null
+  metric: accuracy
+  value: 82.31
+  source: Section IV, text on Table IV
+  checked: false
+  notes: Plus or minus 0.18 over three seeds, in the text. Table IV has no accuracy column. The training set is split into two halves that are used in the two phases.
+- dataset: CIFAR-10
+  method: ResNet-20 + MAGDrop-Subspace
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. 30 epochs in Phase 1 and 100 in Phase 2.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table VI
+  checked: false
+  notes: Random QR basis with r = 50. The fixed-variance control (82.02) is an ablation and is not recorded.
+notes: Read arXiv v3. Most of the paper is about PAC-Bayes certificates (Gibbs risk, KL and bounds), which are not recorded. The accuracies are those of the paper's own method in two CIFAR-10 settings and in two single ImageNet-1K runs, and the ImageNet values are the best accuracy over training, as Table VII says.

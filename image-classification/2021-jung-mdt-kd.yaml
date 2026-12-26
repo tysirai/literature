@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning from Matured Dumb Teacher for Fine Generalization
+  authors:
+  - HeeSeung Jung
+  - Kangil Kim
+  - Hoyong Kim
+  - Jong-Hun Shin
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2108.05776'
+method: mDT-KD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-10 + mDT-KD
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Distillation from a dumb teacher of the same network.
+  protocol_id: null
+  metric: accuracy
+  value: 96.25
+  source: Table I, CIFAR10 top-1, mDT-KD (Ours)
+  checked: false
+  notes: Printed as top-1 error 3.75. Standard deviation 0.06 over five runs.
+- dataset: CIFAR-10
+  method: WRN-28-10 + mDT-KDada
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Distillation from a dumb teacher of the same network.
+  protocol_id: null
+  metric: accuracy
+  value: 96.3
+  source: Table I, CIFAR10 top-1, mDT-KDada (Ours)
+  checked: false
+  notes: Printed as top-1 error 3.70. Standard deviation 0.11 over five runs.
+- dataset: CIFAR-100
+  method: WRN-28-10 + mDT-KD
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Distillation from a dumb teacher of the same network.
+  protocol_id: null
+  metric: accuracy
+  value: 81.54
+  source: Table I, CIFAR100 top-1, mDT-KD (Ours)
+  checked: false
+  notes: Printed as top-1 error 18.46. Standard deviation 0.19 over five runs.
+- dataset: CIFAR-100
+  method: WRN-28-10 + mDT-KDada
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Distillation from a dumb teacher of the same network.
+  protocol_id: null
+  metric: accuracy
+  value: 81.57
+  source: Table I, CIFAR100 top-1, mDT-KDada (Ours)
+  checked: false
+  notes: Printed as top-1 error 18.43. Standard deviation 0.19 over five runs.
+notes: Read arXiv v2. The hyperparameters of every method, the proposed one included, were chosen by a grid search, and Table III states that the settings were chosen for the test performance, so the values are test values selected on the test set. The MNIST results, the top-3 errors and the sKD and generalization baselines of Table I are not recorded.

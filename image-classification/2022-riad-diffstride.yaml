@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning strides in convolutional neural networks
+  authors:
+  - Rachid Riad
+  - Olivier Teboul
+  - David Grangier
+  - Neil Zeghidour
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2202.01653'
+method: DiffStride
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/diffstride
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + DiffStride
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.4
+  source: Table 3, Mean accuracy, DiffStride column
+  checked: false
+  notes: Mean row as printed (± 0.2), over the six initial stride configurations of the table, each with 3 runs. The values per configuration are not recorded.
+- dataset: CIFAR-100
+  method: ResNet-18 + DiffStride
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.5
+  source: Table 3, Mean accuracy, DiffStride column
+  checked: false
+  notes: Mean row as printed (± 0.3), over the six initial stride configurations of the table, each with 3 runs. The values per configuration are not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-18 + DiffStride
+  protocol_stated: No extra data. Resolution not stated. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.28
+  source: Table 4, Mean accuracy, Top-1 DiffStride column
+  checked: false
+  notes: Mean row as printed (± 0.50), over the six initial stride configurations of the table, each with 3 runs. The top-5 mean (88.85) is not recorded. The values per configuration are not recorded.
+- dataset: CIFAR-10
+  method: DenseNet-BC + DiffStride
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 91.6
+  source: Table A.3, Mean accuracy, DiffStride column
+  checked: false
+  notes: Appendix experiment with DenseNet-BC, where DiffStride replaces the average pooling of the transition blocks. Mean row as printed (± 0.4), over five initial stride configurations with 3 runs each.
+- dataset: CIFAR-100
+  method: DenseNet-BC + DiffStride
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 68.6
+  source: Table A.4, Mean accuracy, DiffStride column
+  checked: false
+  notes: Appendix experiment with DenseNet-BC, where DiffStride replaces the average pooling of the transition blocks. Mean row as printed (± 0.8), over five initial stride configurations with 3 runs each.
+- dataset: CIFAR-10
+  method: EfficientNet-B0 + DiffStride
+  protocol_stated: No extra data. Resolution 128. Trained from scratch.
+  protocol_id: null
+  metric: accuracy
+  value: 90.9
+  source: Table A.5, Mean accuracy, DiffStride column
+  checked: false
+  notes: Appendix experiment with EfficientNet-B0 trained from scratch, the images rescaled from 32 to 128 pixels. Mean row as printed (± 0.1), over four initial stride configurations with 3 runs each.
+- dataset: CIFAR-100
+  method: EfficientNet-B0 + DiffStride
+  protocol_stated: No extra data. Resolution 128. Trained from scratch.
+  protocol_id: null
+  metric: accuracy
+  value: 66.6
+  source: Table A.6, Mean accuracy, DiffStride column
+  checked: false
+  notes: Appendix experiment with EfficientNet-B0 trained from scratch, the images rescaled from 32 to 128 pixels. Mean row as printed (± 0.5), over four initial stride configurations with 3 runs each.
+notes: Read arXiv v1. The paper proposes DiffStride, a learnable downsampling layer, and its results are the means over the initial stride configurations printed in each table. The strided-convolution and spectral pooling rows of these tables are baselines, and the per-configuration values are not recorded. The audio classification results (Table 1), the learned strides and the regularized ImageNet runs (Figure 4) are not recorded.

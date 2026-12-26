@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TIDE: Asymmetric Neural Circuits for Stabilized Temporal Inhibitory-Excitatory Dynamics'
+  authors:
+  - Alexander Kyuroson
+  - Denis Kleyko
+  - Marcus Liwicki
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.19403'
+method: TIDE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.62
+  source: Table 1, TIDE, CIFAR-10, 600K steps, best column
+  checked: false
+  notes: Mean best accuracy over the seeds, with standard deviation 0.06. Final-checkpoint mean 90.54 with standard deviation 0.07. Seeds 42 to 46 (Table A.1). Best evaluation checkpoint is used (Appendix F.1).
+- dataset: CIFAR-100
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 62.23
+  source: Table 1, TIDE, CIFAR-100, 600K steps (row without the mark), best column
+  checked: false
+  notes: Mean best accuracy with standard deviation 0.16. Final-checkpoint mean 61.39 with standard deviation 0.82. The other TIDE row for CIFAR-100 in Table 1 is marked with an effective batch size of 64 and is recorded separately. Best evaluation checkpoint is used (Appendix F.1).
+- dataset: CIFAR-100
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.68
+  source: Table 1, TIDE, CIFAR-100, 600K steps, effective batch size 64 (marked row), best column; Table 3, TIDE (full, spec = 0.0), best column
+  checked: false
+  notes: Mean best accuracy with standard deviation 0.18. Final-checkpoint mean 64.50 with standard deviation 0.60. This row differs from the other CIFAR-100 row of Table 1 by the effective batch size of 64. Best evaluation checkpoint is used (Appendix F.1).
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.22
+  source: Table 1, TIDE, ImageNet-1K, 100K steps, best column
+  checked: false
+  notes: 100K steps on the deep HRF backbone. Mean best accuracy with standard deviation 1.52. Final-checkpoint mean 67.01 with standard deviation 1.58. Best evaluation checkpoint is used (Appendix F.1).
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.4
+  source: Table 1, TIDE, ImageNet-1K, 200K steps, best column
+  checked: false
+  notes: 200K steps on the deep HRF backbone. Mean best accuracy with standard deviation 1.91. Final-checkpoint mean 68.18 with standard deviation 2.25. Best evaluation checkpoint is used (Appendix F.1).
+notes: Read arXiv v2. TIDE is a recurrent neural architecture trained from scratch on CIFAR-10, CIFAR-100 and ImageNet-1K, with the CTM baseline retrained by the authors on the same seeds. The mean best accuracy is recorded, with the final-checkpoint means and the deviations in the result notes. MNIST and Fashion-MNIST, the CTM rows, the ablations of Tables 2 and 3, the 500K-step ImageNet-1K row with no TIDE value, and the out-of-distribution results on ImageNet-C and ImageNet-R are not recorded.

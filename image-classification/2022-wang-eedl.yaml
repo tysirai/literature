@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: An Efficient Evolutionary Deep Learning Framework Based on Multi-source Transfer Learning to Evolve Deep Convolutional Neural Networks
+  authors:
+  - Bin Wang
+  - Bing Xue
+  - Mengjie Zhang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2212.03942'
+method: EEDL
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: EEDL (best of 10 runs)
+  protocol_stated: No extra data. Resolution 32. Best of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.54
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.46. Evolved on MNIST and Fashion-MNIST, then stacked for CIFAR-10.
+- dataset: CIFAR-10
+  method: EEDL (mean of 10 runs)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.47
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.53. Standard deviation 0.0092 of the error over 10 runs. Evolved on MNIST and Fashion-MNIST, then stacked for CIFAR-10.
+- dataset: CIFAR-100
+  method: EEDL (best of 10 runs)
+  protocol_stated: No extra data. Resolution 32. Best of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.64
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 18.36. Evolved on MNIST and Fashion-MNIST, then stacked for CIFAR-100.
+- dataset: CIFAR-100
+  method: EEDL (mean of 10 runs)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 18.90. Standard deviation 0.2351 of the error over 10 runs. Evolved on MNIST and Fashion-MNIST, then stacked for CIFAR-100.
+notes: Read arXiv v1. The paper evolves a CNN block on MNIST and Fashion-MNIST and then stacks and grid-searches it on CIFAR-10 and CIFAR-100; the final error rates on the two CIFAR sets are recorded, converted to accuracy. The paper does not state the training length of the final networks. The fitness accuracies of the search, which use shortened training, the SVHN results (Table 4), the peer competitors and the search costs are not recorded.

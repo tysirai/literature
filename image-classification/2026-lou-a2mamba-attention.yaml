@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'A2Mamba: Attention-augmented State Space Models for Visual Recognition'
+  authors:
+  - Meng Lou
+  - Yunxiang Fu
+  - Yizhou Yu
+  year: 2026
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2026.3757622
+  arxiv: '2507.16624'
+method: A2Mamba
+taxonomy:
+  task: image-classification
+code: https://github.com/LMMMEng/A2Mamba
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: A2Mamba-N
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: A2Mamba-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: A2Mamba-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: A2Mamba-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: A2Mamba-L
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: A2Mamba-B
+  protocol_stated: No extra data. Resolution 384. 30 epochs of fine-tuning from the 224 model.
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table 3
+  checked: false
+  notes: Fine-tuned at 384 from the 224 model (Section 4.1).
+- dataset: ImageNet-1K
+  method: A2Mamba-L
+  protocol_stated: No extra data. Resolution 384. 30 epochs of fine-tuning from the 224 model.
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 3
+  checked: false
+  notes: Fine-tuned at 384 from the 224 model (Section 4.1).
+notes: Read the arXiv copy downloaded on 2026-12-26. The five A2Mamba models at 224 (Table 2) and the two fine-tuned at 384 (Table 3) are recorded for ImageNet-1K. The compared models of Tables 2 and 3, including the authors' earlier SegMAN rows, are not recorded, and so are the detection, segmentation, ablation and speed tables. The accuracies of Table 8 at 512 and 1024 pixels are tests of the 224 models without fine-tuning, not a training protocol, and are not recorded.

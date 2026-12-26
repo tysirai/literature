@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DynaMixer: A Vision MLP Architecture with Dynamic Mixing'
+  authors:
+  - Ziyu Wang
+  - Wenhao Jiang
+  - Yiming Zhu
+  - Li Yuan
+  - Yibing Song
+  - Wei Liu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.12083'
+method: DynaMixer
+taxonomy:
+  task: image-classification
+code: https://github.com/ziyuwwang/DynaMixer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DynaMixer-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 2, DynaMixer-S (also Table 3)
+  checked: false
+  notes: 26M parameters, 7.3 GFLOPs.
+- dataset: ImageNet-1K
+  method: DynaMixer-M
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 2, DynaMixer-M (also Table 3)
+  checked: false
+  notes: 57M parameters, 17.0 GFLOPs.
+- dataset: ImageNet-1K
+  method: DynaMixer-L
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 2, DynaMixer-L (also Table 3)
+  checked: false
+  notes: 97M parameters, 27.4 GFLOPs.
+- dataset: CIFAR-10
+  method: DynaMixer-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Fine-tuned from the ImageNet pre-trained model for 60 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.2
+  source: Table 9, DynaMixer-S, CIFAR-10
+  checked: false
+  notes: 'Transfer result: fine-tuned with SGD and cosine decay. 26M parameters.'
+- dataset: CIFAR-100
+  method: DynaMixer-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Fine-tuned from the ImageNet pre-trained model for 60 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.6
+  source: Table 9, DynaMixer-S, CIFAR-100
+  checked: false
+  notes: 'Transfer result: fine-tuned with SGD and cosine decay. 26M parameters.'
+notes: Read arXiv v3. Table 2 is the main ImageNet-1K comparison and holds the three sizes of DynaMixer; Table 3 repeats their values beside CNN and transformer models. The rows of the other MLP-like and CNN or transformer models are cited values and are not recorded, and the ablations (Tables 4 to 8) are not recorded. The CIFAR-10 and CIFAR-100 results are fine-tuned from the ImageNet pre-trained DynaMixer-S only, and the other models of Table 9 are not recorded.

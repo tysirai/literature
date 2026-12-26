@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Occlusions for Effective Data Augmentation in Image Classification
+  authors:
+  - Ruth Fong
+  - Andrea Vedaldi
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision Workshop (ICCVW)
+  doi: 10.1109/iccvw.2019.00511
+  arxiv: '1910.10651'
+method: Occlusion augmentation with joint training
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + joint Hide-and-Seek
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.02
+  source: Table 1
+  checked: false
+  notes: p_keep_patch 0.5.
+- dataset: ImageNet-1K
+  method: VGG16-BN + joint Hide-and-Seek
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.02
+  source: Table 1
+  checked: false
+  notes: p_keep_patch 0.5.
+- dataset: ImageNet-1K
+  method: VGG16 + joint Hide-and-Seek
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.41
+  source: Table 1
+  checked: false
+  notes: p_keep_patch 0.6.
+- dataset: ImageNet-1K
+  method: AlexNet + joint Hide-and-Seek
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 57.36
+  source: Table 1
+  checked: false
+  notes: p_keep_patch 0.9.
+notes: Read arXiv v2. The paper shows that occlusion augmentation with joint training (each batch holds the full and the occluded copy of an image) helps large ImageNet models. Table 1 is its main comparison, and one row per backbone is recorded at the optimal p_keep_patch that the text names (ResNet-50 0.5, VGG16-BN 0.5, VGG16 0.6, AlexNet 0.9), so the other settings of Table 1, the Cutout tables (Tables 2 and 3), the saliency tables (Tables 4 and 5), the non-joint and regularization comparisons and the batch augmentation tables are not recorded. The baseline rows are not recorded. Table 1 also prints 77.97 for ResNet-50 at p_keep_patch 0.8, above the optimum the text reports, and it is not recorded.

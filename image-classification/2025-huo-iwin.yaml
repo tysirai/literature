@@ -1,0 +1,124 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Iwin Transformer: Hierarchical Vision Transformer using Interleaved Windows'
+  authors:
+  - Simin Huo
+  - Ning Li
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.18405'
+method: Iwin
+taxonomy:
+  task: image-classification
+code: https://github.com/cominder/Iwin-Transformer
+weights: https://github.com/cominder/Iwin-Transformer
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Iwin-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table I (a)
+  checked: false
+- dataset: ImageNet-1K
+  method: Iwin-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table I (a)
+  checked: false
+- dataset: ImageNet-1K
+  method: Iwin-S
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table I (a)
+  checked: false
+  notes: Fine-tuned directly from the 224 model (cross-resolution fine-tuning, Section IV.A).
+- dataset: ImageNet-1K
+  method: Iwin-S
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table I (a)
+  checked: false
+  notes: Fine-tuned directly from the 224 model (cross-resolution fine-tuning, Section IV.A).
+- dataset: ImageNet-1K
+  method: Iwin-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table I (a)
+  checked: false
+- dataset: ImageNet-1K
+  method: Iwin-B
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table I (a)
+  checked: false
+  notes: Fine-tuned directly from the 224 model (cross-resolution fine-tuning, Section IV.A).
+- dataset: ImageNet-1K
+  method: Iwin-B
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table I (a)
+  checked: false
+  notes: Fine-tuned directly from the 224 model (cross-resolution fine-tuning, Section IV.A).
+- dataset: ImageNet-1K
+  method: Iwin-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table I (b)
+  checked: false
+  notes: Pre-trained 90 epochs on ImageNet-22K, then fine-tuned on ImageNet-1K.
+- dataset: ImageNet-1K
+  method: Iwin-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table I (b)
+  checked: false
+  notes: Pre-trained on ImageNet-22K, then fine-tuned at 384 from the 224 model.
+- dataset: ImageNet-1K
+  method: Iwin-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 512.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.1
+  source: Table I (b)
+  checked: false
+  notes: Pre-trained on ImageNet-22K, then fine-tuned at 512 from the 224 model.
+- dataset: ImageNet-1K
+  method: Iwin-L
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table I (b)
+  checked: false
+  notes: Pre-trained on ImageNet-22K, then fine-tuned on ImageNet-1K.
+- dataset: ImageNet-1K
+  method: Iwin-L
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.4
+  source: Table I (b)
+  checked: false
+  notes: Pre-trained on ImageNet-22K, then fine-tuned at 384 from the 224 model.
+notes: Read arXiv v3. The 1024-pixel rows of Table I (Iwin-S 83.8, Iwin-B 85.0, and Iwin-B with ImageNet-22K 85.6) are not recorded to stay within twelve rows. The ablations on ImageNet-1K, the throughput columns, ADE20K, Kinetics-400 and the image generation results are not recorded.

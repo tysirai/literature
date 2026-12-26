@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'One Student Knows All Experts Know: From Sparse to Dense'
+  authors:
+  - Fuzhao Xue
+  - Xiaoxin He
+  - Xiaozhe Ren
+  - Yuxuan Lou
+  - Yang You
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.10890'
+method: OneS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: OneS-B
+  protocol_stated: No extra data. Resolution not stated. Distillation from WideNet-B. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: OneS-L
+  protocol_stated: No extra data. Resolution not stated. Distillation from WideNet-L. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: OneS-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. Distillation from WideNet-B. 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: OneS-L
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. Distillation from WideNet-L. 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.5
+  source: Table 2
+  checked: false
+notes: Read arXiv v4. The rows are the default knowledge gathering choice (SVD) of OneS, as the caption of Table 2 states; the Sum, Avg and Top-K variants of Table 1 are not recorded. The ViT, WideNet, Distill and Switch rows, the NLP results of Table 3, and the ablations of Tables 4, 7 and 8 are not recorded.

@@ -1,0 +1,163 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AutoSlim: Towards One-Shot Architecture Search for Channel Numbers'
+  authors:
+  - Jiahui Yu
+  - Thomas Huang
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1903.11728'
+method: AutoSlim
+taxonomy:
+  task: image-classification
+code: https://github.com/JiahuiYu/slimmable_networks
+weights: https://github.com/JiahuiYu/slimmable_networks
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: AutoSlim-MobileNet v1 (150M FLOPs)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.9
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 32.1.
+- dataset: ImageNet-1K
+  method: AutoSlim-MobileNet v2 (207M FLOPs)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 27.0.
+- dataset: ImageNet-1K
+  method: AutoSlim-MNasNet (217M FLOPs)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.2
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 26.8.
+- dataset: ImageNet-1K
+  method: AutoSlim-MobileNet v1 (325M FLOPs)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.5
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 28.5.
+- dataset: ImageNet-1K
+  method: AutoSlim-MobileNet v2 (305M FLOPs)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 25.8.
+- dataset: ImageNet-1K
+  method: AutoSlim-MNasNet (315M FLOPs)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 25.4.
+- dataset: ImageNet-1K
+  method: AutoSlim-MobileNet v1 (572M FLOPs)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 27.0.
+- dataset: ImageNet-1K
+  method: AutoSlim-MobileNet v2 (505M FLOPs)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.6.
+- dataset: ImageNet-1K
+  method: AutoSlim-MNasNet (532M FLOPs)
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.6.
+- dataset: ImageNet-1K
+  method: AutoSlim-ResNet-50 (3.0G FLOPs)
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.0.
+- dataset: ImageNet-1K
+  method: AutoSlim-ResNet-50 (2.0G FLOPs)
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 24.4.
+- dataset: ImageNet-1K
+  method: AutoSlim-ResNet-50 (1.0G FLOPs)
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.0
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 26.0.
+- dataset: CIFAR-10
+  method: AutoSlim-MobileNet v2 (1.5M params, 88M FLOPs)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.2
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 6.8. Architecture searched on CIFAR10.
+- dataset: CIFAR-10
+  method: AutoSlim-MobileNet v2 (0.7M params, 59M FLOPs)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 7.0. Architecture searched on CIFAR10; the same value as Table 3.
+- dataset: CIFAR-10
+  method: AutoSlim-MobileNet v2 (0.3M params, 28M FLOPs)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 8.0. Architecture searched on CIFAR10.
+- dataset: CIFAR-10
+  method: AutoSlim-MobileNet v2 (63M FLOPs, searched on ImageNet)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 90.1
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 9.9. Architecture searched on ImageNet and trained on CIFAR10.
+notes: Read arXiv v2. The ImageNet table also holds the baselines, the pruning methods and the NAS methods, which are not recorded. The AutoSlim-ResNet-50 row at 570M FLOPs (top-1 error 27.8) is not recorded, because Table 1 has 13 AutoSlim rows and the topic keeps at most 12 per test set. The 0.7M model of Table 2 is the same model as the CIFAR10 row of Table 3, so it is recorded once.

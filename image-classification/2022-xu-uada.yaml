@@ -1,0 +1,109 @@
+schema: literature/1
+paper:
+  type: method
+  title: Universal Adaptive Data Augmentation
+  authors:
+  - Xiaogang Xu
+  - Hengshuang Zhao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.06658'
+method: UADA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: UADA + ResNet-18
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.08
+  source: Table 2 (Ours column)
+  checked: false
+  notes: Also printed in Table 1 and Table 6.
+- dataset: CIFAR-10
+  method: UADA + WideResNet-28-10
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.83
+  source: Table 2 (Ours column)
+  checked: false
+  notes: Also printed in Table 1 and Table 6.
+- dataset: CIFAR-10
+  method: UADA + Shake-Shake (26 2x32d)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.68
+  source: Table 2 (Ours column)
+  checked: false
+  notes: Also printed in Table 1.
+- dataset: CIFAR-10
+  method: UADA + Shake-Shake (26 2x96d)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.27
+  source: Table 2 (Ours column)
+  checked: false
+  notes: Also printed in Table 1.
+- dataset: CIFAR-100
+  method: UADA + ResNet-18
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.88
+  source: Table 2 (Ours column)
+  checked: false
+  notes: Also printed in Table 1 and Table 6.
+- dataset: CIFAR-100
+  method: UADA + WideResNet-28-10
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.17
+  source: Table 2 (Ours column)
+  checked: false
+  notes: Also printed in Table 1 and Table 6.
+- dataset: CIFAR-100
+  method: UADA + Shake-Shake (26 2x32d)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.28
+  source: Table 2 (Ours column)
+  checked: false
+  notes: Also printed in Table 1.
+- dataset: CIFAR-100
+  method: UADA + Shake-Shake (26 2x96d)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.88
+  source: Table 2 (Ours column)
+  checked: false
+  notes: Also printed in Table 1.
+- dataset: ImageNet-1K
+  method: UADA + ResNet-18
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.5
+  source: Table 4 (Ours row)
+  checked: false
+  notes: Top-5 89.51 not recorded.
+- dataset: ImageNet-1K
+  method: UADA + ResNet-50
+  protocol_stated: No extra data. Resolution not stated. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.19
+  source: Table 4 (Ours row)
+  checked: false
+  notes: Top-5 93.50 not recorded.
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper proposes a data augmentation method (UADA) and its rows are the models trained with it. The baseline, Cutout, AA, RA and the other augmentation methods of Tables 2 and 4 are cited or run by the paper and are not recorded, as are the tiny-ImageNet results of Table 5, the segmentation and detection results and the ablations of Tables 6 and 7.

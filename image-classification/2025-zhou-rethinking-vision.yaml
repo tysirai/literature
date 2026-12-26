@@ -1,0 +1,182 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking Vision Transformer Depth via Structural Reparameterization
+  authors:
+  - Chengwei Zhou
+  - Vipin Chaudhary
+  - Gourav Datta
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2511.19718'
+method: Re-parameterized ViT (D-arch-l-R)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: D-MAE-6-R
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE-Base. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.4
+  source: Table 1
+  checked: false
+  notes: Also in Table 2. Fine-tuned for 300 epochs after self-supervised pre-training on ImageNet-1K.
+- dataset: ImageNet-1K
+  method: D-MAE-4-R
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE-Base. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.0
+  source: Table 1
+  checked: false
+  notes: Also in Table 2. Fine-tuned for 300 epochs after self-supervised pre-training on ImageNet-1K.
+- dataset: ImageNet-1K
+  method: D-MAE-3-R
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE-Base. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 60.5
+  source: Table 1
+  checked: false
+  notes: Also in Table 2. Fine-tuned for 300 epochs after self-supervised pre-training on ImageNet-1K.
+- dataset: ImageNet-1K
+  method: D-DeiT-6-R
+  protocol_stated: No extra data. Resolution 224. Distillation, teacher not named. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table 2
+  checked: false
+  notes: Named DeiT-6-R in Table 2. Re-parameterized after pre-training, with no fine-tuning. The teacher of the distillation of the D-DeiT models is not named.
+- dataset: ImageNet-1K
+  method: D-DeiT-4-R
+  protocol_stated: No extra data. Resolution 224. Distillation, teacher not named. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 64.1
+  source: Table 2
+  checked: false
+  notes: Named DeiT-4-R in Table 2. Re-parameterized after pre-training, with no fine-tuning. The teacher of the distillation of the D-DeiT models is not named.
+- dataset: ImageNet-1K
+  method: D-DeiT-3-R
+  protocol_stated: No extra data. Resolution 224. Distillation, teacher not named. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 58.5
+  source: Table 2
+  checked: false
+  notes: Named DeiT-3-R in Table 2. Re-parameterized after pre-training, with no fine-tuning. The teacher of the distillation of the D-DeiT models is not named.
+- dataset: CIFAR-10
+  method: D-DeiT-6-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation, teacher not named.'
+  protocol_id: null
+  metric: accuracy
+  value: 95.4
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (supervised).
+- dataset: CIFAR-100
+  method: D-DeiT-6-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation, teacher not named.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (supervised).
+- dataset: CIFAR-10
+  method: D-DeiT-4-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation, teacher not named.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.1
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (supervised).
+- dataset: CIFAR-100
+  method: D-DeiT-4-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation, teacher not named.'
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (supervised).
+- dataset: CIFAR-10
+  method: D-DeiT-3-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation, teacher not named.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.4
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (supervised).
+- dataset: CIFAR-100
+  method: D-DeiT-3-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Distillation, teacher not named.'
+  protocol_id: null
+  metric: accuracy
+  value: 70.3
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (supervised).
+- dataset: CIFAR-10
+  method: D-MAE-6-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE-Base.'
+  protocol_id: null
+  metric: accuracy
+  value: 95.2
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (self-supervised).
+- dataset: CIFAR-100
+  method: D-MAE-6-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE-Base.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (self-supervised).
+- dataset: CIFAR-10
+  method: D-MAE-4-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE-Base.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.8
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (self-supervised).
+- dataset: CIFAR-100
+  method: D-MAE-4-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE-Base.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (self-supervised).
+- dataset: CIFAR-10
+  method: D-MAE-3-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE-Base.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.4
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (self-supervised).
+- dataset: CIFAR-100
+  method: D-MAE-3-R
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from MAE-Base.'
+  protocol_id: null
+  metric: accuracy
+  value: 68.0
+  source: Table 3
+  checked: false
+  notes: Transfer after ImageNet-1K pre-training (self-supervised).
+notes: Read the arXiv copy downloaded on 2026-12-26. The six re-parameterized models are recorded for ImageNet-1K (Tables 1 and 2) and for CIFAR-10 and CIFAR-100 transfer (Table 3, after ImageNet-1K pre-training). The other transfer sets (Flowers, Pets, iNat18) and the detection and segmentation columns are not recorded, and so are the depth-scaling baselines, the cited rows, and the joining ablations of Tables 4 to 6. The naming scheme of the paper gives knowledge distillation for the D-DeiT models, but no teacher is named for them.

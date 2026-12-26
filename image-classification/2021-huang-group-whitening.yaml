@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Group Whitening: Balancing Learning Efficiency and Representational Capacity'
+  authors:
+  - Lei Huang
+  - Yi Zhou
+  - Li Liu
+  - Fan Zhu
+  - Ling Shao
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00939
+  arxiv: '2009.13333'
+method: Group Whitening
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + GW
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.72
+  source: Table 3
+  checked: false
+  notes: Standard training with learning rate step decay (Section 5.1.2).
+- dataset: ImageNet-1K
+  method: ResNet-101 + GW
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.71
+  source: Table 3
+  checked: false
+  notes: Standard training with learning rate step decay (Section 5.1.2).
+- dataset: ImageNet-1K
+  method: ResNeXt-50 + GW
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.43
+  source: Table 3
+  checked: false
+  notes: Standard training with learning rate step decay (Section 5.1.2).
+- dataset: ImageNet-1K
+  method: ResNeXt-101 + GW
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.43
+  source: Table 3
+  checked: false
+  notes: Standard training with learning rate step decay (Section 5.1.2).
+- dataset: ImageNet-1K
+  method: ResNet-50 + GW
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.46
+  source: Table A4 (Appendix F.3)
+  checked: false
+  notes: 'Advanced training: cosine learning rate decay, label smoothing 0.1 and mixup 0.2 (Appendix F.3).'
+- dataset: ImageNet-1K
+  method: ResNeXt-50 + GW
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.07
+  source: Table A4 (Appendix F.3)
+  checked: false
+  notes: 'Advanced training: cosine learning rate decay, label smoothing 0.1 and mixup 0.2 (Appendix F.3).'
+notes: Read arXiv v4. The GW rows of Table 3 (standard training) and Table A4 (advanced training, Appendix F.3) are recorded; the BN, GN and BW baselines of these tables are not recorded. The position study of Table 2, the ablation of Table A1, the time costs of Tables A2 and A3 and the COCO detection and segmentation results of Tables 4 and 5 are not recorded; the CIFAR-10 results of the appendix are shown only in figures.

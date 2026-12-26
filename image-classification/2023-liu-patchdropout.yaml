@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PatchDropout: Economizing Vision Transformers Using Patch Dropout'
+  authors:
+  - Yue Liu
+  - Christos Matsoukas
+  - Fredrik Strand
+  - Hossein Azizpour
+  - Kevin Smith
+  year: 2023
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv56688.2023.00394
+  arxiv: '2208.07220'
+method: PatchDropout
+taxonomy:
+  task: image-classification
+code: https://github.com/yueliukth/PatchDropout
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DEIT-S
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 78.09
+  source: Table 4
+  checked: false
+  notes: PatchDropout keep rate 0.25. Initialised from ImageNet-21K weights, as Supplementary B states. No epoch count is stated; training uses early stopping.
+- dataset: ImageNet-1K
+  method: DEIT-B
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.02
+  source: Table 4
+  checked: false
+  notes: PatchDropout keep rate 0.25. Initialised from ImageNet-21K weights, as Supplementary B states. No epoch count is stated; training uses early stopping.
+- dataset: ImageNet-1K
+  method: DEIT-L
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.81
+  source: Table 4
+  checked: false
+  notes: PatchDropout keep rate 0.25. Initialised from ImageNet-21K weights, as Supplementary B states. No epoch count is stated; training uses early stopping.
+- dataset: CIFAR-100
+  method: DEIT-S
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.3
+  source: Table 4
+  checked: false
+  notes: PatchDropout keep rate 0.25. Initialised from ImageNet-21K weights, as Supplementary B states. No epoch count is stated; training uses early stopping.
+- dataset: CIFAR-100
+  method: DEIT-B
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 92.5
+  source: Table 4
+  checked: false
+  notes: PatchDropout keep rate 0.25. Initialised from ImageNet-21K weights, as Supplementary B states. No epoch count is stated; training uses early stopping.
+- dataset: CIFAR-100
+  method: DEIT-L
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.97
+  source: Table 4
+  checked: false
+  notes: PatchDropout keep rate 0.25. Initialised from ImageNet-21K weights, as Supplementary B states. No epoch count is stated; training uses early stopping.
+notes: 'Read arXiv v2. Table 2 gives changes against the keep rate 1 baseline, not accuracies, so it is not recorded. Not recorded: the keep rate 1 baselines (Table 4), the depth study (Table 5), the ensemble (Table 6), the random keep rate training (Table 7), the CSAW and Places365 results and the ablations.'

@@ -1,0 +1,145 @@
+schema: literature/1
+paper:
+  type: method
+  title: Meta Knowledge Distillation
+  authors:
+  - Jihao Liu
+  - Boxiao Liu
+  - Hongsheng Li
+  - Yu Liu
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2202.07940'
+method: Meta Knowledge Distillation (MKD)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-T + MKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from CaiT-S24. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S + MKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from CaiT-S24. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-T + MKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from BEiT-L.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 5
+  checked: false
+  notes: The data of the teacher BEiT-L is not stated in the paper. Table 3 gives 76.4 for ViT-T with the teacher CaiT-S24; both are recorded.
+- dataset: ImageNet-1K
+  method: ViT-S + MKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from BEiT-L.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 5
+  checked: false
+  notes: The data of the teacher BEiT-L is not stated in the paper.
+- dataset: ImageNet-1K
+  method: ViT-B + MKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from BEiT-L.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 5
+  checked: false
+  notes: The data of the teacher BEiT-L is not stated in the paper.
+- dataset: ImageNet-1K
+  method: ViT-L + MKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from BEiT-L.
+  protocol_id: null
+  metric: accuracy
+  value: 86.5
+  source: Table 5
+  checked: false
+  notes: The data of the teacher BEiT-L is not stated in the paper.
+- dataset: CIFAR-100
+  method: MKD (teacher ResNet110, student ResNet20)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.64
+  source: Table 6
+  checked: false
+  notes: Table 6 does not name the metric; read as top-1 accuracy, as in the ablation tables of the paper.
+- dataset: CIFAR-100
+  method: CRD+MKD (teacher ResNet110, student ResNet20)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.58
+  source: Table 6
+  checked: false
+  notes: Table 6 does not name the metric; read as top-1 accuracy, as in the ablation tables of the paper.
+- dataset: CIFAR-100
+  method: MKD (teacher ResNet56, student ResNet20)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.93
+  source: Table 6
+  checked: false
+  notes: Table 6 does not name the metric; read as top-1 accuracy, as in the ablation tables of the paper.
+- dataset: CIFAR-100
+  method: CRD+MKD (teacher ResNet56, student ResNet20)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.01
+  source: Table 6
+  checked: false
+  notes: Table 6 does not name the metric; read as top-1 accuracy, as in the ablation tables of the paper.
+- dataset: CIFAR-100
+  method: MKD (teacher ResNet110, student ResNet32)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.74
+  source: Table 6
+  checked: false
+  notes: Table 6 does not name the metric; read as top-1 accuracy, as in the ablation tables of the paper.
+- dataset: CIFAR-100
+  method: CRD+MKD (teacher ResNet110, student ResNet32)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.75
+  source: Table 6
+  checked: false
+  notes: Table 6 does not name the metric; read as top-1 accuracy, as in the ablation tables of the paper.
+- dataset: CIFAR-100
+  method: MKD (teacher ResNet32x4, student ResNet8x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.6
+  source: Table 6
+  checked: false
+  notes: Table 6 does not name the metric; read as top-1 accuracy, as in the ablation tables of the paper.
+- dataset: CIFAR-100
+  method: CRD+MKD (teacher ResNet32x4, student ResNet8x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.24
+  source: Table 6
+  checked: false
+  notes: Table 6 does not name the metric; read as top-1 accuracy, as in the ablation tables of the paper.
+notes: Read arXiv v1. The ablation tables (Tables 7 to 12) are not recorded, and neither is the teacher-capacity table (Table 4), whose BEiT-L row equals the ViT-T value of Table 5. Table 3 and Table 5 use different teachers for ViT-T, and both values are recorded. Table 14 gives 300 epochs for ViT-T and ViT-S and 600 for ViT-B and ViT-L; the epochs are not repeated in the Table 5 rows.

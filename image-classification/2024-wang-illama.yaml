@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: method
+  title: Adapting LLaMA Decoder to Vision Transformer
+  authors:
+  - Jiahao Wang
+  - Wenqi Shao
+  - Mengzhao Chen
+  - Chengyue Wu
+  - Yong Liu
+  - Taiqiang Wu
+  - Kaipeng Zhang
+  - Songyang Zhang
+  - Kai Chen
+  - Ping Luo
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.06773'
+method: iLLaMA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: iLLaMA-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 6, iLLaMA-T
+  checked: false
+  notes: 5.7M parameters, 1.3G MACs. Column Acc, read as top-1 (the caption says ImageNet-1K accuracy; no top-5 is printed in this table).
+- dataset: ImageNet-1K
+  method: iLLaMA-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 6, iLLaMA-S
+  checked: false
+  notes: 21.9M parameters, 4.6G MACs. Column Acc, read as top-1 (the caption says ImageNet-1K accuracy; no top-5 is printed in this table).
+- dataset: ImageNet-1K
+  method: iLLaMA-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 6, iLLaMA-B, 224x224
+  checked: false
+  notes: 86.3M parameters, 17.6G MACs. Column Acc, read as top-1 (the caption says ImageNet-1K accuracy; no top-5 is printed in this table).
+- dataset: ImageNet-1K
+  method: iLLaMA-B
+  protocol_stated: No extra data. Resolution 384. Fine-tuned at 384 from the 224 model, 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 6, iLLaMA-B, 384x384
+  checked: false
+  notes: 86.3M parameters, 55.5G MACs. Column Acc, read as top-1 (the caption says ImageNet-1K accuracy; no top-5 is printed in this table).
+- dataset: ImageNet-1K
+  method: iLLaMA-B (ImageNet-21K pre-training)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 6, iLLaMA-B, IN-21K, IN-1K, 224x224
+  checked: false
+  notes: 86.3M parameters, 17.6G MACs. Fine-tuned for 30 epochs on ImageNet-1K. Column Acc, read as top-1 (the caption says ImageNet-1K accuracy; no top-5 is printed in this table).
+- dataset: ImageNet-1K
+  method: iLLaMA-B (ImageNet-21K pre-training)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Pre-trained for 90 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 6, iLLaMA-B, IN-21K, IN-1K, 384x384
+  checked: false
+  notes: 86.3M parameters, 55.5G MACs. Fine-tuned for 30 epochs on ImageNet-1K. Column Acc, read as top-1 (the caption says ImageNet-1K accuracy; no top-5 is printed in this table).
+- dataset: ImageNet-1K
+  method: iLLaMA-L (ImageNet-21K pre-training)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 6, iLLaMA-L, IN-21K, IN-1K, 224x224
+  checked: false
+  notes: 310.2M parameters, 62.8G MACs. Fine-tuned for 30 epochs on ImageNet-1K. Column Acc, read as top-1 (the caption says ImageNet-1K accuracy; no top-5 is printed in this table).
+- dataset: ImageNet-1K
+  method: iLLaMA-L (ImageNet-21K pre-training)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Pre-trained for 90 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 6, iLLaMA-L, IN-21K, IN-1K, 384x384
+  checked: false
+  notes: 310.2M parameters, 194.7G MACs. Fine-tuned for 30 epochs on ImageNet-1K. Column Acc, read as top-1 (the caption says ImageNet-1K accuracy; no top-5 is printed in this table).
+notes: 'Read arXiv v4. The paper adapts the LLaMA decoder block to an isotropic vision transformer, named iLLaMA. The recorded rows are the ImageNet-1K results of Table 6 for iLLaMA-T, S, B and L, trained on ImageNet-1K (300 epochs) or pre-trained on ImageNet-21K and fine-tuned on ImageNet-1K. Not recorded: the ablations (Tables 1, 3, 4, 5 and 17), the quantization, calibration and shape-texture results (Tables 7 and 8), the CIFAR transfer (Table 9), ADE20K segmentation (Table 10), and the initialization from LLaMA2-7B weights (Table 18), which is an ablation of the weight selection. The Table 6 column Acc sits under the caption ImageNet-1K accuracy; the paper prints no top-5 values there. The text layer of Table 6 garbles the rows, so the values were read from the page image.'

@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Studying inductive biases in image classification task
+  authors:
+  - Nana Arizumi
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.17141'
+method: null
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: 3x3 conv (ResNet-D)
+  protocol_stated: No extra data. Resolution not stated. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.17
+  source: Table 13 (Appendix A.4)
+  checked: false
+- dataset: ImageNet-1K
+  method: 7x7 DW conv (no head)
+  protocol_stated: No extra data. Resolution not stated. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.54
+  source: Table 13 (Appendix A.4)
+  checked: false
+- dataset: ImageNet-1K
+  method: 9x9 CADAsp b = (8, 8, 8, 8), Ch = 16
+  protocol_stated: No extra data. Resolution not stated. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.15
+  source: Table 13 (Appendix A.4)
+  checked: false
+- dataset: ImageNet-1K
+  method: 7x7 CADAsp b = (16, 16, 16, 16), Ch = 4
+  protocol_stated: No extra data. Resolution not stated. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.42
+  source: Table 13 (Appendix A.4)
+  checked: false
+- dataset: ImageNet-1K
+  method: 9x9 CADAsp b = (128, 128, 128, 128), Ch = 16
+  protocol_stated: No extra data. Resolution not stated. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.45
+  source: Table 13 (Appendix A.4)
+  checked: false
+notes: Read arXiv v1. The paper studies inductive biases of ResNet-50-based networks on ImageNet, with CADA networks that it designs; its main tables (3, 4, 6 to 12) are ablations and are not recorded. The five rows recorded are the models of Table 13, trained with the modern recipe of Appendix A.4 (600 epochs in the listing). The cited networks of Table 5 and the baselines of the ablations are not recorded.

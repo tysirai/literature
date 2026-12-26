@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Xception to NEXcepTion: New Design Decisions and Neural Architecture Search'
+  authors:
+  - Hadar Shavit
+  - Filip Jatelnicki
+  - Pol Mor-Puigventós
+  - Wojtek Kowalczyk
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2212.08448'
+method: NEXcepTion
+taxonomy:
+  task: image-classification
+code: https://github.com/hadarshavit/NEXcepTion
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: NEXcepTion-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 3
+  checked: false
+  notes: Table 3 prints 81.5 and section 5.2 prints 81.6 plus or minus 0.08 for the same model (see the next result). The architecture was searched on CIFAR-100.
+- dataset: ImageNet-1K
+  method: NEXcepTion-T
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Section 5.2 (text)
+  checked: false
+  notes: Text value, plus or minus 0.08 over the 3 repetitions. Table 3 prints 81.5 for this model. The architecture was searched on CIFAR-100.
+- dataset: ImageNet-1K
+  method: NEXcepTion-TP
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 3
+  checked: false
+  notes: Table 3 prints 81.8 and section 5.2 prints 81.7 plus or minus 0.07 for the same model (see the next result). The architecture was searched on CIFAR-100.
+- dataset: ImageNet-1K
+  method: NEXcepTion-TP
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Section 5.2 (text)
+  checked: false
+  notes: Text value, plus or minus 0.07 over the 3 repetitions. Table 3 prints 81.8 for this model. The architecture was searched on CIFAR-100.
+- dataset: ImageNet-1K
+  method: NEXcepTion-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 3
+  checked: false
+  notes: Section 5.2 prints 82.0 plus or minus 0.07 for the same model over 3 repetitions. The architecture was searched on CIFAR-100.
+notes: Read arXiv v2. The paper presents NEXcepTion, Xception-based networks found by NAS on CIFAR-100 and trained on ImageNet-1K. The recorded values are the ImageNet-1K top-1 accuracies of the three NEXcepTion variants, from Table 3 and from the text of section 5.2, which differ by 0.1 for NEXcepTion-T and TP. The robustness results (ImageNet-A, -R and -Sketch) and the ablation tables are not recorded.

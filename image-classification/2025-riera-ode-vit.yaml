@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ODE-ViT: Plug & Play Attention Layer from the Generalization of the ViT as an Ordinary Differential Equation'
+  authors:
+  - Carlos Boned Riera
+  - David Romero Sanchez
+  - Oriol Ramos Terrades
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2511.16501'
+method: ODE-ViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ODE-ViT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 1
+  checked: false
+  notes: Printed as 0.809. Trained with cross-entropy from scratch, 0.5 M parameters. Also Table 2.
+- dataset: CIFAR-100
+  method: ODE-ViT
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 57.9
+  source: Table 1
+  checked: false
+  notes: Printed as 0.579. Trained with cross-entropy from scratch, 4.2 M parameters. Also Table 2.
+- dataset: CIFAR-10
+  method: ODE-ViT Teacher-Student Base
+  protocol_stated: Extra data not stated. Resolution 224. Distillation from DINO-Base.
+  protocol_id: null
+  metric: accuracy
+  value: 88.5
+  source: Table 1
+  checked: false
+  notes: Printed as 0.885. 7 M parameters, losses MSE and JasMin.
+- dataset: CIFAR-100
+  method: ODE-ViT Teacher-Student Base
+  protocol_stated: Extra data not stated. Resolution 224. Distillation from DINO-Base.
+  protocol_id: null
+  metric: accuracy
+  value: 72.1
+  source: Table 1
+  checked: false
+  notes: Printed as 0.721. 7 M parameters, losses MSE, JasMin and CE. Also Table 3.
+- dataset: CIFAR-10
+  method: ODE-ViT Teacher-Student Small
+  protocol_stated: Extra data not stated. Resolution 224. Distillation from DINO-Base.
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 1
+  checked: false
+  notes: Printed as 0.867. 3.8 M parameters, losses MSE and JasMin.
+- dataset: CIFAR-100
+  method: ODE-ViT Teacher-Student Small
+  protocol_stated: Extra data not stated. Resolution 224. Distillation from DINO-Base.
+  protocol_id: null
+  metric: accuracy
+  value: 65.7
+  source: Table 1
+  checked: false
+  notes: Printed as 0.657. 3.8 M parameters, losses MSE and JasMin. Table 4 prints 0.629 for this model.
+notes: Read arXiv v1. The paper proposes ODE-ViT, an attention block that follows an ordinary differential equation, trained on CIFAR-10 and CIFAR-100 with and without a DINO-Base teacher. The ODE-ViT rows of Table 1 are recorded; Table 2 repeats two of them. The Imagenet100 rows, the DINO teacher, the ODE baseline and the ViT baselines of Tables 2 and 3 are not recorded. The text calls the table with the from-scratch results Tab. 1, its caption is Table 2. The small CIFAR-100 teacher-student model has 0.657 in Table 1 and 0.629 in Table 4, both recorded. The student keeps the teacher's patch embedder and classification head, and the paper does not state the data of the DINO pre-training. Table 4 prints 62.9 for the small Teacher-Student model on CIFAR-100, where Table 1 prints 65.7; only the value of Table 1 is recorded.

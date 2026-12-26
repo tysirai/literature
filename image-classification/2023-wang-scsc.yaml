@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SCSC: Spatial Cross-scale Convolution Module to Strengthen both CNNs and Transformers'
+  authors:
+  - Xijun Wang
+  - Xiaojie Chu
+  - Chunrui Han
+  - Xiangyu Zhang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)
+  doi: 10.1109/iccvw60793.2023.00081
+  arxiv: '2308.07110'
+method: SCSC
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-SCSC-V1
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-SCSC-V2
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-SCSC-V3
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-T-SCSC
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNet-T-SCSC
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 2
+  checked: false
+  notes: The introduction gives 82.3 for this model.
+notes: Read arXiv v1. The baselines of Table 2 (ResNet-50/101/152, SKNet, SENet, ResNeXt, ViT, DeiT, Swin-T, DW-Conv., ConvNet-T) are not recorded. The face recognition (MS1M), detection, segmentation and kernel ablation results are not recorded. The introduction gives 82.3 for ConvNet-T-SCSC and Table 2 gives 82.2; both values are recorded. The value 82.3 of the introduction is not recorded.

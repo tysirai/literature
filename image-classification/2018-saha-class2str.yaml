@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Class2Str: End to End Latent Hierarchy Learning'
+  authors:
+  - Soham Saha
+  - Girish Varma
+  - C. V. Jawahar
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1808.06675'
+method: Class2Str
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG16 variant + Class2Str
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 90.51
+  source: Table III, column % Acc of LH Classifier
+  checked: false
+  notes: The column has no top-1 or top-5 label; read as top-1 (Table III).
+- dataset: CIFAR-100
+  method: VGG16 variant + Class2Str
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 64.67
+  source: Table III, column % Acc of LH Classifier
+  checked: false
+  notes: The column has no top-1 or top-5 label; read as top-1 (Table III). The same error rate 35.33 is printed in Table II.
+- dataset: ImageNet-1K
+  method: VGG16 + Class2Str
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 70.11
+  source: Table III, column % Acc of LH Classifier
+  checked: false
+  notes: The column has no top-1 or top-5 label; read as top-1 (Table III). The same error rate 29.89 is printed in Table II.
+notes: Read arXiv v1. The classifier is a latent hierarchy classifier with string outputs, trained on the frozen convolutional layers of a base model trained to convergence; it is not a linear classifier. The FC classifier and reduced FC classifier of Table III, the HD-CNN values of Table II, and the Maxout, Network in Network and Deeply Supervised Networks values are not recorded, nor the MNIST row. The paper gives no top-1 or top-5 label for its accuracy column, which is read as top-1 and noted per row.

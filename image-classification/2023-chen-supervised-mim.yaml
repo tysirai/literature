@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improve Supervised Representation Learning with Masked Image Modeling
+  authors:
+  - Kaifeng Chen
+  - Daniel Salz
+  - Huiwen Chang
+  - Kihyuk Sohn
+  - Dilip Krishnan
+  - Mojtaba Seyedhosseini
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2312.00950'
+method: Supervised MIM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B/14 + MIM
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.72
+  source: Table 2, row IN-1k300, column ViT-B/14 Ours
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/14 + MIM
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.46
+  source: Table 2, row IN-21k30 FT, column ViT-B/14 Ours
+  checked: false
+  notes: Pre-trained on ImageNet-21K for 30 epochs, then fine-tuned on ImageNet-1K for 20,000 steps.
+- dataset: ImageNet-1K
+  method: ViT-B/14 + MIM
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.68
+  source: Table 2, row IN-21k300 FT, column ViT-B/14 Ours
+  checked: false
+  notes: Pre-trained on ImageNet-21K for 300 epochs, then fine-tuned on ImageNet-1K for 20,000 steps.
+- dataset: ImageNet-1K
+  method: ViT-L/14 + MIM
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.51
+  source: Table 2, row IN-21k30 FT, column ViT-L/14 Ours
+  checked: false
+  notes: Pre-trained on ImageNet-21K for 30 epochs, then fine-tuned on ImageNet-1K for 20,000 steps.
+- dataset: ImageNet-1K
+  method: ViT-L/14 + MIM
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.57
+  source: Table 2, row IN-21k300 FT, column ViT-L/14 Ours
+  checked: false
+  notes: Pre-trained on ImageNet-21K for 300 epochs, then fine-tuned on ImageNet-1K for 20,000 steps.
+notes: Read arXiv v1. The paper adds a masked image modeling loss and a shallow decoder to supervised ViT training. It names no method, so the method name is descriptive. Table 2 is recorded for the models with the MIM loss ('Ours'); the baseline rows of Table 2 and the ImageNet-Real and ImageNet-v2 results (Table 3), the k-NN and retrieval results, the segmentation results and the ablations are not recorded. The IN-21k rows are pre-trained on ImageNet-21K for 30 or 300 epochs and then fine-tuned on ImageNet-1K for 20,000 steps; the IN-1k300 row is trained on ImageNet-1K for 300 epochs. The paper says that code and checkpoints will be released; no link is printed.

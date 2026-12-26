@@ -1,0 +1,131 @@
+schema: literature/1
+paper:
+  type: method
+  title: Couplformer:Rethinking Vision Transformer with Coupling Attention Map
+  authors:
+  - Hai Lan
+  - Xihao Wang
+  - Xian Wei
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2112.05425'
+method: Couplformer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Couplformer-4
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.81
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: Couplformer-7
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.44
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: Couplformer-14
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.15
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Couplformer-4
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.19
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Couplformer-7
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.53
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Couplformer-14
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.22
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Couplformer-14*
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32.'
+  protocol_id: null
+  metric: accuracy
+  value: 74.61
+  source: Table 2
+  checked: false
+  notes: 'Marked with an asterisk in Table 2: training with a pre-trained model. The text of section 4.4 says 50 epochs for this transfer and calls the model Couplformer-L.'
+- dataset: ImageNet-1K
+  method: Couplformer-14 (embed dim 256, 256 heads)
+  protocol_stated: No extra data. Resolution 224. Trained for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.21
+  source: Table 3
+  checked: false
+  notes: Embed dim/heads 256/256; memory 12701M.
+- dataset: ImageNet-1K
+  method: Couplformer-14 (embed dim 256, 128 heads)
+  protocol_stated: No extra data. Resolution 224. Trained for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.22
+  source: Table 3
+  checked: false
+  notes: Embed dim/heads 256/128; memory 11949M.
+- dataset: ImageNet-1K
+  method: Couplformer-14 (embed dim 256, 64 heads)
+  protocol_stated: No extra data. Resolution 224. Trained for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 62.22
+  source: Table 3
+  checked: false
+  notes: Embed dim/heads 256/64; memory 11503M.
+- dataset: ImageNet-1K
+  method: Couplformer-14 (embed dim 384, 384 heads)
+  protocol_stated: No extra data. Resolution 224. Trained for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.96
+  source: Table 3
+  checked: false
+  notes: Embed dim/heads 384/384; memory 17141M.
+- dataset: ImageNet-1K
+  method: Couplformer-14 (embed dim 384, 192 heads)
+  protocol_stated: No extra data. Resolution 224. Trained for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.34
+  source: Table 3
+  checked: false
+  notes: Embed dim/heads 384/192; memory 16259M.
+- dataset: ImageNet-1K
+  method: Couplformer-14 (embed dim 384, 96 heads)
+  protocol_stated: No extra data. Resolution 224. Trained for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.64
+  source: Table 3
+  checked: false
+  notes: Embed dim/heads 384/96; memory 15379M.
+notes: 'Read arXiv v1. Table 2 calls the CIFAR accuracies validation accuracy. Not recorded: the rows of ResNet, MobileNet, ViT, ViT-Lite, Backbone, Linformer, Performer and Reformer, the MNIST column, the Backbone-14 baseline of Table 3, and the ablations of Tables 4 and 5. The ImageNet rows are the models after 50 epochs, as the caption of Table 3 states.'

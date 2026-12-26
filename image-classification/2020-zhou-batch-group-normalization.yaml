@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: Batch Group Normalization
+  authors:
+  - Xiao-Yun Zhou
+  - Jiacheng Sun
+  - Nanyang Ye
+  - Xu Lan
+  - Qijun Luo
+  - Bo-Lin Lai
+  - Pedro Esperanca
+  - Guang-Zhong Yang
+  - Zhenguo Li
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2012.02782'
+method: Batch Group Normalization
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + BGN (batch size 128)
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.008
+  source: Table 2, BGN row, batch size 128
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + BGN (batch size 64)
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.104
+  source: Table 2, BGN row, batch size 64
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + BGN (batch size 32)
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.784
+  source: Table 2, BGN row, batch size 32
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + BGN (batch size 16)
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.624
+  source: Table 2, BGN row, batch size 16
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + BGN (batch size 8)
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.208
+  source: Table 2, BGN row, batch size 8
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + BGN (batch size 4)
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.336
+  source: Table 2, BGN row, batch size 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + BGN (batch size 2)
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.096
+  source: Table 2, BGN row, batch size 2
+  checked: false
+- dataset: CIFAR-10
+  method: DARTS (20 cells, 36 channels) + BGN
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.4
+  source: Table 3, BGN column
+  checked: false
+  notes: Normalization of the search and the evaluation phase is BGN. The paper calls the value validation accuracy.
+- dataset: CIFAR-10
+  method: MANAS architecture (searched with BN) + BGN
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.15
+  source: Table 4, BGN column
+  checked: false
+  notes: The architecture was searched with BN and retrained with BGN. The paper calls the value validation accuracy.
+notes: Read arXiv v2. The paper proposes a normalization layer that groups along the batch and channel dimensions, with a group number chosen per batch size (Table 1). The ImageNet values are the BGN rows of Table 2 (ResNet-50, 120 epochs, the median of the last five epochs reported), and the CIFAR-10 values are the BGN rows of Tables 3 and 4 (DARTS and MANAS architectures). Table 1, the other normalization rows of Tables 2 to 4, GBGN, the adversarial training of Table 5 and the few-shot and domain adaptation results of Tables 6 and 7 are not recorded. The text gives an LN average of 75.191 on ImageNet, which the LN row of Table 2 does not reproduce, and the CIFAR-10 values are called validation accuracy without a split name.

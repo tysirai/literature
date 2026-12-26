@@ -1,0 +1,111 @@
+schema: literature/1
+paper:
+  type: method
+  title: Differentiable Model Scaling using Differentiable Topk
+  authors:
+  - Kai Liu
+  - Ruohui Wang
+  - Jianfei Gao
+  - Kai Chen
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.07194'
+method: DMS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DMSnp-EN-350 (with distillation)
+  protocol_stated: No extra data. Resolution not stated. Distillation from a teacher not named in the paper.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 4, Low-search-cost group
+  checked: false
+  notes: Marked with a dagger in Table 4 (trained with distillation). MACs 0.35 G, 5.6 M parameters.
+- dataset: ImageNet-1K
+  method: DMSnp-EN-350
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.0
+  source: Table 4, High-search-cost group
+  checked: false
+  notes: Same model name as the distilled row; no dagger in Table 4. MACs 0.35 G, 5.6 M parameters.
+- dataset: ImageNet-1K
+  method: DMSnp*-EN-450
+  protocol_stated: No extra data. Resolution not stated. Distillation from a teacher not named in the paper.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 4, Low-search-cost group
+  checked: false
+  notes: Marked with a dagger in Table 4 (trained with distillation); the star is not explained in the table. MACs 0.45, 6.5 M parameters.
+- dataset: ImageNet-1K
+  method: DMSnp-EN-B0
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 4, High-search-cost group
+  checked: false
+  notes: Table 7 of the appendix prints 79.0 for the same model. MACs 0.39, 6.2 M parameters.
+- dataset: ImageNet-1K
+  method: DMSnp-EN-B1
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 4, High-search-cost group
+  checked: false
+  notes: Table 7 of the appendix prints 80.7 for the same model. MACs 0.68, 8.9 M parameters.
+- dataset: ImageNet-1K
+  method: DMSnp-EN-B2
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 4, High-search-cost group
+  checked: false
+  notes: Table 7 of the appendix prints 81.8 for the same model. MACs 1.1, 9.6 M parameters.
+- dataset: ImageNet-1K
+  method: DMS-ResNet
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 8, DMS-ResNet
+  checked: false
+  notes: Searched ResNet, appendix A.2.2. MACs 4.0 G, 28.4 M parameters.
+- dataset: ImageNet-1K
+  method: DMS-ResNet-rsb-a1
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 8, DMS-ResNet-rsb-a1
+  checked: false
+  notes: Trained with the rsb-a1 recipe (Wightman et al., 2021). MACs 4.0, 28.4 M parameters.
+- dataset: ImageNet-1K
+  method: DMS-MobileNetV2
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 8, DMS-MobileNetV2
+  checked: false
+  notes: MACs 0.3, 5.3 M parameters.
+- dataset: ImageNet-1K
+  method: DMS-Deit-T
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 8, DMS-Deit-T
+  checked: false
+  notes: MACs 1.3, 6.2 M parameters.
+notes: 'Read arXiv v1. The paper proposes Differentiable Model Scaling (DMS), a search of width and depth. The recorded rows are the searched networks trained on ImageNet-1K in Table 4 (EfficientNet and ResNet-50 search space) and in Table 8 (other architectures). Pruning results (Table 5, Llama-7B), COCO detection (Table 9) and the rows marked DMSp- (Tables 2, 3, 11, and the pipeline study in Table 12) are not recorded: the DMSp- networks are not retrained. Table 7 of the appendix prints different top-1 values for the same searched models (DMSnp-EN-B0 79.0, DMSnp-EN-B1 80.7, DMSnp-EN-B2 81.8, DMSnp*-EN-450 78.8 and 79.4) and is not recorded. The distillation teacher is not named.'

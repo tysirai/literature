@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Scan to Scale: Rethinking State-Space Models for Vision'
+  authors:
+  - Yejun Jung
+  - Dongyun Kim
+  - Sungjoon Choi
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.03931'
+method: ScaleState
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ScaleState-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 2
+  checked: false
+  notes: Table 2 gives 31 M parameters and 3.7 GMACs; trained from scratch without external pretraining or distillation (Section 4.1).
+- dataset: ImageNet-1K
+  method: ScaleState-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 2
+  checked: false
+  notes: Table 2 gives 99 M parameters and 12.3 GMACs; trained from scratch without external pretraining or distillation (Section 4.1).
+notes: Read arXiv v1. The ImageNet-1K rows are the main comparison of Table 2; the same two values are repeated in Table 11, where the baseline accuracies are cited. The paper's class-conditional generation results (Tables 3 and 12), its ImageNet-100 ablations (Tables 5 to 7, 13 to 20), the throughput values and the cited backbones are not recorded.

@@ -1,0 +1,113 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Are Large Kernels Better Teachers than Transformers for ConvNets?
+  authors:
+  - Tianjin Huang
+  - Lu Yin
+  - Zhenyu Zhang
+  - Li Shen
+  - Meng Fang
+  - Mykola Pechenizkiy
+  - Zhangyang Wang
+  - Shiwei Liu
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.19412'
+method: null
+taxonomy:
+  task: image-classification
+code: https://github.com/VITA-Group/SLaK
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 (teacher ViT-S)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ViT-S. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.14
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 (teacher Swin-T)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-T. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.67
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 (teacher CSWin-T)
+  protocol_stated: No extra data. Resolution not stated. Distillation from CSWin-T. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.68
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 (teacher ResNet-50)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.82
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 (teacher ConvNeXt-T)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ConvNeXt-T. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.04
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 (teacher SLaK-T)
+  protocol_stated: No extra data. Resolution not stated. Distillation from SLaK-T. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.57
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-T (teacher Swin-T)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-T. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-T (teacher CSWin-T)
+  protocol_stated: No extra data. Resolution not stated. Distillation from CSWin-T. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.65
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-T (teacher ResNet-50)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.15
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-T (teacher ConvNeXt-T)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ConvNeXt-T. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.77
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-T (teacher SLaK-T)
+  protocol_stated: No extra data. Resolution not stated. Distillation from SLaK-T. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.17
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The rows are the students distilled with NKD (Yang et al., 2022b) in Table 1, the main table, which has 11 rows for ImageNet-1K. The KD rows of Table 2, the 300-epoch rows of Table 5 and the 120-epoch rows of Tables 10 and 11 are not recorded. The teachers' own accuracies, the undistilled student baselines and the cited rows of Table 6 are not recorded. The input size of the paper's own runs is not stated in the text read.

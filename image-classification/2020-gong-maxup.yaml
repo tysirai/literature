@@ -1,0 +1,138 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MaxUp: A Simple Way to Improve Generalization of Neural Network Training'
+  authors:
+  - Chengyue Gong
+  - Tongzheng Ren
+  - Mao Ye
+  - Qiang Liu
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2002.09024'
+method: MaxUp
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + MaxUp+CutMix
+  protocol_stated: No extra data. Resolution 224. 20 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 1
+  checked: false
+  notes: The column head reads Top-1 error, but the caption reads accuracies and the values match accuracies (vanilla 76.3); recorded as accuracy. Top-5 not recorded. The paper's text also calls 78.6 a top-1 error, so check this row.
+- dataset: ImageNet-1K
+  method: ResNet-101 + MaxUp+CutMix
+  protocol_stated: No extra data. Resolution 224. 20 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.26
+  source: Table 2
+  checked: false
+  notes: MaxUp applied after standard training; the text describes the 20-epoch MaxUp training.
+- dataset: ImageNet-1K
+  method: ProxylessNet-CPU + MaxUp+CutMix
+  protocol_stated: No extra data. Resolution 224. 20 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.65
+  source: Table 2
+  checked: false
+  notes: Model size 7.12M, 481M FLOPs.
+- dataset: ImageNet-1K
+  method: ProxylessNet-GPU + MaxUp+CutMix
+  protocol_stated: No extra data. Resolution 224. 20 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.42
+  source: Table 2
+  checked: false
+  notes: Model size 4.36M, 470M FLOPs.
+- dataset: ImageNet-1K
+  method: ProxylessNet-Mobile x1.4 + MaxUp+CutMix
+  protocol_stated: No extra data. Resolution 224. 20 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.17
+  source: Table 2
+  checked: false
+  notes: Model size 6.86M, 603M FLOPs.
+- dataset: ImageNet-1K
+  method: EfficientNet-B7 + MaxUp+CutMix
+  protocol_stated: No extra data. Resolution 600. 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.45
+  source: Table 2
+  checked: false
+  notes: Starts from the pre-trained model; MaxUp for 5 epochs (asterisk in Table 2). 66.35M parameters, 38.20G FLOPs.
+- dataset: ImageNet-1K
+  method: Fix-EfficientNet-B8 + MaxUp+CutMix
+  protocol_stated: No extra data. Resolution 845. 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 2
+  checked: false
+  notes: Starts from the pre-trained model; MaxUp for 5 epochs (asterisk in Table 2). 87.42M parameters, 101.79G FLOPs.
+- dataset: CIFAR-10
+  method: ResNet-110 + MaxUp+Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.41
+  source: Table 3
+  checked: false
+  notes: Printed with ± 0.08 over five runs.
+- dataset: CIFAR-10
+  method: PreAct-ResNet-110 + MaxUp+Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.52
+  source: Table 3
+  checked: false
+  notes: Printed with ± 0.06 over five runs.
+- dataset: CIFAR-10
+  method: WideResNet-28-10 + MaxUp+Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.18
+  source: Table 3
+  checked: false
+  notes: Printed with ± 0.06 over five runs.
+- dataset: CIFAR-100
+  method: ResNet-110 + MaxUp+Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.26
+  source: Table 4
+  checked: false
+  notes: Printed with ± 0.21 over five runs.
+- dataset: CIFAR-100
+  method: PreAct-ResNet-110 + MaxUp+Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.63
+  source: Table 4
+  checked: false
+  notes: Printed with ± 0.26 over five runs.
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + MaxUp+Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.48
+  source: Table 4
+  checked: false
+  notes: Printed with ± 0.23 over five runs.
+notes: Read arXiv v1. MaxUp is a training method, so the rows are the MaxUp rows of Tables 1 to 4 (ImageNet with CutMix, CIFAR with Cutout); the baselines and the other augmentation rows of Table 1 are not recorded. The ablation on the sample size m (Table 5), the language modeling tables (6 and 7) and the certified accuracy tables (8 and onward) are not recorded.

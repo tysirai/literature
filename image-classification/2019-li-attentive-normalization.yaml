@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: Attentive Normalization
+  authors:
+  - Xilai Li
+  - Wei Sun
+  - Tianfu Wu
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1908.01259'
+method: Attentive Normalization
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet34+AN
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.57
+  source: Table 2, vanilla setup
+  checked: false
+  notes: Printed as top-1 error 24.43.
+- dataset: ImageNet-1K
+  method: ResNet50-AN
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.41
+  source: Table 2, vanilla setup
+  checked: false
+  notes: Printed as top-1 error 21.59.
+- dataset: ImageNet-1K
+  method: ResNet101-AN
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.39
+  source: Table 2, vanilla setup
+  checked: false
+  notes: Printed as top-1 error 20.61.
+- dataset: ImageNet-1K
+  method: DenseNet121-AN
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.38
+  source: Table 2, vanilla setup
+  checked: false
+  notes: Printed as top-1 error 22.62.
+- dataset: ImageNet-1K
+  method: MobileNetV2-AN
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.33
+  source: Table 2, vanilla setup
+  checked: false
+  notes: Printed as top-1 error 26.67.
+- dataset: ImageNet-1K
+  method: AOGNet12M-AN
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.72
+  source: Table 2, vanilla setup
+  checked: false
+  notes: Printed as top-1 error 21.28.
+- dataset: ImageNet-1K
+  method: AOGNet40M-AN
+  protocol_stated: No extra data. Resolution 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.67
+  source: Table 2, vanilla setup
+  checked: false
+  notes: Printed as top-1 error 19.33.
+- dataset: ImageNet-1K
+  method: ResNet50-AN
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.08
+  source: Table 2, state-of-the-art setup
+  checked: false
+  notes: Printed as top-1 error 19.92.
+- dataset: ImageNet-1K
+  method: ResNet101-AN
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.15
+  source: Table 2, state-of-the-art setup
+  checked: false
+  notes: Printed as top-1 error 18.85.
+- dataset: ImageNet-1K
+  method: AOGNet12M-AN
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.43
+  source: Table 2, state-of-the-art setup
+  checked: false
+  notes: Printed as top-1 error 20.57.
+- dataset: ImageNet-1K
+  method: AOGNet40M-AN
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.87
+  source: Table 2, state-of-the-art setup
+  checked: false
+  notes: Printed as top-1 error 18.13.
+notes: Read arXiv v3. The paper evaluates AN on MS-COCO detection and instance segmentation, and its design-choice ablation (Table 1) and its comparison with SE and with AN variants (Table 3) are not recorded. The BN, GN, SN and SE rows of Table 2 and Table 3 are baselines or other methods and are not recorded. The vanilla setup uses random crop and horizontal flip; the state-of-the-art setup adds label smoothing (0.1), mixup (0.2), 200 epochs and zero initialization in the ResNets.

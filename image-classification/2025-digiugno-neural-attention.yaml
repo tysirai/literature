@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Neural Attention: A Novel Mechanism for Enhanced Expressive Power in Transformer Models'
+  authors:
+  - Andrew DiGiugno
+  - Ausif Mahmood
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2502.17206'
+  coverage: partial
+method: Neural Attention
+taxonomy:
+  task: image-classification
+code: https://github.com/awayfromzel/neural-attention-research
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ViT with Neural Attention (d = 2)
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 3
+  checked: false
+  notes: Table 3 calls it validation accuracy. The dot-product attention baseline (83.70) is not recorded.
+- dataset: CIFAR-100
+  method: ViT with Neural Attention (d = 2)
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 59.89
+  source: Table 4
+  checked: false
+  notes: Table 4 calls it validation accuracy. The dot-product attention baseline (55.63) is not recorded.
+notes: Read arXiv v2. The vision part is a patch-8 ViT trained for 350 epochs on CIFAR-10 and CIFAR-100, with the images resized to 224 pixels. The text gives the gains as relative improvements (3.0% and 4.26%), while Table 5 gives percentage points; the table values are recorded. The WikiText-103 perplexity results (Tables 1 and 2) are not recorded.

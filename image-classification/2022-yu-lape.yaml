@@ -1,0 +1,160 @@
+schema: literature/1
+paper:
+  type: method
+  title: Position Embedding Needs an Independent Layer Normalization
+  authors:
+  - Runyi Yu
+  - Zhennan Wang
+  - Yinhuai Wang
+  - Kehan Li
+  - Yian Zhao
+  - Jian Zhang
+  - Guoli Song
+  - Jie Chen
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2212.05262'
+method: LaPE
+taxonomy:
+  task: image-classification
+code: https://github.com/Ingrid725/LaPE
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-Ti + LaPE
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.26
+  source: Table 1
+  checked: false
+  notes: Learnable absolute position embedding. The 100 epoch value (60.96) is not recorded.
+- dataset: ImageNet-1K
+  method: DeiT-S + LaPE
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.27
+  source: Table 1
+  checked: false
+  notes: Learnable absolute position embedding. The 100 epoch value (69.24) is not recorded.
+- dataset: ImageNet-1K
+  method: T2T-ViT-7 + LaPE (partial layers)
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.88
+  source: Table 1
+  checked: false
+  notes: Sinusoidal position embedding. The star in Table 1 marks LaPE for partial layers. The 100 epoch value (66.05) is not recorded.
+- dataset: ImageNet-1K
+  method: DeiT-Ti-distill + LaPE
+  protocol_stated: No extra data. Resolution 224. Distillation from a teacher not named in the paper. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.06
+  source: Table 1
+  checked: false
+  notes: The teacher is not named in this paper. The 100 epoch value (63.38) is not recorded.
+- dataset: ImageNet-1K
+  method: DeiT-S-distill + LaPE
+  protocol_stated: No extra data. Resolution 224. Distillation from a teacher not named in the paper. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.27
+  source: Table 1
+  checked: false
+  notes: The teacher is not named in this paper. The 100 epoch value (71.29) is not recorded.
+- dataset: ImageNet-1K
+  method: Swin-Ti + LaPE
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.18
+  source: Table 1
+  checked: false
+  notes: Relative position embedding. The 100 epoch value (73.82) is not recorded.
+- dataset: ImageNet-1K
+  method: Swin-S + LaPE
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.98
+  source: Table 1
+  checked: false
+  notes: Relative position embedding. The 100 epoch value (76.50) is not recorded.
+- dataset: ImageNet-1K
+  method: CeiT-Ti + LaPE
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.67
+  source: Table 1
+  checked: false
+  notes: Learnable absolute position embedding. The 100 epoch value (67.09) is not recorded.
+- dataset: ImageNet-1K
+  method: CeiT-S + LaPE
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.08
+  source: Table 1
+  checked: false
+  notes: Learnable absolute position embedding. The 100 epoch value (73.80) is not recorded.
+- dataset: CIFAR-10
+  method: ViT-Lite + LaPE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.386
+  source: Table 2
+  checked: false
+  notes: Section 4.1 says the averages of five seeds (121 to 125) are the final results. Trained for 300 epochs plus 10 cool-down epochs (Table 7).
+- dataset: CIFAR-10
+  method: CVT + LaPE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.624
+  source: Table 2
+  checked: false
+  notes: Section 4.1 says the averages of five seeds are the final results. Trained for 300 epochs plus 10 cool-down epochs (Table 7).
+- dataset: CIFAR-10
+  method: CCT + LaPE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.474
+  source: Table 2
+  checked: false
+  notes: Section 4.1 says the averages of five seeds are the final results. Trained for 300 epochs plus 10 cool-down epochs (Table 7).
+- dataset: CIFAR-100
+  method: ViT-Lite + LaPE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.424
+  source: Table 2
+  checked: false
+  notes: Section 4.1 says the averages of five seeds are the final results. Trained for 300 epochs plus 10 cool-down epochs (Table 7).
+- dataset: CIFAR-100
+  method: CVT + LaPE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.94
+  source: Table 2
+  checked: false
+  notes: Section 4.1 says the averages of five seeds are the final results. Trained for 300 epochs plus 10 cool-down epochs (Table 7).
+- dataset: CIFAR-100
+  method: CCT + LaPE
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.904
+  source: Table 2
+  checked: false
+  notes: Section 4.1 says the averages of five seeds are the final results. Trained for 300 epochs plus 10 cool-down epochs (Table 7).
+notes: Read arXiv v2. The paper proposes LaPE, a layer normalisation for the position embedding of vision transformers. The recorded values are the top-1 accuracies of the transformers with LaPE on ImageNet-1K after 300 epochs (Table 1) and on CIFAR-10 and CIFAR-100 (Table 2). The 100-epoch column of Table 1 and the default position-embedding rows are not recorded.

@@ -1,0 +1,94 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SCARLET-NAS: Bridging the Gap between Stability and Scalability in Weight-sharing Neural Architecture Search'
+  authors:
+  - Xiangxiang Chu
+  - Bo Zhang
+  - Qingyuan Li
+  - Ruijun Xu
+  - Xudong Li
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)
+  doi: 10.1109/iccvw54120.2021.00040
+  arxiv: '1908.06022'
+method: SCARLET-NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SCARLET-A
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 2
+  checked: false
+  notes: Trained from scratch without AutoAugment, as marked in the Table 2 caption.
+- dataset: ImageNet-1K
+  method: SCARLET-B
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.3
+  source: Table 2
+  checked: false
+  notes: Trained from scratch without AutoAugment, as marked in the Table 2 caption.
+- dataset: ImageNet-1K
+  method: SCARLET-C
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 2
+  checked: false
+  notes: Trained from scratch without AutoAugment, as marked in the Table 2 caption.
+- dataset: ImageNet-1K
+  method: SCARLET-A2
+  protocol_stated: No extra data. Resolution 260.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 3
+  checked: false
+  notes: SCARLET-A scaled up to 260x260 without extra tuning (Section 5.2.2); trained without fixed AutoAugment (Table 3 footnote).
+- dataset: ImageNet-1K
+  method: SCARLET-A4
+  protocol_stated: No extra data. Resolution 380.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 3
+  checked: false
+  notes: SCARLET-A scaled up to 380x380 without extra tuning (Section 5.2.2); trained without fixed AutoAugment (Table 3 footnote).
+- dataset: CIFAR-10
+  method: SCARLET-A
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. 200 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.05
+  source: Table 4
+  checked: false
+  notes: 'Transfer: fine-tuned from ImageNet pre-trained weights with the AutoAugment policy for CIFAR-10, dropout 0.3 (Section 5.3).'
+- dataset: CIFAR-10
+  method: SCARLET-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. 200 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.93
+  source: Table 4
+  checked: false
+  notes: 'Transfer: fine-tuned from ImageNet pre-trained weights with the AutoAugment policy for CIFAR-10, dropout 0.3 (Section 5.3).'
+- dataset: CIFAR-10
+  method: SCARLET-C
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. 200 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.91
+  source: Table 4
+  checked: false
+  notes: 'Transfer: fine-tuned from ImageNet pre-trained weights with the AutoAugment policy for CIFAR-10, dropout 0.3 (Section 5.3).'
+notes: Read arXiv v6. The ImageNet models of Table 2 and Table 3 are trained without AutoAugment, and the CIFAR-10 models of Table 4 start from ImageNet weights and are fine-tuned for 200 epochs. Table 1 (supernet accuracy with and without ELS, and standalone accuracy of two sampled architectures) is an analysis of training stability and is not recorded; the COCO detection results of Table 5 are outside the topic, and the cited rows of Tables 2 and 3 are not recorded.

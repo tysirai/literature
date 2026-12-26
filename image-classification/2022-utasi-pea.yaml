@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PEA: Improving the Performance of ReLU Networks for Free by Using Progressive Ensemble Activations'
+  authors:
+  - Akos Utasi
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/cvprw56347.2022.00317
+  arxiv: '2207.14074'
+method: PEA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: AlexNet-BN + PEA
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.57
+  source: Table 4; Table 3
+  checked: false
+  notes: Weighted ensemble with GELU, transition phase ending at epoch 90.
+- dataset: ImageNet-1K
+  method: ResNet-18 + PEA
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.51
+  source: Table 4; Table 3
+  checked: false
+  notes: Weighted ensemble with GELU, transition phase ending at epoch 90.
+- dataset: ImageNet-1K
+  method: ERFNet + PEA
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.7
+  source: Table 4; Table 2
+  checked: false
+  notes: Stochastic ensemble with GELU, transition phase ending at epoch 90.
+- dataset: ImageNet-1K
+  method: MobileNet-0.25 + PEA
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 51.77
+  source: Table 4; Table 2
+  checked: false
+  notes: Stochastic ensemble with Mish, transition phase ending at epoch 90.
+- dataset: ImageNet-1K
+  method: ResNet-50 + PEA
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.04
+  source: Section 4.1.1; Table 5
+  checked: false
+  notes: Stochastic ensemble with Swish, as the text gives it. The text does not name the end of the transition phase; Table 5 gives +0.23% for end epoch 115 and +0.22% for 90, and 76.81 + 0.23 = 77.04. The baseline of 76.81 is a mean of 5 runs and is not recorded.
+notes: 'Read arXiv v1. The paper proposes PEA, a progressive ensemble of activations used as a training method for ReLU networks, and reports ImageNet top-1 values of five backbones: one row per backbone, the best PEA configuration that the paper lists for it (Table 4, Table 5). The other configurations of Tables 2 and 3, the upper-limit networks with other activations (Table 4), the baselines, the Cityscapes results and the ELU variant of MobileNet-0.25 (51.29%, in the text) are not recorded.'

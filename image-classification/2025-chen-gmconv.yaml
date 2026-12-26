@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GMConv: Modulating Effective Receptive Fields for Convolutional Kernels'
+  authors:
+  - Qi Chen
+  - Chao Li
+  - Jia Ning
+  - Stephen Lin
+  - Kun He
+  year: 2025
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2024.3400459
+  arxiv: '2302.04544'
+method: GMConv
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-20 + GMConv
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.81
+  source: Table I
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-56 + GMConv
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.28
+  source: Table I
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-18 + GMConv
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.36
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20 + GMConv
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.45
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-56 + GMConv
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.65
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-18 + GMConv
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.17
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 + GMConv
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.77
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + GMConv
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 69.97
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + GMConv
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.4
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: AlexNet + GMConv
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 57.38
+  source: Table II
+  checked: false
+notes: 'Read arXiv v3. CIFAR models are trained for 160 epochs (ResNet-20 and ResNet-56) or 200 epochs (ResNet-18); ImageNet models for 90 epochs (AlexNet and ResNets) or 300 epochs (MobileNetV2). Not recorded: the static variant S-GMConv and the StdConv baselines of Tables I and II, the ablations of Tables IV and V, the COCO detection results of Table III, and the Top-5 values.'

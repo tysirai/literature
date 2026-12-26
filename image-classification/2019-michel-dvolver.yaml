@@ -1,0 +1,129 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DVOLVER: Efficient Pareto-Optimal Neural Network Architecture Search'
+  authors:
+  - Guillaume Michel
+  - Mohammed Amine Alaoui
+  - Alice Lebois
+  - Amal Feriani
+  - Mehdi Felhi
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1902.01654'
+method: DVOLVER
+taxonomy:
+  task: image-classification
+code: https://github.com/guillaume-michel/dvolver
+weights: https://github.com/guillaume-michel/dvolver
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Dvolver-A (N=5, F=36)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.1
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.9.
+- dataset: CIFAR-10
+  method: Dvolver-B (N=6, F=32)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.97
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.03.
+- dataset: CIFAR-10
+  method: Dvolver-C (N=6, F=32)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.96
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.04.
+- dataset: ImageNet-1K
+  method: Dvolver-A (N=3, F=48)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.14
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Dvolver-A (N=4, F=44)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.64
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Dvolver-A (N=4, F=48)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.81
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Dvolver-B (N=3, F=52)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.65
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Dvolver-C (N=3, F=44)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.24
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Dvolver-C (N=4, F=56)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.37
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Dvolver-A (3, 48, swish)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.35
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Dvolver-B (3, 52, swish)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.7
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Dvolver-C (3, 44, swish)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.95
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Dvolver-C (4, 56, swish)
+  protocol_stated: No extra data. Resolution 224. 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.28
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The cells are searched on CIFAR-10 and the best ones are fully trained on ImageNet (Section 4.3). The NASNet-A rows that the authors reproduced in their setup, the cited rows of Tables 1 and 3, the search efficiency table and the Top-5 values are not recorded. Table 3 holds the swish variants of the Dvolver cells; they are recorded with the swish activation in the method name.

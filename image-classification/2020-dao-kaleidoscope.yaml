@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Kaleidoscope: An Efficient, Learnable Representation For All Structured Linear Maps'
+  authors:
+  - Tri Dao
+  - Nimit S. Sohoni
+  - Albert Gu
+  - Matthew Eichhorn
+  - Amit Blonder
+  - Megan Leszczynski
+  - Atri Rudra
+  - Christopher Ré
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2012.14966'
+  coverage: partial
+method: Kaleidoscope
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ShuffleNet g8 0.25x + Kaleidoscope
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 49.2
+  source: Table 2
+  checked: false
+  notes: Parameters 0.51M (vanilla shuffle 0.46M, the reimplementation row is not recorded).
+- dataset: ImageNet-1K
+  method: ShuffleNet g8 0.5x + Kaleidoscope
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 59.5
+  source: Table 2
+  checked: false
+  notes: Parameters 1.1M (vanilla shuffle 1.0M).
+- dataset: ImageNet-1K
+  method: ShuffleNet g8 1.0x + Kaleidoscope
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.5
+  source: Table 2
+  checked: false
+  notes: Parameters 2.8M (vanilla shuffle 2.5M).
+notes: Read arXiv v2. The ImageNet experiment (Table 2) is one part of the paper, which also covers speech, permuted image classification and translation; only the ImageNet rows are recorded. The Shuffle and Hadamard columns of Table 2 are baselines and are not recorded. The top-5 accuracies of Table 6 and the permuted CIFAR-10 results of Table 3 are not recorded.

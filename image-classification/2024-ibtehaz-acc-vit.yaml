@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ACC-ViT : Atrous Convolution''s Comeback in Vision Transformers'
+  authors:
+  - Nabil Ibtehaz
+  - Ning Yan
+  - Masood Mortazavi
+  - Daisuke Kihara
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.04200'
+method: ACC-ViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ACC-ViT-T
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.97
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ACC-ViT-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ACC-ViT F
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 5
+  checked: false
+  notes: Scaled-down model (Section 4.5).
+- dataset: ImageNet-1K
+  method: ACC-ViT P
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 5
+  checked: false
+  notes: Scaled-down model (Section 4.5).
+- dataset: ImageNet-1K
+  method: ACC-ViT N
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 5
+  checked: false
+  notes: Scaled-down model (Section 4.5). The text of Section 4.5 gives a gap of 0.36 to tiny-MOAT-3 (82.7), which the table values do not show.
+notes: Read arXiv v1. The paper records its ACC-ViT models with the top-1 validation accuracy of Table 2 (tiny and small) and of Table 5 (scaled-down models). The transfer learning results on three medical datasets (Table 3), detection (Table 4), zero-shot results (Figure 4), linear probing and the ablation (Table 6) are not recorded. The nano value 82.4 in Table 5 differs from the 0.36 gap stated in the text against tiny-MOAT-3 (82.7).

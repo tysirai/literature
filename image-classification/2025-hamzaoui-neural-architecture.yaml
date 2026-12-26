@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Neural Architecture Search with Mixed Bio-inspired Learning Rules
+  authors:
+  - Imane Hamzaoui
+  - Riyadh Baghdadi
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.13485'
+method: BioNAS (BioNAS-DARTS, BioNAS-EG)
+taxonomy:
+  task: image-classification
+code: https://anonymous.4open.science/r/LR-NAS-DFE1
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: BioNAS-DARTS
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.16
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.84.
+- dataset: CIFAR-10
+  method: BioNAS-EG
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.84
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 7.16.
+- dataset: CIFAR-100
+  method: BioNAS-DARTS
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.48
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 23.52.
+- dataset: CIFAR-100
+  method: BioNAS-EG
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.24
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 29.76.
+- dataset: ImageNet-1K
+  method: BioNAS-DARTS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 60.51
+  source: Table 2
+  checked: false
+  notes: Architecture searched on CIFAR-10 and trained on ImageNet without a new search (Section 3.4).
+- dataset: ImageNet-1K
+  method: BioNAS-EG
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 57.01
+  source: Table 2
+  checked: false
+  notes: Architecture searched on CIFAR-10 and trained on ImageNet without a new search (Section 3.4).
+notes: Read the arXiv copy downloaded on 2026-12-26. The two BioNAS models of Table 1 and Table 2 are recorded for CIFAR-10, CIFAR-100 and ImageNet-1K; the CIFAR errors are converted to accuracy. The search ran on CIFAR-10, CIFAR-100 and ImageNet16-120 (Table 3). The variant BioNAS-DARTS-HL-PC (CIFAR-10 error 18.08), the ImageNet16-120 values, the adversarial results, the random rule assignments and the compared ResNet and NAS rows are not recorded.

@@ -1,0 +1,157 @@
+schema: literature/1
+paper:
+  type: method
+  title: Semi-Online Knowledge Distillation
+  authors:
+  - Zhiqiang Liu
+  - Yanxia Liu
+  - Chengkai Huang
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2111.11747'
+method: Semi-Online Knowledge Distillation (SOKD)
+taxonomy:
+  task: image-classification
+code: https://github.com/swlzq/Semi-Online-KD
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-16-2
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-28-4. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.82
+  source: Table 1
+  checked: false
+  notes: Student of the offline comparison. The teacher rows of SOKD in Table 1 are not recorded.
+- dataset: CIFAR-100
+  method: WRN-40-1
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.35
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: resnet20
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet110. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.08
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: vgg8
+  protocol_stated: No extra data. Resolution 32. Distillation from vgg13. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.27
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MBNV2 (0.5)
+  protocol_stated: No extra data. Resolution 32. Distillation from MBNV2 (1.4). 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.28
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MBNV2 (0.5)
+  protocol_stated: No extra data. Resolution 32. Distillation from ShuffleNetV1. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.5
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNetV1
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.87
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: resnet56
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-28-4. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.94
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-16-2, trained together with it. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.63
+  source: Table 2
+  checked: false
+  notes: Online setting, two networks of the same backbone.
+- dataset: CIFAR-100
+  method: WRN-28-2
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-28-2, trained together with it. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.61
+  source: Table 2
+  checked: false
+  notes: Online setting, two networks of the same backbone.
+- dataset: CIFAR-100
+  method: WRN-16-2
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-28-4, trained together with it. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.82
+  source: Table 2
+  checked: false
+  notes: Online setting. The same value as the Table 1 row for this teacher-student pair.
+- dataset: CIFAR-100
+  method: MobileNet
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-28-4, trained together with it. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.84
+  source: Table 2
+  checked: false
+  notes: Online setting.
+- dataset: ImageNet-1K
+  method: ResNet18
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.96
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 28.04. Offline setting.
+- dataset: ImageNet-1K
+  method: ResNet34 (teacher)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.15
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 25.85. Teacher of the row above, trained with SOKD.
+- dataset: ImageNet-1K
+  method: ResNet18
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet50, trained together with it. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.56
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 28.44. Online setting.
+- dataset: ImageNet-1K
+  method: ResNet50 (teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet18, trained together with it.
+  protocol_id: null
+  metric: accuracy
+  value: 76.51
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 23.49. Teacher of the row above, online setting.
+notes: Read arXiv v1. The CIFAR-100 values are top-1 accuracies. Table 3 and Table 4 use different teacher-student pairs (ResNet34 and ResNet50 teachers), so the ImageNet values of SOKD differ between them. The CIFAR-100 teacher rows of SOKD in Tables 1 and 2 are not recorded because of the twelve-row limit. The analysis tables (CKA, imitation error, misleading rate, feature-based extension, bridge module variants) and the cited methods are not recorded.

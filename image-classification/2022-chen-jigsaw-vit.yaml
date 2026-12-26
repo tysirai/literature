@@ -1,0 +1,74 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Jigsaw-ViT: Learning Jigsaw Puzzles in Vision Transformer'
+  authors:
+  - Yingyi Chen
+  - Xi Shen
+  - Yahui Liu
+  - Qinghua Tao
+  - Johan A. K. Suykens
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.11971'
+method: Jigsaw-ViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-Tiny/16 + Jigsaw-ViT
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-Small/16 + Jigsaw-ViT
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 1
+  checked: false
+  notes: Setting eta = 0.1 and gamma = 0.5, as in Table 10 of the supplement.
+- dataset: ImageNet-1K
+  method: DeiT-Base/16 + Jigsaw-ViT
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-Tiny + Jigsaw-ViT
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 11
+  checked: false
+  notes: Fine-tuned from ImageNet-22K pretrained Swin weights, in the supplement.
+- dataset: ImageNet-1K
+  method: Swin-Small + Jigsaw-ViT
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 11
+  checked: false
+  notes: Fine-tuned from ImageNet-22K pretrained Swin weights, in the supplement.
+- dataset: ImageNet-1K
+  method: Swin-Base + Jigsaw-ViT
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 11
+  checked: false
+  notes: Fine-tuned from ImageNet-22K pretrained Swin weights, in the supplement. Below the baseline of 85.2 in the same table.
+notes: Read arXiv v2. Table 1 gives the DeiT-based rows and Table 11 of the supplement the Swin-based rows; the paper's text gives 82.6% for the Swin-Base fine-tuning baseline, while Table 11 prints 85.2, so the table value is recorded. The ImageNet V2 columns, the noisy-label, adversarial and segmentation results and the ablations (Tables 2 to 10) are not recorded. The project page is the only link and is not a code link.

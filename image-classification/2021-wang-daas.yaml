@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DAAS: Differentiable Architecture and Augmentation Policy Search'
+  authors:
+  - Xiaoxing Wang
+  - Xiangxiang Chu
+  - Junchi Yan
+  - Xiaokang Yang
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2109.15273'
+method: DAAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DAAS (best of 4 searches)
+  protocol_stated: No extra data. Resolution 32. Best of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.91
+  source: Table 2 (CIFAR-10, DAAS (best), error 2.09)
+  checked: false
+  notes: Printed as top-1 error 2.09. Searched on CIFAR-10 with a 4.4 M parameter network.
+- dataset: CIFAR-10
+  method: DAAS (average of 4 searches)
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.76
+  source: Table 2 (CIFAR-10, DAAS (avg.), error 2.24 plus or minus 0.10)
+  checked: false
+  notes: Printed as top-1 error 2.24 plus or minus 0.10 over four parallel tests.
+- dataset: CIFAR-100
+  method: DAAS (best of 4 searches)
+  protocol_stated: No extra data. Resolution 32. Best of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 2 (CIFAR-100, DAAS (best), error 15.20)
+  checked: false
+  notes: Printed as top-1 error 15.20. Searched on CIFAR-100.
+- dataset: CIFAR-100
+  method: DAAS (average of 4 searches)
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.63
+  source: Table 2 (CIFAR-100, DAAS (avg.), error 15.37 plus or minus 0.31)
+  checked: false
+  notes: Printed as top-1 error 15.37 plus or minus 0.31 over four parallel tests. Searched on CIFAR-100.
+- dataset: ImageNet-1K
+  method: DAAS (transferred from CIFAR-10)
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 3 (TF block, DAAS (ours), Top-1)
+  checked: false
+  notes: The cells were searched on CIFAR-10 and transferred to ImageNet with 14 cells and 48 initial channels.
+notes: Read arXiv v2. The CIFAR rows are the best and the average of four parallel searches (Table 2). Table 4 gives the same four runs with the discovered policies and is not repeated here. The ImageNet direct search (DS) rows of Table 3 search on a subset of 120 ImageNet classes and are not recorded. Table 5 is labelled an ablation study of the augmentation algorithm, and Tables 6 and 7 are ablations; none is recorded.

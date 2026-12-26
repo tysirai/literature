@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MixPath: A Unified Approach for One-shot Neural Architecture Search'
+  authors:
+  - Xiangxiang Chu
+  - Shun Lu
+  - Xudong Li
+  - Bo Zhang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00549
+  arxiv: '2001.05887'
+method: MixPath
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MixPath-c
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.4
+  source: Table 2
+  checked: false
+  notes: Searched on CIFAR-10 in the search space S1, 493M FLOPS, search cost 0.25 GPU days.
+- dataset: CIFAR-10
+  method: MixPath-a
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 2
+  checked: false
+  notes: Architecture searched on ImageNet and transferred to CIFAR-10 (marked in Table 2), 348M FLOPS.
+- dataset: CIFAR-10
+  method: MixPath-b
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.2
+  source: Table 2
+  checked: false
+  notes: Architecture searched on ImageNet and transferred to CIFAR-10 (marked in Table 2), 377M FLOPS.
+- dataset: ImageNet-1K
+  method: MixPath-A
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 3
+  checked: false
+  notes: Searched on ImageNet in the search space S3, 349M multiply-adds, trained without distillation. Top-5 93.4 not recorded.
+- dataset: ImageNet-1K
+  method: MixPath-B
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 3
+  checked: false
+  notes: Searched on ImageNet in the search space S2, 378M multiply-adds, trained without distillation. Top-5 93.5 not recorded.
+notes: 'Read arXiv v4. This is a neural architecture search paper, and only the final networks trained in full are recorded: MixPath-c on CIFAR-10, MixPath-a and MixPath-b on CIFAR-10 after an ImageNet search, and MixPath-A and MixPath-B on ImageNet-1K. The Kendall tau rankings (Tables 1, 4 and 5), the NAS-Bench-101 results (Table 7), the COCO transfer (Table 8), the top-5 accuracies of Table 3 and the rows of other NAS methods are not recorded. The paper does not state the number of training epochs of the stand-alone networks.'

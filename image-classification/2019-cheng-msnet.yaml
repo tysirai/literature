@@ -1,0 +1,130 @@
+schema: literature/1
+paper:
+  type: method
+  title: High Frequency Residual Learning for Multi-Scale Image Classification
+  authors:
+  - Bowen Cheng
+  - Rong Xiao
+  - Jianfeng Wang
+  - Thomas Huang
+  - Lei Zhang
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1905.02649'
+method: MSNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MS-ResNet-18
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.9
+  source: Table 1
+  checked: false
+  notes: Threshold 0.48, average 1413 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-ResNet-18
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.3
+  source: Table 1
+  checked: false
+  notes: Threshold 0.66, average 1811 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-ResNet-18
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.7
+  source: Table 1
+  checked: false
+  notes: Threshold 0.57, average 1625 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-ResNet-18
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.9
+  source: Table 1
+  checked: false
+  notes: Threshold 0.90, average 2358 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-MobileNet 1.0
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 64.5
+  source: Table 2
+  checked: false
+  notes: Threshold 0.06, average 186 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-MobileNet 1.0
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.8
+  source: Table 2
+  checked: false
+  notes: Threshold 0.46, average 417 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-MobileNet 1.0
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.9
+  source: Table 2
+  checked: false
+  notes: Threshold 0.67, average 566 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-MobileNet 1.0
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.7
+  source: Table 2
+  checked: false
+  notes: Threshold 0.90, average 739 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-MobileNet 0.75
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.3
+  source: Table 2
+  checked: false
+  notes: Threshold 0.57, average 321 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-MobileNet 0.75
+  protocol_stated: No extra data. Resolution 128 and 256. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.8
+  source: Table 2
+  checked: false
+  notes: Threshold 0.83, average 425 million FLOPs.
+- dataset: ImageNet-1K
+  method: MS-DenseNet-121
+  protocol_stated: No extra data. Resolution 112 and 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 3
+  checked: false
+  notes: Threshold 0.60, average 1.7 billion FLOPs.
+- dataset: ImageNet-1K
+  method: MS-DenseNet-121
+  protocol_stated: No extra data. Resolution 112 and 224. 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.1
+  source: Table 3
+  checked: false
+  notes: Threshold 0.95, average 2.8 billion FLOPs.
+notes: 'Read arXiv v1. The paper proposes MSNet, a multi-scale network that decides per image whether the low-resolution prediction is enough, so each cost is an average over the test images and is given in the notes. Table 1, Table 2 and Table 3 hold 16 MSNet rows on ImageNet, and 12 are recorded (the cap per test set): the four MS-ResNet-18 rows, the MS-MobileNet rows of widths 1.0 and 0.75, and the two MS-DenseNet-121 rows. The MS-MobileNet rows of widths 0.5 and 0.25 in Table 2 are not recorded. The baselines (ResNet-18 at 224, at 256 and with multi-scale test, MobileNet, DenseNet-121 and MSDNet) are not recorded.'

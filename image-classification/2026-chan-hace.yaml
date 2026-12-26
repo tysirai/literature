@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'When Labels Have Structure: Improving Image Classification with Hierarchy-Aware Cross-Entropy'
+  authors:
+  - April Chan
+  - Davide D'Ascenzo
+  - Sebastiano Cultrera di Montesano
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.06274'
+method: HACE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-18, HACE
+  protocol_stated: No extra data. Resolution 32. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.93
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-34, HACE
+  protocol_stated: No extra data. Resolution 32. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.01
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-50, HACE
+  protocol_stated: No extra data. Resolution 32. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.53
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ConvNeXt-T, HACE
+  protocol_stated: No extra data. Resolution 32. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 44.48
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-B/16, HACE
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 64.45
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Swin-T, HACE
+  protocol_stated: No extra data. Resolution 32. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 59.44
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The rows are the best top-1 values of HACE on CIFAR-100 from Table 2, one per architecture, each the best over the three dilution values and the two learning rate pairings, as the paper reports them. Not recorded: the SCE baseline values, the FGVC Aircraft and NABirds results (test sets that are not recorded here), the linear probing results on frozen DINOv2-Large features (Tables 5 and 6), and the top-5 results of the appendix.'

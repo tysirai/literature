@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MetaMixUp: Learning Adaptive Interpolation Policy of MixUp With Metalearning'
+  authors:
+  - Zhijun Mai
+  - Guosheng Hu
+  - Dexiong Chen
+  - Fumin Shen
+  - Heng Tao Shen
+  year: 2022
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2020.3049011
+  arxiv: '1908.10059'
+method: MetaMixUp
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PreActResNet-18 + MetaMixUp
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.88
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 3.12.
+- dataset: CIFAR-10
+  method: PreActResNet-34 + MetaMixUp
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.49
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 2.51.
+- dataset: CIFAR-10
+  method: Wide-ResNet-28-10 + MetaMixUp
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.52
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 2.48.
+- dataset: CIFAR-100
+  method: PreActResNet-18 + MetaMixUp
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.64
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 20.36.
+- dataset: CIFAR-100
+  method: PreActResNet-34 + MetaMixUp
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.49
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 18.51.
+- dataset: CIFAR-100
+  method: Wide-ResNet-28-10 + MetaMixUp
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.55
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 18.45.
+- dataset: ImageNet-1K
+  method: PreActResNet-18 + MetaMixUp
+  protocol_stated: No extra data. Resolution 100. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 52.65
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 47.35.
+- dataset: ImageNet-1K
+  method: PreActResNet-34 + MetaMixUp
+  protocol_stated: No extra data. Resolution 100. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 53.11
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 46.89.
+- dataset: ImageNet-1K
+  method: Wide-ResNet-28-10 + MetaMixUp
+  protocol_stated: No extra data. Resolution 100. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 53.62
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 46.38.
+notes: 'Read arXiv v1. Table I is the supervised comparison: its ImageNet errors are converted to accuracy, and the CIFAR and ImageNet rows of MetaMixUp are recorded for the three networks. The ImageNet crop is 100 x 100 instead of 224 x 224, and the text names PreActResNet34 for the 47.35 result where Table I has PreActResNet18. The semi-supervised tables (III and IV), the hyperparameter table (II) and the baseline and MixUp rows are not recorded.'

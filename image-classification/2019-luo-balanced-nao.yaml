@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Balanced One-shot Neural Architecture Optimization
+  authors:
+  - Renqian Luo
+  - Tao Qin
+  - Enhong Chen
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1909.10815'
+method: Balanced NAO
+taxonomy:
+  task: image-classification
+code: https://github.com/renqianluo/NAO_pytorch
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.4
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 2.60.
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.4
+  source: Table 5
+  checked: false
+  notes: Architecture searched on CIFAR-10 and transferred to ImageNet-1K with the training settings of DARTS.
+notes: Read arXiv v2. The search analyses (Tables 1, 2, 3 and 6) and the stability table (Table 7, five architectures) are not recorded, and so are the rows of the other NAS methods in Tables 4 and 5. The training length of the final CIFAR-10 models is not stated. The code link is the one printed in the PDF (the text layer shows NAO pytorch).

@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BViT: Broad Attention-Based Vision Transformer'
+  authors:
+  - Nannan Li
+  - Yaran Chen
+  - Weifan Li
+  - Zixiang Ding
+  - Dongbin Zhao
+  - Shuai Nie
+  year: 2024
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2023.3264730
+  arxiv: '2202.06268'
+method: BViT
+taxonomy:
+  task: image-classification
+code: https://github.com/DRL/BViT
+weights: https://github.com/DRL/BViT
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: BViT-5M
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table III, BViT-5M (Ours)
+  checked: false
+- dataset: ImageNet-1K
+  method: BViT-22M
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table III, BViT-22M (Ours)
+  checked: false
+- dataset: ImageNet-1K
+  method: BT2T-ViT-7
+  protocol_stated: Extra data not stated. Resolution not stated. Fine-tuned for 30 epochs from pre-trained weights.
+  protocol_id: null
+  metric: accuracy
+  value: 73.4
+  source: Table III, BT2T-ViT-7 (Ours); Table V
+  checked: false
+  notes: Broad attention applied to T2T-ViT-7; fine-tuned from pre-trained weights, the data of which the paper does not name.
+- dataset: ImageNet-1K
+  method: BLVT
+  protocol_stated: Extra data not stated. Resolution not stated. Fine-tuned for 30 epochs from pre-trained weights.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table III, BLVT (Ours); Table V
+  checked: false
+  notes: Broad attention applied to LVT; fine-tuned from pre-trained weights, the data of which the paper does not name.
+- dataset: ImageNet-1K
+  method: BSwin-T
+  protocol_stated: Extra data not stated. Resolution not stated. Fine-tuned for 30 epochs from pre-trained weights.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table III, BSwin-T (Ours); Table V
+  checked: false
+  notes: Broad attention applied to Swin-T; fine-tuned from pre-trained weights, the data of which the paper does not name.
+- dataset: ImageNet-1K
+  method: BSwin-S
+  protocol_stated: Extra data not stated. Resolution not stated. Fine-tuned for 30 epochs from pre-trained weights.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table III, BSwin-S (Ours); Table V
+  checked: false
+  notes: Broad attention applied to Swin-S; fine-tuned from pre-trained weights, the data of which the paper does not name.
+- dataset: CIFAR-10
+  method: BViT-22M
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Transfer from BViT-22M pre-trained on ImageNet, fine-tuned for 17000 steps.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.9
+  source: Table IV, BViT-22M (Ours), CIFAR10 column
+  checked: false
+  notes: Fine-tuning length is given in steps, not epochs. The ImageNet version is not named in the text.
+- dataset: CIFAR-100
+  method: BViT-22M
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Transfer from BViT-22M pre-trained on ImageNet, fine-tuned for 17000 steps.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.9
+  source: Table IV, BViT-22M (Ours), CIFAR100 column
+  checked: false
+  notes: Fine-tuning length is given in steps, not epochs. The ImageNet version is not named in the text.
+notes: Read arXiv v2. Table III gives the rows recorded here; the baseline rows of Table V (T2T-ViT-7, LVT, Swin-T, Swin-S) and the ablations of Tables I and II are not recorded. BViT-5M and BViT-22M are trained for 300 epochs from scratch on ImageNet. BT2T-ViT-7, BLVT, BSwin-T and BSwin-S are fine-tuned for 30 epochs from pre-trained weights whose data the paper does not name, so their extra data is recorded as not stated. Code and pre-trained models are at https://github.com/DRL/BViT.

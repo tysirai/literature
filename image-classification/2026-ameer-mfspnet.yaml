@@ -1,0 +1,66 @@
+schema: literature/1
+paper:
+  type: method
+  title: Model-free surrogate-assisted neural architecture search for evolving variable-length dense blocks
+  authors:
+  - Asif Ameer
+  - Maryam Bashir
+  - Irfan Younas
+  - Muhammad Fayyaz
+  year: 2026
+  venue: Expert Systems with Applications
+  doi: 10.1016/j.eswa.2026.132442
+  arxiv: '2609.02460'
+method: MFSPNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MFSPNet (best acc.)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.24
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 3.76 (row MFSPNet (best acc.) of Table 4).
+- dataset: CIFAR-10
+  method: MFSPNet (10-run avg.)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.09
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 3.91 plus or minus 0.03 over 10 runs.
+- dataset: CIFAR-100
+  method: MFSPNet (Best)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.32
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 17.68 (row MFSPNet (Best) of Table 5).
+- dataset: CIFAR-100
+  method: MFSPNet (10 runs)
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.81
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 20.19 plus or minus 0.15 over 10 runs.
+- dataset: ImageNet-1K
+  method: MFSPNet (Best)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.71
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 28.29 (top-1/top-5 error 28.29/12.82). Single run.
+notes: Read the arXiv copy downloaded on 2026-12-26. The block is searched on a CIFAR-10 proxy with 15-epoch training per candidate, then stacked and trained on CIFAR-10, CIFAR-100 and ImageNet. The printed error rates are recorded as 100 minus the error. The CIFAR-10 and CIFAR-100 rows of the 10-run average are means with a standard deviation, given in the notes; the ImageNet value is a single run. The SVHN values and the reproduced baseline rows of Table 5 are not recorded.

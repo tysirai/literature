@@ -1,0 +1,130 @@
+schema: literature/1
+paper:
+  type: method
+  title: Residual Feature-Reutilization Inception Network for Image Classification
+  authors:
+  - Yuanpeng He
+  - Wenjie Song
+  - Lijian Li
+  - Tianxiang Zhan
+  - Wenpin Jiao
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.19433'
+method: ResFRI
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResFRI-addition
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.92
+  source: Table 1, ResFRI-addition
+  checked: false
+  notes: Printed as top-1 error 2.08. 2.76G FLOPs, 12.1M parameters.
+- dataset: CIFAR-10
+  method: ResFRI-concatenation
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.94
+  source: Table 1, ResFRI-concatenation
+  checked: false
+  notes: Printed as top-1 error 2.06. 3.04G FLOPs, 13.4M parameters.
+- dataset: CIFAR-10
+  method: Split-ResFRI-addition
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.65
+  source: Table 1, Split-ResFRI-addition
+  checked: false
+  notes: Printed as top-1 error 2.35. 1.99G FLOPs, 8.4M parameters.
+- dataset: CIFAR-10
+  method: Split-ResFRI-concatenation
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.72
+  source: Table 1, Split-ResFRI-concatenation
+  checked: false
+  notes: Printed as top-1 error 2.28. 2.06G FLOPs, 8.7M parameters.
+- dataset: CIFAR-10
+  method: ResFRI-addition + SAM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.28
+  source: Table 2, ResFRI-addition + SAM
+  checked: false
+  notes: Printed as top-1 error 1.72. Trained with SAM, an optimizer (not extra data).
+- dataset: CIFAR-10
+  method: ResFRI-concatenation + SAM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.35
+  source: Table 2, ResFRI-concatenation + SAM
+  checked: false
+  notes: Printed as top-1 error 1.65. Trained with SAM, an optimizer (not extra data).
+- dataset: CIFAR-10
+  method: Split-ResFRI-addition + SAM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.12
+  source: Table 2, Split-ResFRI-addition + SAM
+  checked: false
+  notes: Printed as top-1 error 1.88. Trained with SAM, an optimizer (not extra data).
+- dataset: CIFAR-10
+  method: Split-ResFRI-concatenation + SAM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.21
+  source: Table 2, Split-ResFRI-concatenation + SAM
+  checked: false
+  notes: Printed as top-1 error 1.79. Trained with SAM, an optimizer (not extra data).
+- dataset: CIFAR-100
+  method: ResFRI-addition
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.91
+  source: Table 3, ResFRI-addition
+  checked: false
+  notes: Printed as top-1 error 14.09. Top-5 error 2.42 in Table 3. Table 4 repeats the value.
+- dataset: CIFAR-100
+  method: ResFRI-concatenation
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.69
+  source: Table 3, ResFRI-concatenation
+  checked: false
+  notes: Printed as top-1 error 14.31. Top-5 error 2.71 in Table 3. Table 4 repeats the value.
+- dataset: CIFAR-100
+  method: Split-ResFRI-addition
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 3, Split-ResFRI-addition
+  checked: false
+  notes: Printed as top-1 error 14.10. Top-5 error 2.48 in Table 3. Table 4 repeats the value.
+- dataset: CIFAR-100
+  method: Split-ResFRI-concatenation
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.87
+  source: Table 3, Split-ResFRI-concatenation
+  checked: false
+  notes: Printed as top-1 error 14.13. Top-5 error 2.32 in Table 3. Table 4 repeats the value.
+notes: 'Read arXiv v1. The paper proposes ResFRI and Split-ResFRI, inception-style convolutional networks with residual feature reutilization, in addition and concatenation versions. The recorded rows are the proposed models on CIFAR-10 (Table 1, and with SAM in Table 2) and CIFAR-100 (Table 3, which Table 4 repeats). The printed top-1 errors are given in the table with the accuracy beside them; the accuracy column is recorded and the errors are in the evidence. The cited models of the tables are not recorded. Not recorded: the Tiny ImageNet results (Tables 5 and 6, a dataset that is not recorded here), MNIST, FashionMNIST and SVHN (Tables 7 to 9 and the rest), and the training epochs, which the text does not state for the proposed models.'

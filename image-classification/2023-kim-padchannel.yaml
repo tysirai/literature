@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PadChannel: Improving CNN Performance through Explicit Padding Encoding'
+  authors:
+  - Juho Kim
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2311.07623'
+method: PadChannel
+taxonomy:
+  task: image-classification
+code: https://github.com/AussieSeaweed/pad-channel
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: VGG11-BN + PadChannel
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.07
+  source: Table 1, VGG11-BN-PC (mean column)
+  checked: false
+  notes: Standard deviation over the 5 runs 0.099, as printed in Table 1. Mean of 5 runs. Each run reports its best single-crop top-1 on the ImageNet-1K validation set, the checkpoint being chosen on that set (Section 3.5).
+- dataset: ImageNet-1K
+  method: VGG16-BN + PadChannel
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.24
+  source: Table 1, VGG16-BN-PC (mean column)
+  checked: false
+  notes: Standard deviation over the 5 runs 0.103, as printed in Table 1. Mean of 5 runs. Each run reports its best single-crop top-1 on the ImageNet-1K validation set, the checkpoint being chosen on that set (Section 3.5).
+- dataset: ImageNet-1K
+  method: ResNet18 + PadChannel
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.321
+  source: Table 1, ResNet18-PC (mean column)
+  checked: false
+  notes: Standard deviation over the 5 runs 0.113, as printed in Table 1. Mean of 5 runs. Each run reports its best single-crop top-1 on the ImageNet-1K validation set, the checkpoint being chosen on that set (Section 3.5).
+- dataset: ImageNet-1K
+  method: ResNet50 + PadChannel
+  protocol_stated: No extra data. Resolution not stated. Mean of 5 runs. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.64
+  source: Table 1, ResNet50-PC (mean column)
+  checked: false
+  notes: Standard deviation over the 5 runs 0.097, as printed in Table 1. Mean of 5 runs. Each run reports its best single-crop top-1 on the ImageNet-1K validation set, the checkpoint being chosen on that set (Section 3.5).
+notes: Read arXiv v2. Table 1 prints five runs and their mean and standard deviation for each model; the printed means are recorded, the deviations are in the result notes. The baseline rows without PadChannel are not recorded. Training uses the official PyTorch recipes with learning rate 0.00125 and 100 epochs on a single GPU; the input size is not stated.

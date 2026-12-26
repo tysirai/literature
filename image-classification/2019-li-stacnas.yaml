@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: Hierarchical Neural Architecture Search via Operator Clustering
+  authors:
+  - Guilin Li
+  - Xing Zhang
+  - Zitong Wang
+  - Matthias Tan
+  - Jiashi Feng
+  - Zhenguo Li
+  - Tong Zhang
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1909.11926'
+method: StacNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/susan0199/StacNAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: StacNAS
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.52
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 2.48. Standard deviation 0.08.
+- dataset: CIFAR-100
+  method: StacNAS
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 84.59
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 15.41. Standard deviation 0.2.
+- dataset: ImageNet-1K
+  method: StacNAS (base)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.83
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 24.17. Searched on ImageNet and trained as DARTS is.
+- dataset: ImageNet-1K
+  method: StacNAS (AA)
+  protocol_stated: No extra data. Resolution not stated. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.88
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 23.12. Searched on ImageNet; trained with the AutoAugment ImageNet policy and SE blocks.
+notes: Read arXiv v5. The paper proposes StacNAS, a hierarchical architecture search by operator clustering. The cited rows of Table 3 and Table 5 (ENAS, CARS, DARTS, ProxylessNAS, PDARTS, PC-DARTS, Robust_DARTS, AmoebaNet-C, EfficientNet-B0), the rows of other searches reproduced by the paper in Table 4, the ablations (Figure 4, Tables 6 to 8) and the top-5 errors are not recorded. The ImageNet cells were searched directly on ImageNet. The ImageNet (AA) network adds SE blocks and is trained for 600 epochs with AutoAugment; the test resolution of the ImageNet rows is not stated.

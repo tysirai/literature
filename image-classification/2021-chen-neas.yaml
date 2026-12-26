@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: One-Shot Neural Ensemble Architecture Search by Diversity-Guided Search Space Shrinking
+  authors:
+  - Minghao Chen
+  - Jianlong Fu
+  - Haibin Ling
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.01626
+  arxiv: '2104.00597'
+method: NEAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: NEAS-S
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.9
+  source: Table 1
+  checked: false
+  notes: Architecture searched on ImageNet (supernet trained on the ImageNet training set). 314 M FLOPs.
+- dataset: ImageNet-1K
+  method: NEAS-M
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 1
+  checked: false
+  notes: Architecture searched on ImageNet (supernet trained on the ImageNet training set). 472 M FLOPs.
+- dataset: ImageNet-1K
+  method: NEAS-L
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 1
+  checked: false
+  notes: Architecture searched on ImageNet (supernet trained on the ImageNet training set). 574 M FLOPs.
+notes: Read arXiv v2. The retraining follows EfficientNet settings for 350 epochs on ImageNet (Section 4.1). The COCO transfer (Table 6), the ablation tables (Tables 2 to 5) and the baseline rows of Table 1 are not recorded.

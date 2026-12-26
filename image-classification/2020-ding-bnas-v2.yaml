@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BNAS-v2: Memory-efficient and Performance-collapse-prevented Broad Neural Architecture Search'
+  authors:
+  - Zixiang Ding
+  - Yaran Chen
+  - Nannan Li
+  - Dongbin Zhao
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2009.08886'
+method: BNAS-v2
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: BNAS-v2-CLR (1st order)
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.33
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 2.67. Mean of three runs, deviation 0.12 as printed. Test error on CIFAR-10 in the table, architecture searched on CIFAR-10.
+- dataset: CIFAR-10
+  method: BNAS-v2-CLR (2nd order)
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.2
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 2.80. Mean of three runs, deviation 0.09 as printed.
+- dataset: CIFAR-10
+  method: BNAS-v2-PC (1st order)
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.21
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 2.79. Mean of three runs, deviation 0.19 as printed.
+- dataset: CIFAR-10
+  method: BNAS-v2-PC (2nd order)
+  protocol_stated: No extra data. Resolution 32. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.23
+  source: Table II
+  checked: false
+  notes: Printed as top-1 error 2.77. Mean of three runs, deviation 0.09 as printed.
+- dataset: ImageNet-1K
+  method: BNAS-v2-CLR-C2 (1st order)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.7
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 27.3. Architecture searched on CIFAR-10.
+- dataset: ImageNet-1K
+  method: BNAS-v2-CLR-C5 (1st order)
+  protocol_stated: No extra data. Resolution 224. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 27.2. Architecture searched on CIFAR-10. Mult-Adds above the mobile setting, as the paper notes.
+- dataset: ImageNet-1K
+  method: BNAS-v2-PC-C2 (2nd order) (CIFAR-10)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 27.2. Architecture searched on CIFAR-10 and trained on ImageNet.
+- dataset: ImageNet-1K
+  method: BNAS-v2-PC-C2 (1st order) (ImageNet)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 27.0. Architecture searched on ImageNet training images (subsets of 10% and 2.5%). Training epochs not stated for this row.
+notes: 'Read arXiv v4. Not recorded: the cited NAS rows of Tables II and III, the BNAS rows of Table I (earlier work and variants), and the 2.90 and 3.26 percent test errors of the retrained cases in the text, which are ablations. The ImageNet table also prints top-5 errors, which are not recorded.'

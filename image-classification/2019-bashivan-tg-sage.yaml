@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: Teacher Guided Architecture Search
+  authors:
+  - Pouya Bashivan
+  - Mark Tensen
+  - James Dicarlo
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00542
+  arxiv: '1808.01405'
+method: TG-SAGE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SAGENet
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.34
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 3.66. The cell was searched on CIFAR-100 with 1000 samples and is trained on CIFAR-10 for 600 epochs.
+- dataset: CIFAR-10
+  method: SAGENet-sep
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.12
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 3.88. Variant with 7x7 separable convolutions in place of the symmetric ones, searched on CIFAR-100.
+- dataset: CIFAR-100
+  method: SAGENet
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.58
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 17.42. The cell was searched on CIFAR-100 with 1000 samples.
+- dataset: CIFAR-100
+  method: SAGENet-sep
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.49
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 17.51. Variant with 7x7 separable convolutions in place of the symmetric ones, searched on CIFAR-100.
+- dataset: ImageNet-1K
+  method: SAGENet
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 68.19
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 31.81. The cell found on CIFAR-100 is stacked in the mobile setting. The paper calls its evaluation set the test set.
+- dataset: ImageNet-1K
+  method: SAGENet-sep
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 68.1
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 31.9. The cell found on CIFAR-100 is stacked in the mobile setting. The paper calls its evaluation set the test set.
+- dataset: ImageNet-1K
+  method: SAGENet-neuro
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 67.46
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 32.54. The architecture was searched on ImageNet with the neural measurements of macaque cortex (64 by 64 images, 1/5 epoch), then trained on the full ImageNet training set. The paper calls its evaluation set the test set.
+notes: Read arXiv v3. The paper proposes TG-SAGE, an architecture search guided by a teacher's representations, and trains the cells it finds on CIFAR-10, CIFAR-100 and ImageNet. The cited rows of Table 2 and Table 3 (AmoebaNet, NASNet, PNASNet, ENAS, GDAS, ASNG, DARTS, IRLAS), the performance-only search P-imagenet of Table 4 (an ablation), and the premature search values are not recorded. The epochs of the final ImageNet training are not stated, the 40 epochs of the paper belong to the search. The SAGENet row of Table 3 prints 9.7M parameters although the table is titled as the mobile setting of 5.5M parameters.

@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Objective Neural Architecture Search Based on Diverse Structures and Adaptive Recommendation
+  authors:
+  - Chunnan Wang
+  - Hongzhi Wang
+  - Guosheng Feng
+  - Fei Geng
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2007.02749'
+method: MoARR
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MoARR-Small1
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.39
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.61. Searched on CIFAR-10; 2.3M parameters.
+- dataset: CIFAR-10
+  method: MoARR-Small2
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.31
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.69. Searched on CIFAR-10; 2.2M parameters.
+- dataset: CIFAR-10
+  method: MoARR-Tiny1
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.26
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.74. Searched on CIFAR-10; 1.9M parameters.
+- dataset: CIFAR-10
+  method: MoARR-Tiny2
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.24
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.76. Searched on CIFAR-10; 1.6M parameters.
+- dataset: CIFAR-10
+  method: MoARR-Small1
+  protocol_stated: No extra data. Resolution 32. 1500 epochs, with more regularization methods.
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Section 3.2, text
+  checked: false
+  notes: Printed in the text as 1.9% error under the settings of ASAP, which apply 1500 epochs and more regularization.
+- dataset: ImageNet-1K
+  method: MoARR-Small1
+  protocol_stated: No extra data. Resolution not stated. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 24.0. Searched on CIFAR-10 and trained on ImageNet with a variant of C_init 184 and one normal cell less per stage; 546M Mult-Adds. Top-5 not recorded.
+- dataset: CIFAR-100
+  method: MoARR-Small1
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 4
+  checked: false
+  notes: Printed as test error 14.3. Searched on CIFAR-10 and trained on CIFAR-100 with a training scheme similar to ASAP; the epochs are not stated.
+notes: Read arXiv v2. The CIFAR-10 networks of Table 2, the 1.9% CIFAR-10 result of Section 3.2 under the ASAP settings, the ImageNet network of Table 3 and the CIFAR-100 result of Table 4 are recorded. The other transfer results of Table 4 (Fashion-MNIST, SVHN, Freiburg, CINIC10), the baseline NAS rows, the random architecture and guided random search comparisons, and the top-5 errors are not recorded. The paper names no code or weights.

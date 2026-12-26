@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Automating Neural Architecture Design without Search
+  authors:
+  - Zixuan Liang
+  - Yanan Sun
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.11838'
+method: NAL
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: NAL
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.82
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.18. Designed from NAS-Bench-101 knowledge, trained on CIFAR-10.
+- dataset: ImageNet-1K
+  method: NAL
+  protocol_stated: No extra data. Resolution not stated. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 23.5. Designed from NAS-Bench-101 knowledge; the abstract prints 76.51% top-1 accuracy.
+notes: Read arXiv v1. The paper learns a link prediction model on the architectures and accuracies of NAS-Bench-101 and generates a cell that is then trained in full on CIFAR-10 and ImageNet in the DARTS space; these two values are recorded. The NAS-Bench-101 query results (Table 1) and the ablation of Table 4 are not recorded. The abstract gives 97.82% for CIFAR-10 and 76.51% for ImageNet, where Table 3 prints the ImageNet error as 23.5, so the value recorded is 76.5 from the table.

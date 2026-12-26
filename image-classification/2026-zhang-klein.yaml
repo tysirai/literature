@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Klein Neural Networks++
+  authors:
+  - Ying Zhang
+  - Nicu Sebe
+  - Ziheng Chen
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.40824'
+  coverage: partial
+method: Klein-HNN++
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + Klein MLR
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.29
+  source: Table 5
+  checked: false
+  notes: Standard deviation 0.15 over 5 seeds.
+- dataset: CIFAR-100
+  method: ResNet-18 + Klein MLR
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.25
+  source: Table 5
+  checked: false
+  notes: Standard deviation 0.13 over 5 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-18 + Klein MLR
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.16
+  source: Table 5
+  checked: false
+  notes: Single run at seed 42, no deviation printed.
+- dataset: CIFAR-10
+  method: ResNet-18 + Klein BMLR
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.33
+  source: Table 5
+  checked: false
+  notes: Standard deviation 0.08 over 5 seeds.
+- dataset: CIFAR-100
+  method: ResNet-18 + Klein BMLR
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.24
+  source: Table 5
+  checked: false
+  notes: Standard deviation 0.13 over 5 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-18 + Klein BMLR
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.41
+  source: Table 5
+  checked: false
+  notes: Single run at seed 42, no deviation printed. The highest ImageNet-1K top-1 of the heads of Table 5, as the text says.
+- dataset: CIFAR-100
+  method: Klein-ResNet
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.09
+  source: Table 8
+  checked: false
+  notes: Standard deviation 0.20 over 5 seeds. Riemannian SGD at batch size 128, the protocol of Bdeir et al. (2024).
+notes: 'Read the arXiv copy downloaded on 2026-12-26. The image classification part is recorded: the two Klein heads of Table 5 on a Euclidean ResNet-18 backbone (CIFAR-10, CIFAR-100 and ImageNet-1K) and the fully hyperbolic Klein-ResNet of Table 8 (CIFAR-100). The other heads and the baselines of Tables 5 and 8 (Euclidean, PBMLR-P, PMLR, LMLR, PV MLR, BMLR-P, BMLR-L, Poincare ResNet, ILNN, HCNN), the Tiny-ImageNet results, and the link prediction, node classification, stability and timing results are not recorded. The ImageNet-1K entries of Table 5 are single runs at seed 42, according to the appendix.'

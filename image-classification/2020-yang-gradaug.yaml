@@ -1,0 +1,97 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GradAug: A New Regularization Method for Deep Neural Networks'
+  authors:
+  - Taojiannan Yang
+  - Sijie Zhu
+  - Chen Chen
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.07989'
+method: GradAug
+taxonomy:
+  task: image-classification
+code: https://github.com/taoyang1122/GradAug
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + GradAug
+  protocol_stated: No extra data. Resolution not stated. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.79
+  source: Table 1
+  checked: false
+  notes: Final-epoch accuracy, as the paper states.
+- dataset: ImageNet-1K
+  method: ResNet-50 + CutMix + GradAug
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.67
+  source: Table 1
+  checked: false
+  notes: GradAug combined with CutMix (p=0.5).
+- dataset: ImageNet-1K
+  method: ResNet-50 + GradAug
+  protocol_stated: No extra data. Resolution not stated. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 2
+  checked: false
+  notes: The 200-epoch training of the same model, printed with one decimal.
+- dataset: CIFAR-10
+  method: ResNet-110 + GradAug
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.85
+  source: Table 6
+  checked: false
+  notes: The authors' own re-implementation; the paper prints no reported value for this row.
+- dataset: CIFAR-100
+  method: ResNet-110 + GradAug
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 77.01
+  source: Table 6
+  checked: false
+  notes: The authors' own re-implementation; the paper prints no reported value for this row.
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + GradAug
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.98
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + CutMix + GradAug
+  protocol_stated: No extra data. Resolution 32. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.25
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: PyramidNet-200 + GradAug
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.98
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: PyramidNet-200 + CutMix + GradAug
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.24
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The ImageNet rows use sub-networks trained with random input scales, and the CIFAR rows use random scales of 32, 28 and 24 pixels for the sub-networks. Not recorded: the ablations (Tables 4, 5 and 11), the COCO detection and segmentation (Table 7), ImageNet-C and FGSM robustness (Tables 8 and 9), the limited-label CIFAR-10 and STL-10 results (Table 10), and the cited competitor rows.'

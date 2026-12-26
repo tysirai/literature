@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Batch Kalman Normalization: Towards Training Deep Neural Networks with Micro-Batches'
+  authors:
+  - Guangrun Wang
+  - Jiefeng Peng
+  - Ping Luo
+  - Xinjiang Wang
+  - Liang Lin
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1802.03133'
+method: Batch Kalman Normalization
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Inceptionv2 + BKN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.0
+  source: Table 1
+  checked: false
+  notes: Value when training converged, after 170k update steps in the text; batch size 256 on eight GPUs.
+- dataset: ImageNet-1K
+  method: ResNet101 + BKN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 1
+  checked: false
+  notes: Batch size 256 on eight GPUs, as for the Inceptionv2 rows.
+- dataset: CIFAR-10
+  method: Simple Inception network + BKN
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 90.9
+  source: Table 3
+  checked: false
+  notes: Batch size 2. Batch and moving statistics give the same value in the text. The text gives 91.0% for this model; the table value is recorded.
+- dataset: CIFAR-100
+  method: Simple Inception network + BKN
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 67.3
+  source: Table 3
+  checked: false
+  notes: Batch size 2. The text gives a gain of 3.5 points over BN on CIFAR-100.
+notes: Read arXiv v2. The baselines at batch size 128, the BN rows and the wider BN variant of Table 3 are not recorded, nor the speed figures of Table 2 and the Inceptionv2 and ResNet101 BN rows of Table 1. The CIFAR network is a small design of the paper, with its fully connected layer left out of the table; the paper gives no epoch count for any value.

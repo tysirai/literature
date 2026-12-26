@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PRE-NAS: Predictor-assisted Evolutionary Neural Architecture Search'
+  authors:
+  - Yameng Peng
+  - Andy Song
+  - Vic Ciesielski
+  - Haytham M. Fayek
+  - Xiaojun Chang
+  year: 2022
+  venue: Proceedings of the Genetic and Evolutionary Computation Conference
+  doi: 10.1145/3512290.3528727
+  arxiv: '2204.12726'
+method: PRE-NAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PRE-NAS
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.51
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 2.49. Standard deviation 0.09 over 10 runs of the full-size network. The network stacks the cell 20 layers deep, as in DARTS.
+- dataset: ImageNet-1K
+  method: PRE-NAS
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 24. Top-5 error 7.8. The network is the CIFAR-10 architecture scaled up for ImageNet.
+notes: Read arXiv v1. The architecture found by PRE-NAS is recorded on CIFAR-10 (Table 3) and on ImageNet (Table 4). Table 2 gives search results on NAS-Bench-201, which are benchmark lookups and are not recorded, and Table 1 is a study of regressors. The introduction gives a CIFAR-10 test error of 2.40 percent, while Table 3 prints 2.49 with a standard deviation of 0.09; the table value is recorded.

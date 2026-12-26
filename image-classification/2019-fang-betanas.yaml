@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BETANAS: BalancEd TrAining and selective drop for Neural Architecture Search'
+  authors:
+  - Muyuan Fang
+  - Qiang Wang
+  - Zhao Zhong
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1912.11191'
+method: BETANAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: BetaNet-A
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BetaNet-A + SE
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BetaNet-A 1.4
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BetaNet-A 1.4 + SE
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BetaNet-A 1.4 + SE + auto-aug + swish
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BetaNet-B
+  protocol_stated: No extra data. Resolution 224. 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The architectures are searched on ImageNet, with 50,000 training images held out for the architecture parameters, and then trained from scratch with the MobileNetV2 setting. The number 1.4 after the BetaNet-A rows is the multiplier that Table 1 prints; its symbol is lost in the text layer. The cited rows of Tables 1 and 2, the CIFAR-10 sharing study of Figure 7 and the weight sharing comparison of Table 3 are not recorded.

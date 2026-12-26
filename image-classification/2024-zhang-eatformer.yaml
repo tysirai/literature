@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EATFormer: Improving Vision Transformer Inspired by Evolutionary Algorithm'
+  authors:
+  - Jiangning Zhang
+  - Xiangtai Li
+  - Yabiao Wang
+  - Chengjie Wang
+  - Yibo Yang
+  - Yong Liu
+  - Dacheng Tao
+  year: 2024
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-024-02034-6
+  arxiv: '2206.09325'
+method: EATFormer
+taxonomy:
+  task: image-classification
+code: https://github.com/zhangzjn/EATFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EATFormer-Mobile
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.4
+  source: Table 4, EATFormer-Mobile
+  checked: false
+- dataset: ImageNet-1K
+  method: EATFormer-Lite
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 4, EATFormer-Lite
+  checked: false
+- dataset: ImageNet-1K
+  method: EATFormer-Tiny
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 4, EATFormer-Tiny
+  checked: false
+- dataset: ImageNet-1K
+  method: EATFormer-Tiny-384
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.1
+  source: Table 4, EATFormer-Tiny-384
+  checked: false
+- dataset: ImageNet-1K
+  method: EATFormer-Mini
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 4, EATFormer-Mini
+  checked: false
+- dataset: ImageNet-1K
+  method: EATFormer-Small
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 4, EATFormer-Small
+  checked: false
+- dataset: ImageNet-1K
+  method: EATFormer-Small-384
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 4, EATFormer-Small-384
+  checked: false
+- dataset: ImageNet-1K
+  method: EATFormer-Medium
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 4, EATFormer-Medium
+  checked: false
+- dataset: ImageNet-1K
+  method: EATFormer-Base
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 4, EATFormer-Base
+  checked: false
+- dataset: ImageNet-1K
+  method: EATFormer-Base-384
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 4, EATFormer-Base-384
+  checked: false
+notes: Read arXiv v3. Section 5.1.1 states that all variants are trained for 300 epochs from scratch without pre-training or extra datasets. The 384 rows are printed with input size 384 in Table 4; the paper does not say in the text whether they were trained at 384. Table 3 gives EATFormer-Base as 63.5 M parameters and 10.89 GFLOPs, Table 4 as 49.0 M and 8.94 GFLOPs; the top-1 accuracy is 83.9 in both. The earlier EAT models and the other methods of Table 4 are cited and not recorded.

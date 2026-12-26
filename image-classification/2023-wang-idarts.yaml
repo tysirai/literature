@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'iDARTS: Improving DARTS by Node Normalization and Decorrelation Discretization'
+  authors:
+  - Huiqun Wang
+  - Ruijie Yang
+  - Di Huang
+  - Yunhong Wang
+  year: 2023
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2021.3105698
+  arxiv: '2108.11014'
+method: iDARTS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: iDARTS (S1)
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.55
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 2.45. Mean of four runs, deviation 0.05; the best run is 2.35 in the table.
+- dataset: CIFAR-10
+  method: iDARTS (S1)
+  protocol_stated: No extra data. Resolution 32. Mean of 4 runs. 2000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.62
+  source: Table I
+  checked: false
+  notes: Printed as top-1 error 2.38. Mean of four runs, deviation 0.10; the best run is 2.25 in the table.
+- dataset: CIFAR-10
+  method: iDARTS (S2)
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 2.50. Deviation 0.02 as printed; the number of runs is not stated in Table III.
+- dataset: CIFAR-10
+  method: iDARTS (S3)
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.47
+  source: Table III
+  checked: false
+  notes: Printed as top-1 error 2.53. Deviation 0.03 as printed; the number of runs is not stated in Table III.
+- dataset: ImageNet-1K
+  method: iDARTS (searched on CIFAR-10)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table IV
+  checked: false
+  notes: Printed as top-1 error 25.2.
+- dataset: ImageNet-1K
+  method: iDARTS (searched on ImageNet)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table IV
+  checked: false
+  notes: Printed as top-1 error 24.7.
+notes: Read arXiv v1. The ImageNet rows use the cells found on CIFAR-10 and on ImageNet (Figure 5). The CIFAR-10 ablation (Table II), the search-epoch study and the cited rows of Tables I, III and IV are not recorded. The S1 row of Table III repeats the run of Table I and is not recorded twice.

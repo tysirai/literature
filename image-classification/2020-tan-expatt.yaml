@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Explicitly Modeled Attention Maps for Image Classification
+  authors:
+  - Andong Tan
+  - Duc Tam Nguyen
+  - Maximilian Dax
+  - Matthias Nießner
+  - Thomas Brox
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.07872'
+method: ExpAtt
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-34 + Gaussian ExpAtt
+  protocol_stated: No extra data. Resolution not stated. 164 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.24
+  source: Table 3, Gaussian-ExpAtt, ResNet34 row
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + Gaussian ExpAtt
+  protocol_stated: No extra data. Resolution not stated. 164 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.13
+  source: Table 3, Gaussian-ExpAtt, ResNet50 row
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + Gaussian ExpAtt
+  protocol_stated: No extra data. Resolution not stated. 164 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.56
+  source: Table 3, Gaussian-ExpAtt, ResNet101 row
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-152 + Gaussian ExpAtt
+  protocol_stated: No extra data. Resolution not stated. 164 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.02
+  source: Table 3, Gaussian-ExpAtt, ResNet152 row
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-50 + Gaussian ExpAtt
+  protocol_stated: No extra data. Resolution 32. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.99
+  source: Table 2, GAUSSIAN row, CIFAR-10
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-50 + Gaussian ExpAtt
+  protocol_stated: No extra data. Resolution 32. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.02
+  source: Table 2, GAUSSIAN row, CIFAR-100
+  checked: false
+notes: Read arXiv v2. Recorded the Gaussian ExpAtt rows of Table 3 (ImageNet, ResNet-34 to ResNet-152) and Table 2 (CIFAR-10 and CIFAR-100, ResNet-50). The other decay functions of Table 2, the sharing and content-based ablations, and the MobileNetV2 results on Tiny ImageNet (Table 4) are not recorded. The paper says the ResNet-34 variant underperforms AA-ResNet34, which is printed in Table 3.

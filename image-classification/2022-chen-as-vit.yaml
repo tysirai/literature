@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Auto-scaling Vision Transformers without Training
+  authors:
+  - Wuyang Chen
+  - Wei Huang
+  - Xianzhi Du
+  - Xiaodan Song
+  - Zhangyang Wang
+  - Denny Zhou
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2202.11921'
+method: As-ViT
+taxonomy:
+  task: image-classification
+code: https://github.com/VITA-Group/AsViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: As-ViT Small
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 5
+  checked: false
+  notes: The search runs on ImageNet-1K with a training-free proxy, and the found architecture is trained in full.
+- dataset: ImageNet-1K
+  method: As-ViT Base
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 5
+  checked: false
+  notes: The search runs on ImageNet-1K with a training-free proxy, and the found architecture is trained in full.
+- dataset: ImageNet-1K
+  method: As-ViT Large
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 5
+  checked: false
+  notes: The search runs on ImageNet-1K with a training-free proxy, and the found architecture is trained in full. Table 5 has a footnote 'Under 384 x 384 resolution', and its mark is not clearly visible on this row in the page image; the resolution of this row is not clear from the text.
+notes: Read arXiv v2. The search runs on ImageNet-1K with a training-free proxy, and the found architectures are trained in full. The cited models of Table 5, the training-efficiency rows of Table 6, the random-scaling rows of Table 7 and the detection results of Table 8 are not recorded.

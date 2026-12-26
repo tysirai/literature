@@ -1,0 +1,112 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ForAug: Mitigating Biases in Image Classification via Controlled Image Compositions'
+  authors:
+  - Tobias Christian Nauen
+  - Brian Moser
+  - Federico Raue
+  - Stanislav Frolov
+  - Andreas Dengel
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.09399'
+method: ForAug
+taxonomy:
+  task: image-classification
+code: https://github.com/tobna/ForAug
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-S + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.1 over three runs. 3-Augment pipeline.
+- dataset: ImageNet-1K
+  method: ViT-B + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.4 over three runs. 3-Augment pipeline.
+- dataset: ImageNet-1K
+  method: ViT-L + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.1 over three runs. 3-Augment pipeline.
+- dataset: ImageNet-1K
+  method: DeiT-S + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.3 over three runs. RandAugment pipeline (DeiT setup).
+- dataset: ImageNet-1K
+  method: DeiT-B + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.2 over three runs. RandAugment pipeline (DeiT setup).
+- dataset: ImageNet-1K
+  method: DeiT-L + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.1 over three runs. RandAugment pipeline (DeiT setup).
+- dataset: ImageNet-1K
+  method: Swin-Ti + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.1 over three runs. 3-Augment pipeline.
+- dataset: ImageNet-1K
+  method: Swin-S + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.1 over three runs. 3-Augment pipeline.
+- dataset: ImageNet-1K
+  method: ResNet-50 + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.1 over three runs. 3-Augment pipeline.
+- dataset: ImageNet-1K
+  method: ResNet-101 + ForAug
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.1 over three runs. 3-Augment pipeline.
+notes: Read arXiv v4. The rows are the +ForAug column of Table 2, the main architecture comparison; the baseline column and the rows of Table 1 with other augmentation pipelines are not recorded. Transfer to fine-grained sets, the robustness sets, the CIFAR-100 and TinyImageNet runs of Table 9 and the background and size analyses are not recorded. The preprocessing uses off-the-shelf models (Grounded SAM, LaMa or Attentive Eraser, and an ensemble of ImageNet classifiers for filtering), which the classifiers are not trained on as extra images.

@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Reinforced Evolutionary Neural Architecture Search
+  authors:
+  - Yukang Chen
+  - Gaofeng Meng
+  - Qian Zhang
+  - Shiming Xiang
+  - Chang Huang
+  - Lisen Mu
+  - Xinggang Wang
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1808.00193'
+method: RENAS
+taxonomy:
+  task: image-classification
+code: https://github.com/yukang2017/RENAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: RENASNet (6, 32) + cutout
+  protocol_stated: No extra data. Resolution 32. 630 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.12
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.88. The table adds a deviation of ± 0.02, which the paper does not explain.
+- dataset: ImageNet-1K
+  method: RENASNet (4, 44)
+  protocol_stated: No extra data. Resolution 224. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 2
+  checked: false
+  notes: 'Mobile setting: 5.36M parameters and 580M mult-adds. Top-1 of the Top-1/Top-5 column; the cell was searched on CIFAR-10 and transferred to ImageNet.'
+notes: Read arXiv v3. The cells are searched on CIFAR-10 and the found network is trained on CIFAR-10 and on ImageNet, and both results are recorded. The other NAS rows of Tables 1 and 2, including the ENAS row trained by the authors, the bidirectional controller comparison, the search efficiency study and the segmentation results of Table 3 are not recorded.

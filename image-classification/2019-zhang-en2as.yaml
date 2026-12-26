@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficient Novelty-Driven Neural Architecture Search
+  authors:
+  - Miao Zhang
+  - Huiqi Li
+  - Shirui Pan
+  - Taoping Liu
+  - Steven Su
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1907.09109'
+method: EN2AS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: EN2AS
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.36
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.64. The best test error in parentheses is 2.59, not recorded.
+- dataset: CIFAR-10
+  method: EN2AS with 1000 training epochs
+  protocol_stated: No extra data. Resolution 32. 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.49
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.51. The best test error in parentheses is 2.49, not recorded.
+- dataset: ImageNet-1K
+  method: EN2AS
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.92
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 27.08. Cell searched on CIFAR-10 and transferred.
+notes: Read arXiv v1. The cell is searched on CIFAR-10 and transferred to ImageNet in the mobile setting; the ImageNet value is the final test error of the transferred network. The performance-reward variant (2.83 in Table 1), the cited NAS methods and the PTB and WikiText-2 results are not recorded. The best test errors printed in parentheses in Table 1 are not recorded.

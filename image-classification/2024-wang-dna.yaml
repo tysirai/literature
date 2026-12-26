@@ -1,0 +1,115 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DNA Family: Boosting Weight-Sharing NAS With Block-Wise Supervisions'
+  authors:
+  - Guangrun Wang
+  - Changlin Li
+  - Liuchun Yuan
+  - Jiefeng Peng
+  - Xiaoyu Xian
+  - Xiaodan Liang
+  - Xiaojun Chang
+  - Liang Lin
+  year: 2024
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2023.3335261
+  arxiv: '2403.01326'
+method: DNA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DNA-a
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 2
+  checked: false
+  notes: 4.2M parameters, 348M FLOPs. Searched under 350M FLOPs.
+- dataset: ImageNet-1K
+  method: DNA-b
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table 2
+  checked: false
+  notes: 4.9M parameters, 406M FLOPs.
+- dataset: ImageNet-1K
+  method: DNA-c
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 2
+  checked: false
+  notes: 5.3M parameters, 466M FLOPs. Table 4 prints 78.1 for DNA-c at 224 pixels with 5.3M parameters.
+- dataset: ImageNet-1K
+  method: DNA-d
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 2
+  checked: false
+  notes: 6.4M parameters, 611M FLOPs. Searched without a constraint.
+- dataset: ImageNet-1K
+  method: DNA-d w/ KD
+  protocol_stated: No extra data. Resolution 224. Distillation from EfficientNet-B7.
+  protocol_id: null
+  metric: accuracy
+  value: 79.72
+  source: Table 2
+  checked: false
+  notes: Printed with two decimals. 6.4M parameters, 611M FLOPs. The teacher is named for the supernet training only; the retraining teacher is not stated. Acc@5 94.34.
+- dataset: ImageNet-1K
+  method: DNA-c w/ AA
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.9
+  source: Table 2
+  checked: false
+  notes: 5.3M parameters, 466M FLOPs. AA is not expanded in the table.
+- dataset: ImageNet-1K
+  method: DNA-c w/ RA
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.1
+  source: Table 2
+  checked: false
+  notes: RA is RandAugment (table caption). 5.3M parameters, 466M FLOPs. Table 4 also prints 78.1 for DNA-c.
+- dataset: ImageNet-1K
+  method: DNA-d w/ RA
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 2
+  checked: false
+  notes: RA is RandAugment. 6.4M parameters, 611M FLOPs.
+- dataset: ImageNet-1K
+  method: DNA+-c w/ AA
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.0
+  source: Table 2
+  checked: false
+  notes: DNA+ is the multi-generation cascade. 5.3M parameters, 476M FLOPs. AA is not expanded in the table.
+- dataset: ImageNet-1K
+  method: DNA+-c w/ RA
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 2
+  checked: false
+  notes: RA is RandAugment. DNA+ is the multi-generation cascade. 5.3M parameters, 476M FLOPs.
+notes: 'Read arXiv v1. The paper proposes DNA, a weight-sharing NAS with block-wise distillation from a teacher, and its successors DNA+ and DNA++. The recorded rows are the searched models of the main NAS comparison (Table 2, CNN search space, retrained on ImageNet-1K). Not recorded: Table 4 (the same family scaled to DNA-c1 to DNA-c5, 224 to 380 pixels, 7.5M to 30M parameters), because Table 2 is the main comparison and the cap of twelve rows applies; Table 6 (vision transformers, DNA-T and DNA-T++); Table 3 (transfer to CIFAR-10 and CIFAR-100, not recorded as a transfer set); Table 5 (DNA+ generations, searched model accuracies); and the ImageNet NAS Bench rankings. Table 4 gives DNA-c 78.1 at 224 pixels with 5.3M parameters, while Table 2 gives DNA-c 77.8 with 466M FLOPs; the paper does not explain the difference. AA is not expanded in the paper. The teacher of the retraining with distillation is not named in the table; the paper names EfficientNet-B7 as the teacher of the supernet training.'

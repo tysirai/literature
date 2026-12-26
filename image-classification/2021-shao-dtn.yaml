@@ -1,0 +1,114 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dynamic Token Normalization Improves Vision Transformers
+  authors:
+  - Wenqi Shao
+  - Yixiao Ge
+  - Zhaoyang Zhang
+  - Xuyuan Xu
+  - Xiaogang Wang
+  - Ying Shan
+  - Ping Luo
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2112.02624'
+method: DTN
+taxonomy:
+  task: image-classification
+code: https://github.com/wqshao126/DTN
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-T + DTN (4 heads)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S + DTN (9 heads)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + DTN (16 heads)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: PVT-Tiny + DTN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: PVT-Small + DTN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-T + DTN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 2
+  checked: false
+  notes: Also Table 12, same value.
+- dataset: ImageNet-1K
+  method: PVT-Large + DTN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-S + DTN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 9
+  checked: false
+  notes: Also Table 12, same value.
+- dataset: ImageNet-1K
+  method: PVTv2-B3 + DTN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: LeViT-128S + DTN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 12
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViTt-14 + DTN
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 12
+  checked: false
+notes: Read arXiv v2. The paper proposes dynamic token normalization (DTN), a replacement of layer normalization in vision transformers, with one ImageNet-1K row per backbone. The 6-head ViT-S (80.6) and 12-head ViT-B (82.3) rows of Table 1 are not recorded for that reason; the ablations, the normalizer comparison of Table 3 and the self-supervised results of Table 7 are not recorded either.

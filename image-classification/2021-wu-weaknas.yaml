@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Stronger NAS with Weaker Predictors
+  authors:
+  - Junru Wu
+  - Xiyang Dai
+  - Dongdong Chen
+  - Yinpeng Chen
+  - Mengchen Liu
+  - Ye Yu
+  - Zhangyang Wang
+  - Zicheng Liu
+  - Mei Chen
+  - Lu Yuan
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2102.10490'
+method: WeakNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/VITA-Group/WeakNAS
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: WeakNAS (NASNet search space, 800 queries)
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 6, WeakNAS row
+  checked: false
+  notes: Printed as top-1 error 23.5. The architecture is searched in the NASNet search space with 800 queries; the 300 epochs are those of the training recipe of Appendix H (c).
+- dataset: ImageNet-1K
+  method: WeakNAS (MobileNet search space, 1000 queries)
+  protocol_stated: No extra data. Resolution 236. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 7, WeakNAS row with 1000 queries
+  checked: false
+  notes: Top-1 accuracy. The search cost does not include the supernet training, as the table caption says.
+- dataset: ImageNet-1K
+  method: WeakNAS (MobileNet search space, 800 queries)
+  protocol_stated: No extra data. Resolution 236. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 7, WeakNAS row with 800 queries
+  checked: false
+  notes: Top-1 accuracy. The search cost does not include the supernet training, as the table caption says.
+notes: 'Read arXiv v3. The ImageNet rows are the networks that the paper finds and trains in full: Table 6 for the NASNet search space and Table 7 for the MobileNet search space. The cited rows of other methods in Tables 6 and 7 are not recorded, and so are the NAS-Bench-101, NAS-Bench-201 and CIFAR search results, which are benchmark lookups. The top-5 columns and the ablations in the appendix are not recorded.'

@@ -1,0 +1,147 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Learn From the Past: Experience Ensemble Knowledge Distillation'
+  authors:
+  - Chaofei Wang
+  - Shaowei Zhang
+  - Shiji Song
+  - Gao Huang
+  year: 2022
+  venue: 26th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr56361.2022.9956511
+  arxiv: '2202.12488'
+method: EEKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 5) + ResNet-20
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.6
+  source: Table IV
+  checked: false
+  notes: Teacher ResNet-110.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 5) + ResNet-32
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.02
+  source: Table IV
+  checked: false
+  notes: Teacher ResNet-110.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 5) + MobileNetV2 (ResNet-110 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.83
+  source: Table IV
+  checked: false
+  notes: Teacher ResNet-110.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 5) + WRN-40-1
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.78
+  source: Table IV
+  checked: false
+  notes: Teacher WRN-40-2.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 5) + WRN-16-2
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.82
+  source: Table IV
+  checked: false
+  notes: Teacher WRN-40-2.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 5) + MobileNetV2 (WRN-40-2 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.89
+  source: Table IV
+  checked: false
+  notes: Teacher WRN-40-2.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 10) + ResNet-20
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.23
+  source: Table IV
+  checked: false
+  notes: Teacher ResNet-110.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 10) + ResNet-32
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.34
+  source: Table IV
+  checked: false
+  notes: Teacher ResNet-110.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 10) + MobileNetV2 (ResNet-110 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.11
+  source: Table IV
+  checked: false
+  notes: Teacher ResNet-110.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 10) + WRN-40-1
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.98
+  source: Table IV
+  checked: false
+  notes: Teacher WRN-40-2.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 10) + WRN-16-2
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.76
+  source: Table IV
+  checked: false
+  notes: Teacher WRN-40-2.
+- dataset: CIFAR-100
+  method: EEKD (attention weights, M = 10) + MobileNetV2 (WRN-40-2 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.21
+  source: Table IV
+  checked: false
+  notes: Teacher WRN-40-2.
+- dataset: ImageNet-1K
+  method: EEKD + MobileNetV2
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. Mean of 3 runs. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.8
+  source: Table V
+  checked: false
+  notes: Teacher ResNet-50.
+- dataset: ImageNet-1K
+  method: EEKD + ResNet-18
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. Mean of 3 runs. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.67
+  source: Table V
+  checked: false
+  notes: Teacher ResNet-34.
+notes: Read arXiv v1. The paper proposes a distillation method (EEKD), so each student is recorded with its teacher in the protocol. The rows use the attention-based weights, with M = 5 and M = 10 intermediate teachers, as the two settings of the main table. The mean-weight variant of Table IV, Tables II, III and VI (ablations), the teacher and student baselines, and the other methods of Tables IV and V are not recorded.

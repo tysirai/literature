@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MUXConv: Information Multiplexing in Convolutional Neural Networks'
+  authors:
+  - Zhichao Lu
+  - Kalyanmoy Deb
+  - Vishnu Naresh Boddeti
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2003.13880'
+method: MUXConv
+taxonomy:
+  task: image-classification
+code: https://github.com/human-analysis/MUXConv
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MUXNet-xs
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 66.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MUXNet-s
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MUXNet-m
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MUXNet-l
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: MUXNet-m
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Trained for 150 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.0
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: MUXNet-m
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 224. Trained for 150 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.11
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. The ImageNet models are searched on ImageNet and retrained from scratch on it; the CIFAR rows fine-tune ImageNet-pretrained weights, with the CIFAR images up-sampled to 224 x 224. Not recorded: the PASCAL VOC detection (Table 2), the ADE20K segmentation (Table 6), the ChestX-Ray14 AUROC (Table 4), the ImageNet-V2 and ImageNet-C results, and the cited models of Tables 1 and 3.'

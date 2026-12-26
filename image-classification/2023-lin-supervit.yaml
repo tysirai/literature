@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: Super Vision Transformer
+  authors:
+  - Mingbao Lin
+  - Mengzhao Chen
+  - Yuxin Zhang
+  - Chunhua Shen
+  - Rongrong Ji
+  - Liujuan Cao
+  year: 2023
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-023-01861-3
+  arxiv: '2205.11397'
+method: SuperViT
+taxonomy:
+  task: image-classification
+code: https://github.com/lmbxmu/SuperViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-T + SuperViT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S + SuperViT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: LV-ViT-T + SuperViT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: LV-ViT-S + SuperViT
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: SuperViT
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.33
+  source: Table 4
+  checked: false
+  notes: ImageNet pre-trained model fine-tuned on CIFAR-100. The backbone of this row is not named in Table 4.
+notes: Read arXiv v5. One row per backbone is recorded from Table 1, the full-sequence setting (14x14, keeping rate 1.0). The other SuperViT settings of Table 1 with keeping rates 0.5 and 0.7 or smaller sequence lengths are not recorded. The token-drop comparison (Table 2), the ablations, the ADE20K segmentation (Table 4) and the study on smaller ImageNet subsets (Table 7) are not recorded.
