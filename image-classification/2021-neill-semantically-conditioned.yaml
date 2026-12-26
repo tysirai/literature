@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Semantically-Conditioned Negative Samples for Efficient Contrastive Learning
+  authors:
+  - James O' Neill
+  - Danushka Bollegala
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2102.06603'
+method: Semantically-Conditioned Negative Sampling with Latent Mixup
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: resnet20 + InfoNCE + LM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 92.96
+  source: Table 1
+  checked: false
+  notes: Row '+ LM (=0.5)' of the table; the paper uses 0.5 for the latent mixing (text after Table 1). Class-SCNS and Instance-SCNS rows of the same table are not recorded.
+- dataset: CIFAR-10
+  method: resnet32 + InfoNCE + LM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.56
+  source: Table 1
+  checked: false
+  notes: Row '+ LM (=0.5)' of the table; the paper uses 0.5 for the latent mixing (text after Table 1). Class-SCNS and Instance-SCNS rows of the same table are not recorded.
+- dataset: CIFAR-10
+  method: resnet110 + InfoNCE + LM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.02
+  source: Table 1
+  checked: false
+  notes: Row '+ LM (=0.5)' of the table; the paper uses 0.5 for the latent mixing (text after Table 1). Class-SCNS and Instance-SCNS rows of the same table are not recorded.
+- dataset: CIFAR-10
+  method: wrn-16-1 + InfoNCE + LM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.29
+  source: Table 1
+  checked: false
+  notes: Row '+ LM (=0.5)' of the table; the paper uses 0.5 for the latent mixing (text after Table 1). Class-SCNS and Instance-SCNS rows of the same table are not recorded.
+- dataset: CIFAR-10
+  method: wrn-40-1 + InfoNCE + LM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.13
+  source: Table 1
+  checked: false
+  notes: Row '+ LM (=0.5)' of the table; the paper uses 0.5 for the latent mixing (text after Table 1). Class-SCNS and Instance-SCNS rows of the same table are not recorded.
+- dataset: CIFAR-10
+  method: resnext32x4 + InfoNCE + LM
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.08
+  source: Table 1
+  checked: false
+  notes: Row '+ LM (=0.5)' of the table; the paper uses 0.5 for the latent mixing (text after Table 1). Class-SCNS and Instance-SCNS rows of the same table are not recorded.
+notes: 'Read arXiv v1. The paper proposes semantically conditioned negative sampling and latent mixup (LM) for contrastive learning and knowledge distillation. Recorded are the CIFAR-10 rows of Table 1 with LM, one per backbone, all trained with the labels. Not recorded: the Cross-Entropy and InfoNCE baselines, the other mixing and k settings of Table 1, the knowledge distillation student results of Table 2 (Tiny-ImageNet-200) and the ablation of Table 3 (CIFAR-100).'

@@ -1,0 +1,126 @@
+schema: literature/1
+paper:
+  type: method
+  title: Inter-Instance Similarity Modeling for Contrastive Learning
+  authors:
+  - Chengchao Shen
+  - Dawei Liu
+  - Hao Tang
+  - Zhe Qu
+  - Jianxin Wang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2306.12243'
+method: PatchMix
+taxonomy:
+  task: image-classification
+code: https://github.com/visresearch/patchmix
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-S/16 + PatchMix (300 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 300 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S/16 + PatchMix (800 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 800 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16 + PatchMix (300 epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 300 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: ViT-T/2 + PatchMix (800 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 800 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: ViT-T/2 + PatchMix (1600 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 1600 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.8
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: ViT-S/2 + PatchMix (800 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 800 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: ViT-S/2 + PatchMix (1600 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 1600 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.2
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: ViT-B/2 + PatchMix (800 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 800 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.3
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-T/2 + PatchMix (800 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 800 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-T/2 + PatchMix (1600 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 1600 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-S/2 + PatchMix (800 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 800 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-S/2 + PatchMix (1600 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 1600 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.1
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-B/2 + PatchMix (800 epochs)
+  protocol_stated: No extra data. Resolution 32. Self-supervised pre-training, then fine-tuning with all labels. 800 pre-training epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. The finetune column is the one recorded: the pretrained ViT is finetuned for 100 epochs with all labels, as Section 4.1 states. The linear and kNN columns, the COCO transfer of Table 4, the ablations and the rows of the compared methods (MoCo v3, DINO, iBOT, SDMP, SimCLR, SwAV, BYOL) are not recorded. The finetune value of the 1600-epoch CIFAR rows is recorded as printed.'

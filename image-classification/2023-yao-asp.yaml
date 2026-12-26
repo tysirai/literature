@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ASP: Automatic Selection of Proxy dataset for efficient AutoML'
+  authors:
+  - Peng Yao
+  - Chao Liao
+  - Jiyuan Jia
+  - Jianchao Tan
+  - Bin Chen
+  - Chengru Song
+  - Di Zhang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2310.11478'
+method: ASP
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DARTS + ASP (mixture metric)
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.31
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.12. DARTS space, search on 10 percent of the training images.
+- dataset: ImageNet-1K
+  method: DARTS + ASP (mixture metric)
+  protocol_stated: No extra data. Resolution not stated. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.61
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.07. DARTS space, search on 10 percent of the training images. The column says test accuracy without top-1 or top-5.
+notes: Read arXiv v1. ASP selects a proxy subset of the training data at each epoch to speed up architecture and hyperparameter search. The recorded values are the DARTS-Mixture rows of Table 2; the paper does not describe how the found networks are trained for this table. The rows with a single importance metric, the NAS-Bench-201 results (Table 1), the accuracies of the hyperparameter search (Tables 3 and 4) and the curves are not recorded.

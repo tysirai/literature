@@ -1,0 +1,126 @@
+schema: literature/1
+paper:
+  type: method
+  title: Planning to Learn
+  authors:
+  - Ian Osband
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2610.03667'
+method: Horizon loss
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + horizon loss (lambda = 1), flat learning rate
+  protocol_stated: No extra data. Resolution 224. Mean of 10 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.9
+  source: Table 4
+  checked: false
+  notes: SEM 0.05 over 10 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-50 + horizon loss (lambda = 3), flat learning rate
+  protocol_stated: No extra data. Resolution 224. Mean of 10 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.6
+  source: Table 4
+  checked: false
+  notes: SEM 0.05 over 10 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-101 + horizon loss (lambda = 1), flat learning rate
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.5
+  source: Table 4
+  checked: false
+  notes: SEM 0.05 over 3 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-101 + horizon loss (lambda = 3), flat learning rate
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.4
+  source: Table 4
+  checked: false
+  notes: SEM 0.03 over 3 seeds.
+- dataset: ImageNet-1K
+  method: ViT-S/16 + horizon loss (lambda = 1), flat learning rate
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 64.7
+  source: Table 4
+  checked: false
+  notes: SEM 0.12 over 3 seeds.
+- dataset: ImageNet-1K
+  method: ViT-S/16 + horizon loss (lambda = 3), flat learning rate
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.0
+  source: Table 4
+  checked: false
+  notes: SEM 0.19 over 3 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-50 + horizon loss (lambda = 0.3), cosine decay
+  protocol_stated: No extra data. Resolution 224. Mean of 10 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.1
+  source: Table 5
+  checked: false
+  notes: SEM 0.05 over 10 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-101 + horizon loss (lambda = 0.3), cosine decay
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 5
+  checked: false
+  notes: SEM 0.07 over 3 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-101 + horizon loss (lambda = 1), cosine decay
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.5
+  source: Table 5
+  checked: false
+  notes: SEM 0.05 over 3 seeds.
+- dataset: ImageNet-1K
+  method: ViT-S/16 + horizon loss (lambda = 0.3), cosine decay
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.7
+  source: Table 5
+  checked: false
+  notes: SEM 0.12 over 3 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-50 + WD + horizon loss (lambda = 0.3), cosine decay
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.5
+  source: Table 5
+  checked: false
+  notes: SEM 0.1 over 3 seeds.
+- dataset: ImageNet-1K
+  method: ResNet-50 + horizon loss (lambda = 1), cosine decay
+  protocol_stated: No extra data. Resolution 224. Mean of 10 runs. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.9
+  source: Table 5
+  checked: false
+  notes: SEM 0.02 over 10 seeds.
+notes: Read arXiv v1. The paper proposes the horizon loss, a one-line change of the cross-entropy that truncates the value of an update at the learning that remains, and trains ResNet-50, ResNet-101 and ViT-S/16 for 30 epochs on ImageNet with it. Expected accuracy (the other column of Tables 4 and 5), the MNIST tables, the label-noise and width results, and the cross-entropy, exact policy gradient and switch baselines are not recorded. Table 4 (flat learning rate) gives six rows and Table 5 (cosine decay) gives seven horizon rows; the ResNet-50 horizon loss with weight decay and lambda = 1 (top-1 73.5, n = 3) is left out to keep twelve rows.

@@ -1,0 +1,32 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SASSL: Enhancing Self-Supervised Learning via Neural Style Transfer'
+  authors:
+  - Renan A. Rojas-Gomez
+  - Karan Singhal
+  - Ali Etemad
+  - Alex Bijamov
+  - Warren R. Morningstar
+  - Philip Andrew Mansfield
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2312.01187'
+method: SASSL
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + SASSL
+  protocol_stated: 'Extra data: Painter by Numbers. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Mean of 5 runs. Pre-training 1000 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 75.05
+  source: Table 2
+  checked: false
+  notes: Painter by Numbers is the style dataset of the row (PBN (Ours)). The same model gives 74.64 under linear probing in Table 1. The paper prints no standard deviation for this row.
+notes: Read arXiv v4. The paper adds neural style transfer views to MoCo v2 pre-training on ImageNet-1K, with style images from Painter by Numbers. The recorded value is the fine-tuned ImageNet-1K top-1 of this variant. The linear probing results (Tables 1, 4, 5, 6, 7 and 9), the transfer and few-shot results, and the other style sources of Table 2 are not recorded.

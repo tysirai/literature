@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FMCE-Net++: Feature Map Convergence Evaluation and Training'
+  authors:
+  - Zhibo Zhu
+  - Renyu Huang
+  - Lei He
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2508.06109'
+method: FMCE-Net++
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-50 + FMCE-Net++, RAF 0.75
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.45
+  source: Table I, ResNet-50, CIFAR-10 row
+  checked: false
+  notes: Standard deviation 0.07. Best RAF of the sweep in this row (bold in Table I).
+- dataset: CIFAR-100
+  method: ResNet-50 + FMCE-Net++, RAF 0.85
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.8
+  source: Table I, ResNet-50, CIFAR-100 row
+  checked: false
+  notes: Standard deviation 0.03. Best RAF of the sweep in this row (bold in Table I).
+- dataset: CIFAR-10
+  method: ShuffleNet v2 + FMCE-Net++, RAF 0.80
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.29
+  source: Table I, ShuffleNet v2, CIFAR-10 row
+  checked: false
+  notes: Standard deviation 0.07. Best RAF of the sweep in this row (bold in Table I).
+- dataset: CIFAR-100
+  method: ShuffleNet v2 + FMCE-Net++, RAF 0.90
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.28
+  source: Table I, ShuffleNet v2, CIFAR-100 row
+  checked: false
+  notes: Standard deviation 0.04. Best RAF of the sweep in this row (bold in Table I).
+notes: Read arXiv v2. The table also gives MNIST and FashionMNIST, which are outside the topic, and the RAF 1 baseline rows, which are not recorded. Each recorded row is the best value of the RAF sweep for its backbone and dataset, so the setting is chosen in the table itself. The text gives no training length in epochs. The CIFAR-100 accuracies are close to the CIFAR-10 accuracies of the same backbones; they are recorded as printed.

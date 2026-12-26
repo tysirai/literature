@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'REDS: Resource-Efficient Deep Subnetworks for Dynamic Resource Constraints'
+  authors:
+  - Francesco Corti
+  - Balz Maag
+  - Joachim Schauer
+  - Ulrich Pferschy
+  - Olga Saukh
+  year: 2026
+  venue: IEEE Transactions on Mobile Computing
+  doi: 10.1109/tmc.2025.3594214
+  arxiv: '2311.13349'
+  coverage: partial
+method: REDS
+taxonomy:
+  task: image-classification
+code: https://github.com/FraCorti/REDS_TOMC
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-Base + REDS, 17.56 GMACs
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.88
+  source: Table 4, REDS row 768 / 17.56
+  checked: false
+  notes: Nested subnetwork of one ViT-Base trained from scratch; embedding dimension 768.
+- dataset: ImageNet-1K
+  method: ViT-Base + REDS, 4.40 GMACs
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.42
+  source: Table 4, REDS row 512 / 4.40
+  checked: false
+  notes: Nested subnetwork of one ViT-Base trained from scratch; embedding dimension 512.
+- dataset: ImageNet-1K
+  method: ViT-Base + REDS, 1.24 GMACs
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 68.21
+  source: Table 4, REDS row 256 / 1.24
+  checked: false
+  notes: Nested subnetwork of one ViT-Base trained from scratch; embedding dimension 256.
+notes: Read arXiv v3. The paper is mainly on speech, visual wake words and microcontrollers, which are not recorded. The rows are the nested ViT-Base subnetworks of Table 4, trained from scratch. The CIFAR-10 subnetworks of Table 12 are cut from an already trained DS-CNN S by structural pruning and are not recorded, and neither are HydraViT and SortedNet, which are other methods.

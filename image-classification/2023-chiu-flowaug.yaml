@@ -1,0 +1,128 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Better May Not Be Fairer: A Study on Subgroup Discrepancy in Image Classification'
+  authors:
+  - Ming-Chang Chiu
+  - Pin-Yu Chen
+  - Xuezhe Ma
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00457
+  arxiv: '2212.08649'
+method: FlowAug
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + FlowAug (Algorithm 2)
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.59
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 95.98 / 95.59. The last-epoch value is recorded.'
+- dataset: CIFAR-10
+  method: ResNet-18 + FlowAug (Algorithm 2) + standard loss
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.73
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 96.15 / 95.73. The last-epoch value is recorded.'
+- dataset: CIFAR-10
+  method: ResNet-18 + FlowAug (Algorithm 1)
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.23
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 96.23 / 96.23. The last-epoch value is recorded.'
+- dataset: CIFAR-10
+  method: ResNet-18 + FlowAug (Algorithm 1) + standard loss
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.04
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 96.22 / 96.04. The last-epoch value is recorded.'
+- dataset: CIFAR-10
+  method: ResNet-18 + FlowAug (Algorithms 1 and 2)
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.42
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 96.49 / 96.42. The last-epoch value is recorded.'
+- dataset: CIFAR-10
+  method: ResNet-18 + FlowAug (Algorithms 1 and 2) + standard loss
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.29
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 96.53 / 96.29. The last-epoch value is recorded.'
+- dataset: CIFAR-100
+  method: ResNet-18 + FlowAug (Algorithm 2)
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.07
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 78.58 / 78.07. The last-epoch value is recorded.'
+- dataset: CIFAR-100
+  method: ResNet-18 + FlowAug (Algorithm 2) + standard loss
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.33
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 78.96 / 78.33. The last-epoch value is recorded.'
+- dataset: CIFAR-100
+  method: ResNet-18 + FlowAug (Algorithm 1)
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.04
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 79.30 / 79.04. The last-epoch value is recorded.'
+- dataset: CIFAR-100
+  method: ResNet-18 + FlowAug (Algorithm 1) + standard loss
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.62
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 79.62 / 79.62. The last-epoch value is recorded.'
+- dataset: CIFAR-100
+  method: ResNet-18 + FlowAug (Algorithms 1 and 2)
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.18
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 79.51 / 79.18. The last-epoch value is recorded.'
+- dataset: CIFAR-100
+  method: ResNet-18 + FlowAug (Algorithms 1 and 2) + standard loss
+  protocol_stated: No extra data. Resolution 32. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.54
+  source: Table 2
+  checked: false
+  notes: 'Best / last epoch: 79.99 / 79.54. The last-epoch value is recorded.'
+notes: Read arXiv v2. The paper annotates CIFAR-10 and CIFAR-100 by background colour (CIFAR10-B, CIFAR100-B) and reports subgroup accuracy, CIFAR-10.1, CIFAR-C and ImageNet-10 results, which are not recorded. The uniform-noise rows and the rows that perturb nu in Table 2 are ablations and are not recorded. The Algorithm 1 row of Table 3 (CIFAR-100 79.45) differs from the Algorithm 1 row of Table 2 (79.30 best, 79.04 last), so Table 3 is not recorded.

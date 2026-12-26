@@ -1,0 +1,91 @@
+schema: literature/1
+paper:
+  type: method
+  title: Locally Asynchronous Stochastic Gradient Descent for Decentralised Deep Learning
+  authors:
+  - Tomer Avidor
+  - Nadav Tal Israel
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.13085'
+method: LASGD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + LASGD, 8 nodes (32 GPUs)
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 1
+  checked: false
+  notes: Top 1 validation accuracy as printed in the caption of Table 1. Run time 4.77 hours.
+- dataset: ImageNet-1K
+  method: ResNet-50 + LASGD, 16 nodes (64 GPUs)
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 1
+  checked: false
+  notes: Top 1 validation accuracy as printed in the caption of Table 1. Run time 2.55 hours.
+- dataset: ImageNet-1K
+  method: ResNet-50 + LASGD, 32 nodes (128 GPUs)
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 1
+  checked: false
+  notes: Top 1 validation accuracy as printed in the caption of Table 1, printed as 75%. Run time 1.3 hours.
+- dataset: ImageNet-1K
+  method: ResNet-50 + WLASGD, 8 nodes (32 GPUs)
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 1
+  checked: false
+  notes: 'WLASGD: every GPU is a node. Top 1 validation accuracy as printed in the caption of Table 1. Run time 4.37 hours.'
+- dataset: ImageNet-1K
+  method: ResNet-50 + WLASGD, 16 nodes (64 GPUs)
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 1
+  checked: false
+  notes: 'WLASGD: every GPU is a node. Top 1 validation accuracy as printed in the caption of Table 1. Run time 2.2 hours.'
+- dataset: ImageNet-1K
+  method: ResNet-50 + WLASGD, 32 nodes (128 GPUs)
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 1
+  checked: false
+  notes: 'WLASGD: every GPU is a node. Top 1 validation accuracy as printed in the caption of Table 1. Run time 1.17 hours.'
+- dataset: ImageNet-1K
+  method: ResNet-50 + LASGD, 16 nodes (64 GPUs), batch 32 per GPU, tau_max 1
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.9
+  source: Table 3
+  checked: false
+  notes: Communication intensive setting, mini-batch size 32 per GPU, tau_max = 1. Top 1 validation accuracy as printed in the caption of Table 3. Run time 3.97 hours.
+- dataset: ImageNet-1K
+  method: ResNet-50 + LASGD, 16 nodes (64 GPUs), batch 32 per GPU, tau_max 5
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 3
+  checked: false
+  notes: Communication intensive setting, mini-batch size 32 per GPU, tau_max = 5. Top 1 validation accuracy as printed in the caption of Table 3. Run time 3.67 hours.
+notes: Read arXiv v1. Only LASGD and its worker variant WLASGD are recorded, not the SGD-AR and SGP baselines. The batch-64 value of Table 3 (75.8) is the 16-node LASGD row of Table 1 and is not repeated. Table 2 (number of mini-batch gradients per All-Reduce), Table 4 (speed-ups), the training error figures and the scaling figure are not classification results.

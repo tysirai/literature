@@ -1,0 +1,148 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Collective Knowledge Distillation
+  authors:
+  - Jihyeon Seo
+  - Kyusam Oh
+  - Chanho Min
+  - Yongkeun Yun
+  - Sungwoo Cho
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2304.08878'
+method: DCKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet18, DCKD Net1
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. Mean of 3 runs. 210 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.27
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.06. The teacher reaches 73.31 and the student without distillation 69.75 (Table 1). Net2 (72.11) and Net3 (72.09) are not recorded (one row per backbone).
+- dataset: CIFAR-10
+  method: ResNet32, DCKD Net1
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 3 runs. 210 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.09
+  source: Table 4
+  checked: false
+  notes: Standard deviation 0.02. The paper calls the CIFAR test set the validation set. Net2 (93.91) and Net3 (93.82) are not recorded (one row per backbone).
+- dataset: CIFAR-100
+  method: WRN-16-2, DCKD Net1
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.85
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.07. Net2 and Net3 are not recorded (the 12-row limit).
+- dataset: CIFAR-100
+  method: WRN-40-1, DCKD Net1
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.89
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.10.
+- dataset: CIFAR-100
+  method: ResNet20, DCKD Net1
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.09
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.15. The same student from ResNet110 (73.07 with deviation 0.07) is not recorded (the 12-row limit).
+- dataset: CIFAR-100
+  method: ResNet32, DCKD Net1
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.33
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.05.
+- dataset: CIFAR-100
+  method: ResNet8x4, DCKD Net1
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.16.
+- dataset: CIFAR-100
+  method: VGG8, DCKD Net1
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.19.
+- dataset: CIFAR-100
+  method: MobileNetV2, DCKD Net1
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.02
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.08.
+- dataset: CIFAR-100
+  method: MobileNetV2, DCKD Net1 (teacher ResNet50)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.4
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.11.
+- dataset: CIFAR-100
+  method: VGG8, DCKD Net1 (teacher ResNet50)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.05
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.03.
+- dataset: CIFAR-100
+  method: ShuffleNetV1, DCKD Net1 (teacher ResNet32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.75
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.08.
+- dataset: CIFAR-100
+  method: ShuffleNetV2, DCKD Net1
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.03.
+- dataset: CIFAR-100
+  method: ShuffleNetV1, DCKD Net1 (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 930 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.89
+  source: Table 3
+  checked: false
+  notes: Standard deviation 0.07.
+notes: Read the arXiv copy downloaded on 2026-12-26. The method is deep collective knowledge distillation (DCKD), with three students trained together from one pre-trained teacher; the rows record the first student, Net1, for each backbone. The CIFAR-100 rows of Table 2 and Table 3 use 12 rows in all; the ResNet20 student from ResNet110 of Table 2 is not recorded for that limit. The multi-student comparison (Table 5), the Fashion-MNIST results of Table 4, the ablations (Tables 6 and 7) and Table 8 are not recorded. The paper calls the CIFAR test sets the validation sets, which the record keeps.

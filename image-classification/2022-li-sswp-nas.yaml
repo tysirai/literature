@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Self-supervised and Weight-preserving Neural Architecture Search
+  authors:
+  - Zhuowei Li
+  - Yibo Gao
+  - Zhenzhou Zha
+  - Zhiqiang HU
+  - Qing Xia
+  - Shaoting Zhang
+  - Dimitris N. Metaxas
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.04125'
+method: SSWP-NAS
+taxonomy:
+  task: image-classification
+code: https://github.com/LzVv123456/SSWP-NAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SSWP-NAS (300 search epochs)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.44
+  source: Table 1, SSWP-NAS e=300 row
+  checked: false
+  notes: Printed as top-1 error 2.56. Standard deviation 0.07 printed. The search is described for CIFAR-10/100; the text does not name the search dataset of each row.
+- dataset: CIFAR-10
+  method: SSWP-NAS (500 search epochs)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.59
+  source: Table 1, SSWP-NAS e=500 row
+  checked: false
+  notes: Printed as top-1 error 2.41. Standard deviation 0.07 printed. The search is described for CIFAR-10/100; the text does not name the search dataset of each row.
+- dataset: CIFAR-100
+  method: SSWP-NAS (300 search epochs)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.73
+  source: Table 1, SSWP-NAS e=300 row
+  checked: false
+  notes: Printed as top-1 error 17.27. No deviation printed for this column.
+- dataset: CIFAR-100
+  method: SSWP-NAS (500 search epochs)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.53
+  source: Table 1, SSWP-NAS e=500 row
+  checked: false
+  notes: Printed as top-1 error 16.47. No deviation printed for this column.
+- dataset: ImageNet-1K
+  method: SSWP-NAS (50 search epochs)
+  protocol_stated: No extra data. Resolution not stated. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 2, SSWP-NAS e=50 row
+  checked: false
+  notes: Printed as top-1 error 24.8. Architecture searched on ImageNet for 50 epochs.
+- dataset: ImageNet-1K
+  method: SSWP-NAS (100 search epochs)
+  protocol_stated: No extra data. Resolution not stated. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 2, SSWP-NAS e=100 row
+  checked: false
+  notes: Printed as top-1 error 24.3. Architecture searched on ImageNet for 100 epochs.
+notes: Read the arXiv copy downloaded on 2026-12-26. The searched architectures are trained from scratch with supervised labels, and the results are the printed top-1 errors converted to accuracy. The baseline architectures of Tables 1 and 2 (manual and searched by other methods, including the self-supervised SSNAS and CSNAS rows), the ablations (Table 3), the proxy-free search table and the search costs are not recorded. Top-5 errors of Table 2 are not recorded. The ImageNet rows are described as restricted resources in the table caption.

@@ -1,0 +1,147 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Weight Update Skipping: Reducing Training Time for Artificial Neural Networks'
+  authors:
+  - Pooneh Safayenikoo
+  - Ismail Akturk
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2012.02792'
+method: WUS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG-11 + WUS
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.63
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: VGG-11 + WUS+LR
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.75
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: VGG-16 + WUS
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.84
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: VGG-16 + WUS+LR
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.0
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: AlexNet + WUS
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.27
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: AlexNet + WUS+LR
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.39
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-18 + WUS
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.51
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-18 + WUS+LR
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.58
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-11 + WUS
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.0
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-11 + WUS+LR
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.36
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-16 + WUS
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.6
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-16 + WUS+LR
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.79
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: AlexNet + WUS
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 59.97
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: AlexNet + WUS+LR
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 60.2
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-18 + WUS
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.56
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-18 + WUS+LR
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 15 runs. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.73
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The paper calls the 10,000 CIFAR images that it reports on its validation set and uses their validation accuracy in the rule that switches the training phase (Section 3.1); the text does not name the CIFAR test set. The training time (Table 1), the reduction of updated parameters (Table 3) and the baseline rows of Table 2 are not recorded. The WUS+LR rows are the paper's second variant, which skips updates of the last layers with a learning-rate rule; each value is the mean of 15 runs.

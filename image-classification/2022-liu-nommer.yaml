@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NomMer: Nominate Synergistic Context in Vision Transformer for Visual Recognition'
+  authors:
+  - Hao Liu
+  - Xinghua Jiang
+  - Xin Li
+  - Zhimin Bao
+  - Deqiang Jiang
+  - Bo Ren
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01176
+  arxiv: '2111.12994'
+method: NomMer
+taxonomy:
+  task: image-classification
+code: https://github.com/TencentYoutuResearch/VisualRecognition-NomMer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: NomMer-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 1, ImageNet-1K 2242 block
+  checked: false
+- dataset: ImageNet-1K
+  method: NomMer-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 1, ImageNet-1K 2242 block
+  checked: false
+- dataset: ImageNet-1K
+  method: NomMer-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 1, ImageNet-1K 2242 block
+  checked: false
+- dataset: ImageNet-1K
+  method: NomMer-T (384 fine-tuning)
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 1, ImageNet-1K 3842 block
+  checked: false
+- dataset: ImageNet-1K
+  method: NomMer-S (384 fine-tuning)
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 1, ImageNet-1K 3842 block
+  checked: false
+- dataset: ImageNet-1K
+  method: NomMer-B (384 fine-tuning)
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 1, ImageNet-1K 3842 block
+  checked: false
+- dataset: ImageNet-1K
+  method: NomMer-B (ImageNet-21K pre-training, 224)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 90 epochs, then fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 5, ImageNet-21K 2242 finetuned block
+  checked: false
+  notes: The table caption says ImageNet-21K classification; the text gives these values as top-1 accuracy after the ImageNet-1K fine-tuning.
+- dataset: ImageNet-1K
+  method: NomMer-B (ImageNet-21K pre-training, 384)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Pre-trained for 90 epochs at 224, then fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 5, ImageNet-21K 3842 finetuned block
+  checked: false
+  notes: Same note as the 224 row above on the caption of Table 5.
+notes: Read arXiv v2. Table 1 gives the ImageNet-1K rows of NomMer at 224 and at 384 input (the 384 rows are fine-tuned from the 224 models). Table 5 gives the two NomMer-B rows after ImageNet-21K pre-training; the other rows of Tables 1 and 5 are cited from other papers and are not recorded. Object detection, instance segmentation, semantic segmentation, the ablations (Tables 2, 3, 4 and 6) and the ADE20K results are not recorded.

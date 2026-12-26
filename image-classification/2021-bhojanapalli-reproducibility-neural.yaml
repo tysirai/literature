@@ -1,0 +1,132 @@
+schema: literature/1
+paper:
+  type: method
+  title: On the Reproducibility of Neural Network Predictions
+  authors:
+  - Srinadh Bhojanapalli
+  - Kimberly Wilber
+  - Andreas Veit
+  - Ankit Singh Rawat
+  - Seungyeon Kim
+  - Aditya Menon
+  - Sanjiv Kumar
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2102.03349'
+method: Co-distillSKL
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-56 + Entropy
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.05
+  source: Table 2 (CIFAR-10, ResNet-56, Entropy (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.18 over 10 runs.
+- dataset: CIFAR-10
+  method: ResNet-56 + SKL
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.75
+  source: Table 2 (CIFAR-10, ResNet-56, SKL (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.13 over 10 runs.
+- dataset: CIFAR-10
+  method: ResNet-56 + Co-distillSKL
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.63
+  source: Table 2 (CIFAR-10, ResNet-56, Co-distillSKL (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.15 over 10 runs.
+- dataset: CIFAR-10
+  method: ResNet-56 + Co-distillSKL + Entropy
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.63
+  source: Table 2 (CIFAR-10, ResNet-56, +Entropy (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.15 over 10 runs.
+- dataset: CIFAR-100
+  method: ResNet-56 + Entropy
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.24
+  source: Table 2 (CIFAR-100, ResNet-56, Entropy (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.29 over 10 runs.
+- dataset: CIFAR-100
+  method: ResNet-56 + SKL
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.35
+  source: Table 2 (CIFAR-100, ResNet-56, SKL (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.3 over 10 runs.
+- dataset: CIFAR-100
+  method: ResNet-56 + Co-distillSKL
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.58
+  source: Table 2 (CIFAR-100, ResNet-56, Co-distillSKL (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.16 over 10 runs.
+- dataset: CIFAR-100
+  method: ResNet-56 + Co-distillSKL + Entropy
+  protocol_stated: No extra data. Resolution 32. Mean of 10 runs. 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.53
+  source: Table 2 (CIFAR-100, ResNet-56, +Entropy (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.26 over 10 runs.
+- dataset: ImageNet-1K
+  method: ResNet-v2-50 + Entropy
+  protocol_stated: No extra data. Resolution not stated. Mean of 10 runs. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.39
+  source: Table 2 (ImageNet, ResNet-v2-50, Entropy (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.11 over 10 runs.
+- dataset: ImageNet-1K
+  method: ResNet-v2-50 + SKL
+  protocol_stated: No extra data. Resolution not stated. Mean of 10 runs. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.98
+  source: Table 2 (ImageNet, ResNet-v2-50, SKL (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.08 over 10 runs.
+- dataset: ImageNet-1K
+  method: ResNet-v2-50 + Co-distillSKL
+  protocol_stated: No extra data. Resolution not stated. Mean of 10 runs. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.74
+  source: Table 2 (ImageNet, ResNet-v2-50, Co-distillSKL (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.06 over 10 runs.
+- dataset: ImageNet-1K
+  method: ResNet-v2-50 + Co-distillSKL + Entropy
+  protocol_stated: No extra data. Resolution not stated. Mean of 10 runs. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.56
+  source: Table 2 (ImageNet, ResNet-v2-50, +Entropy (this paper))
+  checked: false
+  notes: Accuracy column, taken as top-1 (no top-5 is printed). Standard deviation 0.02 over 10 runs.
+notes: 'Read arXiv v1. The paper proposes minimum entropy regularizers, co-distillation with symmetric KL divergence and their combination, to reduce churn, the disagreement between two models trained the same way. The ImageNet rows use the top-10 variants of the regularizers, and the paper calls the ImageNet set its test set. Not recorded: the baselines, the 2-ensemble and Co-distillCE rows (cited or run by the paper as comparisons), the churn and SChurn columns, the iNaturalist and SVHN rows, and the ablations.'

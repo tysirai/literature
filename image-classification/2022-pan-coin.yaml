@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Fine-tuning of Self-supervised Models with Contrastive Initialization
+  authors:
+  - Haolin Pan
+  - Yong Guo
+  - Qinyi Deng
+  - Haomin Yang
+  - Yiqun Chen
+  - Jian Chen
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2208.00238'
+method: COIN
+taxonomy:
+  task: image-classification
+code: https://github.com/PorientHaolin/COIN
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: COIN ResNet-50
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.88
+  source: Table 1
+  checked: false
+  notes: The row has no label in the text layer; it is the last row before the improvements over SCL, and its differences to SCL* (97.31 and 82.82) and to Table 6 identify it as COIN.
+- dataset: CIFAR-100
+  method: COIN ResNet-50
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.39
+  source: Table 1
+  checked: false
+  notes: Same row as the CIFAR-10 value above.
+- dataset: CIFAR-10
+  method: COIN ViT (MAE)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.27
+  source: Table 6
+  checked: false
+  notes: ViT pre-trained by MAE; the size of the ViT is not in the text.
+- dataset: CIFAR-100
+  method: COIN ViT (MAE)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.62
+  source: Table 6
+  checked: false
+  notes: ViT pre-trained by MAE; the size of the ViT is not in the text.
+notes: Read arXiv v1. The rows are the COIN results on the CIFAR test sets of Table 1 (ResNet-50, MoCo-v2 pre-training) and Table 6 (ViT, MAE pre-training). ImageNet-20, the other fine-tuning methods and the reproduced baselines are not recorded. The paper does not state the input size for CIFAR.

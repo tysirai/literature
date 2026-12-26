@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SemPPL: Predicting pseudo-labels for better contrastive representations'
+  authors:
+  - Matko Bošnjak
+  - Pierre H. Richemond
+  - Nenad Tomasev
+  - Florian Strub
+  - Jacob C. Walker
+  - Felix Hill
+  - Lars Holger Buesing
+  - Razvan Pascanu
+  - Charles Blundell
+  - Jovana Mitrovic
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2301.05158'
+method: SEMPPL
+taxonomy:
+  task: image-classification
+code: https://github.com/deepmind/semppl
+weights: https://github.com/deepmind/semppl
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + SEMPPL (SimCLR base)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Section 3.4, table printed beside Figure 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + SEMPPL (BYOL base)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 77.7
+  source: Section 3.4, table printed beside Figure 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + SEMPPL (ReLICv2 base; ours)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Section 3.4, table printed beside Figure 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SEMPPL + SK (ours)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Section 3.4, table printed beside Figure 2
+  checked: false
+  notes: Selective kernels (SK) added to a ResNet-50, 29M parameters.
+notes: Read arXiv v2. Section 3.4 selects the semantic positives with the ground-truth ImageNet labels and then fine-tunes with the full ImageNet dataset; the four rows are the full-label results of the paper. The 1% and 10% label results (Table 1 and the semi-supervised comparisons), the robustness and transfer tables, the ablations and the cited baselines (Supervised, AutoAugment, MaxUp, Swin-T, ConvNeXt) are not recorded.

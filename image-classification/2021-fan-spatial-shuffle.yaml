@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Analyzing the Dependency of ConvNets on Spatial Information
+  authors:
+  - Yue Fan
+  - Yongqin Xian
+  - Max Maria Losch
+  - Bernt Schiele
+  year: 2021
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-030-71278-5_8
+  arxiv: '2002.01827'
+method: Spatial shuffle and GAP+FC
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: VGG-16 + spatial shuffle (last 30% of layers, training and test)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 74.07
+  source: Table 1
+  checked: false
+  notes: Only the row with spatial shuffle at training and at test time is recorded. The baseline (74.10), the channel-wise shuffle rows and the test-time-only rows of the table are not recorded.
+- dataset: ImageNet-1K
+  method: VGG-16 + spatial shuffle
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.51
+  source: Table 2
+  checked: false
+  notes: Modified in 8% of the layers, 37.70M parameters. Trained with the training scheme of the original paper, not stated in epochs.
+- dataset: ImageNet-1K
+  method: VGG-16 + GAP+FC
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.55
+  source: Table 2
+  checked: false
+  notes: Modified in 8% of the layers, 35.61M parameters. Trained with the training scheme of the original paper, not stated in epochs.
+- dataset: ImageNet-1K
+  method: ResNet-50 + spatial shuffle
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.68
+  source: Table 2
+  checked: false
+  notes: Modified in 6% of the layers, 25.56M parameters. Trained with the training scheme of the original paper, not stated in epochs.
+- dataset: ImageNet-1K
+  method: ResNet-50 + GAP+FC
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.57
+  source: Table 2
+  checked: false
+  notes: Modified in 6% of the layers, 23.46M parameters. Trained with the training scheme of the original paper, not stated in epochs.
+- dataset: ImageNet-1K
+  method: ResNet-152 + spatial shuffle
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.64
+  source: Table 2
+  checked: false
+  notes: Modified in 2% of the layers, 60.19M parameters. Trained with the training scheme of the original paper, not stated in epochs.
+- dataset: ImageNet-1K
+  method: ResNet-152 + GAP+FC
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.93
+  source: Table 2
+  checked: false
+  notes: Modified in 10% of the layers, 52.85M parameters. Trained with the training scheme of the original paper, not stated in epochs.
+notes: 'Read arXiv v1. The paper proposes spatial shuffling and GAP+FC, which remove the spatial information of the later layers of CNNs, and studies how much accuracy they cost. Recorded are the trained models with these modifications: the CIFAR-100 VGG-16 row of Table 1 and the ImageNet-1K rows of Table 2, with the baselines of the same tables not recorded (the baselines are the paper''s reproductions of the original models). Not recorded: the Small-ImageNet-32x32 curves of Figure 5, the test-time-only shuffles, the multi-layer shuffles of Figure 6, and the Pascal VOC detection results (mAP) of Section 4.5.'

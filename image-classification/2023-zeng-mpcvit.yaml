@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MPCViT: Searching for Accurate and Efficient MPC-Friendly Vision Transformer with Heterogeneous Attention'
+  authors:
+  - Wenxuan Zeng
+  - Meng Li
+  - Wenjie Xiong
+  - Tong Tong
+  - Wen-Jie Lu
+  - Jin Tan
+  - Runsheng Wang
+  - Ru Huang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00466
+  arxiv: '2211.13955'
+method: MPCViT
+taxonomy:
+  task: image-classification
+code: https://github.com/PKU-SEC-Lab/mpcvit
+weights: https://github.com/PKU-SEC-Lab/mpcvit
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MPCViT
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.38
+  source: Table 6
+  checked: false
+  notes: The same value is the cross-entropy-only row of Table 4 and the head-wise row with alpha 0.7 of Table 3.
+- dataset: CIFAR-100
+  method: MPCViT
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.38
+  source: Table 6
+  checked: false
+notes: Read arXiv v3. The main comparison is a plot (Figure 7) and is not recorded. Table 6 is the only table with the final model on CIFAR-100; the head-pruned rows of Table 6 and the ablations of Tables 2 to 5 are not recorded, and so are the Tiny-ImageNet results, which are outside the topic. The paper's focus is private inference under MPC, with accuracy reported next to latency.

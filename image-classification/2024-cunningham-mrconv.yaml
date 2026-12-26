@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Reparameterized Multi-Resolution Convolutions for Long Sequence Modelling
+  authors:
+  - Harry Jake Cunningham
+  - Giorgio Giannone
+  - Mingtian Zhang
+  - Marc Peter Deisenroth
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2408.09453'
+  coverage: partial
+method: MRConv
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MRConvNeXt-T (Fourier + Sparse kernels)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 4 (a)
+  checked: false
+  notes: 2D FLOPs 4.3G. The text names Fourier + Sparse kernels as the variant of the table. Table 12 of the appendix gives Fourier-only 82.1.
+- dataset: ImageNet-1K
+  method: MRConvNeXt-S (Fourier + Sparse kernels)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 4 (a)
+  checked: false
+  notes: 2D FLOPs 8.3G. Table 12 of the appendix gives Fourier-only 83.3.
+- dataset: ImageNet-1K
+  method: MRConvNeXt-B (Fourier + Sparse kernels)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 4 (a)
+  checked: false
+  notes: 2D FLOPs 14.6G. Table 12 of the appendix gives Fourier-only 83.8.
+notes: Read arXiv v1. Only the ImageNet classification of Section 5.4 is on the topic, with the ConvNeXt training settings and no epoch count given in the paper. The sequential CIFAR-10 results (Table 3a, a pixel-sequence task), Speech Commands, the Long Range Arena and the throughput results are not recorded, and so are the cited ConvNeXt, SGConvNeXt and Swin rows.

@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'WSEBP: A Novel Width-depth Synchronous Extension-based Basis Pursuit Algorithm for Multi-Layer Convolutional Sparse Coding'
+  authors:
+  - Haitong Tang
+  - Shuang He
+  - Lingbin Bian
+  - Zhiming Cui
+  - Nizhuan Wang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.14856'
+  coverage: partial
+method: WSEBP
+taxonomy:
+  task: image-classification
+code: https://github.com/NZWANG/WSEBP
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ML-CSC-Net + WSEBP, 4 layers
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.77
+  source: Table II
+  checked: false
+  notes: The dataset labels of Table II are shifted in the text layer; the layer and parameter counts (4 layers, 0.178 M) match the appendix for CIFAR-10.
+- dataset: CIFAR-10
+  method: WSEBP-VGG13
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.79
+  source: Table III
+  checked: false
+  notes: The VGG13 baseline row is not recorded. A random part of the training set is the validation set.
+- dataset: CIFAR-100
+  method: ML-CSC-Net + WSEBP, 3 layers
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 48.78
+  source: Table II
+  checked: false
+  notes: The dataset labels of Table II are shifted in the text layer; the layer and parameter counts (3 layers, 0.144 M) match the appendix for CIFAR-100.
+- dataset: CIFAR-100
+  method: WSEBP-VGG13
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 58.01
+  source: Table III
+  checked: false
+  notes: The VGG13 baseline row is not recorded. A random part of the training set is the validation set.
+notes: 'Read the arXiv copy downloaded on 2026-12-26. Coverage is partial: the paper also classifies COVID-19 chest X-ray images and concrete crack images, which are not recorded. The pursuit baselines LTA, LBP and ML-ISTA and the VGG13 baseline are not recorded. The paper is mainly about a pursuit algorithm for convolutional sparse coding, and the CIFAR values are its own networks trained in full.'

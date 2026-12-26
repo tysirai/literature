@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rejuvenating image-GPT as Strong Visual Representation Learners
+  authors:
+  - Sucheng Ren
+  - Zeyu Wang
+  - Hongru Zhu
+  - Junfei Xiao
+  - Alan Yuille
+  - Cihang Xie
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2312.02147'
+method: D-iGPT
+taxonomy:
+  task: image-classification
+code: https://github.com/OliverRensu/D-iGPT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: D-iGPT ViT-B
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP. Pre-trained for 300 epochs, fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.2
+  source: Table 1, D-iGPT (Ours), Base-size row
+  checked: false
+  notes: The same value is printed in Table 2. The teacher is CLIP; its own training data is not stated in the paper.
+- dataset: ImageNet-1K
+  method: D-iGPT ViT-L
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP. Pre-trained for 300 epochs, fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.8
+  source: Table 1, D-iGPT (Ours), Large-size row
+  checked: false
+  notes: The same value is printed in Table 2.
+- dataset: ImageNet-1K
+  method: D-iGPT-L
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 150 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.5
+  source: Table 3, D-iGPT-L (ours), ImageNet-1K top-1
+  checked: false
+  notes: Pre-trained on ImageNet-21K with 14M images; ViT-L with 306M parameters.
+- dataset: ImageNet-1K
+  method: D-iGPT-H
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 150 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.0
+  source: Table 3, D-iGPT-H (ours), ImageNet-1K top-1
+  checked: false
+  notes: Pre-trained on ImageNet-21K with 14M images; ViT-H with 632M parameters.
+notes: Read arXiv v2. The paper also reports ADE20K segmentation, out-of-domain ImageNet variants (Table 2, which repeats the ViT-B and ViT-L values of Table 1) and scaling curves, none of which is recorded. The ImageNet-21K rows of Table 3 are the only rows with extra data.

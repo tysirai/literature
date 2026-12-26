@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BiSSL: Enhancing the Alignment Between Self-Supervised Pretraining and Downstream Fine-Tuning via Bilevel Optimization'
+  authors:
+  - Gustav Wagner Zakarias
+  - Lars Kai Hansen
+  - Zheng-Hua Tan
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2410.02387'
+method: BiSSL
+taxonomy:
+  task: image-classification
+code: https://github.com/GustavWZ/bissl/
+weights: https://github.com/GustavWZ/bissl/
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-50 + BiSSL (SimCLR pretext)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 96. Self-supervised pre-training, then fine-tuning with all labels. Mean of 10 runs. 400 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.3
+  source: Table 1, SimCLR block
+  checked: false
+  notes: Standard deviation 0.1. The preparatory BiSSL step runs before the fine-tuning.
+- dataset: CIFAR-100
+  method: ResNet-50 + BiSSL (SimCLR pretext)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 96. Self-supervised pre-training, then fine-tuning with all labels. Mean of 10 runs. 400 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 1, SimCLR block
+  checked: false
+  notes: Standard deviation 0.2. The preparatory BiSSL step runs before the fine-tuning.
+- dataset: CIFAR-10
+  method: ResNet-50 + BiSSL (BYOL pretext)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 96. Self-supervised pre-training, then fine-tuning with all labels. Mean of 10 runs. 400 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.4
+  source: Table 1, BYOL block
+  checked: false
+  notes: Standard deviation 0.1. The preparatory BiSSL step runs before the fine-tuning.
+- dataset: CIFAR-100
+  method: ResNet-50 + BiSSL (BYOL pretext)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 96. Self-supervised pre-training, then fine-tuning with all labels. Mean of 10 runs. 400 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 1, BYOL block
+  checked: false
+  notes: Standard deviation 0.1. The preparatory BiSSL step runs before the fine-tuning.
+- dataset: ImageNet-1K
+  method: ResNet-50 + BiSSL (SimCLR pretext)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.3
+  source: Table 13 (Section C.5), 100% column
+  checked: false
+  notes: Top-1 validation accuracy with all labels; standard deviation 0.1. Section C.5 keeps the rest of the setup of Section 4.2.2, which uses 96 px images.
+notes: Read arXiv v5. Only the BiSSL rows are recorded, and the FT baseline rows of Table 1 are not. The 1% and 10% ImageNet results (Table 13) are semi-supervised and are not recorded, and neither are the baselines of Table 3, the MAE ViT results of Table 4 (no CIFAR set), the detection and segmentation results, the 224 px SimCLR results of Table 14 and the ablations.

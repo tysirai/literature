@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Not all Failure Modes are Created Equal: Training Deep Neural Networks for Explicable (Mis)Classification'
+  authors:
+  - Alberto Olmo
+  - Sailik Sengupta
+  - Subbarao Kambhampati
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.14841'
+method: EKL
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-v2 (CHL)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 91.17
+  source: Table 1 (CIFAR-10 block, Top-1 Accuracy)
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-v2 (EKL)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 86.03
+  source: Table 1 (CIFAR-10 block, Top-1 Accuracy)
+  checked: false
+- dataset: CIFAR-100
+  method: VGG (EKL)
+  protocol_stated: Extra data not stated. Resolution 32. Fine-tuned from a pre-trained VGG.
+  protocol_id: null
+  metric: accuracy
+  value: 70.63
+  source: Table 2 (CIFAR-100 block, Accuracy)
+  checked: false
+  notes: The column is headed Accuracy; taken as top-1, the paper names no top-5 value. The pre-training data of the VGG is not named.
+- dataset: ImageNet-1K
+  method: Inception-v2 (EKL)
+  protocol_stated: Extra data not stated. Resolution not stated. 5 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.74
+  source: Table 3 (Accuracy)
+  checked: false
+  notes: The paper calls the test set ImageNet test data and fine-tunes a pre-trained network for 5 epochs; the text names Inception ResNet-v2 and the table Inception-v2. The pre-training data is not named.
+notes: 'Read the arXiv copy downloaded on 2026-12-26. The paper proposes two ways to build the weights of the loss from human or knowledge-base similarity between classes, CHL and EKL; IHL, the instance-level labeling of Peterson et al., is a cited baseline and is not recorded. Not recorded: the CIFAR-10+ and ImageNet rows of Table 1 (the ImageNet rows are a ten-class subset), the baseline rows, the explicability scores of Tables 1 to 3 and the human ratings of Table 4.'

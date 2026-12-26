@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: Self-Supervised Learning based on Heat Equation
+  authors:
+  - Yinpeng Chen
+  - Xiyang Dai
+  - Dongdong Chen
+  - Mengchen Liu
+  - Lu Yuan
+  - Zicheng Liu
+  - Youzuo Lin
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2211.13228'
+method: QB-Heat
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: QB-Heat (Mobile-Former-285M)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 6
+  checked: false
+  notes: End-to-end fine-tuning. 0.4 G MAdds and 6 M parameters as printed. Table 4 prints the same value for this model.
+- dataset: ImageNet-1K
+  method: QB-Heat (Mobile-Former-1.0G)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 6
+  checked: false
+  notes: End-to-end fine-tuning. 1.4 G MAdds and 15 M parameters as printed. Table 4 prints the same value for this model.
+- dataset: ImageNet-1K
+  method: QB-Heat (Mobile-Former-3.7G)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 6
+  checked: false
+  notes: End-to-end fine-tuning. 5.5 G MAdds and 35 M parameters as printed. Table 4 prints the same value for this model.
+- dataset: ImageNet-1K
+  method: QB-Heat (Mobile-Former-285M, 4-block decoder)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 15, tran-4 (d192)
+  checked: false
+  notes: Deeper decoder of four transformer blocks with 192 channels. 0.7 G MAdds and 7 M parameters as printed.
+- dataset: ImageNet-1K
+  method: QB-Heat (Mobile-Former-1.0G, 4-block decoder)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 15, tran-4 (d384)
+  checked: false
+  notes: Deeper decoder of four transformer blocks with 384 channels. 2.6 G MAdds and 20 M parameters as printed.
+- dataset: ImageNet-1K
+  method: QB-Heat (Mobile-Former-3.7G, 4-block decoder)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 15, tran-4 (d768)
+  checked: false
+  notes: Deeper decoder of four transformer blocks with 768 channels. 9.9 G MAdds and 57 M parameters as printed.
+notes: Read arXiv v1. The encoder is pre-trained on the ImageNet-1K training images without labels, so the only labels are those of the fine-tuning, and no extra data is recorded. The linear and decoder probing results (Tables 1 and 2 and Figure 8), the spectrum analysis (Table 3), the COCO detection results (Tables 5, 7, 14, 16) and the comparisons with other methods in Tables 6 and 15 are not recorded except for the QB-Heat rows above. Table 4 repeats the values of Table 6 with the tran-1 decoder and is not recorded twice.

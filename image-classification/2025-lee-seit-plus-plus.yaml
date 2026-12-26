@@ -1,0 +1,62 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SeiT++: Masked Token Modeling Improves Storage-Efficient Training'
+  authors:
+  - Minhyun Lee
+  - Song Park
+  - Byeongho Heo
+  - Dongyoon Han
+  - Hyunjung Shim
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-73390-1_11
+  arxiv: '2312.10105'
+method: SeiT++
+taxonomy:
+  task: image-classification
+code: https://github.com/naver-ai/seit
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SeiT++ with MTM, 1.4 GB of tokens
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 100 epochs after 400 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SeiT++ with MTM, 1.1 GB of tokens
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 100 epochs after 400 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SeiT++ with MTM, 0.8 GB of tokens
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 100 epochs after 400 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SeiT++ with MTM, 0.5 GB of tokens
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 100 epochs after 400 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 70.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SeiT++ with MTM, 0.3 GB of tokens
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 100 epochs after 400 epochs of pre-training.
+  protocol_id: null
+  metric: accuracy
+  value: 60.6
+  source: Table 2
+  checked: false
+notes: Read arXiv v5. Table 2 gives the ViT-B/16 accuracy of SeiT++ with masked token modeling for five token storage sizes; the 1.4 GB row is the value of Table 1. The tokenizer is the ImageNet-1K-trained ViT-VQGAN, so it adds no extra data. The rows without MTM, the SeiT baseline, the full-pixel baseline and the fine-grained, segmentation and robustness results are not recorded.

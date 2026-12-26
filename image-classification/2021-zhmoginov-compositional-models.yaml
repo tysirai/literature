@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Compositional Models: Multi-Task Learning and Knowledge Transfer with Modular Networks'
+  authors:
+  - Andrey Zhmoginov
+  - Dina Bashkirova
+  - Mark Sandler
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2107.10963'
+method: Compositional models
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Compositional 32-layer (8/16 model)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.6
+  source: Table 1
+  checked: false
+  notes: The column is not labelled top-1 or top-5 and the caption names no metric; read as top-1. The Isometric-8 baseline (68.3) is not recorded. Printed with +2.3%.
+- dataset: ImageNet-1K
+  method: Compositional 48-layer (16/48 model)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 1
+  checked: false
+  notes: The column is not labelled top-1; read as top-1 (see the 32-layer row). The Isometric-16 baseline (71.7) is not recorded. Printed with +1.1%.
+notes: 'Read arXiv v1. The paper proposes compositional models, networks whose modules are shared and recombined across tasks, with multi-task and transfer experiments. Recorded are the two ImageNet-1K rows of Table 1, where the modules of the 8- and 16-layer isometric models are arranged into 32 and 48 layers at the same parameter count. Not recorded: the baselines of Table 1, the transfer and multi-task results (Tables 2, 8 and 10, several training sets), the domain adaptation results (Tables 3 and 4), and the CIFAR-100 signature comparisons (Tables 5 and 6, which are ablations of the module arrangement).'

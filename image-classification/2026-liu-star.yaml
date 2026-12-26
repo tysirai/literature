@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: Separators in Enhancing Autoregressive Pretraining for Vision Mamba
+  authors:
+  - Hanpeng Liu
+  - Zidan Wang
+  - Shuoxi Zhang
+  - Kaiyuan Gao
+  - Kun He
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.03806'
+method: STAR
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: STAR-B, 300 pre-training epochs
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 8
+  checked: false
+  notes: EMA top-1 of MambaMLP-B with the final configuration (4 images per input sequence). Pre-training took 50 hours on eight A800 GPUs.
+- dataset: ImageNet-1K
+  method: STAR-B, 1,600 pre-training epochs
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1,600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 8
+  checked: false
+  notes: EMA top-1 of MambaMLP-B with the final configuration (4 images per input sequence). Pre-training took 267 hours on eight A800 GPUs.
+notes: Read arXiv v2. The method is pre-trained on the ImageNet-1K training images without labels, then fine-tuned with all labels, and the values are EMA top-1 accuracies of Table 8. Table 7 gives 82.54 at 300 epochs for 8 images per sequence, an ablation setting, so it is not recorded. The ARM, MAE, contrastive and supervised rows, the ViT-B and lightweight rows, the robustness sets and COCO are not recorded.

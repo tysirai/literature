@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficient Self-supervised Vision Pretraining with Local Masked Reconstruction
+  authors:
+  - Jun Chen
+  - Ming Hu
+  - Boyang Li
+  - Mohamed Elhoseiny
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.00790'
+method: LoMaR
+taxonomy:
+  task: image-classification
+code: https://github.com/junchen14/LoMaR
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: LoMaR
+  protocol_stated: No extra data. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: LoMaR
+  protocol_stated: No extra data. Resolution 448. Self-supervised pre-training, then fine-tuning with all labels. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: LoMaR
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 2
+  checked: false
+  notes: The caption of Table 2 gives ViT-B/16 for all rows except LoMaR8x8.
+- dataset: ImageNet-1K
+  method: LoMaR
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Section 4.2 (text)
+  checked: false
+  notes: 'Printed in the text, not in a table: pre-training for 1,600 epochs. Figure 3 shows the same point.'
+- dataset: ImageNet-1K
+  method: LoMaR8x8
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 2
+  checked: false
+  notes: Backbone ViT-B/8 (caption of Table 2).
+notes: Read arXiv v3. Tables 1 and 2 are garbled in the text layer and were read from the rendered pages. The text gives 85.4% for fine-tuning at 384 resolution, which does not match Table 1 (84.5), so it is not recorded. The baselines (BEiT, MAE, DINO, MoCo v3 and others), the detection and segmentation results and the linear probing results are not recorded.

@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Attention-Only White-Box Transformer via LeJEPA-Based Self-Supervised Pretraining
+  authors:
+  - Yang Bai
+  - Linyuan Wang
+  - Haoyang Jiang
+  - Nuolin Sun
+  - Libin Hou
+  - Bin Yan
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2608.04213'
+  coverage: partial
+method: AoT-ADMM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: AoT-ADMM (14.84M)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 95.25
+  source: Table 2
+  checked: false
+  notes: Pre-training of 200 epochs on ImageNet-1K without labels, then full fine-tuning on CIFAR-10.
+- dataset: CIFAR-100
+  method: AoT-ADMM (14.84M)
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.26
+  source: Table 2
+  checked: false
+  notes: Pre-training of 200 epochs on ImageNet-1K without labels, then full fine-tuning on CIFAR-100.
+notes: Read arXiv v1. The paper proposes AoT-ADMM, an attention-only white-box transformer trained with a LeJEPA self-supervised objective. Its main results are linear probes on CIFAR-10 and CIFAR-100 (Table 1) and a comparison with Wang et al.'s AoT under the LeJEPA evaluation (Table 3), which are not recorded, as is the MLP-free ViT control with distillation (Table 4). The CRATE rows of Table 2 are values of another method and are not recorded.
