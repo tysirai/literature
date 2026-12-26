@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Normalized Conditional Mutual Information Surrogate Loss for Deep Neural Classifiers
+  authors:
+  - Linfeng Ye
+  - Zhixiang Chi
+  - Konstantinos N. Plataniotis
+  - En-hui Yang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2601.02543'
+  coverage: partial
+method: Normalized Conditional Mutual Information surrogate loss (NCMI)
+taxonomy:
+  task: image-classification
+code: https://github.com/Linfeng-Ye/NCMI
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-18 + NCMI-CC
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.45
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-34 + NCMI-CC
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.97
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-50 + NCMI-CC
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-101 + NCMI-CC
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.81
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + NCMI-CC
+  protocol_stated: No extra data. Resolution 280. Trained for 1000 epochs. Trained at 224 and evaluated at 280.
+  protocol_id: null
+  metric: accuracy
+  value: 79.01
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + NCMI-CC
+  protocol_stated: No extra data. Resolution 280. Trained for 1000 epochs. Trained at 224 and evaluated at 280.
+  protocol_id: null
+  metric: accuracy
+  value: 79.97
+  source: Table II
+  checked: false
+notes: 'Read arXiv v3. The recorded values are the NCMI-CC rows of Tables I and II, which classify by the nearest centroid of the trained model. Not recorded: the NCMI-LP rows (linear probing), the baseline rows (CE, LS, Focal Loss, SupCon, and others), and the whole slide image results of Table III. The CIFAR-100 values are the printed validation accuracies, which the paper evaluates on the 10,000 test images.'

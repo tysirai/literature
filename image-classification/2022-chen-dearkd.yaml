@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DearKD: Data-Efficient Early Knowledge Distillation for Vision Transformers'
+  authors:
+  - Xianing Chen
+  - Qiong Cao
+  - Yujie Zhong
+  - Jing Zhang
+  - Shenghua Gao
+  - Dacheng Tao
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01174
+  arxiv: '2204.12997'
+method: DearKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DearKD-Ti
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: DearKD-S
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: DearKD-B
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: DearKD-Ti-1000
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: DearKD-S-1000
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: DearKD-B-1000
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 3
+  checked: false
+- dataset: CIFAR-10
+  method: DearKD-Ti
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table 4
+  checked: false
+- dataset: CIFAR-10
+  method: DearKD-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.4
+  source: Table 4
+  checked: false
+- dataset: CIFAR-10
+  method: DearKD-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.2
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: DearKD-Ti
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: DearKD-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.3
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: DearKD-B
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.1
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. The ImageNet-1K rows are the DearKD models of Table 3, trained from scratch with a distillation from an ImageNet-pre-trained RegNetY-16GF. The CIFAR rows are the same models fine-tuned from the ImageNet-1K training (Table 4); the paper does not state their fine-tuning resolution or length. Not recorded: the baseline rows of Tables 3 and 4, the ablations and the training-subset study (Tables 1, 2 and 7), and the data-free DF-DearKD results of Section 5.5, which use no real training images.'

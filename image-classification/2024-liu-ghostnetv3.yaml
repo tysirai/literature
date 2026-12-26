@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GhostNetV3: Exploring the Training Strategies for Compact Models'
+  authors:
+  - Zhenhua Liu
+  - Zhiwei Hao
+  - Kai Han
+  - Yehui Tang
+  - Yunhe Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.11202'
+  coverage: partial
+method: GhostNetV3
+taxonomy:
+  task: image-classification
+code: https://github.com/huawei-noah/Efficient-AI-Backbones
+weights: https://github.com/huawei-noah/Efficient-AI-Backbones
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: GhostNetV3 0.5x
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 69.4
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: ShuffleNetV2 1.0x + ours
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.6
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 1.0x + ours
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: GhostNetV3 1.0x
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: GhostNetV3 1.3x
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: GhostNetV3 1.6x
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 9
+  checked: false
+notes: Read arXiv v2. The paper studies training strategies for compact models (re-parameterization, knowledge distillation, data augmentation and learning schedule) and applies them to GhostNetV3, MobileNetV2 and ShuffleNetV2. Object detection on COCO (Table 10) is not recorded, and neither are the ablations (Tables 1 to 8) or the rows of other models in Table 9. The teacher of the rows of Table 9 is not named and the epochs are not stated for them; Section 5.1 states 600 epochs for the basic training strategy. The top-5 column of Table 9 is not recorded.

@@ -1,0 +1,167 @@
+schema: literature/1
+paper:
+  type: method
+  title: Revisiting Knowledge Distillation via Label Smoothing Regularization
+  authors:
+  - Li Yuan
+  - Francis E. H. Tay
+  - Guilin Li
+  - Tao Wang
+  - Jiashi Feng
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1909.11723'
+method: Tf-KD
+taxonomy:
+  task: image-classification
+code: https://github.com/yuanli2333/Teacher-free-Knowledge-Distillation
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: MobileNetV2 + Tf-KDself
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.96
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNetV2 + Tf-KDself
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.23
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet18 + Tf-KDself
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: GoogLeNet + Tf-KDself
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.17
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: DenseNet121 + Tf-KDself
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.26
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: ResNeXt29 + Tf-KDself
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.08
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + Tf-KDreg
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.88
+  source: Table 9
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNetV2 + Tf-KDreg
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.09
+  source: Table 9
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet18 + Tf-KDreg
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.36
+  source: Table 9
+  checked: false
+- dataset: CIFAR-100
+  method: GoogLeNet + Tf-KDreg
+  protocol_stated: No extra data. Resolution 32. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.22
+  source: Table 9
+  checked: false
+  notes: The baseline of GoogLeNet is 78.72 in Table 5 and 78.15 in Table 9.
+- dataset: ImageNet-1K
+  method: ResNet18 + Tf-KDself
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.42
+  source: Table 7 (also Table 8)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50 + Tf-KDself
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.41
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: DenseNet121 + Tf-KDself
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.72
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNeXt101 + Tf-KDself
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.56
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + Tf-KDreg
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.24
+  source: Table 11
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50 + Tf-KDreg
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.42
+  source: Table 11
+  checked: false
+- dataset: ImageNet-1K
+  method: DenseNet121 + Tf-KDreg
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.62
+  source: Table 11
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNeXt101 + Tf-KDreg
+  protocol_stated: No extra data. Resolution not stated. 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.76
+  source: Table 11
+  checked: false
+notes: Read arXiv v3. The Re-KD and De-KD experiments with a poorly trained teacher (Tables 1 to 4), the normal KD and label smoothing baselines, and the Tiny-ImageNet results are not recorded. Table 5 is captioned as accuracy improvement, but its cells give the absolute accuracy with the improvement in brackets, and the values here are the absolute ones; the Tf-KDself and Tf-KDreg rows are the paper's own method.

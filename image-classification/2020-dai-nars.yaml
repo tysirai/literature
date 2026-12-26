@@ -1,0 +1,126 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FBNetV3: Joint Architecture-Recipe Search using Predictor Pretraining'
+  authors:
+  - Xiaoliang Dai
+  - Alvin Wan
+  - Peizhao Zhang
+  - Bichen Wu
+  - Zijian He
+  - Zhen Wei
+  - Kan Chen
+  - Yuandong Tian
+  - Matthew Yu
+  - Peter Vajda
+  - Joseph E. Gonzalez
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.02049'
+method: NARS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: FBNetV3-A
+  protocol_stated: No extra data. Resolution not stated. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNetV3-C
+  protocol_stated: No extra data. Resolution not stated. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNetV3-E
+  protocol_stated: No extra data. Resolution not stated. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNetV3-G
+  protocol_stated: No extra data. Resolution not stated. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 4; Table 8
+  checked: false
+  notes: Table 8 gives 82.8 for FBNetV3-G with EMA and distillation from the same model.
+- dataset: ImageNet-1K
+  method: FBNetV2-L3 + searched recipe
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 3
+  checked: false
+  notes: The recipe was searched for this network; the Original column of the table is not recorded.
+- dataset: ImageNet-1K
+  method: AlexNet + searched recipe
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 62.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-34 + searched recipe
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + searched recipe
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + searched recipe
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-152 + searched recipe
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: DenseNet-201 + searched recipe
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNeXt-101 32x8d + searched recipe
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. The paper proposes NARS, a joint search over architectures and training recipes with predictor pretraining, and reports the FBNetV3 models and the searched recipe applied to existing networks on ImageNet. The cited models of Table 4, the Original column of Table 3, the CIFAR-10 results (given only in Figure 7), the detection results and the ablations of Table 8 (EMA and distillation) are not recorded. Section 4.2 describes distillation from FBNetV3-G for all models, but the text does not say which rows of Table 4 use it.

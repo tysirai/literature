@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Networks with Internal Selective Attention through Feedback Connections
+  authors:
+  - Marijn Stollenga
+  - Jonathan Masci
+  - Faustino Gomez
+  - Juergen Schmidhuber
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1407.3068'
+method: dasNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: dasNet
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 90.78
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 9.22.
+- dataset: CIFAR-100
+  method: dasNet
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 66.22
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 33.78.
+notes: Read arXiv v2. The Maxout base network that dasNet adds feedback to is trained with global contrast and ZCA normalization and data augmentation, as the paper says, and the table has no augmentation column. The Maxout rows, the paper's own Maxout baseline, and the cited Dropconnect, Stochastic Pooling and Multi-column CNN rows of Table 1 are not recorded. The paper gives no epoch count; its training runs for a fixed number of reinforcement steps, which is not an epoch count.

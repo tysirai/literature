@@ -1,0 +1,112 @@
+schema: literature/1
+paper:
+  type: method
+  title: Path-Level Network Transformation for Efficient Architecture Search
+  authors:
+  - Han Cai
+  - Jiacheng Yang
+  - Weinan Zhang
+  - Song Han
+  - Yong Yu
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1806.02639'
+method: Path-Level Network Transformation
+taxonomy:
+  task: image-classification
+code: https://github.com/han-cai/PathLevel-EAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: TreeCell-B with DenseNet (N = 6, k = 48, G = 2)
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.29
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.71.
+- dataset: CIFAR-10
+  method: TreeCell-A with DenseNet (N = 6, k = 48, G = 2)
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.36
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.64.
+- dataset: CIFAR-10
+  method: TreeCell-A with DenseNet (N = 16, k = 48, G = 2)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.65
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.35.
+- dataset: CIFAR-10
+  method: TreeCell-B with PyramidNet (N = 18, alpha = 84, G = 2)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.6
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.40.
+- dataset: CIFAR-10
+  method: TreeCell-A with PyramidNet (N = 18, alpha = 84, G = 2)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.86
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.14.
+- dataset: CIFAR-10
+  method: TreeCell-A with PyramidNet (N = 18, alpha = 84, G = 2) + DropPath (600 epochs)
+  protocol_stated: No extra data. Resolution 32. Trained 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.01
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.99.
+- dataset: CIFAR-10
+  method: TreeCell-A with PyramidNet (N = 18, alpha = 84, G = 2) + DropPath + Cutout (600 epochs)
+  protocol_stated: No extra data. Resolution 32. Trained 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.51
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.49.
+- dataset: CIFAR-10
+  method: TreeCell-A with PyramidNet (N = 18, alpha = 150, G = 2) + DropPath + Cutout (600 epochs)
+  protocol_stated: No extra data. Resolution 32. Trained 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.7
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.30.
+- dataset: ImageNet-1K
+  method: TreeCell-A with CondenseNet (G1 = 4, G3 = 8)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.5
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.5. Mobile setting, 588M and 594M multiply-adds.
+- dataset: ImageNet-1K
+  method: TreeCell-B with CondenseNet (G1 = 4, G3 = 8)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.4. Mobile setting, 588M and 594M multiply-adds.
+notes: Read arXiv v1. The paper searches cells on CIFAR-10 and transfers them; the rows are its TreeCell models, and the regularization and the epochs are in the row names where the paper gives them. The human-designed and other automatically designed architectures of Tables 1 and 2, the NASNet rows and the identity-start ablation of Table 3 are not recorded.

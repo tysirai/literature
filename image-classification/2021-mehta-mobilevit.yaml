@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer'
+  authors:
+  - Sachin Mehta
+  - Mohammad Rastegari
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.02178'
+method: MobileViT
+taxonomy:
+  task: image-classification
+code: https://github.com/apple/ml-cvnets
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileViT-S
+  protocol_stated: No extra data. Resolution 256. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Section 1 (text); Figure 6 (c)
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileViT-XS
+  protocol_stated: No extra data. Resolution 256. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 9, row R4
+  checked: false
+notes: Read arXiv v2. The XXS value 69.0 is printed only in the panel of Figure 1, so it is not recorded. The patch-size variant (8,4,2) of MobileViT-XS (73.8, Table 9), the ablations, and the ImageNet results of the CNN and ViT baselines are not recorded. Training uses basic augmentation (random resized crop and horizontal flip) and an exponential moving average of the weights.

@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: How to train your ViT? Data, Augmentation, and Regularization in Vision Transformers
+  authors:
+  - Andreas Steiner
+  - Alexander Kolesnikov
+  - Xiaohua Zhai
+  - Ross Wightman
+  - Jakob Uszkoreit
+  - Lucas Beyer
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.10270'
+method: null
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/big_vision
+weights: https://github.com/google-research/vision_transformer
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-L/16
+  protocol_stated: No extra data. Resolution 224. Pre-trained for 300 epochs on ImageNet-1k.
+  protocol_id: null
+  metric: accuracy
+  value: 74.01
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L/16
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 300 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.98
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16
+  protocol_stated: No extra data. Resolution 224. Pre-trained for 300 epochs on ImageNet-1k.
+  protocol_id: null
+  metric: accuracy
+  value: 78.73
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 300 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.96
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S/16
+  protocol_stated: No extra data. Resolution 224. Pre-trained for 300 epochs on ImageNet-1k.
+  protocol_id: null
+  metric: accuracy
+  value: 77.51
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S/16
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-trained for 300 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.46
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L/16
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Pre-trained for 300 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.59
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Pre-trained for 300 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.49
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S/16
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Pre-trained for 300 epochs on ImageNet-21K.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.73
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Nine ViT rows of the ImageNet-1k transfer table (Table 3) are recorded: the 224 px and 384 px values of the small, base and large models after 300 epochs of ImageNet-1k or ImageNet-21k pre-training, chosen to stay within the cap of twelve rows. The JFT-300M column is taken from another paper and is not recorded. The hybrid models, the ImageNet-21k 30 epoch and ImageNetV2-selected columns, the 1k upstream column and the other models are not recorded. Section 4.5 notes that ImageNet-21k contains ImageNet-1k training images.'

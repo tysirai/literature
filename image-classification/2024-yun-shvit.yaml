@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SHViT: Single-Head Vision Transformer with Memory Efficient Macro Design'
+  authors:
+  - Seokju Yun
+  - Youngmin Ro
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.00550
+  arxiv: '2401.16456'
+method: SHViT
+taxonomy:
+  task: image-classification
+code: https://github.com/ysj9909/SHViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SHViT-S1
+  protocol_stated: No extra data. Resolution 224. Training for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SHViT-S2
+  protocol_stated: No extra data. Resolution 224. Training for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SHViT-S3
+  protocol_stated: No extra data. Resolution 224. Training for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SHViT-S4
+  protocol_stated: No extra data. Resolution 256. Training for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SHViT-S4r384
+  protocol_stated: No extra data. Resolution 384. Training for 330 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SHViT-S4r512
+  protocol_stated: No extra data. Resolution 512. Training for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Table 2 gives the ImageNet-1K top-1 of SHViT-S1 to S4 and of the fine-tuned S4r384 and S4r512 (30 more epochs each, so 330 and 360 in total). Table 3 gives the same four models with the DeiT distillation recipe (74.0, 76.2, 78.3 and 80.2 top-1) and is not recorded, because the paper does not name the teacher of that recipe. Table 4 (mobile latency), the detection and segmentation results (Table 5) and the ablations (Tables 6 and 9) are not recorded.

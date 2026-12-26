@@ -1,0 +1,99 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FBNet: Hardware-Aware Efficient ConvNet Design via Differentiable Neural Architecture Search'
+  authors:
+  - Bichen Wu
+  - Kurt Keutzer
+  - Xiaoliang Dai
+  - Peizhao Zhang
+  - Yanghan Wang
+  - Fei Sun
+  - Yiming Wu
+  - Yuandong Tian
+  - Peter Vajda
+  - Yangqing Jia
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.01099
+  arxiv: '1812.03443'
+method: FBNet
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/mobile-vision
+weights: https://github.com/facebookresearch/mobile-vision
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: FBNet-A
+  protocol_stated: No extra data. Resolution 224. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 3, row FBNet-A (ours)
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNet-B
+  protocol_stated: No extra data. Resolution 224. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table 3, row FBNet-B (ours)
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNet-C
+  protocol_stated: No extra data. Resolution 224. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 3, row FBNet-C (ours)
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNet-224-0.35
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 65.3
+  source: Table 4, row FBNet-224-0.35 (input 224, channel scaling 0.35)
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNet-192-0.5
+  protocol_stated: No extra data. Resolution 192.
+  protocol_id: null
+  metric: accuracy
+  value: 65.9
+  source: Table 4, row FBNet-192-0.5 (ours)
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNet-128-1.0
+  protocol_stated: No extra data. Resolution 128.
+  protocol_id: null
+  metric: accuracy
+  value: 67.0
+  source: Table 4, row FBNet-128-1.0 (ours)
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNet-128-0.5
+  protocol_stated: No extra data. Resolution 128.
+  protocol_id: null
+  metric: accuracy
+  value: 60.0
+  source: Table 4, row FBNet-128-0.5 (ours)
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNet-96-0.35-1
+  protocol_stated: No extra data. Resolution 96.
+  protocol_id: null
+  metric: accuracy
+  value: 50.2
+  source: Table 4, row FBNet-96-0.35-1 (ours)
+  checked: false
+- dataset: ImageNet-1K
+  method: FBNet-96-0.35-2
+  protocol_stated: No extra data. Resolution 96.
+  protocol_id: null
+  metric: accuracy
+  value: 51.9
+  source: Table 4, row FBNet-96-0.35-2 (ours)
+  checked: false
+notes: Read arXiv v3. Table 3 and Table 4 give the FBNet models on ImageNet; the baseline rows of both tables are cited or run by the paper and are not recorded. Table 5 (FBNet-iPhoneX 73.20 and FBNet-S8 73.27, searched for two phones) is not recorded because its protocol is only stated by a sentence of the text. The CPU latency, FLOP and search cost columns are not classification results and are not recorded.

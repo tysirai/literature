@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'All Tokens Matter: Token Labeling for Training Better Vision Transformers'
+  authors:
+  - Zihang Jiang
+  - Qibin Hou
+  - Li Yuan
+  - Daquan Zhou
+  - Yujun Shi
+  - Xiaojie Jin
+  - Anran Wang
+  - Jiashi Feng
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2104.10858'
+method: Token labeling
+taxonomy:
+  task: image-classification
+code: https://github.com/zihangJiang/TokenLabeling
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: LV-ViT-T
+  protocol_stated: No extra data. Resolution 224. Distillation from NFNet-F6. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: LV-ViT-S
+  protocol_stated: No extra data. Resolution 224. Distillation from NFNet-F6. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 4
+  checked: false
+  notes: Also printed in Table 1 (224x224).
+- dataset: ImageNet-1K
+  method: LV-ViT-S384
+  protocol_stated: No extra data. Resolution 384. Distillation from NFNet-F6. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 4
+  checked: false
+  notes: Table 4 gives train size 224 and test size 384.
+- dataset: ImageNet-1K
+  method: LV-ViT-M
+  protocol_stated: No extra data. Resolution 224. Distillation from NFNet-F6. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 4
+  checked: false
+  notes: Also printed in Table 1 (224x224).
+- dataset: ImageNet-1K
+  method: LV-ViT-M384
+  protocol_stated: No extra data. Resolution 384. Distillation from NFNet-F6. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 4
+  checked: false
+  notes: Table 4 gives train size 224 and test size 384.
+- dataset: ImageNet-1K
+  method: LV-ViT-L
+  protocol_stated: No extra data. Resolution 288. Distillation from NFNet-F6. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 4
+  checked: false
+  notes: Also printed in Table 1 (288x288).
+- dataset: ImageNet-1K
+  method: LV-ViT-L448 (trained at 288)
+  protocol_stated: No extra data. Resolution 448. Distillation from NFNet-F6. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 4
+  checked: false
+  notes: Table 4 gives train size 288 and test size 448; the paper names it LV-ViT-L448 as well.
+- dataset: ImageNet-1K
+  method: LV-ViT-L448 (trained at 448)
+  protocol_stated: No extra data. Resolution 448. Distillation from NFNet-F6. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.2
+  source: Table 4
+  checked: false
+  notes: Table 4 gives train size 448 and test size 448; the paper names it LV-ViT-L448 as well.
+- dataset: ImageNet-1K
+  method: LV-ViT-L512 (trained at 448)
+  protocol_stated: No extra data. Resolution 512. Distillation from NFNet-F6. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table 4
+  checked: false
+  notes: Table 4 gives train size 448 and test size 512.
+notes: Read arXiv v3. The rows are the LV-ViT models of Tables 1 and 4, with the test size as the resolution. The baselines of Table 4 (CNNs and transformers, cited from other papers), the ablations of Section 4.2 and the appendix tables, the ADE20K segmentation results and the ImageNet Real column are not recorded. Table 11 (appendix B.2, token labeling on Mixer and ResNeSt backbones) is not recorded because its columns do not show which value is which. Table 12 repeats the 85.4 of LV-ViT-M384 for the CaiT comparison and is not recorded again. The dense labels of the annotator NFNet-F6 are trained on ImageNet-1K.

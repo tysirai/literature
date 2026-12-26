@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: Progressive Neural Architecture Search
+  authors:
+  - Chenxi Liu
+  - Barret Zoph
+  - Maxim Neumann
+  - Jonathon Shlens
+  - Wei Hua
+  - Li-Jia Li
+  - Li Fei-Fei
+  - Alan Yuille
+  - Jonathan Huang
+  - Kevin Murphy
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1712.00559'
+method: Progressive Neural Architecture Search
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PNASNet-5
+  protocol_stated: No extra data. Resolution 32. Mean of 15 runs. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.59
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.41. Standard deviation 0.09.
+- dataset: CIFAR-10
+  method: PNASNet-4
+  protocol_stated: No extra data. Resolution 32. Mean of 15 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.5
+  source: Supplementary Table 2
+  checked: false
+  notes: Printed as top-1 error 3.50. Standard deviation 0.10.
+- dataset: CIFAR-10
+  method: PNASNet-3
+  protocol_stated: No extra data. Resolution 32. Mean of 15 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.3
+  source: Supplementary Table 2
+  checked: false
+  notes: Printed as top-1 error 3.70. Standard deviation 0.12.
+- dataset: CIFAR-10
+  method: PNASNet-2
+  protocol_stated: No extra data. Resolution 32. Mean of 15 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.27
+  source: Supplementary Table 2
+  checked: false
+  notes: Printed as top-1 error 3.73. Standard deviation 0.09.
+- dataset: CIFAR-10
+  method: PNASNet-1
+  protocol_stated: No extra data. Resolution 32. Mean of 15 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.99
+  source: Supplementary Table 2
+  checked: false
+  notes: Printed as top-1 error 4.01. Standard deviation 0.11.
+- dataset: ImageNet-1K
+  method: PNASNet-5 (N = 3, F = 54)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 4 (Mobile setting)
+  checked: false
+- dataset: ImageNet-1K
+  method: PNASNet-5 (N = 4, F = 216)
+  protocol_stated: No extra data. Resolution 331.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 5 (Large setting)
+  checked: false
+notes: 'Read arXiv v3. The CIFAR-10 values exclude cutout augmentation, as the Table 3 caption states. PNASNet-1 to PNASNet-4 are the paper''s own models with fewer blocks, taken from supplementary Table 2. Not recorded: the search cost comparisons with NAS, Hierarchical EA and AmoebaNet (main text Tables 1 and 2), the cited models of Tables 3, 4 and 5, and the CIFAR-to-ImageNet correlation of Appendix D.'

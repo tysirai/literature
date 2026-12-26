@@ -1,0 +1,123 @@
+schema: literature/1
+paper:
+  type: method
+  title: Symbolic Discovery of Optimization Algorithms
+  authors:
+  - Xiangning Chen
+  - Chen Liang
+  - Da Huang
+  - Esteban Real
+  - Kaiyuan Wang
+  - Yao Liu
+  - Hieu Pham
+  - Xuanyi Dong
+  - Thang Luong
+  - Cho-Jui Hsieh
+  - Yifeng Lu
+  - Quoc V. Le
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2302.06675'
+method: Lion
+taxonomy:
+  task: image-classification
+code: https://github.com/google/automl/tree/master/lion
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + Lion
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.45
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Mixer-S/16 + Lion
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.92
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Mixer-B/16 + Lion
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.11
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S/16 + Lion
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S/16 + Lion
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.46
+  source: Table 2
+  checked: false
+  notes: With RandAug and Mixup.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + Lion
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.44
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16 + Lion
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.77
+  source: Table 2
+  checked: false
+  notes: With RandAug and Mixup.
+- dataset: ImageNet-1K
+  method: CoAtNet-1 + Lion
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.07
+  source: Table 2
+  checked: false
+  notes: With RandAug and Mixup.
+- dataset: ImageNet-1K
+  method: CoAtNet-3 + Lion
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.87
+  source: Table 2
+  checked: false
+  notes: With RandAug and Mixup.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + Lion
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Mean of 3 runs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.45
+  source: Table 2
+  checked: false
+  notes: Pre-trained on ImageNet-21K for 90 epochs, then fine-tuned.
+- dataset: ImageNet-1K
+  method: ViT-L/16 + Lion
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 384. Mean of 3 runs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.59
+  source: Table 2
+  checked: false
+  notes: Pre-trained on ImageNet-21K for 90 epochs, then fine-tuned.
+notes: Read arXiv v4. The Lion rows of Table 2 are recorded (11 rows, one per model and augmentation setting, the AdamW and SGD rows are baselines and are not recorded). Table 3 (ViT models pre-trained on JFT with Lion, up to 90.71) is not recorded because the 12-row cap for one test set is filled by Table 2, and the language, diffusion, LiT and robustness results are not recorded.

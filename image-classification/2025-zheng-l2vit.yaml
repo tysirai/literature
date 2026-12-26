@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: The Linear Attention Resurrection in Vision Transformer
+  authors:
+  - Chuanyang Zheng
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2501.16182'
+method: L2ViT
+taxonomy:
+  task: image-classification
+code: https://github.com/ChuanyangZheng/L2ViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: L2ViT-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: L2ViT-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: L2ViT-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: L2ViT-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-22K for 90 epochs (Table 9); fine-tuned on ImageNet-1K.
+- dataset: ImageNet-1K
+  method: L2ViT-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Fine-tuned for 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.0
+  source: Table 3
+  checked: false
+  notes: Pre-trained on ImageNet-22K for 90 epochs (Table 9); fine-tuned on ImageNet-1K.
+notes: Read arXiv v1. The paper proposes L2ViT, a vision transformer with enhanced linear attention, a local concentration module and window attention. Table 2 gives three sizes trained on ImageNet-1K only, and Table 3 gives L2ViT-B after ImageNet-22K pre-training. The COCO and ADE20K results (Tables 4 and 5), the ablations and the rows of other models are not recorded. The GitHub link is printed on the first page under the author e-mail; the text says that code and pre-trained models will be released.

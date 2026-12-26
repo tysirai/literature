@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Contrastive Representation Distillation
+  authors:
+  - Yonglong Tian
+  - Dilip Krishnan
+  - Phillip Isola
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1910.10699'
+method: CRD
+taxonomy:
+  task: image-classification
+code: http://github.com/HobbitLong/RepDistiller
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-16-2 + CRD (WRN-40-2 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.48
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + CRD (WRN-40-2 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.14
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: resnet20 + CRD (resnet56 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet56. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.16
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: resnet20 + CRD (resnet110 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet110. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.46
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: resnet32 + CRD (resnet110 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet110. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.48
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: resnet8x4 + CRD (resnet32x4 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.51
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: vgg8 + CRD (vgg13 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from vgg13. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.94
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + CRD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 71.17
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 28.83.
+notes: Read arXiv v3. Table 1 (same-style teacher and student on CIFAR-100) is recorded; Table 2 (six CRD rows with different teacher and student architectures) is not, because with it the CIFAR-100 rows would total thirteen. The CRD+KD rows, the transfer to STL-10 and TinyImageNet, and the ablations are not recorded. The ImageNet student was trained for ten more epochs than the PyTorch recipe, a number the paper does not give.

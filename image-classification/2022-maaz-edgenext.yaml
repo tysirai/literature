@@ -1,0 +1,80 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EdgeNeXt: Efficiently Amalgamated CNN-Transformer Architecture for Mobile Vision Applications'
+  authors:
+  - Muhammad Maaz
+  - Abdelrahman Shaker
+  - Hisham Cholakkal
+  - Salman Khan
+  - Syed Waqas Zamir
+  - Rao Muhammad Anwer
+  - Fahad Shahbaz Khan
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.10589'
+method: EdgeNeXt
+taxonomy:
+  task: image-classification
+code: https://t.ly/_Vu9
+weights: https://t.ly/_Vu9
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EdgeNeXt-XXS
+  protocol_stated: No extra data. Resolution 256. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: EdgeNeXt-XS
+  protocol_stated: No extra data. Resolution 256. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: EdgeNeXt-S
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EdgeNeXt-S
+  protocol_stated: No extra data. Resolution 256. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.4
+  source: Table 2 and Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: EdgeNeXt-S (knowledge distillation)
+  protocol_stated: No extra data. Resolution not stated. Distillation, the teacher is not named in the text.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Section 4.3, text
+  checked: false
+- dataset: ImageNet-1K
+  method: EdgeNeXt-B
+  protocol_stated: No extra data. Resolution 256. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: EdgeNeXt-B (ImageNet-21K-P pre-training)
+  protocol_stated: 'Extra data: ImageNet-21K-P. Resolution 256. Pre-trained on ImageNet-21K-P with the recipe of reference 25, initialized from the ImageNet-1K model, then finetuned 30 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 4
+  checked: false
+notes: Read arXiv v3. The recorded values are the EdgeNeXt models of Tables 2, 3 and 4 and the distilled EdgeNeXt-S value given in the text of Section 4.3; the other models of those tables are not recorded. The code link printed in the paper is a shortened address. The distillation teacher of the text value is not named in the paper text, and the input size of that value is not stated. Detection, segmentation, latency and the ablations are not recorded.

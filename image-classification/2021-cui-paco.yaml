@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: Parametric Contrastive Learning
+  authors:
+  - Jiequan Cui
+  - Zhisheng Zhong
+  - Shu Liu
+  - Bei Yu
+  - Jiaya Jia
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00075
+  arxiv: '2107.12028'
+  coverage: partial
+method: PaCo
+taxonomy:
+  task: image-classification
+code: https://github.com/dvlab-research/Parametric-Contrastive-Learning
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + PaCo (SimAugment)
+  protocol_stated: No extra data. Resolution not stated. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + PaCo (RandAugment)
+  protocol_stated: No extra data. Resolution not stated. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + PaCo (StackedRandAugment)
+  protocol_stated: No extra data. Resolution not stated. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-200 + PaCo (StackedRandAugment)
+  protocol_stated: No extra data. Resolution not stated. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 7
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-50 + PaCo
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 8
+  checked: false
+  notes: Trained with SimAugment only (Section 4.4).
+notes: 'Read arXiv v2. Coverage is partial: the paper is mainly about long-tailed recognition on CIFAR-LT, ImageNet-LT, Places-LT and iNaturalist 2018, which are not recorded because their labels are long-tailed. Recorded are the balanced full ImageNet results (Table 7, ResNets trained on the whole ImageNet-1K training set) and the full CIFAR-100 result (Table 8); the Supcon and multi-task rows of these tables are not recorded.'

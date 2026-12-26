@@ -1,0 +1,139 @@
+schema: literature/1
+paper:
+  type: method
+  title: Deep Model Reassembly
+  authors:
+  - Xingyi Yang
+  - Daquan Zhou
+  - Songhua Liu
+  - Jingwen Ye
+  - Xinchao Wang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2210.17409'
+method: Deep Model Reassembly (DeRy)
+taxonomy:
+  task: image-classification
+code: https://github.com/Adamdad/DeRy
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeRy(4,10,3)-FZ
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 41.2
+  source: Table 7
+  checked: false
+  notes: 'Dagger in Table 7: trained for 100 epochs. FZ: reassembled blocks frozen, only the stitching layer and the classifier trained.'
+- dataset: ImageNet-1K
+  method: DeRy(4,10,3)-FT
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.9
+  source: Table 7
+  checked: false
+  notes: 'Dagger in Table 7: trained for 100 epochs. FT: all parameters trained.'
+- dataset: ImageNet-1K
+  method: DeRy(4,10,3)-FT
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 300 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 7
+  checked: false
+  notes: Trained for 300 epochs (no dagger in Table 7).
+- dataset: ImageNet-1K
+  method: DeRy(4,30,6)-FZ
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 60.5
+  source: Table 7
+  checked: false
+  notes: 'Dagger in Table 7: trained for 100 epochs. FZ: blocks frozen.'
+- dataset: ImageNet-1K
+  method: DeRy(4,30,6)-FT
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 7
+  checked: false
+  notes: 'Dagger in Table 7: trained for 100 epochs. Table 9 gives the same value.'
+- dataset: ImageNet-1K
+  method: DeRy(4,30,6)-FT
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 300 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 7
+  checked: false
+  notes: Trained for 300 epochs (no dagger in Table 7).
+- dataset: ImageNet-1K
+  method: DeRy(4,50,10)-FZ
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 72.0
+  source: Table 7
+  checked: false
+  notes: 'Dagger in Table 7: trained for 100 epochs. FZ: blocks frozen.'
+- dataset: ImageNet-1K
+  method: DeRy(4,50,10)-FT
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 7
+  checked: false
+  notes: 'Dagger in Table 7: trained for 100 epochs. Table 9 gives 81.2 for the same model and setting.'
+- dataset: ImageNet-1K
+  method: DeRy(4,50,10)-FT
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 300 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 7
+  checked: false
+  notes: Trained for 300 epochs (no dagger in Table 7).
+- dataset: ImageNet-1K
+  method: DeRy(4,90,20)-FZ
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 7
+  checked: false
+  notes: 'Dagger in Table 7: trained for 100 epochs. FZ: blocks frozen.'
+- dataset: ImageNet-1K
+  method: DeRy(4,90,20)-FT
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 7
+  checked: false
+  notes: 'Dagger in Table 7: trained for 100 epochs.'
+- dataset: ImageNet-1K
+  method: DeRy(4,90,20)-FT
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 300 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 7
+  checked: false
+  notes: Trained for 300 epochs (no dagger in Table 7).
+- dataset: ImageNet-1K
+  method: DeRy(4,50,10)-FT
+  protocol_stated: 'Extra data: ImageNet-21K, X-rays and iNaturalist2021. Resolution 224. Trained for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 9
+  checked: false
+  notes: Same model and setting as the Table 7 row with 81.3, Table 9 is the 100 epoch full tuning experiment (top-5 95.6). The two tables differ by 0.1.
+notes: Read arXiv v2. The reassembled models are built from blocks of pre-trained networks of a model zoo (ImageNet-1K, ImageNet-21K, X-rays and iNaturalist2021), so the extra data is stated for every row; which zoo models each row uses is in Figure 8 and is not recorded. The other models of Table 7 (RSB, RegNetY, ViT, Swin and the zoo models) and the Table 9 baselines are not recorded, and the search and ablation tables (Table 2, Table 10) are not recorded. The paper reports 78.6 for its best model without fine-tuning in the abstract, the same value as the FZ row.

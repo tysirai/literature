@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: Data-Efficient Image Recognition with Contrastive Predictive Coding
+  authors:
+  - Olivier J. Hénaff
+  - Aravind Srinivas
+  - Jeffrey De Fauw
+  - Ali Razavi
+  - Carl Doersch
+  - S. M. Ali Eslami
+  - Aaron van den Oord
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1905.09272'
+  coverage: partial
+method: CPC v2
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-33 on CPC v2 features (fine-tuned)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 2, row RESNET-33 TRAINED ON CPC FEATURES, column 100% labels, TOP-1 ACCURACY
+  checked: false
+  notes: The text confirms 83.4% Top-1 for the fine-tuned model trained on the entire dataset.
+notes: Read arXiv v3. Only the 100% labels row of the fine-tuned model in Table 2 is recorded. The linear classification results of Table 1 and the semi-supervised results with 1% to 50% of the labels (Table 2 and Table 3) are not recorded, as they are linear probes and semi-supervised settings. The ResNet-200 trained on pixels (80.2) is a baseline and is not recorded, and the Top-5 values of Tables 2 and 3 are not recorded, as the task is scored in Top-1 here.

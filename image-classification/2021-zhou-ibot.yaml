@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'iBOT: Image BERT Pre-Training with Online Tokenizer'
+  authors:
+  - Jinghao Zhou
+  - Chen Wei
+  - Huiyu Wang
+  - Wei Shen
+  - Cihang Xie
+  - Alan Yuille
+  - Tao Kong
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2111.07832'
+method: iBOT
+taxonomy:
+  task: image-classification
+code: https://github.com/bytedance/ibot
+weights: https://github.com/bytedance/ibot
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: iBOT ViT-S/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: iBOT ViT-B/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: iBOT ViT-L/16
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: iBOT ViT-B/16
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 100 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: iBOT ViT-L/16
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: iBOT ViT-L/16
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.8
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. The fine-tuning results of Tables 2 and 3 are recorded, with the ViT-L/16 fine-tuned at 512 from ImageNet-22K pre-training; the same 87.8 is stated in Section 4.1. The k-NN and linear probing results, the semi-supervised results, the transfer results and the robustness results are not recorded. The fine-tuning epochs are the default recipe of Appendix C, which the paper states for these models.

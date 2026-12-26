@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Graph HyperNetworks for Neural Architecture Search
+  authors:
+  - Chris Zhang
+  - Mengye Ren
+  - Raquel Urtasun
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1810.05749'
+method: GHN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: GHN Top (F=32)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.7
+  source: Table 1
+  checked: false
+  notes: Standard deviation 0.1, as printed in the table (mean ± standard deviation).
+- dataset: CIFAR-10
+  method: GHN Top-Best, 1K (F=32)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.16
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.07. The paper states that all methods of Table 2 use CutOut.
+- dataset: ImageNet-1K
+  method: GHN Top-Best, 1K
+  protocol_stated: No extra data. Resolution 224. Trained 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.0
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. Each value is an architecture that the GHN search selected and that was then trained with the protocol of the appendix. The search costs, the parameters and the other NAS methods of Tables 1 to 3 are not recorded, and so are the anytime prediction and the correlation study of Sections 5.3 and 5.4.

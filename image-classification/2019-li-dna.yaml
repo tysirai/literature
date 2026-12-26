@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: Blockwisely Supervised Neural Architecture Search with Knowledge Distillation
+  authors:
+  - Changlin Li
+  - Jiefeng Peng
+  - Liuchun Yuan
+  - Guangrun Wang
+  - Xiaodan Liang
+  - Liang Lin
+  - Xiaojun Chang
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.13053'
+method: DNA
+taxonomy:
+  task: image-classification
+code: https://github.com/changlin31/DNA
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DNA-a
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DNA-b
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DNA-c
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DNA-d
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DNA-d
+  protocol_stated: No extra data. Resolution 240.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Section 4.2 (text)
+  checked: false
+  notes: Same model as the DNA-d row at 224, tested at 240 x 240 as stated in the text.
+- dataset: CIFAR-10
+  method: DNA-c
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.3
+  source: Table 3
+  checked: false
+  notes: Transfer of the officially released model, as the table caption says.
+- dataset: CIFAR-100
+  method: DNA-c
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 3
+  checked: false
+  notes: Transfer of the officially released model, as the table caption says.
+notes: Read arXiv v2. Table 4 (components of the search) and Table 5 (choice of teacher) are ablations and are not recorded. The rows of other NAS models in Table 2 and of the other models in Table 3 are not recorded. The paper states no number of epochs for the final ImageNet training.

@@ -1,0 +1,98 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AdderNet: Do We Really Need Multiplications in Deep Learning?'
+  authors:
+  - Hanting Chen
+  - Yunhe Wang
+  - Chunjing Xu
+  - Boxin Shi
+  - Chao Xu
+  - Qi Tian
+  - Chang Xu
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1912.13200'
+method: AdderNet
+taxonomy:
+  task: image-classification
+code: https://github.com/huawei-noah/AdderNet
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: VGG-small (AddNN)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.72
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-20 (AddNN)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.84
+  source: Table 2
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-32 (AddNN)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.01
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-small (AddNN)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.64
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-20 (AddNN)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.6
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-32 (AddNN)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.02
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 (AddNN)
+  protocol_stated: No extra data. Resolution 224. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.0
+  source: Table 3
+  checked: false
+  notes: Table 5 and the text of Section 4.3 give 66.8 for the same model (1-AddNN); both values are recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 (AddNN)
+  protocol_stated: No extra data. Resolution 224. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 (AddNN)
+  protocol_stated: No extra data. Resolution 224. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.8
+  source: Table 5; Section 4.3 text
+  checked: false
+  notes: Table 3 gives 67.0 for the same model and setting (top-5 87.6 there, 87.4 here).
+notes: Read arXiv v6. The CNN and BNN rows of Tables 2 and 3, the 2-AddNN variant of Table 5 and the MNIST experiments are not recorded. The ResNet-18 AdderNet value differs between Table 3 (67.0) and Table 5 and the text (66.8); both are recorded, with the difference in the notes of the rows.

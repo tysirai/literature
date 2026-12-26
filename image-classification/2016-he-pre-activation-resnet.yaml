@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: Identity Mappings in Deep Residual Networks
+  authors:
+  - Kaiming He
+  - Xiangyu Zhang
+  - Shaoqing Ren
+  - Jian Sun
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1603.05027'
+method: Pre-activation ResNet
+taxonomy:
+  task: image-classification
+code: https://github.com/KaimingHe/resnet-1k-layers
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-110 with pre-activation unit
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.63
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 6.37.
+- dataset: CIFAR-10
+  method: ResNet-164 with pre-activation unit
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.54
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 5.46. Table 4 gives the same value.
+- dataset: CIFAR-10
+  method: ResNet-1001 with pre-activation unit
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.08
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 4.92. Table 4 gives this value as the median of 5 runs, with mean 4.89 and standard deviation 0.14.
+- dataset: CIFAR-10
+  method: ResNet-1001 with pre-activation unit, mini-batch size 64
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.38
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 4.62. Mini-batch size 64 (dagger in Table 4); median of 5 runs, with mean 4.69 and standard deviation 0.20.
+- dataset: CIFAR-100
+  method: ResNet-164 with pre-activation unit
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 75.67
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 24.33. Table 4 gives the same value.
+- dataset: CIFAR-100
+  method: ResNet-1001 with pre-activation unit
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 77.29
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 22.71. Table 4 gives the same value, with mean 22.68 and standard deviation 0.22.
+- dataset: ImageNet-1K
+  method: ResNet-152 with pre-activation unit
+  protocol_stated: No extra data. Resolution 320.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 21.1.
+- dataset: ImageNet-1K
+  method: ResNet-200 with pre-activation unit
+  protocol_stated: No extra data. Resolution 320.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 20.7.
+- dataset: ImageNet-1K
+  method: ResNet-200 with pre-activation unit, scale and aspect ratio augmentation
+  protocol_stated: No extra data. Resolution 320.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 20.1. The training uses scale and aspect ratio augmentation, which the protocol does not list.
+notes: Read arXiv v3. The baseline units, the shortcut and activation variants of Tables 1 and 2, the one-layer-skip network of Table 3, the cited models of Tables 4 and 5, and the preliminary ResNet-101 result in the text are not recorded. Table 4 gives the ResNet-1001 values as medians of five runs, with the mean and standard deviation in brackets, and the 4.62 row uses a mini-batch size of 64.

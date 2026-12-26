@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: Contrastive Learning Rivals Masked Image Modeling in Fine-tuning via Feature Distillation
+  authors:
+  - Yixuan Wei
+  - Han Hu
+  - Zhenda Xie
+  - Zheng Zhang
+  - Yue Cao
+  - Jianmin Bao
+  - Dong Chen
+  - Baining Guo
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2205.14141'
+method: Feature distillation
+taxonomy:
+  task: image-classification
+code: https://github.com/SwinTransformer/Feature-Distillation
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B + FD-DINO
+  protocol_stated: No extra data. Resolution 224. Distillation from DINO ViT-B. Feature distillation for 300 epochs, then 100 fine-tuning epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-B + FD-EsViT
+  protocol_stated: No extra data. Resolution 224. Distillation from EsViT Swin-B. Feature distillation for 300 epochs, then 100 fine-tuning epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + FD-DeiT
+  protocol_stated: No extra data. Resolution 224. Distillation from DeiT ViT-B. Feature distillation for 300 epochs, then 100 fine-tuning epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + FD-CLIP
+  protocol_stated: No extra data. Resolution 224. Distillation from CLIP ViT-B. Feature distillation for 300 epochs, then 100 fine-tuning epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L + FD-CLIP
+  protocol_stated: No extra data. Resolution 224. Distillation from CLIP ViT-L. Feature distillation for 300 epochs, then 50 fine-tuning epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L + FD-CLIP*
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 336. Distillation from CLIP ViT-L. Feature distillation for 300 epochs, then 50 fine-tuning epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.0
+  source: Table 1
+  checked: false
+  notes: The asterisk in Table 1 marks an extra intermediate fine-tuning step on ImageNet-22K for the same model; the input size of this row is 336.
+- dataset: ImageNet-1K
+  method: SwinV2-G + FD
+  protocol_stated: Extra data not stated. Resolution not stated. Distillation from SwinV2-G.
+  protocol_id: null
+  metric: accuracy
+  value: 89.4
+  source: Table 2
+  checked: false
+  notes: The paper does not name the data of the SwinV2-G teacher, so it is not recorded as extra data.
+notes: Read arXiv v3. The baselines of Tables 1 and 2 (DINO, EsViT, DeiT, CLIP, SwinV2-G, BEiT, MAE and the others) are not recorded, and so are the linear probe, the ADE20K and COCO results, the attention and loss landscape analyses and the ablations (Tables 3 to 9). The data of the CLIP and SwinV2-G teachers is not named in the paper.

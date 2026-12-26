@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: Hyperspherical Forward-Forward with Prototypical Representations
+  authors:
+  - Shalini Sarode
+  - Brian Moser
+  - Joachim Folz
+  - Federico Raue
+  - Tobias Nauen
+  - Stanislav Frolov
+  - Andreas Dengel
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.00082'
+method: Hyperspherical Forward-Forward (HFF)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: HFF-MLP
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 61.93
+  source: Table 1
+  checked: false
+  notes: Mean of three trials; the deviation of the table is 0.23 (Table 1 caption).
+- dataset: CIFAR-10
+  method: HFF-CNN
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.08
+  source: Table 2
+  checked: false
+  notes: Mean of three trials; the deviation of the table is 0.45. Convolutional network with 3-32-64-128 channels and auxiliary channels 256-128-64 (Table 11).
+- dataset: CIFAR-100
+  method: HFF-CNN
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 54.34
+  source: Table 2
+  checked: false
+  notes: Mean of three trials; the deviation of the table is 0.50. Same network as the CIFAR-10 row (Table 11).
+- dataset: ImageNet-1K
+  method: HFF-VGG16
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 25.7
+  source: Table 2
+  checked: false
+  notes: Trained from scratch with a VGG16 architecture (Section 4.1). Table 2 gives one run for ImageNet-1K, without a deviation.
+notes: Read arXiv v1. The code is promised after the review period (footnote 2), so code is null. Results of the MNIST and Fashion-MNIST columns, the timing study, the layer-wise accuracies, the ablations and the Backprop, FF and other local-learning rows are not recorded. The transfer row is a frozen-backbone setting that starts from ImageNet-1K pretrained VGG16 weights; the paper gives the backpropagation baseline there as 65.80, which is not recorded. The transfer value is of a classifier on frozen features and is not recorded.

@@ -1,0 +1,122 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GTP-ViT: Efficient Vision Transformers via Graph-based Token Propagation'
+  authors:
+  - Xuwei Xu
+  - Sen Wang
+  - Yudong Chen
+  - Yanping Zheng
+  - Zhewei Wei
+  - Jiajun Liu
+  year: 2024
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv57701.2024.00016
+  arxiv: '2311.03035'
+method: GTP-ViT
+taxonomy:
+  task: image-classification
+code: https://github.com/Ackesnal/GTP-ViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: GTP-ViT (DeiT-S, finetuned)
+  protocol_stated: Extra data not stated. Resolution not stated. Finetuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 2, w/ F column
+  checked: false
+  notes: Approx. 3.5 GMACs, P = 8 propagated tokens per layer. Row GTP (ours) of the DeiT-S comparison.
+- dataset: ImageNet-1K
+  method: GTP-ViT (DeiT-S, finetuned)
+  protocol_stated: Extra data not stated. Resolution not stated. Finetuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 2, w/ F column
+  checked: false
+  notes: Approx. 3.0 GMACs, P = 11 propagated tokens per layer. Row GTP (ours) of the DeiT-S comparison.
+- dataset: ImageNet-1K
+  method: GTP-ViT (DeiT-S, finetuned)
+  protocol_stated: Extra data not stated. Resolution not stated. Finetuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 2, w/ F column
+  checked: false
+  notes: Approx. 2.6 GMACs, P = 14 propagated tokens per layer. Row GTP (ours) of the DeiT-S comparison.
+- dataset: ImageNet-1K
+  method: GTP-ViT (DeiT-S, finetuned)
+  protocol_stated: Extra data not stated. Resolution not stated. Finetuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 2, w/ F column
+  checked: false
+  notes: Approx. 2.3 GMACs, P = 16 propagated tokens per layer. Row GTP (ours) of the DeiT-S comparison.
+- dataset: ImageNet-1K
+  method: GTP-ViT (DeiT-S, no finetuning)
+  protocol_stated: Extra data not stated. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 2, w/o F column
+  checked: false
+  notes: Approx. 3.5 GMACs, P = 8 propagated tokens per layer. Same setting as Table 1, P = 8, for DeiT-S (79.5 printed there too).
+- dataset: ImageNet-1K
+  method: GTP-ViT (DeiT-S, no finetuning)
+  protocol_stated: Extra data not stated. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 2, w/o F column
+  checked: false
+  notes: Approx. 3.0 GMACs, P = 11 propagated tokens per layer.
+- dataset: ImageNet-1K
+  method: GTP-ViT (DeiT-S, no finetuning)
+  protocol_stated: Extra data not stated. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 2, w/o F column
+  checked: false
+  notes: Approx. 2.6 GMACs, P = 14 propagated tokens per layer.
+- dataset: ImageNet-1K
+  method: GTP-ViT (DeiT-S, no finetuning)
+  protocol_stated: Extra data not stated. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 2, w/o F column
+  checked: false
+  notes: Approx. 2.3 GMACs, P = 16 propagated tokens per layer.
+- dataset: ImageNet-1K
+  method: GTP-ViT (DeiT-B, P = 8)
+  protocol_stated: Extra data not stated. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 1
+  checked: false
+  notes: No finetuning. P = 8 propagated tokens per layer, 13.1 GMACs (17.6 at P = 0). Best over hyperparameter settings.
+- dataset: ImageNet-1K
+  method: GTP-ViT (LV-ViT-S, P = 8)
+  protocol_stated: Extra data not stated. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 1
+  checked: false
+  notes: No finetuning. P = 8 propagated tokens per layer, 4.8 GMACs (6.6 at P = 0). Best over hyperparameter settings.
+- dataset: ImageNet-1K
+  method: GTP-ViT (LV-ViT-M, P = 8)
+  protocol_stated: Extra data not stated. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 1
+  checked: false
+  notes: No finetuning. P = 8 propagated tokens per layer, 8.0 GMACs (12.7 at P = 0). Best over hyperparameter settings.
+notes: 'Read arXiv v2. Graph-based token propagation on pre-trained ViTs, applied without finetuning (Table 1, 1 to 14 propagated tokens per layer) and with a 30-epoch finetuning of DeiT-S (Table 2, w/ F). Table 1 reports the best top-1 over hyperparameter settings for each P. Not recorded: the other P values of Table 1, the DeiT-B comparison of Table 3, Tables 6 and 7 (ViT-B/8 and a ViT without the class token), and Table 10 (ViT-L and EVA-L, where the pre-training data is not described in the text).'

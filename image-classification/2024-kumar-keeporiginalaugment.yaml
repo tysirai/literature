@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'KeepOriginalAugment: Single Image-based Better Information-Preserving Data Augmentation Approach'
+  authors:
+  - Teerath Kumar
+  - Alessandra Mileo
+  - Malika Bendechache
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.06354'
+method: KeepOriginalAugment
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18 + KeepOriginalCutout
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.6
+  source: Table 2
+  notes: Standard deviation 0.1 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet-110 + KeepOriginalCutout
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.1
+  source: Table 2
+  notes: Standard deviation 0.2 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-10
+  method: WideResNet-28-10 + KeepOriginalCutout
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.1
+  source: Table 2
+  notes: Standard deviation 0.2 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-10
+  method: WideResNet-28-10 + KeepOriginalAugment
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.9
+  source: Table 2
+  notes: Standard deviation 0.3 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-10
+  method: PyramidNet + KeepOriginalAugment
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.6
+  source: Table 2
+  notes: Standard deviation 0.1 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-10
+  method: PreActResNet-18 + KeepOriginalAugment
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.7
+  source: Table 3
+  notes: Printed as top-1 error 3.30. Standard deviation 0.10 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-10
+  method: PreActResNet-50 + KeepOriginalAugment
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.8
+  source: Table 3
+  notes: Printed as top-1 error 3.20. Standard deviation 0.30 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-10
+  method: PreActResNet-101 + KeepOriginalAugment
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.3
+  source: Table 3
+  notes: Printed as top-1 error 2.70. Standard deviation 0.00 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet-18 + KeepOriginalAugment
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 3
+  notes: Printed as top-1 error 18.70. Standard deviation 0.30 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet-50 + KeepOriginalAugment
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 3
+  notes: Printed as top-1 error 17.80. Standard deviation 0.2 printed in the table; the number of runs is not stated.
+  checked: false
+- dataset: CIFAR-100
+  method: PreActResNet-101 + KeepOriginalAugment
+  protocol_stated: No extra data. Resolution 32. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 3
+  notes: Printed as top-1 error 15.90. Standard deviation 0.11 printed in the table; the number of runs is not stated.
+  checked: false
+notes: 'Read arXiv v1. The CIFAR-10 and CIFAR-100 rows of the paper''s own method are recorded: KeepOriginalCutout and KeepOriginalAugment in Table 2 (accuracy) and KeepOriginalAugment in Table 3 (error rates, converted to accuracy). The TinyImageNet rows of Table 3 are not recorded. The baselines and the other augmentation methods (Cutout, SalfMix, HybridMix, KeepAutoAugment and others) are not recorded. The paper gives its standard deviations without the number of runs. The code is linked as https://github.com/kmr2017, the account page that the paper prints.'

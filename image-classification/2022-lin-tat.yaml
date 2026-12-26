@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: Knowledge Distillation via the Target-aware Transformer
+  authors:
+  - Sihao Lin
+  - Hongwei Xie
+  - Bing Wang
+  - Kaicheng Yu
+  - Xiaojun Chang
+  - Xiaodan Liang
+  - Gang Wang
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52688.2022.01064
+  arxiv: '2205.10793'
+method: TaT
+taxonomy:
+  task: image-classification
+code: https://github.com/sihaoevery/TaT
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-16-2 + TaT
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.06
+  source: Table 1
+  checked: false
+  notes: Setting without the loss term L_KL, as the caption of Table 1 states.
+- dataset: CIFAR-100
+  method: WRN-40-1 + TaT
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.97
+  source: Table 1
+  checked: false
+  notes: Setting without the loss term L_KL.
+- dataset: CIFAR-100
+  method: ResNet20 + TaT (from ResNet56)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.59
+  source: Table 1
+  checked: false
+  notes: Setting without the loss term L_KL.
+- dataset: CIFAR-100
+  method: ResNet20 + TaT (from ResNet110)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.7
+  source: Table 1
+  checked: false
+  notes: Setting without the loss term L_KL.
+- dataset: CIFAR-100
+  method: ResNet32 + TaT
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.05
+  source: Table 1
+  checked: false
+  notes: Setting without the loss term L_KL.
+- dataset: CIFAR-100
+  method: ResNet8x4 + TaT
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.89
+  source: Table 1
+  checked: false
+  notes: Setting without the loss term L_KL.
+- dataset: CIFAR-100
+  method: VGG8 + TaT
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.39
+  source: Table 1
+  checked: false
+  notes: Setting without the loss term L_KL.
+- dataset: ImageNet-1K
+  method: ResNet18 + TaT
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.41
+  source: Table 2
+  checked: false
+  notes: With the loss term L_KL, the full method of the paper. Table 2 check mark row shows L_KL used.
+- dataset: ImageNet-1K
+  method: ResNet18 + TaT without L_KL
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.07
+  source: Table 2
+  checked: false
+  notes: Same method without the loss term L_KL, the first value of the Ours column in Table 2.
+notes: 'Read arXiv v2. Table 1 is the setting without the loss term L_KL, as its caption says; Table 2 gives the ImageNet results with and without L_KL. Not recorded: the Pascal VOC and COCOStuff10k segmentation results (Tables 3, 5, 9 to 12), the non-parametric, ablation and epsilon results (Tables 4, 6 to 8 and Figure 3), the teacher rows and the baselines of Tables 1 and 2.'

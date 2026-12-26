@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SLAB: Efficient Transformers with Simplified Linear Attention and Progressive Re-parameterized Batch Normalization'
+  authors:
+  - Jialong Guo
+  - Xinghao Chen
+  - Yehui Tang
+  - Yunhe Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.11582'
+  coverage: partial
+method: SLAB
+taxonomy:
+  task: image-classification
+code: https://github.com/xinghaochen/SLAB
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SLAB-DeiT-T
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SLAB-DeiT-S
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SLAB-PVT-T
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SLAB-CSwin-T
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SLAB-Swin-T
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SLAB-Swin-S
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. The paper proposes progressive re-parameterized BatchNorm (PRepBN), a simplified linear attention (SLA), and the SLAB transformer built from them, and evaluates them on ImageNet-1K, COCO object detection (Table 3) and language modelling (Tables 4 and 5). Only Table 2 (the SLAB transformers) is recorded: with the PRepBN rows of Table 1 (DeiT-T 73.6, DeiT-S 80.2, PVT-T 76.0, PVT-S 80.1, PVT-M 81.7, Swin-T 81.4, Swin-S 83.2, Swin-B 83.6) it would exceed the limit of 12 rows per test set. The text states that SLAB-Swin-T reaches 83.6% with 16.2 ms latency, while Table 2 gives 83.6% and 16.2 ms for SLAB-Swin-S and 81.8% and 8.7 ms for SLAB-Swin-T; the values are recorded from the table. The quantization result (Table A2), the ablations (Tables 6 and 7) and the detection and language results are not recorded.'

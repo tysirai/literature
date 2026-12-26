@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: On the Connection between Local Attention and Dynamic Depth-wise Convolution
+  authors:
+  - Qi Han
+  - Zejia Fan
+  - Qi Dai
+  - Lei Sun
+  - Ming-Ming Cheng
+  - Jiaying Liu
+  - Jingdong Wang
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.04263'
+method: DWNet
+taxonomy:
+  task: image-classification
+code: https://github.com/Atten4Vis/DemystifyLocalViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DWNet-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DWNet-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: dynamic DWNet-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: dynamic DWNet-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: i-dynamic DWNet-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: i-dynamic DWNet-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: DWNet-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution not stated. Fine-tuned on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 10
+  checked: false
+- dataset: ImageNet-1K
+  method: dynamic DWNet-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution not stated. Fine-tuned on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 10
+  checked: false
+- dataset: ImageNet-1K
+  method: i-dynamic DWNet-B
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution not stated. Fine-tuned on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 10
+  checked: false
+notes: Read arXiv v5. Table 2 gives the DWNet models trained on ImageNet-1K at 224 x 224, and the appendix Table 10 gives the DWNet-B models pre-trained on ImageNet-22K and fine-tuned on ImageNet-1K. The Swin, ResNet, ViT, DeiT, Mixer, ResMLP and other rows of the tables are not recorded. The COCO and ADE20K results, the 384 x 384 retraining (Table 14 of the appendix), the local MLP and sparsity ablations and the normalization study are not recorded. The paper does not state a test resolution for the ImageNet-22K rows.

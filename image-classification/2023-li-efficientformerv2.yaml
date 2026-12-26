@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking Vision Transformers for MobileNet Size and Speed
+  authors:
+  - Yanyu Li
+  - Ju Hu
+  - Yang Wen
+  - Georgios Evangelidis
+  - Kamyar Salahi
+  - Yanzhi Wang
+  - Sergey Tulyakov
+  - Jian Ren
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.01549
+  arxiv: '2212.08059'
+method: EfficientFormerV2
+taxonomy:
+  task: image-classification
+code: https://github.com/snap-research/EfficientFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-S0
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-S0
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-S1
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-S1
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-S2
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-S2
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-L
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-L
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-S0
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 6
+  checked: false
+  notes: Without distillation (Table 6).
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-S1
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.9
+  source: Table 6
+  checked: false
+  notes: Without distillation (Table 6).
+- dataset: ImageNet-1K
+  method: EfficientFormerV2-S2
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.4
+  source: Table 6
+  checked: false
+  notes: Without distillation (Table 6).
+notes: 'Read arXiv v2. Table 2, the main comparison on ImageNet-1K trained with hard distillation from RegNetY-16GF, and Table 6, the same models without distillation, are recorded: 11 rows, one per model and schedule. The rows of the other models in Tables 2 and 6, the latency results, the detection and segmentation results, and the ablations are not recorded.'

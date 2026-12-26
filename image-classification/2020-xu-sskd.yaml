@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: Knowledge Distillation Meets Self-Supervision
+  authors:
+  - Guodong Xu
+  - Ziwei Liu
+  - Xiaoxiao Li
+  - Chen Change Loy
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.07114'
+method: SSKD
+taxonomy:
+  task: image-classification
+code: https://github.com/xuguodong03/SSKD
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: wrn16-2 + SSKD (teacher wrn40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from wrn40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.04
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: wrn40-1 + SSKD (teacher wrn40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from wrn40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.13
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: resnet20 + SSKD (teacher resnet56)
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet56. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.49
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: resnet8x4 + SSKD (teacher resnet32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: vgg8 + SSKD (teacher vgg13)
+  protocol_stated: No extra data. Resolution 32. Distillation from vgg13. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.33
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + SSKD (teacher vgg13)
+  protocol_stated: No extra data. Resolution 32. Distillation from vgg13. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.53
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + SSKD (teacher ResNet50)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.57
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: vgg8 + SSKD (teacher ResNet50)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet50. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.76
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleV1 + SSKD (teacher resnet32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.44
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleV2 + SSKD (teacher resnet32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from resnet32x4. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.61
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleV1 + SSKD (teacher wrn40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from wrn40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + SSKD (teacher ResNet34)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.62
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 28.38.
+notes: Read arXiv v2. The CIFAR-100 values are the SSKD rows of Tables 3 and 4 (one per teacher-student pair), and the ImageNet value is the SSKD column of Table 5, which prints top-1 and top-5 errors. The self-supervision comparison of Table 2 (linear evaluation), the few-shot and noisy-label results, the similarity analysis and the transfer results on STL-10 and TinyImageNet (Table 6) are not recorded, as are the competing methods. The ImageNet teacher is trained on ImageNet itself, so it adds no extra data.

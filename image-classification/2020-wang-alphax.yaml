@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Neural Architecture Search Using Deep Neural Networks and Monte Carlo Tree Search
+  authors:
+  - Linnan Wang
+  - Yiyang Zhao
+  - Yuu Jinnai
+  - Yuandong Tian
+  - Rodrigo Fonseca
+  year: 2020
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v34i06.6554
+  arxiv: '1805.07440'
+method: AlphaX
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: AlphaX+cutout (32 filters)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.46
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.54. The printed deviation is ±0.06.
+- dataset: CIFAR-10
+  method: AlphaX (32 filters)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.96
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 3.04. The printed deviation is ±0.03.
+- dataset: CIFAR-10
+  method: AlphaX+cutout (128 filters)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.84
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.16. The printed deviation is ±0.04.
+- dataset: ImageNet-1K
+  method: AlphaX-1
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.5
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 24.5. The mobile setting, with the cell searched on CIFAR-10.
+notes: 'Read arXiv v5. The cell is searched on CIFAR-10 and the ImageNet model is built from the searched cell in the mobile setting. Not recorded: the NASBench-101 search experiments (Figures 7 and 8), the cited rows of NASNet, AmoebaNet, DARTS, PNAS, RENASNet, ENAS, NAONet and others in Tables 2 and 3, and the style transfer and captioning models of the appendix.'

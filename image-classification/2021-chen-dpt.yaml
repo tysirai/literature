@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DPT: Deformable Patch-based Transformer for Visual Recognition'
+  authors:
+  - Zhiyang Chen
+  - Yousong Zhu
+  - Chaoyang Zhao
+  - Guosheng Hu
+  - Wei Zeng
+  - Jinqiao Wang
+  - Ming Tang
+  year: 2021
+  venue: Proceedings of the 29th ACM International Conference on Multimedia
+  doi: 10.1145/3474085.3475467
+  arxiv: '2107.14467'
+method: DPT
+taxonomy:
+  task: image-classification
+code: https://github.com/CASIA-IVA-Lab/DPT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DPT-Tiny
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DPT-Small
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: DPT-Medium
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Table 1 gives the ImageNet-1K results of the three DPT models, and the other rows of Table 1 are cited values and are not recorded. The paper does not state the test input size; the training crop is 224 x 224. The setup section says the results are top-1 error, while Table 1 prints Top-1 Acc (%); the values are recorded as printed in the table. The 150 epoch schedule (Table 8), the ablations (Tables 5 to 9) and the COCO detection results (Tables 2 to 4) are not recorded.

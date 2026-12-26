@@ -1,0 +1,110 @@
+schema: literature/1
+paper:
+  type: method
+  title: Anti-Shortcut Distillation via Temporal Negative Knowledge Transfer
+  authors:
+  - Syed Muhammad Raza
+  - Omer Tariq
+  - Jeongbae Son
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2608.11789'
+method: Anti-Shortcut Distillation (ASD)
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-18 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-34. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 1
+  checked: false
+  notes: Deviation 0.07 (Table 1).
+- dataset: CIFAR-100
+  method: WRN-16-2 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.87
+  source: Table 1
+  checked: false
+  notes: Deviation 0.29 (Table 1).
+- dataset: CIFAR-100
+  method: ResNet-8x4 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.13
+  source: Table 1
+  checked: false
+  notes: Deviation 0.12 (Table 1).
+- dataset: CIFAR-100
+  method: WRN-40-1 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.16
+  source: Table 1
+  checked: false
+  notes: Deviation 0.21 (Table 1).
+- dataset: CIFAR-100
+  method: VGG-8 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.26
+  source: Table 1
+  checked: false
+  notes: Deviation 0.13 (Table 1).
+- dataset: CIFAR-100
+  method: ShuffleNet-V2 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.05
+  source: Table 2
+  checked: false
+  notes: Cross-architecture pair; deviation 0.14 (Table 2).
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.94
+  source: Table 2
+  checked: false
+  notes: Cross-architecture pair; deviation 0.09 (Table 2).
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.98
+  source: Table 2
+  checked: false
+  notes: Cross-architecture pair; deviation 0.27 (Table 2).
+- dataset: CIFAR-100
+  method: ShuffleNet-V2 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.18
+  source: Table 2
+  checked: false
+  notes: Cross-architecture pair; deviation 0.19 (Table 2).
+- dataset: CIFAR-100
+  method: MobileNet-V2 + ASD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Mean of 3 runs. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.02
+  source: Table 2
+  checked: false
+  notes: Cross-architecture pair; deviation 0.18 (Table 2).
+notes: Read arXiv v3. The paper also reports ImageNet-100 and TinyImageNet (Table 3), ADE20K segmentation (Table 4) and CIFAR-100-C corruption error (Table 5), which are not recorded. The rows of the other distillation methods (KD, FitNets, AT, DKD, CRD, CkptKD) and the CE-only students are not recorded. The paper names a GitHub repository in its text but does not print its address, so code is null. The CIFAR-100 rows are the teacher-student pairs of Tables 1 and 2.

@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ParC-Net: Position Aware Circular Convolution with Merits from ConvNets and Transformer'
+  authors:
+  - Haokui Zhang
+  - Wenze Hu
+  - Xiaoyu Wang
+  year: 2022
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-19809-0_35
+  arxiv: '2203.03952'
+method: ParC-Net
+taxonomy:
+  task: image-classification
+code: https://github.com/hkzhang91/ParC-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ParC-Net-S
+  protocol_stated: No extra data. Resolution not stated. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ParC-ResNet50
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 3
+  checked: false
+  notes: Trained with the ConvNeXt hyperparameters; the paper marks these models with an asterisk and says they may not be optimal.
+- dataset: ImageNet-1K
+  method: ParC-ConvNeXt-T (0.5x width)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 3
+  checked: false
+  notes: Trained with the ConvNeXt hyperparameters; the paper marks these models with an asterisk and says they may not be optimal.
+- dataset: ImageNet-1K
+  method: ParC-MobileNetV2
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 71.1
+  source: Table 3
+  checked: false
+  notes: Trained with the ConvNeXt hyperparameters; the paper marks these models with an asterisk and says they may not be optimal.
+notes: Read arXiv v5. Table 3 also gives the baselines (ResNet50, ConvNeXt-T, MobileNetV2) and the speed of ParC-Net-S on two devices (rows 2 and 4, the same value), which are not recorded. The ablation of Table 2 and the values read from the curves of Figure 5 are not recorded. The text refers to a table that is missing its number (Table ??) for the light-weight comparison.

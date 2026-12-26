@@ -1,0 +1,135 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AutoAugment: Learning Augmentation Policies from Data'
+  authors:
+  - Ekin D. Cubuk
+  - Barret Zoph
+  - Dandelion Mane
+  - Vijay Vasudevan
+  - Quoc V. Le
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1805.09501'
+method: AutoAugment
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Wide-ResNet-28-10 + AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.4
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.6. Plus or minus 0.1 in the table.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x32d) + AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.5. Plus or minus 0.1 in the table.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x96d) + AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.0. Plus or minus 0.1 in the table.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x112d) + AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 1.9. Plus or minus 0.1 in the table.
+- dataset: CIFAR-10
+  method: AmoebaNet-B (6,128) + AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.2
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 1.8. Plus or minus 0.1 in the table.
+- dataset: CIFAR-10
+  method: PyramidNet+ShakeDrop + AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 98.5
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 1.5. Plus or minus 0.1 in the table.
+- dataset: CIFAR-100
+  method: Wide-ResNet-28-10 + AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 82.9
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 17.1. Plus or minus 0.3 in the table.
+- dataset: CIFAR-100
+  method: Shake-Shake (26 2x96d) + AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 14.3. Plus or minus 0.2 in the table.
+- dataset: CIFAR-100
+  method: PyramidNet+ShakeDrop + AutoAugment
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 89.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 10.7. Plus or minus 0.2 in the table.
+- dataset: ImageNet-1K
+  method: ResNet-50 + AutoAugment
+  protocol_stated: No extra data. Resolution not stated. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-200 + AutoAugment
+  protocol_stated: No extra data. Resolution not stated. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: AmoebaNet-B (6,190) + AutoAugment
+  protocol_stated: No extra data. Resolution not stated. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: AmoebaNet-C (6,228) + AutoAugment
+  protocol_stated: No extra data. Resolution not stated. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. The policies are searched on reduced datasets (4,000 CIFAR-10 images, 5,000 ImageNet images), and the CIFAR-100 rows use the policy found on reduced CIFAR-10. The reduced-dataset, SVHN, transfer and fine-grained results (Tables 2 to 4 beyond the rows recorded here) and the baseline rows are not recorded.

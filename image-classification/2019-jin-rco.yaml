@@ -1,0 +1,42 @@
+schema: literature/1
+paper:
+  type: method
+  title: Knowledge Distillation via Route Constrained Optimization
+  authors:
+  - Xiao Jin
+  - Baoyun Peng
+  - Yichao Wu
+  - Yu Liu
+  - Jiaheng Liu
+  - Ding Liang
+  - Junjie Yan
+  - Xiaolin Hu
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00143
+  arxiv: '1904.09149'
+  coverage: partial
+method: RCO
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: MobileNetV2 + RCO
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 70.85
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNetV2 + RCO
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 68.21
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Coverage partial: the classification part (CIFAR-100 and ImageNet) is recorded; the face recognition part (MegaFace, Table 5) is not. Ablations on CIFAR-100 (Tables 1, 6 and 7) and the teacher and KD baseline rows of Tables 2 and 4 are not recorded. The paper calls the 10,000 CIFAR-100 test images a validation set.'

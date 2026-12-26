@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Focal Self-attention for Local-Global Interactions in Vision Transformers
+  authors:
+  - Jianwei Yang
+  - Chunyuan Li
+  - Pengchuan Zhang
+  - Xiyang Dai
+  - Bin Xiao
+  - Lu Yuan
+  - Jianfeng Gao
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2107.00641'
+method: Focal Transformer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Focal-Tiny
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Focal-Small
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Focal-Base
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The paper proposes the Focal Transformer family and reports its ImageNet-1K top-1 accuracy in Table 2, with the three models trained for 300 epochs at 224 resolution. The text gives 82.5% for Focal-Tiny with window size 14 (Section 4.1), a variant that is not recorded, and Focal-Large (Section 4.3) starts from a Swin-Large checkpoint and has no ImageNet-1K value in the text. The COCO and ADE20K results and the ablations are not recorded.

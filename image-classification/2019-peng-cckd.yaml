@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Correlation Congruence for Knowledge Distillation
+  authors:
+  - Baoyun Peng
+  - Xiao Jin
+  - Dongsheng Li
+  - Shunfeng Zhou
+  - Yichao Wu
+  - Jiaheng Liu
+  - Zhaoning Zhang
+  - Yu Liu
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00511
+  arxiv: '1904.01802'
+method: CCKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-20 + CCKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.4
+  source: Table 1
+  checked: false
+  notes: The paper calls the 10,000-image test set the validation set. Top-5 not recorded.
+- dataset: CIFAR-100
+  method: ResNet-14 + CCKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.2
+  source: Table 1
+  checked: false
+  notes: The paper calls the 10,000-image test set the validation set. Top-5 not recorded.
+- dataset: ImageNet-1K
+  method: MobileNetV2 (0.5 width multiplier) + CCKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.7
+  source: Table 2
+  checked: false
+  notes: The table caption calls the results validation accuracy. Top-5 not recorded.
+notes: 'Read arXiv v1. Recorded: the CCKD rows of the CIFAR-100 table (Table 1) and of the ImageNet-1K table (Table 2), top-1 only. Not recorded: the baseline and the other distillation rows (CE, KD, DML, AT, Adv), the MSMT17 re-identification results (Table 3), the Megaface results (Table 4) and the ablation tables.'

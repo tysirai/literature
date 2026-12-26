@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SdAE: Self-distillated Masked Autoencoder'
+  authors:
+  - Yabo Chen
+  - Yuchen Liu
+  - Dongsheng Jiang
+  - Xiaopeng Zhang
+  - Wenrui Dai
+  - Hongkai Xiong
+  - Qi Tian
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2208.00449'
+method: SdAE
+taxonomy:
+  task: image-classification
+code: https://github.com/AbrahamYabo/SdAE
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SdAE ViT-B, 100 pre-training epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SdAE ViT-B, 300 pre-training epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SdAE ViT-L, 300 pre-training epochs
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuned 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 6
+  checked: false
+notes: Read arXiv v1. The fine-tuning accuracies of Tables 2 and 6 are recorded; the linear probing values of Table 2 (60.3 and 64.9 for ViT-B), the ADE20K segmentation and COCO detection results, and the ablations are not recorded. No sentence gives the test resolution of SdAE itself.

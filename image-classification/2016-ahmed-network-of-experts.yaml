@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Network of Experts for Large-Scale Image Categorization
+  authors:
+  - Karim Ahmed
+  - Mohammad Haris Baig
+  - Lorenzo Torresani
+  year: 2016
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-319-46478-7_32
+  arxiv: '1604.06119'
+method: Network of Experts
+taxonomy:
+  task: image-classification
+code: http://vlg.cs.dartmouth.edu/projects/nofe/
+weights: http://vlg.cs.dartmouth.edu/projects/nofe/
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: NofE on AlexNet-C100
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 56.24
+  source: Table 3
+  checked: false
+  notes: Table 1 gives 56.2 for the same model (K=10, fully-balanced).
+- dataset: CIFAR-100
+  method: NofE on AlexNet-Quick-C100
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 45.58
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: NofE on VGG11-C100
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 69.27
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: NofE on NIN-C100
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 67.96
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: NofE on ResNet56-C100
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 76.24
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: NofE, K=10 fully-balanced on AlexNet-Caffe
+  protocol_stated: No extra data. Resolution 227. 10-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 61.29
+  source: Table 5
+  checked: false
+  notes: Top-1 accuracy averaged over 10 crops (four corners, centre, and mirrored), as the text states.
+notes: Read arXiv v3. Table 1 gives the K=10 fully-balanced model as 56.2 and the elasso balancing, the study of K and the spectral and WordNet specialty variants; Table 5 gives K=40 and the spectral variant on ImageNet. These are not recorded, and neither is the test server result on the 100K ImageNet test images. The supplement gives training crops of 26 (NIN) and 28 (ResNet-56) for those two CIFAR-100 base models; the CIFAR-100 rows state the 32 input size of the dataset.

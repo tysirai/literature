@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Mimic before Reconstruct: Enhancing Masked Autoencoders with Feature Mimicking'
+  authors:
+  - Peng Gao
+  - Ziyi Lin
+  - Renrui Zhang
+  - Rongyao Fang
+  - Hongyang Li
+  - Hongsheng Li
+  - Yu Qiao
+  year: 2024
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-023-01898-4
+  arxiv: '2303.05475'
+method: MR-MAE
+taxonomy:
+  task: image-classification
+code: https://github.com/Alpha-VL/ConvMAE
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MR-MAE base
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Distillation from CLIP ViT-B/16. Pre-trained for 400 epochs, fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 1
+  checked: false
+  notes: Table 1 names the backbone CViT-B. The teacher is pre-trained by image-text contrastive learning on large-scale data, which the paper does not name.
+- dataset: ImageNet-1K
+  method: MR-MAE Small
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 6
+  checked: false
+  notes: Table 6 gives the model scales with 200 pre-training epochs; it does not state the teacher.
+- dataset: ImageNet-1K
+  method: MR-MAE Base
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 6
+  checked: false
+  notes: 'Differs from the 85.8 of Table 1 for the base model: Table 6 uses 200 pre-training epochs, Table 1 uses 400. The teacher is not stated for this table.'
+- dataset: ImageNet-1K
+  method: MR-MAE Large
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.8
+  source: Table 6
+  checked: false
+  notes: The teacher is not stated for this table.
+- dataset: ImageNet-1K
+  method: MR-MAE Huge
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.0
+  source: Table 6
+  checked: false
+  notes: The teacher is not stated for this table.
+- dataset: ImageNet-1K
+  method: MR-MAE Huge-393
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 88.5
+  source: Table 6
+  checked: false
+  notes: The column name Huge-393 is printed as in Table 6; the text does not define the 393. The teacher is not stated for this table.
+notes: Read arXiv v1. The paper also reports COCO object detection (Table 2) and the cited ImageNet baselines of Table 1 and Table 6 (MAE, MCMAE), which are not recorded. Table 1 gives 85.8 for the base model with 400 pre-training epochs and Table 6 gives 85.5 for the base model with 200, and both are recorded. The paper states that code and pre-trained models will be released at the link given in the code field.

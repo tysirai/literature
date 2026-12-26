@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Stabilizing Equilibrium Models by Jacobian Regularization
+  authors:
+  - Shaojie Bai
+  - Vladlen Koltun
+  - J. Zico Kolter
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.14342'
+  coverage: partial
+method: Jacobian regularization
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MDEQ + JR
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.1
+  source: Table 2
+  checked: false
+  notes: Mean of 5 runs, standard deviation 0.3, as Table 2 states.
+- dataset: ImageNet-1K
+  method: MDEQ-small + JR
+  protocol_stated: No extra data. Resolution 224. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MDEQ-large + JR
+  protocol_stated: No extra data. Resolution 224. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper applies Jacobian regularization to deep equilibrium networks on WikiText-103 language modeling and on CIFAR-10 and ImageNet classification; only the classification rows of Table 2 are recorded. Not recorded: the MDEQ baselines, the early-stopped rows and the convergence tables. Appendix A.3 says ImageNet images are rescaled to 224 x 244, while the rest of the paper says 224 x 224. The paper says its code is available at a hyperlink that is not printed as a URL, so code is null.'

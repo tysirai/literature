@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Convolutional Channel-Wise Competitive Learning for the Forward-Forward Algorithm
+  authors:
+  - Andreas Papachristodoulou
+  - Christos Kyrkou
+  - Stelios Timotheou
+  - Theocharis Theocharides
+  year: 2024
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v38i13.29369
+  arxiv: '2312.12668'
+method: CFSE-CwC
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CFSE CwC+Sf
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 78.11
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 21.89. Table 3 gives 40 training epochs for this value, while the text of the experiments gives 50 epochs for CIFAR-10.
+- dataset: CIFAR-100
+  method: CFSE CwC+Sf
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 51.23
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 48.77. This run uses three CFSE blocks, with the first two trained on 20 super-classes; Table 3 gives 150 epochs (700 for the Sf-predictor).
+notes: Read arXiv v1. The paper also reports MNIST and Fashion-MNIST test errors, which are not recorded. The non-backpropagation and backpropagation rows of Table 3 and the ablation rows of Table 1 are not recorded, as other methods and ablations. The CIFAR-10 epoch count differs between Table 3 (40) and the text (50).

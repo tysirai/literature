@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MixConv: Mixed Depthwise Convolutional Kernels'
+  authors:
+  - Mingxing Tan
+  - Quoc V. Le
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1907.09595'
+method: MixConv
+taxonomy:
+  task: image-classification
+code: https://github.com/tensorflow/tpu/tree/master/models/official/mnasnet/mixnet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MixNet-S
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 2
+  checked: false
+  notes: Input 224 x 224 x 3 as in the architecture figure (Figure 8). Trained with the MnasNet settings.
+- dataset: ImageNet-1K
+  method: MixNet-M
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 2
+  checked: false
+  notes: Input 224 x 224 x 3 as in the architecture figure (Figure 8). Trained with the MnasNet settings.
+- dataset: ImageNet-1K
+  method: MixNet-L
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 2
+  checked: false
+  notes: MixNet-M scaled up with depth multiplier 1.3. Trained with the MnasNet settings.
+notes: 'Read arXiv v3. Recorded: the three MixNet rows of the ImageNet table (Table 2), top-1 only. Not recorded: the baseline rows (MobileNet, ShuffleNet, ResNet, NASNet, DARTS and others), the top-5 values, the MobileNet ablation curves (Figures 4 to 6), the COCO detection results (Table 1) and the transfer learning results (Figure 9). The paper does not give the training length in epochs in the text.'

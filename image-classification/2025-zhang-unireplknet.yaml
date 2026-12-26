@@ -1,0 +1,100 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Scaling Up Your Kernels: Large Kernel Design in ConvNets Toward Universal Representations'
+  authors:
+  - Yiyuan Zhang
+  - Xiaohan Ding
+  - Xiangyu Yue
+  year: 2025
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2025.3600702
+  arxiv: '2410.08049'
+method: UniRepLKNet
+taxonomy:
+  task: image-classification
+code: https://github.com/AILab-CVC/UniRepLKNet
+weights: https://github.com/AILab-CVC/UniRepLKNet
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: UniRepLKNet-A
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: UniRepLKNet-F
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: UniRepLKNet-P
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: UniRepLKNet-N
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: UniRepLKNet-T
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: UniRepLKNet-S
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: UniRepLKNet-S at 384
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: UniRepLKNet-B at 384
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.4
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: UniRepLKNet-L at 384
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.9
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: UniRepLKNet-XL at 384
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained 90 epochs on ImageNet-22K, fine-tuned 30 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.0
+  source: Table 5
+  checked: false
+notes: 'Read arXiv v1. Table 5 is the ImageNet table: the UniRepLKNet rows are recorded, the ConvNeXt, FastViT, CoAtNet, SLaK, InternImage and other rows are not. The ImageNet-22K pre-trained models are the rows at 384 input (marked in the table); the 224 rows are ImageNet-1K only. Tables 2 and 3 are design ablations, Tables 6 and 7 (COCO, ADE20K) and the time-series, audio, video, point cloud and multimodal results are not recorded.'

@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Empirical Evaluation of Rectified Activations in Convolutional Network
+  authors:
+  - Bing Xu
+  - Naiyan Wang
+  - Tianqi Chen
+  - Mu Li
+  year: 2015
+  venue: null
+  doi: null
+  arxiv: '1505.00853'
+method: null
+taxonomy:
+  task: image-classification
+code: https://github.com/dmlc/mxnet/blob/master/example/notebooks/cifar-100.ipynb
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: NIN with ReLU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 87.55
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 0.1245. The paper prints the error as a fraction.
+- dataset: CIFAR-10
+  method: NIN with leaky ReLU (a = 100)
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 87.34
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 0.1266. The paper prints the error as a fraction.
+- dataset: CIFAR-10
+  method: NIN with leaky ReLU (a = 5.5)
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 88.8
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 0.1120. The paper prints the error as a fraction.
+- dataset: CIFAR-10
+  method: NIN with PReLU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 88.21
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 0.1179. The paper prints the error as a fraction.
+- dataset: CIFAR-10
+  method: NIN with RReLU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 88.81
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 0.1119. The paper prints the error as a fraction.
+- dataset: CIFAR-100
+  method: NIN with ReLU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 57.1
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 0.429. The paper prints the error as a fraction.
+- dataset: CIFAR-100
+  method: NIN with leaky ReLU (a = 100)
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 57.95
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 0.4205. The paper prints the error as a fraction.
+- dataset: CIFAR-100
+  method: NIN with leaky ReLU (a = 5.5)
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 59.58
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 0.4042. The paper prints the error as a fraction.
+- dataset: CIFAR-100
+  method: NIN with PReLU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 58.37
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 0.4163. The paper prints the error as a fraction.
+- dataset: CIFAR-100
+  method: NIN with RReLU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation.
+  protocol_id: null
+  metric: accuracy
+  value: 59.75
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 0.4025. The paper prints the error as a fraction.
+- dataset: CIFAR-100
+  method: Inception (from inception-3a) with RReLU
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 75.68
+  source: Section 3.1 (text)
+  checked: false
+notes: Read arXiv v2. The Network in Network rows are single-view runs without augmentation, one per activation. The RReLU result on a subset of the Batch Normalization Inception network (75.68%, from the text) is recorded. The multi-class log-loss of the NDSB network (Table 5) is not an accuracy and is not recorded. The code link is the CIFAR-100 reproduce code printed in footnote 3.

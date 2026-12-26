@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AutoFormer: Searching Transformers for Visual Recognition'
+  authors:
+  - Minghao Chen
+  - Houwen Peng
+  - Jianlong Fu
+  - Haibin Ling
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01205
+  arxiv: '2107.00651'
+method: AutoFormer
+taxonomy:
+  task: image-classification
+code: https://github.com/microsoft/AutoML
+weights: https://github.com/microsoft/AutoML
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: AutoFormer-tiny
+  protocol_stated: No extra data. Resolution 224. Supernet trained for 500 epochs, subnet not retrained.
+  protocol_id: null
+  metric: accuracy
+  value: 74.7
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: AutoFormer-small
+  protocol_stated: No extra data. Resolution 224. Supernet trained for 500 epochs, subnet not retrained.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: AutoFormer-base
+  protocol_stated: No extra data. Resolution 224. Supernet trained for 500 epochs, subnet not retrained.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 5
+  checked: false
+- dataset: ImageNet-1K
+  method: AutoFormer-S 384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 6
+  checked: false
+  notes: Fine-tuned at 384 x 384 from the ImageNet-pretrained checkpoint, as the caption of Table 6 states.
+- dataset: CIFAR-10
+  method: AutoFormer-S 384
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.1
+  source: Table 6
+  checked: false
+  notes: 'Transfer: fine-tuned from the ImageNet checkpoint at 384 x 384.'
+- dataset: CIFAR-100
+  method: AutoFormer-S 384
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 384.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.1
+  source: Table 6
+  checked: false
+  notes: 'Transfer: fine-tuned from the ImageNet checkpoint at 384 x 384.'
+notes: Read arXiv v1. The paper searches transformer architectures with a one-shot supernet, and the AutoFormer subnets of Table 5 inherit their weights from the supernet without retraining. The CNN and DeiT rows of Tables 5 and 6, the distillation result, the search-method comparison (Table 2) and the subnet fine-tuning ablation (Table 4) are not recorded.

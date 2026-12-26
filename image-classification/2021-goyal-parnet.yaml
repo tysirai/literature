@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: Non-deep Networks
+  authors:
+  - Ankit Goyal
+  - Alexey Bochkovskiy
+  - Jia Deng
+  - Vladlen Koltun
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2110.07641'
+method: ParNet
+taxonomy:
+  task: image-classification
+code: https://github.com/imankgoyal/NonDeepNetworks
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ParNet-S
+  protocol_stated: No extra data. Resolution 224. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.19
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ParNet-M
+  protocol_stated: No extra data. Resolution 224. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ParNet-L
+  protocol_stated: No extra data. Resolution 224. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.66
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ParNet-XL
+  protocol_stated: No extra data. Resolution 224. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.55
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ParNet-XL
+  protocol_stated: No extra data. Resolution 320. 10-crop test. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.72
+  source: Table 5
+  checked: false
+  notes: Last row of the boosting steps of Table 5, which are read as cumulative. The rows 78.97 (longer training) and 80.32 (resolution 320) are not recorded.
+- dataset: CIFAR-10
+  method: ParNet (1.3M)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.0
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 5.0. Depth 12, 1.3M parameters.
+- dataset: CIFAR-10
+  method: ParNet (15.5M)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.1
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 3.90. Depth 12, 15.5M parameters.
+- dataset: CIFAR-10
+  method: ParNet (35M)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.12
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 3.88. Depth 12, 35M parameters.
+- dataset: CIFAR-100
+  method: ParNet (1.3M)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.38
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 24.62. Depth 12, 1.3M parameters.
+- dataset: CIFAR-100
+  method: ParNet (15.5M)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.98
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 20.02. Depth 12, 15.5M parameters.
+- dataset: CIFAR-100
+  method: ParNet (35M)
+  protocol_stated: No extra data. Resolution 32. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.35
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 18.65. Depth 12, 35M parameters.
+notes: 'Read arXiv v1. Table 1 and Table 6 give the ParNet results on ImageNet, CIFAR-10 and CIFAR-100; the CIFAR values are printed as errors and are converted. Table 5 gives three boosting steps, of which the last (80.72) is recorded and the two earlier ones are not. Not recorded: the ResNet rows that the paper re-ran in its own regime, the COCO detection results (Table 4), the ablations (Tables 7 to 10) and the ensemble comparison (Table 9).'

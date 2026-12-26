@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DropBlock: A regularization method for convolutional networks'
+  authors:
+  - Golnaz Ghiasi
+  - Tsung-Yi Lin
+  - Quoc V. Le
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1810.12890'
+method: DropBlock
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + DropBlock (kp=0.9)
+  protocol_stated: No extra data. Resolution 224. Trained for 270 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.13
+  source: Table 1
+  checked: false
+  notes: Plus or minus 0.05 in the table.
+- dataset: ImageNet-1K
+  method: ResNet-50 + DropBlock (kp=0.9) + label smoothing (0.1)
+  protocol_stated: No extra data. Resolution 224. Trained for 290 epochs. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.35
+  source: Table 1
+  checked: false
+  notes: Plus or minus 0.05 in the table.
+- dataset: ImageNet-1K
+  method: AmoebaNet-B (6, 256) + DropBlock
+  protocol_stated: No extra data. Resolution 331. Trained for 340 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.52
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The paper reports the highest validation accuracy over the full training course, for the baselines and the DropBlock models. The dropout, DropPath, SpatialDropout, Cutout, AutoAugment and label smoothing rows of Table 1 and the AmoebaNet-B baseline are not recorded; the COCO and PASCAL VOC results (Tables 3 and 4) are not on this task.

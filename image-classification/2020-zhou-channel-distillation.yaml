@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Channel Distillation: Channel-Wise Attention for Knowledge Distillation'
+  authors:
+  - Zaida Zhou
+  - Chaoran Zhuge
+  - Xinwei Guan
+  - Wen Liu
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.01683'
+method: Channel Distillation
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + CD+GKD+EDT
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet-34. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.39
+  source: Table 1; Table 3
+  checked: false
+  notes: Printed as top-1 error 27.61. The teacher is the ResNet-34 of the paper, initialized with the weights trained on the training set.
+- dataset: CIFAR-100
+  method: ResNet-50 + CD+GKD+EDT
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-152. Trained for 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.37
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 18.63. The first convolution and the max pooling of ResNet are changed for 32 by 32 inputs, as the paper describes.
+notes: Read arXiv v1. The paper proposes channel distillation, which transfers the channel-wise attention of a teacher to a student, with a gradual knowledge distillation loss (GKD) and an early decay teacher strategy (EDT). The ablation rows of Tables 1 and 2, the other distillation methods of Table 3 (KD, FitNets, AT, RKD), the teachers and the student baselines are not recorded.

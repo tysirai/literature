@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: ConvNets Match Vision Transformers at Scale
+  authors:
+  - Samuel L. Smith
+  - Andrew Brock
+  - Leonard Berrada
+  - Soham De
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2310.16764'
+method: null
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: NFNet-F7+
+  protocol_stated: 'Extra data: JFT-4B. Resolution 480. Pre-trained for 8 epochs, fine-tuned for 50 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.3
+  source: Section 'Fine-tuned NFNets are competitive with Vision Transformers on ImageNet' (text)
+  checked: false
+- dataset: ImageNet-1K
+  method: NFNet-F7+ with RA
+  protocol_stated: 'Extra data: JFT-4B. Resolution 480. Pre-trained for 8 epochs, fine-tuned for 50 epochs with repeated augmentation.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.4
+  source: Section 'Fine-tuned NFNets are competitive with Vision Transformers on ImageNet' (text)
+  checked: false
+notes: Read arXiv v1. The paper pre-trains NFNet models on the JFT-4B dataset and fine-tunes them on ImageNet-1K; it has no results table for ImageNet, and only the two values printed in the text are recorded. The ImageNet top-1 error of all NFNet and ViT models in Figure 1 is a plot and is not read. The ViT values of Zhai et al. and Alabdulmohsin et al. and the NFNet-F5 value of Fort et al. are cited from other papers and are not recorded. The scaling results of Figures 2 and 3 (validation loss and optimal learning rate) are not recorded.

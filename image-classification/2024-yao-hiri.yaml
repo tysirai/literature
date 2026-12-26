@@ -1,0 +1,118 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HIRI-ViT: Scaling Vision Transformer With High Resolution Inputs'
+  authors:
+  - Ting Yao
+  - Yehao Li
+  - Yingwei Pan
+  - Tao Mei
+  year: 2024
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2024.3379457
+  arxiv: '2403.11999'
+  coverage: partial
+method: HIRI-ViT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: HIRI-ViT-S
+  protocol_stated: No extra data. Resolution 224. Distillation from the EMA teacher of the same network. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-S
+  protocol_stated: No extra data. Resolution 384. Distillation from the EMA teacher of the same network. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-S
+  protocol_stated: No extra data. Resolution 448. Distillation from the EMA teacher of the same network. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-B
+  protocol_stated: No extra data. Resolution 224. Distillation from the EMA teacher of the same network. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-B
+  protocol_stated: No extra data. Resolution 384. Distillation from the EMA teacher of the same network. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-B
+  protocol_stated: No extra data. Resolution 448. Distillation from the EMA teacher of the same network. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-L
+  protocol_stated: No extra data. Resolution 224. Distillation from the EMA teacher of the same network. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-L
+  protocol_stated: No extra data. Resolution 384. Distillation from the EMA teacher of the same network. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-L
+  protocol_stated: No extra data. Resolution 448. Distillation from the EMA teacher of the same network. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-S
+  protocol_stated: No extra data. Resolution 768. Distillation from the EMA teacher of the same network. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-B
+  protocol_stated: No extra data. Resolution 768. Distillation from the EMA teacher of the same network. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.1
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: HIRI-ViT-L
+  protocol_stated: No extra data. Resolution 768. Distillation from the EMA teacher of the same network. 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The paper proposes HIRI-ViT, a five-stage vision transformer with a high-resolution and a low-resolution branch for high-resolution inputs, trained with an EMA distillation strategy, and evaluates it on ImageNet-1K, COCO and ADE20K. The ImageNet-1K rows are those of Table 2 (224, 384 and 448 inputs) and Table 3 (768 inputs), twelve in all, which is the limit of 12 rows per test set. The 448 top-1 values of Table 2 are means over 10 runs with standard deviations 0.0278 (HIRI-ViT-S), 0.0137 (HIRI-ViT-B) and 0.0219 (HIRI-ViT-L). The rows of HRNet-W18, PVTv2-B2 and DaViT-Tiny with HIRI-ViT (Table 9), the detection, segmentation and ablation tables (Tables 4 to 8) are not recorded. The 768 rows of Table 3 are given with a training of 30 epochs in the text, not the 300 epochs of the main training.

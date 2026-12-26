@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficient Neural Architecture Search via Parameter Sharing
+  authors:
+  - Hieu Pham
+  - Melody Y. Guan
+  - Barret Zoph
+  - Quoc V. Le
+  - Jeff Dean
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1802.03268'
+method: ENAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ENAS + macro search space
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.77
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 4.23.
+- dataset: CIFAR-10
+  method: ENAS + macro search space + more channels
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.13
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 3.87.
+- dataset: CIFAR-10
+  method: ENAS + micro search space
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.46
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 3.54.
+- dataset: CIFAR-10
+  method: ENAS + micro search space + CutOut
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.11
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 2.89. With CutOut.
+notes: Read arXiv v2. The paper also reports Penn Treebank language modelling (Table 1, perplexity), which is not recorded. The baseline rows of Table 2 (DenseNet, NAS, NASNet-A and the others), the number of GPU days and the parameter counts of the baselines are not recorded.

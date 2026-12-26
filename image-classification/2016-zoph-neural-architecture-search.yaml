@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Neural Architecture Search with Reinforcement Learning
+  authors:
+  - Barret Zoph
+  - Quoc V. Le
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1611.01578'
+method: Neural Architecture Search
+taxonomy:
+  task: image-classification
+code: https://github.com/tensorflow/models
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Neural Architecture Search v1 no stride or pooling
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.5
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 5.50. Depth 15, 4.2M parameters.
+- dataset: CIFAR-10
+  method: Neural Architecture Search v2 predicting strides
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.99
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 6.01. Depth 20, 2.5M parameters.
+- dataset: CIFAR-10
+  method: Neural Architecture Search v3 max pooling
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.53
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.47. Depth 39, 7.1M parameters.
+- dataset: CIFAR-10
+  method: Neural Architecture Search v3 max pooling + more filters
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.35
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.65. Depth 39, 37.4M parameters.
+notes: Read arXiv v2. Table 1 gives the four rows of the method (the Neural Architecture Search rows with 15, 20, 39 and 39 layers) on the CIFAR-10 test set; the other rows of Table 1 are other models and are not recorded. The Penn Treebank results are not CIFAR results and are not recorded. The final training length is only stated as run until convergence, and the paper releases its code at the TensorFlow models repository as it says.

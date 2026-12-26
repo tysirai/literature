@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices'
+  authors:
+  - Xiangyu Zhang
+  - Xinyu Zhou
+  - Mengxiao Lin
+  - Jian Sun
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1707.01083'
+method: ShuffleNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ShuffleNet 2x (g = 3)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 26.3.
+- dataset: ImageNet-1K
+  method: ShuffleNet 2x (with SE, g = 3)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 24.7.
+- dataset: ImageNet-1K
+  method: ShuffleNet 1.5x (g = 3)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.5
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 28.5.
+- dataset: ImageNet-1K
+  method: ShuffleNet 1x (g = 8)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 67.6
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 32.4.
+- dataset: ImageNet-1K
+  method: ShuffleNet 0.5x (g = 4)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 58.4
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 41.6.
+- dataset: ImageNet-1K
+  method: ShuffleNet 0.5x (shallow, g = 3)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 57.2
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 42.8.
+notes: 'Read arXiv v2. The values are the ShuffleNet models of Table 5, which the paper compares with MobileNets; the 2x model with SE and the shallow 0.5x model are the paper''s own variants. Not recorded: the group and channel shuffle ablations (Tables 2 and 3), the comparison with other structure units trained by the paper (Table 4, whose ShuffleNet rows repeat Tables 2 and 5), the COCO detection results (Table 7), the inference times (Table 8) and the cited models of Tables 5 and 6. The paper prints no code link; the Caffe link in Table 6 belongs to GoogLeNet.'

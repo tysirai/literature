@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scaling White-Box Transformers for Vision
+  authors:
+  - Jinrui Yang
+  - Xianhang Li
+  - Druv Pai
+  - Yuyin Zhou
+  - Yi Ma
+  - Yaodong Yu
+  - Cihang Xie
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.20299'
+method: CRATE-α
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: CRATE-α-B/32
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-training and fine-tuning 91 epochs in total.'
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CRATE-α-B/16
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-training and fine-tuning 91 epochs in total.'
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CRATE-α-B/8
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-training and fine-tuning 91 epochs in total.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CRATE-α-L/32
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-training and fine-tuning 91 epochs in total.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CRATE-α-L/14
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-training and fine-tuning 91 epochs in total.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: CRATE-α-L/8
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Pre-training and fine-tuning 91 epochs in total.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 1
+  checked: false
+notes: Read arXiv v4. Table 1 (ImageNet-1K after ImageNet-21K pre-training, Base and Large sizes at three patch sizes) is recorded. The vanilla CRATE rows of the same table are results of the cited paper and are not recorded. Table 5 (pre-training with a larger patch size and fine-tuning with a smaller one, 83.7 and 84.2 on ImageNet-1K) is a variant of the same models and is not recorded. The Huge model (zero-shot ImageNet-1K accuracy 72.3 after DataComp1B pre-training), the downstream, segmentation and language results are not recorded. The project page given in the paper is not a code link.

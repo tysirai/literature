@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DENSER: deep evolutionary network structured representation'
+  authors:
+  - Filipe Assunção
+  - Nuno Lourenço
+  - Penousal Machado
+  - Bernardete Ribeiro
+  year: 2019
+  venue: Genetic Programming and Evolvable Machines
+  doi: 10.1007/s10710-018-9339-y
+  arxiv: '1801.01563'
+method: DENSER
+taxonomy:
+  task: image-classification
+code: null
+weights: http://github.com/fillassuncao/denser-models
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DENSER (fittest CNN)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.29
+  source: Section 4.5 (Discussion), text; the 10 best networks each trained 5 times, Section 4.4
+  checked: false
+  notes: Test-set data augmentation is applied for this value (not in protocol_stated).
+- dataset: CIFAR-10
+  method: DENSER (ensemble of the two fittest CNNs)
+  protocol_stated: No extra data. Resolution 32. Ensemble of 2 models. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.13
+  source: Section 4.5 (Discussion), text
+  checked: false
+- dataset: CIFAR-100
+  method: DENSER (fittest CNN)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.94
+  source: Section 4.4 and Section 4.5 (Discussion), text
+  checked: false
+  notes: The network was evolved on CIFAR-10 and re-trained on CIFAR-100 with the softmax layer changed to 100 units. The architecture was searched on another dataset and the network is trained from scratch on this one.
+- dataset: CIFAR-100
+  method: DENSER (ensemble of the two fittest CNNs)
+  protocol_stated: No extra data. Resolution 32. Ensemble of 2 models. 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.75
+  source: Section 4.4 and Section 4.5 (Discussion), text
+  checked: false
+  notes: The network was evolved on CIFAR-10 and re-trained on CIFAR-100 with the softmax layer changed to 100 units. The architecture was searched on another dataset and the network is trained from scratch on this one.
+notes: Read arXiv v3. Table 1 holds cited values of other methods and is not recorded; the MNIST and Fashion-MNIST results, the 77.51 ensemble of five trains on CIFAR-100 and the single-network values under other training policies (92.51, 93.37) are not recorded. The text gives 94.13 both for the best of five trains with test-set augmentation (Section 4.4) and for the ensemble of the two fittest networks (Section 4.5); the ensemble reading is used here, and the CIFAR-100 networks were evolved on CIFAR-10.

@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ULSAM: Ultra-Lightweight Subspace Attention Module for Compact Convolutional Neural Networks'
+  authors:
+  - Rajat Saini
+  - Nandan Kumar Jha
+  - Bedanta Das
+  - Sparsh Mittal
+  - C. Krishna Mohan
+  year: 2020
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv45572.2020.9093341
+  arxiv: '2006.15102'
+method: ULSAM
+taxonomy:
+  task: image-classification
+code: https://github.com/Nandan91/ULSAM
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MV1 1.0 + ULSAM (g=4)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.43
+  source: Table 7 (row 1.0 MV1 + ULSAM (g = 4))
+  checked: false
+  notes: Fewer parameters (3.9M, 517M FLOPs), ULSAM at positions 8:1, 9:1 and 11. Top-5 89.92 is not recorded.
+- dataset: ImageNet-1K
+  method: MV1 0.75 + ULSAM (g=4)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.81
+  source: Table 7 (row 0.75 MV1 + ULSAM (g = 4))
+  checked: false
+  notes: Fewer parameters (2.4M, 296M FLOPs), ULSAM at positions 8:1, 9:1 and 11. Top-5 88.43 is not recorded.
+- dataset: ImageNet-1K
+  method: MV1 0.50 + ULSAM (g=4)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 63.25
+  source: Table 7 (row 0.50 MV1 + ULSAM (g = 4))
+  checked: false
+  notes: Fewer parameters (1.2M, 136M FLOPs), ULSAM at positions 8:1, 9:1 and 11. Top-5 84.81 is not recorded.
+- dataset: ImageNet-1K
+  method: MV2 + ULSAM (g=4, 17:1)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.64
+  source: Table 6 (row MV2 + ULSAM 17:1, g = 4)
+  checked: false
+  notes: Additional parameters (3.4M, 300.01M FLOPs) over MV2 (vanilla) 71.25, Top-5 90.27 is not recorded.
+notes: 'Read arXiv v1. ULSAM is an attention module inserted into MobileNet-V1 (MV1) and MobileNet-V2 (MV2). From the ImageNet-1K tables only the g=4 rows are recorded: Table 7 for the MV1 models with fewer parameters and Table 6 for MV2 with ULSAM after layer 17. The other values of g, the positions in Tables 6 and 8, and the MV2 variants of Table 8 are ablations and are not recorded; the fine-grained results (Tables 9 to 12) are other test sets.'

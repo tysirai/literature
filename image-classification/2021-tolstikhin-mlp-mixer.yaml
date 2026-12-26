@@ -1,0 +1,137 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MLP-Mixer: An all-MLP Architecture for Vision'
+  authors:
+  - Ilya Tolstikhin
+  - Neil Houlsby
+  - Alexander Kolesnikov
+  - Lucas Beyer
+  - Xiaohua Zhai
+  - Thomas Unterthiner
+  - Jessica Yung
+  - Andreas Steiner
+  - Daniel Keysers
+  - Jakob Uszkoreit
+  - Mario Lucic
+  - Alexey Dosovitskiy
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2105.01601'
+method: MLP-Mixer
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/vision_transformer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Mixer-L/16 (ImageNet-21K)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 448. Mean of 3 runs. Pre-trained for 300 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.15
+  source: Table 2
+  checked: false
+  notes: 'Table 2 caption: the Mixer models are fine-tuned at resolution 448. Table 3 prints 83.91 for the same model at 448. Standard deviation below 0.1 as printed.'
+- dataset: ImageNet-1K
+  method: Mixer-H/14 (JFT-300M)
+  protocol_stated: 'Extra data: JFT-300M. Resolution 448. Mean of 3 runs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.94
+  source: Table 2
+  checked: false
+  notes: 'Table 2 caption: the Mixer models are fine-tuned at resolution 448. Standard deviation below 0.1 as printed.'
+- dataset: ImageNet-1K
+  method: Mixer-B/16 (ImageNet)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.44
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption).
+- dataset: ImageNet-1K
+  method: Mixer-L/16 (ImageNet)
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.76
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption).
+- dataset: ImageNet-1K
+  method: Mixer-B/16 (ImageNet-21K)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Mean of 3 runs. Pre-trained for 300 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.64
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption).
+- dataset: ImageNet-1K
+  method: Mixer-L/16 (ImageNet-21K)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224. Mean of 3 runs. Pre-trained for 300 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 82.89
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption). The text (footnote 2) gives 82.84 for this model at 224.
+- dataset: ImageNet-1K
+  method: Mixer-L/16 (ImageNet-21K, 448)
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 448. Mean of 3 runs. Pre-trained for 300 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.91
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption). Table 2 prints 84.15 for this model at 448.
+- dataset: ImageNet-1K
+  method: Mixer-B/16 (JFT-300M)
+  protocol_stated: 'Extra data: JFT-300M. Resolution 224. Mean of 3 runs. Pre-trained for 7 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption).
+- dataset: ImageNet-1K
+  method: Mixer-L/16 (JFT-300M, 7 epochs)
+  protocol_stated: 'Extra data: JFT-300M. Resolution 224. Mean of 3 runs. Pre-trained for 7 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.05
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption).
+- dataset: ImageNet-1K
+  method: Mixer-L/16 (JFT-300M, 14 epochs)
+  protocol_stated: 'Extra data: JFT-300M. Resolution 224. Mean of 3 runs. Pre-trained for 14 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.82
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption).
+- dataset: ImageNet-1K
+  method: Mixer-H/14 (JFT-300M, 14 epochs)
+  protocol_stated: 'Extra data: JFT-300M. Resolution 224. Mean of 3 runs. Pre-trained for 14 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.32
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption). Table 2 prints 87.94 for Mixer-H/14 at 448.
+- dataset: ImageNet-1K
+  method: Mixer-L/16 (JFT-300M, 14 epochs, 448)
+  protocol_stated: 'Extra data: JFT-300M. Resolution 448. Mean of 3 runs. Pre-trained for 14 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.78
+  source: Table 3
+  checked: false
+  notes: Mean of three fine-tuning runs, deviation below 0.15 as printed (Table 3 caption).
+notes: Read arXiv v4. The ReaL, Avg. 5 and VTAB-1k columns, the throughput and the ViT and BiT rows are not recorded. The Mixer-S/32, Mixer-S/16, Mixer-B/32 and Mixer-L/32 rows of Table 3 (JFT-300M, 5 or 7 epochs) are not recorded because of the limit of twelve rows for one test set. Mixer-L/16 pre-trained on ImageNet-21k is 84.15 in Table 2 at 448 and 83.91 in Table 3 at 448, and the text (footnote 2) gives 82.84 at 224 where Table 3 prints 82.89; the text value is not recorded.

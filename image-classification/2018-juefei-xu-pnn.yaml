@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Perturbative Neural Networks
+  authors:
+  - Felix Juefei-Xu
+  - Vishnu Naresh Boddeti
+  - Marios Savvides
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1806.01817'
+method: PNN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PNN-ResNet-50 (64 masks)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.05
+  source: Table 4 (also Table 6, 64 masks and batch size 10)
+  checked: false
+- dataset: ImageNet-1K
+  method: PNN-ResNet-18 (256 masks)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.84
+  source: Table 2 (also Table 1, 256 masks)
+  checked: false
+- dataset: ImageNet-1K
+  method: PNN-ResNet-50 (256 masks)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.23
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The paper proposes perturbative neural networks, in which the convolutions of a residual network are replaced by fixed random noise perturbation masks, and reports ImageNet-1K, ImageNet-100, CIFAR-10, MNIST and PASCAL VOC detection. The ImageNet-100 results, the detection results (Table 7), the noise study (Table 3) and the mask and batch-size studies (Tables 1, 5 and 6) are not recorded, and the ResNet and CNN rows that the paper cites from other works are not recorded.

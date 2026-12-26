@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Non-linear Convolution Filters for CNN-Based Learning
+  authors:
+  - Georgios Zoumpourlis
+  - Alexandros Doumanoglou
+  - Nicholas Vretos
+  - Petros Daras
+  year: 2017
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2017.510
+  arxiv: '1708.07038'
+method: Volterra-based convolution
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Volterra-based Wide ResNet
+  protocol_stated: No extra data. Resolution 32. 220 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.49
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 3.51.
+- dataset: CIFAR-100
+  method: Volterra-based Wide ResNet
+  protocol_stated: No extra data. Resolution 32. 220 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.76
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 18.24.
+notes: Read arXiv v1. The baseline Wide ResNet rows (3.62 and 18.29, trained by the authors) and the cited rows of Table 3 are not recorded. The paper uses no pre-training and no extra images; its training uses moderate augmentation (flipping, padding and random 32 x 32 crops). The weight visualisation of Section 5.4 has no values.

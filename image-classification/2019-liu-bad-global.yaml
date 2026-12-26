@@ -1,0 +1,92 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Bad Global Minima Exist and SGD Can Reach Them
+  authors:
+  - Shengchao Liu
+  - Dimitris Papailiopoulos
+  - Dimitris Achlioptas
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1906.02613'
+method: null
+taxonomy:
+  task: image-classification
+code: https://github.com/chao1224/BadGlobalMinima
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet-18, vanilla SGD
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.838
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.193 over the runs.
+- dataset: CIFAR-10
+  method: ResNet-18, DA
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.37
+  source: Table 2
+  checked: false
+  notes: DA is data augmentation. Standard deviation 0.115 over the runs.
+- dataset: CIFAR-10
+  method: ResNet-18, L2 regularization
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.352
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.055 over the runs. The table prints the L2 term as the symbol 2.
+- dataset: CIFAR-10
+  method: ResNet-18, momentum
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.2
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.176 over the runs.
+- dataset: CIFAR-10
+  method: ResNet-18, DA + L2 regularization
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.68
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.071 over the runs.
+- dataset: CIFAR-10
+  method: ResNet-18, DA + momentum
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.448
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.242 over the runs.
+- dataset: CIFAR-10
+  method: ResNet-18, L2 regularization + momentum
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.05
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.110 over the runs.
+- dataset: CIFAR-10
+  method: ResNet-18, DA + L2 regularization + momentum (SOTA SGD)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.324
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.086 over the runs.
+notes: Read arXiv v2. The paper studies how SGD fits random and true labels, and most of its test accuracies are shown in figures. The random-initialization rows of Table 2 (ResNet-18 on CIFAR-10) are recorded; the adversarial-initialization rows, where the model first fits random labels, are not. The other figures and the model distances are not accuracy values of the test set.

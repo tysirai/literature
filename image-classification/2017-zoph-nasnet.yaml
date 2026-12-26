@@ -1,0 +1,123 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Transferable Architectures for Scalable Image Recognition
+  authors:
+  - Barret Zoph
+  - Vijay Vasudevan
+  - Jonathon Shlens
+  - Quoc V. Le
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1707.07012'
+method: NASNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: NASNet-A (6 @ 768)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.59
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.41.
+- dataset: CIFAR-10
+  method: NASNet-A (6 @ 768) + cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.35
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.65.
+- dataset: CIFAR-10
+  method: NASNet-A (7 @ 2304)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.03
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.97.
+- dataset: CIFAR-10
+  method: NASNet-A (7 @ 2304) + cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.6
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.40.
+- dataset: CIFAR-10
+  method: NASNet-B (4 @ 1152)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.27
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.73.
+- dataset: CIFAR-10
+  method: NASNet-C (4 @ 640)
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.41
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.59.
+- dataset: ImageNet-1K
+  method: NASNet-A (5 @ 1538)
+  protocol_stated: No extra data. Resolution 299.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: NASNet-A (7 @ 1920)
+  protocol_stated: No extra data. Resolution 299.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: NASNet-A (6 @ 4032)
+  protocol_stated: No extra data. Resolution 331.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: NASNet-A (4 @ 1056)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: NASNet-B (4 @ 1536)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 72.8
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: NASNet-C (3 @ 960)
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 72.5
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v4. The cells are searched on CIFAR-10 and the cells are then trained from scratch on ImageNet; the CIFAR-10 values are means over 5 runs, as the Table 1 caption states. Not recorded: the object detection results on COCO (Table 4 and Section 4.3), the cited models of Tables 1 to 3, and the search costs and figures.'

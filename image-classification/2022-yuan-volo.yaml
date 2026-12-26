@@ -1,0 +1,112 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VOLO: Vision Outlooker for Visual Recognition'
+  authors:
+  - Li Yuan
+  - Qibin Hou
+  - Zihang Jiang
+  - Jiashi Feng
+  - Shuicheng Yan
+  year: 2022
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2022.3206108
+  arxiv: '2106.13112'
+method: VOLO
+taxonomy:
+  task: image-classification
+code: https://github.com/sail-sg/volo
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: VOLO-D1
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: VOLO-D1384
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs, then fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 4
+  checked: false
+  notes: Table 7 gives 85.4 for VOLO-D1 at test size 384; see the notes of the paper file.
+- dataset: ImageNet-1K
+  method: VOLO-D2
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: VOLO-D2384
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs, then fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: VOLO-D3
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: VOLO-D3448
+  protocol_stated: No extra data. Resolution 448. Trained for 300 epochs, then fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: VOLO-D4
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: VOLO-D4448
+  protocol_stated: No extra data. Resolution 448. Trained for 300 epochs, then fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.8
+  source: Table 4
+  checked: false
+  notes: Table 7 gives 86.7 for VOLO-D4 at test size 448; see the notes of the paper file.
+- dataset: ImageNet-1K
+  method: VOLO-D5
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: VOLO-D5448
+  protocol_stated: No extra data. Resolution 448. Trained for 300 epochs, then fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.0
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: VOLO-D5512
+  protocol_stated: No extra data. Resolution 512. Trained for 300 epochs, then fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 87.1
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. The paper proposes VOLO and reports ImageNet-1K results for five sizes at the test sizes of Table 4; the higher-resolution rows are fine-tuned for 30 epochs. Semantic segmentation, the ablations and the ImageNet-Real and ImageNet-V2 columns are not recorded. Table 7 gives 85.4 (VOLO-D1 at 384) and 86.7 (VOLO-D4 at 448) where Table 4 gives 85.2 and 86.8; the Table 4 values are recorded, and the Table 7 values are only named here.

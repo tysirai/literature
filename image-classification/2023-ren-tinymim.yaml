@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TinyMIM: An Empirical Study of Distilling MIM Pre-trained Models'
+  authors:
+  - Sucheng Ren
+  - Fangyun Wei
+  - Zheng Zhang
+  - Han Hu
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.00359
+  arxiv: '2301.01296'
+method: TinyMIM
+taxonomy:
+  task: image-classification
+code: https://github.com/OliverRensu/TinyMIM
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: TinyMIM ViT-T
+  protocol_stated: No extra data. Resolution 224. Distillation from TinyMIM ViT-S. 300 pre-training epochs and 200 fine-tuning epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 3 (Tiny-size models, TinyMIM (Ours) row)
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyMIM ViT-T (fine-tuned with knowledge distillation)
+  protocol_stated: No extra data. Resolution 224. Distillation from TinyMIM ViT-S. 300 pre-training epochs and 1000 fine-tuning epochs with DeiT-style knowledge distillation (teacher not named).
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 3 (Tiny-size models, TinyMIM* (Ours) row)
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyMIM ViT-S
+  protocol_stated: No extra data. Resolution 224. Distillation from TinyMIM ViT-B. 300 pre-training epochs and 200 fine-tuning epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 3 (Small-size models, TinyMIM (Ours) row)
+  checked: false
+- dataset: ImageNet-1K
+  method: TinyMIM ViT-B
+  protocol_stated: No extra data. Resolution 224. Distillation from MAE ViT-L. 300 pre-training epochs and 100 fine-tuning epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 3 (Base-size models, TinyMIM (Ours) row)
+  checked: false
+notes: Read arXiv v1. Table 3 gives 300 pre-training epochs for the TinyMIM rows, while Section 4.1 describes a 100-epoch schedule; the value of Table 3 is recorded. Only the TinyMIM rows of Table 3 are recorded. The rows of the cited methods, the robustness table (Table 4), the ablations (Tables 5 to 7, 10 and 11) and the distillation-strategy comparison (Tables 8 and 9) are not recorded. The TinyMIM ViT-T row of Table 1 repeats the starred value and is not counted again.

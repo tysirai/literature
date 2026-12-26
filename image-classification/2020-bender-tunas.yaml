@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: Can Weight Sharing Outperform Random Architecture Search? An Investigation With TuNAS
+  authors:
+  - Gabriel Bender
+  - Hanxiao Liu
+  - Bo Chen
+  - Grace Chu
+  - Shuyang Cheng
+  - Pieter-Jan Kindermans
+  - Quoc V. Le
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.01433
+  arxiv: '2008.06120'
+method: TuNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/google-research/tree/master/tunas
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: TuNAS (ProxylessNAS space, 90 epochs)
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 4 (row TuNAS (90 epochs))
+  checked: false
+  notes: Standard deviation 0.1 over the five runs.
+- dataset: ImageNet-1K
+  method: TuNAS (ProxylessNAS-Enlarged space, 90 epochs)
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 5 (row TuNAS (90 epochs))
+  checked: false
+  notes: Standard deviation 0.2 over the five runs.
+- dataset: ImageNet-1K
+  method: TuNAS (MobileNetV3-Like space, 90 epochs)
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 6 (row TuNAS (90 epochs))
+  checked: false
+  notes: Standard deviation 0.2 over the five runs.
+- dataset: ImageNet-1K
+  method: TuNAS (MobileNetV3-Like space, 360 epochs)
+  protocol_stated: No extra data. Resolution 224. Mean of 5 runs. Trained for 360 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.4
+  source: Table 6 (row TuNAS (360 epochs))
+  checked: false
+  notes: Standard deviation 0.1 over the five runs.
+notes: 'Read arXiv v1. Only the TuNAS rows of Tables 4 to 6 are recorded: the ProxylessNAS and MobileNetV2 reproductions, the random search baselines, the validation accuracies, the COCO detection results (Table 7) and the ablations are not recorded. Each value is the test accuracy of the mean of five repeated searches; the test set is the ImageNet validation set, as the paper states.'

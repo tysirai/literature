@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: Single Path One-Shot Neural Architecture Search with Uniform Sampling
+  authors:
+  - Zichao Guo
+  - Xiangyu Zhang
+  - Haoyuan Mu
+  - Wen Heng
+  - Zechun Liu
+  - Yichen Wei
+  - Jian Sun
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1904.00420'
+method: Single Path One-Shot
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SPOS (block search)
+  protocol_stated: No extra data. Resolution 224. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 4, row block search (319M FLOPs); Table 3, row ours (fully-equipped)
+  checked: false
+- dataset: ImageNet-1K
+  method: SPOS (block and channel search)
+  protocol_stated: No extra data. Resolution 224. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.7
+  source: Table 4, row block search + channel search (328M FLOPs); Section 4 text (74.7% acc.)
+  checked: false
+notes: Read arXiv v4. The architectures are searched on ImageNet and trained for 240 epochs after a supernet trained for 120 epochs. Table 5 (architectures searched under the FLOPs and latency of FBNet and ProxylessNAS, with columns for the same FLOPs and the same latency) is not recorded because its column headers are not clear in the text. The search space and channel ablations of Tables 3 and 4, the quantization results of Table 6 and the search cost of Table 7 are not recorded.

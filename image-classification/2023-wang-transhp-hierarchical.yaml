@@ -1,0 +1,77 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TransHP: Image Classification with Hierarchical Prompting'
+  authors:
+  - Wenhao Wang
+  - Yifan Sun
+  - Wei Li
+  - Yi Yang
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2304.06385'
+method: TransHP
+taxonomy:
+  task: image-classification
+code: https://github.com/WangWenhao0716/TransHP
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Lightweight transformer + TransHP
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.65
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16 + TransHP
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.51
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L/16 + TransHP
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S + TransHP
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.55
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-B + TransHP
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.35
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: Lightweight transformer + TransHP
+  protocol_stated: No extra data. Resolution not stated. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.09
+  source: Table 2
+  checked: false
+- dataset: CIFAR-100
+  method: Lightweight transformer + TransHP
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. 300 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.85
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v5. The ImageNet rows are the TransHP rows of Tables 3 and 4 (the lightweight transformer baseline of the paper is the first row; the other four are standard backbones); the CIFAR-100 rows are the TransHP rows of Table 2. The ImageNet hierarchical labels come from WordNet, and the CIFAR-100 coarse labels from its 20 superclasses. Table 3 notes that the reproduced ViT-B/16 and ViT-L/16 baselines are slightly below the values of the original paper (77.91 and 76.53). Not recorded: the reduced-data ImageNet results (Table 5), the iNaturalist and DeepFashion values (Table 2 and Table 4), the Guided and HiMulConE rows (other methods), and the ablations (Table 7 and Figure 4).'

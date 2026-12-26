@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Mimicking Ensemble Learning with Deep Branched Networks
+  authors:
+  - Byungju Kim
+  - Youngsoo Kim
+  - Yeakang Lee
+  - Junmo Kim
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1702.06376'
+method: Branched ResNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Branched ResNet
+  protocol_stated: No extra data. Resolution not stated. Ensemble of 2 branches. Training 95 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.19
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.81. Ensemble row of Table 3, the final result of the network without test augmentation.
+- dataset: ImageNet-1K
+  method: Branched ResNet-LS
+  protocol_stated: No extra data. Resolution not stated. Ensemble of 2 branches. Training 95 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.69
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.31. Ensemble row of Table 3, the final result of the network with label smoothing, without test augmentation.
+notes: Read the arXiv copy downloaded on 2026-12-26. Table 2 gives top-5 errors (3.86 and 3.72), which are not recorded, and the per-branch top-1 errors of Table 3 are not recorded. The text says the top-5 error in Table 2 is described as top-5 error and Table 3 as top-1 error, so the two tables of one network measure different errors; the recorded values are the top-1 ones of Table 3. The paper names no link to code.

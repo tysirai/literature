@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EfficientFormer: Vision Transformers at MobileNet Speed'
+  authors:
+  - Yanyu Li
+  - Geng Yuan
+  - Yang Wen
+  - Ju Hu
+  - Georgios Evangelidis
+  - Sergey Tulyakov
+  - Yanzhi Wang
+  - Jian Ren
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2206.01191'
+method: EfficientFormer
+taxonomy:
+  task: image-classification
+code: https://github.com/snap-research/EfficientFormer
+weights: https://github.com/snap-research/EfficientFormer
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EfficientFormer-L1
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormer-L1
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 1000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormer-L3
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientFormer-L7
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 1
+  checked: false
+notes: Read arXiv v5. The paper proposes EfficientFormer, and its rows are the four EfficientFormer models of Table 1, with the two training lengths of EfficientFormer-L1 printed in the same cell. The cited models of Table 1 are not recorded, and the top-1 values of the other tables are not in this record. The detection and segmentation results of Table 2, the ablations of Tables 3 to 5 and the latency results are not recorded. The paper gives the RegNetY-16GF teacher as pretrained on ImageNet, which is not extra data for the student.

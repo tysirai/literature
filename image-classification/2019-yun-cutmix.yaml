@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CutMix: Regularization Strategy to Train Strong Classifiers With Localizable Features'
+  authors:
+  - Sangdoo Yun
+  - Dongyoon Han
+  - Sanghyuk Chun
+  - Seong Joon Oh
+  - Youngjoon Yoo
+  - Junsuk Choe
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00612
+  arxiv: '1905.04899'
+method: CutMix
+taxonomy:
+  task: image-classification
+code: https://github.com/clovaai/CutMix-PyTorch
+weights: https://github.com/clovaai/CutMix-PyTorch
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + CutMix
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 21.40.
+- dataset: ImageNet-1K
+  method: ResNet-101 + CutMix
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.83
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 20.17.
+- dataset: ImageNet-1K
+  method: ResNeXt-101 + CutMix
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.53
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 19.47.
+- dataset: CIFAR-10
+  method: PyramidNet-200 + CutMix
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.12
+  source: Table 7
+  checked: false
+  notes: Printed as top-1 error 2.88.
+- dataset: CIFAR-100
+  method: PyramidNet-200 + CutMix
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.53
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 14.47.
+- dataset: CIFAR-100
+  method: PyramidNet-110 + CutMix
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.03
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 17.97.
+- dataset: CIFAR-100
+  method: ResNet-110 + CutMix
+  protocol_stated: No extra data. Resolution 32. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.89
+  source: Table 6
+  checked: false
+  notes: Printed as top-1 error 20.11.
+notes: 'Read arXiv v2. Recorded are the CutMix rows of Tables 3 to 7, one per backbone; the ImageNet values are top-1 errors converted to accuracy. Not recorded: the baselines and the other regularizers of the tables, Feature CutMix (Table 3), CutMix with ShakeDrop (Table 5), the ablations (Table 8), and the localization, transfer, robustness and out-of-distribution results (Tables 9 to 12). The paper reports the best performance during training on ImageNet, and the averages of three runs on the CIFAR-100 comparison of Table 5.'

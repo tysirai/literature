@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MVP: Multimodality-guided Visual Pre-training'
+  authors:
+  - Longhui Wei
+  - Lingxi Xie
+  - Wengang Zhou
+  - Houqiang Li
+  - Qi Tian
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2203.05175'
+method: MVP
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B/16 + MVP
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-L/16 + MVP
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The baselines of Table 1 (DINO, BEiT, MAE, PeCo, MaskFeat) are not recorded, and so are the linear probe accuracy (75.4) and the ADE20K results (Table 2) and the ablations. The CLIP vision branch that gives the targets is trained on 400 million image-text pairs according to the paper; it is a frozen target model, so its data is treated as teacher data and not as extra data.

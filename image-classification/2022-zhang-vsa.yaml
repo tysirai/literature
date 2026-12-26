@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VSA: Learning Varied-Size Window Attention in Vision Transformers'
+  authors:
+  - Qiming Zhang
+  - Yufei Xu
+  - Jing Zhang
+  - Dacheng Tao
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.08446'
+method: VSA
+taxonomy:
+  task: image-classification
+code: https://github.com/ViTAE-Transformer/ViTAE-VSA
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Swin-T+VSA
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViTAEv2-S1+VSA
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-T+VSA, 384 input
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-T+VSA, 480 input
+  protocol_stated: No extra data. Resolution 480.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-S+VSA
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 1
+  checked: false
+  notes: Table S1 of the supplement gives 83.6 for the same model and setting; both values are recorded.
+- dataset: ImageNet-1K
+  method: Swin-S+VSA
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table S1
+  checked: false
+  notes: Table 1 gives 83.8 for the same model and setting; both values are recorded.
+- dataset: ImageNet-1K
+  method: Swin-B+VSA
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViTAEv2-48M1+VSA
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table S1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViTAEv2-48M1+VSA
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table S1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViTAEv2-B1+VSA
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.2
+  source: Table S1
+  checked: false
+  notes: The text under Table S1 gives the same 86.2 for the full window version of ViTAEv2-B.
+notes: Read arXiv v2. The supplement gives Swin-S+VSA at 83.6 (Table S1) and 83.8 (Table 1), both recorded. The baselines of Table 1, the ImageNet Real columns, the top-5 values, the detection and segmentation results and the ablations are not recorded. The 384 and 480 rows of Swin-T are the only other resolutions in Table 1, and the paper gives no epoch count for them.

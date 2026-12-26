@@ -1,0 +1,146 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Tokens-to-Token ViT: Training Vision Transformers from Scratch on ImageNet'
+  authors:
+  - Li Yuan
+  - Yunpeng Chen
+  - Tao Wang
+  - Weihao Yu
+  - Yujun Shi
+  - Zihang Jiang
+  - Francis E. H. Tay
+  - Jiashi Feng
+  - Shuicheng Yan
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00060
+  arxiv: '2101.11986'
+method: T2T-ViT
+taxonomy:
+  task: image-classification
+code: https://github.com/yitu-opensource/T2T-ViT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: T2T-ViT-14
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 2, Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViTt-14
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViT-19
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViTt-19
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViT-24
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 2, Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViTt-24
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViT-14384
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViT-7
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.7
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViT-7-Distilled
+  protocol_stated: No extra data. Resolution 224. Distillation from a teacher model, as in DeiT. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.1
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViT-12
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: T2T-ViT-12-Distilled
+  protocol_stated: No extra data. Resolution 224. Distillation from a teacher model, as in DeiT. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 4
+  checked: false
+- dataset: CIFAR-10
+  method: T2T-ViT-14
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. 60 epochs of fine-tuning.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table 5
+  checked: false
+- dataset: CIFAR-10
+  method: T2T-ViT-19
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. 60 epochs of fine-tuning.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.3
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: T2T-ViT-14
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. 60 epochs of fine-tuning.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: T2T-ViT-19
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution not stated. 60 epochs of fine-tuning.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.0
+  source: Table 5
+  checked: false
+notes: Read arXiv v3. The fine-tuned CIFAR results of Table 5 start from ImageNet-trained models and are recorded with that extra data. The ViT, DeiT, ResNet, PiT and MobileNet baselines, the CNN-to-ViT transfer study (Table 6), the T2T ablations (Table 7) and the MobileNet rows of Table 4 are not recorded. The 384 model has no stated training length.

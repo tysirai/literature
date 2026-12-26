@@ -1,0 +1,124 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'XCiT: Cross-Covariance Image Transformers'
+  authors:
+  - Alaaeldin El-Nouby
+  - Hugo Touvron
+  - Mathilde Caron
+  - Piotr Bojanowski
+  - Matthijs Douze
+  - Armand Joulin
+  - Ivan Laptev
+  - Natalia Neverova
+  - Gabriel Synnaeve
+  - Jakob Verbeek
+  - Hervé Jegou
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.09681'
+method: XCiT
+taxonomy:
+  task: image-classification
+code: https://github.com/facebookresearch/xcit
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: XCiT-S12/16 @224
+  protocol_stated: No extra data. Resolution 224. Distillation from a convolutional teacher. Training 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-S12/16 @384
+  protocol_stated: No extra data. Resolution 384. Distillation from a convolutional teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-S12/8 @384
+  protocol_stated: No extra data. Resolution 384. Distillation from a convolutional teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-S24/16 @224
+  protocol_stated: No extra data. Resolution 224. Distillation from a convolutional teacher. Training 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-S24/16 @384
+  protocol_stated: No extra data. Resolution 384. Distillation from a convolutional teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-S24/8 @384
+  protocol_stated: No extra data. Resolution 384. Distillation from a convolutional teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-M24/16 @224
+  protocol_stated: No extra data. Resolution 224. Distillation from a convolutional teacher. Training 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-M24/16 @384
+  protocol_stated: No extra data. Resolution 384. Distillation from a convolutional teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-M24/8 @384
+  protocol_stated: No extra data. Resolution 384. Distillation from a convolutional teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-L24/16 @224
+  protocol_stated: No extra data. Resolution 224. Distillation from a convolutional teacher. Training 400 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-L24/16 @384
+  protocol_stated: No extra data. Resolution 384. Distillation from a convolutional teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: XCiT-L24/8 @384
+  protocol_stated: No extra data. Resolution 384. Distillation from a convolutional teacher.
+  protocol_id: null
+  metric: accuracy
+  value: 86.0
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. Table 2 is the main ImageNet comparison and its twelve XCiT rows are recorded. Table 1 gives the same family with other settings (the non-distilled 224 rows and the smaller models N12, T12 and T24), which are not recorded to keep the main table within 12 rows; the rows marked as fine-tuned at 384 are fine-tuned, a step the paper does not give a length for. Evaluation uses a crop ratio of 1.0. The ImageNet-V2 column, the self-supervised results (Table 3), the ablations (Table 4) and the transfer and dense prediction results are not recorded.

@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Distance-Aware Muon: Adaptive Step Scaling for Normalized Optimization'
+  authors:
+  - Yury Demidovich
+  - Abhishek Chakraborty
+  - Grigory Malinovsky
+  - Angelia Nedić
+  - Peter Richtárik
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.18999'
+  coverage: partial
+method: Distance-Aware Muon
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-32 + DF-Muon
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 52.96
+  source: Table 13
+  checked: false
+  notes: Test accuracy, mean over seeds 42, 1337 and 2024; standard deviation 0.54. Training is 2000 optimizer steps with batch size 128, not epochs.
+- dataset: CIFAR-100
+  method: ResNet-32 + DA-Muon
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 52.91
+  source: Table 13
+  checked: false
+  notes: Test accuracy, mean over seeds 42, 1337 and 2024; standard deviation 0.26. Training is 2000 optimizer steps with batch size 128, not epochs.
+- dataset: CIFAR-100
+  method: ResNet-32 + SC-Muon
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 52.47
+  source: Table 13
+  checked: false
+  notes: Test accuracy, mean over seeds 42, 1337 and 2024; standard deviation 0.65. Training is 2000 optimizer steps with batch size 128, not epochs.
+notes: 'Read arXiv v1. The recorded values are the test accuracies of the three proposed optimizers with CIFAR-style ResNet-32 on CIFAR-100 (Table 13, Appendix D.5). Not recorded: the best-over-epochs top-1 accuracies of ViT-Tiny on CIFAR-100 (Table 2 and Appendix D.4), which are the best epoch and not a final model, the AdamW rows, and the GPT and NanoGPT language modeling results. The abstract calls the first method Distance-Adaptive Muon, while the title and the tables write Distance-Aware Muon.'

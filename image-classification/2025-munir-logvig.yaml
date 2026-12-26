@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Multi-Scale High-Resolution Logarithmic Grapher Module for Efficient Vision GNNs
+  authors:
+  - Mustafa Munir
+  - Alex Zhang
+  - Radu Marculescu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2510.13740'
+method: LogViG
+taxonomy:
+  task: image-classification
+code: https://github.com/mmunir127/LogViG-Official
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Ti-LogViG
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Mean of 4 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 3
+  notes: Mean of four runs, standard deviation 0.2.
+  checked: false
+- dataset: ImageNet-1K
+  method: S-LogViG
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Mean of 4 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 3
+  notes: Mean of four runs, standard deviation 0.1.
+  checked: false
+- dataset: ImageNet-1K
+  method: B-LogViG
+  protocol_stated: No extra data. Resolution 224. Distillation from RegNetY-16GF. Mean of 4 runs. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 3
+  notes: Mean of four runs, standard deviation 0.1.
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-26. Table 3 gives the ImageNet-1K top-1 of the three LogViG sizes, each the mean of four runs. The ADE20K segmentation (Table 4), the deeper and wider Ti-LogViG comparison (Table 5), the ablation of graph construction (Table 6) and the cited values of the other models in Table 3 are not recorded. The code link is printed in the abstract; no weights link is printed.

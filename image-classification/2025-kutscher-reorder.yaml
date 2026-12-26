@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: REOrdering Patches Improves Vision Models
+  authors:
+  - Declan Kutscher
+  - David M. Chan
+  - Yutong Bai
+  - Trevor Darrell
+  - Ritwik Gupta
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2505.23751'
+method: REOrder
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Transformer-XL + REOrder
+  protocol_stated: No extra data. Resolution 224. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.4
+  source: Section D.1, Table 3
+  checked: false
+  notes: Row-major patch order as the starting prior. Baseline without REOrder is 60.80 (not recorded).
+- dataset: ImageNet-1K
+  method: Transformer-XL + REOrder
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 63.34
+  source: Section D.1 (text)
+  checked: false
+  notes: Text only, not in a table. Row-major patch order as the starting prior. Baseline without REOrder is 61.20 (not recorded).
+notes: 'Read arXiv v3. The method learns a patch order for sequence models (Transformer-XL, Longformer, Mamba as ARM, ViT) with a Plackett-Luce policy trained by REINFORCE. Only the Transformer-XL values printed in the text and in Table 3 are recorded: the gains of the other models are given in the text as points and in Figure 5 as a plot. Not recorded: the ARM values of its initialization variants (58.25, 58.58, 53.42 in the appendix), the static and random permutation runs (Table 4), the run without flips (Table 5, where the numbers of the rows are hard to assign), and the row-major baselines. The paper says that the 300-epoch row gain is 1.19 points, but its own numbers 60.80 and 61.20 differ by 0.40.'

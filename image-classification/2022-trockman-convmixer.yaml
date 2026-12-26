@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Patches Are All You Need?
+  authors:
+  - Asher Trockman
+  - J. Zico Kolter
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2201.09792'
+method: ConvMixer
+taxonomy:
+  task: image-classification
+code: https://github.com/locuslab/convmixer
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ConvMixer-1536/20
+  protocol_stated: No extra data. Resolution 224. Trained for 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.37
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvMixer-768/32
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.16
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The two ConvMixer models of the main table (Table 1) are recorded. Table 2 gives the same ConvMixer-1536/20 at 82.20 with the A1 regularization hyperparameters of Wightman et al. (2021), which is not recorded here, and the cited models of Table 2 are not recorded. The CIFAR-10 values of Appendix B are a design-parameter study (Table 4) and are not recorded. The paper also reports throughput, which is not a result of this topic.

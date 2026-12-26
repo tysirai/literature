@@ -1,0 +1,106 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AMD: Automatic Multi-step Distillation of Large-scale Vision Models'
+  authors:
+  - Cheng Han
+  - Qifan Wang
+  - Sohail A. Dianat
+  - Majid Rabbani
+  - Raghuveer M. Rao
+  - Yi Fang
+  - Qiang Guan
+  - Lifu Huang
+  - Dongfang Liu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.04208'
+method: AMD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ViT-Tiny (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone. Mean of 5 runs. 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.83
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: ViT-Small (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone. Mean of 5 runs. 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.12
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: ViT-Base (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone. Mean of 5 runs. 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.52
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: Swin-Base (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone. Mean of 5 runs. 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.02
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-Tiny (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone. Mean of 5 runs. 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.1
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-Small (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone. Mean of 5 runs. 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.17
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ViT-Base (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone. Mean of 5 runs. 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.19
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: Swin-Base (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone. Mean of 5 runs. 160 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.55
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-Base (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone.
+  protocol_id: null
+  metric: accuracy
+  value: 72.27
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-Base (10%) + AMD
+  protocol_stated: No extra data. Resolution 224. Distillation from the 100% teacher of the same backbone.
+  protocol_id: null
+  metric: accuracy
+  value: 76.81
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The rows are the 10% students of AMD in Tables 1 and 2; the CIFAR values are means of five runs, and the standard deviations printed in Table 1 are 0.32, 0.34, 0.38 and 0.31 (CIFAR-10) and 0.30, 0.33, 0.37 and 0.28 (CIFAR-100). The ImageNet deviations printed in Table 2 are 0.22 (ViT-Base) and 0.21 (Swin-Base). The baseline rows (KD, CRD, DKD, ADKD, TAKD, DGKD) and the rows of MMD, the manual multi-step variant that the paper compares with, are not recorded, nor are the teacher rows and the CNN results of the supplementary material.

@@ -1,0 +1,111 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Progressive Differentiable Architecture Search: Bridging the Depth Gap Between Search and Evaluation'
+  authors:
+  - Xin Chen
+  - Lingxi Xie
+  - Jun Wu
+  - Qi Tian
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00138
+  arxiv: '1904.12760'
+method: P-DARTS
+taxonomy:
+  task: image-classification
+code: https://github.com/chenxin061/pdarts
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: P-DARTS CIFAR10 + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.50. Searched on CIFAR-10.
+- dataset: CIFAR-10
+  method: P-DARTS CIFAR100 + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.38
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.62. Searched on CIFAR-100 and evaluated on CIFAR-10 (transferred architecture).
+- dataset: CIFAR-10
+  method: P-DARTS CIFAR10 (large) + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.75
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.25. Searched on CIFAR-10, larger evaluation network (10.5M parameters).
+- dataset: CIFAR-10
+  method: P-DARTS CIFAR100 (large) + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.57
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.43. Searched on CIFAR-100 and evaluated on CIFAR-10 (transferred), larger evaluation network (11.0M parameters).
+- dataset: CIFAR-100
+  method: P-DARTS CIFAR10 + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.45
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 16.55. Searched on CIFAR-10 and evaluated on CIFAR-100 (transferred architecture).
+- dataset: CIFAR-100
+  method: P-DARTS CIFAR100 + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.08
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 15.92. Searched on CIFAR-100.
+- dataset: CIFAR-100
+  method: P-DARTS CIFAR10 (large) + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.73
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 15.27. Searched on CIFAR-10 and evaluated on CIFAR-100 (transferred), larger evaluation network.
+- dataset: CIFAR-100
+  method: P-DARTS CIFAR100 (large) + cutout
+  protocol_stated: No extra data. Resolution 32. 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.36
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 14.64. Searched on CIFAR-100, larger evaluation network.
+- dataset: ImageNet-1K
+  method: P-DARTS (searched on CIFAR10)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.4. Architecture searched on CIFAR-10, trained on ImageNet.
+- dataset: ImageNet-1K
+  method: P-DARTS (searched on CIFAR100)
+  protocol_stated: No extra data. Resolution 224. 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.7. Architecture searched on CIFAR-100, trained on ImageNet.
+notes: 'Read arXiv v1. Recorded: the four P-DARTS rows of the CIFAR-10 and CIFAR-100 columns of Table 1 and the two P-DARTS rows of Table 2 (ImageNet, mobile setting). Not recorded: the cited NAS rows, the search costs, the stage-wise and ablation results (Figures 3 and 4, Table 3) and the DARTS rows. The text extraction of Table 1 shifts its rows, so the values were checked against the rendered page.'

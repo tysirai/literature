@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: On the importance of normalisation layers in deep learning with piecewise linear activation units
+  authors:
+  - Zhibin Liao
+  - Gustavo Carneiro
+  year: 2016
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv.2016.7477624
+  arxiv: '1508.00330'
+method: MIM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: MIM
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.48
+  source: Table 3 (same value in Table 2)
+  checked: false
+  notes: Printed as top-1 error 8.52. Standard deviation 0.20 over five runs.
+- dataset: CIFAR-100
+  method: MIM
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.8
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 29.20. Standard deviation 0.20 over five runs.
+notes: Read arXiv v2. Only CIFAR-10 and CIFAR-100 are recorded; MNIST and SVHN results (Tables 5 and 6) are not. The CIFAR-10 value is the same in Table 2 (last row) and Table 3. The NIN baselines with ReLU and maxout (Table 2) are not recorded, and the models are trained without data augmentation.

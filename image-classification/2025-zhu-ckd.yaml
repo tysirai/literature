@@ -1,0 +1,128 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CKD: Contrastive Knowledge Distillation From a Sample-Wise Perspective'
+  authors:
+  - Wencheng Zhu
+  - Xin Zhou
+  - Pengfei Zhu
+  - Yu Wang
+  - Qinghua Hu
+  year: 2025
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2025.3573474
+  arxiv: '2404.14109'
+method: CKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-20 + CKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.12
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-32 + CKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.48
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-8x4 + CKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.76
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 + CKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.28
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + CKD
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.14
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-8 + CKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.98
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + CKD (teacher ResNet-32x4)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.72
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + CKD (teacher WRN-40-2)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.47
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + CKD (teacher VGG-13)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.11
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + CKD (teacher ResNet-50)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-50. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.62
+  source: Table I
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V2 + CKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. Mean of 5 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.18
+  source: Table I
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + CKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.24
+  source: Table II
+  checked: false
+  notes: Setting (a) of Table II.
+- dataset: ImageNet-1K
+  method: MobileNetV1 + CKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.97
+  source: Table II
+  checked: false
+  notes: Setting (b) of Table II.
+notes: Read arXiv v2. Tables I and II give the CKD rows for 11 CIFAR-100 teacher-student pairs and 2 ImageNet-1K pairs; the baselines and other distillation methods are not recorded, nor the Top-5 values or the Places365 results. The gains printed in the tables are measured against vanilla KD and are not recorded. The paper does not state the number of training epochs or the input size on ImageNet-1K.

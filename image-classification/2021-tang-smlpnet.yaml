@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Sparse MLP for Image Recognition: Is Self-Attention Really Necessary?'
+  authors:
+  - Chuanxin Tang
+  - Yucheng Zhao
+  - Guangting Wang
+  - Chong Luo
+  - Wenxuan Xie
+  - Wenjun Zeng
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2109.05422'
+method: sMLPNet
+taxonomy:
+  task: image-classification
+code: https://github.com/microsoft/SPACH
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: sMLPNet-T*
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 6
+  checked: false
+  notes: The expansion parameter of the FFN is 2; the other rows use 3.
+- dataset: ImageNet-1K
+  method: sMLPNet-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.9
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: sMLPNet-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 6
+  checked: false
+- dataset: ImageNet-1K
+  method: sMLPNet-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 6
+  checked: false
+notes: Read arXiv v2. Table 6 gives the four sMLPNet models on ImageNet-1K next to cited models, and only the sMLPNet rows are recorded. The ablations of Tables 1 to 5 and the fusion study (Table 3) are not recorded. The paper states that the MLP-like models are not easily applied to other input sizes, and reports no detection or segmentation results.

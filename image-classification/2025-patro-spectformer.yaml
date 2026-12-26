@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SpectFormer: Frequency and Attention is what you need in a Vision Transformer'
+  authors:
+  - Badri N. Patro
+  - Vinay P. Namboodiri
+  - Vijay S. Agneeswaran
+  year: 2025
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv61041.2025.00924
+  arxiv: '2304.06446'
+method: SpectFormer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SpectFormer-T
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.89
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-XS
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.21
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-S
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-B
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.12
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-H-FN-S
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.02
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-H-FN-B
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.04
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-H-WGN-S
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-H-WGN-B
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.57
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-H-S
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.25
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-H-B
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.05
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+- dataset: ImageNet-1K
+  method: SpectFormer-H-L
+  protocol_stated: No extra data. Resolution 224. 310 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 5
+  checked: false
+  notes: The table gives the alpha of 4 for these rows.
+notes: 'Read arXiv v2. The paper proposes SpectFormer, a transformer in which the first layers use a spectral gating (Fourier or wavelet) instead of self-attention, in vanilla (T, XS, S, B) and hierarchical (H) versions. Table 5 is the paper''s own table of models and is recorded. Not recorded: the alpha ablation (Table 4), the comparison tables 6 and 7, which list SpectFormer-H-S as 83.1 with 21.7M parameters and 84.2 with 22M, and H-B and H-L as 85.0 and 85.7, so they differ from Table 5 for the same models, Table 10 (fine-tuned at 384 px for 30 epochs), and the transfer, COCO and ADE20K results. The abstract gives 84.25 for SpectFormer-S, while Table 5 gives 84.25 for SpectFormer-H-S and 81.70 for SpectFormer-S. The training paragraph of Section 4.3 lists Token Labeling with MixToken among the objectives, but Table 6 marks the token-labeling models with a symbol that the text extraction lost, so it is not clear whether the Table 5 rows use it.'

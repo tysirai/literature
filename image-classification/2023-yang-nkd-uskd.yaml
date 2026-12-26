@@ -1,0 +1,159 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Knowledge Distillation to Self-Knowledge Distillation: A Unified Approach with Normalized Loss and Customized Soft Labels'
+  authors:
+  - Zhendong Yang
+  - Ailing Zeng
+  - Zhe Li
+  - Tianke Zhang
+  - Chun Yuan
+  - Yu Li
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.01576
+  arxiv: '2303.13005'
+method: NKD and USKD
+taxonomy:
+  task: image-classification
+code: https://github.com/yzd-v/cls_KD
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-18 + NKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34.
+  protocol_id: null
+  metric: accuracy
+  value: 71.96
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet + NKD
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 72.58
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.79
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.07
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.38
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.54
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet-V2 + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 72.41
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ShuffleNet-V2 + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 70.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: RegNetX-1.6GF + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-Tiny + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.97
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-Small + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.77
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-Tiny + USKD
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.49
+  source: Table 4
+  checked: false
+- dataset: CIFAR-100
+  method: VGG-8 + NKD
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13.
+  protocol_id: null
+  metric: accuracy
+  value: 74.86
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-8x4 + NKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4.
+  protocol_id: null
+  metric: accuracy
+  value: 76.35
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + NKD (VGG-13 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG-13.
+  protocol_id: null
+  metric: accuracy
+  value: 70.22
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNetV2 + NKD (ResNet-50 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-50.
+  protocol_id: null
+  metric: accuracy
+  value: 70.67
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-18 + USKD
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: Table 11 (NKD on DeiT with a teacher pre-trained on ImageNet-21K, which would be a thirteenth ImageNet-1K row), the detection results (Tables 7 and 13), and the ablations and analyses (Tables 5, 6, 8 to 10, 12, 14 and 15).'

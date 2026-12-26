@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Filter Response Normalization Layer: Eliminating Batch Dependence in the Training of Deep Neural Networks'
+  authors:
+  - Saurabh Singh
+  - Shankar Krishnan
+  year: 2020
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr42600.2020.01125
+  arxiv: '1911.09737'
+method: FRN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNetV2-50 + FRN
+  protocol_stated: No extra data. Resolution 299.
+  protocol_id: null
+  metric: accuracy
+  value: 77.21
+  source: Table 1
+  checked: false
+  notes: P@1 is the top-1 precision; R@5 is not recorded. Same value in Table 3 (FRN + TLU [Ours]). Trained for 300000 steps.
+- dataset: ImageNet-1K
+  method: InceptionV3 + FRN
+  protocol_stated: No extra data. Resolution 299.
+  protocol_id: null
+  metric: accuracy
+  value: 78.95
+  source: Table 1
+  checked: false
+  notes: P@1 is the top-1 precision; R@5 is not recorded. Same value in Table 3 (FRN + TLU [Ours]). Trained for 300000 steps.
+- dataset: ImageNet-1K
+  method: VGG-A + FRN
+  protocol_stated: No extra data. Resolution 299.
+  protocol_id: null
+  metric: accuracy
+  value: 70.04
+  source: Table 4
+  checked: false
+  notes: P@1 is the top-1 precision. Learning rate 0.01 (the default rate). The same model at learning rate 0.1 gives 71.66 (Table 4), not recorded as a second row. Trained for 300000 steps.
+notes: 'Read arXiv v2. Three rows of FRN are recorded: ResNetV2-50 and InceptionV3 from Table 1 and VGG-A from Table 4 at the default learning rate. The other tables are the normalization comparison with batch size (Table 2), the ablation (Table 3), the activation comparison (Table 5), and detection (Table 6), which are not recorded. The training schedule is given in steps (300000) and not in epochs.'

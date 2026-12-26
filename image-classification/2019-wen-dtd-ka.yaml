@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Preparing Lessons: Improve Knowledge Distillation with Better Supervision'
+  authors:
+  - Tiancheng Wen
+  - Shenqi Lai
+  - Xueming Qian
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.07471'
+method: DTD-KA
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: KD + DTD-KA
+  protocol_stated: No extra data. Resolution 32. Distillation from Preact-ResNet-50. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.24
+  source: Table I (row KD [31], Preact-ResNet-18, with DTD-KA checked)
+  checked: false
+  notes: The column of Table I is headed Validation Accuracy; the text says the official test split is used.
+- dataset: CIFAR-100
+  method: AT+KD + DTD-KA
+  protocol_stated: No extra data. Resolution 32. Distillation from Preact-ResNet-50. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.06
+  source: Table I (row AT+KD [11], Preact-ResNet-18, with DTD-KA checked)
+  checked: false
+  notes: The column of Table I is headed Validation Accuracy; the text says the official test split is used.
+- dataset: CIFAR-100
+  method: NST+KD + DTD-KA
+  protocol_stated: No extra data. Resolution 32. Distillation from Preact-ResNet-50. 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.38
+  source: Table I (row NST+KD [5], Preact-ResNet-18, with DTD-KA checked)
+  checked: false
+  notes: The column of Table I is headed Validation Accuracy; the text says the official test split is used.
+notes: Read arXiv v3. The teacher, the baseline rows and the rows without DTD-KA of Table I, the ablations of Table II, and the CINIC-10 and Tiny ImageNet results (Tables III and IV) are not recorded. The text says the official test split of CIFAR-100 is used, while the column of Table I is headed Validation Accuracy.

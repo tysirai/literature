@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Fair DARTS: Eliminating Unfair Advantages in Differentiable Architecture Search'
+  authors:
+  - Xiangxiang Chu
+  - Tianbao Zhou
+  - Bo Zhang
+  - Jixiang Li
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1911.12126'
+method: Fair DARTS
+taxonomy:
+  task: image-classification
+code: https://github.com/xiaomi-automl/FairDARTS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: FairDARTS-A
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 97.46
+  source: Table 1
+  checked: false
+  notes: Row FairDARTS-a, searched on CIFAR-10. 2.8 M parameters, 373 M mult-adds. Column Top-1 (%).
+- dataset: CIFAR-10
+  method: FairDARTS (mean of 7 runs)
+  protocol_stated: No extra data. Resolution 32. Mean of 7 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.46
+  source: Table 1
+  checked: false
+  notes: 'Row FairDARTS (footnote: averaged over 7 runs of search and full training). Standard deviation 0.05. 3.32 +/- 0.46 M parameters, 458 +/- 61 M mult-adds. Searched on CIFAR-10.'
+- dataset: ImageNet-1K
+  method: FairDARTS-A
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 2
+  checked: false
+  notes: Searched on CIFAR-10 (dagger in Table 2) and transferred to ImageNet. 3.6 M parameters, 417 M mult-adds. Column Top-1 (%).
+- dataset: ImageNet-1K
+  method: FairDARTS-B
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 2
+  checked: false
+  notes: Searched on CIFAR-10 (dagger in Table 2) and transferred to ImageNet. 4.8 M parameters, 541 M mult-adds.
+- dataset: ImageNet-1K
+  method: FairDARTS-C
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 2
+  checked: false
+  notes: Searched on ImageNet (double dagger in Table 2, search of 30 epochs, Section 5.3). 4.2 M parameters, 380 M mult-adds.
+- dataset: ImageNet-1K
+  method: FairDARTS-D
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.6
+  source: Table 2
+  checked: false
+  notes: Searched on ImageNet (double dagger in Table 2, Section 5.3). 4.3 M parameters, 440 M mult-adds.
+- dataset: ImageNet-1K
+  method: FairDARTS-C (with SE and Swish)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 2
+  checked: false
+  notes: Same architecture as FairDARTS-C, trained with squeeze-and-excitation, Swish and AutoAugment (circle mark in Table 2 and text of Section 5.3). 5.3 M parameters, 386 M mult-adds.
+notes: 'Read arXiv v4. CIFAR-10 accuracy (Table 1) and ImageNet top-1 (Table 2) of the FairDARTS cells. FairDARTS-A and -B were searched on CIFAR-10 and transferred to ImageNet; FairDARTS-C and -D were searched on ImageNet. Not recorded: the cited baselines, the search and ablation tables (Table 3 and the supplementary tables) and the object detection transfer (Table 4).'

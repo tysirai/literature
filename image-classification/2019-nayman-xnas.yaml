@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'XNAS: Neural Architecture Search with Expert Advice'
+  authors:
+  - Niv Nayman
+  - Asaf Noy
+  - Tal Ridnik
+  - Itamar Friedman
+  - Rong Jin
+  - Lihi Zelnik-Manor
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1906.08031'
+method: XNAS
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: XNAS-Small
+  protocol_stated: No extra data. Resolution 32. Trained for 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.19
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.81.
+- dataset: CIFAR-10
+  method: XNAS-Medium
+  protocol_stated: No extra data. Resolution 32. Trained for 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.27
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.73.
+- dataset: CIFAR-10
+  method: XNAS-Large
+  protocol_stated: No extra data. Resolution 32. Trained for 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.4
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 1.60.
+- dataset: ImageNet-1K
+  method: XNAS
+  protocol_stated: No extra data. Resolution 224. Trained for 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.0.
+- dataset: CIFAR-100
+  method: XNAS-Small
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 86.4
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 13.6.
+notes: Read arXiv v1. The cell is searched on CIFAR-10 and then trained on ImageNet and CIFAR-100 (Tables 2 and 3). The other datasets of Table 3 (Fashion-MNIST, SVHN, Freiburg, CINIC-10), the cited NAS methods and the search costs are not recorded. Of Table 3, only the CIFAR-100 column is recorded, for XNAS-Small.

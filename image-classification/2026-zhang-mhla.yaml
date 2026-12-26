@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MHLA: Restoring Expressivity of Linear Attention via Token-Level Multi-Head'
+  authors:
+  - Kewei Zhang
+  - Ye Huang
+  - Yufan Deng
+  - Jincheng Yu
+  - Junsong Chen
+  - Huan Ling
+  - Enze Xie
+  - Daquan Zhou
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2601.07832'
+method: MHLA
+taxonomy:
+  task: image-classification
+code: https://github.com/DAGroup-PKU/MHLA
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: DeiT-T + MHLA
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.8
+  source: Table 2a
+  notes: Input padded to 256 inside the model for splitting the heads (Section 5.1).
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-S + MHLA
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 2a
+  notes: Input padded to 256 inside the model for splitting the heads (Section 5.1).
+  checked: false
+- dataset: ImageNet-1K
+  method: MHLA-VLT-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 2b
+  notes: Input padded to 256 inside the model for splitting the heads (Section 5.1).
+  checked: false
+- dataset: ImageNet-1K
+  method: MHLA-VLT-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 2b
+  notes: Input padded to 256 inside the model for splitting the heads (Section 5.1).
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-T + MHLA
+  protocol_stated: No extra data. Resolution 384.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table 13 (appendix F.3)
+  notes: Training schedule for this experiment is not stated.
+  checked: false
+- dataset: ImageNet-1K
+  method: DeiT-T + MHLA
+  protocol_stated: No extra data. Resolution 512.
+  protocol_id: null
+  metric: accuracy
+  value: 78.3
+  source: Table 13 (appendix F.3)
+  notes: Training schedule for this experiment is not stated.
+  checked: false
+notes: Read arXiv v2. Table 2 gives the ImageNet-1K top-1 of DeiT-T and DeiT-S with MHLA (Table 2a) and of MHLA-VLT-T and MHLA-VLT-S (Table 2b); Table 13 of the appendix gives DeiT-T with MHLA at 384 and 512 px. The baselines of Table 2a and of Table 13, the cited models of Table 2b, the image generation, NLP and video results and the ablations are not recorded. The code link is printed on the first page; the project page is not recorded as code.

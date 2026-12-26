@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: Next-Embedding Prediction Makes Strong Vision Learners
+  authors:
+  - Sihan Xu
+  - Ziqiao Ma
+  - Wenhao Chai
+  - Xuweiyi Chen
+  - Weiyang Jin
+  - Joyce Chai
+  - Saining Xie
+  - Stella X. Yu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2512.16922'
+method: NEPA
+taxonomy:
+  task: image-classification
+code: https://github.com/SihanXU/nepa
+weights: https://github.com/SihanXU/nepa
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: NEPA-B (causal fine-tuning)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 1600 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 2
+  checked: false
+  notes: Fine-tuning with causal attention (marked * in the table).
+- dataset: ImageNet-1K
+  method: NEPA-B
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 1600 epochs, fine-tuned 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: NEPA-L (causal fine-tuning)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 2
+  checked: false
+  notes: Fine-tuning with causal attention (marked * in the table).
+- dataset: ImageNet-1K
+  method: NEPA-L
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained 800 epochs, fine-tuned 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Table 2 is the ImageNet-1K comparison: the NEPA rows are recorded, the rows of other frameworks are not. The paper prints a patch size of 14 for pre-training and no test input size. The ADE20K segmentation (Table 3), the linear probing results, and the ablations (Tables 1, 7, 8, 9) are not recorded.'

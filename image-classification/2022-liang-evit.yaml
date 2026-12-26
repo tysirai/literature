@@ -1,0 +1,131 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Not All Patches are What You Need: Expediting Vision Transformers via Token Reorganizations'
+  authors:
+  - Youwei Liang
+  - Chongjian Ge
+  - Zhan Tong
+  - Yibing Song
+  - Jue Wang
+  - Pengtao Xie
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2202.07800'
+method: EViT
+taxonomy:
+  task: image-classification
+code: https://github.com/youweiliang/evit
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EViT-DeiT-S, keep rate 0.9
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 2, with inattentive token fusion
+  checked: false
+  notes: Standard deviation 0.1 over the three trials. Top-5 95.0. MACs 4.0 G (-13%); throughput 3197 img/s (+9%).
+- dataset: ImageNet-1K
+  method: EViT-DeiT-S, keep rate 0.8
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 2, with inattentive token fusion
+  checked: false
+  notes: Standard deviation 0.0 over the three trials. Top-5 94.9. MACs 3.5 G (-24%); throughput 3619 img/s (+24%).
+- dataset: ImageNet-1K
+  method: EViT-DeiT-S, keep rate 0.7
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 2, with inattentive token fusion
+  checked: false
+  notes: Standard deviation 0.0 over the three trials. Top-5 94.8. MACs 3.0 G (-35%); throughput 4385 img/s (+50%).
+- dataset: ImageNet-1K
+  method: EViT-DeiT-S, keep rate 0.6
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 2, with inattentive token fusion
+  checked: false
+  notes: Standard deviation 0.1 over the three trials. Top-5 94.5. MACs 2.6 G (-43%); throughput 4722 img/s (+62%).
+- dataset: ImageNet-1K
+  method: EViT-DeiT-S, keep rate 0.5
+  protocol_stated: No extra data. Resolution 224. Mean of 3 runs. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 2, with inattentive token fusion
+  checked: false
+  notes: Standard deviation 0.0 over the three trials. Top-5 94.2. MACs 2.3 G (-50%); throughput 5408 img/s (+85%).
+- dataset: ImageNet-1K
+  method: EViT-LV-ViT-S, keep rate 0.7
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 3
+  checked: false
+  notes: Top-5 96.3. MACs 4.7 G (-29%); throughput 2954 img/s (+40%). The table does not say whether token fusion is used.
+- dataset: ImageNet-1K
+  method: EViT-LV-ViT-S, keep rate 0.5
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 3
+  checked: false
+  notes: Top-5 96.2. MACs 3.9 G (-41%); throughput 3603 img/s (+71%). The table does not say whether token fusion is used.
+- dataset: ImageNet-1K
+  method: EViT-DeiT-B, keep rate 0.9
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 8
+  checked: false
+  notes: Top-5 95.6. MACs 15.3 G (-13%); throughput 1441 img/s (+11%). The table does not say whether token fusion is used.
+- dataset: ImageNet-1K
+  method: EViT-DeiT-B, keep rate 0.8
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 8
+  checked: false
+  notes: Top-5 95.4. MACs 13.2 G (-25%); throughput 1637 img/s (+26%). The table does not say whether token fusion is used.
+- dataset: ImageNet-1K
+  method: EViT-DeiT-B, keep rate 0.7
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 8
+  checked: false
+  notes: Top-5 95.3. MACs 11.5 G (-35%); throughput 2053 img/s (+59%). The table does not say whether token fusion is used.
+- dataset: ImageNet-1K
+  method: EViT-DeiT-B, keep rate 0.6
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.9
+  source: Table 8
+  checked: false
+  notes: Top-5 95.1. MACs 10.0 G (-43%); throughput 2177 img/s (+68%). The table does not say whether token fusion is used.
+- dataset: ImageNet-1K
+  method: EViT-DeiT-B, keep rate 0.5
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 8
+  checked: false
+  notes: Top-5 94.5. MACs 8.7 G (-51%); throughput 2482 img/s (+92%). The table does not say whether token fusion is used.
+notes: Read arXiv v2. Recorded are the rows of EViT with inattentive token fusion (Table 2, DeiT-S, values are means of three trials), and Tables 3 and 8. The variant without token fusion in Table 2 is an ablation and is not recorded. Table 5 (training and fine-tuning at higher resolution), Table 6 (training with an oracle DeiT) and Table 7 (comparison with DynamicViT under pre-trained initialization) are not recorded. The cost is printed as MACs, given in the result notes. Top-1 is the first column of each table.

@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Autoregressive Pretraining with Mamba in Vision
+  authors:
+  - Sucheng Ren
+  - Xianhang Li
+  - Haoqin Tu
+  - Feng Wang
+  - Fangxun Shu
+  - Lei Zhang
+  - Jieru Mei
+  - Linjie Yang
+  - Peng Wang
+  - Heng Wang
+  - Alan Yuille
+  - Cihang Xie
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.07537'
+method: ARM
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ARM-B
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs, fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ARM-B 384
+  protocol_stated: No extra data. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ARM-B 448
+  protocol_stated: No extra data. Resolution 448. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ARM-L
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs, fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ARM-L 384
+  protocol_stated: No extra data. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 1600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ARM-H
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 800 epochs, fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ARM-H 384
+  protocol_stated: No extra data. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 800 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The paper also reports robustness on ImageNet-A, ImageNet-R, ImageNet-S, ImageNet-V2 and ImageNet-Real, the ablations of Tables 4 to 8, and the cited Mamba and convolutional models of Table 2, none of which is recorded. The rows at 384 and 448 are fine-tuned at that input size; the paper gives the fine-tuning length only for the 224 setting.

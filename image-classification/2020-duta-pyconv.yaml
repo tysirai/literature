@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Pyramidal Convolution: Rethinking Convolutional Neural Networks for Visual Recognition'
+  authors:
+  - Ionut Cosmin Duta
+  - Li Liu
+  - Fan Zhu
+  - Ling Shao
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.11538'
+method: PyConv
+taxonomy:
+  task: image-classification
+code: https://github.com/iduta/pyconv
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: PyConvHGResNet-50
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.48
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 21.52.
+- dataset: ImageNet-1K
+  method: PyConvHGResNet-101
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.22
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.78.
+- dataset: ImageNet-1K
+  method: PyConvHGResNet-152
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.36
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.64.
+- dataset: ImageNet-1K
+  method: PyConvResNet-50
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.88
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 22.12.
+- dataset: ImageNet-1K
+  method: PyConvResNet-101
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.01
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.99.
+- dataset: ImageNet-1K
+  method: PyConvResNet-152
+  protocol_stated: No extra data. Resolution 224. Trained for 90 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.52
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 20.48.
+notes: 'Read arXiv v1. Table 3 is recorded: the PyConvResNet and PyConvHGResNet rows at depths 50, 101 and 152; the paper prints validation top-1 errors, converted to accuracy. The rows with CutMix and the 320x320 test crop of Table 4, the level ablation of Table 2, the cited networks of Table 3, and the segmentation, detection and video results are not recorded. The paper states that its training settings are the standard ones, with 90 epochs for the Table 3 models.'

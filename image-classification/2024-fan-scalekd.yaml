@@ -1,0 +1,120 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ScaleKD: Strong Vision Transformers Could Be Excellent Teachers'
+  authors:
+  - Jiawei Fan
+  - Chao Li
+  - Xiaolong Liu
+  - Anbang Yao
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2411.06786'
+method: ScaleKD
+taxonomy:
+  task: image-classification
+code: https://github.com/deep-optimization/ScaleKD
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileNet-V1 + ScaleKD (Swin-L teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-L.
+  protocol_id: null
+  metric: accuracy
+  value: 75.15
+  source: Table 3
+  notes: Teacher Swin-L, supervised pre-trained on IN-22K; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + ScaleKD (Swin-L teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-L.
+  protocol_id: null
+  metric: accuracy
+  value: 82.03
+  source: Table 3
+  notes: Teacher Swin-L, supervised pre-trained on IN-22K; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: ConvNeXt-T + ScaleKD (Swin-L teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-L.
+  protocol_id: null
+  metric: accuracy
+  value: 84.16
+  source: Table 3
+  notes: Teacher Swin-L, supervised pre-trained on IN-22K; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: Mixer-S/16 + ScaleKD (Swin-L teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-L.
+  protocol_id: null
+  metric: accuracy
+  value: 78.63
+  source: Table 3
+  notes: Teacher Swin-L, supervised pre-trained on IN-22K; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: Mixer-B/16 + ScaleKD (Swin-L teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-L.
+  protocol_id: null
+  metric: accuracy
+  value: 81.96
+  source: Table 3
+  notes: Teacher Swin-L, supervised pre-trained on IN-22K; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-S/16 + ScaleKD (Swin-L teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-L.
+  protocol_id: null
+  metric: accuracy
+  value: 83.93
+  source: Table 3
+  notes: Teacher Swin-L, supervised pre-trained on IN-22K; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: Swin-T + ScaleKD (Swin-L teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-L.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 3
+  notes: Teacher Swin-L, supervised pre-trained on IN-22K; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/16 + ScaleKD (Swin-L teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from Swin-L.
+  protocol_id: null
+  metric: accuracy
+  value: 85.53
+  source: Table 3
+  notes: Teacher Swin-L, supervised pre-trained on IN-22K; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + ScaleKD (BEiT-L/14 teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from BEiT-L/14.
+  protocol_id: null
+  metric: accuracy
+  value: 82.34
+  source: Table 3
+  notes: Teacher BEiT-L/14, hybrid pre-trained by EVA, which has learned LAION-2B; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: Mixer-B/14 + ScaleKD (BEiT-L/14 teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from BEiT-L/14.
+  protocol_id: null
+  metric: accuracy
+  value: 82.89
+  source: Table 3
+  notes: Teacher BEiT-L/14, hybrid pre-trained by EVA, which has learned LAION-2B; the student is trained on IN-1K from scratch.
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B/14 + ScaleKD (BEiT-L/14 teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from BEiT-L/14.
+  protocol_id: null
+  metric: accuracy
+  value: 86.43
+  source: Table 3
+  notes: Teacher BEiT-L/14, hybrid pre-trained by EVA, which has learned LAION-2B; the student is trained on IN-1K from scratch.
+  checked: false
+notes: Read arXiv v1. Table 3 (main results on 11 teacher-student pairs) is recorded, with the student accuracies of ScaleKD only; the table does not name the training strategy of its rows, and Table 10 gives a traditional (100 epochs) and an advanced (300 epochs) strategy, so no epoch count or resolution is written for them. The baselines of the students and the rows of the cited methods are not recorded, nor are the pilot tables (Tables 1 and 2), the pre-training comparison (Table 4), the transfer results and the ablations. Table 14 also lists ScaleKD rows on ImageNet-1K at resolution 224 (for example 84.16 for ConvNeXt-T and 83.93 for ViT-S/16), which are the same values as in Table 3 and are not recorded again.

@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: Meta Architecture Search
+  authors:
+  - Albert Shaw
+  - Wei Wei
+  - Weiyang Liu
+  - Le Song
+  - Bo Dai
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1812.09584'
+method: BASE
+taxonomy:
+  task: image-classification
+code: https://github.com/ashaw596/meta_architecture_search
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: BASE (Multi-task Prior)
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.82
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.18. The architecture was searched on another dataset and the network is trained from scratch on this one.
+- dataset: CIFAR-10
+  method: BASE (Imagenet32 Tuned)
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.0
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.00. The architecture was searched on another dataset and the network is trained from scratch on this one.
+- dataset: CIFAR-10
+  method: BASE (CIFAR10 Tuned)
+  protocol_stated: No extra data. Resolution 32. Trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.17
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 2.83. The architecture was searched on another dataset and the network is trained from scratch on this one.
+- dataset: ImageNet-1K
+  method: BASE (Multi-task Prior)
+  protocol_stated: No extra data. Resolution 224. Trained for 375 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.9
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 26.1.
+- dataset: ImageNet-1K
+  method: BASE (ImageNet Tuned)
+  protocol_stated: No extra data. Resolution 224. Trained for 375 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.3
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 25.7.
+notes: Read arXiv v2. The paper proposes the Bayesian Meta Architecture SEarch (BASE), which learns an architecture prior on downsampled ImageNet tasks and adapts it to CIFAR-10, SVHN and ImageNet. The CIFAR-10 architectures come from the ImageNet-trained prior; the networks themselves are trained on CIFAR-10 only, while the CIFAR-10 networks are trained for 600 epochs (Appendix A.1). The SVHN results (Table 2), the few-shot results (Table 4), the cited NAS methods, the top-5 errors of Table 3 and the search-cost plot are not recorded.

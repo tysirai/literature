@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EVA-02: A visual representation for neon genesis'
+  authors:
+  - Yuxin Fang
+  - Quan Sun
+  - Xinggang Wang
+  - Tiejun Huang
+  - Xinlong Wang
+  - Yue Cao
+  year: 2024
+  venue: Image and Vision Computing
+  doi: 10.1016/j.imavis.2024.105171
+  arxiv: '2303.11331'
+method: EVA-02
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: EVA-02-B
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 448. Self-supervised pre-training, then fine-tuning with all labels. Training for 15 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.6
+  source: Table 7
+  checked: false
+- dataset: ImageNet-1K
+  method: EVA-02-L
+  protocol_stated: 'Extra data: Merged-38M, ImageNet-21K. Resolution 448. Self-supervised pre-training, then fine-tuning with all labels. Training for 20 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.0
+  source: Table 7
+  checked: false
+  notes: Table 7 names IN-21K as the labeled data of EVA-02-L; Section 3 gives the MIM pre-training data as Merged-38M, which adds unlabeled images of CC12M, CC3M, COCO, ADE20K, Objects365 and OpenImages.
+- dataset: ImageNet-1K
+  method: EVA-02-S
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 336. Self-supervised pre-training, then fine-tuning with all labels. Training for 100 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: EVA-02-Ti
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 336. Self-supervised pre-training, then fine-tuning with all labels. Training for 100 epochs on ImageNet-1K.'
+  protocol_id: null
+  metric: accuracy
+  value: 80.7
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v2. Tables 7 and 8 give the ImageNet-1K top-1 of EVA-02-B, -L, -S and -Ti; the 40 and 30 epochs of intermediate fine-tuning on IN-21K for B and L are in the text of Section 3. Not recorded: the IN-1K variants of Table 6, the zero-shot CLIP results (Tables 9 to 11), the detection and segmentation results (Tables 13 to 16), and the ablations (Tables 2 to 5).'

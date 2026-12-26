@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: Greedy Layerwise Learning Can Scale to ImageNet
+  authors:
+  - Eugene Belilovsky
+  - Michael Eickenberg
+  - Edouard Oyallon
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1812.11446'
+method: SimCNN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SimCNN (k = 1 train)
+  protocol_stated: No extra data. Resolution 32. Trained 50 epochs per layer.
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 2
+  checked: false
+  notes: Single model. The parenthesis gives the ensemble value, not recorded.
+- dataset: CIFAR-10
+  method: SimCNN (k = 2 train)
+  protocol_stated: No extra data. Resolution 32. Trained 50 epochs per layer.
+  protocol_id: null
+  metric: accuracy
+  value: 90.4
+  source: Table 2
+  checked: false
+  notes: Single model. The parenthesis gives the ensemble value, not recorded.
+- dataset: CIFAR-10
+  method: SimCNN (k = 3 train)
+  protocol_stated: No extra data. Resolution 32. Trained 50 epochs per layer.
+  protocol_id: null
+  metric: accuracy
+  value: 91.7
+  source: Table 2
+  checked: false
+  notes: Single model. The parenthesis gives the ensemble value, not recorded.
+- dataset: ImageNet-1K
+  method: SimCNN (k = 1 train)
+  protocol_stated: No extra data. Resolution 224. Trained 45 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 58.1
+  source: Table 3
+  checked: false
+  notes: Single crop, single model. The parenthesis gives the ensemble value, not recorded.
+- dataset: ImageNet-1K
+  method: SimCNN (k = 2 train)
+  protocol_stated: No extra data. Resolution 224. Trained 45 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.7
+  source: Table 3
+  checked: false
+  notes: Single crop, single model. The parenthesis gives the ensemble value, not recorded.
+- dataset: ImageNet-1K
+  method: SimCNN (k = 3 train)
+  protocol_stated: No extra data. Resolution 224. Trained 45 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 69.7
+  source: Table 3
+  checked: false
+  notes: Single crop, single model. The parenthesis gives the ensemble value, not recorded.
+- dataset: ImageNet-1K
+  method: VGG-11 (k = 3 train)
+  protocol_stated: No extra data. Resolution 224. Trained 45 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.6
+  source: Table 3
+  checked: false
+  notes: Single crop, single model. The parenthesis gives the ensemble value, not recorded.
+notes: Read arXiv v3. The paper trains its networks one layer at a time with shallow auxiliary problems (k = 1, 2, 3 hidden layers); the paper names them SimCNN. The end-to-end VGG-11 baseline, the other sequential or layerwise methods, the top-5 accuracies, the ensemble values in parentheses and the width study of Table 1 are not recorded.

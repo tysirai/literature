@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Monarch: Expressive Structured Matrices for Efficient and Accurate Training'
+  authors:
+  - Tri Dao
+  - Beidi Chen
+  - Nimit Sohoni
+  - Arjun Desai
+  - Michael Poli
+  - Jessica Grogan
+  - Alexander Liu
+  - Aniruddh Rao
+  - Atri Rudra
+  - Christopher Ré
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2204.00595'
+  coverage: partial
+method: Monarch
+taxonomy:
+  task: image-classification
+code: https://github.com/HazyResearch/monarch
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Monarch-Mixer-S/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.7
+  source: Table 1
+  checked: false
+  notes: The dense Mixer-S/16 of the same table has 74.0 and is a baseline, not recorded.
+- dataset: ImageNet-1K
+  method: Monarch-Mixer-B/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.8
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Monarch-ViT-S/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: Monarch-ViT-B/16
+  protocol_stated: No extra data. Resolution not stated. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.9
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. The dense ViT and MLP-Mixer rows of Table 1 are baselines and are not recorded, and so are the speedups, the GPT-2 and WikiText-103 results (Table 2), the PDE, MRI, BERT and GLUE experiments. The paper covers text, images, PDEs and MRI, so only a part of it is on image classification.

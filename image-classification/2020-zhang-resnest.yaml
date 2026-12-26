@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ResNeSt: Split-Attention Networks'
+  authors:
+  - Hang Zhang
+  - Chongruo Wu
+  - Zhongyue Zhang
+  - Yi Zhu
+  - Haibin Lin
+  - Zhi Zhang
+  - Yue Sun
+  - Tong He
+  - Jonas Mueller
+  - R. Manmatha
+  - Mu Li
+  - Alexander Smola
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2004.08955'
+method: ResNeSt
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNeSt-101
+  protocol_stated: No extra data. Resolution 256. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNeSt-200
+  protocol_stated: No extra data. Resolution 320. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 2
+  checked: false
+  notes: The text of Section 5.3 gives the crop of ResNeSt-200 as 256 and Table 2 prints 320; the table value is recorded with the table size.
+- dataset: ImageNet-1K
+  method: ResNeSt-269
+  protocol_stated: No extra data. Resolution 416. Trained for 270 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 2
+  checked: false
+  notes: The text of Section 5.3 gives the crop of ResNeSt-269 as 320 and Table 2 prints 416; the table value is recorded with the table size.
+notes: Read arXiv v2. Only the three ResNeSt rows of the comparison with other state-of-the-art models (Table 2) are recorded. The radix and cardinality ablation (Table 1) and the ResNeSt-50 ablation numbers in the text are not recorded, and the rows of other networks in Table 2 are cited, not trained by the paper.

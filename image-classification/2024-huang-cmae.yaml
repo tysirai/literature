@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Contrastive Masked Autoencoders are Stronger Vision Learners
+  authors:
+  - Zhicheng Huang
+  - Xiaojie Jin
+  - Chengze Lu
+  - Qibin Hou
+  - Ming-Ming Cheng
+  - Dongmei Fu
+  - Xiaohui Shen
+  - Jiashi Feng
+  year: 2024
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2023.3336525
+  arxiv: '2207.13532'
+method: CMAE
+taxonomy:
+  task: image-classification
+code: https://github.com/ZhichengHuang/CMAE
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B + CMAE (800 pre-training epochs)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuning for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.4
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B + CMAE (1600 pre-training epochs)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuning for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B with convolutional tokenizer + CMAE (800 pre-training epochs)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuning for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: ViT-B with convolutional tokenizer + CMAE (1600 pre-training epochs)
+  protocol_stated: No extra data. Resolution not stated. Self-supervised pre-training, then fine-tuning with all labels. Fine-tuning for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3. Table 2 gives the ImageNet-1K fine-tuning top-1 of CMAE and of CMAE* (convolutional tokenizer) on ViT-B, with 800 and 1600 pre-training epochs; the pre-training uses the ImageNet-1K training set without labels. Not recorded: the ablations of Table 4 (300 pre-training epochs), the transfer to iNaturalist and Places365 (Table 5), the ADE20K and COCO results (Table 3 and the detection text), and the other methods of Table 2. The test resolution is not printed in the text.'

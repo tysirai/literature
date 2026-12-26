@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MambaVision: A Hybrid Mamba-Transformer Vision Backbone'
+  authors:
+  - Ali Hatamizadeh
+  - Jan Kautz
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.02352
+  arxiv: '2407.08083'
+method: MambaVision
+taxonomy:
+  task: image-classification
+code: https://github.com/NVlabs/MambaVision
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MambaVision-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MambaVision-T2
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MambaVision-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MambaVision-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MambaVision-L
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MambaVision-L2
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: MambaVision-B
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Section 5.3, Large-scale Training on ImageNet-21K (text, Figure 4)
+  checked: false
+  notes: Pre-trained on ImageNet-21K, then trained on ImageNet-1K; epochs not stated for this setting.
+- dataset: ImageNet-1K
+  method: MambaVision-L
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.1
+  source: Section 5.3, Large-scale Training on ImageNet-21K (text, Figure 4)
+  checked: false
+  notes: Pre-training and fine-tuning; the text gives 85% for the same model without it (Table 1 gives 85.0). Epochs not stated for this setting.
+- dataset: ImageNet-1K
+  method: MambaVision-L3
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 256.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.3
+  source: Section 5.3, Large-scale Training on ImageNet-21K (text, Figure 4)
+  checked: false
+  notes: The text does not state the pre-training of this value in words; it is placed under the ImageNet-21K section and Figure 4 is titled ImageNet-21K pretrained models. Epochs not stated.
+- dataset: ImageNet-1K
+  method: MambaVision-L3
+  protocol_stated: 'Extra data: ImageNet-21K. Resolution 512.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.1
+  source: Section 5.3, Large-scale Training on ImageNet-21K (text, Figure 4)
+  checked: false
+  notes: As the row above, at 512 resolution. Epochs not stated.
+notes: Read arXiv v2. The paper proposes MambaVision, a hybrid Mamba-Transformer backbone, trained on ImageNet-1K for 300 epochs. Table 1 holds the main comparison; the ImageNet-21K results are only in the text (Section 5.3, Figure 4), and their pre-training is stated there without epoch counts. The baseline rows of Table 1, the detection and segmentation results and the ablations are not recorded. The text gives the MambaVision-L3 values for 21K pre-training in the section on ImageNet-21K, although the sentence itself does not name the pre-training data.

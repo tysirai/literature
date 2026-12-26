@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving Knowledge Distillation via Regularizing Feature Norm and Direction
+  authors:
+  - Yuzhu Wang
+  - Lechao Cheng
+  - Manni Duan
+  - Yongheng Wang
+  - Zunlei Feng
+  - Shu Kong
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.17007'
+method: KD++
+taxonomy:
+  task: image-classification
+code: https://github.com/WangYZ1608/Knowledge-Distillation-via-ND
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet-20 + KD++
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-56. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.53
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + KD++
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.59
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet-8x4 + KD++
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.54
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: MobileNet-V2 + KD++
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-50. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.1
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V1 + KD++
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.45
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ShuffleNet-V2 + KD++
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-32x4. 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.42
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-18 + KD++
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-34. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.98
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet-V1 + KD++
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet-50. 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.77
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper proposes the ND loss (regularization of the norm and the direction of the student features) and reports it as KD++ when added to KD; the KD++ rows of Tables 1 and 2 are recorded. The ND-loss variants of ReviewKD, DKD and DIST (ReviewKD++, DKD++, DIST++) are not recorded, since with them CIFAR-100 would have 24 rows. The MobileNet-V2 student on CIFAR-100 uses a widening factor of 0.5 (Appendix A). Not recorded: the teacher-size study of Table 5 (ImageNet with ResNet-50, -101, -152, ViT-S and ViT-B teachers), the COCO detection of Table 3, and the ablations of Table 4 and Table 6.'

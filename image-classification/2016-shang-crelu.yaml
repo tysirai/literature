@@ -1,0 +1,165 @@
+schema: literature/1
+paper:
+  type: method
+  title: Understanding and Improving Convolutional Neural Networks via Concatenated Rectified Linear Units
+  authors:
+  - Wenling Shang
+  - Kihyuk Sohn
+  - Diogo Almeida
+  - Honglak Lee
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1603.05201'
+method: CReLU
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CReLU
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 91.57
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 8.43.
+- dataset: CIFAR-10
+  method: CReLU (half)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 91.63
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 8.37.
+- dataset: CIFAR-100
+  method: CReLU
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 68.52
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 31.48.
+- dataset: CIFAR-100
+  method: CReLU (half)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 66.32
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 33.68.
+- dataset: CIFAR-10
+  method: VGG with CReLU (conv1,3,5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.94
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 6.06.
+- dataset: CIFAR-100
+  method: VGG with CReLU (conv1,3,5)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 73.84
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 26.16.
+- dataset: ImageNet-1K
+  method: CReLU (conv1,4,7)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 59.55
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 40.45.
+- dataset: ImageNet-1K
+  method: CReLU (conv1-4)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 60.18
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 39.82.
+- dataset: ImageNet-1K
+  method: CReLU (conv1-7)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 60.03
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 39.97.
+- dataset: ImageNet-1K
+  method: CReLU (conv1-9)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 59.85
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 40.15.
+- dataset: ImageNet-1K
+  method: CReLU (all)
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 59.07
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 40.93.
+- dataset: ImageNet-1K
+  method: CReLU (conv1,4,7)
+  protocol_stated: No extra data. Resolution not stated. 10-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 64.3
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 35.70. Second pair of columns, 10-patch average.
+- dataset: ImageNet-1K
+  method: CReLU (conv1-4)
+  protocol_stated: No extra data. Resolution not stated. 10-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 63.8
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 36.20. Second pair of columns, 10-patch average.
+- dataset: ImageNet-1K
+  method: CReLU (conv1-7)
+  protocol_stated: No extra data. Resolution not stated. 10-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 63.47
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 36.53. Second pair of columns, 10-patch average.
+- dataset: ImageNet-1K
+  method: CReLU (conv1-9)
+  protocol_stated: No extra data. Resolution not stated. 10-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 63.5
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 36.50. Second pair of columns, 10-patch average.
+- dataset: ImageNet-1K
+  method: CReLU (all)
+  protocol_stated: No extra data. Resolution not stated. 10-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 62.72
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 37.28. Second pair of columns, 10-patch average.
+notes: Read arXiv v2. Table 1 also gives the Average and Vote columns, which come from 10-fold cross-validation on the training set, and the AVR and ReLU capacity-control models; these are not recorded, and the AVR and baseline rows of Table 4 are not recorded either. The paper's Table 1 caption calls the Single column a test set error, and the text describes it as the model retrained on the whole training set. The row labelled '+ (half)' is read as CReLU with half the filters, as the text describes it. The ImageNet 10-patch columns are the second pair, as the text orders them; the marker of the caption is lost in the text extraction.

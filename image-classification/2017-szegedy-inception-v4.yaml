@@ -1,0 +1,111 @@
+schema: literature/1
+paper:
+  type: method
+  title: Inception-v4, Inception-ResNet and the Impact of Residual Connections on Learning
+  authors:
+  - Christian Szegedy
+  - Sergey Ioffe
+  - Vincent Vanhoucke
+  - Alexander Alemi
+  year: 2017
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v31i1.11231
+  arxiv: '1602.07261'
+method: Inception-v4, Inception-ResNet
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Inception-v4
+  protocol_stated: No extra data. Resolution 299.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 20.0. Single crop, single model, non-blacklisted subset of the validation set.
+- dataset: ImageNet-1K
+  method: Inception-ResNet-v1
+  protocol_stated: No extra data. Resolution 299.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 21.3. Single crop, single model, non-blacklisted subset of the validation set.
+- dataset: ImageNet-1K
+  method: Inception-ResNet-v2
+  protocol_stated: No extra data. Resolution 299.
+  protocol_id: null
+  metric: accuracy
+  value: 80.1
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 19.9. Single crop, single model, non-blacklisted subset of the validation set.
+- dataset: ImageNet-1K
+  method: Inception-v4
+  protocol_stated: No extra data. Resolution 299. Multi-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 3 (12 crops)
+  checked: false
+  notes: Printed as top-1 error 18.7. Single model, 12 crops, all 50,000 images.
+- dataset: ImageNet-1K
+  method: Inception-ResNet-v1
+  protocol_stated: No extra data. Resolution 299. Multi-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 3 (12 crops)
+  checked: false
+  notes: Printed as top-1 error 19.8. Single model, 12 crops, all 50,000 images.
+- dataset: ImageNet-1K
+  method: Inception-ResNet-v2
+  protocol_stated: No extra data. Resolution 299. Multi-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 3 (12 crops)
+  checked: false
+  notes: Printed as top-1 error 18.7. Single model, 12 crops, all 50,000 images.
+- dataset: ImageNet-1K
+  method: Inception-v4
+  protocol_stated: No extra data. Resolution 299. Multi-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 4 (144 crops)
+  checked: false
+  notes: Printed as top-1 error 17.7. Single model, 144 crops, all 50,000 images.
+- dataset: ImageNet-1K
+  method: Inception-ResNet-v1
+  protocol_stated: No extra data. Resolution 299. Multi-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 4 (144 crops)
+  checked: false
+  notes: Printed as top-1 error 18.8. Single model, 144 crops, all 50,000 images.
+- dataset: ImageNet-1K
+  method: Inception-ResNet-v2
+  protocol_stated: No extra data. Resolution 299. Multi-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 4 (144 crops)
+  checked: false
+  notes: Printed as top-1 error 17.8. Single model, 144 crops, all 50,000 images.
+- dataset: ImageNet-1K
+  method: Inception-v4 + 3x Inception-ResNet-v2
+  protocol_stated: No extra data. Resolution 299. Ensemble of 4 models. Multi-crop test.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 16.5. Ensemble of one Inception-v4 and three Inception-ResNet-v2, 144 crops, all 50,000 images.
+notes: Read the arXiv copy downloaded on 2026-12-26. Table 2 is on the non-blacklisted validation images (about 1,700 entries omitted, as the text says), and Tables 3 to 5 are on all 50,000 images; both are recorded and the protocol of each row says which. Inception-v3, BN-Inception, ResNet-151 and the test-set ensemble (3.08 top-5) are other models or top-5 numbers and are not recorded, and top-5 errors are not recorded.

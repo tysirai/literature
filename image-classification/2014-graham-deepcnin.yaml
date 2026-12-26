@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spatially-sparse convolutional neural networks
+  authors:
+  - Benjamin Graham
+  year: 2014
+  venue: null
+  doi: null
+  arxiv: '1409.6070'
+method: DeepCNiN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: DeepCNiN(5,300)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 93.72
+  source: Section 3.3
+  checked: false
+  notes: Printed as top-1 error 6.28.
+- dataset: CIFAR-100
+  method: DeepCNiN(5,300)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Section 3.3
+  checked: false
+  notes: Printed as top-1 error 24.30.
+notes: Read arXiv v1. The training set is extended by affine transformations (augmentation), and the 32 x 32 images are zero-padded to a 96 x 96 input grid, not enlarged; the paper gives no epoch count. The DeepCNet(5,300) variant without the Network in Network layers (test errors 8.37 and 29.81 percent) is not recorded because it is the ablation of the network layers, and the errors cited from Lin et al. are not recorded.

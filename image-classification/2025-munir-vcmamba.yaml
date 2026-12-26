@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VCMamba: Bridging Convolutions with Multi-Directional Mamba for Efficient Visual Representation'
+  authors:
+  - Mustafa Munir
+  - Alex Zhang
+  - Radu Marculescu
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)
+  doi: 10.1109/iccvw69036.2025.00319
+  arxiv: '2509.04669'
+method: VCMamba
+taxonomy:
+  task: image-classification
+code: https://github.com/Wertyuui345/VCMamba
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: VCMamba-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: VCMamba-M
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: VCMamba-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The paper proposes VCMamba, a backbone that combines convolution blocks with multi-directional Mamba blocks, trained from scratch on ImageNet-1K for 300 epochs at 224 pixels. Table 2 gives its three sizes, recorded here; the rows of other models are not recorded. The ADE20K results (Table 3) and the ablation of VCMamba-B (Table 4) are not recorded.

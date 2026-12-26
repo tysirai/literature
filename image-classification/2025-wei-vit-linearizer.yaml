@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ViT-Linearizer: Distilling Quadratic Knowledge into Linear-Time Vision Models'
+  authors:
+  - Guoyizhe Wei
+  - Rama Chellappa
+  year: 2025
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51701.2025.01928
+  arxiv: '2504.00037'
+method: ViT-Linearizer
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Adventurer-Base
+  protocol_stated: No extra data. Resolution 224. Distillation from CLIP ViT-B/16.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 1
+  checked: false
+  notes: Teacher CLIP ViT-B/16, pre-trained on WIT-400M (400M image-text pairs), is not counted as extra data.
+- dataset: ImageNet-1K
+  method: Adventurer-Base
+  protocol_stated: No extra data. Resolution 448. Distillation from CLIP ViT-B/16.
+  protocol_id: null
+  metric: accuracy
+  value: 85.0
+  source: Table 1
+  checked: false
+  notes: Teacher CLIP ViT-B/16, pre-trained on WIT-400M (400M image-text pairs), is not counted as extra data.
+notes: Read arXiv v2. The paper proposes ViT-Linearizer, which distils a CLIP ViT-B/16 teacher into the linear-time Adventurer-Base student with activation matching and masked prediction. Table 1 gives the two rows of the method on ImageNet-1K; the supervised rows of Table 1, the ADE20K and Cityscapes results (Tables 2 and 3) and the teacher and ablation tables (Tables 4 to 6) are not recorded. The distillation stage uses ImageNet-1K images without labels, followed by fine-tuning with all labels.

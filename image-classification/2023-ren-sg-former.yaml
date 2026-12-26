@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SG-Former: Self-guided Transformer with Evolving Token Reallocation'
+  authors:
+  - Sucheng Ren
+  - Xingyi Yang
+  - Songhua Liu
+  - Xinchao Wang
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00552
+  arxiv: '2308.12216'
+method: SG-Former
+taxonomy:
+  task: image-classification
+code: https://github.com/OliverRensu/SG-Former
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SG-Former-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SG-Former-M
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SG-Former-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: SG-Former-S (384 input)
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.7
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: SG-Former-M (384 input)
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: SG-Former-B (384 input)
+  protocol_stated: No extra data. Resolution 384. Fine-tuned for 30 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The 384-pixel rows (Table 3) are fine-tuned from the 224-pixel models for 30 epochs, as the text says. The COCO detection and ADE20K segmentation results (Tables 4 and 5), the ablations (Tables 6 and 7) and the baseline rows of Tables 2 and 3 are not recorded.

@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'More ConvNets in the 2020s: Scaling up Kernels Beyond 51x51 using Sparsity'
+  authors:
+  - Shiwei Liu
+  - Tianlong Chen
+  - Xiaohan Chen
+  - Xuxi Chen
+  - Qiao Xiao
+  - Boqian Wu
+  - Tommi Kärkkäinen
+  - Mykola Pechenizkiy
+  - Decebal Mocanu
+  - Zhangyang Wang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2207.03620'
+method: SLaK
+taxonomy:
+  task: image-classification
+code: https://github.com/VITA-Group/SLaK
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: SLaK-T
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: SLaK-S
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: SLaK-B
+  protocol_stated: No extra data. Resolution 224. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: SLaK-B
+  protocol_stated: No extra data. Resolution 384. Trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 3
+  checked: false
+  notes: Input size 384x384 in Table 3, the 224 row of the same model is recorded above.
+notes: Read arXiv v3. Table 3 gives the SLaK rows at 224 and 384 input; for SLaK the table gives a sparsity-aware and a dense count of parameters and FLOPs, and only the accuracy is recorded. Table 7 repeats the same SLaK accuracies against CSWin, Tables 1, 2, 8 and 9 are ConvNeXt-T and ablation runs at 120 epochs, and the ADE20K, PASCAL VOC and COCO results are not recorded.

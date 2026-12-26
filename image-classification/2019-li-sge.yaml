@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Spatial Group-wise Enhance: Improving Semantic Feature Learning in Convolutional Networks'
+  authors:
+  - Xiang Li
+  - Xiaolin Hu
+  - Jian Yang
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1905.09646'
+method: SGE
+taxonomy:
+  task: image-classification
+code: https://github.com/implus/PytorchInsight
+weights: https://github.com/implus/PytorchInsight
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNet-50 + SGE
+  protocol_stated: No extra data. Resolution 224. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.584
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-101 + SGE
+  protocol_stated: No extra data. Resolution 224. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.798
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. Table 1 compares the attention modules that the authors reproduced in PyTorch (as its caption says), and the rows of the other modules and of the ResNet baselines are not recorded. The ablations of Tables 2 and 3, the group number of Figure 5 and the detection results of Tables 4 and 5 are not recorded; the top-5 values are not recorded either.

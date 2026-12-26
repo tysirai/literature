@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SGDR: Stochastic Gradient Descent with Warm Restarts'
+  authors:
+  - Ilya Loshchilov
+  - Frank Hutter
+  year: 2016
+  venue: null
+  doi: null
+  arxiv: '1608.03983'
+method: SGDR
+taxonomy:
+  task: image-classification
+code: https://github.com/loshchil/SGDR
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: WRN-28-10 + SGDR
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.97
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 4.03. Median of 5 runs. Setting T0 = 10, Tmult = 2. Section 4.3 gives the same 4.03 for this setting as the median of 16 runs.
+- dataset: CIFAR-100
+  method: WRN-28-10 + SGDR
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 80.42
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 19.58. Median of 5 runs. Setting T0 = 10, Tmult = 2. Section 4.3 gives 19.57 for this setting, see the next row.
+- dataset: CIFAR-100
+  method: WRN-28-10 + SGDR
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 80.43
+  source: Section 4.3, text (baseline of the ensemble study)
+  checked: false
+  notes: Printed as top-1 error 19.57. Median of 16 runs. Setting T0 = 10, Tmult = 2. Table 1 gives 19.58 for the same setting with a median of 5 runs.
+- dataset: CIFAR-10
+  method: WRN-28-20 + SGDR
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 96.26
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 3.74. Median of 2 runs. Setting T0 = 10, Tmult = 2.
+- dataset: CIFAR-100
+  method: WRN-28-20 + SGDR
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 1
+  checked: false
+  notes: Printed as top-1 error 18.70. Median of 2 runs. Setting T0 = 10, Tmult = 2.
+notes: Read arXiv v5. The method is a learning rate schedule (SGDR); its rows are recorded for the setting T0 = 10, Tmult = 2 (the baseline of Section 4.3) on WRN-28-10 and WRN-28-20. The other restart settings of Table 1, the default schedules, the ensembles of snapshots (Table 2, Figure 3), the EEG experiments and the downsampled ImageNet experiment are not recorded; the last one is not ImageNet-1K (the text gives top-1 error 39.24 for it). The CIFAR-100 baseline is 19.58 in Table 1 and 19.57 in Section 4.3, and both are recorded.

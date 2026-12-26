@@ -1,0 +1,109 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improved Regularization of Convolutional Neural Networks with Cutout
+  authors:
+  - Terrance DeVries
+  - Graham W. Taylor
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1708.04552'
+method: Cutout
+taxonomy:
+  task: image-classification
+code: https://github.com/uoguelph-mlrg/Cutout
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet18 + Cutout
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 5 runs. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 90.69
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 9.31. Standard deviation over runs: 0.18.'
+- dataset: CIFAR-10
+  method: ResNet18 + Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.01
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 3.99. Standard deviation over runs: 0.13.'
+- dataset: CIFAR-100
+  method: ResNet18 + Cutout
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 5 runs. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 65.02
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 34.98. Standard deviation over runs: 0.29.'
+- dataset: CIFAR-100
+  method: ResNet18 + Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.04
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 21.96. Standard deviation over runs: 0.24.'
+- dataset: CIFAR-10
+  method: WideResNet-28-10 + Cutout
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 5 runs. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 94.46
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 5.54. Standard deviation over runs: 0.08.'
+- dataset: CIFAR-10
+  method: WideResNet-28-10 + Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.92
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 3.08. Standard deviation over runs: 0.16.'
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + Cutout
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Mean of 5 runs. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.06
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 23.94. Standard deviation over runs: 0.15.'
+- dataset: CIFAR-100
+  method: WideResNet-28-10 + Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 5 runs. Trained 200 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.59
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 18.41. Standard deviation over runs: 0.27.'
+- dataset: CIFAR-10
+  method: Shake-shake regularization + Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.44
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 2.56. Standard deviation over runs: 0.07. The text gives the 26 2x96d Shake-Shake-Image network for this row.'
+- dataset: CIFAR-100
+  method: Shake-shake regularization + Cutout
+  protocol_stated: No extra data. Resolution 32. Mean of 3 runs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 1
+  checked: false
+  notes: 'Printed as top-1 error 15.20. Standard deviation over runs: 0.21. The text gives the 29 2x4x64d Shake-Even-Image network for this row.'
+notes: Read arXiv v2. Table 1 holds the cutout rows on C10, C10+, C100, C100+ and SVHN; the SVHN and the STL-10 (Table 2) results are not recorded, and so are the baseline rows and the rows cited from other papers (for example the shake-shake baseline of [4]). The deviation of each run mean is in the result notes. Figure 3 (patch length) is not recorded.

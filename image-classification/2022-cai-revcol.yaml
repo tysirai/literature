@@ -1,0 +1,123 @@
+schema: literature/1
+paper:
+  type: method
+  title: Reversible Column Networks
+  authors:
+  - Yuxuan Cai
+  - Yizhuang Zhou
+  - Qi Han
+  - Jianjian Sun
+  - Xiangwen Kong
+  - Jun Li
+  - Xiangyu Zhang
+  year: 2022
+  venue: null
+  doi: null
+  arxiv: '2212.11696'
+method: RevCol
+taxonomy:
+  task: image-classification
+code: https://github.com/megvii-research/RevCol
+weights: https://github.com/megvii-research/RevCol
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: RevCol-T
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: RevCol-S
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: RevCol-B
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: RevCol-B 224 (22K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: RevCol-B 384 (22K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: RevCol-L 224 (22K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 224. Pre-trained 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: RevCol-L 384 (22K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: RevCol-XL 384 (22K pre-trained)
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Pre-trained 90 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: RevCol-XL 384 (168M pre-trained)
+  protocol_stated: 'Extra data: 168M semi-labeled dataset. Resolution 384. Pre-trained 10 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.4
+  source: Table 1
+  checked: false
+  notes: Listed under the extra data section of Table 1.
+- dataset: ImageNet-1K
+  method: RevCol-H 640 (168M pre-trained)
+  protocol_stated: 'Extra data: 168M semi-labeled dataset. Resolution 640. Pre-trained 10 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.0
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: RevCol-ViT-S
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.6
+  source: Table 9 (Appendix B.1)
+  checked: false
+  notes: Isotropic variant trained with the setting of Section 3.1, without intermediate supervision.
+- dataset: ImageNet-1K
+  method: RevCol-ViT-B
+  protocol_stated: No extra data. Resolution 224. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.7
+  source: Table 9 (Appendix B.1)
+  checked: false
+  notes: Isotropic variant trained with the setting of Section 3.1, without intermediate supervision.
+notes: 'Read arXiv v3. The rows are the RevCol models of Table 1 and the isotropic RevCol-ViT models of Table 9 (Appendix B.1). The 168M dataset of Appendix C is built partly from labeled images of public sets, among them ImageNet, so the two extra-data rows may share images with the test set. Not recorded: the other models of Tables 1 and 9, the detection and segmentation results (Tables 2 to 4), and the ablations (Tables 5 to 8 and 10).'

@@ -1,0 +1,152 @@
+schema: literature/1
+paper:
+  type: method
+  title: Searching for Activation Functions
+  authors:
+  - Prajit Ramachandran
+  - Barret Zoph
+  - Quoc V. Le
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1710.05941'
+method: Swish
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: PreAct ResNet-164 + Swish
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.5
+  source: Table 4
+  checked: false
+  notes: Median of 5 runs, as the CIFAR setup of the paper says.
+- dataset: CIFAR-10
+  method: Wide ResNet 28-10 + Swish
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 95.5
+  source: Table 4
+  checked: false
+  notes: Median of 5 runs, as the CIFAR setup of the paper says.
+- dataset: CIFAR-10
+  method: DenseNet 100-12 + Swish
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 94.8
+  source: Table 4
+  checked: false
+  notes: Median of 5 runs, as the CIFAR setup of the paper says.
+- dataset: CIFAR-100
+  method: PreAct ResNet-164 + Swish
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 5
+  checked: false
+  notes: Median of 5 runs, as the CIFAR setup of the paper says.
+- dataset: CIFAR-100
+  method: Wide ResNet 28-10 + Swish
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 78.0
+  source: Table 5
+  checked: false
+  notes: Median of 5 runs, as the CIFAR setup of the paper says.
+- dataset: CIFAR-100
+  method: DenseNet 100-12 + Swish
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 5
+  checked: false
+  notes: Median of 5 runs, as the CIFAR setup of the paper says.
+- dataset: ImageNet-1K
+  method: Mobile NASNet-A + Swish
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 6
+  checked: false
+  notes: Run 1 of 3 in the table order, which is sorted by top-1; not a mean.
+- dataset: ImageNet-1K
+  method: Mobile NASNet-A + Swish
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 6
+  checked: false
+  notes: Run 2 of 3 in the table order, which is sorted by top-1; not a mean.
+- dataset: ImageNet-1K
+  method: Mobile NASNet-A + Swish
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 75.2
+  source: Table 6
+  checked: false
+  notes: Run 3 of 3 in the table order, which is sorted by top-1; not a mean.
+- dataset: ImageNet-1K
+  method: Inception-ResNet-v2 + Swish
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 7
+  checked: false
+  notes: Run 1 of 3 in the table order, which is sorted by top-1; not a mean.
+- dataset: ImageNet-1K
+  method: Inception-ResNet-v2 + Swish
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.2
+  source: Table 7
+  checked: false
+  notes: Run 2 of 3 in the table order, which is sorted by top-1; not a mean.
+- dataset: ImageNet-1K
+  method: Inception-ResNet-v2 + Swish
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 7
+  checked: false
+  notes: Run 3 of 3 in the table order, which is sorted by top-1; not a mean.
+- dataset: ImageNet-1K
+  method: MobileNet + Swish
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 74.2
+  source: Table 8
+  checked: false
+- dataset: ImageNet-1K
+  method: Inception-v3 + Swish
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table 9
+  checked: false
+- dataset: ImageNet-1K
+  method: Inception-v4 + Swish
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 79.3
+  source: Table 10
+  checked: false
+notes: Read arXiv v2. The Swish-1 rows of Tables 4 to 10, the baseline activation functions, the search results and the machine translation results are not recorded, and so are the top-5 columns. The text calls the CIFAR ResNet column a preactivation ResNet-164, and the rows are named so. The CIFAR values are medians of 5 runs; the three ImageNet runs of Mobile NASNet-A and Inception-ResNet-v2 are given one by one, and the paper gives no training length or test resolution for ImageNet.

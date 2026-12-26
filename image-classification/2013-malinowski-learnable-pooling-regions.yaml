@@ -1,0 +1,46 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learnable Pooling Regions for Image Classification
+  authors:
+  - Mateusz Malinowski
+  - Mario Fritz
+  year: 2013
+  venue: null
+  doi: null
+  arxiv: '1301.3516'
+method: Learnable pooling regions
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Our (batches)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.6
+  source: Table 1; Section 3.4
+  checked: false
+  notes: Dictionary size 1600, batches of 40 coordinates, 6400 features. Test accuracy as printed.
+- dataset: CIFAR-10
+  method: Our (redundant batches)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 80.02
+  source: Table 1; Section 3.4
+  checked: false
+  notes: Dictionary size 1600, batches of 40 coordinates with redundant batches, 12800 features. Test accuracy as printed.
+- dataset: CIFAR-100
+  method: Our (batches)
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 56.29
+  source: Table 4; Section 3.7
+  checked: false
+  notes: Dictionary size 1600, 40-dimensional batches, spatial smoothness regularization. Accuracy as printed.
+notes: Read arXiv v3. The paper reports the accuracy as printed, not an error. The regularization study on CIFAR-10 with dictionary size 200 (Table 3), the transfer experiments (Section 3.8) and the values of the other methods (Coates and Ng, Jia and Huang, Ciresan et al., Goodfellow et al.) are not recorded. The paper does not name its method, so the name is the descriptive title of the paper.

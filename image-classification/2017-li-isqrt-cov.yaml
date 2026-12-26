@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Towards Faster Training of Global Covariance Pooling Networks by Iterative Matrix Square Root Normalization
+  authors:
+  - Peihua Li
+  - Jiangtao Xie
+  - Qilong Wang
+  - Zilin Gao
+  year: 2017
+  venue: null
+  doi: null
+  arxiv: '1712.01034'
+method: iSQRT-COV
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: AlexNet + iSQRT-COV
+  protocol_stated: No extra data. Resolution 224. Trained for 20 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 61.55
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 38.45. Trace pre-normalization, the variant the paper adopts; the Frobenius variant is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 + iSQRT-COV
+  protocol_stated: No extra data. Resolution 224. Trained for 60 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.86
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 22.14. The same value is in Table 4 (w/ Trace).
+- dataset: ImageNet-1K
+  method: ResNet-101 + iSQRT-COV
+  protocol_stated: No extra data. Resolution 224. Trained for 60 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.79
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 21.21. The epoch count is the one of section 4.3.
+notes: Read arXiv v2. The Frobenius-norm pre-normalization of Table 3 (top-1 error 38.78) is a variant and is not recorded, and so are the post-compensation ablation of Table 4 and the cited networks of Tables 3 and 5. The timing and memory tables, the fine-grained results and the Figure 2 study of the number of iterations are not recorded.

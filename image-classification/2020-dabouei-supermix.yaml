@@ -1,0 +1,105 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SuperMix: Supervising the Mixing Data Augmentation'
+  authors:
+  - Ali Dabouei
+  - Sobhan Soleymani
+  - Fariborz Taherkhani
+  - Nasser M. Nasrabadi
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2003.05034'
+method: SuperMix
+taxonomy:
+  task: image-classification
+code: https://github.com/alldbi/SuperMix
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-40-2 + SuperMix
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 1 (WRN-40-2a, SuperMix)
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-10 + SuperMix
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 1 (WRN-28-10, SuperMix)
+  checked: false
+- dataset: CIFAR-100
+  method: S-S(26 2x96d) + SuperMix
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 1 (S-S(26 2x96d), SuperMix)
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-2 + SuperMix + RA
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 1 (WRN-40-2a, SuperMix + RA)
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-28-10 + SuperMix + RA
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 1 (WRN-28-10, SuperMix + RA)
+  checked: false
+- dataset: CIFAR-100
+  method: S-S(26 2x96d) + SuperMix + RA
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 1 (S-S(26 2x96d), SuperMix + RA)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet-50 + SuperMix
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 1 (ResNet-50, SuperMix)
+  checked: false
+  notes: Top-1 of the cell 77.6/93.7; the top-5 value is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-200 + SuperMix
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 1 (ResNet-200, SuperMix)
+  checked: false
+  notes: Top-1 of the cell 80.8/95.4; the top-5 value is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-50 + SuperMix + RA
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.2
+  source: Table 1 (ResNet-50, SuperMix + RA)
+  checked: false
+  notes: Top-1 of the cell 78.2/94.0; the top-5 value is not recorded.
+- dataset: ImageNet-1K
+  method: ResNet-200 + SuperMix + RA
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 1 (ResNet-200, SuperMix + RA)
+  checked: false
+  notes: Top-1 of the cell 81.3/95.6; the top-5 value is not recorded.
+notes: 'Read arXiv v2. Only the SuperMix columns of Table 1 are recorded: the baselines (AA, FAA, RA, MixUp, CutMix and the base models) are cited or run for comparison by the paper and are not recorded. The distillation experiments (Tables 2, 3 and 5), which use the unlabeled ImageNet32 images, are not recorded. The paper gives no epoch count for the classification experiments. The ImageNet cells give top-1 and top-5 together; only the top-1 value is recorded.'

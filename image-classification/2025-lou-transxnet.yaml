@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TransXNet: Learning Both Global and Local Dynamics With a Dual Dynamic Token Mixer for Visual Recognition'
+  authors:
+  - Meng Lou
+  - Shu Zhang
+  - Hong-Yu Zhou
+  - Sibei Yang
+  - Chuan Wu
+  - Yizhou Yu
+  year: 2025
+  venue: IEEE Transactions on Neural Networks and Learning Systems
+  doi: 10.1109/tnnls.2025.3550979
+  arxiv: '2310.19380'
+method: TransXNet
+taxonomy:
+  task: image-classification
+code: https://github.com/LMMMEng/TransXNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: TransXNet-T
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: TransXNet-S
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: TransXNet-B
+  protocol_stated: No extra data. Resolution 224. 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table II
+  checked: false
+- dataset: ImageNet-1K
+  method: TransXNet-B (fine-tuned at 384)
+  protocol_stated: No extra data. Resolution 384. 300 epochs at 224, then 30 epochs at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table III
+  checked: false
+  notes: Fine-tuned from the 224 px model of Table II, as the text describes.
+notes: 'Read arXiv v4. The paper proposes TransXNet, a hybrid convolution and transformer backbone built on a dual dynamic token mixer, and reports its own models on ImageNet-1K. Tables II and III are recorded. Not recorded: the ImageNet-V2 values (also in Tables II and III), the COCO and ADE20K results, the ablations, which the text says were trained for 200 epochs, and the throughput and memory tables. The FLOPs and parameters of TransXNet-B are 8.3 G and 48.0 M in Table II and 8.2 G and 47.9 M in the throughput table.'

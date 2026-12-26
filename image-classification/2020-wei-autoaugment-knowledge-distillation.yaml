@@ -1,0 +1,136 @@
+schema: literature/1
+paper:
+  type: method
+  title: Circumventing Outliers of AutoAugment with Knowledge Distillation
+  authors:
+  - Longhui Wei
+  - An Xiao
+  - Lingxi Xie
+  - Xin Chen
+  - Xiaopeng Zhang
+  - Qi Tian
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2003.11342'
+method: AutoAugment with knowledge distillation
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: Wide-ResNet-28-10 + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 32. Distillation from Wide-ResNet-28-10.
+  protocol_id: null
+  metric: accuracy
+  value: 97.6
+  source: Table 2 (column Ours)
+  checked: false
+  notes: Printed as top-1 error 2.4.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x32D) + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 32. Distillation from Wide-ResNet-28-10.
+  protocol_id: null
+  metric: accuracy
+  value: 97.7
+  source: Table 2 (column Ours)
+  checked: false
+  notes: Printed as top-1 error 2.3.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x96D) + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 32. Distillation from Wide-ResNet-28-10.
+  protocol_id: null
+  metric: accuracy
+  value: 98.2
+  source: Table 2 (column Ours)
+  checked: false
+  notes: Printed as top-1 error 1.8.
+- dataset: CIFAR-10
+  method: Shake-Shake (26 2x112D) + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 32. Distillation from Wide-ResNet-28-10.
+  protocol_id: null
+  metric: accuracy
+  value: 98.1
+  source: Table 2 (column Ours)
+  checked: false
+  notes: Printed as top-1 error 1.9.
+- dataset: CIFAR-10
+  method: PyramidNet+ShakeDrop + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 32. Distillation from Wide-ResNet-28-10.
+  protocol_id: null
+  metric: accuracy
+  value: 98.5
+  source: Table 2 (column Ours)
+  checked: false
+  notes: Printed as top-1 error 1.5.
+- dataset: CIFAR-100
+  method: Wide-ResNet-28-10 + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 32. Distillation from Wide-ResNet-28-10.
+  protocol_id: null
+  metric: accuracy
+  value: 83.8
+  source: Table 2 (column Ours)
+  checked: false
+  notes: Printed as top-1 error 16.2.
+- dataset: CIFAR-100
+  method: Shake-Shake (26 2x96D) + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 32. Distillation from Wide-ResNet-28-10.
+  protocol_id: null
+  metric: accuracy
+  value: 86.2
+  source: Table 2 (column Ours)
+  checked: false
+  notes: Printed as top-1 error 13.8.
+- dataset: CIFAR-100
+  method: PyramidNet+ShakeDrop + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 32. Distillation from PyramidNet+ShakeDrop.
+  protocol_id: null
+  metric: accuracy
+  value: 89.4
+  source: Table 2 (column Ours)
+  checked: false
+  notes: Printed as top-1 error 10.6. The teacher of this network is the network itself on CIFAR-100, as the table note says.
+- dataset: ImageNet-1K
+  method: EfficientNet-B0 + AutoAugment with KD
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-B0. Trained for 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.0
+  source: Table 3; Section 4.2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B4 + AutoAugment with KD
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-B4.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B7 + AutoAugment with KD
+  protocol_stated: No extra data. Resolution not stated. Distillation from EfficientNet-B7.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 3; Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B8 + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 672. Distillation from EfficientNet-B7.
+  protocol_id: null
+  metric: accuracy
+  value: 85.7
+  source: Table 3; Section 4.2
+  checked: false
+- dataset: ImageNet-1K
+  method: EfficientNet-B8 + AutoAugment with KD
+  protocol_stated: No extra data. Resolution 800. Distillation from EfficientNet-B7.
+  protocol_id: null
+  metric: accuracy
+  value: 85.8
+  source: Table 4; Section 4.2
+  checked: false
+  notes: The same student as the 85.7 row, with the test image size increased from 672 to 800.
+notes: Read arXiv v1. The paper adds knowledge distillation from a pre-trained teacher to AutoAugment-based training and reports the students on CIFAR-10, CIFAR-100 and ImageNet. The cited methods of Tables 2 and 3 (no augmentation, AutoAugment, Fast AutoAugment, PBA, RandAugment, AdvProp), the state-of-the-art rows of Table 4, the parameter sweeps of Figure 4 and the ablations of Table 1 are not recorded. The CIFAR training length is not stated.

@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'YOLO9000: Better, Faster, Stronger'
+  authors:
+  - Joseph Redmon
+  - Ali Farhadi
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2017.690
+  arxiv: '1612.08242'
+  coverage: partial
+method: YOLO9000
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Darknet-19
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 72.9
+  source: Section 3 (Faster), Darknet-19, text; Table 6 gives the layers only
+  checked: false
+- dataset: ImageNet-1K
+  method: Darknet-19
+  protocol_stated: No extra data. Resolution 448. Trained for 160 epochs at 224 and 10 epochs at 448.
+  protocol_id: null
+  metric: accuracy
+  value: 76.5
+  source: Section 3 (Faster), Training for classification, text
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper is mainly on detection (VOC, COCO and the ImageNet detection task); its classifier Darknet-19 gives two ImageNet accuracies, which are in the text, since Table 6 gives the layers only. The hierarchical Darknet-19 with WordTree (71.9 top-1 in the text) and the earlier YOLO classifier (top-5 only) are not recorded. The code link the paper prints is a project page, so code is null.

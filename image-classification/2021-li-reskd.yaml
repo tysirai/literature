@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ResKD: Residual-Guided Knowledge Distillation'
+  authors:
+  - Xuewei Li
+  - Songyuan Li
+  - Bourahla Omar
+  - Fei Wu
+  - Xi Li
+  year: 2021
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2021.3066051
+  arxiv: '2006.04719'
+method: ResKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Training 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 93.92
+  source: Table IV, row S1 (KD, without SA), column Acc. (%), CIFAR-10 value
+  checked: false
+  notes: Student S0 is ResNet-20 and S1 is a res-student searched by NAS; the value is the sum of both (ResKD student). The same value is printed with the sample-adaptive inference (SA).
+- dataset: CIFAR-100
+  method: ResKD
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet-110. Training 250 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.06
+  source: Table IV, row S1 (KD, without SA), column Acc. (%), CIFAR-100 value
+  checked: false
+  notes: Student S0 is ResNet-20 and S1 is a res-student searched by NAS; the value is the sum of both (ResKD student). The same value is printed with the sample-adaptive inference (SA).
+- dataset: ImageNet-1K
+  method: ResKD
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet-50. Training 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.73
+  source: Table V, row S1 (KD, without SA), column Acc. (%), ImageNet value
+  checked: false
+  notes: Student S0 is ResNet-18 (trained 90 epochs) and S1 is a res-student searched by NAS (trained 100 epochs); the value is the sum of both. With the sample-adaptive inference (SA) the value is 73.70.
+notes: 'Read arXiv v4. Recorded are the ResKD student rows without the sample-adaptive inference of Tables IV and V. Not recorded: the same students with sample-adaptive inference (73.70 on ImageNet, 93.92 and 74.06 on CIFAR), the Tiny-ImageNet results, the teachers and the KD baselines, the ensemble comparison of Table II, the loss ablation of Table VI and the cost analysis.'

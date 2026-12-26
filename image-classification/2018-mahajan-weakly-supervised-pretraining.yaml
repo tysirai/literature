@@ -1,0 +1,49 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploring the Limits of Weakly Supervised Pretraining
+  authors:
+  - Dhruv Mahajan
+  - Ross Girshick
+  - Vignesh Ramanathan
+  - Kaiming He
+  - Manohar Paluri
+  - Yixuan Li
+  - Ashwin Bharambe
+  - Laurens van der Maaten
+  year: 2018
+  venue: null
+  doi: null
+  arxiv: '1805.00932'
+method: Weakly supervised pretraining
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ResNeXt-101 32x16d (IG-3.5B-17k)
+  protocol_stated: 'Extra data: Instagram hashtag data. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.2
+  source: Table 6 (appendix A.5)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNeXt-101 32x32d (IG-940M-1.5k)
+  protocol_stated: 'Extra data: Instagram hashtag data. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 6 (appendix A.5)
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNeXt-101 32x48d (IG-940M-1.5k)
+  protocol_stated: 'Extra data: Instagram hashtag data. Resolution 224.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.4
+  source: Table 6 (appendix A.5)
+  checked: false
+notes: Read arXiv v1. The models are pretrained on Instagram images with hashtags as labels and then fine-tuned on the ImageNet-1k training set. The ImageNet-5k and ImageNet-9k, CUB-200 and Places-365 results and the pretraining ablations are not recorded.

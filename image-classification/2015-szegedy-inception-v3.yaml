@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking the Inception Architecture for Computer Vision
+  authors:
+  - Christian Szegedy
+  - Vincent Vanhoucke
+  - Sergey Ioffe
+  - Jonathon Shlens
+  - Zbigniew Wojna
+  year: 2015
+  venue: null
+  doi: null
+  arxiv: '1512.00567'
+method: Inception-v3
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution 299. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 21.2. Single crop, the last row of Table 3 (Inception-v3). Evaluated on 48,238 non-blacklisted validation images.
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution 299. Multi-crop test. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.53
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 19.47. 12 crops. Evaluated on 48,238 non-blacklisted validation images.
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution 299. Multi-crop test. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.23
+  source: Table 4
+  checked: false
+  notes: Printed as top-1 error 18.77. 144 crops. Evaluated on 48,238 non-blacklisted validation images.
+- dataset: ImageNet-1K
+  protocol_stated: No extra data. Resolution 299. Multi-crop test. Ensemble of 4 models. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.8
+  source: Table 5
+  checked: false
+  notes: Printed as top-1 error 17.2. Four models, 144 crops. Validation set. The abstract prints 17.3% top-1 for this ensemble.
+notes: Read arXiv v3. The rows of Inception-v2 in Table 3 are cumulative ablations, and the GoogLeNet, BN-Inception, VGG and PReLU rows are cited, so none is recorded. Table 2 (receptive fields of 79, 151 and 299 at constant cost) is an experiment on the input resolution and is not recorded. All evaluations use 48,238 non-blacklisted images of the ILSVRC 2012 validation set, so the values are on that subset of the 50,000 images. The column headers of Table 4 are printed as Top-5 then Top-1, but the values are read as top-1 then top-5 because the top-1 error is always the larger one. The abstract gives 17.3% top-1 for the ensemble, while Table 5 gives 17.2%.

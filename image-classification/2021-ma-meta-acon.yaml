@@ -1,0 +1,111 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Activate or Not: Learning Customized Activation'
+  authors:
+  - Ningning Ma
+  - Xiangyu Zhang
+  - Ming Liu
+  - Jian Sun
+  year: 2021
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr46437.2021.00794
+  arxiv: '2009.04759'
+method: meta-ACON
+taxonomy:
+  task: image-classification
+code: https://github.com/nmaac/acon
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MobileNetV1 0.25 + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 59.1
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 40.9.
+- dataset: ImageNet-1K
+  method: MobileNetV2 0.17 + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 53.8
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 46.2.
+- dataset: ImageNet-1K
+  method: ShuffleNetV2 0.5x + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 65.2
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 34.8.
+- dataset: ImageNet-1K
+  method: MobileNetV1 0.75 + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 73.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 26.4.
+- dataset: ImageNet-1K
+  method: MobileNetV2 1.0 + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 25.0.
+- dataset: ImageNet-1K
+  method: ShuffleNetV2 1.5x + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 24.7.
+- dataset: ImageNet-1K
+  method: ResNet-18 + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.6
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 28.4.
+- dataset: ImageNet-1K
+  method: ResNet-50 + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 22.0.
+- dataset: ImageNet-1K
+  method: ResNet-101 + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.0
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 21.0.
+- dataset: ImageNet-1K
+  method: ResNet-152 + meta-ACON
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 20.5.
+notes: Read arXiv v2. Table 2 gives the ImageNet-1K top-1 errors of meta-ACON on MobileNets, ShuffleNetV2 and ResNets, trained and tested at 224 x 224, and these rows are recorded. Table 3 gives the ACON-C models on ShuffleNetV2 and ResNets is not recorded because the paper's main comparison of the topic is Table 2 and the limit is twelve rows per test set. The comparisons with other activations and with SENet (Tables 4, 6 and 7), the ablations and the Cityscapes segmentation are not recorded.

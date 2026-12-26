@@ -1,0 +1,29 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Saccader: Improving Accuracy of Hard Attention Models for Vision'
+  authors:
+  - Gamaleldin F. Elsayed
+  - Simon Kornblith
+  - Quoc V. Le
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1908.07644'
+method: Saccader
+taxonomy:
+  task: image-classification
+code: https://github.com/google-research/google-research/tree/master/saccader
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Saccader-NASNet, 6 glimpses
+  protocol_stated: No extra data. Resolution 331. Trained for 120 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.03
+  source: Section 4.3 (text)
+  checked: false
+  notes: The paper prints 75.03 ± 0.08 for top-1 and 91.19 ± 0.22 for top-5. The deviation of the top-1 value is 0.08. The glimpses cover 29.47 ± 0.26 % of the image.
+notes: Read arXiv v3. The only value of the paper printed as a number in a table or in the text is the top-1 accuracy of Saccader with a NASNet classifier on 6 glimpses of 331 pixel images, and it is recorded. The curves of Figures 3 to 6 and the clean accuracy of Table Supp. 6, measured on a subset of 3,906 validation images, are not recorded. The abstract gives the rounded values 75% and 91%.

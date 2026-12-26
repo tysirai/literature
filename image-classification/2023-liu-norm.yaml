@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'NORM: Knowledge Distillation via N-to-One Representation Matching'
+  authors:
+  - Xiaolong Liu
+  - Lujun Li
+  - Chao Li
+  - Anbang Yao
+  year: 2023
+  venue: null
+  doi: null
+  arxiv: '2305.13803'
+method: NORM
+taxonomy:
+  task: image-classification
+code: https://github.com/OSVAI/NORM
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: ResNet20 (ResNet56 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.35
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet20 (ResNet110 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.55
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-16-2 (WRN-40-2 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.65
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 (WRN-40-2 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.82
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet32 (ResNet110 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.67
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet8x4 (ResNet32x4 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 76.49
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: VGG8 (VGG13 teacher)
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Mean of 5 runs. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.95
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 (ResNet34 teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet34. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.14
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MobileNet (ResNet50 teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet50. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.26
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet50-1/4 (ResNet50 teacher)
+  protocol_stated: No extra data. Resolution not stated. Distillation from ResNet50. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 68.03
+  source: Table 6
+  checked: false
+  notes: The caption of Table 6 says KD, the text says NORM without KD.
+notes: Read arXiv v1. The teachers are pre-trained networks (for example a pre-trained ResNet34 for ResNet18 on ImageNet-1K) and the paper does not name their training data. Table 1 (seven same-type pairs on CIFAR-100) is recorded; Table 2 holds the six different-type pairs on CIFAR-100 and is not recorded, to keep the main comparison within 12 rows. The NORM+KD and NORM+CRD rows, the plain FT variants, the ablations (Tables 4, 5, 7 to 13) and the Cityscapes, MS COCO and ViT results (Tables 14 to 18) are not recorded. The caption of Table 6 says the NORM column uses KD, while the text says NORM without KD for the ResNet50-1/4 value.

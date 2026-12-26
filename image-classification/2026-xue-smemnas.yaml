@@ -1,0 +1,104 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Pairwise Comparison Relation-Assisted Multiobjective Evolutionary Neural Architecture Search Method With Multipopulation Mechanism
+  authors:
+  - Yu Xue
+  - Pengcheng Jiang
+  - Chenchen Zhu
+  - MengChu Zhou
+  - Mohamed Wahib
+  - Moncef Gabbouj
+  year: 2026
+  venue: 'IEEE Transactions on Systems, Man, and Cybernetics: Systems'
+  doi: 10.1109/tsmc.2025.3647894
+  arxiv: '2407.15600'
+method: SMEMNAS
+taxonomy:
+  task: image-classification
+code: https://github.com/pcjiang1998/SMEM-NAS
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: SMEMNAS-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. 200 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.96
+  source: Table I (CIFAR-10)
+  notes: The search starts from a Once-For-All supernet trained on ImageNet; the paper does not say whether the final training starts from these weights. MAdds 200 M.
+  checked: false
+- dataset: CIFAR-10
+  method: SMEMNAS-M
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. 200 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.03
+  source: Table I (CIFAR-10)
+  notes: The search starts from a Once-For-All supernet trained on ImageNet; the paper does not say whether the final training starts from these weights. MAdds 259 M.
+  checked: false
+- dataset: CIFAR-10
+  method: SMEMNAS-L
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. 200 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.13
+  source: Table I (CIFAR-10)
+  notes: The search starts from a Once-For-All supernet trained on ImageNet; the paper does not say whether the final training starts from these weights. MAdds 305 M.
+  checked: false
+- dataset: CIFAR-100
+  method: SMEMNAS-S
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. 200 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.71
+  source: Table I of the supplementary material (CIFAR-100)
+  notes: The search starts from a Once-For-All supernet trained on ImageNet; the paper does not say whether the final training starts from these weights. MAdds 197 M.
+  checked: false
+- dataset: CIFAR-100
+  method: SMEMNAS-M
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. 200 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.25
+  source: Table I of the supplementary material (CIFAR-100)
+  notes: The search starts from a Once-For-All supernet trained on ImageNet; the paper does not say whether the final training starts from these weights. MAdds 250 M.
+  checked: false
+- dataset: CIFAR-100
+  method: SMEMNAS-L
+  protocol_stated: 'Extra data: ImageNet-1K. Resolution 32. 200 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.95
+  source: Table I of the supplementary material (CIFAR-100)
+  notes: The search starts from a Once-For-All supernet trained on ImageNet; the paper does not say whether the final training starts from these weights. MAdds 755 M.
+  checked: false
+- dataset: ImageNet-1K
+  method: SMEMNAS-S
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 77.75
+  source: Table II
+  notes: Final training results. MAdds 360 M. Top-5 93.75 not recorded.
+  checked: false
+- dataset: ImageNet-1K
+  method: SMEMNAS-M
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.16
+  source: Table II
+  notes: Final training results. MAdds 468 M. Top-5 93.92 not recorded.
+  checked: false
+- dataset: ImageNet-1K
+  method: SMEMNAS-L
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 78.91
+  source: Table II
+  notes: Final training results. MAdds 570 M. Top-5 94.23 not recorded.
+  checked: false
+notes: Read the arXiv copy downloaded on 2026-12-26. Recorded are the three SMEMNAS models of the final training on CIFAR-10 (Table I), CIFAR-100 (Table I of the supplementary material) and ImageNet-1K (Table II). The rows without the multi-population mechanism (w/o), the SMEMNAS-transfer model (the CIFAR-10 architecture trained on CIFAR-100), the Optuna comparison, the search-time and the other methods are not recorded. The ImageNet-1K top-5 values are not recorded. The training length on ImageNet-1K and its input size are not stated.

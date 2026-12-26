@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Scaling Vision with Sparse Mixture of Experts
+  authors:
+  - Carlos Riquelme
+  - Joan Puigcerver
+  - Basil Mustafa
+  - Maxim Neumann
+  - Rodolphe Jenatton
+  - André Susano Pinto
+  - Daniel Keysers
+  - Neil Houlsby
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.05974'
+method: V-MoE
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: V-MoE-L/16, Every-2
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.41
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: V-MoE-H/14, Last-5
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.23
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: V-MoE-H/14, Every-2
+  protocol_stated: 'Extra data: JFT-300M. Resolution not stated.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.36
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: V-MoE-15B, Every-2
+  protocol_stated: 'Extra data: JFT-3B. Resolution 560. Fine-tuned for about 6 epochs.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.35
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The ImageNet fine-tuning column of the main Table 2 is recorded for its four V-MoE models; the dense ViT-H/14 baseline and the cited NFNet-F4+ and MPL rows are other methods and are not. The CIFAR-10 and CIFAR-100 fine-tuning values of Table 8 are not recorded, because its paired rows do not line up with the model names in the text layer and the page was not checked. Few-shot ImageNet, JFT precision, VTAB and the routing ablations are not recorded.

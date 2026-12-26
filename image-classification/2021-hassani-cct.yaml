@@ -1,0 +1,123 @@
+schema: literature/1
+paper:
+  type: method
+  title: Escaping the Big Data Paradigm with Compact Transformers
+  authors:
+  - Ali Hassani
+  - Steven Walton
+  - Nikhil Shah
+  - Abulikemu Abuduweili
+  - Jiachen Li
+  - Humphrey Shi
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2104.05704'
+method: Compact Convolutional Transformers
+taxonomy:
+  task: image-classification
+code: https://github.com/SHI-Labs/Compact-Transformers
+weights: https://github.com/SHI-Labs/Compact-Transformers
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: CCT-2/3x2
+  protocol_stated: No extra data. Resolution 32. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.75
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: CCT-7/3x2
+  protocol_stated: No extra data. Resolution 32. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.04
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: CCT-7/3x1
+  protocol_stated: No extra data. Resolution 32. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 96.53
+  source: Table 1
+  checked: false
+- dataset: CIFAR-10
+  method: CCT-7/3x1
+  protocol_stated: No extra data. Resolution 32. Training 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 97.48
+  source: Table 2
+  checked: false
+  notes: Sinusoidal positional embedding.
+- dataset: CIFAR-10
+  method: CCT-7/3x1
+  protocol_stated: No extra data. Resolution 32. Training 5000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 98.0
+  source: Table 2
+  checked: false
+  notes: Sinusoidal positional embedding.
+- dataset: CIFAR-100
+  method: CCT-2/3x2
+  protocol_stated: No extra data. Resolution 32. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.93
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: CCT-7/3x2
+  protocol_stated: No extra data. Resolution 32. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.72
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: CCT-7/3x1
+  protocol_stated: No extra data. Resolution 32. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.92
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: CCT-7/3x1
+  protocol_stated: No extra data. Resolution 32. Training 1500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.72
+  source: Table 2
+  checked: false
+  notes: Sinusoidal positional embedding.
+- dataset: CIFAR-100
+  method: CCT-7/3x1
+  protocol_stated: No extra data. Resolution 32. Training 5000 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.87
+  source: Table 2
+  checked: false
+  notes: Sinusoidal positional embedding.
+- dataset: ImageNet-1K
+  method: CCT-14/7x2
+  protocol_stated: No extra data. Resolution not stated. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.67
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: CCT-14/7x2 distilled
+  protocol_stated: No extra data. Resolution not stated. Distillation from RegNetY-16GF. Training 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.34
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v4. The CVT rows of Table 1 are a variant of the paper without the convolutional tokenizer and are not recorded. The CCT-7/3x1 row of Table 1 (98.00 and 82.72) does not match Table 2 (1500 epochs: 97.48 and 82.72; 5000 epochs: 98.00 and 82.87), so that row is not recorded. The ImageNet input size is not stated (224 appears only for Flowers-102), and the cited models of Table 3, Flowers-102 and the MNIST sets are not recorded.'

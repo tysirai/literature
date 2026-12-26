@@ -1,0 +1,98 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BEiT: BERT Pre-Training of Image Transformers'
+  authors:
+  - Hangbo Bao
+  - Li Dong
+  - Songhao Piao
+  - Furu Wei
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2106.08254'
+method: BEiT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: BEIT-B
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 83.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BEIT384-B
+  protocol_stated: No extra data. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BEIT-L
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 85.2
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BEIT384-L
+  protocol_stated: No extra data. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels.
+  protocol_id: null
+  metric: accuracy
+  value: 86.3
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: BEIT-B+
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.8
+  source: Table 6
+  checked: false
+  notes: Pre-trained on ImageNet-22K for 150 epochs, then intermediate fine-tuning on ImageNet-22K for 90 epochs.
+- dataset: ImageNet-1K
+  method: BEIT-L+
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.4
+  source: Table 6
+  checked: false
+  notes: Pre-trained on ImageNet-22K for 150 epochs, then intermediate fine-tuning on ImageNet-22K for 90 epochs.
+- dataset: ImageNet-1K
+  method: BEIT-L+
+  protocol_stated: 'Extra data: ImageNet-22K. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.6
+  source: Table 6
+  checked: false
+  notes: Pre-trained on ImageNet-22K for 150 epochs, then intermediate fine-tuning on ImageNet-22K for 90 epochs.
+- dataset: ImageNet-1K
+  method: BEIT-L+ (In-House-70M)
+  protocol_stated: 'Extra data: In-House-70M. Resolution 384. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.3
+  source: Table 6
+  checked: false
+  notes: Intermediate fine-tuning on the in-house set of about 70M labeled images, which the paper uses in place of ImageNet-22K.
+- dataset: ImageNet-1K
+  method: BEIT-L+ (In-House-70M)
+  protocol_stated: 'Extra data: In-House-70M. Resolution 512. Self-supervised pre-training, then fine-tuning with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.5
+  source: Table 6
+  checked: false
+  notes: Intermediate fine-tuning on the in-house set of about 70M labeled images, which the paper uses in place of ImageNet-22K.
+notes: 'Read arXiv v2. The ImageNet-1K rows are the pre-training on ImageNet-1K without labels followed by fine-tuning, and the others add intermediate fine-tuning on ImageNet-22K or on an in-house set. Not recorded: the linear probes (Appendix D, Table 9), the ADE20K segmentation results (Tables 3 and 7), the cited rows of ViT, DeiT, iGPT, MoCo v3 and DINO, the DINO comparison and the ablations (Tables 4, 5, 8 and 10).'

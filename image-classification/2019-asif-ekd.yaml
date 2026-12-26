@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Ensemble Knowledge Distillation for Learning Improved and Efficient Networks
+  authors:
+  - Umar Asif
+  - Jianbin Tang
+  - Stefan Harrer
+  year: 2019
+  venue: null
+  doi: null
+  arxiv: '1909.08097'
+method: EKD
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: ResNet8 + EKD (ES=7)
+  protocol_stated: No extra data. Resolution 32. Distillation from teacher ensemble of ResNet14 to ResNet110 sub-networks. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.33
+  source: Table 1 (row 7, T1-T7; column CIFAR10 with EKD)
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet8 + EKD (ES=7)
+  protocol_stated: No extra data. Resolution 32. Distillation from teacher ensemble of ResNet14 to ResNet110 sub-networks. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 67.78
+  source: Table 1 (row 7, T1-T7; column CIFAR100 with EKD)
+  checked: false
+- dataset: CIFAR-10
+  method: ResNet8 + EKD (ES=1)
+  protocol_stated: No extra data. Resolution 32. Distillation from teacher sub-network T1. 500 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 89.66
+  source: Table 3 (row (this work) ResNet8+EKD (ES=1)); Table 1 (row 1, T1; column CIFAR10 with EKD)
+  checked: false
+notes: Read arXiv v3. The table captions call the values mean test accuracy, and the number of runs is not stated, so no mean is recorded. The 10% data results and inference times of Table 2, the data-size curves of Figures 3 and 4, and the cited KD methods of Table 3 are not recorded; the Tiny ImageNet values are not recorded because that set is not one of the three test sets of this topic.

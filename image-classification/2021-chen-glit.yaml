@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GLiT: Neural Architecture Search for Global and Local Image Transformer'
+  authors:
+  - Boyu Chen
+  - Peixia Li
+  - Chuming Li
+  - Baopu Li
+  - Lei Bai
+  - Chen Lin
+  - Ming Sun
+  - Junjie Yan
+  - Wanli Ouyang
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00008
+  arxiv: '2107.02960'
+method: GLiT
+taxonomy:
+  task: image-classification
+code: https://github.com/bychen515/GLiT
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: GLiT-Tiny
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 76.3
+  source: Table 3
+  checked: false
+  notes: 'Marked with s in Table 3: trained with the DeiT training configuration.'
+- dataset: ImageNet-1K
+  method: GLiT-Small
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 80.5
+  source: Table 3
+  checked: false
+  notes: 'Marked with s in Table 3: trained with the DeiT training configuration.'
+- dataset: ImageNet-1K
+  method: GLiT-Base
+  protocol_stated: No extra data. Resolution not stated.
+  protocol_id: null
+  metric: accuracy
+  value: 82.3
+  source: Table 3
+  checked: false
+  notes: 'Marked with s in Table 3: trained with the DeiT training configuration.'
+notes: 'Read the arXiv copy downloaded on 2026-12-26. Table 3 compares the searched GLiT models with ResNet, ResNeXt and DeiT; only the GLiT rows are recorded. Not recorded: the ablations and the comparisons of search methods (Tables 1, 4, 5 and 6), and the supernet results. The paper does not state the test resolution or the retraining epochs, and says that retraining follows the DeiT settings.'

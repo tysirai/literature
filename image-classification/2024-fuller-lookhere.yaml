@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LookHere: Vision Transformers with Directed Attention Generalize and Extrapolate'
+  authors:
+  - Anthony Fuller
+  - Daniel G. Kyrollos
+  - Yousef Yassin
+  - James R. Green
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.13985'
+method: LookHere
+taxonomy:
+  task: image-classification
+code: https://github.com/GreenCUBIC/lookhere
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: ViT-B/16 + LookHere (LH-180)
+  protocol_stated: No extra data. Resolution 224. Best of 8 runs. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.31
+  source: Table 1
+  checked: false
+  notes: Best of the 8-run sweep; the Val column of Table 1.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + LookHere (LH-180)
+  protocol_stated: No extra data. Resolution 224. Mean of 8 runs. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 80.01
+  source: Table 1
+  checked: false
+  notes: Average of the 8-run sweep; the Val column of Table 1.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + LookHere (LH-90)
+  protocol_stated: No extra data. Resolution 224. Best of 8 runs. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.02
+  source: Table 1
+  checked: false
+  notes: Best of the 8-run sweep; the Val column of Table 1.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + LookHere (LH-90)
+  protocol_stated: No extra data. Resolution 224. Mean of 8 runs. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.89
+  source: Table 1
+  checked: false
+  notes: Average of the 8-run sweep; the Val column of Table 1.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + LookHere (LH-45)
+  protocol_stated: No extra data. Resolution 224. Best of 8 runs. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.06
+  source: Table 1
+  checked: false
+  notes: Best of the 8-run sweep; the Val column of Table 1.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + LookHere (LH-45)
+  protocol_stated: No extra data. Resolution 224. Mean of 8 runs. 150 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.74
+  source: Table 1
+  checked: false
+  notes: Average of the 8-run sweep; the Val column of Table 1.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + LookHere (LH-180)
+  protocol_stated: No extra data. Resolution 384. 150 epochs at 224, then 5 epochs of fine-tuning at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.28
+  source: Table 5
+  checked: false
+  notes: Best model per method, fine-tuned at 384 px; the Val column of Table 5.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + LookHere (LH-90)
+  protocol_stated: No extra data. Resolution 384. 150 epochs at 224, then 5 epochs of fine-tuning at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.08
+  source: Table 5
+  checked: false
+  notes: Best model per method, fine-tuned at 384 px; the Val column of Table 5.
+- dataset: ImageNet-1K
+  method: ViT-B/16 + LookHere (LH-45)
+  protocol_stated: No extra data. Resolution 384. 150 epochs at 224, then 5 epochs of fine-tuning at 384.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 5
+  checked: false
+  notes: Best model per method, fine-tuned at 384 px; the Val column of Table 5.
+notes: 'Read arXiv v2. The paper proposes LookHere, a directed attention encoding of positions for ViT, and trains its ViT-B/16 models from scratch on ImageNet. Table 1 gives the best and the average of an 8-run hyper-parameter sweep; both are recorded. Not recorded: the other ImageNet test sets of Table 1 (ReaL, v2, A, R, ImageNet-HR), the baseline encodings of all tables, the adversarial, calibration, segmentation and linear probing results, the extrapolation tables (Table 6, trained at 224 and tested at other resolutions), and the ablations of the appendix. The ImageNet-HR test set is the authors'' own. The values of Table 7 are for models outside the controlled experiment and are not recorded.'

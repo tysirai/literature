@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Mamba-Reg: Vision Mamba Also Needs Registers'
+  authors:
+  - Feng Wang
+  - Jiahao Wang
+  - Sucheng Ren
+  - Guoyizhe Wei
+  - Jieru Mei
+  - Wei Shao
+  - Yuyin Zhou
+  - Alan Yuille
+  - Cihang Xie
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52734.2025.01392
+  arxiv: '2405.14858'
+method: Mamba-Reg
+taxonomy:
+  task: image-classification
+code: https://github.com/wangf3014/Mamba-Reg
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: Mamba-Reg-T
+  protocol_stated: No extra data. Resolution 224. Trained 300 effective epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Mamba-Reg-S
+  protocol_stated: No extra data. Resolution 224. Trained 230 effective epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Mamba-Reg-B
+  protocol_stated: No extra data. Resolution 224. Trained 230 effective epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Mamba-Reg-B at 384
+  protocol_stated: No extra data. Resolution 384. Trained 230 effective epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.3
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: Mamba-Reg-L
+  protocol_stated: No extra data. Resolution 224. Trained 230 effective epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.6
+  source: Table 3
+  checked: false
+  notes: Section 4.2 gives 83.2% for this model, Table 3 prints 83.6%; the table value is recorded.
+- dataset: ImageNet-1K
+  method: Mamba-Reg-L at 384
+  protocol_stated: No extra data. Resolution 384. Trained 230 effective epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Table 3 is the ImageNet table; its Mamba-Reg rows are recorded and the ViT, CNN, VMamba and Vim rows are other methods, not recorded. The ablations of Tables 1, 4 and 6 and the ADE20K result of Table 5 are not recorded. Section 4.2 gives 83.2% for the Large model at 224 while Table 3 and the introduction give 83.6%; the table value is recorded.

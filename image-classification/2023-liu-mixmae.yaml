@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MixMAE: Mixed and Masked Autoencoder for Efficient Pretraining of Hierarchical Vision Transformers'
+  authors:
+  - Jihao Liu
+  - Xin Huang
+  - Jinliang Zheng
+  - Yu Liu
+  - Hongsheng Li
+  year: 2023
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52729.2023.00605
+  arxiv: '2205.13137'
+method: MixMAE
+taxonomy:
+  task: image-classification
+code: https://github.com/Sense-X/MixMIM
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: MixMAE Swin-B
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 600 epochs and fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MixMAE Swin-B/W14 (300 pre-training epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MixMAE Swin-B/W14 (600 pre-training epochs)
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 600 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.1
+  source: Table 2
+  checked: false
+- dataset: ImageNet-1K
+  method: MixMAE Swin-L
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 600 epochs and fine-tuned for 50 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 85.9
+  source: Table 3
+  checked: false
+  notes: The text of Section 5.1 gives 85.8 for this model.
+- dataset: ImageNet-1K
+  method: MixMAE PVT-L
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 600 epochs and fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MixMAE Twins-SVT-L
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 600 epochs and fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table 3
+  checked: false
+- dataset: ImageNet-1K
+  method: MixMAE Res50x3
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 300 epochs and fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 19
+  checked: false
+- dataset: ImageNet-1K
+  method: MixMAE Res101x3
+  protocol_stated: No extra data. Resolution 224. Self-supervised pre-training, then fine-tuning with all labels. Pre-trained for 300 epochs and fine-tuned for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 19
+  checked: false
+notes: Read arXiv v4. The text gives 85.8% for MixMAE with Swin-L (600 pre-training epochs, 50 fine-tuning epochs) while Table 3 prints 85.9; the table value is recorded. The MIM baselines of Tables 2 and 3, the BiT rows of Table 19 (ImageNet-21K pre-training, cited from another paper), the other datasets of Tables 4 and 5 (COCO, ADE20K, Places365 and others) and the ablations (Tables 6 to 18) are not recorded.

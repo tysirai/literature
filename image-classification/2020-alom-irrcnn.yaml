@@ -1,0 +1,103 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improved inception-residual convolutional neural network for object recognition
+  authors:
+  - Md Zahangir Alom
+  - Mahmudul Hasan
+  - Chris Yakopcic
+  - Tarek M. Taha
+  - Vijayan K. Asari
+  year: 2020
+  venue: Neural Computing and Applications
+  doi: 10.1007/s00521-018-3627-6
+  arxiv: '1712.09888'
+method: IRRCNN
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: IRRCNN + SGD + ReLU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.86
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 8.14.
+- dataset: CIFAR-10
+  method: IRRCNN + SGD + ReLU
+  protocol_stated: No extra data. Resolution 32. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.77
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 7.23. Column with data augmentation (horizontal flip only).
+- dataset: CIFAR-10
+  method: IRRCNN + LSUV + EVE + ReLU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 91.89
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 8.11.
+- dataset: CIFAR-10
+  method: IRRCNN + LSUV + EVE + ReLU
+  protocol_stated: No extra data. Resolution 32. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 92.94
+  source: Table 2
+  checked: false
+  notes: Printed as top-1 error 7.06. Column with data augmentation (horizontal flip only).
+- dataset: CIFAR-100
+  method: IRRCNN + SGD + ELU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 66.93
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 33.07.
+- dataset: CIFAR-100
+  method: IRRCNN + SGD + ELU
+  protocol_stated: No extra data. Resolution 32. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.79
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 29.21. Column with data augmentation (horizontal flip only).
+- dataset: CIFAR-100
+  method: IRRCNN + LSUV + EVE + ELU
+  protocol_stated: No extra data. Resolution 32. Without data augmentation. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 70.33
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 29.67.
+- dataset: CIFAR-100
+  method: IRRCNN + LSUV + EVE + ELU
+  protocol_stated: No extra data. Resolution 32. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.9
+  source: Table 3
+  checked: false
+  notes: Printed as top-1 error 27.10. Column with data augmentation (horizontal flip only).
+- dataset: CIFAR-100
+  method: IRRCNN + LSUV + EVE
+  protocol_stated: No extra data. Resolution 32. Trained for 350 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.78
+  source: Section 4.1 (text)
+  checked: false
+  notes: Printed in the text as 72.78% recognition accuracy with LSUV+EVE, not as a table value. Table 3 gives 72.90 for the ELU row, so the two values differ. The text does not name the column.
+notes: Read the arXiv copy downloaded on 2026-12-26. The paper also reports TinyImageNet-200 and CU3D-100, the EIN and EIRN models, and the IRCNN rows of Tables 2 and 3, which are other methods and are not recorded. The text gives 72.78% for the LSUV and EVE setting on CIFAR-100, while Table 3 gives 27.10 (72.90) for the ELU row; both values are recorded.

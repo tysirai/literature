@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PSLT: A Light-Weight Vision Transformer With Ladder Self-Attention and Progressive Shift'
+  authors:
+  - Gaojie Wu
+  - Wei-Shi Zheng
+  - Yutong Lu
+  - Qi Tian
+  year: 2023
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2023.3265499
+  arxiv: '2304.03481'
+method: PSLT
+taxonomy:
+  task: image-classification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ImageNet-1K
+  method: PSLT-Tiny
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: PSLT
+  protocol_stated: No extra data. Resolution 224. Trained 450 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.9
+  source: Table 4
+  checked: false
+- dataset: ImageNet-1K
+  method: PSLT-Large
+  protocol_stated: No extra data. Resolution 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.5
+  source: Table 4
+  checked: false
+- dataset: CIFAR-10
+  method: PSLT
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 95.43
+  source: Table 5
+  checked: false
+- dataset: CIFAR-100
+  method: PSLT
+  protocol_stated: No extra data. Resolution 32. Trained 300 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table 5
+  checked: false
+notes: Read arXiv v1. Table 4 also gives the ImageNet-V2 top-1 of the models, which is not recorded, and the rows of the compared models, which are cited or trained by others and are not recorded. Detection, segmentation, re-identification and the ablation tables are not on the topic. The text gives 4.2M parameters for EdgeViT-XXS, Table 4 gives 4.1M.

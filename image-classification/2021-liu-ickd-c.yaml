@@ -1,0 +1,89 @@
+schema: literature/1
+paper:
+  type: method
+  title: Exploring Inter-Channel Correlation for Diversity-preserved Knowledge Distillation
+  authors:
+  - Li Liu
+  - Qingle Huang
+  - Sihao Lin
+  - Hongwei Xie
+  - Bing Wang
+  - Xiaojun Chang
+  - Xiaodan Liang
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00816
+  arxiv: '2202.03680'
+method: ICKD-C
+taxonomy:
+  task: image-classification
+code: https://github.com/ADLab-AutoDrive/ICKD
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-100
+  method: WRN-16-2 + ICKD-C
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.57
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: WRN-40-1 + ICKD-C
+  protocol_stated: No extra data. Resolution 32. Distillation from WRN-40-2. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.63
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet20 + ICKD-C
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet56. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.69
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet20 + ICKD-C
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 71.91
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet32 + ICKD-C
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet110. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.11
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: ResNet8x4 + ICKD-C
+  protocol_stated: No extra data. Resolution 32. Distillation from ResNet32x4. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 75.48
+  source: Table 1
+  checked: false
+- dataset: CIFAR-100
+  method: VGG8 + ICKD-C
+  protocol_stated: No extra data. Resolution 32. Distillation from VGG13. Trained for 240 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 73.88
+  source: Table 1
+  checked: false
+- dataset: ImageNet-1K
+  method: ResNet18 + ICKD-C
+  protocol_stated: No extra data. Resolution 224. Distillation from ResNet34. Trained for 100 epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 72.19
+  source: Table 2
+  checked: false
+  notes: Top-5 accuracy of the same row is 90.72 and is not recorded. The row is with the KL loss (w/ L_KL).
+notes: Read arXiv v1. Table 1 (CIFAR-100) and Table 2 (ImageNet) give the ICKD-C results, each row with its teacher named in the protocol. The rows of the other distillation methods are cited or run by the paper and are not recorded. The rows of ICKD-C without the KL loss (Table 1, and the ImageNet value without it in Table 7) are not recorded. The Pascal VOC segmentation results (Table 3) and the teacher study are not recorded.

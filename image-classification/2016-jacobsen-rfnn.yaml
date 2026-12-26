@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Structured Receptive Fields in CNNs
+  authors:
+  - Jorn-Henrik Jacobsen
+  - Jan Van Gemert
+  - Zhongyou Lou
+  - Arnold W. M. Smeulders
+  year: 2016
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2016.286
+  arxiv: '1605.02971'
+  coverage: partial
+method: RFNN
+taxonomy:
+  task: image-classification
+code: https://github.com/jhjacobsen/RFNN
+weights: null
+tysirai_model: null
+results:
+- dataset: CIFAR-10
+  method: RFNiN
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 86.31
+  source: Table 3
+  checked: false
+- dataset: CIFAR-100
+  method: RFNiN
+  protocol_stated: No extra data. Resolution 32.
+  protocol_id: null
+  metric: accuracy
+  value: 63.81
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Table 1 and Table 4 use subsets of ILSVRC 2012 (100 classes, 10 classes) and the 1000-class column of Table 4 does not name its evaluation set, so no ImageNet value is recorded. The paper also reports MNIST subsets, an Alzheimer's MRI classification and the comparison with Scattering and RCNN on CIFAR, which are only in part on the topic; the MRI and MNIST results are not recorded. The CIFAR-10 and CIFAR-100 rows are the RFNiN model of the paper; the RCNN and Roto-Translation Scattering rows are other methods.
