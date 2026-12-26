@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Blink Detection Using 3D Convolutional Neural Architectures and Analysis of Accumulated Frame Predictions
+  authors:
+  - George Nousias
+  - Konstantinos K. Delibasis
+  - Georgios Labiris
+  year: 2025
+  venue: Journal of Imaging
+  doi: 10.3390/jimaging11010027
+  arxiv: null
+method: Frame prediction accumulator
+taxonomy:
+  task: eye-blink-detection
+code: null
+weights: https://github.com/gnousias/blink_detection_accumulator
+tysirai_model: null
+results:
+- dataset: TalkingFace
+  method: 3D CNN
+  protocol_stated: Blink level. Detected blinks are matched to annotated blinks when the intersection over union of their start and end frames is at least 0.2. Trained on the training subset of the authors' clinical data (nine participants), tested on Talking Face without training on it.
+  protocol_id: null
+  metric: f1
+  value: 95.0
+  source: Table 2
+  checked: false
+- dataset: TalkingFace
+  method: 3D autoencoder
+  protocol_stated: Blink level. Detected blinks are matched to annotated blinks when the intersection over union of their start and end frames is at least 0.2. Trained on the training subset of the authors' clinical data (nine participants), tested on Talking Face without training on it.
+  protocol_id: null
+  metric: f1
+  value: 95.44
+  source: Table 2
+  checked: false
+- dataset: TalkingFace
+  method: 3D ResNet
+  protocol_stated: Blink level. Detected blinks are matched to annotated blinks when the intersection over union of their start and end frames is at least 0.2. Trained on the training subset of the authors' clinical data (nine participants), tested on Talking Face without training on it.
+  protocol_id: null
+  metric: f1
+  value: 96.3
+  source: Table 2
+  checked: false
+notes: Read the open-access copy of the publisher. The paper proposes a blink detector that classifies 12-frame eye sequences (3D CNN, 3D autoencoder or 3D ResNet) and combines the predictions of all overlapping sequences in an accumulator with watershed segmentation. Table 2 also gives accuracy and F1 on the authors' clinical dataset (17 participants, nine for training and eight for test), which is not one of the four sets and is not recorded. The Talking Face rows of [27], [28] and [29] in Table 2 are values taken from their publications and are not recorded. Tables 1, 3 and 4 (blink counts, timing and true and false positives) are not recorded. The text gives the F1 gaps to [29] and [28] as 2.5 % and 7 %; Table 2 gives 2.43 and 7.26 points on the clinical data. The code and the pretrained detector and classifiers are announced for the repository printed in the paper, which is the link given in the code and weights fields. The paper names the repository as the place where the trained detector and classifiers will be released; it does not name it for the code.

@@ -1,0 +1,21 @@
+schema: literature/1
+paper:
+  type: method
+  title: Real-Time Face and Landmark Localization for Eyeblink Detection
+  authors:
+  - Paul Bakker
+  - Henk-Jan Boele
+  - Zaid Al-Ars
+  - Christos Strydis
+  year: 2020
+  venue: null
+  doi: null
+  arxiv: '2006.00816'
+method: HOG face detection and ERT landmark detection
+taxonomy:
+  task: eye-blink-detection
+code: https://gitlab.com/neurocomputing-lab/eye-blink-conditioning/face-and-landmark-localization-for-eyeblink-detection
+weights: null
+tysirai_model: null
+results: []
+notes: Read arXiv v2. The paper combines a histogram-of-oriented-gradients face detector and an ensemble-of-regression-trees landmark detector, accelerated on GPU and CPU, to track the eyelid in high-speed video of human eyeblink conditioning (the eyelid closure is read from the landmarks). The face detectors (HOG, Haar, CNN) are compared on the AFLW subsets and on the Erasmus MC eyeblink videos with recall and precision (Table II) and a runtime; these are not blink detection values on one of the four test sets, and the paper prints no F1 score, so no value is recorded. The videos are own recordings of the experiment; the paper reports no blink-level or frame-level detection score. The code link is the one that the paper prints for its source code.

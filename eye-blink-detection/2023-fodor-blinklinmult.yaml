@@ -1,0 +1,180 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BlinkLinMulT: Transformer-Based Eye Blink Detection'
+  authors:
+  - Ádám Fodor
+  - Kristian Fenech
+  - András Lőrincz
+  year: 2023
+  venue: Journal of Imaging
+  doi: 10.3390/jimaging9100196
+  arxiv: null
+method: BlinkLinMulT
+taxonomy:
+  task: eye-blink-detection
+code: https://github.com/fodorad/BlinkLinMulT
+weights: null
+tysirai_model: null
+results:
+- dataset: Eyeblink8
+  protocol_stated: 'Frame level. Eye state recognition, frame-wise. Within dataset (section 4.5): trained and validated on the training and validation samples of EyeBlink8 and tested on its test samples (Table 2).'
+  protocol_id: null
+  metric: f1
+  value: 72.3
+  source: Table 4, Eye state row
+  checked: false
+  notes: Printed as 0.723. The paper does not name the class of the F1 score of the eye state task.
+- dataset: Eyeblink8
+  protocol_stated: 'Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Within dataset (section 4.5): trained and validated on the training and validation samples of EyeBlink8 and tested on its test samples (Table 2).'
+  protocol_id: null
+  metric: f1
+  value: 99.6
+  source: Table 4, Presence row
+  checked: false
+  notes: Printed as 0.996.
+- dataset: Eyeblink8
+  protocol_stated: 'Frame level. Eye state recognition, frame-wise. Cross-dataset (section 4.6, Table 5): trained on RT-BENEseq and tested on EyeBlink8 without training on EyeBlink8.'
+  protocol_id: null
+  metric: f1
+  value: 79.5
+  source: Table 5, Pstate/Rstate/F1state columns, Train DB RT-BENEseq, Test DB EyeBlink8
+  checked: false
+  notes: Printed as 0.795.
+- dataset: Eyeblink8
+  protocol_stated: 'Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Cross-dataset (section 4.6, Table 5): trained on RT-BENEseq and tested on EyeBlink8 without training on EyeBlink8.'
+  protocol_id: null
+  metric: f1
+  value: 96.6
+  source: Table 5, Ppresence/Rpresence/F1presence columns, Train DB RT-BENEseq, Test DB EyeBlink8
+  checked: false
+  notes: Printed as 0.966.
+- dataset: Eyeblink8
+  protocol_stated: 'Frame level. Eye state recognition, frame-wise. Cross-dataset (section 4.6, Table 5): trained on RN15 (Researcher''s Night 15) and tested on EyeBlink8 without training on EyeBlink8.'
+  protocol_id: null
+  metric: f1
+  value: 68.2
+  source: Table 5, Pstate/Rstate/F1state columns, Train DB RN15, Test DB EyeBlink8
+  checked: false
+  notes: Printed as 0.682.
+- dataset: Eyeblink8
+  protocol_stated: 'Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Cross-dataset (section 4.6, Table 5): trained on RN15 (Researcher''s Night 15) and tested on EyeBlink8 without training on EyeBlink8.'
+  protocol_id: null
+  metric: f1
+  value: 97.8
+  source: Table 5, Ppresence/Rpresence/F1presence columns, Train DB RN15, Test DB EyeBlink8
+  checked: false
+  notes: Printed as 0.978.
+- dataset: Eyeblink8
+  protocol_stated: 'Frame level. Eye state recognition, frame-wise. Cross-dataset (section 4.6, Table 5): trained on RN30 (Researcher''s Night 30) and tested on EyeBlink8 without training on EyeBlink8.'
+  protocol_id: null
+  metric: f1
+  value: 81.5
+  source: Table 5, Pstate/Rstate/F1state columns, Train DB RN30, Test DB EyeBlink8
+  checked: false
+  notes: Printed as 0.815.
+- dataset: Eyeblink8
+  protocol_stated: 'Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Cross-dataset (section 4.6, Table 5): trained on RN30 (Researcher''s Night 30) and tested on EyeBlink8 without training on EyeBlink8.'
+  protocol_id: null
+  metric: f1
+  value: 97.8
+  source: Table 5, Ppresence/Rpresence/F1presence columns, Train DB RN30, Test DB EyeBlink8
+  checked: false
+  notes: Printed as 0.978.
+- dataset: TalkingFace
+  protocol_stated: 'Frame level. Eye state recognition, frame-wise. Cross-dataset (section 4.6, Table 5): trained on RT-BENEseq and tested on TalkingFace without training on TalkingFace.'
+  protocol_id: null
+  metric: f1
+  value: 61.7
+  source: Table 5, Pstate/Rstate/F1state columns, Train DB RT-BENEseq, Test DB TalkingFace
+  checked: false
+  notes: Printed as 0.617.
+- dataset: TalkingFace
+  protocol_stated: 'Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Cross-dataset (section 4.6, Table 5): trained on RT-BENEseq and tested on TalkingFace without training on TalkingFace.'
+  protocol_id: null
+  metric: f1
+  value: 98.4
+  source: Table 5, Ppresence/Rpresence/F1presence columns, Train DB RT-BENEseq, Test DB TalkingFace
+  checked: false
+  notes: Printed as 0.984.
+- dataset: TalkingFace
+  protocol_stated: 'Frame level. Eye state recognition, frame-wise. Cross-dataset (section 4.6, Table 5): trained on EyeBlink8 and tested on TalkingFace without training on TalkingFace.'
+  protocol_id: null
+  metric: f1
+  value: 87.6
+  source: Table 5, Pstate/Rstate/F1state columns, Train DB EyeBlink8, Test DB TalkingFace
+  checked: false
+  notes: Printed as 0.876.
+- dataset: TalkingFace
+  protocol_stated: 'Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Cross-dataset (section 4.6, Table 5): trained on EyeBlink8 and tested on TalkingFace without training on TalkingFace.'
+  protocol_id: null
+  metric: f1
+  value: 99.2
+  source: Table 5, Ppresence/Rpresence/F1presence columns, Train DB EyeBlink8, Test DB TalkingFace
+  checked: false
+  notes: Printed as 0.992.
+- dataset: TalkingFace
+  protocol_stated: 'Frame level. Eye state recognition, frame-wise. Cross-dataset (section 4.6, Table 5): trained on RN15 (Researcher''s Night 15) and tested on TalkingFace without training on TalkingFace.'
+  protocol_id: null
+  metric: f1
+  value: 74.5
+  source: Table 5, Pstate/Rstate/F1state columns, Train DB RN15, Test DB TalkingFace
+  checked: false
+  notes: Printed as 0.745.
+- dataset: TalkingFace
+  protocol_stated: 'Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Cross-dataset (section 4.6, Table 5): trained on RN15 (Researcher''s Night 15) and tested on TalkingFace without training on TalkingFace.'
+  protocol_id: null
+  metric: f1
+  value: 98.3
+  source: Table 5, Ppresence/Rpresence/F1presence columns, Train DB RN15, Test DB TalkingFace
+  checked: false
+  notes: Printed as 0.983.
+- dataset: TalkingFace
+  protocol_stated: 'Frame level. Eye state recognition, frame-wise. Cross-dataset (section 4.6, Table 5): trained on RN30 (Researcher''s Night 30) and tested on TalkingFace without training on TalkingFace.'
+  protocol_id: null
+  metric: f1
+  value: 83.1
+  source: Table 5, Pstate/Rstate/F1state columns, Train DB RN30, Test DB TalkingFace
+  checked: false
+  notes: Printed as 0.831.
+- dataset: TalkingFace
+  protocol_stated: 'Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Cross-dataset (section 4.6, Table 5): trained on RN30 (Researcher''s Night 30) and tested on TalkingFace without training on TalkingFace.'
+  protocol_id: null
+  metric: f1
+  value: 100.0
+  source: Table 5, Ppresence/Rpresence/F1presence columns, Train DB RN30, Test DB TalkingFace
+  checked: false
+  notes: Printed as 1.000.
+- dataset: Eyeblink8
+  protocol_stated: Frame level. Eye state recognition, frame-wise. Trained on the union of the training subsets of RT-BENEseq, EyeBlink8, RN15 and RN30; TalkingFace is used only for testing (section 4.6). Tested on the test subset of EyeBlink8.
+  protocol_id: null
+  metric: f1
+  value: 87.0
+  source: Table 6, Union EyeBlink8 row, F1 column of the eye state block
+  checked: false
+  notes: Printed as 0.870.
+- dataset: Eyeblink8
+  protocol_stated: Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Trained on the union of the training subsets of RT-BENEseq, EyeBlink8, RN15 and RN30; TalkingFace is used only for testing (section 4.6). Tested on the test subset of EyeBlink8.
+  protocol_id: null
+  metric: f1
+  value: 99.1
+  source: Table 6, Union EyeBlink8 row, Presence block
+  checked: false
+  notes: Printed as 0.991.
+- dataset: TalkingFace
+  protocol_stated: Frame level. Eye state recognition, frame-wise. Trained on the union of the training subsets of RT-BENEseq, EyeBlink8, RN15 and RN30; TalkingFace is used only for testing (section 4.6). Tested on the test subset of TalkingFace.
+  protocol_id: null
+  metric: f1
+  value: 75.9
+  source: Table 6, Union TalkingFace row, F1 column of the eye state block
+  checked: false
+  notes: Printed as 0.759.
+- dataset: TalkingFace
+  protocol_stated: Sample level. Blink presence in the sequence (the maximum of the logits within the sequence, with a sigmoid). Trained on the union of the training subsets of RT-BENEseq, EyeBlink8, RN15 and RN30; TalkingFace is used only for testing (section 4.6). Tested on the test subset of TalkingFace.
+  protocol_id: null
+  metric: f1
+  value: 100.0
+  source: Table 6, Union TalkingFace row, Presence block
+  checked: false
+  notes: Printed as 1.000.
+notes: Read the open-access copy of the publisher. Results on EyeBlink8 and TalkingFace only (the four sets of this round); the other video sets (RT-BENEseq, Researcher's Night 15 and 30) and the image sets (CEW, ZJU, MRL, RT-BENE images) are not recorded. The ZJU of this paper is the image set cropped from the ZJU Eyeblink database (Table 2), not the 80 videos, so no ZJU value is recorded. Table 7 repeats the union values of Table 6 for EyeBlink8 and TalkingFace and gives the values of other methods, which are not recorded. Tables 3 and A1 to A3 (backbones) and Tables 8 and 9 (ablations) are not recorded. The eye state F1 is reported without the class it refers to; blink presence is a sequence-level decision.

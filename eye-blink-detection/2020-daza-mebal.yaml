@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: 'mEBAL: A Multimodal Database for Eye Blink Detection and Attention Level Estimation'
+  authors:
+  - Roberto Daza
+  - Aythami Morales
+  - Julian Fierrez
+  - Ruben Tolosana
+  year: 2020
+  venue: Companion Publication of the 2020 International Conference on Multimodal Interaction
+  doi: 10.1145/3395035.3425257
+  arxiv: '2006.05327'
+method: null
+taxonomy:
+  task: eye-blink-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: HUST-LBEW-Blink
+  method: CNN trained from scratch on mEBAL
+  protocol_stated: 'Sample level. Left eye. Trained on the mEBAL RGB cropped eyes (another dataset, not HUST-LEBW): the model is tested without training on HUST-LEBW. The HUST-LEBW benchmark of [20] is used as the test set, with 381 blink and 292 no-blink samples of 13 frames each; the score of a sample is the maximum over its frames, and the decision threshold is the point where the false positive and false negative rates are equal.'
+  protocol_id: null
+  metric: f1
+  value: 74.46
+  source: Table 3
+  checked: false
+  notes: Printed as 0.7446.
+- dataset: HUST-LBEW-Blink
+  method: CNN trained from scratch on mEBAL
+  protocol_stated: 'Sample level. Right eye. Trained on the mEBAL RGB cropped eyes (another dataset, not HUST-LEBW): the model is tested without training on HUST-LEBW. The HUST-LEBW benchmark of [20] is used as the test set, with 381 blink and 292 no-blink samples of 13 frames each; the score of a sample is the maximum over its frames, and the decision threshold is the point where the false positive and false negative rates are equal.'
+  protocol_id: null
+  metric: f1
+  value: 76.37
+  source: Table 3
+  checked: false
+  notes: Printed as 0.7637.
+notes: Read arXiv v2. The paper presents mEBAL, a database of 6,000 samples (3,000 blink and 3,000 no-blink, 38 students, RGB and two NIR cameras, EEG band as cognitive signal) for eye blink detection and attention level estimation; the samples come from e-learning sessions. The attention level experiment (Section 5.3, a qualitative comparison of blink rate and attention on four students) has no recorded value. Table 1 compares the databases and Table 3 lists the F1 values of the earlier methods [28], [5], [40], [9], [39] and [20] on HUST-LEBW, which are cited in the table and not recorded here; the paper's own value is the CNN row. Recall and precision of the own detector are not recorded. The values of the paper's own detector are given per eye; the paper does not print an average of the two eyes. The HUST-LEBW rows of the earlier methods in Table 3 (one of them reported for both eyes together) are not recorded.

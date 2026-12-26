@@ -1,0 +1,31 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ALEBk: Feasibility Study of Attention Level Estimation via Blink Detection applied to e-Learning'
+  authors:
+  - Roberto Daza
+  - Daniel DeAlcala
+  - Aythami Morales
+  - Ruben Tolosana
+  - Ruth Cobos
+  - Julian Fierrez
+  year: 2021
+  venue: null
+  doi: null
+  arxiv: '2112.09165'
+method: ALEBk
+taxonomy:
+  task: eye-blink-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: HUST-LBEW-Blink
+  protocol_stated: 'Sample level. Both eyes (the row 2 eyes of Table 1; the two eye crops are one input of the network, and no average of the two eyes is printed). Training data: the blink detector is trained on mEBAL, and HUST-LEBW is used to test the generalization to an unconstrained environment without training on it. The paper gives no split of HUST-LEBW. Each sample has 13 frames and the minimum of the 13 frame scores is the sample score.'
+  protocol_id: null
+  metric: f1
+  value: 83.39
+  source: Table 1
+  checked: false
+  notes: Printed as 0.8339. Recall 0.9339 and precision 0.7533 are printed in the same row and are not recorded.
+notes: 'Read arXiv v1. The paper proposes an eye blink detector (two CNN branches, one per eye, trained on mEBAL with RGB and NIR images) and an attention level estimation method named ALEBk built on the blink rate. Table 1 compares the detector with methods A to G on HUST-LEBW; only the proposed row is recorded. Row G is the authors'' earlier detector (Daza et al. 2020) and rows A to F are other methods. The proposed detector has one printed row, for both eyes, and no left or right values. The paper also reports, not recorded: accuracy of the detector on mEBAL (96.16%, leave one user out), accuracy of high and low attention classification on mEBAL (Table 2; the text gives 70.2% for the extreme cases, L = 10%), and the inverse relation between blink rate and attention level. The HUST-LEBW set is described in the text as 381 blink and 292 no-blink samples of 13 frames.'
