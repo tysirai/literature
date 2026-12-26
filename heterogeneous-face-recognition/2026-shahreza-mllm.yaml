@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: Evaluating Multimodal Large Language Models for Heterogeneous Face Recognition
+  authors:
+  - Hatef Otroshi Shahreza
+  - Anjith George
+  - Sébastien Marcel
+  year: 2026
+  venue: IEEE International Joint Conference on Biometrics (IJCB)
+  doi: 10.1109/ijcb69177.2026.11801197
+  arxiv: '2601.15406'
+method: null
+taxonomy:
+  task: heterogeneous-face-recognition
+code: https://gitlab.idiap.ch/biometric/code.hfr_mllm
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  method: Qwen3-VL-8B-Instruct
+  protocol_stated: Folds not stated. The paper uses, for each dataset, 1,000 random positive pairs (from different modalities) and 1,000 random negative pairs. Enrollment and probe images are from different modalities; the paper does not say which images are the gallery. The MLLMs are used in a zero-shot setting with a fixed prompt, without training on this dataset. The paper states that EdgeFace is not finetuned for the other modalities; it does not say whether xEdgeFace was trained on this dataset.
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 35.1
+  source: Table 2
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: InternVL3-9B
+  protocol_stated: Folds not stated. The paper uses, for each dataset, 1,000 random positive pairs (from different modalities) and 1,000 random negative pairs. Enrollment and probe images are from different modalities; the paper does not say which images are the gallery. The MLLMs are used in a zero-shot setting with a fixed prompt, without training on this dataset. The paper states that EdgeFace is not finetuned for the other modalities; it does not say whether xEdgeFace was trained on this dataset.
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 23.4
+  source: Table 2
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: Gemma-3-27B-it
+  protocol_stated: Folds not stated. The paper uses, for each dataset, 1,000 random positive pairs (from different modalities) and 1,000 random negative pairs. Enrollment and probe images are from different modalities; the paper does not say which images are the gallery. The MLLMs are used in a zero-shot setting with a fixed prompt, without training on this dataset. The paper states that EdgeFace is not finetuned for the other modalities; it does not say whether xEdgeFace was trained on this dataset.
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 0.0
+  source: Table 2
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: xEdgeFace
+  protocol_stated: Folds not stated. The paper uses, for each dataset, 1,000 random positive pairs (from different modalities) and 1,000 random negative pairs. Enrollment and probe images are from different modalities; the paper does not say which images are the gallery. The MLLMs are used in a zero-shot setting with a fixed prompt, without training on this dataset. The paper states that EdgeFace is not finetuned for the other modalities; it does not say whether xEdgeFace was trained on this dataset.
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 100.0
+  source: Table 2
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: EdgeFace
+  protocol_stated: Folds not stated. The paper uses, for each dataset, 1,000 random positive pairs (from different modalities) and 1,000 random negative pairs. Enrollment and probe images are from different modalities; the paper does not say which images are the gallery. The MLLMs are used in a zero-shot setting with a fixed prompt, without training on this dataset. The paper states that EdgeFace is not finetuned for the other modalities; it does not say whether xEdgeFace was trained on this dataset.
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 99.84
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The comparative study evaluates open-source MLLMs for heterogeneous face recognition and compares them with xEdgeFace and EdgeFace, which the paper ran itself. Recorded here: Table 2 (VIS-NIR on CASIA), TAR at FAR of 1%. Not recorded: the EER and the acquire rate in Table 2, Table 1 (MCXFace, VIS-NIR, VIS-SWIR and VIS-THERMAL), Table 3 (VIS-THERMAL on the Polarimetric dataset, which Section 4.1.1 names Polathermal), and Table 4 (in-context learning on MCXFace). The paper''s Section 4.1.1 describes the Polathermal dataset as the source of Table 3. The paper prints a link to its code in footnote 3 of Section 4.1.4.'

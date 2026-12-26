@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: Facial Feature Embedded Cyclegan For Vis-Nir Translation
+  authors:
+  - Huijiao Wang
+  - Haijian Zhang
+  - Lei Yu
+  - Li Wang
+  - Xulei Yang
+  year: 2020
+  venue: ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+  doi: 10.1109/icassp40776.2020.9054007
+  arxiv: '1904.09464'
+method: FFE-CycleGAN
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: 'Split stated. Following the protocol in [14] (H2(LBP3)): 20 subjects for training and 20 for testing, 8 face images per expression under normal indoor illumination, so 48 VIS and 48 NIR images per subject; the testing phase has 960 VIS images and 960 NIR probe images. The model is trained on the WHU VIS-NIR paired face database and then fine-tuned for several epochs on the training set of Oulu-CASIA NIR-VIS.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.5
+  source: Table II
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: 'Split stated. Following the protocol in [14] (H2(LBP3)): 20 subjects for training and 20 for testing, 8 face images per expression under normal indoor illumination, so 48 VIS and 48 NIR images per subject; the testing phase has 960 VIS images and 960 NIR probe images. The model is trained on the WHU VIS-NIR paired face database and then fine-tuned for several epochs on the training set of Oulu-CASIA NIR-VIS.'
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 79.2
+  source: Table II
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: 'Split stated. Following the protocol in [14] (H2(LBP3)): 20 subjects for training and 20 for testing, 8 face images per expression under normal indoor illumination, so 48 VIS and 48 NIR images per subject; the testing phase has 960 VIS images and 960 NIR probe images. The model is trained on the WHU VIS-NIR paired face database and then fine-tuned for several epochs on the training set of Oulu-CASIA NIR-VIS.'
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 61.3
+  source: Table II
+  checked: false
+notes: Read arXiv v2. The paper proposes FFE-CycleGAN, a CycleGAN with a facial feature embedding module and a pixel-consistency loss Lpc, which translates VIS faces to NIR faces before matching with MobileFaceNet. Table II gives the proposed row (FFE + Lpc) on Oulu-CASIA NIR-VIS, recorded; the rows Basic CycleGAN and Basic + Lpc are ablations and are not recorded. The cited methods in Table II (MPL, KCSR, KPS, KDSR, H2(LBP3), IDR, ADFL) are not recorded. Table I (WHU VIS-NIR paired face database, the training database of the model) is not recorded.

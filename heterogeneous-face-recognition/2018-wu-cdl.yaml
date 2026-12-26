@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Coupled Deep Learning for Heterogeneous Face Recognition
+  authors:
+  - Xiang Wu
+  - Lingxiao Song
+  - Ran He
+  - Tieniu Tan
+  year: 2018
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v32i1.11500
+  arxiv: '1704.02450'
+method: CDL
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Ten folds. View 2 of the database, the standard protocol, with 10 folds. Each fold has training and testing lists, with nearly equal numbers of identities in the training and testing sets. Training: about 6,100 NIR images and 2,500 VIS images from about 360 identities. Testing: the gallery has the 358 test identities with one VIS image each; the probe has over 6,000 NIR images of the same 358 identities, and every NIR probe is compared against the gallery. The model is trained on the training lists of View 2 of this dataset, starting from a basic network pre-trained on MS-Celeb-1M. View 1 is used for hyper-parameter adjustment.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.62
+  source: Table 2
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Ten folds. View 2 of the database, the standard protocol, with 10 folds. Each fold has training and testing lists, with nearly equal numbers of identities in the training and testing sets. Training: about 6,100 NIR images and 2,500 VIS images from about 360 identities. Testing: the gallery has the 358 test identities with one VIS image each; the probe has over 6,000 NIR images of the same 358 identities, and every NIR probe is compared against the gallery. The model is trained on the training lists of View 2 of this dataset, starting from a basic network pre-trained on MS-Celeb-1M. View 1 is used for hyper-parameter adjustment.'
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 98.32
+  source: Table 2
+  checked: false
+  notes: Table 1 gives the same value for the full CDL model at FAR=0.1%.
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Ten folds. View 2 of the database, the standard protocol, with 10 folds. Each fold has training and testing lists, with nearly equal numbers of identities in the training and testing sets. Training: about 6,100 NIR images and 2,500 VIS images from about 360 identities. Testing: the gallery has the 358 test identities with one VIS image each; the probe has over 6,000 NIR images of the same 358 identities, and every NIR probe is compared against the gallery. The model is trained on the training lists of View 2 of this dataset, starting from a basic network pre-trained on MS-Celeb-1M. View 1 is used for hyper-parameter adjustment.'
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 93.24
+  source: Table 1
+  checked: false
+  notes: Table 1 is an ablation table over the supervised terms; this is its full-model row (CDL).
+notes: 'Read arXiv v2. Not recorded: the IIIT-D Sketch database (Table 3, rank-1 and VR at FAR=1%), the other methods of Tables 2 and 3, the ablation rows of Table 1 and the ROC curves of Figure 2. Section 4.1 names CUFS and CUFSF; the paper gives no table value on CUFS, and CUFSF is the training set for the IIIT-D Sketch test. The text gives a value at FAR=0.0001% that is read from Figure 2 (about 75%), not recorded. The paper prints standard variations over the ten folds but does not say in words that the values are the mean over the folds.'

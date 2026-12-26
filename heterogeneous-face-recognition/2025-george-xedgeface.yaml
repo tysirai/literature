@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'xEdgeFace: Efficient Cross-Spectral Face Recognition for Edge Devices'
+  authors:
+  - Anjith George
+  - Sébastien Marcel
+  year: 2025
+  venue: IEEE International Joint Conference on Biometrics (IJCB)
+  doi: 10.1109/ijcb65343.2025.11410838
+  arxiv: '2504.19646'
+method: xEdgeFace
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  method: xEdgeFace-Base (LN, ST)
+  protocol_stated: 'Ten folds. The paper reports the average over the 10 folds of the standard protocol, and the value here is that average. The paper states: "we employ a 10-fold cross-validation approach, with 360 identities designated for training". The gallery and probe sets for evaluation contain 358 unique individuals, and the training and testing identities are completely distinct. The paper gives no image counts for this split, does not say which images are the gallery and which the probe, and does not say in this section whether the training part of this dataset is used to train or fine-tune the model.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.96
+  source: Table 11
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: xEdgeFace-Base (LN, ST, S0)
+  protocol_stated: 'Ten folds. The paper reports the average over the 10 folds of the standard protocol, and the value here is that average. The paper states: "we employ a 10-fold cross-validation approach, with 360 identities designated for training". The gallery and probe sets for evaluation contain 358 unique individuals, and the training and testing identities are completely distinct. The paper gives no image counts for this split, does not say which images are the gallery and which the probe, and does not say in this section whether the training part of this dataset is used to train or fine-tune the model.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.99
+  source: Table 11
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: xEdgeFace-Base (LN, ST)
+  protocol_stated: 'Ten folds. The paper reports the average over the 10 folds of the standard protocol, and the value here is that average. The paper states: "we employ a 10-fold cross-validation approach, with 360 identities designated for training". The gallery and probe sets for evaluation contain 358 unique individuals, and the training and testing identities are completely distinct. The paper gives no image counts for this split, does not say which images are the gallery and which the probe, and does not say in this section whether the training part of this dataset is used to train or fine-tune the model.'
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 99.91
+  source: Table 11
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: xEdgeFace-Base (LN, ST, S0)
+  protocol_stated: 'Ten folds. The paper reports the average over the 10 folds of the standard protocol, and the value here is that average. The paper states: "we employ a 10-fold cross-validation approach, with 360 identities designated for training". The gallery and probe sets for evaluation contain 358 unique individuals, and the training and testing identities are completely distinct. The paper gives no image counts for this split, does not say which images are the gallery and which the probe, and does not say in this section whether the training part of this dataset is used to train or fine-tune the model.'
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 99.93
+  source: Table 11
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: xEdgeFace-Base (LN, ST)
+  protocol_stated: 'Ten folds. The paper reports the average over the 10 folds of the standard protocol, and the value here is that average. The paper states: "we employ a 10-fold cross-validation approach, with 360 identities designated for training". The gallery and probe sets for evaluation contain 358 unique individuals, and the training and testing identities are completely distinct. The paper gives no image counts for this split, does not say which images are the gallery and which the probe, and does not say in this section whether the training part of this dataset is used to train or fine-tune the model.'
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 99.83
+  source: Table 11
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  method: xEdgeFace-Base (LN, ST, S0)
+  protocol_stated: 'Ten folds. The paper reports the average over the 10 folds of the standard protocol, and the value here is that average. The paper states: "we employ a 10-fold cross-validation approach, with 360 identities designated for training". The gallery and probe sets for evaluation contain 358 unique individuals, and the training and testing identities are completely distinct. The paper gives no image counts for this split, does not say which images are the gallery and which the probe, and does not say in this section whether the training part of this dataset is used to train or fine-tune the model.'
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 99.86
+  source: Table 11
+  checked: false
+- dataset: CUFSF
+  method: xEdgeFace-Base (LN, ST)
+  protocol_stated: Split stated. Following the protocols in [15] (Fang et al., identity-aware CycleGAN), the model is trained on 250 identities and tested on the remaining 944 identities of CUFSF, which has 1,194 FERET face images, each paired with an artist's sketch. The paper does not say which images are the gallery and which the probe. The model is trained on the training part of this dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 10
+  checked: false
+- dataset: CUFSF
+  method: xEdgeFace-Base (LN, ST, S0)
+  protocol_stated: Split stated. Following the protocols in [15] (Fang et al., identity-aware CycleGAN), the model is trained on 250 identities and tested on the remaining 944 identities of CUFSF, which has 1,194 FERET face images, each paired with an artist's sketch. The paper does not say which images are the gallery and which the probe. The model is trained on the training part of this dataset.
+  protocol_id: null
+  metric: accuracy
+  value: 78.81
+  source: Table 10
+  checked: false
+notes: 'Read arXiv v1. The method paper proposes xEdgeFace as a lightweight HFR model with two adaptation configurations, recorded as the two models. Not recorded: the Tufts VIS-Thermal results (Tables 2, 4 and 6, with the ablations and the smaller variants S, XS and XXS, which appear there), MCXFace (Table 7), Pola Thermal (Table 8), SCface (Table 9), Table 1 (GFLOPs and parameters), and the face recognition benchmarks LFW, CALFW, CPLFW, CFP-FP and AgeDB-30 (Table 5). Table 11 and Table 10 also list cited values of other methods, which are not recorded. The standard deviations over the folds are not recorded. The paper says the code base will be released; no link is printed.'

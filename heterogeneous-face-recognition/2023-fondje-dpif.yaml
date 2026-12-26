@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Domain and Pose Invariance for Thermal-to-Visible Face Recognition
+  authors:
+  - Cedric Nimpa Fondje
+  - Shuowen Hu
+  - Benjamin S. Riggan
+  year: 2023
+  venue: IEEE Transactions on Biometrics, Behavior, and Identity Science
+  doi: 10.1109/tbiom.2022.3223055
+  arxiv: '2211.09350'
+method: DPIF
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  method: DPIT
+  protocol_stated: Folds not stated. The paper gives no numbers of subjects or images for this dataset, no gallery and probe sets, and does not say whether DPIT is trained on the training part of CASIA NIR-VIS 2.0.
+  protocol_id: null
+  metric: accuracy
+  value: 91.85
+  source: Table X (Appendix A)
+  checked: false
+  notes: Row DPIT(Ours), the sub-network of the proposed framework DPIF. Printed as 91.85 +/- 0.73; recorded without the deviation.
+- dataset: CASIA-NIR-VIS-2.0
+  method: DPIT
+  protocol_stated: Folds not stated. The paper gives no numbers of subjects or images for this dataset, no gallery and probe sets, and does not say whether DPIT is trained on the training part of CASIA NIR-VIS 2.0.
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 89.6
+  source: Table X (Appendix A)
+  checked: false
+  notes: Row DPIT(Ours), the sub-network of the proposed framework DPIF. Printed as 89.60 +/- 1.09; recorded without the deviation.
+notes: 'Read arXiv v1. Also reported, not recorded: the ARL-VTF dataset (thermal probes against visible gallery under pose, expression and baseline protocols, with AUC, EER, TAR@1%FAR and TAR@5%FAR, Tables II to IV), the ARL-MMF dataset (Table V) and the Tufts Face dataset (Table VI), with the same measures. Appendix A also lists the rows of SeetaFace, DLBP, Gabor+RBM, IDNet, CenterLoss, Hallucination, TRIVET, DVG and a raw image row on CASIA NIR-VIS 2.0; these are other methods and are not recorded. The ablations (Tables VII to IX) are not recorded.'

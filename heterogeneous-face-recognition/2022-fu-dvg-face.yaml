@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DVG-Face: Dual Variational Generation for Heterogeneous Face Recognition'
+  authors:
+  - Chaoyou Fu
+  - Xiang Wu
+  - Yibo Hu
+  - Huaibo Huang
+  - Ran He
+  year: 2022
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2021.3052549
+  arxiv: '2009.09399'
+method: DVG-Face
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Ten folds. The protocol consists of ten-fold experiments, each including about 6,100 NIR images and 2,500 VIS images from 360 identities for training. For each fold, 358 VIS images from 358 identities (each identity has one VIS image) constitute the gallery set, and over 6,000 NIR images from the same 358 identities compose the probe set. We conduct experiments on each fold separately, and then report the mean and standard deviation of the results. The network is trained on the real training set and the generated data.
+  protocol_id: null
+  metric: accuracy
+  value: 99.9
+  source: Table 10
+  checked: false
+  notes: Mean and standard deviation over ten folds; the deviation is not recorded.
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Ten folds. The protocol consists of ten-fold experiments, each including about 6,100 NIR images and 2,500 VIS images from 360 identities for training. For each fold, 358 VIS images from 358 identities (each identity has one VIS image) constitute the gallery set, and over 6,000 NIR images from the same 358 identities compose the probe set. We conduct experiments on each fold separately, and then report the mean and standard deviation of the results. The network is trained on the real training set and the generated data.
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 99.9
+  source: Table 10
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: Ten folds. The protocol consists of ten-fold experiments, each including about 6,100 NIR images and 2,500 VIS images from 360 identities for training. For each fold, 358 VIS images from 358 identities (each identity has one VIS image) constitute the gallery set, and over 6,000 NIR images from the same 358 identities compose the probe set. We conduct experiments on each fold separately, and then report the mean and standard deviation of the results. The network is trained on the real training set and the generated data.
+  protocol_id: null
+  metric: tar@far1e-4
+  value: 99.2
+  source: Table 10
+  checked: false
+- dataset: BUAA-VisNir
+  protocol_stated: Split stated. The training set has about 1,200 images from 50 identities, and the testing set contains about 1,300 images from the remaining 100 identities. For testing, only one VIS image per identity is selected as the gallery set and the NIR images constitute the probe set. The network is trained on the real training set and the generated data.
+  protocol_id: null
+  metric: accuracy
+  value: 99.9
+  source: Table 11
+  checked: false
+- dataset: BUAA-VisNir
+  protocol_stated: Split stated. The training set has about 1,200 images from 50 identities, and the testing set contains about 1,300 images from the remaining 100 identities. For testing, only one VIS image per identity is selected as the gallery set and the NIR images constitute the probe set. The network is trained on the real training set and the generated data.
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 99.7
+  source: Table 11
+  checked: false
+- dataset: BUAA-VisNir
+  protocol_stated: Split stated. The training set has about 1,200 images from 50 identities, and the testing set contains about 1,300 images from the remaining 100 identities. For testing, only one VIS image per identity is selected as the gallery set and the NIR images constitute the probe set. The network is trained on the real training set and the generated data.
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 99.1
+  source: Table 11
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: Split stated. Oulu-CASIA NIR-VIS contains 80 identities; following the protocol of [1], only 40 identities are used, with 20 used for training and 20 used for testing. There are 48 NIR images and 48 VIS images for each identity. For testing, all of the VIS images from the 20 identities are adopted as the gallery set and the corresponding NIR images are used as the probe set.
+  protocol_id: null
+  metric: accuracy
+  value: 100.0
+  source: Supplementary material, Table 1
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: Split stated. Oulu-CASIA NIR-VIS contains 80 identities; following the protocol of [1], only 40 identities are used, with 20 used for training and 20 used for testing. There are 48 NIR images and 48 VIS images for each identity. For testing, all of the VIS images from the 20 identities are adopted as the gallery set and the corresponding NIR images are used as the probe set.
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 99.2
+  source: Supplementary material, Table 1
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: Split stated. Oulu-CASIA NIR-VIS contains 80 identities; following the protocol of [1], only 40 identities are used, with 20 used for training and 20 used for testing. There are 48 NIR images and 48 VIS images for each identity. For testing, all of the VIS images from the 20 identities are adopted as the gallery set and the corresponding NIR images are used as the probe set.
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 97.3
+  source: Supplementary material, Table 1
+  checked: false
+notes: 'Read arXiv v2. The paper proposes one model, DVG-Face (dual variational generation for heterogeneous face recognition). Recorded: CASIA NIR-VIS 2.0 (Table 10), BUAA-VisNir (Table 11) and Oulu-CASIA NIR-VIS (Table 1 of the supplementary material appended to the PDF). Rows of the other methods in those tables (cited and re-run, including DVG, an earlier version of the model) are not recorded. CUHK Face Sketch FERET is used only as the training set for the IIIT-D Sketch Viewed test (Table 12, Rank-1); no CUFSF test value is recorded. Also not recorded: Tufts Face (Tables 3 to 9 and Table 13), the Multi-PIE and NJU-ID results of the supplementary material, and the ablations. The values of Tables 10 and 11 are printed with a standard deviation, which is not recorded.'

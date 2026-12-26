@@ -1,0 +1,76 @@
+schema: literature/1
+paper:
+  type: method
+  title: Domain Private and Agnostic Feature for Modality Adaptive Face Recognition
+  authors:
+  - Yingguo Xu
+  - Lei Zhang
+  - Qingyan Duan
+  year: 2020
+  venue: IEEE International Joint Conference on Biometrics (IJCB)
+  doi: 10.1109/ijcb48548.2020.9304895
+  arxiv: '2008.03848'
+method: FAN
+taxonomy:
+  task: heterogeneous-face-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Folds not stated. View 2 of the standard protocol of the dataset, which the paper describes as 10-fold experiments, each fold with non-overlapping training and testing lists; about 6,100 NIR images and 2,500 VIS images from about 360 identities for training in each fold; gallery: 358 VIS images, one per subject of 358 subjects; probe: over 6,000 NIR images of the same 358 subjects; trained on the training lists of each fold; parameters tuned on View 1.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.6
+  source: Section 4.3 (text); Table 1, last row
+  checked: false
+- dataset: CASIA-NIR-VIS-2.0
+  protocol_stated: 'Folds not stated. View 2 of the standard protocol of the dataset, which the paper describes as 10-fold experiments, each fold with non-overlapping training and testing lists; about 6,100 NIR images and 2,500 VIS images from about 360 identities for training in each fold; gallery: 358 VIS images, one per subject of 358 subjects; probe: over 6,000 NIR images of the same 358 subjects; trained on the training lists of each fold; parameters tuned on View 1.'
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 99.4
+  source: Section 4.3 (text); Table 1, last row
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: 'Split stated. Following the protocols in [9], 8 VIS-NIR face pairs from each expression of each subject are randomly selected, 96 images per subject; 20 subjects for training and the other 20 for testing; gallery: all VIS images of the 20 test subjects; probe: all corresponding NIR images; trained on the training subjects, from a LightCNN-29 backbone pretrained on MS-Celeb-1M and CASIA-WebFace.'
+  protocol_id: null
+  metric: accuracy
+  value: 100.0
+  source: Section 4.3 (text); Table 1, last row
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: 'Split stated. Following the protocols in [9], 8 VIS-NIR face pairs from each expression of each subject are randomly selected, 96 images per subject; 20 subjects for training and the other 20 for testing; gallery: all VIS images of the 20 test subjects; probe: all corresponding NIR images; trained on the training subjects, from a LightCNN-29 backbone pretrained on MS-Celeb-1M and CASIA-WebFace.'
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 95.5
+  source: Section 4.3 (text); Table 1, last row
+  checked: false
+- dataset: Oulu-CASIA-NIR-VIS
+  protocol_stated: 'Split stated. Following the protocols in [9], 8 VIS-NIR face pairs from each expression of each subject are randomly selected, 96 images per subject; 20 subjects for training and the other 20 for testing; gallery: all VIS images of the 20 test subjects; probe: all corresponding NIR images; trained on the training subjects, from a LightCNN-29 backbone pretrained on MS-Celeb-1M and CASIA-WebFace.'
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 87.5
+  source: Section 4.3 (text); Table 1, last row
+  checked: false
+- dataset: BUAA-VisNir
+  protocol_stated: 'Split stated. 150 subjects with 40 images each; the 900 images (450 VIS-NIR pairs) of the first 50 subjects are the training set and the 1800 images of the remaining 100 identities the test set; gallery: one VIS image per test subject (100 images); probe: all 900 NIR images of the test subjects; trained on the training set.'
+  protocol_id: null
+  metric: accuracy
+  value: 99.2
+  source: Section 4.3 (text); Table 1, last row
+  checked: false
+- dataset: BUAA-VisNir
+  protocol_stated: 'Split stated. 150 subjects with 40 images each; the 900 images (450 VIS-NIR pairs) of the first 50 subjects are the training set and the 1800 images of the remaining 100 identities the test set; gallery: one VIS image per test subject (100 images); probe: all 900 NIR images of the test subjects; trained on the training set.'
+  protocol_id: null
+  metric: tar@far1e-2
+  value: 98.8
+  source: Section 4.3 (text); Table 1, last row
+  checked: false
+- dataset: BUAA-VisNir
+  protocol_stated: 'Split stated. 150 subjects with 40 images each; the 900 images (450 VIS-NIR pairs) of the first 50 subjects are the training set and the 1800 images of the remaining 100 identities the test set; gallery: one VIS image per test subject (100 images); probe: all 900 NIR images of the test subjects; trained on the training set.'
+  protocol_id: null
+  metric: tar@far1e-3
+  value: 97.8
+  source: Section 4.3 (text); Table 1, last row
+  checked: false
+notes: 'Read arXiv v1. Values are those given in the text of Section 4.3 for the proposed approach; they agree with the unlabelled last row of Table 1, whose text layer is garbled (its row labelled Ours holds other values). The CASIA values of Table 1 carry a standard deviation (99.6 +/- 0.1 and 99.4 +/- 0.1), not recorded. The paper states 10-fold experiments on View 2 of CASIA NIR-VIS 2.0 and does not say how its value is aggregated over the folds. Inconsistency: row (f) of Table 2, labelled FAN (f), gives 98.9 (CASIA), 83.9 (Oulu) and 97.0 (BUAA) at FAR=0.1%, while the text after Table 2 gives 99.4, 87.5 and 97.8 for FAN (f). Not recorded: the cited methods of Table 1 and the ablation rows of Table 2.'
