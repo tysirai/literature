@@ -45,6 +45,11 @@ def close(metric, ours, reported):
     return abs(ours - reported) <= TOLERANCE * abs(reported)
 
 
+def in_percent(result):
+    """False also for a value that is stored as the ratio the paper prints: its `protocol_stated` has the sentence `Ratio.`"""
+    return result["metric"].startswith(PERCENT) and "Ratio." not in result["protocol_stated"]
+
+
 def to_paper_unit(metric, value):
     """The boards store shares in [0, 1]; the paper files store percent (CONTRIBUTING.md)."""
     return value * 100 if metric.startswith(PERCENT) else value
@@ -114,7 +119,7 @@ def build_topic(folder, ours):
         for result in paper["results"]:
             # tysirai_model is the model of the paper as a whole: a result that names its own model (one size of a family) is not joined through it
             joined = join(result, None if "method" in result else model, ours)
-            results.append({"paper": f"{folder.name}/{path.stem}", "method": result.get("method", paper["method"]), **{k: v for k, v in result.items() if k != "method"}, **joined})
+            results.append({"paper": f"{folder.name}/{path.stem}", "method": result.get("method", paper["method"]), **{k: v for k, v in result.items() if k != "method"}, "percent": in_percent(result), **joined})
     tested = {r["paper"] for r in results if r["ours"]}
     coverage = {
         "papers": len(papers),

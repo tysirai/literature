@@ -155,7 +155,6 @@ const modalityTags = (task) => (task.input_modality || []).map((m) => {
   tag.append(...(MODALITY_ICON[m] ? [icon(MODALITY_ICON[m]), " "] : []), m);
   return tag;
 });
-const percent = (metric) => ["cs@", "accuracy", "f1", "anls"].some((p) => metric.startsWith(p));  // same list as PERCENT in build.py
 const STATUS = {
   reproduced: "reproduced (same protocol)", differs: "differs (same protocol)", not_comparable: "tested, protocol differs or is unknown",
   not_on_board: "our model, dataset not on the board", no_board: "our model, no board read", not_covered: "not covered",
@@ -173,8 +172,8 @@ let sort = { key: "year", down: true };
 let request = 0;  // the latest task asked for, so a slow earlier answer is dropped
 let wanted = new URLSearchParams(location.hash.slice(1));  // the view named by the address, used once
 
-const unit = (metric) => (percent(metric) ? " %" : "");
-const number = (r) => r.value.toFixed(Math.max(percent(r.metric) ? 1 : 2, Math.min(4, (String(r.value).split(".")[1] || "").length))) + unit(r.metric);
+const unit = (r) => (r.percent ? " %" : "");  // set by build.py for each value
+const number = (r) => r.value.toFixed(Math.max(r.percent ? 1 : 2, Math.min(4, (String(r.value).split(".")[1] || "").length))) + unit(r);
 const taskOf = (name) => index.tasks.find((t) => t.name === name) || { name, title: name };
 const titleOf = (name) => taskOf(name).title;
 
@@ -254,7 +253,7 @@ function chart(rows) {
   const metric = $("metric").value;
   $("chart-box").hidden = !(dataset && metric && rows.length > 1);
   if ($("chart-box").hidden) return;
-  $("chart-title").textContent = `${metric.replace("_", " ")}${percent(metric) ? " in percent" : ""} reported on ${dataset}, by year of the paper`;
+  $("chart-title").textContent = `${metric.replace("_", " ")}${rows.every((r) => r.percent) ? " in percent" : ""} reported on ${dataset}, by year of the paper`;
   const W = 960, H = 300, L = 56, R = 16, T = 12, B = 34;
   const years = rows.map((r) => papers[r.paper].year);
   const y0 = Math.min(...years) - 0.6, y1 = Math.max(...years) + 0.6;
@@ -335,7 +334,7 @@ function draw() {
     const notes = el("td", r.source);
     if (r.notes) notes.append(el("div", r.notes, { className: "small" }));
     const marks = el("td");
-    if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r.metric)}`, { className: "tag accent", title: `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
+    if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r)}`, { className: "tag accent", title: `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
     else if (r.status !== "not_covered") marks.append(el("span", STATUS[r.status] || r.status, { className: "tag" }));
     if (r.checked) {
       const checked = el("span", null, { className: "tag", title: "A person compared this value with the paper" });

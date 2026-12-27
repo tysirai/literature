@@ -21,6 +21,8 @@ def result(dataset, value, protocol_id=None, **more):
 assert build.close("mae", 4.0, 4.1) and not build.close("mae", 4.0, 4.3)
 assert build.close("cs@5", 89.5, 90.0) and not build.close("cs@5", 87.0, 90.0)  # 3 points is within 5 %
 assert build.close("f1", 85.5, 86.0) and not build.close("f1", 83.0, 86.0) and build.to_paper_unit("f1", 0.86) == 86.0
+percent = [build.in_percent({"metric": m, "protocol_stated": p}) for m, p in [("miou", "Test set."), ("ap", "Test set. Ratio. ResNet-50."), ("accuracy", "Sampling ratio 0.3."), ("mae", "Test set.")]]
+assert percent == [True, False, True, False], percent
 
 with tempfile.TemporaryDirectory() as tmp:
     tmp = pathlib.Path(tmp)
@@ -59,6 +61,7 @@ with tempfile.TemporaryDirectory() as tmp:
         ("2024-e-family", "C-Age", "reproduced", "same", 2.0),
         ("2024-e-family", "C-Age", "not_covered", None, None),  # another model of the family is not the model of tysirai_model
     ], got
+    assert {r["percent"] for r in table["results"]} == {False}  # mae
     assert table["results"][6]["method"] == "M" and table["results"][0]["method"] == "M"
     assert build.load_board((tmp / "board").as_uri(), "facial-age-estimation")[("tysirai/Ours", "C-Age", "cs@5")] == {"age/c@v1": 75.0}  # share to percent
     board = build.load_board((tmp / "board").as_uri(), "facial-age-estimation")  # the group accuracies of the board, under the names of the paper files
