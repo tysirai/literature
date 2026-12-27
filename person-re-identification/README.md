@@ -19,7 +19,7 @@ Each row of a result table gives two values here, one for each metric, with the 
 
 After these sentences come words of the paper on the backbone, the input size, the stride of the patches, camera labels or other side information, and the version of MSMT17.
 
-Two values are comparable only when the dataset, re-ranking and the pretraining agree. In the papers that print a model with and without re-ranking, it raises the mean average precision more than the rank-1 accuracy. The pretraining on person images (LUPerson), the input size and the use of camera labels change the values too, so they must be compared as well.
+Two values are comparable only when the dataset, the query setting, re-ranking and the pretraining agree. A setting that is not stated can be another one, so it does not show that two values are comparable. In the papers that print a model with and without re-ranking, it raises the mean average precision more than the rank-1 accuracy. The pretraining on person images (LUPerson), the input size and the use of camera labels change the values too, so they must be compared as well.
 
 Not recorded: rank-5, rank-10 and mINP; CUHK03, Occluded-Duke, PRID and every other dataset; DukeMTMC-reID, which its authors withdrew: the notes only say when a paper reports it; multi-query values; values for a gallery that has one mean feature for each person in place of the single images; unsupervised, domain-adaptive, domain-generalized, cross-domain, semi-supervised and lifelong re-identification; video-based, text-based, visible-infrared and cloth-changing re-identification. A method paper has the values of its final models only, at most four models or settings for each dataset. When there are more, these are the best by mean average precision; when values with and without re-ranking, or with different pretraining, are both printed, both kinds are kept.
 
@@ -48,7 +48,6 @@ The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12
 | [`2018-xu-aacn`](2018-xu-aacn.yaml) | method | Xu et al. | 2018 | AACN | 4 | 4 |  |
 | [`2018-zheng-identification-verification`](2018-zheng-identification-verification.yaml) | method | Zheng et al. | 2018 | Identification-verification model | 6 | 6 |  |
 | [`2018-zhong-camstyle`](2018-zhong-camstyle.yaml) | method | Zhong et al. | 2018 | CamStyle | 4 | 4 |  |
-| [`2019-bryan-sona-net`](2019-bryan-sona-net.yaml) | method | Bryan et al. | 2019 | SONA-Net | 6 | 6 |  |
 | [`2019-chen-abd-net`](2019-chen-abd-net.yaml) | method | Chen et al. | 2019 | ABD-Net | 4 | 2 | 2 |
 | [`2019-chen-mhn`](2019-chen-mhn.yaml) | method | Chen et al. | 2019 | MHN | 4 | 4 |  |
 | [`2019-dai-bdb`](2019-dai-bdb.yaml) | method | Dai et al. | 2019 | BDB | 4 | 4 |  |
@@ -62,6 +61,7 @@ The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12
 | [`2019-sun-vpm`](2019-sun-vpm.yaml) | method | Sun et al. | 2019 | VPM | 2 | 2 |  |
 | [`2019-tay-aanet`](2019-tay-aanet.yaml) | method | Tay et al. | 2019 | AANet | 6 | 6 |  |
 | [`2019-wang-st-reid`](2019-wang-st-reid.yaml) | method | Wang et al. | 2019 | st-ReID | 6 | 6 |  |
+| [`2019-xia-sona-net`](2019-xia-sona-net.yaml) | method | Xia et al. | 2019 | SONA-Net | 6 | 6 |  |
 | [`2019-zhang-dsa-reid`](2019-zhang-dsa-reid.yaml) | method | Zhang et al. | 2019 | DSA-reID | 2 | 2 |  |
 | [`2019-zheng-casn`](2019-zheng-casn.yaml) | method | Zheng et al. | 2019 | CASN | 4 | 4 |  |
 | [`2019-zheng-dg-net`](2019-zheng-dg-net.yaml) | method | Zheng et al. | 2019 | DG-Net | 4 | 2 | 2 |
