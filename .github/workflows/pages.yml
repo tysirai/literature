@@ -73,6 +73,15 @@ jobs:
           name: github-pages
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6
       - run: mkdir build && tar -xf artifact.tar -C build
-      - run: uv run --no-project --with huggingface_hub==2.8.0 python tools/mirror.py build "$GITHUB_SHA"
+      - name: Upload, unless main has moved on
+        run: |
+          set -euo pipefail
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::notice::main is at $head: the run of that commit updates the mirror"
+            exit 0
+          fi
+          uv run --no-project --with huggingface_hub==2.8.0 python tools/mirror.py build "$GITHUB_SHA"
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DISABLE_XET: "1"  # with Xet the upload is split into several commits, and a failure leaves half a mirror
