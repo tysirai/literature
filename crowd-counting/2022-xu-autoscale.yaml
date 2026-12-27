@@ -1,0 +1,120 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AutoScale: Learning to Scale for Crowd Counting and Localization'
+  authors:
+  - Chenfeng Xu
+  - Dingkang Liang
+  - Yongchao Xu
+  - Song Bai
+  - Wei Zhan
+  - Xiang Bai
+  - Masayoshi Tomizuka
+  year: 2022
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-021-01542-z
+  arxiv: '1912.09632'
+method: AutoScale
+taxonomy:
+  task: crowd-counting
+code: https://github.com/dk-liang/AutoScale.git
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: AutoScale
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, regression-based (density map).
+  protocol_id: null
+  metric: mae
+  value: 60.5
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: AutoScale
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, regression-based (density map). Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 100.4
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: AutoScale
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, regression-based (density map).
+  protocol_id: null
+  metric: mae
+  value: 6.8
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: AutoScale
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, regression-based (density map). Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 11.3
+  source: Table 4
+  checked: false
+- dataset: UCF-QNRF
+  method: AutoScale
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, regression-based (density map).
+  protocol_id: null
+  metric: mae
+  value: 87.5
+  source: Table 4
+  checked: false
+- dataset: UCF-QNRF
+  method: AutoScale
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, regression-based (density map). Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 147.8
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: AutoScale*
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, localization-based (distance-label map).
+  protocol_id: null
+  metric: mae
+  value: 65.8
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: AutoScale*
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, localization-based (distance-label map). Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 112.1
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: AutoScale*
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, localization-based (distance-label map).
+  protocol_id: null
+  metric: mae
+  value: 8.6
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: AutoScale*
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, localization-based (distance-label map). Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 13.9
+  source: Table 4
+  checked: false
+- dataset: UCF-QNRF
+  method: AutoScale*
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, localization-based (distance-label map).
+  protocol_id: null
+  metric: mae
+  value: 104.4
+  source: Table 4
+  checked: false
+- dataset: UCF-QNRF
+  method: AutoScale*
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone, localization-based (distance-label map). Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 174.2
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v4. The star marks the localization-based version of the method. Also reported and not recorded: the FPN baselines, NWPU-Crowd, JHU-Crowd++, TRANCOS (GAME), precision, recall and F-measure of the localization, errors on the extracted dense regions, cross-dataset tests, and ablations on Part A, among them the scaling module added to five existing networks (Table 9) and refinement of two dense regions (Table 15).'

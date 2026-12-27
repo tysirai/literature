@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PaDNet: Pan-Density Crowd Counting'
+  authors:
+  - Yukun Tian
+  - Yiming Lei
+  - Junping Zhang
+  - James Z. Wang
+  year: 2020
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2019.2952083
+  arxiv: '1811.02805'
+method: PaDNet
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 front end with batch normalization, three density subnetworks (PaDNet-3).
+  protocol_id: null
+  metric: mae
+  value: 59.2
+  source: Table IV
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 front end with batch normalization, three density subnetworks (PaDNet-3).
+  protocol_id: null
+  metric: rmse
+  value: 98.1
+  source: Table IV
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 front end with batch normalization, three density subnetworks (PaDNet-3).
+  protocol_id: null
+  metric: mae
+  value: 8.1
+  source: Table IV
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 front end with batch normalization, three density subnetworks (PaDNet-3).
+  protocol_id: null
+  metric: rmse
+  value: 12.2
+  source: Table IV
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 front end with batch normalization, four density subnetworks (PaDNet-4).
+  protocol_id: null
+  metric: mae
+  value: 96.5
+  source: Table VII
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 front end with batch normalization, four density subnetworks (PaDNet-4).
+  protocol_id: null
+  metric: rmse
+  value: 170.2
+  source: Table VII
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: the errors on UCF_CC_50 and UCSD, the patch errors PMAE and PRMSE, and the runs with other numbers of subnetworks. The number of subnetworks differs by dataset: three on ShanghaiTech and four on UCF-QNRF.'

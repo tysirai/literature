@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Self-Training Approach for Point-Supervised Object Detection and Counting in Crowds
+  authors:
+  - Yi Wang
+  - Junhui Hou
+  - Xinyu Hou
+  - Lap-Pui Chau
+  year: 2021
+  venue: IEEE Transactions on Image Processing
+  doi: 10.1109/tip.2021.3055632
+  arxiv: '2007.12831'
+  coverage: partial
+method: Crowd-SDNet
+taxonomy:
+  task: crowd-counting
+code: https://github.com/WangyiNTU/Point-supervised-crowd-detection
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. ResNet-50 backbone, counting by detection with point labels only.
+  protocol_id: null
+  metric: mae
+  value: 65.1
+  source: Table VII
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. ResNet-50 backbone, counting by detection with point labels only.
+  protocol_id: null
+  metric: rmse
+  value: 104.4
+  source: Table VII
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. ResNet-50 backbone, counting by detection with point labels only.
+  protocol_id: null
+  metric: mae
+  value: 7.8
+  source: Table VII
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. ResNet-50 backbone, counting by detection with point labels only.
+  protocol_id: null
+  metric: rmse
+  value: 12.6
+  source: Table VII
+  checked: false
+notes: 'Read arXiv v3. The part on the task is the crowd counting experiment (Table VII); the paper also covers point-supervised face detection, crowd localization and vehicle counting. Also reported and not recorded: WiderFace (AP, MAE, NAE), AP and mean localization error on ShanghaiTech, localization on NWPU-Crowd, and vehicle counting on CARPK and PUCPR+. A random tenth of the ShanghaiTech training images serves as the validation set for the score threshold.'

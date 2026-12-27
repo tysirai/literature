@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Switching Convolutional Neural Network for Crowd Counting
+  authors:
+  - Deepak Babu Sam
+  - Shiv Surya
+  - R. Venkatesh Babu
+  year: 2017
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2017.429
+  arxiv: '1708.00199'
+method: Switch-CNN
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 switch classifier, three CNN regressors from random Gaussian weights.
+  protocol_id: null
+  metric: mae
+  value: 90.4
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 switch classifier, three CNN regressors from random Gaussian weights. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 135.0
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 switch classifier, three CNN regressors from random Gaussian weights.
+  protocol_id: null
+  metric: mae
+  value: 21.6
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 switch classifier, three CNN regressors from random Gaussian weights. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 33.4
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: the errors on UCF_CC_50, UCSD and WorldExpo''10, the value for an ideal switch on Part A, and ablations. No result on UCF-QNRF. Only the switch classifier starts from ImageNet weights, the density regressors do not.'

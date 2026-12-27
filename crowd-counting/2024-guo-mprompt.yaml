@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: Regressor-Segmenter Mutual Prompt Learning for Crowd Counting
+  authors:
+  - Mingyue Guo
+  - Li Yuan
+  - Zhaoyi Yan
+  - Binghui Chen
+  - Yaowei Wang
+  - Qixiang Ye
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr52733.2024.02681
+  arxiv: '2312.01711'
+method: mPrompt
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: mPrompt‡
+  protocol_stated: Test set. Pretrained on ImageNet. HRNet-W40-C backbone, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: mae
+  value: 52.5
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: mPrompt‡
+  protocol_stated: Test set. Pretrained on ImageNet. HRNet-W40-C backbone, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: rmse
+  value: 88.9
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: mPrompt‡
+  protocol_stated: Test set. Pretrained on ImageNet. HRNet-W40-C backbone, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: mae
+  value: 5.8
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: mPrompt‡
+  protocol_stated: Test set. Pretrained on ImageNet. HRNet-W40-C backbone, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: rmse
+  value: 9.6
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  method: mPrompt‡
+  protocol_stated: Test set. Pretrained on ImageNet. HRNet-W40-C backbone, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: mae
+  value: 72.2
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  method: mPrompt‡
+  protocol_stated: Test set. Pretrained on ImageNet. HRNet-W40-C backbone, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: rmse
+  value: 133.1
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: mPrompt‡*
+  protocol_stated: Test set. Pretraining not stated. SAM-base image encoder with adapters, pretrained SAM-base, data not named, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: mae
+  value: 53.2
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: mPrompt‡*
+  protocol_stated: Test set. Pretraining not stated. SAM-base image encoder with adapters, pretrained SAM-base, data not named, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: rmse
+  value: 85.4
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: mPrompt‡*
+  protocol_stated: Test set. Pretraining not stated. SAM-base image encoder with adapters, pretrained SAM-base, data not named, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: mae
+  value: 6.3
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: mPrompt‡*
+  protocol_stated: Test set. Pretraining not stated. SAM-base image encoder with adapters, pretrained SAM-base, data not named, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: rmse
+  value: 9.8
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  method: mPrompt‡*
+  protocol_stated: Test set. Pretraining not stated. SAM-base image encoder with adapters, pretrained SAM-base, data not named, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: mae
+  value: 76.1
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  method: mPrompt‡*
+  protocol_stated: Test set. Pretraining not stated. SAM-base image encoder with adapters, pretrained SAM-base, data not named, pseudo head masks from a segmenter pretrained on NWPU-Crowd head boxes.
+  protocol_id: null
+  metric: rmse
+  value: 133.4
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. The row with the star is the same method on a pretrained SAM-base image encoder. Also reported and not recorded: the results on the validation and test sets of NWPU-Crowd, a comparison of backbones on Part A (VGG19 and Swin, Table 3), and ablations of the prompts, of the pseudo masks and of the loss weights. The abstract says that the code is enclosed in the appendix, and no link is printed.'

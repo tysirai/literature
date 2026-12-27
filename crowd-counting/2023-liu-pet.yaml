@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: Point-Query Quadtree for Crowd Counting, Localization, and More
+  authors:
+  - Chengxin Liu
+  - Hao Lu
+  - Zhiguo Cao
+  - Tongliang Liu
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv51070.2023.00161
+  arxiv: '2308.13814'
+method: PET
+taxonomy:
+  task: crowd-counting
+code: https://github.com/cxliu0/PET
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretraining not stated. VGG16 backbone with a transformer.
+  protocol_id: null
+  metric: mae
+  value: 49.34
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretraining not stated. VGG16 backbone with a transformer. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 78.77
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretraining not stated. VGG16 backbone with a transformer.
+  protocol_id: null
+  metric: mae
+  value: 6.19
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretraining not stated. VGG16 backbone with a transformer. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 9.69
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretraining not stated. VGG16 backbone with a transformer.
+  protocol_id: null
+  metric: mae
+  value: 79.53
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretraining not stated. VGG16 backbone with a transformer. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 144.32
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: the results on JHU-Crowd++ and NWPU-Crowd, precision, recall and F-measure of the localization, a training with 10% of the annotated region (Table 3), and ablations. The text gives a mean absolute error of 48.52 on Part A after a new training with refined point annotations, which is not in the comparison table. The metric is headed MSE and the paper prints no formula for it; it is recorded as the root because of its size.'

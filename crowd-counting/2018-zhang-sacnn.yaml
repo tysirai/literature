@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Crowd counting via scale-adaptive convolutional neural network
+  authors:
+  - Lu Zhang
+  - Miaojing Shi
+  - Qiaobo Chen
+  year: 2018
+  venue: IEEE Winter Conference on Applications of Computer Vision (WACV)
+  doi: 10.1109/wacv.2018.00127
+  arxiv: '1711.04433'
+method: SaCNN
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. No pretraining. Trained from scratch with random initialization.
+  protocol_id: null
+  metric: mae
+  value: 86.8
+  source: Table 3
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. No pretraining. Trained from scratch with random initialization. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 139.2
+  source: Table 3
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. No pretraining. Trained from scratch with random initialization.
+  protocol_id: null
+  metric: mae
+  value: 16.2
+  source: Table 3
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. No pretraining. Trained from scratch with random initialization. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 25.8
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v4. Also reported and not recorded: UCF_CC_50, WorldExpo''10, the new dataset SmartCity (tested with the model trained on Part B), a comparison with a YOLO9000 detector, and the ablation of the scales and of the count loss. The paper introduces the SmartCity dataset too. The column MSE is the root of the mean squared error by the formula of the paper.'

@@ -1,0 +1,64 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Locate, Size and Count: Accurately Resolving People in Dense Crowds via Detection'
+  authors:
+  - Deepak Babu Sam
+  - Skand Vishwanath Peri
+  - Mukuntha Narayanan Sundararaman
+  - Amogh Kamath
+  - R. Venkatesh Babu
+  year: 2020
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/tpami.2020.2974830
+  arxiv: '1906.07538'
+method: LSC-CNN
+taxonomy:
+  task: crowd-counting
+code: https://github.com/val-iisc/lsc-cnn
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone.
+  protocol_id: null
+  metric: mae
+  value: 66.4
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 117.0
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone.
+  protocol_id: null
+  metric: mae
+  value: 8.1
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 12.7
+  source: Table 4
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone.
+  protocol_id: null
+  metric: mae
+  value: 120.5
+  source: Table 3
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 218.2
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v3. Also reported and not recorded: UCF_CC_50, WorldExpo''10, TRANCOS, box detection on WIDERFACE, the localization errors MLE and GAME, and ablations. The model is trained with head points only and makes its own pseudo boxes. Table 9 prints 218.3 for the MSE on UCF-QNRF where Table 3 prints 218.2; the value of Table 3 is recorded.'

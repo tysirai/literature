@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Leveraging Unlabeled Data for Crowd Counting by Learning to Rank
+  authors:
+  - Xialei Liu
+  - Joost van de Weijer
+  - Andrew D. Bagdanov
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2018.00799
+  arxiv: '1803.03095'
+method: Learning to Rank
+taxonomy:
+  task: crowd-counting
+code: https://github.com/xialeiliu/CrowdCountingCVPR18
+weights: https://github.com/xialeiliu/CrowdCountingCVPR18
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: Multi-task (Query-by-example)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, also trained on unlabelled ranked crowd images from the Internet.
+  protocol_id: null
+  metric: mae
+  value: 72.0
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: Multi-task (Query-by-example)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, also trained on unlabelled ranked crowd images from the Internet. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 106.6
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: Multi-task (Query-by-example)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, also trained on unlabelled ranked crowd images from the Internet.
+  protocol_id: null
+  metric: mae
+  value: 14.4
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: Multi-task (Query-by-example)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, also trained on unlabelled ranked crowd images from the Internet. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 23.8
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: Multi-task (Keyword)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, also trained on unlabelled ranked crowd images from the Internet.
+  protocol_id: null
+  metric: mae
+  value: 73.6
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: Multi-task (Keyword)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, also trained on unlabelled ranked crowd images from the Internet. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 112.0
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: Multi-task (Keyword)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, also trained on unlabelled ranked crowd images from the Internet.
+  protocol_id: null
+  metric: mae
+  value: 13.7
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: Multi-task (Keyword)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, also trained on unlabelled ranked crowd images from the Internet. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 21.4
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. The two rows differ in how the unlabelled images were collected. The network is trained with all labels of the training set and a ranking loss on the unlabelled images. Also reported and not recorded: UCF_CC_50, the baseline without the ranking data (Section 5.3), an experiment with fewer labelled images, and transfer from Part A to UCF_CC_50.'

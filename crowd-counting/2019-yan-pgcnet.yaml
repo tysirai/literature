@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Perspective-Guided Convolution Networks for Crowd Counting
+  authors:
+  - Zhaoyi Yan
+  - Yuchen Yuan
+  - Wangmeng Zuo
+  - Xiao Tan
+  - Yezhen Wang
+  - Shilei Wen
+  - Errui Ding
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00104
+  arxiv: '1909.06966'
+method: PGCNet
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretraining not stated. CSRNet backbone, layers initialized from the CSRNet of the authors, data not named, ground-truth perspective maps as guidance.
+  protocol_id: null
+  metric: mae
+  value: 57.0
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretraining not stated. CSRNet backbone, layers initialized from the CSRNet of the authors, data not named, ground-truth perspective maps as guidance. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 86.0
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretraining not stated. CSRNet backbone, layers initialized from the CSRNet of the authors, data not named, ground-truth perspective maps as guidance.
+  protocol_id: null
+  metric: mae
+  value: 8.8
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretraining not stated. CSRNet backbone, layers initialized from the CSRNet of the authors, data not named, ground-truth perspective maps as guidance. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 13.7
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper also introduces a dataset, Crowd Surveillance. Also reported and not recorded: the results on WorldExpo''10, UCF_CC_50 and Crowd Surveillance, ablations on the kernel size and on the number of blocks, the same blocks on a ResNet-101 backbone (Table 8), and the mean absolute error with estimated perspective maps (Table 10). The metric is headed MSE and the paper prints no formula for it; it is recorded as the root because of its size.'

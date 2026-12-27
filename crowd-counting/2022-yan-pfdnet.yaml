@@ -1,0 +1,82 @@
+schema: literature/1
+paper:
+  type: method
+  title: Crowd Counting via Perspective-Guided Fractional-Dilation Convolution
+  authors:
+  - Zhaoyi Yan
+  - Ruimao Zhang
+  - Hongzhi Zhang
+  - Qingfu Zhang
+  - Wangmeng Zuo
+  year: 2022
+  venue: IEEE Transactions on Multimedia
+  doi: 10.1109/tmm.2021.3086709
+  arxiv: '2107.03665'
+method: PFDNet
+taxonomy:
+  task: crowd-counting
+code: https://github.com/Zhaoyi-Yan/PFDNet
+weights: https://github.com/Zhaoyi-Yan/PFDNet
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16-BN backbone, with ground-truth perspective maps.
+  protocol_id: null
+  metric: mae
+  value: 53.8
+  source: Table II
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16-BN backbone, with ground-truth perspective maps.
+  protocol_id: null
+  metric: rmse
+  value: 89.2
+  source: Table II
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16-BN backbone, with ground-truth perspective maps.
+  protocol_id: null
+  metric: mae
+  value: 6.5
+  source: Table II
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16-BN backbone, with ground-truth perspective maps.
+  protocol_id: null
+  metric: rmse
+  value: 10.7
+  source: Table II
+  checked: false
+- dataset: UCF-QNRF
+  method: PFDNet (Ours A)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16-BN backbone, perspective maps estimated by a PENet trained on ShanghaiTech A.
+  protocol_id: null
+  metric: mae
+  value: 87.5
+  source: Table III
+  checked: false
+- dataset: UCF-QNRF
+  method: PFDNet (Ours A)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16-BN backbone, perspective maps estimated by a PENet trained on ShanghaiTech A.
+  protocol_id: null
+  metric: rmse
+  value: 152.4
+  source: Table III
+  checked: false
+- dataset: UCF-QNRF
+  method: PFDNet (Ours B)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16-BN backbone, PENet pretrained on ShanghaiTech A, then trained jointly end to end.
+  protocol_id: null
+  metric: mae
+  value: 84.3
+  source: Table III
+  checked: false
+- dataset: UCF-QNRF
+  method: PFDNet (Ours B)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16-BN backbone, PENet pretrained on ShanghaiTech A, then trained jointly end to end.
+  protocol_id: null
+  metric: rmse
+  value: 141.2
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: UCF_CC_50, WorldExpo''10 and the vehicle dataset TRANCOS, and the ablation tables on ShanghaiTech (number of layers, ResNet-50 backbone, mean or estimated perspective maps, deformable convolution). The ShanghaiTech rows use the perspective maps that exist for this dataset; on UCF-QNRF the maps come from the perspective network PENet, in two variants.'

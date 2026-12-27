@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: Uncertainty Estimation and Sample Selection for Crowd Counting
+  authors:
+  - Viresh Ranjan
+  - Boyu Wang
+  - Mubarak Shah
+  - Minh Hoai
+  year: 2021
+  venue: Asian Conference on Computer Vision (ACCV)
+  doi: 10.1007/978-3-030-69541-5_23
+  arxiv: '2009.14411'
+method: CTN
+taxonomy:
+  task: crowd-counting
+code: https://github.com/cvlab-stonybrook/UncertaintyCrowdCounting
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: CTN
+  protocol_stated: Test set. Pretrained on ImageNet and UCF-QNRF. First trained on UCF-QNRF, then finetuned on ShanghaiTech.
+  protocol_id: null
+  metric: mae
+  value: 61.5
+  source: Table 3
+  checked: false
+- dataset: ShanghaiTech-A
+  method: CTN
+  protocol_stated: Test set. Pretrained on ImageNet and UCF-QNRF. First trained on UCF-QNRF, then finetuned on ShanghaiTech.
+  protocol_id: null
+  metric: rmse
+  value: 103.4
+  source: Table 3
+  checked: false
+- dataset: ShanghaiTech-B
+  method: CTN
+  protocol_stated: Test set. Pretrained on ImageNet and UCF-QNRF. First trained on UCF-QNRF, then finetuned on ShanghaiTech.
+  protocol_id: null
+  metric: mae
+  value: 7.5
+  source: Table 3
+  checked: false
+- dataset: ShanghaiTech-B
+  method: CTN
+  protocol_stated: Test set. Pretrained on ImageNet and UCF-QNRF. First trained on UCF-QNRF, then finetuned on ShanghaiTech.
+  protocol_id: null
+  metric: rmse
+  value: 11.9
+  source: Table 3
+  checked: false
+- dataset: UCF-QNRF
+  method: CTN*
+  protocol_stated: Test set. Pretraining not stated. VGG-19 backbone. CTN combined with Bayesian Loss.
+  protocol_id: null
+  metric: mae
+  value: 86.0
+  source: Table 1
+  checked: false
+  notes: Printed without decimals.
+- dataset: UCF-QNRF
+  method: CTN*
+  protocol_stated: Test set. Pretraining not stated. VGG-19 backbone. CTN combined with Bayesian Loss.
+  protocol_id: null
+  metric: rmse
+  value: 146.0
+  source: Table 1
+  checked: false
+  notes: Printed without decimals.
+notes: 'Read arXiv v2. CTN* is CTN trained together with Bayesian Loss, and it is the only own row in the comparison on UCF-QNRF. Also reported and not recorded: UCF_CC_50, the NWPU-Crowd validation set, the ablation on UCF-QNRF with VGG-16 (93 and 166 for the full CTN), the variant MC-CTN, and the sample selection with a part of the labels.'

@@ -1,0 +1,120 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Variational Attention: Propagating Domain-Specific Knowledge for Multi-Domain Learning in Crowd Counting'
+  authors:
+  - Binghui Chen
+  - Zhaoyi Yan
+  - Ke Li
+  - Pengyu Li
+  - Biao Wang
+  - Wangmeng Zuo
+  - Lei Zhang
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.01576
+  arxiv: '2108.08023'
+method: DKPNet
+taxonomy:
+  task: crowd-counting
+code: https://github.com/Zhaoyi-Yan/DKPNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: DKPNet (c=5,k=2)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B, UCF-QNRF and NWPU-Crowd, one model for all datasets.
+  protocol_id: null
+  metric: mae
+  value: 55.6
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  method: DKPNet (c=5,k=2)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B, UCF-QNRF and NWPU-Crowd, one model for all datasets. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 91.0
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  method: DKPNet (c=3,k=3)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B and UCF-QNRF, one model for all datasets.
+  protocol_id: null
+  metric: mae
+  value: 56.7
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  method: DKPNet (c=3,k=3)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B and UCF-QNRF, one model for all datasets. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 97.1
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: DKPNet (c=5,k=2)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B, UCF-QNRF and NWPU-Crowd, one model for all datasets.
+  protocol_id: null
+  metric: mae
+  value: 6.6
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: DKPNet (c=5,k=2)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B, UCF-QNRF and NWPU-Crowd, one model for all datasets. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 10.9
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: DKPNet (c=3,k=3)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B and UCF-QNRF, one model for all datasets.
+  protocol_id: null
+  metric: mae
+  value: 6.9
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: DKPNet (c=3,k=3)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B and UCF-QNRF, one model for all datasets. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 12.0
+  source: Table 2
+  checked: false
+- dataset: UCF-QNRF
+  method: DKPNet (c=5,k=2)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B, UCF-QNRF and NWPU-Crowd, one model for all datasets.
+  protocol_id: null
+  metric: mae
+  value: 81.4
+  source: Table 2
+  checked: false
+- dataset: UCF-QNRF
+  method: DKPNet (c=5,k=2)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B, UCF-QNRF and NWPU-Crowd, one model for all datasets. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 147.2
+  source: Table 2
+  checked: false
+- dataset: UCF-QNRF
+  method: DKPNet (c=3,k=3)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B and UCF-QNRF, one model for all datasets.
+  protocol_id: null
+  metric: mae
+  value: 85.2
+  source: Table 2
+  checked: false
+- dataset: UCF-QNRF
+  method: DKPNet (c=3,k=3)
+  protocol_stated: Test set. Pretrained on ImageNet. Truncated HRNet-W40 backbone, trained jointly on ShanghaiTech-A, ShanghaiTech-B and UCF-QNRF, one model for all datasets. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 151.4
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Two final models are recorded, one trained on three datasets together and one trained on four. Also reported and not recorded: the validation and test sets of NWPU-Crowd, the baselines with individual and with joint training, and the ablations of the attention modules. The paper prints MSE without a formula, and the values have the size of a root mean squared error.'

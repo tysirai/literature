@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: Improving the Learning of Multi-column Convolutional Neural Network for Crowd Counting
+  authors:
+  - Zhi-Qi Cheng
+  - Jun-Xiu Li
+  - Qi Dai
+  - Xiao Wu
+  - Jun-Yan He
+  - Alexander Hauptmann
+  year: 2019
+  venue: ACM International Conference on Multimedia
+  doi: 10.1145/3343031.3350898
+  arxiv: '1909.07608'
+method: McML
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: MCNN+McML
+  protocol_stated: Test set. No pretraining. Gaussian initialization.
+  protocol_id: null
+  metric: mae
+  value: 101.5
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: MCNN+McML
+  protocol_stated: Test set. No pretraining. Gaussian initialization. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 157.7
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: CSRNet+McML
+  protocol_stated: Test set. Pretraining not stated. First 10 layers from a pretrained VGG-16, data not named.
+  protocol_id: null
+  metric: mae
+  value: 59.1
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: CSRNet+McML
+  protocol_stated: Test set. Pretraining not stated. First 10 layers from a pretrained VGG-16, data not named. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 104.3
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: ic-CNN+McML
+  protocol_stated: Test set. Pretraining not stated.
+  protocol_id: null
+  metric: mae
+  value: 63.8
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-A
+  method: ic-CNN+McML
+  protocol_stated: Test set. Pretraining not stated. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 110.5
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: MCNN+McML
+  protocol_stated: Test set. No pretraining. Gaussian initialization.
+  protocol_id: null
+  metric: mae
+  value: 19.8
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: MCNN+McML
+  protocol_stated: Test set. No pretraining. Gaussian initialization. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 33.9
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: CSRNet+McML
+  protocol_stated: Test set. Pretraining not stated. First 10 layers from a pretrained VGG-16, data not named.
+  protocol_id: null
+  metric: mae
+  value: 8.1
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: CSRNet+McML
+  protocol_stated: Test set. Pretraining not stated. First 10 layers from a pretrained VGG-16, data not named. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 10.6
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: ic-CNN+McML
+  protocol_stated: Test set. Pretraining not stated.
+  protocol_id: null
+  metric: mae
+  value: 10.1
+  source: Table 4
+  checked: false
+- dataset: ShanghaiTech-B
+  method: ic-CNN+McML
+  protocol_stated: Test set. Pretraining not stated. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 13.9
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. McML is a training strategy that is added to three existing networks, and the three networks with it are recorded. Also reported and not recorded: UCF_CC_50, UCSD, WorldExpo''10, the parts of the strategy alone (Table 3) and the variants of the statistical network (Table 6). The split of the datasets is left to a supplement that is not in this copy; the test images are named in the definition of the metric.'

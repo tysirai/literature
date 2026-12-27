@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Point in, Box out: Beyond Counting Persons in Crowds'
+  authors:
+  - Yuting Liu
+  - Miaojing Shi
+  - Qijun Zhao
+  - Xiaofang Wang
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00663
+  arxiv: '1904.01333'
+method: PSDDN
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: PSDDN
+  protocol_stated: Test set. Pretraining not stated. ResNet-101 backbone, four test scales combined.
+  protocol_id: null
+  metric: mae
+  value: 85.4
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: PSDDN
+  protocol_stated: Test set. Pretraining not stated. ResNet-101 backbone, four test scales combined. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 159.2
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: PSDDN + [20]
+  protocol_stated: Test set. Pretraining not stated. ResNet-101 backbone, four test scales combined, combined with the result of CSRNet through an attention module.
+  protocol_id: null
+  metric: mae
+  value: 65.9
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: PSDDN + [20]
+  protocol_stated: Test set. Pretraining not stated. ResNet-101 backbone, four test scales combined, combined with the result of CSRNet through an attention module. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 112.3
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: PSDDN
+  protocol_stated: Test set. Pretraining not stated. ResNet-101 backbone, four test scales combined.
+  protocol_id: null
+  metric: mae
+  value: 16.1
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: PSDDN
+  protocol_stated: Test set. Pretraining not stated. ResNet-101 backbone, four test scales combined. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 27.9
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: PSDDN + [20]
+  protocol_stated: Test set. Pretraining not stated. ResNet-101 backbone, four test scales combined, combined with the result of CSRNet through an attention module.
+  protocol_id: null
+  metric: mae
+  value: 9.1
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: PSDDN + [20]
+  protocol_stated: Test set. Pretraining not stated. ResNet-101 backbone, four test scales combined, combined with the result of CSRNet through an attention module. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 14.2
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The detector is trained with head points only; reference [20] in the second row name is CSRNet. Also reported and not recorded: UCF_CC_50, the average precision of the detection, WiderFace, TRANCOS with GAME, and the ablation variants Pv0 to Pv2. The paper prints no formula for MSE; the values have the size of a root mean squared error.'

@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Gramformer: Learning Crowd Counting via Graph-Modulated Transformer'
+  authors:
+  - Hui Lin
+  - Zhiheng Ma
+  - Xiaopeng Hong
+  - Qinnan Shangguan
+  - Deyu Meng
+  year: 2024
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: 10.1609/aaai.v38i4.28126
+  arxiv: '2401.03870'
+method: Gramformer
+taxonomy:
+  task: crowd-counting
+code: https://github.com/LoraLinH/Gramformer
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-19 backbone.
+  protocol_id: null
+  metric: mae
+  value: 54.7
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-19 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 87.1
+  source: Table 2
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-19 backbone.
+  protocol_id: null
+  metric: mae
+  value: 76.7
+  source: Table 2
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-19 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 129.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: JHU-CROWD++, NWPU-Crowd (with NAE and errors by scene level), and the ablation tables on UCF-QNRF. ShanghaiTech Part B is not reported. The paper prints MSE without a formula; the values have the size of a root mean squared error.'

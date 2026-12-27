@@ -1,0 +1,71 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Learn to Scale: Generating Multipolar Normalized Density Maps for Crowd Counting'
+  authors:
+  - Chenfeng Xu
+  - Kai Qiu
+  - Jianlong Fu
+  - Song Bai
+  - Yongchao Xu
+  - Xiang Bai
+  year: 2019
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv.2019.00847
+  arxiv: '1907.12428'
+method: L2SM
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: SPN+L2SM
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone.
+  protocol_id: null
+  metric: mae
+  value: 64.2
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: SPN+L2SM
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 98.4
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SPN+L2SM
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone.
+  protocol_id: null
+  metric: mae
+  value: 7.2
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SPN+L2SM
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 11.1
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  method: SPN+L2SM
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone.
+  protocol_id: null
+  metric: mae
+  value: 104.7
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  method: SPN+L2SM
+  protocol_stated: Test set. Pretraining not stated. VGG-16 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 173.6
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The final model is the network SPN with the learning to scale module L2SM. Also reported and not recorded: the own rows without the module (VGG16 and SPN alone), UCF_CC_50, the ablations on ShanghaiTech Part A and the cross-dataset tests.'

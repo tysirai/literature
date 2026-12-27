@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Revisiting Perspective Information for Efficient Crowd Counting
+  authors:
+  - Miaojing Shi
+  - Zhaohui Yang
+  - Chao Xu
+  - Qijun Chen
+  year: 2019
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2019.00745
+  arxiv: '1807.01989'
+method: PACNN
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: PACNN
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, the paper writes ILSVRC classification data, trained with perspective maps.
+  protocol_id: null
+  metric: mae
+  value: 66.3
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: PACNN
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, the paper writes ILSVRC classification data, trained with perspective maps. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 106.4
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: PACNN + [17]
+  protocol_stated: Test set. Pretraining not stated. Trained backbone of CSRNet, reference 17 of the paper, trained with perspective maps.
+  protocol_id: null
+  metric: mae
+  value: 62.4
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  method: PACNN + [17]
+  protocol_stated: Test set. Pretraining not stated. Trained backbone of CSRNet, reference 17 of the paper, trained with perspective maps. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 102.0
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: PACNN
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, the paper writes ILSVRC classification data, trained with perspective maps.
+  protocol_id: null
+  metric: mae
+  value: 8.9
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: PACNN
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 backbone, the paper writes ILSVRC classification data, trained with perspective maps. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 13.5
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: PACNN + [17]
+  protocol_stated: Test set. Pretraining not stated. Trained backbone of CSRNet, reference 17 of the paper, trained with perspective maps.
+  protocol_id: null
+  metric: mae
+  value: 7.6
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  method: PACNN + [17]
+  protocol_stated: Test set. Pretraining not stated. Trained backbone of CSRNet, reference 17 of the paper, trained with perspective maps. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 11.8
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. PACNN + [17] is the method with the trained backbone of CSRNet, which is reference 17 of the paper. Also reported and not recorded: UCF_CC_50, WorldExpo''10, UCSD, the single density maps and the network without perspective maps (Table 1). The paper names the metric mean squared error and prints no formula. For Part B the perspective maps come from a few labeled pedestrian heights.'

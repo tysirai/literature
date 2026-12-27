@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: Distribution Matching for Crowd Counting
+  authors:
+  - Boyu Wang
+  - Huidong Liu
+  - Dimitris Samaras
+  - Minh Hoai
+  year: 2020
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  doi: null
+  arxiv: '2009.13077'
+method: DM-Count
+taxonomy:
+  task: crowd-counting
+code: https://github.com/cvlab-stonybrook/DM-Count
+weights: null
+tysirai_model: null
+results:
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretraining not stated. VGG-19 backbone.
+  protocol_id: null
+  metric: mae
+  value: 85.6
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretraining not stated. VGG-19 backbone.
+  protocol_id: null
+  metric: rmse
+  value: 148.3
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Table 1 also reports ShanghaiTech Part A and Part B, not recorded because the paper names no split for them. Also reported and not recorded: UCF_CC_50, NWPU-Crowd (validation and test set, with NAE), PSNR and SSIM of the density maps, and the ablations on UCF-QNRF. The paper uses the network of the Bayesian loss paper in all experiments; VGG-19 is named in Table 2.'

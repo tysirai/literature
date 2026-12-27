@@ -1,0 +1,165 @@
+schema: literature/1
+paper:
+  type: method
+  title: Encoder-Decoder Based Convolutional Neural Networks with Multi-Scale-Aware Modules for Crowd Counting
+  authors:
+  - Pongpisit Thanasutives
+  - Ken-ichi Fukui
+  - Masayuki Numao
+  - Boonserm Kijsirikul
+  year: 2021
+  venue: 25th International Conference on Pattern Recognition (ICPR)
+  doi: 10.1109/icpr48806.2021.9413286
+  arxiv: '2003.05586'
+method: M-SFANet
+taxonomy:
+  task: crowd-counting
+code: https://github.com/Pongpisit-Thanasutives/Variations-of-SFANet-for-Crowd-Counting
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: M-SegNet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoder.
+  protocol_id: null
+  metric: mae
+  value: 60.55
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  method: M-SegNet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoder.
+  protocol_id: null
+  metric: rmse
+  value: 100.8
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  method: M-SFANet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoder, pretrained, data not named.
+  protocol_id: null
+  metric: mae
+  value: 59.69
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  method: M-SFANet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoder, pretrained, data not named.
+  protocol_id: null
+  metric: rmse
+  value: 95.66
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  method: M-SFANet+M-SegNet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoders, ensemble by average prediction of two models.
+  protocol_id: null
+  metric: mae
+  value: 57.55
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  method: M-SFANet+M-SegNet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoders, ensemble by average prediction of two models.
+  protocol_id: null
+  metric: rmse
+  value: 94.48
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: M-SegNet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoder.
+  protocol_id: null
+  metric: mae
+  value: 6.8
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: M-SegNet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoder.
+  protocol_id: null
+  metric: rmse
+  value: 10.41
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: M-SFANet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoder, pretrained, data not named.
+  protocol_id: null
+  metric: mae
+  value: 6.76
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: M-SFANet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoder, pretrained, data not named.
+  protocol_id: null
+  metric: rmse
+  value: 11.89
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: M-SFANet+M-SegNet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoders, ensemble by average prediction of two models.
+  protocol_id: null
+  metric: mae
+  value: 6.32
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  method: M-SFANet+M-SegNet
+  protocol_stated: Test set. Pretraining not stated. VGG16-bn encoders, ensemble by average prediction of two models.
+  protocol_id: null
+  metric: rmse
+  value: 10.06
+  source: Table 2
+  checked: false
+- dataset: UCF-QNRF
+  method: M-SegNet*
+  protocol_stated: Test set. Pretraining not stated. VGG19 encoder.
+  protocol_id: null
+  metric: mae
+  value: 95.17
+  source: Table 6
+  checked: false
+- dataset: UCF-QNRF
+  method: M-SegNet*
+  protocol_stated: Test set. Pretraining not stated. VGG19 encoder.
+  protocol_id: null
+  metric: rmse
+  value: 153.73
+  source: Table 6
+  checked: false
+- dataset: UCF-QNRF
+  method: M-SFANet*
+  protocol_stated: Test set. Pretraining not stated. VGG19 encoder.
+  protocol_id: null
+  metric: mae
+  value: 85.6
+  source: Table 6
+  checked: false
+- dataset: UCF-QNRF
+  method: M-SFANet*
+  protocol_stated: Test set. Pretraining not stated. VGG19 encoder.
+  protocol_id: null
+  metric: rmse
+  value: 151.23
+  source: Table 6
+  checked: false
+- dataset: UCF-QNRF
+  method: M-SFANet*+M-SegNet*
+  protocol_stated: Test set. Pretraining not stated. VGG19 encoders, ensemble by average prediction of two models.
+  protocol_id: null
+  metric: mae
+  value: 87.64
+  source: Table 6
+  checked: false
+- dataset: UCF-QNRF
+  method: M-SFANet*+M-SegNet*
+  protocol_stated: Test set. Pretraining not stated. VGG19 encoders, ensemble by average prediction of two models.
+  protocol_id: null
+  metric: rmse
+  value: 147.78
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v5. The paper proposes two networks, M-SFANet and M-SegNet; the star marks the versions with a VGG19 encoder and without the attention map branch. Also reported and not recorded: UCF_CC_50, WorldExpo''10, Beijing BRT, vehicles (TRANCOS), the ablation rows of Table II and, among them, M-SFANet* pretrained on UCF-QNRF and fine-tuned on ShanghaiTech (MAE 62.49 on Part A, 6.38 on Part B). The tables have Roman numbers in the paper.'

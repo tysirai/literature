@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: Counting Varying Density Crowds Through Density Guided Adaptive Selection CNN and Transformer Estimation
+  authors:
+  - Yuehai Chen
+  - Jing Yang
+  - Badong Chen
+  - Shaoyi Du
+  year: 2023
+  venue: IEEE Transactions on Circuits and Systems for Video Technology
+  doi: 10.1109/tcsvt.2022.3208714
+  arxiv: '2206.10075'
+method: CTASNet
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 backbone.
+  protocol_id: null
+  metric: mae
+  value: 54.3
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 87.8
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 backbone.
+  protocol_id: null
+  metric: mae
+  value: 6.5
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 10.7
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 backbone.
+  protocol_id: null
+  metric: mae
+  value: 80.9
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 backbone. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 139.2
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: UCF_CC_50 and NWPU-Crowd, the ablations on ShanghaiTech Part A (among them deeper Transformer encoders with lower errors than the chosen model with 4 layers), and Table IV, where the loss of the paper trains VGG19, CSRNet and MCNN on UCF-QNRF. The tables have Roman numbers in the paper. The formula of MSE has a square root. The dataset paragraph gives 182 test images for ShanghaiTech Part A, a later paragraph gives 181.'

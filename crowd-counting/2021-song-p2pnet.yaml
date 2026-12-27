@@ -1,0 +1,68 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking Counting and Localization in Crowds:A Purely Point-Based Framework
+  authors:
+  - Qingyu Song
+  - Changan Wang
+  - Zhengkai Jiang
+  - Yabiao Wang
+  - Ying Tai
+  - Chengjie Wang
+  - Jilin Li
+  - Feiyue Huang
+  - Yang Wu
+  year: 2021
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  doi: 10.1109/iccv48922.2021.00335
+  arxiv: '2107.12746'
+method: P2PNet
+taxonomy:
+  task: crowd-counting
+code: https://github.com/TencentYoutuResearch/CrowdCounting-P2PNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 bn backbone, point-based localization.
+  protocol_id: null
+  metric: mae
+  value: 52.74
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 bn backbone, point-based localization. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 85.06
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 bn backbone, point-based localization.
+  protocol_id: null
+  metric: mae
+  value: 6.25
+  source: Table 2
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 bn backbone, point-based localization. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 9.9
+  source: Table 2
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 bn backbone, point-based localization.
+  protocol_id: null
+  metric: mae
+  value: 85.32
+  source: Table 2
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretrained on ImageNet. VGG-16 bn backbone, point-based localization. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 154.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v3, with the supplementary part. Also reported and not recorded: UCF_CC_50, NWPU-Crowd (counting and localization), the localization metric nAP on all datasets, and ablations on Part A over the layout of the reference points, the feature level and the number of points.'

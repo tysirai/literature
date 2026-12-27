@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Divide and Grow: Capturing Huge Diversity in Crowd Images with Incrementally Growing CNN'
+  authors:
+  - Deepak Babu Sam
+  - Neeraj N Sajjan
+  - R. Venkatesh Babu
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: 10.1109/cvpr.2018.00381
+  arxiv: '1807.09993'
+method: IG-CNN
+taxonomy:
+  task: crowd-counting
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretraining not stated. Base CNN from random initialization, expert classifier initialized with VGG-16 weights, data not named.
+  protocol_id: null
+  metric: mae
+  value: 72.5
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretraining not stated. Base CNN from random initialization, expert classifier initialized with VGG-16 weights, data not named. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 118.2
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretraining not stated. Base CNN from random initialization, expert classifier initialized with VGG-16 weights, data not named.
+  protocol_id: null
+  metric: mae
+  value: 13.6
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretraining not stated. Base CNN from random initialization, expert classifier initialized with VGG-16 weights, data not named. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 21.1
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: UCF_CC_50 and WorldExpo''10, the oracle errors, and the ablation tables on Part A (levels of growth, other ways to train the experts). The recorded model has 8 expert regressors on both parts. The column MSE is the root of the mean squared error by the formula of the paper.'

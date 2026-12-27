@@ -1,0 +1,115 @@
+schema: literature/1
+paper:
+  type: method
+  title: Crowd Counting via Segmentation Guided Attention Networks and Curriculum Loss
+  authors:
+  - Qian Wang
+  - Toby P. Breckon
+  year: 2022
+  venue: IEEE Transactions on Intelligent Transportation Systems
+  doi: 10.1109/tits.2021.3138896
+  arxiv: '1911.07990'
+method: SGANet
+taxonomy:
+  task: crowd-counting
+code: https://github.com/hellowangqian/sganet-crowd-counting
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: SGANet + CL
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: mae
+  value: 57.6
+  source: Table I
+  checked: false
+- dataset: ShanghaiTech-A
+  method: SGANet + CL
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: rmse
+  value: 101.1
+  source: Table I
+  checked: false
+- dataset: ShanghaiTech-A
+  method: SGANet
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: mae
+  value: 58.0
+  source: Table I
+  checked: false
+- dataset: ShanghaiTech-A
+  method: SGANet
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: rmse
+  value: 100.4
+  source: Table I
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SGANet
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: mae
+  value: 6.3
+  source: Table I
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SGANet
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: rmse
+  value: 10.6
+  source: Table I
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SGANet + CL
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: mae
+  value: 6.6
+  source: Table I
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SGANet + CL
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: rmse
+  value: 10.2
+  source: Table I
+  checked: false
+- dataset: UCF-QNRF
+  method: SGANet + CL
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: mae
+  value: 87.6
+  source: Table I
+  checked: false
+- dataset: UCF-QNRF
+  method: SGANet + CL
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: rmse
+  value: 152.5
+  source: Table I
+  checked: false
+- dataset: UCF-QNRF
+  method: SGANet
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: mae
+  value: 89.1
+  source: Table I
+  checked: false
+- dataset: UCF-QNRF
+  method: SGANet
+  protocol_stated: Test set. Pretraining not stated. Inception-v3 backbone, pretrained weights, data not named.
+  protocol_id: null
+  metric: rmse
+  value: 150.6
+  source: Table I
+  checked: false
+notes: 'Read arXiv v2. CL is the curriculum loss of the paper. Also reported and not recorded: UCF_CC_50, the modified Inception-v3 that the paper uses as a baseline, the curriculum loss added to six other networks on ShanghaiTech Part A (Table II), smaller image sizes on UCF-QNRF (Table III), and the ablation of the attention layer (Table IV).'

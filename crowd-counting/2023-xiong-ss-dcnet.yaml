@@ -1,0 +1,119 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'From Open Set to Closed Set: Supervised Spatial Divide-and-Conquer for Object Counting'
+  authors:
+  - Haipeng Xiong
+  - Hao Lu
+  - Chengxin Liu
+  - Liang Liu
+  - Chunhua Shen
+  - Zhiguo Cao
+  year: 2023
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-023-01782-1
+  arxiv: '2001.01886'
+method: SS-DCNet
+taxonomy:
+  task: crowd-counting
+code: https://git.io/SS-DCNet
+weights: https://git.io/SS-DCNet
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: SS-DCNet (cls)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder.
+  protocol_id: null
+  metric: mae
+  value: 56.1
+  source: Table 6
+  checked: false
+- dataset: ShanghaiTech-A
+  method: SS-DCNet (cls)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 88.9
+  source: Table 6
+  checked: false
+- dataset: ShanghaiTech-A
+  method: SS-DCNet (reg)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder.
+  protocol_id: null
+  metric: mae
+  value: 59.5
+  source: Table 6
+  checked: false
+- dataset: ShanghaiTech-A
+  method: SS-DCNet (reg)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 95.0
+  source: Table 6
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SS-DCNet (cls)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder.
+  protocol_id: null
+  metric: mae
+  value: 6.6
+  source: Table 6
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SS-DCNet (cls)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 10.8
+  source: Table 6
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SS-DCNet (reg)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder.
+  protocol_id: null
+  metric: mae
+  value: 7.7
+  source: Table 6
+  checked: false
+- dataset: ShanghaiTech-B
+  method: SS-DCNet (reg)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 11.1
+  source: Table 6
+  checked: false
+- dataset: UCF-QNRF
+  method: SS-DCNet (cls)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder.
+  protocol_id: null
+  metric: mae
+  value: 81.9
+  source: Table 8
+  checked: false
+- dataset: UCF-QNRF
+  method: SS-DCNet (cls)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 143.8
+  source: Table 8
+  checked: false
+- dataset: UCF-QNRF
+  method: SS-DCNet (reg)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder.
+  protocol_id: null
+  metric: mae
+  value: 92.4
+  source: Table 8
+  checked: false
+- dataset: UCF-QNRF
+  method: SS-DCNet (reg)
+  protocol_stated: Test set. Pretrained on ImageNet. VGG16 encoder. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 158.7
+  source: Table 8
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: the relative error rMAE, UCF_CC_50, TRANCOS, MTC, the cross-dataset tests of Table 11, the ablations on ShanghaiTech Part A, and the rows of S-DCNet, which is the earlier conference version by the same authors. The column MSE is defined with a square root. The text gives the gain over BL on UCF-QNRF as 6.8 MAE and 11 MSE, which does not fit the BL row printed in Table 8.'

@@ -1,0 +1,65 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Weighing Counts: Sequential Crowd Counting by Reinforcement Learning'
+  authors:
+  - Liang Liu
+  - Hao Lu
+  - Hongwei Zou
+  - Haipeng Xiong
+  - Zhiguo Cao
+  - Chunhua Shen
+  year: 2020
+  venue: European Conference on Computer Vision (ECCV)
+  doi: 10.1007/978-3-030-58607-2_10
+  arxiv: '2007.08260'
+method: LibraNet
+taxonomy:
+  task: crowd-counting
+code: https://git.io/libranet
+weights: https://git.io/libranet
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretraining not stated. Fixed VGG16 backbone from the trained blockwise classification counting network BCNet, data not named.
+  protocol_id: null
+  metric: mae
+  value: 55.9
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-A
+  protocol_stated: Test set. Pretraining not stated. Fixed VGG16 backbone from the trained blockwise classification counting network BCNet, data not named. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 97.1
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretraining not stated. Fixed VGG16 backbone from the trained blockwise classification counting network BCNet, data not named.
+  protocol_id: null
+  metric: mae
+  value: 7.3
+  source: Table 1
+  checked: false
+- dataset: ShanghaiTech-B
+  protocol_stated: Test set. Pretraining not stated. Fixed VGG16 backbone from the trained blockwise classification counting network BCNet, data not named. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 11.3
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretraining not stated. Fixed VGG16 backbone from the trained blockwise classification counting network BCNet, data not named.
+  protocol_id: null
+  metric: mae
+  value: 88.1
+  source: Table 1
+  checked: false
+- dataset: UCF-QNRF
+  protocol_stated: Test set. Pretraining not stated. Fixed VGG16 backbone from the trained blockwise classification counting network BCNet, data not named. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 143.7
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. The backbone comes from an earlier counting network of the authors and stays fixed. Also reported and not recorded: the results on UCF_CC_50, tests across datasets, GAME on Part A, ablations on Part A, and the method as a plug-in on other counting networks on Part A (Table 7). The text also gives a mean over six runs on Part A, 56.4 with a deviation of 1.8 and 97.8 with a deviation of 2.3. The column is headed MSE and the paper calls it the (root) mean square error.'
