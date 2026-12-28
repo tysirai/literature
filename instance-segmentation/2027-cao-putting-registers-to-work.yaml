@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Putting Registers to Work: Task Registers for Token Pruning in Vision Transformers'
+  authors:
+  - Hongsen Cao
+  - Mona Jaber
+  - Shanxin Yuan
+  - Ahmed Sayed
+  year: 2027
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: null
+  arxiv: '2608.10989'
+  coverage: partial
+method: TAP
+taxonomy:
+  task: instance-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: TAP-J
+  protocol_stated: 'COCO val2017. Single scale. No extra data stated. TAP-J: ViT-B with MAE pretraining, ViTDet with Cascade Mask R-CNN, input 1024x1024, 100 epochs, token keep rate 0.5, separate backbone per task.'
+  protocol_id: null
+  metric: ap
+  value: 46.4
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: TAP-F
+  protocol_stated: 'COCO val2017. Single scale. No extra data stated. TAP-F: ViT-B with MAE pretraining, ViTDet with Cascade Mask R-CNN, input 1024x1024, token keep rate 0.5, frozen shared backbone with task register, low-rank updates and head.'
+  protocol_id: null
+  metric: ap
+  value: 45.3
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. The part on joint object detection and instance segmentation with token pruning is recorded. Box AP, results at other keep rates, ablations and the classification and ADE20K results are not recorded. The paper names the COCO split only as the validation set.

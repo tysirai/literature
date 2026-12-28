@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: Parameter-Inverted Image Pyramid Networks for Visual Perception and Multimodal Understanding
+  authors:
+  - Zhaokai Wang
+  - Xizhou Zhu
+  - Xue Yang
+  - Gen Luo
+  - Hao Li
+  - Changyao Tian
+  - Wenhan Dou
+  - Junqi Ge
+  - Lewei Lu
+  - Yu Qiao
+  - Jifeng Dai
+  year: 2025
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2025.3593283
+  arxiv: '2501.07783'
+  coverage: partial
+method: PIIP
+taxonomy:
+  task: instance-segmentation
+code: https://github.com/OpenGVLab/PIIP
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: PIIP-SBL
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. PIIP-SBL, ViT-S/B/L branches with ImageNet-21K weights, Cascade R-CNN, 3x + MS schedule.
+  protocol_id: null
+  metric: ap
+  value: 47.7
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: PIIP-TSB
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. PIIP-TSB, ViT-T/S/B branches with ImageNet pretraining, Cascade R-CNN, 3x + MS schedule.
+  protocol_id: null
+  metric: ap
+  value: 46.5
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: PIIP-SBL
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. PIIP-SBL, ViT-S/B/L branches with ImageNet-21K weights, Cascade R-CNN, 1x schedule.
+  protocol_id: null
+  metric: ap
+  value: 46.3
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: PIIP-SBL
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. PIIP-SBL, ViT-S/B/L branches with ImageNet-21K weights, Mask R-CNN, 1x schedule.
+  protocol_id: null
+  metric: ap
+  value: 44.6
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Table 4 (PIIP-LH6B with InternViT-6B, mask AP up to 49.0) names no split and is not recorded. Other variants of Tables 1 to 3 and the ablations are not recorded, nor are box AP, ADE20K, ImageNet and multimodal results.
