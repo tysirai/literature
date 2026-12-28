@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'RF-Keypoint: Continuous Density for Efficient Pose Estimation'
+  authors:
+  - Isaac Robinson
+  - Sergii Bondariev
+  - Jiří Borovec
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.15952'
+method: RF-Keypoint
+taxonomy:
+  task: human-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: RF-Keypoint-L
+  protocol_stated: COCO val2017. Top-down. No extra data stated. DINOv3 ViT-L backbone, 576 tokens, det70 boxes released with the Sapiens code, flip test.
+  protocol_id: null
+  metric: ap
+  value: 82.4
+  source: Table 5
+  checked: false
+- dataset: COCO
+  method: RF-Keypoint-L
+  protocol_stated: COCO val2017. Top-down. No extra data stated. DINOv3 ViT-L backbone, 240 tokens, det70 boxes released with the Sapiens code, flip test.
+  protocol_id: null
+  metric: ap
+  value: 82.0
+  source: Table 5
+  checked: false
+- dataset: COCO
+  method: RF-Keypoint-M
+  protocol_stated: COCO val2017. Top-down. No extra data stated. DINOv3 ViT-B backbone, 240 tokens, det70 boxes released with the Sapiens code, flip test.
+  protocol_id: null
+  metric: ap
+  value: 80.5
+  source: Table 5
+  checked: false
+- dataset: COCO
+  method: RF-Keypoint-S
+  protocol_stated: COCO val2017. Top-down. No extra data stated. DINOv3 ViT-S backbone, 240 tokens, det70 boxes released with the Sapiens code, flip test.
+  protocol_id: null
+  metric: ap
+  value: 79.3
+  source: Table 5
+  checked: false
+notes: Read arXiv v1. Also reported and not recorded are RF-Keypoint-N, the values without flip test, the det56 values of Table 4, the end-to-end values with RF-DETR boxes of Table 8, the ablations with ground-truth boxes, COCO-WholeBody and AP-10K. The reported checkpoint is the epoch with the highest validation AP.

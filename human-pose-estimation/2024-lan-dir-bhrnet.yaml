@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DIR-BHRNet: A Lightweight Network for Real-time Vision-based Multi-person Pose Estimation on Smartphones'
+  authors:
+  - Gongjin Lan
+  - Yu Wu
+  - Qi Hao
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.13777'
+method: DIR-BHRNet
+taxonomy:
+  task: human-pose-estimation
+code: https://github.com/wuyuuu/BalancedHighResolutionNetwork
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: DIR-BHRNet-32
+  protocol_stated: COCO val2017. Bottom-up. No extra data stated. HigherHRNet head, input 384 x 384, associative embedding grouping, flip test.
+  protocol_id: null
+  metric: ap
+  value: 50.5
+  source: Table V
+  checked: false
+- dataset: COCO
+  method: DIR-BHRNet-25
+  protocol_stated: COCO val2017. Bottom-up. No extra data stated. HigherHRNet head, input 384 x 384, associative embedding grouping, flip test.
+  protocol_id: null
+  metric: ap
+  value: 49.5
+  source: Table V
+  checked: false
+- dataset: COCO
+  method: DIR-HRNet-32
+  protocol_stated: COCO val2017. Bottom-up. No extra data stated. DIR-HRNet backbone, input 384 x 384, associative embedding grouping, flip test.
+  protocol_id: null
+  metric: ap
+  value: 47.8
+  source: Table V
+  checked: false
+- dataset: COCO
+  method: DIR-BHRNet*-32
+  protocol_stated: COCO val2017. Bottom-up. No extra data stated. DIR-BHRNet backbone, head of a single 3x3 convolution, input 384 x 384, associative embedding grouping, flip test.
+  protocol_id: null
+  metric: ap
+  value: 45.2
+  source: Table V
+  checked: false
+notes: Read arXiv v1. Other smaller variants of Table V are not recorded, nor is DIR-BHRNet at input 512 x 512 (53.2 in the ablation Table VI). The CrowdPose values are not recorded because the paper names the CrowdPose val set for them. Table IV prints 47.4 and Table VI prints 47.3 for DIR-HRNet at input 512 x 512 on COCO.

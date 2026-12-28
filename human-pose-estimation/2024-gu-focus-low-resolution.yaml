@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Focus on Low-Resolution Information: Multi-Granular Information-Lossless Model for Low-Resolution Human Pose Estimation'
+  authors:
+  - Zejun Gu
+  - Zhong-Qiu Zhao
+  - Hao Shen
+  - Zhao Zhang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.12247'
+method: MGIL
+taxonomy:
+  task: human-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: MGIL (ResNet-50)
+  protocol_stated: COCO val2017. Top-down. No extra data stated. ResNet-50, input 32 x 32, trained and tested at this resolution, SimCC base, person detector of SimpleBaselines with 56.4 AP.
+  protocol_id: null
+  metric: ap
+  value: 16.7
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: MGIL (HRNet-W32)
+  protocol_stated: COCO val2017. Top-down. No extra data stated. HRNet-W32, input 32 x 32, trained and tested at this resolution, SimCC base, person detector of SimpleBaselines with 56.4 AP.
+  protocol_id: null
+  metric: ap
+  value: 37.5
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: MGIL (HRNet-W48)
+  protocol_stated: COCO val2017. Top-down. No extra data stated. HRNet-W48, input 64 x 64, trained and tested at this resolution, SimCC base, person detector of SimpleBaselines with 56.4 AP.
+  protocol_id: null
+  metric: ap
+  value: 63.1
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: MGIL (HRNet-W32)
+  protocol_stated: COCO val2017. Top-down. No extra data stated. HRNet-W32, input 128 x 128, trained and tested at this resolution, SimCC base, person detector of SimpleBaselines with 56.4 AP.
+  protocol_id: null
+  metric: ap
+  value: 73.0
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. MPII, object detection, classification and the ablations are not recorded. Table 6 gives 36.6 for three non-strided convolutions at 32 x 32, against 37.5 for the full model in Tables 1 and 5.

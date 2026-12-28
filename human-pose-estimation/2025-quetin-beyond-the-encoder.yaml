@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Beyond the Encoder: Joint Encoder-Decoder Contrastive Pre-Training Improves Dense Prediction'
+  authors:
+  - Sébastien Quetin
+  - Tapotosh Ghosh
+  - Farhad Maleki
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.17526'
+  coverage: partial
+method: DeCon
+taxonomy:
+  task: human-pose-estimation
+code: https://github.com/sebquetin/DeCon.git
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: DeCon-SL
+  protocol_stated: COCO val2017. Approach not stated. No extra data stated. ResNet-50 pre-trained on COCO for 800 epochs with DeCon-SL (FCN decoder, alpha = 0.25), Detectron2 Faster R-CNN configuration for keypoint detection. Mean over three runs.
+  protocol_id: null
+  metric: ap
+  value: 65.77
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: DeCon-ML-S
+  protocol_stated: COCO val2017. Approach not stated. No extra data stated. ResNet-50 pre-trained on COCO for 800 epochs with DeCon-ML-S (FPN decoder, alpha = 0, dropout 0.5), Detectron2 Faster R-CNN configuration for keypoint detection. Mean over three runs.
+  protocol_id: null
+  metric: ap
+  value: 65.66
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: DeCon-ML-L
+  protocol_stated: COCO val2017. Approach not stated. No extra data stated. ResNet-50 pre-trained on COCO for 800 epochs with DeCon-ML-L (FPN decoder, alpha = 0, dropout 0.5), Detectron2 Faster R-CNN configuration for keypoint detection. Mean over three runs.
+  protocol_id: null
+  metric: ap
+  value: 65.88
+  source: Table 1
+  checked: false
+notes: Read arXiv v3. Only the keypoint detection column of Table 1 is on this task. Object detection, segmentation, dense pose and panoptic results are not recorded.

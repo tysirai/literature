@@ -1,0 +1,75 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DualPose: Dual-Block Transformer Decoder with Contrastive Denoising for Multi-Person Pose Estimation'
+  authors:
+  - Matteo Fincato
+  - Roberto Vezzani
+  year: 2025
+  venue: Sensors
+  doi: 10.3390/s25102997
+  arxiv: null
+method: DualPose
+taxonomy:
+  task: human-pose-estimation
+code: https://github.com/iot-unimore/DualPose
+weights: https://github.com/iot-unimore/DualPose
+tysirai_model: null
+results:
+- dataset: COCO
+  method: DualPose ResNet-50
+  protocol_stated: COCO val2017. Single-stage. No extra data stated. End-to-end transformer, ResNet-50 backbone.
+  protocol_id: null
+  metric: ap
+  value: 71.2
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: DualPose Swin-T
+  protocol_stated: COCO val2017. Single-stage. No extra data stated. End-to-end transformer, Swin-T backbone.
+  protocol_id: null
+  metric: ap
+  value: 72.2
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: DualPose Swin-L
+  protocol_stated: COCO val2017. Single-stage. No extra data stated. End-to-end transformer, Swin-L backbone.
+  protocol_id: null
+  metric: ap
+  value: 73.4
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: DualPose ResNet-50
+  protocol_stated: COCO test-dev. Single-stage. No extra data stated. End-to-end transformer, ResNet-50 backbone.
+  protocol_id: null
+  metric: ap
+  value: 69.5
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: DualPose Swin-T
+  protocol_stated: COCO test-dev. Single-stage. No extra data stated. End-to-end transformer, Swin-T backbone.
+  protocol_id: null
+  metric: ap
+  value: 70.8
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: DualPose Swin-L
+  protocol_stated: COCO test-dev. Single-stage. No extra data stated. End-to-end transformer, Swin-L backbone.
+  protocol_id: null
+  metric: ap
+  value: 71.8
+  source: Table 2
+  checked: false
+- dataset: CrowdPose
+  method: DualPose Swin-L
+  protocol_stated: CrowdPose test set. Single-stage. No extra data stated. End-to-end transformer, Swin-L backbone.
+  protocol_id: null
+  metric: ap
+  value: 72.9
+  source: Table 3
+  checked: false
+notes: Read the open access copy of the publisher. AP50, AP75, AP by person size and by crowding level, the ablations on COCO val2017 and the speed table are not recorded. The paper does not state whether flip testing was used for DualPose.
