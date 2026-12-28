@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Breaking the Resource Wall: Geometry-Guided Sequence Modeling for Efficient Semantic Segmentation'
+  authors:
+  - Sheng-Wei Chan
+  - Hsin-Jui Pan
+  - Chun-Po Shen
+  - Chia-Min Lin
+  - Yung-Che Wang
+  - Jen-Shiun Chiang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2604.23399'
+method: DGM-Net
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. ResNet-101 backbone, crop 768 x 768, 28k iterations.
+  protocol_id: null
+  metric: miou
+  value: 80.8
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. ResNet-101 backbone, crop 768 x 768, 28k iterations.
+  protocol_id: null
+  metric: miou
+  value: 82.3
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. ResNet-101 backbone, crop 768 x 768, 90k iterations.
+  protocol_id: null
+  metric: miou
+  value: 81.6
+  source: Table 3
+  checked: false
+- dataset: Cityscapes
+  protocol_stated: Test set. Test scale not stated. Pretrained on ImageNet-1K. ResNet-101 backbone, crop 768 x 768, base setting without the validation set or coarse data.
+  protocol_id: null
+  metric: miou
+  value: 80.5
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  protocol_stated: Test set. Test scale not stated. Pretrained on ImageNet-1K. ResNet-101 backbone, crop 768 x 768, trained on the train and validation sets.
+  protocol_id: null
+  metric: miou
+  value: 81.64
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  protocol_stated: Test set. Test scale not stated. Pretrained on ImageNet-1K. ResNet-101 backbone, crop 768 x 768, trained with additional coarse annotations.
+  protocol_id: null
+  metric: miou
+  value: 82.3
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. ResNet-101 backbone.
+  protocol_id: null
+  metric: miou
+  value: 45.24
+  source: Table 12
+  checked: false
+notes: Read arXiv v2. The ablations, the hardware and iteration studies and the per-class values are not recorded. The abstract gives 82.3 as the Cityscapes test score, and Section 4.2 gives 82.3 for multi-scale testing of the 28k model next to the validation scores; Table 2 prints 82.3 in both places.

@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Memory as the Backbone: A Dual-Store Associative Memory Architecture for Visual Recognition'
+  authors:
+  - Ruizhi Wang
+  - Xiangtao Wang
+  - Bayar Menzat
+  - Jianfeng Wang
+  - Thomas Lukasiewicz
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.33475'
+  coverage: partial
+method: DuSAM
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: DuSAM
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. UPerNet head, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 42.9
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: DuSAM
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. UPerNet head, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 44.12
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: DuSAM
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. UPerNet head, crop 512 x 512, 160k iterations, stronger augmentation pretraining.
+  protocol_id: null
+  metric: miou
+  value: 43.33
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: DuSAM
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. UPerNet head, crop 512 x 512, 160k iterations, stronger augmentation pretraining.
+  protocol_id: null
+  metric: miou
+  value: 44.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Coverage is the ADE20K part of a backbone paper. Not recorded: ImageNet-1K, COCO detection and instance segmentation, the ablations and the frozen backbone results. The split is named in the appendix, which lists training and validation images only.'

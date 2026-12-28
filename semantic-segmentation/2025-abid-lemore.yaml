@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'LeMoRe: Learn More Details for Lightweight Semantic Segmentation'
+  authors:
+  - Mian Muhammad Naeem Abid
+  - Nancy Mehta
+  - Zongwei Wu
+  - Radu Timofte
+  year: 2025
+  venue: IEEE International Conference on Image Processing (ICIP)
+  doi: null
+  arxiv: '2505.23093'
+method: LeMoRe
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/miannaeem-lab/LeMoRe
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: LeMoRe
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. LeMoRe encoder, 160K scheduler.
+  protocol_id: null
+  metric: miou
+  value: 33.5
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: LeMoRe*
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. LeMoRe encoder, 448 x 448 input size, 160K scheduler.
+  protocol_id: null
+  metric: miou
+  value: 32.7
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: LeMoRe
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. LeMoRe encoder, crop 1024 x 512.
+  protocol_id: null
+  metric: miou
+  value: 65.0
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Pascal Context, COCO-Stuff, ImageNet classification, object detection and the ablation of Table 2 are not recorded.

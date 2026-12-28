@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MTA-CLIP: Language-Guided Semantic Segmentation with Mask-Text Alignment'
+  authors:
+  - Anurag Das
+  - Xinting Hu
+  - Li Jiang
+  - Bernt Schiele
+  year: 2024
+  venue: European Conference on Computer Vision (ECCV)
+  doi: null
+  arxiv: '2407.21654'
+method: MTA-CLIP
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: MTA-CLIP ViT-B
+  protocol_stated: Validation set. Single scale. Pretrained on CLIP. ViT-B backbone, Mask2Former baseline, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 52.3
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: MTA-CLIP ViT-B
+  protocol_stated: Validation set. Multi-scale test. Pretrained on CLIP. ViT-B backbone, Mask2Former baseline, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 53.1
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: MTA-CLIP ResNet-101
+  protocol_stated: Validation set. Single scale. Pretrained on CLIP. ResNet-101 backbone, Mask2Former baseline, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 49.8
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: MTA-CLIP ResNet-101
+  protocol_stated: Validation set. Multi-scale test. Pretrained on CLIP. ResNet-101 backbone, Mask2Former baseline, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 51.1
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: MTA-CLIP ResNet-101
+  protocol_stated: Validation set. Single scale. Pretrained on CLIP. ResNet-101 backbone, Mask2Former baseline, crop 1024 x 1024, 90k iterations.
+  protocol_id: null
+  metric: miou
+  value: 82.1
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: MTA-CLIP ResNet-101
+  protocol_stated: Validation set. Multi-scale test. Pretrained on CLIP. ResNet-101 backbone, Mask2Former baseline, crop 1024 x 1024, 90k iterations.
+  protocol_id: null
+  metric: miou
+  value: 83.6
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: MTA-CLIP ResNet-50
+  protocol_stated: Validation set. Single scale. Pretrained on CLIP. ResNet-50 backbone, Mask2Former baseline, crop 1024 x 1024, 90k iterations.
+  protocol_id: null
+  metric: miou
+  value: 81.7
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: MTA-CLIP ResNet-50
+  protocol_stated: Validation set. Multi-scale test. Pretrained on CLIP. ResNet-50 backbone, Mask2Former baseline, crop 1024 x 1024, 90k iterations.
+  protocol_id: null
+  metric: miou
+  value: 82.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Not recorded on ADE20K: ResNet-50 (49.1 single scale, 49.9 multi-scale, Table 1), ViT-S (51.4) and MiT-B4 (51.7) of Table 3, and the ablations. The text gives a 2.2 gain over DenseCLIP with ResNet-50 on Cityscapes and a 0.6 gain of CLIP over ImageNet pretraining for Mask2Former, while the rows of Table 2 differ by 2.5 (79.2 to 81.7) and 1.6 (79.4 to 81.0).'

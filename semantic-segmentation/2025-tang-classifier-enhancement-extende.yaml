@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: Classifier Enhancement Using Extended Context and Domain Experts for Semantic Segmentation
+  authors:
+  - Huadong Tang
+  - Youpeng Zhao
+  - Min Xu
+  - Jun Wang
+  - Qiang Wu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2510.25174'
+method: ECAC
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: UperNet + ECAC (Swin-Large)
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet. UperNet with ECAC, Swin-Large backbone, crop 512 x 512, 130 epochs.
+  protocol_id: null
+  metric: miou
+  value: 52.96
+  source: Table I
+  checked: false
+- dataset: ADE20K
+  method: UperNet + ECAC (Swin-Large)
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet. UperNet with ECAC, Swin-Large backbone, crop 512 x 512, 130 epochs.
+  protocol_id: null
+  metric: miou
+  value: 54.7
+  source: Table I
+  checked: false
+  notes: Printed as 54.70.
+- dataset: ADE20K
+  method: UperNet + ECAC (Swin-Base)
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet. UperNet with ECAC, Swin-Base backbone, crop 512 x 512, 130 epochs.
+  protocol_id: null
+  metric: miou
+  value: 52.12
+  source: Table I
+  checked: false
+- dataset: ADE20K
+  method: UperNet + ECAC (Swin-Base)
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet. UperNet with ECAC, Swin-Base backbone, crop 512 x 512, 130 epochs.
+  protocol_id: null
+  metric: miou
+  value: 53.69
+  source: Table I
+  checked: false
+notes: Read arXiv v1. The DeeplabV3plus, SegNeXt and InternImage-B rows of Table I, the ResNet-50 rows of Table VII, the ablations and the COCO-Stuff10K and Pascal-Context results are not recorded. In Table VII the printed gain of UperNet + ECAC on ADE20K (1.76) does not match the two values (42.05 and 45.29).

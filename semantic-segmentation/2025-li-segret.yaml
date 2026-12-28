@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SegRet: An Efficient Design for Semantic Segmentation with Retentive Network'
+  authors:
+  - Zhiyuan Li
+  - Yi Chang
+  - Yuan Wu
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2502.14014'
+method: SegRet
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: SegRet-Large
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. RMT-L backbone, crop 640 x 640, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 52
+  source: Table 6
+  checked: false
+- dataset: ADE20K
+  method: SegRet-Large
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. RMT-L backbone, crop 640 x 640, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 52.23
+  source: Table 6
+  checked: false
+- dataset: ADE20K
+  method: SegRet-Base
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. RMT-B backbone, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 51.63
+  source: Table 6
+  checked: false
+- dataset: ADE20K
+  method: SegRet-Base
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. RMT-B backbone, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 52.13
+  source: Table 6
+  checked: false
+notes: Read arXiv v2. SegRet-Tiny (48.76 single scale, 49.39 multi-scale, Table 1) and SegRet-Small (50.7, 51.29, Table 6) on ADE20K are not recorded, nor are COCO-Stuff and the ablations. The Cityscapes values (Tables 2 and 7) are not recorded because the paper names no split for them. Section A.2 gives 82.59 and 83.17 for SegRet-Small and SegRet-Base on Cityscapes while Table 7 gives 82.93 and 83.28.

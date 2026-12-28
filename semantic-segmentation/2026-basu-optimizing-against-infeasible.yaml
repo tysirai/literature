@@ -1,0 +1,116 @@
+schema: literature/1
+paper:
+  type: method
+  title: Optimizing against Infeasible Inclusions from Data for Semantic Segmentation through Morphology
+  authors:
+  - Shamik Basu
+  - Luc Van Gool
+  - Christos Sakaridis
+  year: 2026
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: null
+  arxiv: '2408.14672'
+method: InSeIn
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/SHAMIK-97/InSeIn
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: InSeIn w/ SegFormer
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. SegFormer with the InSeIn inclusion loss, MiT-B4 backbone.
+  protocol_id: null
+  metric: miou
+  value: 51.0
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: InSeIn w/ Mask2Former
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Mask2Former with the InSeIn inclusion loss, Swin-L backbone.
+  protocol_id: null
+  metric: miou
+  value: 56.7
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: InSeIn w/ OneFormer
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. OneFormer with the InSeIn inclusion loss, ConvNeXt-XL backbone.
+  protocol_id: null
+  metric: miou
+  value: 58.0
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: InSeIn w/ SegMAN
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. SegMAN with the InSeIn inclusion loss, SegMAN-B backbone.
+  protocol_id: null
+  metric: miou
+  value: 53.7
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: InSeIn w/ OCRNet
+  protocol_stated: Test set. Multi-scale test. Pretraining not stated. OCRNet with the InSeIn inclusion loss, HRNetV2-W48 backbone.
+  protocol_id: null
+  metric: miou
+  value: 82.9
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: InSeIn w/ Mask2Former
+  protocol_stated: Test set. Multi-scale test. Pretraining not stated. Mask2Former with the InSeIn inclusion loss, Swin-L backbone.
+  protocol_id: null
+  metric: miou
+  value: 84.0
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: InSeIn w/ OneFormer
+  protocol_stated: Test set. Test scale not stated. Pretraining not stated. OneFormer with the InSeIn inclusion loss, ConvNeXt-XL backbone.
+  protocol_id: null
+  metric: miou
+  value: 84.3
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: InSeIn w/ SegMAN
+  protocol_stated: Test set. Test scale not stated. Pretraining not stated. SegMAN with the InSeIn inclusion loss, SegMAN-B backbone.
+  protocol_id: null
+  metric: miou
+  value: 84.4
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: InSeIn w/ Mask2Former
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Mask2Former with the InSeIn inclusion loss, trained on the training set.
+  protocol_id: null
+  metric: miou
+  value: 85.3
+  source: Table 3
+  checked: false
+- dataset: Cityscapes
+  method: InSeIn w/ OneFormer
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. OneFormer with the InSeIn inclusion loss, trained on the training set.
+  protocol_id: null
+  metric: miou
+  value: 85.3
+  source: Table 3
+  checked: false
+- dataset: Cityscapes
+  method: InSeIn w/ SegMAN
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. SegMAN with the InSeIn inclusion loss, trained on the training set.
+  protocol_id: null
+  metric: miou
+  value: 84.5
+  source: Table 3
+  checked: false
+- dataset: Cityscapes
+  method: InSeIn w/ SegFormer
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. SegFormer with the InSeIn inclusion loss, trained on the training set.
+  protocol_id: null
+  metric: miou
+  value: 83.6
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v7. Also reported and not recorded: a fifth InSeIn model on each split (OCRNet 46.8 on ADE20K, SegFormer 82.7 on the Cityscapes test set, OCRNet 81.3 on the Cityscapes validation set), ACDC results, a domain shift experiment and ablations. Table 9 names the backbone of the 85.3 Mask2Former model Swin-B, while Table 1 names Swin-L for Mask2Former.'

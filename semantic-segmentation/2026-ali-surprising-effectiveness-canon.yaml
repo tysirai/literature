@@ -1,0 +1,135 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: The Surprising Effectiveness of Canonical Knowledge Distillation for Semantic Segmentation
+  authors:
+  - Muhammad Ali
+  - Kevin Alexander Laube
+  - Madan Ravi Ganesh
+  - Lukas Schott
+  - Niclas Popp
+  - Thomas Brox
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2604.25530'
+method: null
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: Supervised PSPNet-R18
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, supervised without distillation, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 73.4
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: Logit KD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher PSPNet ResNet-101, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 74.1
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: Feature KD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher PSPNet ResNet-101, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 77.8
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: Supervised PSPNet-R18
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, supervised without distillation, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 33.5
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: Logit KD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher PSPNet ResNet-101, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 33.7
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: Feature KD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher PSPNet ResNet-101, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 38.8
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: Supervised PSPNet-R18
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, supervised without distillation, long training protocol with extended compute, 2,500 epochs, best value across hyperparameter settings.
+  protocol_id: null
+  metric: miou
+  value: 76.3
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: CIRKD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher DeepLabV3 ResNet-101, long training protocol with extended compute, 645 epochs, best value across hyperparameter settings.
+  protocol_id: null
+  metric: miou
+  value: 77.0
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: Logit KD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher PSPNet ResNet-101, long training protocol with extended compute, 2,500 epochs, best value across hyperparameter settings.
+  protocol_id: null
+  metric: miou
+  value: 77.7
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: Feature KD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher PSPNet ResNet-101, long training protocol with extended compute, 1,200 epochs, best value across hyperparameter settings.
+  protocol_id: null
+  metric: miou
+  value: 79.0
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: Supervised PSPNet-R18
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, supervised without distillation, long training protocol with extended compute, 1,500 epochs, best value across hyperparameter settings.
+  protocol_id: null
+  metric: miou
+  value: 37.7
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: CIRKD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher DeepLabV3 ResNet-101, long training protocol with extended compute, 570 epochs, best value across hyperparameter settings.
+  protocol_id: null
+  metric: miou
+  value: 40.7
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: Logit KD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher PSPNet ResNet-101, long training protocol with extended compute, 1,200 epochs, best value across hyperparameter settings.
+  protocol_id: null
+  metric: miou
+  value: 39.4
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: Feature KD
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. PSPNet ResNet-18, student with teacher PSPNet ResNet-101, long training protocol with extended compute, 600 epochs, best value across hyperparameter settings.
+  protocol_id: null
+  metric: miou
+  value: 41.1
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: values that Table 1 takes from other papers (SKD, CWD, MGD, LAD, BPKD), Pure KD without ground truth labels, the semi-supervised runs, the teacher, the intermediate compute budgets of Figures 1 to 3 and the Mask2Former teacher comparison. The paper does not state the student of the CIRKD row apart from the general setup.'

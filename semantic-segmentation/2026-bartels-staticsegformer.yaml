@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'StaticSegFormer: An Efficient High-Performance Semantic Segmentation Based on Static Structured Pruning'
+  authors:
+  - Timo Bartels
+  - Danish Nazir
+  - Jan Piewek
+  - Thorsten Bagdonat
+  - Tim Fingscheidt
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2608.04811'
+method: StaticSegFormer
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: StaticSegFormer MiT-B4
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. MiT-B4 encoder, static head pruning with ratio r = 0.9, crop 1024 x 1024, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 82.2
+  source: Table III
+  checked: false
+- dataset: Cityscapes
+  method: StaticSegFormer MiT-B3
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. MiT-B3 encoder, static head pruning with ratio r = 0.7, crop 1024 x 1024, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 81.7
+  source: Table III
+  checked: false
+- dataset: Cityscapes
+  method: StaticSegFormer MiT-B2
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. MiT-B2 encoder, static head pruning with ratio r = 0.3, crop 1024 x 1024, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 80.5
+  source: Table III
+  checked: false
+- dataset: Cityscapes
+  method: StaticSegFormer MiT-B1
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. MiT-B1 encoder, static head pruning with ratio r = 0.3, crop 1024 x 1024, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 76.7
+  source: Table III
+  checked: false
+- dataset: ADE20K
+  method: StaticSegFormer MiT-B4
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. MiT-B4 encoder, static head pruning with ratio r = 0.9, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 47.9
+  source: Table III
+  checked: false
+- dataset: ADE20K
+  method: StaticSegFormer MiT-B3
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. MiT-B3 encoder, static head pruning with ratio r = 0.7, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 46.9
+  source: Table III
+  checked: false
+- dataset: ADE20K
+  method: StaticSegFormer MiT-B2
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. MiT-B2 encoder, static head pruning with ratio r = 0.3, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 43.2
+  source: Table III
+  checked: false
+- dataset: ADE20K
+  method: StaticSegFormer MiT-B1
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. MiT-B1 encoder, static head pruning with ratio r = 0.3, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 38.6
+  source: Table III
+  checked: false
+notes: Read arXiv v2. Smaller variants (MiT-B0, r = 0.1 and 0.5), the SegFormer baselines, the DynaSegFormer values taken from another paper and the ablations on the custom split val* are not recorded.

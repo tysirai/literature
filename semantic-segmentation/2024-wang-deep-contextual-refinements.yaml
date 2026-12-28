@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Deep Semantic Segmentation Network with Semantic and Contextual Refinements
+  authors:
+  - Zhiyan Wang
+  - Deyin Liu
+  - Lin Yuanbo Wu
+  - Song Wang
+  - Xin Guo
+  - Lin Qi
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.08671'
+method: SRM + CRM
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: SRM + CRM (MSCAN-L)
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet. MSCAN-L backbone, SRM and CRM modules, crop 1024 x 1024, 600 epochs.
+  protocol_id: null
+  metric: miou
+  value: 84.5
+  source: Table IV
+  checked: false
+- dataset: Cityscapes
+  method: SRM + CRM (MSCAN-L)
+  protocol_stated: Test set. Multi-scale test. Pretrained on ImageNet. MSCAN-L backbone, SRM and CRM modules, crop 1024 x 1024, 600 epochs, trained on the training and validation sets.
+  protocol_id: null
+  metric: miou
+  value: 83.8
+  source: Table IV
+  checked: false
+- dataset: Cityscapes
+  method: SRM + CRM (MSCAN-S)
+  protocol_stated: Validation set. Single scale. Pretraining not stated. MSCAN-S backbone, SRM and CRM modules, crop 1024 x 1024, 600 epochs.
+  protocol_id: null
+  metric: miou
+  value: 82.5
+  source: Table V
+  checked: false
+- dataset: Cityscapes
+  method: SRM + CRM (MSCAN-S)
+  protocol_stated: Test set. Single scale. Pretraining not stated. MSCAN-S backbone, SRM and CRM modules, crop 1024 x 1024, 600 epochs, trained on the training and validation sets.
+  protocol_id: null
+  metric: miou
+  value: 81.5
+  source: Table V
+  checked: false
+- dataset: Cityscapes
+  method: SRM + CRM (VAN-S)
+  protocol_stated: Validation set. Single scale. Pretraining not stated. VAN-S backbone, SRM and CRM modules, crop 1024 x 1024, 600 epochs.
+  protocol_id: null
+  metric: miou
+  value: 82.1
+  source: Table V
+  checked: false
+- dataset: Cityscapes
+  method: SRM + CRM (VAN-S)
+  protocol_stated: Test set. Single scale. Pretraining not stated. VAN-S backbone, SRM and CRM modules, crop 1024 x 1024, 600 epochs, trained on the training and validation sets.
+  protocol_id: null
+  metric: miou
+  value: 81.5
+  source: Table V
+  checked: false
+- dataset: ADE20K
+  method: SRM + CRM (MSCAN-S)
+  protocol_stated: Validation set. Single scale. Pretraining not stated. MSCAN-S backbone, SRM and CRM modules, crop 512 x 512, 600 epochs.
+  protocol_id: null
+  metric: miou
+  value: 45.2
+  source: Table VII
+  checked: false
+- dataset: ADE20K
+  method: SRM + CRM (VAN-S)
+  protocol_stated: Validation set. Single scale. Pretraining not stated. VAN-S backbone, SRM and CRM modules, crop 512 x 512, 600 epochs.
+  protocol_id: null
+  metric: miou
+  value: 45.1
+  source: Table VII
+  checked: false
+notes: Read arXiv v1. BDD100K, the ablations of Tables I to III, the per-class figure and the other methods are not recorded. The paper gives no name to the full network; its rows are marked Ours.

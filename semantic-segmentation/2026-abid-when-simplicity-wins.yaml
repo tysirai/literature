@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'When Simplicity Wins: Bottleneck-Aware Context Modeling for Lightweight Semantic Segmentation'
+  authors:
+  - Mian Muhammad Naeem Abid
+  - Nancy Mehta
+  - Zongwei Wu
+  - Radu Timofte
+  year: 2026
+  venue: IEEE International Conference on Image Processing (ICIP)
+  doi: null
+  arxiv: '2608.18979'
+method: SiConMo
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/miannaeem-lab/SiConMo
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: SiConMo
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Own lightweight encoder, ADE20K, 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 34.8
+  source: Table 1 (a)
+  checked: false
+- dataset: ADE20K
+  method: SiConMo†
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Own lightweight encoder, ADE20K, 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 35.0
+  source: Table 1 (a)
+  checked: false
+- dataset: ADE20K
+  method: SiConMo*
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Own lightweight encoder, ADE20K, trained at 448 x 448.
+  protocol_id: null
+  metric: miou
+  value: 34.4
+  source: Table 1 (b)
+  checked: false
+- dataset: ADE20K
+  method: SiConMo†*
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Own lightweight encoder, ADE20K, trained at 448 x 448.
+  protocol_id: null
+  metric: miou
+  value: 34.7
+  source: Table 1 (b)
+  checked: false
+- dataset: Cityscapes
+  method: SiConMo
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Own lightweight encoder, Cityscapes, crop 1024 x 512.
+  protocol_id: null
+  metric: miou
+  value: 68.0
+  source: Table 3
+  checked: false
+- dataset: Cityscapes
+  method: SiConMo†
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Own lightweight encoder, Cityscapes, crop 1024 x 512.
+  protocol_id: null
+  metric: miou
+  value: 68.2
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. PASCAL Context, COCO-Stuff, ImageNet, COCO detection and the ablation rows are not recorded. Table 1 names single-scale inference only for the GFLOPs, so the test scale is recorded as not stated. The text gives a gain of 1.9 mIoU over LR-ASPP with MobileNetV3-Large (33.1), which matches the value of SiConMo† (35.0) and not that of SiConMo (34.8).

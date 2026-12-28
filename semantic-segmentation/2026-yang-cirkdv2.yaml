@@ -1,0 +1,96 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CIRKDV2: Cross-Image Relational Knowledge Distillation with Contextual Modeling for Efficient Semantic Segmentation'
+  authors:
+  - Chuanguang Yang
+  - Yu Wang
+  - Chengqing Yu
+  - Xinqiang Yu
+  - Weilun Feng
+  - Yuqi Li
+  - Zhulin An
+  - Libo Huang
+  - Boyu Diao
+  - Fei Wang
+  - Fuzhen Zhuang
+  - Yongjun Xu
+  - Yingli Tian
+  - Tingwen Huang
+  - Yongduan Song
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.34795'
+method: CIRKDV2
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/winycg/CIRKD
+weights: https://github.com/winycg/CIRKD
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: CIRKDV2 (DeepLabV3-ResNet-18)
+  protocol_stated: Test set. Single scale. Pretrained on ImageNet-1K. Student DeepLabV3-ResNet-18, teacher DeepLabV3-ResNet-101, crop 512 x 1024, 80K iterations.
+  protocol_id: null
+  metric: miou
+  value: 75.6
+  source: Table I
+  checked: false
+- dataset: Cityscapes
+  method: CIRKDV2 (SegFormer-MiT-B0)
+  protocol_stated: Test set. Single scale. Pretrained on ImageNet-1K. Student SegFormer-MiT-B0, teacher SegFormer-MiT-B4, crop 1024 x 1024, 80K iterations.
+  protocol_id: null
+  metric: miou
+  value: 75.52
+  source: Table III
+  checked: false
+- dataset: Cityscapes
+  method: CIRKDV2 (UperNet-ResNet-18)
+  protocol_stated: Test set. Single scale. Pretrained on ImageNet-1K. Student UperNet-ResNet-18, teacher DeepLabV3-ResNet-101, crop 512 x 1024, 80K iterations.
+  protocol_id: null
+  metric: miou
+  value: 72.11
+  source: Table I
+  checked: false
+- dataset: Cityscapes
+  method: CIRKDV2 (DeepLabV3-MobileViT-XXS)
+  protocol_stated: Test set. Single scale. Pretrained on ImageNet-1K. Student DeepLabV3-MobileViT-XXS, teacher DeepLabV3-ResNet-101, crop 512 x 1024, 80K iterations.
+  protocol_id: null
+  metric: miou
+  value: 68.91
+  source: Table II
+  checked: false
+- dataset: ADE20K
+  method: CIRKDV2 (DeepLabV3-ResNet-18)
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. Student DeepLabV3-ResNet-18, teacher DeepLabV3-ResNet-101, crop 512 x 512, 80K iterations.
+  protocol_id: null
+  metric: miou
+  value: 39.82
+  source: Table IV
+  checked: false
+- dataset: ADE20K
+  method: CIRKDV2 (UperNet-ResNet-18)
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. Student UperNet-ResNet-18, teacher DeepLabV3-ResNet-101, crop 512 x 512, 80K iterations.
+  protocol_id: null
+  metric: miou
+  value: 36.87
+  source: Table IV
+  checked: false
+- dataset: ADE20K
+  method: CIRKDV2 (DeepLabV3-MobileNetV3-Large)
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. Student DeepLabV3-MobileNetV3-Large, teacher DeepLabV3-ResNet-101, crop 512 x 512, 80K iterations.
+  protocol_id: null
+  metric: miou
+  value: 36.14
+  source: Table IV
+  checked: false
+- dataset: ADE20K
+  method: CIRKDV2 (PSPNet-MobileNetV3-Large)
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. Student PSPNet-MobileNetV3-Large, teacher DeepLabV3-ResNet-101, crop 512 x 512, 80K iterations.
+  protocol_id: null
+  metric: miou
+  value: 36.01
+  source: Table IV
+  checked: false
+notes: 'Read arXiv v1. Only the four best students per dataset are recorded; other students of Tables I, II and IV exist. Also not recorded: Pascal VOC, COCO-Stuff-164K, the SAM experiment and the ablation tables.'

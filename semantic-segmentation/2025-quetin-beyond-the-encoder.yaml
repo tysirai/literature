@@ -1,0 +1,93 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Beyond the Encoder: Joint Encoder-Decoder Contrastive Pre-Training Improves Dense Prediction'
+  authors:
+  - Sébastien Quetin
+  - Tapotosh Ghosh
+  - Farhad Maleki
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.17526'
+  coverage: partial
+method: DeCon
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/sebquetin/DeCon.git
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: DeCon-ML-L
+  protocol_stated: Validation set. Test scale not stated. Pretrained on COCO+. ResNet-50 with FCN decoder, self-supervised pretraining, 90000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 77.0
+  source: Table 1
+  checked: false
+  notes: Mean of three runs, standard deviation 0.53 (Table S5).
+- dataset: Cityscapes
+  method: DeCon-SL
+  protocol_stated: Validation set. Test scale not stated. Pretrained on COCO+. ResNet-50 with FCN decoder, self-supervised pretraining, 90000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 76.65
+  source: Table 1
+  checked: false
+  notes: Mean of three fine-tuning runs.
+- dataset: Cityscapes
+  method: DeCon-ML-L
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. ResNet-50 with FCN decoder, self-supervised pretraining, 90000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 76.51
+  source: Table 1
+  checked: false
+  notes: Mean of three fine-tuning runs.
+- dataset: Cityscapes
+  method: DeCon-ML-L
+  protocol_stated: Validation set. Test scale not stated. Pretrained on COCO. ResNet-50 with FCN decoder, self-supervised pretraining, 90000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 76.45
+  source: Table 1
+  checked: false
+  notes: Mean of three runs, standard deviation 0.16 (Table S5).
+- dataset: ADE20K
+  method: DeCon-SL
+  protocol_stated: Validation set. Test scale not stated. Pretrained on COCO+. ResNet-50 with FCN decoder, self-supervised pretraining, 80000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 39.25
+  source: Table 1
+  checked: false
+  notes: Mean of three fine-tuning runs.
+- dataset: ADE20K
+  method: DeCon-ML-L
+  protocol_stated: Validation set. Test scale not stated. Pretrained on COCO+. ResNet-50 with FCN decoder, self-supervised pretraining, 80000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 39.04
+  source: Table 1
+  checked: false
+  notes: Mean of three fine-tuning runs.
+- dataset: ADE20K
+  method: DeCon-ML-L
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. ResNet-50 with FCN decoder, self-supervised pretraining, 80000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 39.01
+  source: Table 1
+  checked: false
+  notes: Mean of three fine-tuning runs.
+- dataset: ADE20K
+  method: DeCon-SL
+  protocol_stated: Validation set. Test scale not stated. Pretrained on COCO. ResNet-50 with FCN decoder, self-supervised pretraining, 80000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 38.81
+  source: Table 1
+  checked: false
+  notes: Mean of three fine-tuning runs.
+notes: Read arXiv v3. Other DeCon variants (Tables 1, 4, S1 and S2), the other frameworks and tasks, and Pascal VOC are not recorded. Table 3 reports ADE20K 48.02 for ConvNeXt-S with UPerNet, which is not recorded because the split is named only for the ResNet-50 FCN setup.

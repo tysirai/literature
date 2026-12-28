@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'iFAN: Inference-Aware Learning for Plain Mask Transformers'
+  authors:
+  - Fang Li
+  - Yu He
+  - Haoyang Tong
+  - Lichen Ma
+  - Jingling Fu
+  - Wenxiao Fan
+  - Tongxuan Liu
+  - Luohang Liu
+  - Ke Zhang
+  - Junshi Huang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2608.03216'
+method: iFAN
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: PMT-iFAN
+  protocol_stated: Validation set. Test scale not stated. Pretrained on DINOv3. ViT-L backbone, input 512 x 512, 31 epochs.
+  protocol_id: null
+  metric: miou
+  value: 59.4
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: EoMT-iFAN
+  protocol_stated: Validation set. Test scale not stated. Pretrained on DINOv2. ViT-L backbone, input 512 x 512, 31 epochs.
+  protocol_id: null
+  metric: miou
+  value: 59.0
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: PMT-iFAN
+  protocol_stated: Validation set. Test scale not stated. Pretrained on DINOv3. ViT-L backbone, input 1024 x 1024, 56 epochs.
+  protocol_id: null
+  metric: miou
+  value: 83.8
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: EoMT-iFAN
+  protocol_stated: Validation set. Test scale not stated. Pretrained on DINOv2. ViT-L backbone, input 1024 x 1024, 56 epochs.
+  protocol_id: null
+  metric: miou
+  value: 84.5
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. iFAN is added to the PMT and EoMT models, and the rows with iFAN are recorded. Panoptic and instance segmentation, ablations and speed are not recorded.

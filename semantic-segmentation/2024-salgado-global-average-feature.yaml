@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: Global Average Feature Augmentation for Robust Semantic Segmentation with Transformers
+  authors:
+  - Alberto Gonzalo Rodriguez Salgado
+  - Maying Shen
+  - Philipp Harzig
+  - Peter Mayer
+  - Jose M. Alvarez
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.01941'
+method: CWFA
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: SegFormer-B2+CWFA
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Clean images, crop 1024 x 1024, 160k iterations, sliding window 1024 x 1024 on 2048 x 1024 images.
+  protocol_id: null
+  metric: miou
+  value: 81.2
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: SegFormer-B3+CWFA
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Clean images, crop 1024 x 1024, 160k iterations, sliding window 1024 x 1024 on 2048 x 1024 images.
+  protocol_id: null
+  metric: miou
+  value: 81.5
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: SegFormer-B4+CWFA
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Clean images, crop 1024 x 1024, 160k iterations, sliding window 1024 x 1024 on 2048 x 1024 images.
+  protocol_id: null
+  metric: miou
+  value: 82.1
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: SegFormer-B5+CWFA
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Clean images, crop 1024 x 1024, 160k iterations, sliding window 1024 x 1024 on 2048 x 1024 images.
+  protocol_id: null
+  metric: miou
+  value: 82.2
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: SegFormer-B2+CWFA
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Clean images, crop 512 x 512, 160k iterations, 512 x 512 images without sliding window.
+  protocol_id: null
+  metric: miou
+  value: 45.5
+  source: Table 4
+  checked: false
+- dataset: ADE20K
+  method: SegFormer-B3+CWFA
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Clean images, crop 512 x 512, 160k iterations, 512 x 512 images without sliding window.
+  protocol_id: null
+  metric: miou
+  value: 47.3
+  source: Table 4
+  checked: false
+- dataset: ADE20K
+  method: SegFormer-B4+CWFA
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Clean images, crop 512 x 512, 160k iterations, 512 x 512 images without sliding window.
+  protocol_id: null
+  metric: miou
+  value: 48.8
+  source: Table 4
+  checked: false
+- dataset: ADE20K
+  method: SegFormer-B5+CWFA
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Clean images, crop 512 x 512, 160k iterations, 512 x 512 images without sliding window.
+  protocol_id: null
+  metric: miou
+  value: 49.8
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. Corrupted-input mIoU, retention rates, SegFormer-B0 and B1 and the Swin-T and Twins models with CWFA are reported and not recorded. Table 5 gives 75.6 for SegFormer-B0 with CWFA on clean Cityscapes, while Table 1 gives 76.4.

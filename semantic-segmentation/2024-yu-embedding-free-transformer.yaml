@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: Embedding-Free Transformer with Inference Spatial Reduction for Efficient Semantic Segmentation
+  authors:
+  - Hyunwoo Yu
+  - Yubin Cho
+  - Beoungwoo Kang
+  - Seunghun Moon
+  - Kyeongbo Kong
+  - Suk-Ju Kang
+  year: 2024
+  venue: European Conference on Computer Vision (ECCV)
+  doi: null
+  arxiv: '2407.17261'
+method: EDAFormer
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/hyunwoo137/EDAFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: EDAFormer-T
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Crop 512 x 512, 160k iterations, without inference spatial reduction.
+  protocol_id: null
+  metric: miou
+  value: 42.3
+  source: Table 8
+  checked: false
+- dataset: ADE20K
+  method: EDAFormer-T
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Crop 512 x 512, 160k iterations, inference spatial reduction at test.
+  protocol_id: null
+  metric: miou
+  value: 42.1
+  source: Table 8
+  checked: false
+- dataset: ADE20K
+  method: EDAFormer-B
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Crop 512 x 512, 160k iterations, without inference spatial reduction.
+  protocol_id: null
+  metric: miou
+  value: 49.0
+  source: Table 8
+  checked: false
+  notes: Table 8 labels this row EDAFormer-T; its 29.4M parameters and the text identify it as EDAFormer-B.
+- dataset: ADE20K
+  method: EDAFormer-B
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Crop 512 x 512, 160k iterations, inference spatial reduction at test.
+  protocol_id: null
+  metric: miou
+  value: 48.9
+  source: Table 8
+  checked: false
+  notes: Table 8 labels this row EDAFormer-T; its 29.4M parameters and the text identify it as EDAFormer-B.
+- dataset: Cityscapes
+  method: EDAFormer-T
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Crop 1024 x 1024, 160k iterations, without inference spatial reduction.
+  protocol_id: null
+  metric: miou
+  value: 78.7
+  source: Table 7
+  checked: false
+- dataset: Cityscapes
+  method: EDAFormer-T
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. Crop 1024 x 1024, 160k iterations, inference spatial reduction at test.
+  protocol_id: null
+  metric: miou
+  value: 78.7
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v1. Not recorded: the Cityscapes values of EDAFormer-B in Table 1, for which no split is named, COCO-Stuff, ImageNet accuracy and the ablations. The appendix text calls Table 8 Table 5, and Table 8 labels both EDAFormer-B rows EDAFormer-T.'
