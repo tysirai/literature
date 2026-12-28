@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ViT-CoMer: Vision Transformer with Convolutional Multi-scale Feature Interaction for Dense Predictions'
+  authors:
+  - Chunlong Xia
+  - Xinliang Wang
+  - Feng Lv
+  - Xin Hao
+  - Yifeng Shi
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.07392'
+  coverage: partial
+method: ViT-CoMer
+taxonomy:
+  task: instance-segmentation
+code: https://github.com/Traffic-X/ViT-CoMer
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: ViT-CoMer-L
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN, 3x schedule, ViT-CoMer-L backbone with DINOv2 pretraining.
+  protocol_id: null
+  metric: ap
+  value: 49.1
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: ViT-CoMer-B
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN, 3x schedule, ViT-CoMer-B backbone with DINOv2 pretraining.
+  protocol_id: null
+  metric: ap
+  value: 47.6
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: ViT-CoMer-L
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN, 3x schedule, ViT-CoMer-L backbone with ImageNet-22K pretraining.
+  protocol_id: null
+  metric: ap
+  value: 46.4
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: ViT-CoMer-S
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN, 3x schedule, ViT-CoMer-S backbone with DINOv2 pretraining.
+  protocol_id: null
+  metric: ap
+  value: 45.8
+  source: Table 1
+  checked: false
+notes: Read arXiv v3. Recorded are four Mask R-CNN 3x rows of Table 1; the 1x rows, ViT-CoMer-T, the other S, B and L rows, the pretraining study of Table 3 and Swin-CoMer-T of Table 11 are not recorded. The part about the task is instance segmentation beside detection and semantic segmentation.

@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Beyond the Encoder: Joint Encoder-Decoder Contrastive Pre-Training Improves Dense Prediction'
+  authors:
+  - Sébastien Quetin
+  - Tapotosh Ghosh
+  - Farhad Maleki
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.17526'
+  coverage: partial
+method: DeCon
+taxonomy:
+  task: instance-segmentation
+code: https://github.com/sebquetin/DeCon.git
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: DeCon-ML-L
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ConvNeXt-S backbone pretrained with DeCon-ML-L on COCO, Mask R-CNN with FPN, 90000 iterations.
+  protocol_id: null
+  metric: ap
+  value: 40.37
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: DeCon-ML-L
+  protocol_stated: 'COCO val2017. Test scale not stated. Extra data: COCO unlabeled2017. ResNet-50 backbone pretrained with DeCon-ML-L on COCO+ (self-supervised), Mask R-CNN with FPN, 90000 iterations.'
+  protocol_id: null
+  metric: ap
+  value: 37.84
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: DeCon-SL
+  protocol_stated: 'COCO val2017. Test scale not stated. Extra data: COCO unlabeled2017. ResNet-50 backbone pretrained with DeCon-SL on COCO+ (self-supervised), Mask R-CNN with FPN, 90000 iterations.'
+  protocol_id: null
+  metric: ap
+  value: 37.75
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: DeCon-ML-L
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ResNet-50 backbone pretrained with DeCon-ML-L on ImageNet-1K (self-supervised), Mask R-CNN with FPN, 90000 iterations.
+  protocol_id: null
+  metric: ap
+  value: 37.73
+  source: Table 1
+  checked: false
+notes: Read arXiv v3. The lower ResNet-50 rows pretrained on COCO (DeCon-SL, DeCon-ML-S, DeCon-ML-L), the ablations of Tables 7, 8 and S2 and the DeCon-SL with FPN decoder of Table S3 are not recorded. Box AP, semantic, panoptic, keypoint, dense pose and agriculture or medical results are not recorded.

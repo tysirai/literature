@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spectral-Adaptive Modulation Networks for Visual Perception
+  authors:
+  - Guhnoo Yun
+  - Juhan Yoo
+  - Kijung Kim
+  - Jeongho Lee
+  - Paul Hongsuck Seo
+  - Dong Hwan Kim
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.23947'
+  coverage: partial
+method: SPANetV2
+taxonomy:
+  task: instance-segmentation
+code: https://github.com/DoranLyong/SPANetV2-official
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: SPANetV2-S18-pure
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Cascade Mask R-CNN, ImageNet pre-trained SPANetV2-S18-pure backbone, 36 epochs, shorter side 800.
+  protocol_id: null
+  metric: ap
+  value: 44.7
+  source: Table III
+  checked: false
+- dataset: COCO
+  method: SPANetV2-S18-hybrid
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Cascade Mask R-CNN, ImageNet pre-trained SPANetV2-S18-hybrid backbone, 36 epochs, shorter side 800.
+  protocol_id: null
+  metric: ap
+  value: 45.7
+  source: Table III
+  checked: false
+- dataset: COCO
+  method: SPANetV2-S36-pure
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Cascade Mask R-CNN, ImageNet pre-trained SPANetV2-S36-pure backbone, 36 epochs, shorter side 800.
+  protocol_id: null
+  metric: ap
+  value: 45.9
+  source: Table III
+  checked: false
+- dataset: COCO
+  method: SPANetV2-S36-hybrid
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Cascade Mask R-CNN, ImageNet pre-trained SPANetV2-S36-hybrid backbone, 36 epochs, shorter side 800.
+  protocol_id: null
+  metric: ap
+  value: 46.4
+  source: Table III
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: box AP, the Mask R-CNN mask AP of 42.9 (S18-pure) and 44.3 (S18-hybrid), ImageNet-1K and ADE20K results. Section IV-B says that only S18 models are evaluated, while Table III also lists S36 models with Cascade Mask R-CNN.'

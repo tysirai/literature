@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MP-PolarMask: A Faster and Finer Instance Segmentation for Concave Images'
+  authors:
+  - Ke-Lei Wang
+  - Pin-Hsuan Chou
+  - Young-Ching Chou
+  - Chia-Jen Liu
+  - Cheng-Kuan Lin
+  - Yu-Chee Tseng
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2406.01356'
+method: MP-PolarMask
+taxonomy:
+  task: instance-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: MP-PolarMask ResNet-101
+  protocol_stated: COCO test-dev. Test scale not stated. No extra data stated. ResNet-101 backbone, 36 rays.
+  protocol_id: null
+  metric: ap
+  value: 35.5
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: MP-PolarMask ResNet-101 side 600
+  protocol_stated: COCO test-dev. Single scale. No extra data stated. ResNet-101 backbone, 36 rays, shorter side of test images 600.
+  protocol_id: null
+  metric: ap
+  value: 34.8
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: MP-PolarMask BFP
+  protocol_stated: COCO test-dev. Test scale not stated. No extra data stated. BFP backbone, 36 rays.
+  protocol_id: null
+  metric: ap
+  value: 35.6
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: MP-PolarMask DCN
+  protocol_stated: COCO test-dev. Test scale not stated. No extra data stated. DCN backbone, 36 rays.
+  protocol_id: null
+  metric: ap
+  value: 37.5
+  source: Table 2
+  checked: false
+notes: 'Read the arXiv copy, which carries no version stamp. Also reported and not recorded: AP50, AP75, AP by size, speed, the food images subset of test-dev and the other methods of Table 2.'

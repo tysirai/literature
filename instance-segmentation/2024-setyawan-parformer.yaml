@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ParFormer: A Vision Transformer with Parallel Mixer and Sparse Channel Attention Patch Embedding'
+  authors:
+  - Novendra Setyawan
+  - Ghufron Wahyu Kurniawan
+  - Chi-Chia Sun
+  - Jun-Wei Hsieh
+  - Jing-Ming Guo
+  - Wen-Kai Kuo
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.15004'
+  coverage: partial
+method: ParFormer
+taxonomy:
+  task: instance-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: ParFormer-T
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ParFormer-T backbone, Mask R-CNN, MMDetection, 1x schedule of 12 epochs, test size 1280x800.
+  protocol_id: null
+  metric: ap
+  value: 35.2
+  source: Table 4
+  checked: false
+  notes: The text of Section 4.3.2 gives 35.6 for this model, the table gives 35.2.
+- dataset: COCO
+  method: ParFormer-M
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ParFormer-M backbone, Mask R-CNN, MMDetection, 1x schedule of 12 epochs, test size 1280x800.
+  protocol_id: null
+  metric: ap
+  value: 37.6
+  source: Table 4
+  checked: false
+notes: Read arXiv v3. The part on object detection and instance segmentation is recorded. Box AP, AP50, AP75 and the other backbones are not recorded. The text and Table 4 give different mask AP values for ParFormer-T (35.6 and 35.2) and for some baselines.

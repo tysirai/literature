@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CKD: Contrastive Knowledge Distillation from A Sample-wise Perspective'
+  authors:
+  - Wencheng Zhu
+  - Xin Zhou
+  - Pengfei Zhu
+  - Yu Wang
+  - Qinghua Hu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.14109'
+  coverage: partial
+method: CKD
+taxonomy:
+  task: instance-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: CKD+ReviewKD ResNet-18
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with FPN in Detectron2, student ResNet-18, teacher ResNet-101.
+  protocol_id: null
+  metric: ap
+  value: 34.59
+  source: Table V
+  checked: false
+- dataset: COCO
+  method: CKD+ReviewKD ResNet-50
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with FPN in Detectron2, student ResNet-50, teacher ResNet-101.
+  protocol_id: null
+  metric: ap
+  value: 37.89
+  source: Table V
+  checked: false
+- dataset: COCO
+  method: CKD+ReviewKD MobileNetV2
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with FPN in Detectron2, student MobileNetV2, teacher ResNet-50.
+  protocol_id: null
+  metric: ap
+  value: 32.8
+  source: Table V
+  checked: false
+notes: 'Read arXiv v2. The part about the task is Table V, whose column is headed AP in an instance segmentation table. Also reported and not recorded: AP50, AP75, AP by size, teacher, student and ReviewKD rows, object detection and image classification. In Table V the AP by size of the ResNet-50 student equals that of ReviewKD with the ResNet-18 student.'

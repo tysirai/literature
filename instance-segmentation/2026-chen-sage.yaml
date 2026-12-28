@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SAGE: Saliency-Aware Generalist Encoder with Multi-level Feature Enhancement for Visual Recognition'
+  authors:
+  - Junyu Chen
+  - Yucheng Huang
+  - Le Yang
+  - Qi Dang
+  - Xin Kong
+  - Haifeng Huo
+  - Qiang Zhao
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2610.36719'
+  coverage: partial
+method: SAGE
+taxonomy:
+  task: instance-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: SAGE (ViT-B)
+  protocol_stated: 'COCO val2017. Single scale. Extra data: Objects365. SAGE encoder with ViT-B backbone and MaskDINO, Objects365 pretraining, 1024 x 1024 input, 100K iterations.'
+  protocol_id: null
+  metric: ap
+  value: 54.4
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: SAGE (ViT-L)
+  protocol_stated: 'COCO val2017. Single scale. Extra data: Objects365. SAGE encoder with ViT-L backbone and MaskDINO, Objects365 pretraining, 1024 x 1024 input, 100K iterations.'
+  protocol_id: null
+  metric: ap
+  value: 55.3
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. The COCO instance segmentation part is recorded; box AP, mask AP50, ADE20K, keypoint, classification and rotated detection results and the ablations (box AP in Tables 2 and 3, mask AP on a 20K-image training subset) are not recorded.

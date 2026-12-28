@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Polyline Path Masked Attention for Vision Transformer
+  authors:
+  - Zhongchen Zhao
+  - Chaodong Xiao
+  - Hui Lin
+  - Qi Xie
+  - Lei Zhang
+  - Deyu Meng
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2506.15940'
+  coverage: partial
+method: PPMA
+taxonomy:
+  task: instance-segmentation
+code: https://github.com/zhongchenzhao/PPMA
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: PPMA-T
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with PPMA-T backbone, ImageNet-1K pretraining, 1x schedule (12 epochs).
+  protocol_id: null
+  metric: ap
+  value: 42.4
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: PPMA-S
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with PPMA-S backbone, ImageNet-1K pretraining, 1x schedule (12 epochs).
+  protocol_id: null
+  metric: ap
+  value: 43.8
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: PPMA-B
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with PPMA-B backbone, ImageNet-1K pretraining, 1x schedule (12 epochs).
+  protocol_id: null
+  metric: ap
+  value: 45.5
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: PPMA-B
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with PPMA-B backbone, ImageNet-1K pretraining, 3x schedule (36 epochs) with multi-scale training.
+  protocol_id: null
+  metric: ap
+  value: 46.3
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. The object detection and instance segmentation part is recorded; box AP, AP50, AP75, ImageNet-1K and ADE20K results are not recorded.

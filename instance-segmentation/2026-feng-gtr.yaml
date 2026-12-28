@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'GTR: Gated Token Recurrence for Efficient Dense Prediction'
+  authors:
+  - Zhe Feng
+  - Longfei Liu
+  - Wei Liu
+  - Kai Chen
+  - Jiangang Kong
+  - Wei Zhou
+  - Yifeng Qian
+  - Dexiong Chen
+  - Xuanlong Yu
+  - Xi Shen
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2609.26590'
+  coverage: partial
+method: GTR
+taxonomy:
+  task: instance-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: GTR-S
+  protocol_stated: COCO val2017. Single scale. No extra data stated. GTR-S backbone, 640 x 640 input.
+  protocol_id: null
+  metric: ap
+  value: 45.0
+  source: Table 8
+  checked: false
+- dataset: COCO
+  method: GTR-M
+  protocol_stated: COCO val2017. Single scale. No extra data stated. GTR-M backbone, 640 x 640 input.
+  protocol_id: null
+  metric: ap
+  value: 47.7
+  source: Table 8
+  checked: false
+- dataset: COCO
+  method: GTR-L
+  protocol_stated: COCO val2017. Single scale. No extra data stated. GTR-L backbone, 640 x 640 input.
+  protocol_id: null
+  metric: ap
+  value: 49.5
+  source: Table 8
+  checked: false
+- dataset: COCO
+  method: GTR-X
+  protocol_stated: COCO val2017. Single scale. No extra data stated. GTR-X backbone, 640 x 640 input.
+  protocol_id: null
+  metric: ap
+  value: 49.8
+  source: Table 8
+  checked: false
+notes: Read arXiv v2. Box AP, latency, AP50, AP75, AP by object size and the pose, oriented detection, semantic segmentation and depth results are not recorded. The paper says that GTR has no SAM2 pseudo-mask supervision, but it gives no training recipe or initialization for the instance segmentation models, although the main text refers to Appendix D for them.

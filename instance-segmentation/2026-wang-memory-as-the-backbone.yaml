@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Memory as the Backbone: A Dual-Store Associative Memory Architecture for Visual Recognition'
+  authors:
+  - Ruizhi Wang
+  - Xiangtao Wang
+  - Bayar Menzat
+  - Jianfeng Wang
+  - Thomas Lukasiewicz
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.33475'
+  coverage: partial
+method: DuSAM
+taxonomy:
+  task: instance-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: DuSAM
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Mask R-CNN with FPN, DuSAM backbone pretrained on ImageNet-1K, 12 epochs, shorter side 800.
+  protocol_id: null
+  metric: ap
+  value: 38.1
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: DuSAM⋆
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Mask R-CNN with FPN, DuSAM backbone pretrained on ImageNet-1K with stronger augmentation, 12 epochs, shorter side 800.
+  protocol_id: null
+  metric: ap
+  value: 38.9
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. The part about the task is the COCO instance segmentation with Mask R-CNN (Tables 3 and 10). Also reported and not recorded: box AP, AP50, AP75, AP by size, the baseline backbones, ImageNet-1K and ADE20K.'

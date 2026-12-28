@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Soft Mixture-of-Recursions: Going Deeper with Recursive Vision Transformers'
+  authors:
+  - Sang In Lee
+  - Jihun Park
+  year: 2027
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  doi: null
+  arxiv: '2607.00774'
+  coverage: partial
+method: SR-ViT
+taxonomy:
+  task: instance-segmentation
+code: https://github.com/sangin-lee/sr-vit
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: SR-ViT-B (T=3)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with a simple feature pyramid, ImageNet-1K pretrained SR-ViT-B (T=3) backbone, 3x schedule, 1024 x 1024 training crops, Detectron2.
+  protocol_id: null
+  metric: ap
+  value: 42.17
+  source: Table 4
+  checked: false
+- dataset: COCO
+  method: SR-ViT-S (T=4)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with a simple feature pyramid, ImageNet-1K pretrained SR-ViT-S (T=4) backbone, 3x schedule, 1024 x 1024 training crops, Detectron2.
+  protocol_id: null
+  metric: ap
+  value: 41.32
+  source: Table 4
+  checked: false
+- dataset: COCO
+  method: SR-ViT-B (T=2)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with a simple feature pyramid, ImageNet-1K pretrained SR-ViT-B (T=2) backbone, 3x schedule, 1024 x 1024 training crops, Detectron2.
+  protocol_id: null
+  metric: ap
+  value: 41.12
+  source: Table 4
+  checked: false
+- dataset: COCO
+  method: SR-ViT-S (T=3)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Mask R-CNN with a simple feature pyramid, ImageNet-1K pretrained SR-ViT-S (T=3) backbone, 3x schedule, 1024 x 1024 training crops, Detectron2.
+  protocol_id: null
+  metric: ap
+  value: 40.78
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v2. Only the COCO instance segmentation part is recorded, and SR-ViT-S (T=2) with 40.05 mask AP is left out because at most four variants are kept. Also reported and not recorded: box AP, AP50 and AP75, the DeiT baselines, ImageNet-1K classification and ADE20K semantic segmentation.'

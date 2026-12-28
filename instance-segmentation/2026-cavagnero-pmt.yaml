@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PMT: Plain Mask Transformer for Image and Video Segmentation with Frozen Vision Encoders'
+  authors:
+  - Niccolò Cavagnero
+  - Narges Norouzi
+  - Gijs Dubbelman
+  - Daan de Geus
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.25398'
+  coverage: partial
+method: PMT
+taxonomy:
+  task: instance-segmentation
+code: https://github.com/tue-mps/pmt
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: PMT (ViT-L, DINOv2, 640)
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Frozen DINOv2 ViT-L encoder, input size 640x640, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 44.4
+  source: Table 6
+  checked: false
+- dataset: COCO
+  method: PMT (ViT-L, DINOv3, 640)
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Frozen DINOv3 ViT-L encoder, input size 640x640, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 45.4
+  source: Table 6
+  checked: false
+- dataset: COCO
+  method: PMT (ViT-L, DINOv2, 1280)
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Frozen DINOv2 ViT-L encoder, input size 1280x1280, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 45.9
+  source: Table 6
+  checked: false
+- dataset: COCO
+  method: PMT (ViT-L, DINOv3, 1280)
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Frozen DINOv3 ViT-L encoder, input size 1280x1280, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 49.0
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: PQ on COCO, semantic segmentation on ADE20K and video segmentation results. The part about this task is the AP column of Table 6.'

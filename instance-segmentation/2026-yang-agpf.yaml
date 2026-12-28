@@ -1,0 +1,51 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AGPF: Dynamic Source Selection for Feature Pyramid Fusion'
+  authors:
+  - Xu Yang
+  - Gady Agam
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.19836'
+method: AGPF
+taxonomy:
+  task: instance-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: AGPF-L + HTC++
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ResNet-50 backbone, AGPF-L neck in HTC++, 50 epochs with large-scale jittering and Copy-Paste, Soft-NMS, no test-time augmentation.
+  protocol_id: null
+  metric: ap
+  value: 48.0
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: AGPF-B + Cascade Mask R-CNN
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Swin-B backbone, AGPF-B neck in Cascade Mask R-CNN, 3x multiscale training.
+  protocol_id: null
+  metric: ap
+  value: 47.1
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: AGPF-L + HTC
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ResNet-50 backbone, AGPF-L neck in HTC, 36 epochs with multi-scale training, no test-time augmentation.
+  protocol_id: null
+  metric: ap
+  value: 45.8
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: AGPF-L + Cascade Mask R-CNN
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ResNet-50 backbone, AGPF-L neck in Cascade Mask R-CNN, 36 epochs with multi-scale training, no test-time augmentation.
+  protocol_id: null
+  metric: ap
+  value: 44.6
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. Other neck replacements with Mask R-CNN, Mask Scoring R-CNN, Cascade Mask R-CNN, HTC and other backbones, the single-block AGPF-S comparison and the ablations are not recorded. Box AP, AP50, AP of small objects, panoptic segmentation and semantic segmentation are not recorded.

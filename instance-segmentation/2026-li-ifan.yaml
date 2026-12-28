@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'iFAN: Inference-Aware Learning for Plain Mask Transformers'
+  authors:
+  - Fang Li
+  - Yu He
+  - Haoyang Tong
+  - Lichen Ma
+  - Jingling Fu
+  - Wenxiao Fan
+  - Tongxuan Liu
+  - Luohang Liu
+  - Ke Zhang
+  - Junshi Huang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2608.03216'
+method: iFAN
+taxonomy:
+  task: instance-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: PMT-iFAN ViT-L 640
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ViT-L backbone pretrained with DINOv3, 640x640 input, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 46.6
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: PMT-iFAN ViT-L 1280
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ViT-L backbone pretrained with DINOv3, 1280x1280 input, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 50.6
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: EoMT-iFAN ViT-L 640
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ViT-L backbone pretrained with DINOv2, 640x640 input, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 46.0
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: EoMT-iFAN ViT-L 1280
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ViT-L backbone pretrained with DINOv2, 1280x1280 input, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 50.6
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: AP50, AP75, AP by size, panoptic and semantic segmentation, ablations and the baselines. Table 8 gives 49.3 for the PMT baseline at 1280 (gain +1.3 for PMT-iFAN), while Table 3 gives 48.8 (gain 1.8); both tables give 50.6 for PMT-iFAN.'
