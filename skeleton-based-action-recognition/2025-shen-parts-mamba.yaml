@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Parts-Mamba: Augmenting Joint Context with Part-Level Scanning for Occluded Human Skeleton'
+  authors:
+  - Tianyi Shen
+  - Huijuan Xu
+  - Nilesh Ahuja
+  - Omesh Tickoo
+  - Philip Shin
+  - Vijaykrishnan Narayanan
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2511.16860'
+method: PartsMamba
+taxonomy:
+  task: skeleton-based-action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  protocol_stated: Cross-subject. Streams not stated. Kinect 3D skeletons. Trained with random part occlusion masks, tested without occlusion (column None).
+  protocol_id: null
+  metric: accuracy
+  value: 90.8
+  source: Table 1
+  checked: false
+- dataset: NTU-RGB-D-120
+  protocol_stated: Cross-setup. Streams not stated. Kinect 3D skeletons. Trained with random part occlusion masks, tested without occlusion (column None).
+  protocol_id: null
+  metric: accuracy
+  value: 90.2
+  source: Table 2
+  checked: false
+- dataset: NTU-RGB-D-60
+  protocol_stated: Cross-subject. Streams not stated. Kinect 3D skeletons. Trained on non-occluded data, tested with 0% masked frames.
+  protocol_id: null
+  metric: accuracy
+  value: 92.4
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-120
+  protocol_stated: Cross-setup. Streams not stated. Kinect 3D skeletons. Trained on non-occluded data, tested with 0% masked frames.
+  protocol_id: null
+  metric: accuracy
+  value: 90.2
+  source: Table 4
+  checked: false
+  notes: The rows PartsMamba - middle and PartsMamba - random both give 90.2.
+notes: Read arXiv v1. The values on occluded parts, on masked frames and their means, and the comparison with ViT and MLPMixer blocks (Figure 3) are not recorded. The two training settings give different values on clean NTU RGB+D 60 cross-subject data (90.8 and 92.4).

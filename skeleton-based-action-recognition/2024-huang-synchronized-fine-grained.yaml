@@ -1,0 +1,117 @@
+schema: literature/1
+paper:
+  type: method
+  title: Synchronized and Fine-Grained Head for Skeleton-Based Ambiguous Action Recognition
+  authors:
+  - Hao Huang
+  - Yujie Lin
+  - Siyu Chen
+  - Haiyang Liu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2412.14833'
+method: SF-Head
+taxonomy:
+  task: skeleton-based-action-recognition
+code: https://github.com/HaoHuang2003/SFHead
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  method: CTR-GCN + SF Head
+  protocol_stated: 'Cross-subject. Streams: six streams. Kinect 3D skeletons. CTR-GCN backbone, 6-ensemble.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.5
+  source: Table 5
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: CTR-GCN + SF Head
+  protocol_stated: 'Cross-view. Streams: six streams. Kinect 3D skeletons. CTR-GCN backbone, 6-ensemble.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.1
+  source: Table 5
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: CTR-GCN + SF Head
+  protocol_stated: 'Cross-subject. Streams: six streams. Kinect 3D skeletons. CTR-GCN backbone, 6-ensemble.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.0
+  source: Table 5
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: CTR-GCN + SF Head
+  protocol_stated: 'Cross-setup. Streams: six streams. Kinect 3D skeletons. CTR-GCN backbone, 6-ensemble.'
+  protocol_id: null
+  metric: accuracy
+  value: 92.0
+  source: Table 5
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: CTR-GCN + SF Head
+  protocol_stated: 'Cross-subject. Streams: four streams. Kinect 3D skeletons. CTR-GCN backbone, 4-ensemble.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.1
+  source: Table 5
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: CTR-GCN + SF Head
+  protocol_stated: 'Cross-view. Streams: four streams. Kinect 3D skeletons. CTR-GCN backbone, 4-ensemble.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.9
+  source: Table 5
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: CTR-GCN + SF Head
+  protocol_stated: 'Cross-subject. Streams: four streams. Kinect 3D skeletons. CTR-GCN backbone, 4-ensemble.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.6
+  source: Table 5
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: CTR-GCN + SF Head
+  protocol_stated: 'Cross-setup. Streams: four streams. Kinect 3D skeletons. CTR-GCN backbone, 4-ensemble.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.7
+  source: Table 5
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: Block-GCN + SF Head
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons. SF Head added to the backbone.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.25
+  source: Table 4
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: Block-GCN + SF Head
+  protocol_stated: 'Cross-setup. Streams: joint. Kinect 3D skeletons. SF Head added to the backbone.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.64
+  source: Table 4
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: ProtoGCN + SF Head
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons. SF Head added to the backbone.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.95
+  source: Table 4
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: ProtoGCN + SF Head
+  protocol_stated: 'Cross-setup. Streams: joint. Kinect 3D skeletons. SF Head added to the backbone.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.68
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. NW-UCLA, PKU-MMD I and the ablation values are not recorded, and Table 4 also prints SF Head with ST-GCN, 2s-AGCN, CTR-GCN, InfoGCN and HD-GCN (joint only, NTU RGB+D 120). The text says that the model surpasses all published methods on NTU RGB+D 60 X-Sub with 93.5, while Table 5 lists 93.8 for ProtoGCN.

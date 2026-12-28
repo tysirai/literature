@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ASMa: Asymmetric Spatio-temporal Masking for Skeleton Action Representation Learning'
+  authors:
+  - Aman Anand
+  - Amir Eskandari
+  - Elyas Rahsno
+  - Farhana Zulkernine
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2602.06251'
+method: ASMa
+taxonomy:
+  task: skeleton-based-action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  method: 3s-ASMa
+  protocol_stated: 'Cross-subject. Streams: joint, bone and motion. Kinect 3D skeletons. ST-GCN encoders, self-supervised pretraining, finetuned with all labels, feature alignment of two encoders.'
+  protocol_id: null
+  metric: accuracy
+  value: 92.0
+  source: Table 1
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: 3s-ASMa
+  protocol_stated: 'Cross-view. Streams: joint, bone and motion. Kinect 3D skeletons. ST-GCN encoders, self-supervised pretraining, finetuned with all labels, feature alignment of two encoders.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.8
+  source: Table 1
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: 3s-ASMa
+  protocol_stated: 'Cross-subject. Streams: joint, bone and motion. Kinect 3D skeletons. ST-GCN encoders, self-supervised pretraining, finetuned with all labels, feature alignment of two encoders.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.9
+  source: Table 1
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: 3s-ASMa
+  protocol_stated: 'Cross-setup. Streams: joint, bone and motion. Kinect 3D skeletons. ST-GCN encoders, self-supervised pretraining, finetuned with all labels, feature alignment of two encoders.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.8
+  source: Table 1
+  checked: false
+  notes: Table 2 prints 88.7 for the teacher on this protocol.
+- dataset: NTU-RGB-D-60
+  method: 3s-ASMa-Distill
+  protocol_stated: 'Cross-subject. Streams: joint, bone and motion. Kinect 3D skeletons. Student of 5 ST-GCN layers distilled from the teacher ASMa with self-supervised pretraining.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.7
+  source: Table 1
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: 3s-ASMa-Distill
+  protocol_stated: 'Cross-view. Streams: joint, bone and motion. Kinect 3D skeletons. Student of 5 ST-GCN layers distilled from the teacher ASMa with self-supervised pretraining.'
+  protocol_id: null
+  metric: accuracy
+  value: 95.9
+  source: Table 1
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: 3s-ASMa-Distill
+  protocol_stated: 'Cross-subject. Streams: joint, bone and motion. Kinect 3D skeletons. Student of 5 ST-GCN layers distilled from the teacher ASMa with self-supervised pretraining.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.9
+  source: Table 1
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: 3s-ASMa-Distill
+  protocol_stated: 'Cross-setup. Streams: joint, bone and motion. Kinect 3D skeletons. Student of 5 ST-GCN layers distilled from the teacher ASMa with self-supervised pretraining.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: linear evaluation, PKU-MMD, transfer learning, ablations, and means over five runs in Table 12 (92.1, 96.75, 87.92 and 88.72). Table 1 prints 88.8 and Table 2 prints 88.7 for 3s-ASMa on NTU-120 X-Set.'

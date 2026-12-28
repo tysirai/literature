@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: AutoGCN-Toward Generic Human Activity Recognition With Neural Architecture Search
+  authors:
+  - Felix Tempel
+  - Espen Alexander F. Ihlen
+  - Inga Strümke
+  year: 2024
+  venue: IEEE Access
+  doi: 10.1109/ACCESS.2024.3377103
+  arxiv: '2402.01313'
+method: AutoGCN
+taxonomy:
+  task: skeleton-based-action-recognition
+code: https://github.com/DeepInMotion/AutoGCN
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  protocol_stated: 'Cross-subject. Streams: position, velocity, bone and acceleration. Kinect 3D skeletons. Fused inside one network. Architecture found by neural architecture search.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 2
+  checked: false
+  notes: 95% bootstrap confidence interval [86.9, 89.2].
+- dataset: NTU-RGB-D-60
+  protocol_stated: 'Cross-view. Streams: position, velocity, bone and acceleration. Kinect 3D skeletons. Fused inside one network. Architecture found by neural architecture search.'
+  protocol_id: null
+  metric: accuracy
+  value: 95.5
+  source: Table 2
+  checked: false
+  notes: 95% bootstrap confidence interval [94.6, 96.3]. Table 8 prints 95.6 for the P, V, B, A input.
+- dataset: NTU-RGB-D-120
+  protocol_stated: 'Cross-subject. Streams: position, velocity, bone and acceleration. Kinect 3D skeletons. Fused inside one network. Architecture found by neural architecture search.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-120
+  protocol_stated: 'Cross-setup. Streams: position, velocity, bone and acceleration. Kinect 3D skeletons. Fused inside one network. Architecture found by neural architecture search.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 3
+  checked: false
+notes: Read arXiv v3. The rollout, random search, model size and acceleration feature studies (Tables 5 to 8) are not recorded. Table 8 gives 95.6 on NTU RGB+D 60 X-View, while Table 2 and the text give 95.5.
