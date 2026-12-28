@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'One Patch is Enough: Reinforcement-Optimized Visual Token Grounding for MLLM-based Scene Text Spotting'
+  authors:
+  - Rui Tang
+  - Wentao Yang
+  - Peirong Zhang
+  - Yongxin Shi
+  - Shun Zhang
+  - Huiguo He
+  - Lianwen Jin
+  year: 2026
+  venue: Proceedings of the 34th ACM International Conference on Multimedia
+  doi: 10.1145/3767308.3835174
+  arxiv: '2607.27902'
+  coverage: partial
+method: SPaTS
+taxonomy:
+  task: scene-text-detection
+code: https://github.com/eeNickTang/SPaTS
+weights: null
+tysirai_model: null
+results:
+- dataset: Total-Text
+  method: SPaTS-2B
+  protocol_stated: 'Matching not stated. Extra data: Curved SynthText 150k, MLT-2017, ICDAR 2013, ICDAR 2015 and SCUT-CTW1500. Test scale not stated. Qwen3-VL 2B with a cross-attention decoder, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 81.7
+  source: Table 1
+  checked: false
+- dataset: Total-Text
+  method: SPaTS-4B
+  protocol_stated: 'Matching not stated. Extra data: Curved SynthText 150k, MLT-2017, ICDAR 2013, ICDAR 2015 and SCUT-CTW1500. Test scale not stated. Qwen3-VL 4B with a cross-attention decoder, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 81.5
+  source: Table 1
+  checked: false
+- dataset: CTW1500
+  method: SPaTS-2B
+  protocol_stated: 'Matching not stated. Extra data: Curved SynthText 150k, MLT-2017, ICDAR 2013, ICDAR 2015 and Total-Text. Test scale not stated. Qwen3-VL 2B with a cross-attention decoder, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 81.4
+  source: Table 1
+  checked: false
+- dataset: CTW1500
+  method: SPaTS-4B
+  protocol_stated: 'Matching not stated. Extra data: Curved SynthText 150k, MLT-2017, ICDAR 2013, ICDAR 2015 and Total-Text. Test scale not stated. Qwen3-VL 4B with a cross-attention decoder, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 82.4
+  source: Table 1
+  checked: false
+- dataset: IC15
+  method: SPaTS-2B
+  protocol_stated: 'Matching not stated. Extra data: Curved SynthText 150k, MLT-2017, ICDAR 2013, Total-Text and SCUT-CTW1500. Test scale not stated. Qwen3-VL 2B with a cross-attention decoder, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 78.4
+  source: Table 1
+  checked: false
+- dataset: IC15
+  method: SPaTS-4B
+  protocol_stated: 'Matching not stated. Extra data: Curved SynthText 150k, MLT-2017, ICDAR 2013, Total-Text and SCUT-CTW1500. Test scale not stated. Qwen3-VL 4B with a cross-attention decoder, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 79.5
+  source: Table 1
+  checked: false
+notes: Read arXiv v2. The end-to-end values of Tables 1 and 10, the ablations of Tables 2 to 6 and the runs of closed and open multimodal models are not recorded. Appendix A says that detection is measured with polygon or box IoU matching and gives no threshold.

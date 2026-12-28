@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: Inverse-like Antagonistic Scene Text Spotting via Reading-Order Estimation and Dynamic Sampling
+  authors:
+  - Shi-Xue Zhang
+  - Chun Yang
+  - Xiaobin Zhu
+  - Hongyang Zhou
+  - Hongfa Wang
+  - Xu-Cheng Yin
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2401.03637'
+  coverage: partial
+method: IAST
+taxonomy:
+  task: scene-text-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Total-Text
+  protocol_stated: 'Matching not stated. Extra data: SynthText 150k, ICDAR 2017 MLT and ICDAR 2015. Single scale. ResNet-50 with DCN, input sides scaled into (640, 1024), text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 89.7
+  source: Table V
+  checked: false
+  notes: Table I (ablation with ten epochs of pre-training) prints 88.6 and Table VI (detection only experiment) prints up to 87.93.
+- dataset: CTW1500
+  protocol_stated: 'Matching not stated. Extra data: SynthText 150k, ICDAR 2017 MLT and Total-Text and ICDAR 2015. Single scale. ResNet-50 with DCN, input sides scaled into (640, 1024), text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 86.9
+  source: Table VII
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: end-to-end and word spotting values, Rot.Total-Text, Inverse-Text and ablations. Table VIII (IC15) and Table IX (Inverse-Text) print identical detection values for IAST. One of the two rows must be a copy, so the F-measure of 89.5 on ICDAR 2015 is not recorded.'

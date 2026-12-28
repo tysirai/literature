@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ET-SAM: Efficient Point Prompt Prediction in SAM for Unified Scene Text Detection and Layout Analysis'
+  authors:
+  - Xike Zhang
+  - Maoyuan Ye
+  - Juhua Liu
+  - Bo Du
+  year: 2026
+  venue: European Conference on Computer Vision (ECCV)
+  doi: null
+  arxiv: '2603.25168'
+method: ET-SAM
+taxonomy:
+  task: scene-text-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Total-Text
+  method: ET-SAM (Joint)
+  protocol_stated: 'Matching not stated. Extra data: HierText, TextSeg, ICDAR 2013, ICDAR 2015 and CTW1500. Test scale not stated. SAM ViT-L image encoder, initialized from SAM, joint training without fine-tuning.'
+  protocol_id: null
+  metric: f1
+  value: 86.4
+  source: Table 2
+  checked: false
+- dataset: Total-Text
+  method: ET-SAM (FT)
+  protocol_stated: 'Matching not stated. Extra data: HierText, TextSeg, ICDAR 2013, ICDAR 2015 and CTW1500. Test scale not stated. SAM ViT-L image encoder, initialized from SAM, fine-tuned on the tested dataset after joint training.'
+  protocol_id: null
+  metric: f1
+  value: 87.0
+  source: Table 2
+  checked: false
+- dataset: CTW1500
+  method: ET-SAM (Joint)
+  protocol_stated: 'Matching not stated. Extra data: HierText, Total-Text, TextSeg, ICDAR 2013 and ICDAR 2015. Test scale not stated. SAM ViT-L image encoder, initialized from SAM, joint training without fine-tuning.'
+  protocol_id: null
+  metric: f1
+  value: 87.1
+  source: Table 2
+  checked: false
+- dataset: CTW1500
+  method: ET-SAM (FT)
+  protocol_stated: 'Matching not stated. Extra data: HierText, Total-Text, TextSeg, ICDAR 2013 and ICDAR 2015. Test scale not stated. SAM ViT-L image encoder, initialized from SAM, fine-tuned on the tested dataset after joint training.'
+  protocol_id: null
+  metric: f1
+  value: 87.9
+  source: Table 2
+  checked: false
+- dataset: IC15
+  method: ET-SAM (Joint)
+  protocol_stated: 'Matching not stated. Extra data: HierText, Total-Text, TextSeg, ICDAR 2013 and CTW1500. Test scale not stated. SAM ViT-L image encoder, initialized from SAM, joint training without fine-tuning.'
+  protocol_id: null
+  metric: f1
+  value: 83.5
+  source: Table 2
+  checked: false
+- dataset: IC15
+  method: ET-SAM (FT)
+  protocol_stated: 'Matching not stated. Extra data: HierText, Total-Text, TextSeg, ICDAR 2013 and CTW1500. Test scale not stated. SAM ViT-L image encoder, initialized from SAM, fine-tuned on the tested dataset after joint training.'
+  protocol_id: null
+  metric: f1
+  value: 83.2
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: precision, recall, HierText results (PQ, F-score, layout analysis), latency, ablations and the DPText-DETR models that the authors retrained in Table 10.'

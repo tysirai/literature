@@ -1,0 +1,72 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SupGRPO: Enhancing GRPO with Matching-based Online SFT for Text Spotting'
+  authors:
+  - Xudong Xie
+  - Yuzhe Li
+  - Jing Shi
+  - Zhifei Zhang
+  - Curtis Wigington
+  - Zhaowen Wang
+  year: 2026
+  venue: European Conference on Computer Vision (ECCV)
+  doi: null
+  arxiv: '2609.07081'
+  coverage: partial
+method: SupGRPO
+taxonomy:
+  task: scene-text-detection
+code: https://github.com/Psycho-9/SupGRPO
+weights: null
+tysirai_model: null
+results:
+- dataset: Total-Text
+  method: TS-VL-3B
+  protocol_stated: 'Matching not stated. Extra data: ATS, ICDAR 2015, CTW1500 and ReCTS. Test scale not stated. Qwen2.5-VL-3B with LoRA fine-tuning, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 68.4
+  source: Table 4
+  checked: false
+- dataset: IC15
+  method: TS-VL-3B
+  protocol_stated: 'Matching not stated. Extra data: ATS, Total-Text, CTW1500 and ReCTS. Test scale not stated. Qwen2.5-VL-3B with LoRA fine-tuning, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 71.6
+  source: Table 4
+  checked: false
+- dataset: Total-Text
+  method: TS-VL-7B
+  protocol_stated: 'Matching not stated. Extra data: ATS, ICDAR 2015, CTW1500 and ReCTS. Test scale not stated. Qwen2.5-VL-7B with LoRA fine-tuning, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 70.1
+  source: Table 4
+  checked: false
+- dataset: IC15
+  method: TS-VL-7B
+  protocol_stated: 'Matching not stated. Extra data: ATS, Total-Text, CTW1500 and ReCTS. Test scale not stated. Qwen2.5-VL-7B with LoRA fine-tuning, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 73.8
+  source: Table 4
+  checked: false
+- dataset: Total-Text
+  method: TS-VL-8B
+  protocol_stated: 'Matching not stated. Extra data: ATS, ICDAR 2015, CTW1500 and ReCTS. Test scale not stated. Qwen3-VL-8B with LoRA fine-tuning, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 90.1
+  source: Table 4
+  checked: false
+- dataset: IC15
+  method: TS-VL-8B
+  protocol_stated: 'Matching not stated. Extra data: ATS, Total-Text, CTW1500 and ReCTS. Test scale not stated. Qwen3-VL-8B with LoRA fine-tuning, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 90.5
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v1. Table 4 heads its columns as detection results (Total, IC15) and does not name the metric; the values are recorded as the detection F-measure. Also reported and not recorded: end-to-end and recognition-only results, the ATS results and the ablations.'

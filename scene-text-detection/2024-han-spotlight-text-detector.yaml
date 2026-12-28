@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Spotlight Text Detector: Spotlight on Candidate Regions Like a Camera'
+  authors:
+  - Xu Han
+  - Junyu Gao
+  - Chuang Yang
+  - Yuan Yuan
+  - Qi Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.16820'
+method: STD
+taxonomy:
+  task: scene-text-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CTW1500
+  method: STD-ResNet18
+  protocol_stated: 'Matching not stated. Extra data: SynthText. Single scale. ResNet-18 with deformable convolutions, short side 800.'
+  protocol_id: null
+  metric: f1
+  value: 86.3
+  source: Table VI
+  checked: false
+- dataset: CTW1500
+  method: STD-ResNet50
+  protocol_stated: 'Matching not stated. Extra data: SynthText. Single scale. ResNet-50 with deformable convolutions, short side 800.'
+  protocol_id: null
+  metric: f1
+  value: 86.7
+  source: Table VI
+  checked: false
+- dataset: IC15
+  protocol_stated: 'Matching not stated. Extra data: SynthText. Single scale. ResNet-50 with deformable convolutions, short side 1152.'
+  protocol_id: null
+  metric: f1
+  value: 87.0
+  source: Table VII
+  checked: false
+- dataset: Total-Text
+  protocol_stated: 'Matching not stated. Extra data: SynthText. Single scale. ResNet-50 with deformable convolutions, short side 800.'
+  protocol_id: null
+  metric: f1
+  value: 87.2
+  source: Table VIII
+  checked: false
+notes: 'Read arXiv v1. Not recorded: precision, recall, speed, MSRA-TD500, cross-dataset tests and the ablations, including the rows without extra data and with ICDAR 2017 MLT pretraining in Table IV. Table IV gives 84.4 on ICDAR 2015 with SynthText, while Table VII gives 87.0 with ResNet-50.'

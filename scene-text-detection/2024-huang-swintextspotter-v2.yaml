@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SwinTextSpotter v2: Towards Better Synergy for Scene Text Spotting'
+  authors:
+  - Mingxin Huang
+  - Dezhi Peng
+  - Hongliang Li
+  - Zhenghao Peng
+  - Chongyu Liu
+  - Dahua Lin
+  - Yuliang Liu
+  - Xiang Bai
+  - Lianwen Jin
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2401.07641'
+  coverage: partial
+method: SwinTextSpotter v2
+taxonomy:
+  task: scene-text-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Total-Text
+  method: SwinTextSpotter v2
+  protocol_stated: 'IoU 0.5. Extra data: Curved SynthText, ICDAR 2017 MLT, ICDAR 2013 and ICDAR 2015. Test scale not stated. Swin Transformer backbone, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 87.7
+  source: Table 7
+  checked: false
+- dataset: Total-Text
+  method: SwinTextSpotter v2 with TextOCR
+  protocol_stated: 'IoU 0.5. Extra data: Curved SynthText, ICDAR 2017 MLT, ICDAR 2013, ICDAR 2015 and TextOCR. Test scale not stated. Swin Transformer backbone, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 90.1
+  source: Table 7
+  checked: false
+- dataset: CTW1500
+  method: SwinTextSpotter v2
+  protocol_stated: 'IoU 0.5. Extra data: Curved SynthText and ICDAR 2017 MLT. Test scale not stated. Swin Transformer backbone, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 88.2
+  source: Table 6
+  checked: false
+  notes: Table 6 lists no external data; taken from Section 4.3.
+- dataset: CTW1500
+  method: SwinTextSpotter v2 with TextOCR
+  protocol_stated: 'IoU 0.5. Extra data: Curved SynthText, ICDAR 2017 MLT and TextOCR. Test scale not stated. Swin Transformer backbone, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 89.3
+  source: Table 6
+  checked: false
+  notes: Table 6 lists no external data; taken from Section 4.3 and the mark of the caption.
+notes: Read arXiv v3. End-to-end values, precision, recall, RoIC13, ReCTS, VinText, Inverse-Text and ablation values are not recorded. ICDAR 2015 has only end-to-end values.
