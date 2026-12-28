@@ -1,10 +1,10 @@
 # Face detection
 
-Papers on face detection, where a model returns a box for every face in an image, and the results they report: 178 works (143 method papers, 18 comparative studies, 7 dataset papers, 10 reviews) and 495 values (306 on WIDER-FACE, 133 on WIDER-FACE-Test, 31 on AFW, 25 on PASCAL-Face). 72 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
+Papers on face detection, where a model returns a box for every face in an image, and the results they report: 178 works (143 method papers, 18 comparative studies, 7 dataset papers, 10 reviews) and 495 values (439 on WIDER-FACE, of which 306 on the validation set and 133 on the test set, 31 on AFW, 25 on PASCAL-Face). 72 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
 
 Four datasets are recorded.
 
-1. `WIDER-FACE`, the validation set of WIDER FACE, and `WIDER-FACE-Test`, its test set, whose annotations are held by the dataset authors. The metrics are `ap@easy`, `ap@medium` and `ap@hard`, the average precision at an intersection over union of 0.5 on the three subsets, in percent.
+1. `WIDER-FACE`: the validation set, or the test set, whose annotations are held by the dataset authors. `protocol_stated` names the set of each value, and values of the two sets are not compared with each other. The metrics are `ap@easy`, `ap@medium` and `ap@hard`, the average precision at an intersection over union of 0.5 on the three subsets, in percent.
 2. `AFW` and `PASCAL-Face`, with `ap`, the average precision in percent. Most of these values are printed only in the legend of a precision-recall figure.
 
 The first words of `protocol_stated` say how the test images were scaled: `Single-scale test.`, `Multi-scale test.` (an image pyramid, with or without flipping) or `Test scale not stated.`.
