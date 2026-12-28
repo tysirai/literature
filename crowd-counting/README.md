@@ -1,6 +1,6 @@
 # Crowd counting
 
-Papers that count the people in an image of a crowd, often with a density map or with one point for each head, and the results they report on ShanghaiTech Part A, ShanghaiTech Part B and UCF-QNRF: 80 works (80 method papers) and 542 values (200 on ShanghaiTech-A, 198 on ShanghaiTech-B, 144 on UCF-QNRF). 74 works have values; the other 6 are on the task and report only on other datasets, other measures or other settings, as their notes say. No value is checked by a person yet.
+Papers that count the people in an image of a crowd, often with a density map or with one point for each head, and the results they report on ShanghaiTech Part A, ShanghaiTech Part B and UCF-QNRF: 118 works (116 method papers, 2 comparative studies) and 700 values (262 on ShanghaiTech-A, 250 on ShanghaiTech-B, 188 on UCF-QNRF). 100 works have values. The other 18 are on the task and have none, most of them because the paper does not name the evaluated set, as their notes say. No value is checked by a person yet.
 
 Three datasets and two metrics are recorded:
 
@@ -23,7 +23,12 @@ Two values are comparable only when the dataset and the metric agree. The pretra
 
 Not recorded: the normalized error (NAE); the scores of the localization; the quality of the density map (PSNR, SSIM); UCF_CC_50, NWPU-Crowd, JHU-CROWD++, WorldExpo'10, Mall, UCSD and every other dataset; tests on a dataset without training on it; domain adaptation; training with a part of the labels, with the counts only or without labels; video, several cameras, thermal and depth images; the counting of vehicles, cells or other objects. A method paper has the values of its final models only, at most four models or settings for each dataset.
 
-The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12-27): 1,527 titles after the removal of duplicates. The files are the best known methods of the task, then the most cited candidates, then recent ones of 2024 to 2026. For each paper the arXiv copy was read, which can differ from the published version; the notes name the version. What is missing: papers without an arXiv copy (they were not looked up elsewhere) and most papers of the last two years. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched.
+The papers were found in two passes:
+
+1. The first pass (2026-12-27) searched arXiv, Semantic Scholar, OpenAlex and Crossref: 1,527 titles after the removal of duplicates. Its files are the best known methods of the task, then the most cited candidates, then recent ones.
+2. The second pass (2026-12-28) searched arXiv and OpenAlex for papers of 2024 to 2026, also for open copies outside arXiv, and looked up well known methods without an arXiv copy. Of 65 titles that fit the topic, 44 were read. 38 of them have a file here. The other 6 are not on the topic: domain generalization, training with counts or rough labels, zero-shot counting and video.
+
+For each paper the arXiv copy was read, or the open copy of the publisher when there is no arXiv copy. It can differ from the published version; the notes name the version. What is missing: 14 titles of the second pass that were not read (the download of 7 was refused, and 7 have no link to an open file), 6 more in which a word search found no table on the three datasets, 1 without a usable record, and older papers without an arXiv copy. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched. Well known methods that are missing for these reasons are MCNN, SANet, ASNet, ChfL, DMCNet and the generalized loss (GLoss).
 
 | File | Type | Authors | Year | Method | Values | ShanghaiTech-A | ShanghaiTech-B | UCF-QNRF |
 |---|---|---|---|---|---|---|---|---|
@@ -70,14 +75,17 @@ The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12
 | [`2020-sindagi-cg-drcn`](2020-sindagi-cg-drcn.yaml) | method | Sindagi et al. | 2020 | CG-DRCN | 12 | 4 | 4 | 4 |
 | [`2020-sindagi-ha-ccn`](2020-sindagi-ha-ccn.yaml) | method | Sindagi and Patel | 2020 | HA-CCN | 6 | 2 | 2 | 2 |
 | [`2020-tian-padnet`](2020-tian-padnet.yaml) | method | Tian et al. | 2020 | PaDNet | 6 | 2 | 2 | 2 |
+| [`2020-wan-noisycc`](2020-wan-noisycc.yaml) | method | Wan and Chan | 2020 | Noise-modeling loss | 6 |  |  | 6 |
 | [`2020-wang-dm-count`](2020-wang-dm-count.yaml) | method | Wang et al. | 2020 | DM-Count | 2 |  |  | 2 |
 | [`2021-abousamra-topocount`](2021-abousamra-topocount.yaml) | method | Abousamra et al. | 2021 | TopoCount | 6 |  |  | 6 |
 | [`2021-chen-dkpnet`](2021-chen-dkpnet.yaml) | method | Chen et al. | 2021 | DKPNet | 12 | 4 | 4 | 4 |
 | [`2021-dai-dsnet`](2021-dai-dsnet.yaml) | method | Dai et al. | 2021 | DSNet | 6 | 2 | 2 | 2 |
 | [`2021-lin-s3`](2021-lin-s3.yaml) | method | Lin et al. | 2021 | S3 | 6 | 2 | 2 | 2 |
+| [`2021-ma-uot`](2021-ma-uot.yaml) | method | Ma et al. | 2021 | UOT | 6 | 2 | 2 | 2 |
 | [`2021-ranjan-ctn`](2021-ranjan-ctn.yaml) | method | Ranjan et al. | 2021 | CTN | 6 | 2 | 2 | 2 |
 | [`2021-rong-cfanet`](2021-rong-cfanet.yaml) | method | Rong and Li | 2021 | CFANet | 6 | 2 | 2 | 2 |
 | [`2021-song-p2pnet`](2021-song-p2pnet.yaml) | method | Song et al. | 2021 | P2PNet | 6 | 2 | 2 | 2 |
+| [`2021-song-sasnet`](2021-song-sasnet.yaml) | method | Song et al. | 2021 | SASNet | 0 |  |  |  |
 | [`2021-thanasutives-m-sfanet`](2021-thanasutives-m-sfanet.yaml) | method | Thanasutives et al. | 2021 | M-SFANet | 18 | 6 | 6 | 6 |
 | [`2021-tian-cctrans`](2021-tian-cctrans.yaml) | method | Tian et al. | 2021 | CCTrans | 6 | 2 | 2 | 2 |
 | [`2021-wang-crowd-sdnet`](2021-wang-crowd-sdnet.yaml) | method | Wang et al. | 2021 | Crowd-SDNet | 4 | 2 | 2 |  |
@@ -87,6 +95,7 @@ The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12
 | [`2022-wang-sganet`](2022-wang-sganet.yaml) | method | Wang and Breckon | 2022 | SGANet | 12 | 4 | 4 | 4 |
 | [`2022-xu-autoscale`](2022-xu-autoscale.yaml) | method | Xu et al. | 2022 | AutoScale | 12 | 4 | 4 | 4 |
 | [`2022-yan-pfdnet`](2022-yan-pfdnet.yaml) | method | Yan et al. | 2022 | PFDNet | 8 | 2 | 2 | 4 |
+| [`2022-yang-crowdformer`](2022-yang-crowdformer.yaml) | method | Yang et al. | 2022 | CrowdFormer | 6 | 2 | 2 | 2 |
 | [`2023-chen-ctasnet`](2023-chen-ctasnet.yaml) | method | Chen et al. | 2023 | CTASNet | 6 | 2 | 2 | 2 |
 | [`2023-du-hmode-rel`](2023-du-hmode-rel.yaml) | method | Du et al. | 2023 | HMoDE+REL | 8 | 4 | 4 |  |
 | [`2023-han-steerer`](2023-han-steerer.yaml) | method | Han et al. | 2023 | STEERER | 0 |  |  |  |
@@ -94,16 +103,50 @@ The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12
 | [`2023-liu-pet`](2023-liu-pet.yaml) | method | Liu et al. | 2023 | PET | 6 | 2 | 2 | 2 |
 | [`2023-wu-crowd-hat`](2023-wu-crowd-hat.yaml) | method | Wu and Yang | 2023 | Crowd Hat | 0 |  |  |  |
 | [`2023-xiong-ss-dcnet`](2023-xiong-ss-dcnet.yaml) | method | Xiong et al. | 2023 | SS-DCNet | 12 | 4 | 4 | 4 |
+| [`2024-chaudhuri-fga`](2024-chaudhuri-fga.yaml) | method | Chaudhuri et al. | 2024 | FGA | 8 | 4 | 4 |  |
+| [`2024-chaudhuri-lightweight-feature-fusion`](2024-chaudhuri-lightweight-feature-fusion.yaml) | method | Chaudhuri et al. | 2024 | ASFNet | 8 | 4 | 4 |  |
 | [`2024-chen-apgcc`](2024-chen-apgcc.yaml) | method | Chen et al. | 2024 | APGCC | 6 | 2 | 2 | 2 |
 | [`2024-chen-ldfnet`](2024-chen-ldfnet.yaml) | method | Chen et al. | 2024 | LDFNet | 24 | 8 | 8 | 8 |
+| [`2024-chhipa-mobius-transform-mitigating`](2024-chhipa-mobius-transform-mitigating.yaml) | method | Chhipa et al. | 2024 | MPD | 0 |  |  |  |
+| [`2024-dobryshev-accurate-intelligent-surveilla`](2024-dobryshev-accurate-intelligent-surveilla.yaml) | method | Dobryshev and Maksymov | 2024 | Deep encoder-decoder with hierarchical features and focus blocks based on VGG16 | 0 |  |  |  |
+| [`2024-gu-cc-detr`](2024-gu-cc-detr.yaml) | method | Gu et al. | 2024 | CC-DETR | 6 | 2 | 2 | 2 |
 | [`2024-guo-mprompt`](2024-guo-mprompt.yaml) | method | Guo et al. | 2024 | mPrompt | 12 | 4 | 4 | 4 |
+| [`2024-khan-curriculum-it-worthy`](2024-khan-curriculum-it-worthy.yaml) | comparative | Khan et al. | 2024 |  | 0 |  |  |  |
 | [`2024-lin-gramformer`](2024-lin-gramformer.yaml) | method | Lin et al. | 2024 | Gramformer | 4 | 2 |  | 2 |
+| [`2024-ma-fgenet`](2024-ma-fgenet.yaml) | method | Ma et al. | 2024 | FGENet | 6 | 2 | 2 | 2 |
 | [`2024-ma-vmambacc`](2024-ma-vmambacc.yaml) | method | Ma et al. | 2024 | VMambaCC | 6 | 2 | 2 | 2 |
 | [`2024-ranasinghe-crowddiff`](2024-ranasinghe-crowddiff.yaml) | method | Ranasinghe et al. | 2024 | CrowdDiff | 6 | 2 | 2 | 2 |
 | [`2024-sun-tam-rtm`](2024-sun-tam-rtm.yaml) | method | Sun et al. | 2024 | TAM and RTM | 0 |  |  |  |
+| [`2024-wang-diffusion-data-augmentation`](2024-wang-diffusion-data-augmentation.yaml) | method | Wang et al. | 2024 | Diffusion-based data augmentation | 18 | 6 | 6 | 6 |
+| [`2024-wu-bound-tightening-robust`](2024-wu-bound-tightening-robust.yaml) | method | Wu | 2024 | BTN | 6 | 4 | 2 |  |
 | [`2024-yan-pml`](2024-yan-pml.yaml) | method | Yan et al. | 2024 | PML | 24 | 8 | 8 | 8 |
+| [`2024-zhao-dilated-neural-cross`](2024-zhao-dilated-neural-cross.yaml) | method | Zhao et al. | 2024 | CL-DCNN | 6 | 2 | 2 | 2 |
+| [`2025-achmadiah-repsfnet`](2025-achmadiah-repsfnet.yaml) | method | Achmadiah et al. | 2025 | RepSFNet | 6 | 2 | 2 | 2 |
+| [`2025-gao-effectiveness-simplified-model`](2025-gao-effectiveness-simplified-model.yaml) | method | Gao et al. | 2025 | FFNet | 6 | 4 | 2 |  |
+| [`2025-guo-virtual-classification`](2025-guo-virtual-classification.yaml) | method | Guo et al. | 2025 | MDKNet | 6 | 2 | 2 | 2 |
+| [`2025-li-multi-attention-feature-fusion`](2025-li-multi-attention-feature-fusion.yaml) | method | Li et al. | 2025 | DACNet | 6 | 2 | 2 | 2 |
 | [`2025-liu-rccformer`](2025-liu-rccformer.yaml) | method | Liu et al. | 2025 | RCCFormer | 6 | 2 | 2 | 2 |
 | [`2025-ma-clip-ebc`](2025-ma-clip-ebc.yaml) | method | Ma et al. | 2025 | CLIP-EBC | 0 |  |  |  |
 | [`2025-pan-limm`](2025-pan-limm.yaml) | method | Pan and Jia | 2025 | LIMM | 18 | 6 | 6 | 6 |
+| [`2025-wang-foggy-crowd-counting`](2025-wang-foggy-crowd-counting.yaml) | method | Wang et al. | 2025 | FCCN | 4 | 2 |  | 2 |
+| [`2025-wang-global-vision-local-focus`](2025-wang-global-vision-local-focus.yaml) | method | Wang et al. | 2025 | SET | 4 | 2 | 2 |  |
+| [`2025-wu-dsgc-net`](2025-wu-dsgc-net.yaml) | method | Wu et al. | 2025 | DSGC-Net | 0 |  |  |  |
+| [`2025-xiong-csfnet`](2025-xiong-csfnet.yaml) | method | Xiong et al. | 2025 | CSFNet | 4 | 2 | 2 |  |
+| [`2025-yan-ehnet`](2025-yan-ehnet.yaml) | method | Yan and Wu | 2025 | EHNet | 0 |  |  |  |
+| [`2025-zhao-embedded-systems-lightweight`](2025-zhao-embedded-systems-lightweight.yaml) | method | Zhao et al. | 2025 | super real-time stem-encoder-decoder network | 4 | 2 | 2 |  |
+| [`2026-chen-dense-point-mask`](2026-chen-dense-point-mask.yaml) | method | Chen et al. | 2026 | DPMO-RPS mask supervision loss | 0 |  |  |  |
+| [`2026-chen-fsca-net`](2026-chen-fsca-net.yaml) | method | Chen | 2026 | FSCA-Net | 16 | 8 |  | 8 |
+| [`2026-fangjun-scale-attention`](2026-fangjun-scale-attention.yaml) | method | Fangjun et al. | 2026 | MSDA-Net | 6 | 2 | 2 | 2 |
+| [`2026-hersi-nrcc-lc`](2026-hersi-nrcc-lc.yaml) | method | Hersi et al. | 2026 | NRCC-LC | 0 |  |  |  |
 | [`2026-ma-zip`](2026-ma-zip.yaml) | method | Ma et al. | 2026 | ZIP | 0 |  |  |  |
+| [`2026-malipatil-deep-neural-analysis`](2026-malipatil-deep-neural-analysis.yaml) | comparative | Malipatil et al. | 2026 |  | 0 |  |  |  |
+| [`2026-pham-xay-dung-mot`](2026-pham-xay-dung-mot.yaml) | method | Phạm | 2026 | VGG-16 encoder with contrast-weighted multi-scale feature fusion and a channel reduction decoder | 2 |  | 2 |  |
+| [`2026-raza-lskd`](2026-raza-lskd.yaml) | method | Raza et al. | 2026 | LSKD | 6 | 2 | 2 | 2 |
+| [`2026-raza-study-loss-weight`](2026-raza-study-loss-weight.yaml) | method | Raza et al. | 2026 | LSKD | 2 |  | 2 |  |
+| [`2026-rostamza-optimising-csrnet-parameter`](2026-rostamza-optimising-csrnet-parameter.yaml) | method | Rostamza et al. | 2026 | PFCASA | 4 | 2 | 2 |  |
+| [`2026-shang-2d-gaussians-spatial`](2026-shang-2d-gaussians-spatial.yaml) | method | Shang and Hong | 2026 | GST | 0 |  |  |  |
+| [`2026-shang-gaussian-splatting`](2026-shang-gaussian-splatting.yaml) | method | Shang et al. | 2026 | GDSNet | 2 |  |  | 2 |
+| [`2026-sharma-hybrid-scale-driven`](2026-sharma-hybrid-scale-driven.yaml) | method | Sharma et al. | 2026 | HSD-CPM | 0 |  |  |  |
+| [`2026-singh-scale-residual`](2026-singh-scale-residual.yaml) | method | Singh et al. | 2026 | MSRR | 0 |  |  |  |
 | [`2026-wang-dca-moe`](2026-wang-dca-moe.yaml) | method | Wang | 2026 | DCA-MoE | 6 | 2 | 2 | 2 |
+| [`2026-wang-huannet`](2026-wang-huannet.yaml) | method | Wang et al. | 2026 | HUANNet | 4 | 2 | 2 |  |

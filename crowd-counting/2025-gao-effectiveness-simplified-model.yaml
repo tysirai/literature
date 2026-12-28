@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: The Effectiveness of a Simplified Model Structure for Crowd Counting
+  authors:
+  - Xingen Gao
+  - Lei Chen
+  - Fei Chao
+  - Xiang Chang
+  - Xinghang Gao
+  - Huali Jiang
+  - Li Liu
+  - Hongyi Zhang
+  year: 2025
+  venue: IEEE Transactions on Instrumentation and Measurement
+  doi: 10.1109/TIM.2025.3554288
+  arxiv: '2404.07847'
+method: FFNet
+taxonomy:
+  task: crowd-counting
+code: https://github.com/erdongsanshi/FFNet
+weights: null
+tysirai_model: null
+results:
+- dataset: ShanghaiTech-A
+  method: FFNet (ConvNeXt-Tiny)
+  protocol_stated: Test set. Pretrained on ImageNet. ConvNeXt-Tiny backbone pretrained on ImageNet-1k.
+  protocol_id: null
+  metric: mae
+  value: 48.3
+  source: Table II
+  checked: false
+- dataset: ShanghaiTech-A
+  method: FFNet (ConvNeXt-Tiny)
+  protocol_stated: Test set. Pretrained on ImageNet. ConvNeXt-Tiny backbone pretrained on ImageNet-1k. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 80.5
+  source: Table II
+  checked: false
+- dataset: ShanghaiTech-B
+  method: FFNet (ConvNeXt-Tiny)
+  protocol_stated: Test set. Pretrained on ImageNet. ConvNeXt-Tiny backbone pretrained on ImageNet-1k.
+  protocol_id: null
+  metric: mae
+  value: 6.1
+  source: Table II
+  checked: false
+- dataset: ShanghaiTech-B
+  method: FFNet (ConvNeXt-Tiny)
+  protocol_stated: Test set. Pretrained on ImageNet. ConvNeXt-Tiny backbone pretrained on ImageNet-1k. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 9.0
+  source: Table II
+  checked: false
+- dataset: ShanghaiTech-A
+  method: FFNet (MobileNet-v3)
+  protocol_stated: Test set. Pretraining not stated. MobileNet-v3 backbone. Metrics computed on 256x256 cropped images.
+  protocol_id: null
+  metric: mae
+  value: 64.3
+  source: Table IV
+  checked: false
+- dataset: ShanghaiTech-A
+  method: FFNet (MobileNet-v3)
+  protocol_stated: Test set. Pretraining not stated. MobileNet-v3 backbone. Metrics computed on 256x256 cropped images. Printed as MSE.
+  protocol_id: null
+  metric: rmse
+  value: 109.3
+  source: Table IV
+  checked: false
+notes: Read arXiv v3. UCF_CC_50 and NWPU-Crowd results and a FFNet with a Swin-Transformer-Small backbone (Table III) are not recorded. The text of Section III-B gives an MAE of 161.4 on UCF_CC_50 while Table II gives 161.1 for FFNet.
