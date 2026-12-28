@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PaQ-DETR: Learning Pattern and Quality-Aware Dynamic Queries for Object Detection'
+  authors:
+  - Zhengjian Kang
+  - Jun Zhuang
+  - Kangtong Mo
+  - Qi Chen
+  - Rui Liu
+  - Ye Zhang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.06917'
+method: PaQ-DETR
+taxonomy:
+  task: object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: PaQ-DINO
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Swin-Large pretrained on ImageNet-22k, 900 queries, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 57.8
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: PaQ-DINO
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ResNet-50 pretrained on ImageNet-1k, 900 queries, 24 epochs.
+  protocol_id: null
+  metric: ap
+  value: 52.6
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: PaQ-DETR
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ResNet-50 pretrained on ImageNet-1k, one-to-many auxiliary branch, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 52.4
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: PaQ-DINO
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ResNet-50 pretrained on ImageNet-1k, 900 queries, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 51.9
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: PaQ variants of Deformable-DETR, DAB-DETR and DN-DETR, AP50, AP75, AP by object size, ablations, the box mAP of the instance segmentation extension (Table 8), mask AP, and CSD, MSSD and CityScapes results. Section 4.3 gives 51.7 mAP as the best value of the pattern number study, while Table 1 gives 51.9 for PaQ-DINO with ResNet-50 and 12 epochs.'

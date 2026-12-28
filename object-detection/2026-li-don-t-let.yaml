@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Don't let the information slip away
+  authors:
+  - Taozhe Li
+  - Guansu Wang
+  - Bo Yu
+  - Yiming Liu
+  - Wei Sun
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2602.22595'
+method: Association DETR
+taxonomy:
+  task: object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: Association-DETR-R50
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ResNet-50 backbone, 72 epochs, Background Attention Module pretrained on the Stanford Background Dataset, 640x640 input.
+  protocol_id: null
+  metric: ap
+  value: 55.7
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: Association-DETR-R34
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ResNet-34 backbone, 72 epochs, Background Attention Module pretrained on the Stanford Background Dataset, 640x640 input.
+  protocol_id: null
+  metric: ap
+  value: 54.6
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: AE + RT-DETRv2-L
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Association Encoder added to RT-DETRv2-L, ResNet-50 backbone, 72 epochs, Background Attention Module pretrained on the Stanford Background Dataset.
+  protocol_id: null
+  metric: ap
+  value: 53.7
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: AE + RT-DETRv2-M
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Association Encoder added to RT-DETRv2-M, ResNet-34 backbone, 72 epochs, Background Attention Module pretrained on the Stanford Background Dataset.
+  protocol_id: null
+  metric: ap
+  value: 52.4
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: AE added to DETR-R50 (46.0) and Deformable DETR (47.7), ablations, AP50, FPS. Table 2 and Table 3 are the same table. The text gives 800x1333 as the input size of the other DETR models, while the caption of Table 1 says that all input sizes are 640x640 for evaluation.'

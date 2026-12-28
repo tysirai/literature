@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Frozen-DETR: Enhancing DETR with Image Understanding from Frozen Foundation Models'
+  authors:
+  - Shenghao Fu
+  - Junkai Yan
+  - Qize Yang
+  - Xihan Wei
+  - Xiaohua Xie
+  - Wei-Shi Zheng
+  year: 2024
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  doi: null
+  arxiv: '2410.19635'
+method: Frozen-DETR
+taxonomy:
+  task: object-detection
+code: https://github.com/iSEE-Laboratory/Frozen-DETR
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: Frozen-DETR (Co-DINO-4scale) Swin-B
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. minival set, Swin-B backbone (22k), frozen CLIP ViT-L-14 foundation model with input size 448, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 57.6
+  source: Table 8
+  checked: false
+- dataset: COCO
+  method: Frozen-DETR (DDQ with HPR) R50
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. minival set, ResNet-50 backbone, frozen CLIP ViT-L-14-336 foundation model, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 55.7
+  source: Table 8
+  checked: false
+- dataset: COCO
+  method: Frozen-DETR (Co-DINO-4scale) R50
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. minival set, ResNet-50 backbone, frozen CLIP ViT-L-14-336 foundation model, 24 epochs.
+  protocol_id: null
+  metric: ap
+  value: 54.3
+  source: Table 8
+  checked: false
+- dataset: COCO
+  method: Frozen-DETR (Co-DINO-4scale) R50
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. minival set, ResNet-50 backbone, frozen CLIP ViT-L-14-336 foundation model, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 54.0
+  source: Table 8
+  checked: false
+notes: Read arXiv v1. Table 8 also has Frozen-DETR with DAB-DETR-DC5, DN-DETR-DC5, DINO-det-4scale and MS-DETR; ablations, the combinations of Tables 11 and 15 (no split named), LVIS and COCO-O are not recorded. Appendix A gives 53.1 AP and a gain of 1.8 over DINO-det-5scale with reference to Table 8, which prints 53.2 and 51.3.

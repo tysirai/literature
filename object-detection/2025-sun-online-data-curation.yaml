@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Online Data Curation for Object Detection via Marginal Contributions to Dataset-level Average Precision
+  authors:
+  - Zitang Sun
+  - Masakazu Yoshimura
+  - Junji Otsuka
+  - Atsushi Irie
+  - Takeshi Ohashi
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2511.14197'
+method: DetGain
+taxonomy:
+  task: object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: Deformable DETR + DetGain
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Deformable DETR, ResNet-101 teacher, with ResNet-50, 50 epochs, strong online augmentation and DetGain sampling.
+  protocol_id: null
+  metric: ap
+  value: 48.9
+  source: Table 1
+  checked: false
+  notes: Mean of three seeds, standard deviation 0.125.
+- dataset: COCO
+  method: VFNet + DetGain
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. VFNet, ResNet-152 teacher, with ResNet-50, 1x schedule, strong online augmentation and DetGain sampling.
+  protocol_id: null
+  metric: ap
+  value: 42.9
+  source: Table 1
+  checked: false
+  notes: Mean of three seeds, standard deviation 0.082.
+- dataset: COCO
+  method: GFL + DetGain
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. GFL, ResNet-152 teacher, with ResNet-50, 1x schedule, strong online augmentation and DetGain sampling.
+  protocol_id: null
+  metric: ap
+  value: 42.0
+  source: Table 1
+  checked: false
+  notes: Mean of three seeds, standard deviation 0.094.
+- dataset: COCO
+  method: ATSS + DetGain
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ATSS, ResNet-152 teacher, with ResNet-50, 1x schedule, strong online augmentation and DetGain sampling.
+  protocol_id: null
+  metric: ap
+  value: 41.5
+  source: Table 1
+  checked: false
+  notes: Mean of three seeds, standard deviation 0.047. Tables 3 and 4 print 41.6.
+notes: 'Read arXiv v2. Also reported and not recorded: FCOS and Faster R-CNN with DetGain in Table 1, AP50, the ablations, the combinations with knowledge distillation, noisy and pseudo-labeled training and other datasets. The super-batch has 80 images in Section 4.1 and 64 in Table 4, and FCOS and Faster R-CNN values differ slightly between Tables 1, 2 and 3.'

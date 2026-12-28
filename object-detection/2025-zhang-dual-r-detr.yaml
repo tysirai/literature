@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Dual-R-DETR: Resolving Query Competition with Pairwise Routing in Transformer Decoders'
+  authors:
+  - Ye Zhang
+  - Qi Chen
+  - Wenyou Huang
+  - Rui Liu
+  - Zhengjian Kang
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2512.13876'
+method: Dual-R-DETR
+taxonomy:
+  task: object-detection
+code: https://github.com/YZk67/Dual-R-DETR
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: Dual-R-DETR
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ResNet-50 backbone pretrained on ImageNet-1k, DINO with the routing module and one-to-many training, 12 epochs, 900 queries.
+  protocol_id: null
+  metric: ap
+  value: 50.7
+  source: Table II
+  checked: false
+- dataset: COCO
+  method: Dual-R-DETR
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Swin-L backbone pretrained on ImageNet-22k, DINO with the routing module and one-to-many training, 12 epochs, 900 queries.
+  protocol_id: null
+  metric: ap
+  value: 57.6
+  source: Table II
+  checked: false
+- dataset: COCO
+  method: DINO with pairwise routing
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ResNet-50 backbone pretrained on ImageNet-1k, routing module added to DINO, 12 epochs, 900 queries.
+  protocol_id: null
+  metric: ap
+  value: 50.1
+  source: Table I
+  checked: false
+- dataset: COCO
+  method: Deformable-DETR++ with pairwise routing
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Swin-T backbone, routing module added to Deformable-DETR++, 12 epochs, 300 queries.
+  protocol_id: null
+  metric: ap
+  value: 50.1
+  source: Table I
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded because at most four variants are kept: Deformable-DETR++ with ResNet-50 and the module (48.1 and 49.4), DAB-Def-DETR++ with the module (48.7) and the box AP of the instance segmentation models (Table IV). Not recorded: AP50, AP75, AP by object size, mask AP and the Cityscapes results.'

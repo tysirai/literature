@@ -1,0 +1,45 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'EnYOLO-World: Improved YOLOv9 and FiLM-Driven PAN for Object Detection'
+  authors:
+  - Ly Vireak Dara
+  - Rongfang Wang
+  - Jiaxuan Guo
+  year: 2026
+  venue: ELCVIA Electronic Letters on Computer Vision and Image Analysis
+  doi: 10.5565/rev/elcvia.2441
+  arxiv: null
+method: EnYOLO-World
+taxonomy:
+  task: object-detection
+code: https://github.com/dara-lyvireak/EnYOLO-World
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: EnYOLO-World-S
+  protocol_stated: COCO val2017. Single scale. No extra data stated. imYOLOv9-S backbone with PGI, frozen CLIP ViT-B/32 text encoder, 40 epochs on train2017, input 640x640.
+  protocol_id: null
+  metric: ap
+  value: 43.9
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: EnYOLO-World-M
+  protocol_stated: COCO val2017. Single scale. No extra data stated. imYOLOv9-M backbone with PGI, frozen CLIP ViT-B/32 text encoder, 40 epochs on train2017, input 640x640.
+  protocol_id: null
+  metric: ap
+  value: 49.2
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: EnYOLO-World-L
+  protocol_stated: COCO val2017. Single scale. No extra data stated. imYOLOv9-L backbone with PGI, frozen CLIP ViT-B/32 text encoder, 40 epochs on train2017, input 640x640.
+  protocol_id: null
+  metric: ap
+  value: 52.2
+  source: Table 1
+  checked: false
+  notes: Table 3 gives 52.2 with a standard deviation of 0.06 over three seeds.
+notes: 'Read the open access copy of the publisher. Not recorded: AP50, AP75, AP by size, the ablations of Tables 2 and 3, and the zero-shot LVIS results of Table 4. The FLOPs increase over YOLO-World-L is given as 5.6% in Section 4.2 and as 17.9% in Section 5.'

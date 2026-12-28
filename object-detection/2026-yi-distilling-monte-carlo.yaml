@@ -1,0 +1,60 @@
+schema: literature/1
+paper:
+  type: method
+  title: Distilling Object Detectors via Monte Carlo Dropout
+  authors:
+  - Junfei Yi
+  - Hui Zhang
+  - Jianxu Mao
+  - Tengfei Liu
+  - Mingjie Li
+  - Sihao Lin
+  - Hanyu Gu
+  - Zhihui Li
+  - Xiaojun Chang
+  - Yaonan Wang
+  year: 2026
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2026.3674980
+  arxiv: '2406.06999'
+method: UET
+taxonomy:
+  task: object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: GFL-Res50 (UET+FGD)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. 5k val images, GFL student ResNet-50 with UET on FGD, teacher GFL ResNet-101 (24 epochs, multi-scale training), 12 epochs, N=10.
+  protocol_id: null
+  metric: ap
+  value: 44.1
+  source: Table 2
+  checked: false
+  notes: Table 6 reports 44.0 for FGD+Ours with N=5.
+- dataset: COCO
+  method: FCOS-Res50 (UET+FGD)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. 5k val images, FCOS student ResNet-50 with UET on FGD, teacher FCOS ResNet-101, 24 epochs.
+  protocol_id: null
+  metric: ap
+  value: 42.9
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: Faster R-CNN-Res50 (UET+FGD)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. 5k val images, Faster R-CNN student ResNet-50 with UET on FGD, teacher Faster R-CNN ResNet-101, 24 epochs.
+  protocol_id: null
+  metric: ap
+  value: 40.8
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: RetinaNet-Res50 (UET+FGD)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. 5k val images, RetinaNet student ResNet-50 with UET on FGD, teacher RetinaNet ResNet-101, 24 epochs.
+  protocol_id: null
+  metric: ap
+  value: 39.9
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1, which carries the title Teaching with Uncertainty: Unleashing the Potential of Knowledge Distillation in Object Detection. Also reported and not recorded: AP50, AP75, AP by object size, ablations, other distillation methods with UET, lightweight and heterogeneous backbone students.'

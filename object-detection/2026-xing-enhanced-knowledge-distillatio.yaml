@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: Enhanced Knowledge Distillation for Detection Transformer via Teacher Prediction Refinement
+  authors:
+  - Yitong Xing
+  - Yuhao Cheng
+  - Yanping Li
+  - Yichao Yan
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2609.19964'
+method: TPRD
+taxonomy:
+  task: object-detection
+code: https://github.com/xingyitong1/TPRD
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: DINO R18 with KD-DETR and TPRD
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. DINO, student ResNet-18, teacher ResNet-50, KD-DETR distillation with TPRD.
+  protocol_id: null
+  metric: ap
+  value: 48.5
+  source: Table II
+  checked: false
+  notes: Mean over three seeds, standard deviation 0.16.
+- dataset: COCO
+  method: Deformable DETR R50 with KD-DETR and TPRD
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Deformable DETR, student ResNet-50, teacher ResNet-101, KD-DETR distillation with TPRD.
+  protocol_id: null
+  metric: ap
+  value: 47.1
+  source: Table II
+  checked: false
+  notes: Mean over three seeds, standard deviation 0.20.
+- dataset: COCO
+  method: RT-DETR R18 with KD-DETR and TPRD
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. RT-DETR, student ResNet-18, teacher ResNet-50, KD-DETR distillation with TPRD.
+  protocol_id: null
+  metric: ap
+  value: 46.9
+  source: Table II
+  checked: false
+  notes: Mean over three seeds, standard deviation 0.14.
+- dataset: COCO
+  method: Deformable DETR R18 with CLoCKDistill and TPRD
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Deformable DETR, student ResNet-18, teacher ResNet-50, CLoCKDistill distillation with TPRD.
+  protocol_id: null
+  metric: ap
+  value: 44.0
+  source: Table II
+  checked: false
+  notes: Mean over three seeds, standard deviation 0.19.
+notes: 'Read arXiv v1. The four best distilled students with TPRD are recorded; others exist in Table II, among them a Deformable DETR MobileNetV2 student that also reaches 44.0. Not recorded: teachers, students and baselines without TPRD, AP50, AP75, AP by size, the ablations of Tables III and V to VIII, and Pascal VOC.'

@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: Rethinking Features-Fused-Pyramid-Neck for Object Detection
+  authors:
+  - Hulin Li
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-72855-6_5
+  arxiv: '2505.12820'
+method: SYolo
+taxonomy:
+  task: object-detection
+code: https://github.com/AlanLi1997/rethinking-fpn
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: SYolo-n
+  protocol_stated: COCO val2017. Single scale. No extra data stated. 416 input size, SA neck, trained on train2017 without pretrained weights.
+  protocol_id: null
+  metric: ap
+  value: 35.9
+  source: Table 5
+  checked: false
+- dataset: COCO
+  method: SYolo-s
+  protocol_stated: COCO val2017. Single scale. No extra data stated. 640 input size, SA neck, trained on train2017 without pretrained weights.
+  protocol_id: null
+  metric: ap
+  value: 40.8
+  source: Table 5
+  checked: false
+- dataset: COCO
+  method: SYolo
+  protocol_stated: COCO val2017. Single scale. No extra data stated. 640 input size, SA neck, trained on train2017 without pretrained weights.
+  protocol_id: null
+  metric: ap
+  value: 53.1
+  source: Table 6
+  checked: false
+  notes: Table 3 gives 53.1 at confidence threshold 0.001 and 48.7 at 0.25.
+notes: 'Read arXiv v1. Not recorded: AP by object size, latency, the value at confidence threshold 0.25 (Table 3) and the Pascal VOC results (Tables 1, 2 and 4). The paper says that the code will be released at the recorded address.'

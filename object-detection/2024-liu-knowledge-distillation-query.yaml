@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: Knowledge Distillation via Query Selection for Detection Transformer
+  authors:
+  - Yi Liu
+  - Luting Wang
+  - Zongheng Tang
+  - Yue Liao
+  - Yifan Sun
+  - Lijun Zhang
+  - Si Liu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.06443'
+method: QSKD
+taxonomy:
+  task: object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: DINO ResNet-50 + QSKD (Swin-L teacher)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Student DINO ResNet-50, teacher DINO Swin-L, 900 queries, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 51.4
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: DINO ResNet-50 + QSKD (self-distillation)
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Student DINO ResNet-50, teacher DINO with the same ResNet-50 backbone, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 49.7
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: DINO ResNet-18 + QSKD
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Student DINO ResNet-18, teacher DINO ResNet-50, 900 queries, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 47.3
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: Conditional DETR ResNet-50 + QSKD
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Student Conditional DETR ResNet-50, teacher Conditional DETR ResNet-101, 300 queries, 50 epochs.
+  protocol_id: null
+  metric: ap
+  value: 43.7
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Further student models with lower AP (Conditional DETR and DAB DETR) are in Tables 2 and 3. AP50, AP75, AP by object size and the ablations in Tables 4 to 8 are not recorded.

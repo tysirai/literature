@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TinyFormer: Preserving Tiny Objects in YOLO-DETR Hybrid Real-time Detectors'
+  authors:
+  - Jun-Wei Hsieh
+  - Meng-Yu Kao
+  - Ghufron Wahyu Kurniawan
+  - Kuan-Chuan Peng
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.25046'
+method: TinyFormer
+taxonomy:
+  task: object-detection
+code: https://github.com/mmpmmpmmpjosh/TinyFormer
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: TinyFormer-XL-PBM
+  protocol_stated: 'COCO val2017. Single scale. Extra data: Objects365. DINOv3 ViT-B backbone, input 640x640, Objects365 pretraining 20 epochs, COCO finetuning 24 epochs.'
+  protocol_id: null
+  metric: ap
+  value: 62.5
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: TinyFormer-XL-PBM
+  protocol_stated: COCO val2017. Single scale. No extra data stated. DINOv3 ViT-B backbone, input 640x640, 58 epochs.
+  protocol_id: null
+  metric: ap
+  value: 60.6
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: TinyFormer-X-PBM
+  protocol_stated: 'COCO val2017. Single scale. Extra data: Objects365. DINOv3 ViT-S+ backbone, input 640x640, Objects365 pretraining 20 epochs, COCO finetuning 24 epochs.'
+  protocol_id: null
+  metric: ap
+  value: 60.2
+  source: Table 2
+  checked: false
+  notes: The text of Section 4.2 gives this value to TinyFormer-X.
+- dataset: COCO
+  method: TinyFormer-X-PBM
+  protocol_stated: COCO val2017. Single scale. No extra data stated. DINOv3 ViT-S+ backbone, input 640x640, 58 epochs.
+  protocol_id: null
+  metric: ap
+  value: 58.5
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: the smaller S, M and L variants and the X variant without PBM (Table 1), ablations, PBM added to RT-DETRv2-X and DEIM-X (Table 5), and VisDrone 2019. Table A1 gives the epochs per size (X and XL) and does not list PBM apart.'

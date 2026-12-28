@@ -1,0 +1,56 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SpikeDet: Better Firing Patterns for Accurate and Energy-Efficient Object Detection with Spiking Neural Networks'
+  authors:
+  - Yimeng Fan
+  - Changsong Liu
+  - Mingyang Li
+  - Dongze Liu
+  - Yuting Su
+  - Yanyan Liu
+  - Wei Zhang
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2501.15151'
+method: SpikeDet
+taxonomy:
+  task: object-detection
+code: https://github.com/yimeng-fan/SpikeDet
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: SpikeDet-L
+  protocol_stated: COCO val2017. Single scale. No extra data stated. SpikeDet-L, T x D 1x4, 640x640 training resolution, 400 epochs.
+  protocol_id: null
+  metric: ap
+  value: 49.6
+  source: Table VII
+  checked: false
+- dataset: COCO
+  method: SpikeDet-L
+  protocol_stated: COCO val2017. Multi-scale test. No extra data stated. SpikeDet-L, T x D 1x4, 640x640 training resolution, 400 epochs. Test with horizontal flip at scales 0.6, 1.0, 1.2, 1.5 and 1.8.
+  protocol_id: null
+  metric: ap
+  value: 51.4
+  source: Table VII
+  checked: false
+- dataset: COCO
+  method: SpikeDet-X
+  protocol_stated: COCO val2017. Single scale. No extra data stated. SpikeDet-X, T x D 1x8, 640x640 training resolution, 400 epochs.
+  protocol_id: null
+  metric: ap
+  value: 50.9
+  source: Table VII
+  checked: false
+- dataset: COCO
+  method: SpikeDet-X
+  protocol_stated: COCO val2017. Multi-scale test. No extra data stated. SpikeDet-X, T x D 1x8, 640x640 training resolution, 400 epochs. Test with horizontal flip at scales 0.6, 1.0, 1.2, 1.5 and 1.8.
+  protocol_id: null
+  metric: ap
+  value: 52.2
+  source: Table VII
+  checked: false
+notes: 'Read arXiv v6. SpikeDet-S and SpikeDet-M (single scale and multi-scale in Table VII) are not recorded because at most four variants are kept. Not recorded: AP50, AP75, AP by object size, energy, the ablation tables and the results on GEN1, URPC 2019, ExDARK and CrowdHuman. Table VII marks only the multi-scale results, the unmarked values are taken as single scale.'
