@@ -1,0 +1,38 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'No Time to Waste: Squeeze Time into Channel for Mobile Video Understanding'
+  authors:
+  - Yingjie Zhai
+  - Wenshuo Li
+  - Yehui Tang
+  - Xinghao Chen
+  - Yunhe Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.08344'
+  coverage: partial
+method: SqueezeTime
+taxonomy:
+  task: temporal-action-localization
+code: https://github.com/xinghaochen/SqueezeTime
+weights: null
+tysirai_model: null
+results:
+- dataset: THUMOS14
+  protocol_stated: 'Test set. tIoU 0.5. End-to-end training: SqueezeTime. AFSD framework without boundary refinement, mobile setting.'
+  protocol_id: null
+  metric: map
+  value: 34.8
+  source: Table 11
+  checked: false
+- dataset: THUMOS14
+  protocol_stated: 'Test set. Mean over tIoU 0.3 to 0.7. End-to-end training: SqueezeTime. AFSD framework without boundary refinement, mobile setting.'
+  protocol_id: null
+  metric: map
+  value: 32.7
+  source: Table 11
+  checked: false
+  notes: The five values of the row at tIoU 0.3 to 0.7 do not average to the printed 32.7.
+notes: Read arXiv v1. The part on temporal action localization is recorded (Table 11); action recognition and AVA2.1 spatio-temporal detection are not. In Table 11 the printed average of SqueezeTime does not match its five single values.

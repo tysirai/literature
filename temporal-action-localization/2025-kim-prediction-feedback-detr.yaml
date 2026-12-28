@@ -1,0 +1,50 @@
+schema: literature/1
+paper:
+  type: method
+  title: Prediction-Feedback DETR for Temporal Action Detection
+  authors:
+  - Jihwan Kim
+  - Miso Lee
+  - Cheol-Ho Cho
+  - Jihyun Lee
+  - Jae-Pil Heo
+  year: 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: null
+  arxiv: '2408.16729'
+method: Pred-DETR
+taxonomy:
+  task: temporal-action-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: THUMOS14
+  protocol_stated: 'Test set. tIoU 0.5. Features: I3D.'
+  protocol_id: null
+  metric: map
+  value: 64.6
+  source: Table 1
+  checked: false
+- dataset: THUMOS14
+  protocol_stated: 'Test set. Mean over tIoU 0.3 to 0.7. Features: I3D.'
+  protocol_id: null
+  metric: map
+  value: 61.6
+  source: Table 1
+  checked: false
+- dataset: THUMOS14
+  protocol_stated: 'Test set. tIoU 0.5. Features: VideoMAEv2-g.'
+  protocol_id: null
+  metric: map
+  value: 72.2
+  source: Table 1
+  checked: false
+- dataset: THUMOS14
+  protocol_stated: 'Test set. Mean over tIoU 0.3 to 0.7. Features: VideoMAEv2-g.'
+  protocol_id: null
+  metric: map
+  value: 68.5
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v3. The paper calls the 213 videos next to the 200 training videos the validation set, and they are recorded as the test set. The values on ActivityNet-1.3 (I3D: 54.17 at tIoU 0.5, average 36.00, and with UniFormer-v2 classification 58.38 and 38.62, Table 1) are not recorded, because the paper does not name the evaluated set. HACS, FineAction and the ablations are not recorded.'
