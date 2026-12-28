@@ -1,5 +1,6 @@
 """Self-check of tools/mirror.py without the Hub. Usage: python tools/test_mirror.py"""
 
+import hashlib
 import json
 import pathlib
 import tempfile
@@ -53,4 +54,17 @@ with tempfile.TemporaryDirectory() as tmp:
     mirror.stage(root, build, out)
     assert sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()) == [
         "LICENSE", "a-b/2020-x.yaml", "datasets.yaml", "schema/s.json", "tables/a-b.json", "tables/index.json", "template.yaml"]
+    mirror.write_manifest(out, "v2")
+    record = json.loads((out / "manifest.json").read_text("utf-8"))
+    assert record["version"] == "v2" and list(record["files"]) == ["tables/a-b.json", "tables/index.json"]
+    assert record["files"]["tables/a-b.json"] == hashlib.sha256(b"{}").hexdigest()
+
+mirror.check_next("v1", ["other"])
+mirror.check_next("v11", ["v9", "v10"])
+for version in ["v10", "v12", "11", "v011"]:  # published, skipped, and two that are no version
+    try:
+        mirror.check_next(version, ["v9", "v10"])
+    except SystemExit:
+        continue
+    raise AssertionError(version)
 print("ok")

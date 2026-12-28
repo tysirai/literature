@@ -135,7 +135,7 @@ uv run --no-project --with pyyaml python tools/find_new.py --days 30
 
 ## Status
 
-The repository contains the schema, the template, the checks, the topics of the table above, and the build of the tables. The tables are mirrored on the Hub as the dataset [tysirai/literature](https://huggingface.co/datasets/tysirai/literature) (the paper files and the built JSON; this repository stays the source); the mirror is updated after each merge. The `literature` tool of the TysirAI MCP server reads the tables, and a weekly search opens an issue with new candidate papers. Still open: the values are not yet checked by a person, and the age papers without an open full text have no values. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
+The repository contains the schema, the template, the checks, the topics of the table above, and the build of the tables. The tables are mirrored on the Hub as the dataset [tysirai/literature](https://huggingface.co/datasets/tysirai/literature) (the paper files and the built JSON; this repository stays the source); the mirror is updated after each merge. A version (`v1`, `v2`, ...) is a tag of the mirror that does not change, with the SHA-256 of every table in `manifest.json`; a maintainer makes one for each release of TysirAI, by running the Pages workflow with the next version. The `literature` tool of the TysirAI MCP server reads the tables, and a weekly search opens an issue with new candidate papers. Still open: the values are not yet checked by a person, and the age papers without an open full text have no values. The work is tracked in [tysirai/tysirai#462](https://github.com/tysirai/tysirai/issues/462).
 
 ## Contributing
 
