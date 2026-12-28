@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: comparative
+  title: On the Influence of Shape, Texture and Color for Learning Semantic Segmentation
+  authors:
+  - Annika Mütze
+  - Natalie Grabowsky
+  - Edgar Heinert
+  - Matthias Rottmann
+  - Hanno Gottschalk
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2410.14878'
+method: null
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/a-muetze/influence-of-shape-texture-color-learning-semseg
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: DeepLabV3
+  protocol_stated: Validation set. Test scale not stated. No pretraining. ResNet18 backbone, original RGB images (all cues), 200 epochs.
+  protocol_id: null
+  metric: miou
+  value: 65.22
+  source: Table II
+  checked: false
+  notes: Mean over random seeds, standard deviation 0.47.
+- dataset: Cityscapes
+  method: SegFormer-B1
+  protocol_stated: Validation set. Test scale not stated. No pretraining. B1 backbone, original RGB images (all cues), 170,000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 66.35
+  source: Table II
+  checked: false
+  notes: Mean over random seeds, standard deviation 0.29.
+notes: Read arXiv v2. The cue experts trained on reduced-cue images, the late fusion models, the layer and capacity studies, CARLA and PASCAL Context are not recorded. Only the two models trained on the original images are recorded.

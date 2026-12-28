@@ -1,0 +1,107 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Vision Transformers: From Semantic Segmentation to Dense Prediction'
+  authors:
+  - Li Zhang
+  - Jiachen Lu
+  - Sixiao Zheng
+  - Xinxuan Zhao
+  - Xiatian Zhu
+  - Yanwei Fu
+  - Tao Xiang
+  - Jianfeng Feng
+  - Philip H. S. Torr
+  year: 2024
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-024-02173-w
+  arxiv: null
+  coverage: partial
+method: SETR
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: SETR-MLA-BEiT
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-22K. ViT-Large backbone with BEiT pretraining (printed as 21K), crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 53.0
+  source: Table 5
+  checked: false
+- dataset: ADE20K
+  method: SETR-MLA-BEiT
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-22K. ViT-Large backbone with BEiT pretraining (printed as 21K), crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 53.1
+  source: Table 5
+  checked: false
+- dataset: ADE20K
+  method: SETR-PUP-BEiT
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-22K. ViT-Large backbone with BEiT pretraining (printed as 21K), crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 52.5
+  source: Table 5
+  checked: false
+- dataset: ADE20K
+  method: SETR-PUP-BEiT
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-22K. ViT-Large backbone with BEiT pretraining (printed as 21K), crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 52.7
+  source: Table 5
+  checked: false
+- dataset: Cityscapes
+  method: SETR-PUP-HLG-Large
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. HLG-Large backbone, SETR-PUP head, crop 768 x 768, schedule printed as 80k.
+  protocol_id: null
+  metric: miou
+  value: 82.9
+  source: Table 6
+  checked: false
+- dataset: Cityscapes
+  method: SETR-PUP-HLG-Med
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. HLG-Med backbone, SETR-PUP head, crop 768 x 768, schedule printed as 80k.
+  protocol_id: null
+  metric: miou
+  value: 82.5
+  source: Table 6
+  checked: false
+- dataset: Cityscapes
+  method: SETR-PUP
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-22K. ViT-Large backbone (printed as 21K), crop 768 x 768, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 82.2
+  source: Table 6
+  checked: false
+- dataset: Cityscapes
+  method: SETR-PUP-HLG-small
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. HLG-small backbone, SETR-PUP head, crop 768 x 768, schedule printed as 80k.
+  protocol_id: null
+  metric: miou
+  value: 81.8
+  source: Table 6
+  checked: false
+- dataset: Cityscapes
+  method: SETR-PUP
+  protocol_stated: Test set. Test scale not stated. Pretrained on ImageNet-22K. ViT-Large backbone, fine annotations, 100k iterations.
+  protocol_id: null
+  metric: miou
+  value: 81.08
+  source: Table 9
+  checked: false
+- dataset: Cityscapes
+  method: SETR-PUP
+  protocol_stated: Test set. Test scale not stated. Pretrained on ImageNet-22K. ViT-Large backbone, trained on fine and coarse annotated data.
+  protocol_id: null
+  metric: miou
+  value: 81.64
+  source: Table 9
+  checked: false
+notes: Read the open access copy of the publisher. Further SETR variants (DeiT, T-Base, T-Large without BEiT), the ablations of Tables 3 and 4, Pascal Context, image classification and detection are not recorded, and the ADE20K test server entry has no printed score. The HLG section says that segmentation uses 40K iterations and only single-scale inference on Cityscapes, while Table 6 labels the HLG rows 80k and MS.

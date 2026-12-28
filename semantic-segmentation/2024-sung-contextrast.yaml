@@ -1,0 +1,95 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Contextrast: Contextual Contrastive Learning for Semantic Segmentation'
+  authors:
+  - Changki Sung
+  - Wanhee Kim
+  - Jungho An
+  - Wooju Lee
+  - Hyungtae Lim
+  - Hyun Myung
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: null
+  arxiv: '2404.10633'
+method: Contextrast
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: DeepLabV3 + Contextrast
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet. D-ResNet-101 backbone, training crop 512 x 1024, 40K iterations, no extra training data.
+  protocol_id: null
+  metric: miou
+  value: 79.35
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: DeepLabV3 + Contextrast
+  protocol_stated: Test set. Single scale. Pretrained on ImageNet. D-ResNet-101 backbone, training crop 512 x 1024, 40K iterations, no extra training data.
+  protocol_id: null
+  metric: miou
+  value: 78.23
+  source: Table 3
+  checked: false
+- dataset: ADE20K
+  method: DeepLabV3 + Contextrast
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet. With flipping, D-ResNet-101 backbone, crop 512 x 512, 80K iterations, no extra training data.
+  protocol_id: null
+  metric: miou
+  value: 44.12
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: HRNet + Contextrast
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet. HRNetV2-W48 backbone, training crop 512 x 1024, 40K iterations, no extra training data.
+  protocol_id: null
+  metric: miou
+  value: 82.2
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: HRNet + Contextrast
+  protocol_stated: Test set. Single scale. Pretrained on ImageNet. HRNetV2-W48 backbone, training crop 512 x 1024, 40K iterations, no extra training data.
+  protocol_id: null
+  metric: miou
+  value: 80.39
+  source: Table 3
+  checked: false
+- dataset: ADE20K
+  method: HRNet + Contextrast
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet. With flipping, HRNetV2-W48 backbone, crop 512 x 512, 80K iterations, no extra training data.
+  protocol_id: null
+  metric: miou
+  value: 43.42
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: OCRNet + Contextrast
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet. HRNetV2-W48 backbone, training crop 512 x 1024, 40K iterations, no extra training data.
+  protocol_id: null
+  metric: miou
+  value: 81.94
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: OCRNet + Contextrast
+  protocol_stated: Test set. Single scale. Pretrained on ImageNet. HRNetV2-W48 backbone, training crop 512 x 1024, 40K iterations, no extra training data.
+  protocol_id: null
+  metric: miou
+  value: 81.94
+  source: Table 3
+  checked: false
+- dataset: ADE20K
+  method: OCRNet + Contextrast
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet. With flipping, HRNetV2-W48 backbone, crop 512 x 512, 80K iterations, no extra training data.
+  protocol_id: null
+  metric: miou
+  value: 43.84
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Not recorded: CamVid, COCO-Stuff, PASCAL-C, iIoU, category mIoU, boundary mIoU and the ablations of Tables 6 to 8. OCRNet with Contextrast has 81.94 both on the validation set (Table 2) and on the test set (Table 3). The split of ADE20K is taken from the sentence that the existing training and validation settings are followed.'

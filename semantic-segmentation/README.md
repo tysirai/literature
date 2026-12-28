@@ -1,6 +1,6 @@
 # Semantic segmentation
 
-Papers on the semantic segmentation of images, where a model gives a class from a fixed list to each pixel, and the results they report: 91 works (89 method papers, 2 dataset papers) and 382 values (167 on ADE20K, 215 on Cityscapes). 77 works have values; the other 14 are on the task and report only on other datasets, other measures or without the name of the split, as their notes say. No value is checked by a person yet.
+Papers on the semantic segmentation of images, where a model gives a class from a fixed list to each pixel, and the results they report: 172 works (167 method papers, 3 comparative studies, 2 dataset papers) and 637 values (285 on ADE20K, 352 on Cityscapes). 129 works have values; the other 43 are on the task and report only on other datasets, other measures or without the name of the split, as their notes say. No value is checked by a person yet.
 
 Two datasets and one metric are recorded: `miou`, the mean over the classes of the intersection over union of the pixel labels, in percent.
 
@@ -17,9 +17,14 @@ After these sentences come words of the paper on the backbone, the segmentation 
 
 Two values are comparable only when the dataset, the split, the test scale and the pretraining agree. A Cityscapes value with extra segmentation data (the coarse annotations, Mapillary Vistas) or with training on the validation set is not comparable with a value of a model that is trained on the fine training set only. A value at half resolution is not comparable with one at full resolution.
 
-Not recorded: pixel accuracy, frequency-weighted IoU, IoU per class, category IoU, boundary IoU and speed; the final score of the ADE20K challenge (a mean of two measures); Pascal VOC, Pascal Context, COCO-Stuff, Mapillary, CamVid and every other dataset; panoptic and instance segmentation; open-vocabulary and zero-shot segmentation; domain adaptation; semi-supervised, weakly supervised and few-shot settings; linear probing of a frozen backbone. A value is recorded only when the paper names the split, in the table, its caption or the text. A paragraph that describes only training and validation images of the dataset, without a test set, counts as naming the validation set; a paragraph that lists all three parts does not. A method paper has the values of its final models only, at most four for each dataset and split. When there are more, these are the best models; when single-scale and multi-scale values are both printed for these models, they are the two best models with both. A mean and a best value of several runs are both recorded, and the notes of the values say which is which.
+Not recorded: pixel accuracy, frequency-weighted IoU, IoU per class, category IoU, boundary IoU and speed; the final score of the ADE20K challenge (a mean of two measures); Pascal VOC, Pascal Context, COCO-Stuff, Mapillary, CamVid and every other dataset; panoptic and instance segmentation; open-vocabulary and zero-shot segmentation; domain adaptation; semi-supervised, weakly supervised and few-shot settings; linear probing of a frozen backbone. A value is recorded only when the paper names the split, in the table, its caption or the text. A paragraph that describes only training and validation images of the dataset, without a test set, counts as naming the validation set; a paragraph that lists all three parts does not. A figure that plots or repeats the value names its split, a figure that only shows sample images does not. A method paper has the values of its final models only, at most four for each dataset and split. When there are more, these are the best models; when single-scale and multi-scale values are both printed for these models, they are the two best models with both. A mean and a best value of several runs are both recorded, and the notes of the values say which is which.
 
-The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12-27): 3,335 titles after the removal of duplicates. The files are the best known methods of the task, then the most cited candidates, then recent ones of 2024 to 2026. For each paper the arXiv copy was read, which can differ from the published version; the notes name the version. What is missing: papers without an arXiv copy (they were not looked up elsewhere), most backbone papers with a part on ADE20K, and most papers of the last two years. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched.
+The papers were found in two passes:
+
+1. The first pass (2026-12-27) searched arXiv, Semantic Scholar, OpenAlex and Crossref: 3,335 titles after the removal of duplicates. Its files are the best known methods of the task, then the most cited candidates, then recent ones.
+2. The second pass (2026-12-28) searched arXiv and OpenAlex for papers of 2024 to 2026 and for papers with an open copy outside arXiv. Of 201 titles that fit the topic, 88 were read: first the ones with a named venue, then the ones that name the two datasets most often. 81 of them have a file here, and the other 7 are not on the task.
+
+For each paper the arXiv copy was read, or the open copy of the publisher when there is no arXiv copy. It can differ from the published version; the notes name the version. What is missing: 81 titles of the second pass that were not read, papers whose publisher refuses automated downloads (26 titles), and older papers without an arXiv copy. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched.
 
 | File | Type | Authors | Year | Method | Values | ADE20K | Cityscapes |
 |---|---|---|---|---|---|---|---|
@@ -94,23 +99,104 @@ The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12
 | [`2023-jain-semask`](2023-jain-semask.yaml) | method | Jain et al. | 2023 | SeMask | 8 | 4 | 4 |
 | [`2023-li-mask-dino`](2023-li-mask-dino.yaml) | method | Li et al. | 2023 | Mask DINO | 7 | 5 | 2 |
 | [`2023-li-uniformer`](2023-li-uniformer.yaml) | method | Li et al. | 2023 | UniFormer | 0 |  |  |
+| [`2023-lu-scaling-up-quantization`](2023-lu-scaling-up-quantization.yaml) | method | Lu et al. | 2023 | QA-BWNAS | 1 |  | 1 |
 | [`2023-wang-internimage`](2023-wang-internimage.yaml) | method | Wang et al. | 2023 | InternImage | 6 | 4 | 2 |
 | [`2023-woo-convnext-v2`](2023-woo-convnext-v2.yaml) | method | Woo et al. | 2023 | ConvNeXt V2 | 0 |  |  |
 | [`2023-xu-pidnet`](2023-xu-pidnet.yaml) | method | Xu et al. | 2023 | PIDNet | 8 |  | 8 |
+| [`2024-arulananth-urban-environments-leveraging`](2024-arulananth-urban-environments-leveraging.yaml) | method | Arulananth et al. | 2024 | U-Net | 0 |  |  |
+| [`2024-bi-method-road-scene`](2024-bi-method-road-scene.yaml) | method | Bi et al. | 2024 | improved DeeplabV3+ | 1 |  | 1 |
+| [`2024-chen-pelk`](2024-chen-pelk.yaml) | method | Chen et al. | 2024 | PeLK | 0 |  |  |
+| [`2024-das-mta-clip`](2024-das-mta-clip.yaml) | method | Das et al. | 2024 | MTA-CLIP | 8 | 4 | 4 |
+| [`2024-fan-scalekd`](2024-fan-scalekd.yaml) | method | Fan et al. | 2024 | ScaleKD | 0 |  |  |
+| [`2024-feng-multi-path-based`](2024-feng-multi-path-based.yaml) | method | Feng et al. | 2024 | MCAG | 0 |  |  |
+| [`2024-gormez-class-based-thresholding`](2024-gormez-class-based-thresholding.yaml) | method | Görmez and Koyuncu | 2024 | CBT | 0 |  |  |
+| [`2024-kang-metaseg`](2024-kang-metaseg.yaml) | method | Kang et al. | 2024 | MetaSeg | 0 |  |  |
+| [`2024-kim-densenets-reloaded`](2024-kim-densenets-reloaded.yaml) | method | Kim et al. | 2024 | RDNet | 0 |  |  |
+| [`2024-liang-relative-difficulty-distillati`](2024-liang-relative-difficulty-distillati.yaml) | method | Liang et al. | 2024 | RDD | 1 | 1 |  |
+| [`2024-liu-asymmetric-convolution-guided`](2024-liu-asymmetric-convolution-guided.yaml) | method | Liu et al. | 2024 | Asymmetric-convolution-guided multipath fusion network | 1 |  | 1 |
+| [`2024-liu-sparse-refinement-high`](2024-liu-sparse-refinement-high.yaml) | method | Liu et al. | 2024 | SparseRefine | 0 |  |  |
+| [`2024-mutze-influence-shape-texture`](2024-mutze-influence-shape-texture.yaml) | comparative | Mütze et al. | 2024 |  | 2 |  | 2 |
+| [`2024-ni-context-guided-spatial`](2024-ni-context-guided-spatial.yaml) | method | Ni et al. | 2024 | CGRSeg | 0 |  |  |
+| [`2024-qiu-make-strong-teacher`](2024-qiu-make-strong-teacher.yaml) | method | Qiu et al. | 2024 | LAD | 6 |  | 6 |
+| [`2024-salgado-global-average-feature`](2024-salgado-global-average-feature.yaml) | method | Salgado et al. | 2024 | CWFA | 8 | 4 | 4 |
 | [`2024-shi-transnext`](2024-shi-transnext.yaml) | method | Shi | 2024 | TransNeXt | 0 |  |  |
+| [`2024-sung-contextrast`](2024-sung-contextrast.yaml) | method | Sung et al. | 2024 | Contextrast | 9 | 3 | 6 |
+| [`2024-wang-deep-contextual-refinements`](2024-wang-deep-contextual-refinements.yaml) | method | Wang et al. | 2024 | SRM + CRM | 8 | 2 | 6 |
 | [`2024-wen-depict`](2024-wen-depict.yaml) | method | Wen and Li | 2024 | DEPICT | 6 | 4 | 2 |
+| [`2024-xu-haformer`](2024-xu-haformer.yaml) | method | Xu et al. | 2024 | HAFormer | 1 |  | 1 |
+| [`2024-xu-macformer`](2024-xu-macformer.yaml) | method | Xu et al. | 2024 | MacFormer | 0 |  |  |
+| [`2024-yan-multi-scale-representations`](2024-yan-multi-scale-representations.yaml) | method | Yan et al. | 2024 | VWFormer | 0 |  |  |
+| [`2024-yu-embedding-free-transformer`](2024-yu-embedding-free-transformer.yaml) | method | Yu et al. | 2024 | EDAFormer | 6 | 4 | 2 |
+| [`2024-zhang-vision-transformers`](2024-zhang-vision-transformers.yaml) | method | Zhang et al. | 2024 | SETR | 10 | 4 | 6 |
+| [`2024-zhou-attention-based-multi`](2024-zhou-attention-based-multi.yaml) | method | Zhou et al. | 2024 | AMKBANet | 0 |  |  |
 | [`2024-zhu-vim`](2024-zhu-vim.yaml) | method | Zhu et al. | 2024 | Vim | 2 | 2 |  |
 | [`2025-abid-contextformer`](2025-abid-contextformer.yaml) | method | Abid et al. | 2025 | ContextFormer | 6 | 4 | 2 |
+| [`2025-abid-lemore`](2025-abid-lemore.yaml) | method | Abid et al. | 2025 | LeMoRe | 3 | 2 | 1 |
+| [`2025-ali-cosnet`](2025-ali-cosnet.yaml) | method | Ali et al. | 2025 | COSNet | 2 | 2 |  |
 | [`2025-chen-sfm`](2025-chen-sfm.yaml) | method | Chen et al. | 2025 | SFM | 6 | 2 | 4 |
 | [`2025-fu-segman`](2025-fu-segman.yaml) | method | Fu et al. | 2025 | SegMAN | 0 |  |  |
 | [`2025-hatamizadeh-mambavision`](2025-hatamizadeh-mambavision.yaml) | method | Hatamizadeh and Kautz | 2025 | MambaVision | 0 |  |  |
+| [`2025-hosseini-fpga-autonomous-vehicles`](2025-hosseini-fpga-autonomous-vehicles.yaml) | method | Hosseini and Mirzakuchaki | 2025 | Quantized LMIINet | 1 |  | 1 |
 | [`2025-huang-bevanet`](2025-huang-bevanet.yaml) | method | Huang et al. | 2025 | BEVANet | 1 |  | 1 |
+| [`2025-jajal-token-turing-machines`](2025-jajal-token-turing-machines.yaml) | method | Jajal et al. | 2025 | ViTTM | 0 |  |  |
+| [`2025-karine-i2ckd`](2025-karine-i2ckd.yaml) | method | Karine et al. | 2025 | I2CKD | 6 |  | 6 |
 | [`2025-kerssies-eomt`](2025-kerssies-eomt.yaml) | method | Kerssies et al. | 2025 | EoMT | 2 | 1 | 1 |
+| [`2025-lei-benet`](2025-lei-benet.yaml) | method | Lei et al. | 2025 | BENet | 2 |  | 2 |
 | [`2025-lei-spike2former`](2025-lei-spike2former.yaml) | method | Lei et al. | 2025 | Spike2Former | 2 | 1 | 1 |
+| [`2025-li-based-improved-deeplabv3`](2025-li-based-improved-deeplabv3.yaml) | method | Li et al. | 2025 | Improved DeepLabv3+ | 1 | 1 |  |
+| [`2025-li-segret`](2025-li-segret.yaml) | method | Li et al. | 2025 | SegRet | 4 | 4 |  |
+| [`2025-liu-large-kernel-convolutional`](2025-liu-large-kernel-convolutional.yaml) | method | Liu et al. | 2025 | LKNTNet | 1 |  | 1 |
+| [`2025-patel-ad-sam`](2025-patel-ad-sam.yaml) | method | Patel et al. | 2025 | AD-SAM | 1 |  | 1 |
+| [`2025-quetin-beyond-the-encoder`](2025-quetin-beyond-the-encoder.yaml) | method | Quetin et al. | 2025 | DeCon | 8 | 4 | 4 |
+| [`2025-sahragard-advancing-enhanced-unet`](2025-sahragard-advancing-enhanced-unet.yaml) | method | Sahragard et al. | 2025 | UNet-IR-AASPP-LKA | 0 |  |  |
+| [`2025-sahragard-deep-based-approach`](2025-sahragard-deep-based-approach.yaml) | method | Sahragard et al. | 2025 | Unet_R+ECA_ASPP+PSA | 0 |  |  |
+| [`2025-shaker-groupmamba`](2025-shaker-groupmamba.yaml) | method | Shaker et al. | 2025 | GroupMamba | 0 |  |  |
+| [`2025-song-road-scene-based`](2025-song-road-scene-based.yaml) | method | Song et al. | 2025 | MPNet | 1 |  | 1 |
+| [`2025-tang-classifier-enhancement-extende`](2025-tang-classifier-enhancement-extende.yaml) | method | Tang et al. | 2025 | ECAC | 4 | 4 |  |
+| [`2025-tian-framework-attention-driven`](2025-tian-framework-attention-driven.yaml) | method | Tian et al. | 2025 | DriveSegNet | 4 |  | 4 |
+| [`2025-wang-cgmiseg`](2025-wang-cgmiseg.yaml) | method | Wang et al. | 2025 | CGMISeg | 3 | 3 |  |
 | [`2025-wang-uniconvnet`](2025-wang-uniconvnet.yaml) | method | Wang and Xi | 2025 | UniConvNet | 4 | 4 |  |
+| [`2025-wei-mcdcnet`](2025-wei-mcdcnet.yaml) | method | Wei et al. | 2025 | MCDCNet | 2 | 1 | 1 |
 | [`2025-xu-s2aformer`](2025-xu-s2aformer.yaml) | method | Xu et al. | 2025 | S2AFormer | 4 | 4 |  |
 | [`2025-yang-gcnet`](2025-yang-gcnet.yaml) | method | Yang et al. | 2025 | GCNet | 3 |  | 3 |
+| [`2025-ye-dual-attention-dual`](2025-ye-dual-attention-dual.yaml) | method | Ye and Xue | 2025 | DADNet | 2 |  | 2 |
+| [`2025-yu-brain-inspired-stepwise`](2025-yu-brain-inspired-stepwise.yaml) | method | Yu et al. | 2025 | SPM | 3 | 3 |  |
+| [`2025-yu-hierarchical-region-level`](2025-yu-hierarchical-region-level.yaml) | method | Yu et al. | 2025 | HRDKD | 6 | 2 | 4 |
+| [`2025-zhang-2dmamba`](2025-zhang-2dmamba.yaml) | method | Zhang et al. | 2025 | 2DVMamba | 0 |  |  |
 | [`2025-zhang-offseg`](2025-zhang-offseg.yaml) | method | Zhang et al. | 2025 | OffSeg | 0 |  |  |
+| [`2025-zheng-iformer`](2025-zheng-iformer.yaml) | method | Zheng | 2025 | iFormer | 0 |  |  |
+| [`2026-abid-when-simplicity-wins`](2026-abid-when-simplicity-wins.yaml) | method | Abid et al. | 2026 | SiConMo | 6 | 4 | 2 |
+| [`2026-ali-surprising-effectiveness-canon`](2026-ali-surprising-effectiveness-canon.yaml) | comparative | Ali et al. | 2026 |  | 14 | 7 | 7 |
+| [`2026-bartels-region-interest-warping`](2026-bartels-region-interest-warping.yaml) | method | Bartels et al. | 2026 | HWarp+ | 4 |  | 4 |
+| [`2026-bartels-staticsegformer`](2026-bartels-staticsegformer.yaml) | method | Bartels et al. | 2026 | StaticSegFormer | 8 | 4 | 4 |
+| [`2026-basu-optimizing-against-infeasible`](2026-basu-optimizing-against-infeasible.yaml) | method | Basu et al. | 2026 | InSeIn | 12 | 4 | 8 |
+| [`2026-bercy-decoder-agnostic-token`](2026-bercy-decoder-agnostic-token.yaml) | method | Bercy et al. | 2026 | G2TM | 8 | 4 | 4 |
+| [`2026-chan-breaking-the-resource-wall`](2026-chan-breaking-the-resource-wall.yaml) | method | Chan et al. | 2026 | DGM-Net | 7 | 1 | 6 |
+| [`2026-chan-reload-mamba`](2026-chan-reload-mamba.yaml) | method | Chan et al. | 2026 | Reload-Mamba | 3 | 2 | 1 |
+| [`2026-cheng-cross-layer-attentive`](2026-cheng-cross-layer-attentive.yaml) | method | Cheng et al. | 2026 | GAIN | 5 | 1 | 4 |
+| [`2026-du-ecmnet`](2026-du-ecmnet.yaml) | method | Du et al. | 2026 | ECMNet | 1 |  | 1 |
+| [`2026-fuller-thicker-and-quicker`](2026-fuller-thicker-and-quicker.yaml) | method | Fuller et al. | 2026 | Jumbo | 0 |  |  |
+| [`2026-gupta-hierarchical-patch-splitting`](2026-gupta-hierarchical-patch-splitting.yaml) | method | Gupta et al. | 2026 | SPLIT | 0 |  |  |
 | [`2026-hagerman-arta`](2026-hagerman-arta.yaml) | method | Hagerman et al. | 2026 | ARTA | 8 | 4 | 4 |
+| [`2026-hajimiri-locality-attending-transformer`](2026-hajimiri-locality-attending-transformer.yaml) | method | Hajimiri et al. | 2026 | LocAtViT | 0 |  |  |
+| [`2026-kang-cross-stage-attention`](2026-kang-cross-stage-attention.yaml) | method | Kang | 2026 | CSAP | 2 | 1 | 1 |
+| [`2026-khan-bisegunet`](2026-khan-bisegunet.yaml) | method | Khan et al. | 2026 | BiSegUNet | 0 |  |  |
+| [`2026-li-ifan`](2026-li-ifan.yaml) | method | Li et al. | 2026 | iFAN | 4 | 2 | 2 |
+| [`2026-li-scfi-eseg`](2026-li-scfi-eseg.yaml) | method | Li et al. | 2026 | SCFI-ESeg | 2 | 2 |  |
+| [`2026-nguyen-when-token-compression-breaks`](2026-nguyen-when-token-compression-breaks.yaml) | comparative | Nguyen and Cheung | 2026 |  | 30 | 15 | 15 |
+| [`2026-rave-mpm`](2026-rave-mpm.yaml) | method | Ravé et al. | 2026 | MPM | 0 |  |  |
+| [`2026-roberts-region-aware-squeeze`](2026-roberts-region-aware-squeeze.yaml) | method | Roberts et al. | 2026 | Region-aware Squeeze-and-Excitation | 4 | 4 |  |
 | [`2026-shahabodini-vit-p`](2026-shahabodini-vit-p.yaml) | method | Shahabodini et al. | 2026 | ViT-P | 8 | 4 | 4 |
+| [`2026-song-wbmm`](2026-song-wbmm.yaml) | method | Song et al. | 2026 | WBMM | 4 | 4 |  |
+| [`2026-wang-activation-free-backbones`](2026-wang-activation-free-backbones.yaml) | method | Wang et al. | 2026 | PolyNeXt | 0 |  |  |
+| [`2026-wang-memory-as-the-backbone`](2026-wang-memory-as-the-backbone.yaml) | method | Wang et al. | 2026 | DuSAM | 4 | 4 |  |
 | [`2026-xu-scaseg`](2026-xu-scaseg.yaml) | method | Xu et al. | 2026 | SCASeg | 0 |  |  |
+| [`2026-yang-cirkdv2`](2026-yang-cirkdv2.yaml) | method | Yang et al. | 2026 | CIRKDV2 | 8 | 4 | 4 |
+| [`2026-yang-fgd2hf`](2026-yang-fgd2hf.yaml) | method | Yang et al. | 2026 | FGD2HF | 0 |  |  |
+| [`2026-yu-discrepancy-guided-boundary`](2026-yu-discrepancy-guided-boundary.yaml) | method | Yu et al. | 2026 | Discrepancy-guided boundary detail enhancement network | 0 |  |  |
+| [`2026-yu-hyctas`](2026-yu-hyctas.yaml) | method | Yu et al. | 2026 | HyCTAS | 7 | 1 | 6 |
+| [`2027-cao-putting-registers-to-work`](2027-cao-putting-registers-to-work.yaml) | method | Cao et al. | 2027 | TAP | 2 | 2 |  |
+| [`2027-lee-soft-mixture-of-recursions`](2027-lee-soft-mixture-of-recursions.yaml) | method | Lee and Park | 2027 | SR-ViT | 4 | 4 |  |
+| [`2027-safdar-case-axis-decoupled`](2027-safdar-case-axis-decoupled.yaml) | method | Safdar and Saadeldin | 2027 | ADViT | 0 |  |  |
+| [`2027-song-ragc`](2027-song-ragc.yaml) | method | Song et al. | 2027 | RAGC | 0 |  |  |
+| [`2027-yu-lol`](2027-yu-lol.yaml) | method | Yu et al. | 2027 | LOL | 0 |  |  |

@@ -1,0 +1,70 @@
+schema: literature/1
+paper:
+  type: method
+  title: Hierarchical Region-level Decoupling Knowledge Distillation for semantic segmentation
+  authors:
+  - Xiangchun Yu
+  - Huofa Liu
+  - Dingwen Zhang
+  - Jianqing Wu
+  - Jian Zheng
+  year: 2025
+  venue: Multimedia Systems
+  doi: 10.1007/s00530-024-01596-2
+  arxiv: null
+method: HRDKD
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: HRDKD DeepLabV3+-R18
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. DeepLabV3+ ResNet-18 student, teacher DeepLabV3+ ResNet-101, crop 512 x 1024, 40k iterations.
+  protocol_id: null
+  metric: miou
+  value: 77.1
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: RDKD DeepLabV3+-R18
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. DeepLabV3+ ResNet-18 student, teacher DeepLabV3+ ResNet-101, crop 512 x 1024, 40k iterations.
+  protocol_id: null
+  metric: miou
+  value: 76.86
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: HRDKD PSPNet-R18
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. PSPNet ResNet-18 student, teacher DeepLabV3+ ResNet-101, crop 512 x 1024, 40k iterations.
+  protocol_id: null
+  metric: miou
+  value: 75.01
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: RDKD PSPNet-R18
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. PSPNet ResNet-18 student, teacher DeepLabV3+ ResNet-101, crop 512 x 1024, 40k iterations.
+  protocol_id: null
+  metric: miou
+  value: 74.93
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: HRDKD DeepLabV3+-R18
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. DeepLabV3+ ResNet-18 student, teacher DeepLabV3+ ResNet-101, crop 512 x 512, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 35.87
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: RDKD DeepLabV3+-R18
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. DeepLabV3+ ResNet-18 student, teacher DeepLabV3+ ResNet-101, crop 512 x 512, 80k iterations.
+  protocol_id: null
+  metric: miou
+  value: 34.17
+  source: Table 2
+  checked: false
+notes: 'Read the Research Square preprint v1 (10.21203/rs.3.rs-4528866/v1) of the journal article. Not recorded: the DeepLabV3+ ShuffleNetV2 students on Cityscapes (73.48 with RDKD, 73.27 with HRDKD), Pascal VOC, COCO-Stuff164k and the medical datasets. Section 5.2 says the best competitor on ADE20K is CWD, while Table 2 gives the best competing value, 33.81, in the DIST row.'

@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'I2CKD : Intra- and inter-class knowledge distillation for semantic segmentation'
+  authors:
+  - Ayoub Karine
+  - Thibault Napoléon
+  - Maher Jridi
+  year: 2025
+  venue: Neurocomputing
+  doi: 10.1016/j.neucom.2025.130791
+  arxiv: '2403.18490'
+method: I2CKD
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: DL-R18
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. student DeepLabV3-R18, teacher DeepLabV3-R101, crop 512 x 1024, 40000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 76.07
+  source: Table 2
+  checked: false
+  notes: The ablation in Table 1 gives 76.03 for the full loss on the validation set.
+- dataset: Cityscapes
+  method: DL-R18
+  protocol_stated: Test set. Test scale not stated. Pretrained on ImageNet. student DeepLabV3-R18, teacher DeepLabV3-R101, crop 512 x 1024, 40000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 74.66
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: DL-R18*
+  protocol_stated: Validation set. Test scale not stated. No pretraining. student DeepLabV3-R18 trained from scratch, teacher DeepLabV3-R101, crop 512 x 1024, 40000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 73.11
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: DL-R18*
+  protocol_stated: Test set. Test scale not stated. No pretraining. student DeepLabV3-R18 trained from scratch, teacher DeepLabV3-R101, crop 512 x 1024, 40000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 71.75
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: PSPNet-R18
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet. student PSPNet-R18, teacher DeepLabV3-R101, crop 512 x 1024, 40000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 74.43
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: PSPNet-R18
+  protocol_stated: Test set. Test scale not stated. Pretrained on ImageNet. student PSPNet-R18, teacher DeepLabV3-R101, crop 512 x 1024, 40000 iterations.
+  protocol_id: null
+  metric: miou
+  value: 73.97
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. The teacher, the students without distillation, the other distillation methods, the ablation, Pascal VOC and CamVid are not recorded. Table 1 gives 76.03 for the DeepLabV3-R18 student with all losses, while Table 2 gives 76.07.

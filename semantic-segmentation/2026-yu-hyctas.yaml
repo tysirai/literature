@@ -1,0 +1,82 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'HyCTAS: Multi-objective hybrid convolution-transformer architecture search for real-time image segmentation'
+  authors:
+  - Hongyuan Yu
+  - Cheng Wan
+  - Xiyang Dai
+  - Mengchen Liu
+  - Dongdong Chen
+  - Bin Xiao
+  - Yan Huang
+  - Yuan Lu
+  - Liang Wang
+  year: 2026
+  venue: Neurocomputing
+  doi: 10.1016/j.neucom.2025.131909
+  arxiv: '2403.10413'
+method: HyCTAS
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/MarvinYu1995/HyCTAS
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: HyCTAS-S
+  protocol_stated: Validation set. Single scale. No pretraining. Trained from scratch on the training set only, input 1024 x 2048, training crop 512 x 1024.
+  protocol_id: null
+  metric: miou
+  value: 72.3
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: HyCTAS-S
+  protocol_stated: Test set. Single scale. No pretraining. Trained from scratch on the training set only, input 1024 x 2048, training crop 512 x 1024.
+  protocol_id: null
+  metric: miou
+  value: 73.0
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: HyCTAS-M
+  protocol_stated: Validation set. Single scale. No pretraining. Trained from scratch on the training set only, input 1024 x 2048, training crop 512 x 1024.
+  protocol_id: null
+  metric: miou
+  value: 77.1
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: HyCTAS-M
+  protocol_stated: Test set. Single scale. No pretraining. Trained from scratch on the training set only, input 1024 x 2048, training crop 512 x 1024.
+  protocol_id: null
+  metric: miou
+  value: 75.7
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: HyCTAS-L
+  protocol_stated: Validation set. Single scale. No pretraining. Trained from scratch on the training set only, input 1024 x 2048, training crop 512 x 1024.
+  protocol_id: null
+  metric: miou
+  value: 80.9
+  source: Table 2
+  checked: false
+- dataset: Cityscapes
+  method: HyCTAS-L
+  protocol_stated: Test set. Single scale. No pretraining. Trained from scratch on the training set only, input 1024 x 2048, training crop 512 x 1024.
+  protocol_id: null
+  metric: miou
+  value: 79.4
+  source: Table 2
+  checked: false
+- dataset: ADE20K
+  method: HyCTAS-L
+  protocol_stated: Validation set. Single scale. No pretraining. Trained from scratch, HyCTAS-L encoder, image resolution 640 x 640.
+  protocol_id: null
+  metric: miou
+  value: 44.9
+  source: Table 4
+  checked: false
+notes: 'Read arXiv v3. Not recorded: COCO panoptic results, the panoptic-trained HyCTAS-L of Table 3 (Cityscapes validation mIoU 81.3, and 81.8 with multi-scale and flipping) and the ablations of Tables 6 to 8. The text says HyCTAS-M is 3.8% above FasterSeg on the Cityscapes validation set, while Table 2 gives 77.1 and 73.1.'

@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cross-Layer Attentive Feature Upsampling for Low-latency Semantic Segmentation
+  authors:
+  - Tianheng Cheng
+  - Xinggang Wang
+  - Junchao Liao
+  - Wenyu Liu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2601.01167'
+method: GAIN
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/hustvl/simpleseg
+weights: https://github.com/hustvl/simpleseg
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: GAIN ResNet-18
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet. ResNet-18 backbone, crop 1024 x 1024, 80k iterations, input 1024 x 2048.
+  protocol_id: null
+  metric: miou
+  value: 78.8
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: GAIN ResNet-18
+  protocol_stated: Test set. Single scale. Pretrained on ImageNet. ResNet-18 backbone, crop 1024 x 1024, 80k iterations, input 1024 x 2048.
+  protocol_id: null
+  metric: miou
+  value: 78.2
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: GAIN DF-2
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet. DF-2 backbone, crop 1024 x 1024, 80k iterations, input 1024 x 2048.
+  protocol_id: null
+  metric: miou
+  value: 78.3
+  source: Table 1
+  checked: false
+- dataset: Cityscapes
+  method: GAIN DF-2
+  protocol_stated: Test set. Single scale. Pretrained on ImageNet. DF-2 backbone, crop 1024 x 1024, 80k iterations, input 1024 x 2048.
+  protocol_id: null
+  metric: miou
+  value: 77.9
+  source: Table 1
+  checked: false
+- dataset: ADE20K
+  method: GAIN ResNet-18
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet. ResNet-18 backbone, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 39.12
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v1. Not recorded: CamVid, PASCAL Context, speed and the ablations. The text gives 39.1 on ADE20K where Table 3 gives 39.12.'

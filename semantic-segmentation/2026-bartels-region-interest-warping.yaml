@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Region-of-Interest Warping for Efficient Semantic Segmentation of Driving Scenes
+  authors:
+  - Timo Bartels
+  - Danish Nazir
+  - Jan Piewek
+  - Thorsten Bagdonat
+  - Tim Fingscheidt
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.28637'
+method: HWarp+
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Cityscapes
+  method: HWarp+ SegFormer MiT-B2
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. SegFormer MiT-B2, warped input 1696 x 736, second fine-tuning on warped images, mean of three models.
+  protocol_id: null
+  metric: miou
+  value: 80.5
+  source: Table 1
+  checked: false
+  notes: Mean of three models, 95% confidence interval 0.1.
+- dataset: Cityscapes
+  method: HWarp+ PSPNet ResNet101
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. PSPNet ResNet101, warped input 1696 x 768, second fine-tuning on warped images, mean of three models.
+  protocol_id: null
+  metric: miou
+  value: 78.8
+  source: Table 1
+  checked: false
+  notes: Mean of three models, 95% confidence interval 0.6.
+- dataset: Cityscapes
+  method: HWarp+ DeepLabV3 ResNet101
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. DeepLabV3 ResNet101, warped input 1696 x 768, second fine-tuning on warped images, mean of three models.
+  protocol_id: null
+  metric: miou
+  value: 78.6
+  source: Table 1
+  checked: false
+  notes: Mean of three models, 95% confidence interval 0.1.
+- dataset: Cityscapes
+  method: HWarp+ SegFormer MiT-B0
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. SegFormer MiT-B0, warped input 1504 x 704, second fine-tuning on warped images, mean of three models.
+  protocol_id: null
+  metric: miou
+  value: 75.4
+  source: Table 1
+  checked: false
+  notes: Mean of three models, 95% confidence interval 0.6.
+notes: Read arXiv v1. HWarp+ on BiSeNet ResNet18 (73.6) is left out by the limit of four variants, and HWarp applied only at inference is not recorded. KITTI, A2D2, the figures, object detection and panoptic segmentation are not recorded.

@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Decoder-Agnostic Token Merging for Vision Transformers: A Systematic Study of G2TM'
+  authors:
+  - Victor Bercy
+  - Martyna Poreba
+  - Michal Szczepanski
+  - Samia Bouchafa
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2609.18279'
+method: G2TM
+taxonomy:
+  task: semantic-segmentation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: EoMT-L + G2TM†@2
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Encoder with AugReg pre-trained weights, data not named. ViT-L, token merging G2TM at block 2 with threshold curriculum, images 512 x 512.
+  protocol_id: null
+  metric: miou
+  value: 52.2
+  source: Table 3
+  checked: false
+- dataset: ADE20K
+  method: EoMT-L + G2TM@1
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Encoder with AugReg pre-trained weights, data not named. ViT-L, token merging G2TM at block 1, images 512 x 512.
+  protocol_id: null
+  metric: miou
+  value: 52.0
+  source: Table 3
+  checked: false
+- dataset: ADE20K
+  method: Seg-L Mask Transformer + G2TM@1
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Encoder with AugReg pre-trained weights, data not named. Segmenter ViT-L, Mask Transformer decoder, G2TM at block 1, images 512 x 512.
+  protocol_id: null
+  metric: miou
+  value: 52.0
+  source: Table 3
+  checked: false
+- dataset: ADE20K
+  method: SETR-L Naive + G2TM@1
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Encoder with AugReg pre-trained weights, data not named. SETR ViT-L, Naive decoder, token merging G2TM at block 1, images 512 x 512.
+  protocol_id: null
+  metric: miou
+  value: 51.8
+  source: Table 3
+  checked: false
+- dataset: Cityscapes
+  method: Seg-L + G2TM†@2
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Encoder with AugReg pre-trained weights, data not named. Segmenter ViT-L, Mask Transformer decoder, G2TM at block 2, 768 x 768.
+  protocol_id: null
+  metric: miou
+  value: 76.8
+  source: Table 10
+  checked: false
+- dataset: Cityscapes
+  method: Seg-S + G2TM†@2
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Encoder with AugReg pre-trained weights, data not named. Segmenter ViT-S, Mask Transformer decoder, G2TM at block 2, 768 x 768.
+  protocol_id: null
+  metric: miou
+  value: 76.2
+  source: Table 10
+  checked: false
+- dataset: Cityscapes
+  method: Seg-B + G2TM†@2
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Encoder with AugReg pre-trained weights, data not named. Segmenter ViT-B, Mask Transformer decoder, G2TM at block 2, 768 x 768.
+  protocol_id: null
+  metric: miou
+  value: 76.0
+  source: Table 10
+  checked: false
+- dataset: Cityscapes
+  method: Seg-S + G2TM†@2
+  protocol_stated: Validation set. Test scale not stated. Pretraining not stated. Encoder with AugReg pre-trained weights, data not named. Segmenter ViT-S, Mask Transformer decoder, G2TM at block 2, 1024 x 1024.
+  protocol_id: null
+  metric: miou
+  value: 75.4
+  source: Table 11
+  checked: false
+notes: Read arXiv v3. Only the four best models with G2TM are recorded for each dataset; further variants, the off-the-shelf rows (Table 8), the pre-training ablation with DINOv2 (Table 9, up to 56.7 on ADE20K), proportional attention and ImageNet classification are not recorded.

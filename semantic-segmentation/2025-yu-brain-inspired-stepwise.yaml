@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Brain-Inspired Stepwise Patch Merging for Vision Transformers
+  authors:
+  - Yonghao Yu
+  - Dongcheng Zhao
+  - Guobin Shen
+  - Yiting Dong
+  - Yi Zeng
+  year: 2025
+  venue: International Joint Conference on Artificial Intelligence (IJCAI)
+  doi: null
+  arxiv: '2409.06963'
+  coverage: partial
+method: SPM
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/Yonghao-Yu/StepwisePatchMerging
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: PVT-Tiny (SPM)
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. PVT-Tiny backbone with SPM, Semantic FPN head, crop 512 x 512, 40k iterations, test images rescaled to a shorter side of 512.
+  protocol_id: null
+  metric: miou
+  value: 41.5
+  source: Table 3
+  checked: false
+- dataset: ADE20K
+  method: PVT-Small (SPM)
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. PVT-Small backbone with SPM, Semantic FPN head, crop 512 x 512, 40k iterations, test images rescaled to a shorter side of 512.
+  protocol_id: null
+  metric: miou
+  value: 45.9
+  source: Table 3
+  checked: false
+- dataset: ADE20K
+  method: PVT-Medium (SPM)
+  protocol_stated: Validation set. Test scale not stated. Pretrained on ImageNet-1K. PVT-Medium backbone with SPM, Semantic FPN head, crop 512 x 512, 40k iterations, test images rescaled to a shorter side of 512.
+  protocol_id: null
+  metric: miou
+  value: 45.3
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Only the ADE20K part of this backbone paper is recorded; ImageNet-1K and COCO results are not. The text speaks of the Tiny, Small and Large models, while Table 3 lists Tiny, Small and Medium.

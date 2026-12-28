@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'WBMM: Windowed Batch Matrix Multiplication for Efficient Large Receptive Field Convolution'
+  authors:
+  - Wan Song
+  - Wei Zhou
+  - Rui Wang
+  - Jun Yu
+  - Toru Kurihara
+  - Jiajia Xu
+  - Shu Zhan
+  year: 2026
+  venue: International Conference on Machine Learning (ICML)
+  doi: null
+  arxiv: '2607.02097'
+  coverage: partial
+method: WBMM
+taxonomy:
+  task: semantic-segmentation
+code: https://github.com/wansong-s/WBMM
+weights: null
+tysirai_model: null
+results:
+- dataset: ADE20K
+  method: WBMM-S (Hier)
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. WBMM-S backbone with hierarchical reparameterization with UPerNet, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 50.6
+  source: Table 6
+  checked: false
+- dataset: ADE20K
+  method: WBMM-S (Hier)
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. WBMM-S backbone with hierarchical reparameterization with UPerNet, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 51.2
+  source: Table 6
+  checked: false
+- dataset: ADE20K
+  method: WBMM-S (7 × 7)
+  protocol_stated: Validation set. Single scale. Pretrained on ImageNet-1K. WBMM-S backbone with 7 x 7 windows with UPerNet, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 50.2
+  source: Table 6
+  checked: false
+- dataset: ADE20K
+  method: WBMM-S (7 × 7)
+  protocol_stated: Validation set. Multi-scale test. Pretrained on ImageNet-1K. WBMM-S backbone with 7 x 7 windows with UPerNet, crop 512 x 512, 160k iterations.
+  protocol_id: null
+  metric: miou
+  value: 50.5
+  source: Table 6
+  checked: false
+notes: Read arXiv v2. Only the ADE20K part is taken from this backbone paper. The WBMM-T variants of Table 6, the ablations of Tables 4, 8, 10 and 12, and the ImageNet and COCO results are not recorded.
