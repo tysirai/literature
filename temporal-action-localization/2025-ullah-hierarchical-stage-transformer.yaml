@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Hierarchical Multi-Stage Transformer Architecture for Context-Aware Temporal Action Localization
+  authors:
+  - Hayat Ullah
+  - Arslan Munir
+  - Oliver Nina
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.06411'
+method: PCL-Former
+taxonomy:
+  task: temporal-action-localization
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: THUMOS14
+  method: PCL-Former (TSN)
+  protocol_stated: 'Test set. tIoU 0.5. Features: TSN. RGB only.'
+  protocol_id: null
+  metric: map
+  value: 75.3
+  source: Table 1
+  checked: false
+- dataset: THUMOS14
+  method: PCL-Former (I3D)
+  protocol_stated: 'Test set. tIoU 0.5. Features: I3D. RGB only.'
+  protocol_id: null
+  metric: map
+  value: 77.2
+  source: Table 1
+  checked: false
+- dataset: ActivityNet-1.3
+  method: PCL-Former (TSN)
+  protocol_stated: 'Validation set. tIoU 0.5. Features: TSN. RGB only.'
+  protocol_id: null
+  metric: map
+  value: 55.7
+  source: Table 1
+  checked: false
+  notes: Section 4.3 says that the model is trained on ActivityNet-1.3 with the I3D backbone only, while Table 1 also has a TSN row with ActivityNet-1.3 values.
+- dataset: ActivityNet-1.3
+  method: PCL-Former (I3D)
+  protocol_stated: 'Validation set. tIoU 0.5. Features: I3D. RGB only.'
+  protocol_id: null
+  metric: map
+  value: 56.3
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v2. The averages of Table 1 are not recorded: on THUMOS14 they are over tIoU 0.1 to 0.7, and on ActivityNet-1.3 (37.6 TSN, 38.6 I3D) the paper states only the thresholds 0.5, 0.75 and 0.95. HACS results are not recorded. Section 4.1 once writes ActivityNet-1.4 for the dataset that it elsewhere calls ActivityNet-1.3.'

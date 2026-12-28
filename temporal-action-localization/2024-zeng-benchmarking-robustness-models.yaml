@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: Benchmarking the Robustness of Temporal Action Detection Models Against Temporal Corruptions
+  authors:
+  - Runhao Zeng
+  - Xiaoyong Chen
+  - Jiaming Liang
+  - Huisi Wu
+  - Guangzhong Cao
+  - Yong Guo
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.20254'
+method: FrameDrop augmentation and Temporal-Robust Consistency loss
+taxonomy:
+  task: temporal-action-localization
+code: https://github.com/Alvin-Zeng/temporal-robustness-benchmark
+weights: null
+tysirai_model: null
+results:
+- dataset: THUMOS14
+  method: TriDet with FrameDrop and TRC loss, VideoMAE V2
+  protocol_stated: 'Test set. tIoU 0.5. Features: VideoMAE V2. Clean test data, trained with FrameDrop and TRC loss.'
+  protocol_id: null
+  metric: map
+  value: 75.6
+  source: Table 3
+  checked: false
+- dataset: THUMOS14
+  method: ActionFormer with FrameDrop and TRC loss, VideoMAE V2
+  protocol_stated: 'Test set. tIoU 0.5. Features: VideoMAE V2. Clean test data, trained with FrameDrop and TRC loss.'
+  protocol_id: null
+  metric: map
+  value: 74.06
+  source: Table 3
+  checked: false
+- dataset: THUMOS14
+  method: TriDet with FrameDrop and TRC loss, I3D
+  protocol_stated: 'Test set. tIoU 0.5. Features: I3D. Clean test data, trained with FrameDrop and TRC loss.'
+  protocol_id: null
+  metric: map
+  value: 62.63
+  source: Table 3
+  checked: false
+- dataset: THUMOS14
+  method: ActionFormer with FrameDrop and TRC loss, I3D
+  protocol_stated: 'Test set. tIoU 0.5. Features: I3D. Clean test data, trained with FrameDrop and TRC loss.'
+  protocol_id: null
+  metric: map
+  value: 61.63
+  source: Table 3
+  checked: false
+- dataset: ActivityNet-1.3
+  method: ActionFormer with FrameDrop and TRC loss, TSP
+  protocol_stated: 'Validation set. Mean over tIoU 0.5 to 0.95. Features: TSP. Clean validation data, trained with FrameDrop and TRC loss.'
+  protocol_id: null
+  metric: map
+  value: 36.01
+  source: Table 4
+  checked: false
+- dataset: ActivityNet-1.3
+  method: ActionFormer with FrameDrop and TRC loss, VideoMAE V2
+  protocol_stated: 'Validation set. Mean over tIoU 0.5 to 0.95. Features: VideoMAE V2. Clean validation data, trained with FrameDrop and TRC loss.'
+  protocol_id: null
+  metric: map
+  value: 38.44
+  source: Table 4
+  checked: false
+- dataset: ActivityNet-1.3
+  method: TriDet with FrameDrop and TRC loss, TSP
+  protocol_stated: 'Validation set. Mean over tIoU 0.5 to 0.95. Features: TSP. Clean validation data, trained with FrameDrop and TRC loss.'
+  protocol_id: null
+  metric: map
+  value: 36.42
+  source: Table 4
+  checked: false
+- dataset: ActivityNet-1.3
+  method: AFSD with FrameDrop and TRC loss
+  protocol_stated: 'Validation set. Mean over tIoU 0.5 to 0.95. End-to-end training: I3D. AFSD detector. Clean validation data, trained with FrameDrop and TRC loss.'
+  protocol_id: null
+  metric: map
+  value: 32.86
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. The method has no own name, so it is described in the words of the paper. Values on corrupted data and the existing models with the official pretrained weights (Tables 1 and 2) are not recorded. A fifth THUMOS14 model (TemporalMaxer with I3D, 61.04) is left out by the limit of four.
