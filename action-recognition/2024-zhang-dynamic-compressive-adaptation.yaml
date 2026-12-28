@@ -1,0 +1,48 @@
+schema: literature/1
+paper:
+  type: method
+  title: Dynamic and Compressive Adaptation of Transformers From Images to Videos
+  authors:
+  - Guozhen Zhang
+  - Jingyu Liu
+  - Shengming Cao
+  - Xiaotong Zhao
+  - Kevin Zhao
+  - Kai Ma
+  - Limin Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2408.06840'
+method: InTI
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: InTI5,7 temp-B
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP data. CLIP ViT-B with InTI token interpolation after blocks 5 and 7 and temporal modules, views 16x3x4.
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table 2
+  checked: false
+- dataset: Kinetics-400
+  method: InTI5,7 temp-L
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP data. CLIP ViT-L with InTI token interpolation after blocks 10 and 14 and temporal modules, views 16x3x4.
+  protocol_id: null
+  metric: accuracy
+  value: 87.6
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: InTI5,7 temp-B
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP data. CLIP ViT-B with InTI token interpolation after blocks 5 and 7 and temporal modules, views 16x3x4.
+  protocol_id: null
+  metric: accuracy
+  value: 69.3
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. Other insertion positions and the variants without temporal modules in Table 1 (up to 87.7 on Kinetics-400 with blocks 7,9) are not recorded, nor are the baselines that the authors ran, top-5, UCF101 and HMDB51. The abstract also gives 87.1 for ViT-L without the temporal modules.

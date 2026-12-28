@@ -1,0 +1,39 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'SASA-CLIP: Structure-Aware Alignment with a Gaussian Prior for Fine-Grained Video Action Recognition'
+  authors:
+  - Xiaowei Han
+  - Wenbao Si
+  - Honghui Zhang
+  - Maolin Yang
+  - Lin Ma
+  - Yibo Feng
+  year: 2026
+  venue: Sensors
+  doi: 10.3390/s26154865
+  arxiv: null
+method: SASA-CLIP
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: SASA-CLIP ViT-B/32
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP data. ViT-B/32 with the vision encoder fully finetuned, 8 frames, 4 temporal clips and 3 spatial crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.37
+  source: Table 11
+  checked: false
+- dataset: Kinetics-400
+  method: SASA-CLIP ViT-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP data. ViT-B/16 with the vision encoder fully finetuned, 8 frames, 4 temporal clips and 3 spatial crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 84.23
+  source: Table 11
+  checked: false
+notes: 'Read the open access copy of the publisher. Not recorded: top-5, HMDB-51, UCF-101, zero-shot results and the ablations, which include 16-frame models (81.70 and 85.60 in Table 5). The paper states 4 clips and 3 crops for inference and a single-view protocol for the ablations, but the ablation value 81.37 equals the value of Table 11.'

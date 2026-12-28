@@ -1,0 +1,83 @@
+schema: literature/1
+paper:
+  type: method
+  title: Feature Hallucination for Self-supervised Action Recognition
+  authors:
+  - Lei Wang
+  - Piotr Koniusz
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2506.20342'
+method: Feature hallucination
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: VideoMAE V2 + BoW/FV + OFF
+  protocol_stated: Split not stated. RGB only. Pretrained on UnlabeledHybrid. Self-supervised VideoMAE V2, ViT-g, finetuned weights specific to each dataset, hallucinated BoW/FV + OFF features, center cropping at test.
+  protocol_id: null
+  metric: accuracy
+  value: 87.6
+  source: Table 10
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMAE V2 + BoW/FV + OFF + ODF/SDF
+  protocol_stated: Split not stated. RGB only. Pretrained on UnlabeledHybrid. Self-supervised VideoMAE V2, ViT-g, finetuned weights specific to each dataset, hallucinated BoW/FV + OFF + ODF/SDF features, center cropping at test.
+  protocol_id: null
+  metric: accuracy
+  value: 87.5
+  source: Table 10
+  checked: false
+- dataset: Kinetics-400
+  method: InternVideo2s1 + BoW/FV + OFF
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. InternVideo2s1 1B from the self-supervised first training stage, finetuned weights specific to each dataset, hallucinated BoW/FV + OFF features, center cropping at test.
+  protocol_id: null
+  metric: accuracy
+  value: 91.8
+  source: Table 10
+  checked: false
+- dataset: Kinetics-400
+  method: InternVideo2s1 + BoW/FV + OFF + ODF/SDF
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. InternVideo2s1 1B from the self-supervised first training stage, finetuned weights specific to each dataset, hallucinated BoW/FV + OFF + ODF/SDF features, center cropping at test.
+  protocol_id: null
+  metric: accuracy
+  value: 91.6
+  source: Table 10
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMAE V2 + BoW/FV + OFF
+  protocol_stated: Split not stated. RGB only. Pretrained on UnlabeledHybrid. Self-supervised VideoMAE V2, ViT-g, finetuned weights specific to each dataset, hallucinated BoW/FV + OFF features, center cropping at test.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 10
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMAE V2 + BoW/FV + OFF + ODF/SDF
+  protocol_stated: Split not stated. RGB only. Pretrained on UnlabeledHybrid. Self-supervised VideoMAE V2, ViT-g, finetuned weights specific to each dataset, hallucinated BoW/FV + OFF + ODF/SDF features, center cropping at test.
+  protocol_id: null
+  metric: accuracy
+  value: 77.4
+  source: Table 10
+  checked: false
+- dataset: Something-Something-V2
+  method: InternVideo2s1 + BoW/FV + OFF
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. InternVideo2s1 1B from the self-supervised first training stage, finetuned weights specific to each dataset, hallucinated BoW/FV + OFF features, center cropping at test.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 10
+  checked: false
+- dataset: Something-Something-V2
+  method: InternVideo2s1 + BoW/FV + OFF + ODF/SDF
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. InternVideo2s1 1B from the self-supervised first training stage, finetuned weights specific to each dataset, hallucinated BoW/FV + OFF + ODF/SDF features, center cropping at test.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 10
+  checked: false
+notes: Read arXiv v1. Kinetics-600, the other datasets, the baseline encoders and the BoW/FV rows of Table 10 are not recorded. The ground-truth descriptors for the hallucination streams come from 80,000 training samples of Mini-Kinetics-200.

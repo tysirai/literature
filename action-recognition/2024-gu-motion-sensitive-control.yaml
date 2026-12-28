@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Motion sensitive network for action recognition in control and decision-making of autonomous systems
+  authors:
+  - Jialiang Gu
+  - Yang Yi
+  - Qiang Li
+  year: 2024
+  venue: Frontiers in Neuroscience
+  doi: 10.3389/fnins.2024.1370024
+  arxiv: null
+method: MSN
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Something-Something-V2
+  method: MSN 8 frames
+  protocol_stated: Test set. RGB only. Pretraining not stated. MSN, ResNet50 backbone, 8 frames, 1 clip and center crop, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 63.9
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: MSN 16 frames
+  protocol_stated: Test set. RGB only. Pretraining not stated. MSN, ResNet50 backbone, 16 frames, 1 clip and center crop, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 65.5
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: MSN 8 frames
+  protocol_stated: Test set. RGB only. Pretraining not stated. MSN, ResNet50 backbone, 8 frames, 10 clips and 3 crops, 256 x 256.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 2
+  checked: false
+notes: Read the open access copy of the publisher. Something-Something V1, top-5 and the ablations are not recorded. The captions of Tables 1 and 2 name a test set, while Algorithm 1 evaluates on a validation set and mentions optical flow or other motion extraction; the text on Table 2 says that no optical flow is used.

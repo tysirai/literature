@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Smooth regularization for efficient video recognition
+  authors:
+  - Gil Goldman
+  - Raja Giryes
+  - Mahadev Satyanarayanan
+  year: 2025
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  doi: null
+  arxiv: '2511.20928'
+method: GRW-smoothing
+taxonomy:
+  task: action-recognition
+code: https://github.com/cmusatyalab/grw-smoothing
+weights: https://github.com/cmusatyalab/grw-smoothing
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: MoViNet-A0-S-GRW
+  protocol_stated: Split not stated. RGB only. Pretrained on Kinetics-600. MoViNet-A0-S with GRW-smoothing and a 2-layer transformer head, single clip.
+  protocol_id: null
+  metric: accuracy
+  value: 70.4
+  source: Table 3
+  checked: false
+- dataset: Kinetics-400
+  method: MoViNet-A2-GRW
+  protocol_stated: Split not stated. RGB only. Pretrained on Kinetics-600. MoViNet-A2 with GRW-smoothing and a 2-layer transformer head, single clip.
+  protocol_id: null
+  metric: accuracy
+  value: 77.6
+  source: Table 3
+  checked: false
+- dataset: Kinetics-400
+  method: MoViNet-A3-GRW
+  protocol_stated: Split not stated. RGB only. Pretrained on Kinetics-600. MoViNet-A3 with GRW-smoothing and a 2-layer transformer head, single clip.
+  protocol_id: null
+  metric: accuracy
+  value: 81.7
+  source: Table 3
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: Kinetics-600 results, memory and GFLOPs, rows of other methods and ablations.'

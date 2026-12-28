@@ -1,0 +1,35 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DVFL-Net: A Lightweight Distilled Video Focal Modulation Network for Spatio-Temporal Action Recognition'
+  authors:
+  - Hayat Ullah
+  - Muhammad Ali Shafique
+  - Abbas Khan
+  - Arslan Munir
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.12426'
+method: DVFL-Net
+taxonomy:
+  task: action-recognition
+code: https://github.com/iscaas/DVFL-Net
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. Student VFL-Net (nano) distilled from teacher Video-FocalNet Base, 8 frames, 224 x 224; the paper names single view (1 clip, 1 crop) and 12-view (4 clips, 3 crops) inference and does not say which one the table uses.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table XIII
+  checked: false
+- dataset: Something-Something-V2
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. Student VFL-Net (nano) distilled from teacher Video-FocalNet Base, 8 frames, 224 x 224; the paper names single view (1 clip, 1 crop) and 12-view (4 clips, 3 crops) inference and does not say which one the table uses.
+  protocol_id: null
+  metric: accuracy
+  value: 70.8
+  source: Table XII
+  checked: false
+notes: Read arXiv v2. UCF50, UCF101, HMDB51, the VFL-Net baseline without distillation and ablations are not recorded. Table VIII gives ImageNet-1K as the pretraining of DVFL-Net, while the text says that the student is trained from scratch under the supervision of the teacher.

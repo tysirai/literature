@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'TDS-CLIP: Temporal Difference Side Network for Efficient VideoAction Recognition'
+  authors:
+  - Bin Wang
+  - Wentong Li
+  - Wenqian Wang
+  - Mingliang Gao
+  - Runmin Cong
+  - Wei Zhang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2408.10688'
+method: TDS-CLIP
+taxonomy:
+  task: action-recognition
+code: https://github.com/BBYL9413/TDS-CLIP
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: TDS-CLIP-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. TDS-CLIP-B/16, frozen CLIP with a trained temporal difference side network, 8 frames, 3 crops, 4 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 83.9
+  source: Table II
+  checked: false
+- dataset: Kinetics-400
+  method: TDS-CLIP-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. TDS-CLIP-B/16, frozen CLIP with a trained temporal difference side network, 32 frames, 3 crops, 4 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 84.5
+  source: Table II
+  checked: false
+- dataset: Kinetics-400
+  method: TDS-CLIP-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. TDS-CLIP-L/14, frozen CLIP with a trained temporal difference side network, 8 frames, 3 crops, 4 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table II
+  checked: false
+- dataset: Kinetics-400
+  method: TDS-CLIP-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. TDS-CLIP-L/14, frozen CLIP with a trained temporal difference side network, 16 frames, 3 crops, 4 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 87.2
+  source: Table II
+  checked: false
+- dataset: Something-Something-V2
+  method: TDS-CLIP-B/16
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP-400M. TDS-CLIP-B/16, frozen CLIP with a trained temporal difference side network, 8 frames, 3 crops, 2 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 71.8
+  source: Table I
+  checked: false
+- dataset: Something-Something-V2
+  method: TDS-CLIP-B/16
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP-400M. TDS-CLIP-B/16, frozen CLIP with a trained temporal difference side network, 16 frames, 3 crops, 2 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 72.1
+  source: Table I
+  checked: false
+- dataset: Something-Something-V2
+  method: TDS-CLIP-L/14
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP-400M. TDS-CLIP-L/14, frozen CLIP with a trained temporal difference side network, 8 frames, 3 crops, 2 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 73.4
+  source: Table I
+  checked: false
+- dataset: Something-Something-V2
+  method: TDS-CLIP-L/14
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP-400M. TDS-CLIP-L/14, frozen CLIP with a trained temporal difference side network, 16 frames, 3 crops, 2 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 74.1
+  source: Table I
+  checked: false
+notes: Read arXiv v2. Something-Something V1, ablation and data efficiency values are not recorded. Section IV-B writes ViT-L/16 for the comparison with DiST on SSv2 where Table I has L/14.

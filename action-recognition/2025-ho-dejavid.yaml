@@ -1,0 +1,67 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'DejaVid: Encoder-Agnostic Learned Temporal Matching for Video Classification'
+  authors:
+  - Darryl Ho
+  - Samuel Madden
+  year: 2025
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: null
+  arxiv: '2506.12585'
+method: DejaVid
+taxonomy:
+  task: action-recognition
+code: https://github.com/darrylho/DejaVid
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: DejaVid (frozen weights; w-init-one)
+  protocol_stated: Validation set. RGB only. Pretraining not stated. VideoMAE V2-g encoder (ViT-g) with finetuned Kinetics-400 weights, clips x crops 33 x 1, DejaVid trained on the sliding-window embeddings of the encoder, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 89.1
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: DejaVid (full learning; w-init-rnd)
+  protocol_stated: Validation set. RGB only. Pretraining not stated. VideoMAE V2-g encoder (ViT-g) with finetuned Kinetics-400 weights, clips x crops 33 x 1, DejaVid trained on the sliding-window embeddings of the encoder, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 88.9
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: DejaVid (full learning; w-init-one)
+  protocol_stated: Validation set. RGB only. Pretraining not stated. VideoMAE V2-g encoder (ViT-g) with finetuned Kinetics-400 weights, clips x crops 33 x 1, DejaVid trained on the sliding-window embeddings of the encoder, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 89.0
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: DejaVid (frozen weights; w-init-one)
+  protocol_stated: Validation set. RGB only. Pretraining not stated. VideoMAE V2-g encoder (ViT-g) with finetuned Something-Something V2 weights, clips x crops (4|vid|) x 1, DejaVid trained on the sliding-window embeddings of the encoder, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.1
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: DejaVid (full learning; w-init-rnd)
+  protocol_stated: Validation set. RGB only. Pretraining not stated. VideoMAE V2-g encoder (ViT-g) with finetuned Something-Something V2 weights, clips x crops (4|vid|) x 1, DejaVid trained on the sliding-window embeddings of the encoder, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.2
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: DejaVid (full learning; w-init-one)
+  protocol_stated: Validation set. RGB only. Pretraining not stated. VideoMAE V2-g encoder (ViT-g) with finetuned Something-Something V2 weights, clips x crops (4|vid|) x 1, DejaVid trained on the sliding-window embeddings of the encoder, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Not recorded: top-5, HMDB51, the ablations of Tables 2 to 4, the VideoMAE V2-g baselines and the supplementary runs of DejaVid on TimeSformer and ViViT encoders. The paper reports the top validation accuracy over all training epochs.'

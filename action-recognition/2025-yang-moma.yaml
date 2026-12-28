@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MoMa: Modulating Mamba for Adapting Image Foundation Models to Video Recognition'
+  authors:
+  - Yuhuan Yang
+  - Chaofan Ma
+  - Zhenjie Mao
+  - Jiangchao Yao
+  - Ya Zhang
+  - Yanfeng Wang
+  year: 2025
+  venue: International Conference on Machine Learning (ICML)
+  doi: null
+  arxiv: '2506.23283'
+method: MoMa
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: MoMa ViT-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. CLIP ViT-B/16 with adapters on a frozen backbone (PEFT), 8 frames, 3 temporal, 1 spatial.
+  protocol_id: null
+  metric: accuracy
+  value: 83.7
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: MoMa ViT-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. CLIP ViT-B/16 with adapters on a frozen backbone (PEFT), 16 frames, 3 temporal, 1 spatial.
+  protocol_id: null
+  metric: accuracy
+  value: 84.8
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: MoMa ViT-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. CLIP ViT-L/14 with adapters on a frozen backbone (PEFT), 8 frames, 3 temporal, 1 spatial.
+  protocol_id: null
+  metric: accuracy
+  value: 86.7
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: MoMa ViT-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. CLIP ViT-L/14 with adapters on a frozen backbone (PEFT), 16 frames, 3 temporal, 1 spatial.
+  protocol_id: null
+  metric: accuracy
+  value: 87.8
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: MoMa ViT-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. CLIP ViT-B/16 with adapters on a frozen backbone (PEFT), 16 frames, 1 temporal, 3 spatial.
+  protocol_id: null
+  metric: accuracy
+  value: 69.3
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: MoMa ViT-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. CLIP ViT-B/16 with adapters on a frozen backbone (PEFT), 32 frames, 1 temporal, 3 spatial.
+  protocol_id: null
+  metric: accuracy
+  value: 71.5
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: MoMa ViT-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. CLIP ViT-L/14 with adapters on a frozen backbone (PEFT), 16 frames, 1 temporal, 3 spatial.
+  protocol_id: null
+  metric: accuracy
+  value: 72.2
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: MoMa ViT-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. CLIP ViT-L/14 with adapters on a frozen backbone (PEFT), 32 frames, 1 temporal, 3 spatial.
+  protocol_id: null
+  metric: accuracy
+  value: 73.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: top-5 accuracy, long video results on Breakfast and COIN, zero-shot results on HMDB51 and UCF101, and ablations on Kinetics-400.'

@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Equal Importance, Not Equal Area: Quantile Tokenization for Vision Backbones'
+  authors:
+  - Shicheng Yin
+  - Kaixuan Yin
+  - Weixing Chen
+  - Yongsen Zheng
+  - Yang Liu
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.00817'
+  coverage: partial
+method: EquiTok
+taxonomy:
+  task: action-recognition
+code: https://github.com/HCPLab-SYSU/DART
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMamba-Ti with EquiTok, 1568 tokens, image-trained scorer on adjacent-frame feature differences.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 5
+  checked: false
+- dataset: Something-Something-V2
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMamba-Ti with EquiTok, 784 tokens, image-trained scorer on adjacent-frame feature differences.
+  protocol_id: null
+  metric: accuracy
+  value: 63.7
+  source: Table 5
+  checked: false
+notes: Read arXiv v1. Only the video transfer results are recorded; ImageNet-1K, CUB-200-2011, ADE20k and dense prediction results are not. The paper says the image-trained scorer is used with no video-specific training and that the baselines follow their official training configurations, without describing the video training further.

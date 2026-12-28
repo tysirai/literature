@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: Image Classifiers are Efficient Self-Supervised Video Representation Learners
+  authors:
+  - Owais Iqbal
+  - Sudipta Sarkar
+  - Shyam Marjit
+  - Omprakash Chakraborty
+  - Anirban Chakraborty
+  - Abir Das
+  year: 2026
+  venue: British Machine Vision Conference (BMVC)
+  doi: null
+  arxiv: '2609.40347'
+method: VideoMSN
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: VideoMSN-DeiT (ViT-S)
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K and then Kinetics-400. ViT-S, VideoMSN-DeiT, self-supervised video pretraining on super images, full fine-tuning, 5 clips x 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMSN-DeiT (ViT-B)
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K and then Kinetics-400. ViT-B, VideoMSN-DeiT, self-supervised video pretraining on super images, full fine-tuning, 5 clips x 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMSN-DINO (ViT-S)
+  protocol_stated: Validation set. RGB only. Pretrained on DINO-v3 weights and then Kinetics-400. ViT-S, VideoMSN-DINO, self-supervised video pretraining on super images, full fine-tuning, 5 clips x 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMSN-DINO (ViT-B)
+  protocol_stated: Validation set. RGB only. Pretrained on DINO-v3 weights and then Kinetics-400. ViT-B, VideoMSN-DINO, self-supervised video pretraining on super images, full fine-tuning, 5 clips x 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 83.3
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMSN-DeiT (ViT-S)
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-21K and then Something-Something-V2. ViT-S, VideoMSN-DeiT, self-supervised video pretraining on the unlabeled training data, full fine-tuning, 16 frames, 2 clips x 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 64.8
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMSN-DeiT (ViT-B)
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-21K and then Something-Something-V2. ViT-B, VideoMSN-DeiT, self-supervised video pretraining on the unlabeled training data, full fine-tuning, 16 frames, 2 clips x 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 69.0
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMSN-DINO (ViT-S)
+  protocol_stated: Split not stated. RGB only. Pretrained on DINO-v3 weights and then Something-Something-V2. ViT-S, VideoMSN-DINO, self-supervised video pretraining on the unlabeled training data, full fine-tuning, 16 frames, 2 clips x 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 65.8
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMSN-DINO (ViT-B)
+  protocol_stated: Split not stated. RGB only. Pretrained on DINO-v3 weights and then Something-Something-V2. ViT-B, VideoMSN-DINO, self-supervised video pretraining on the unlabeled training data, full fine-tuning, 16 frames, 2 clips x 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 69.4
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. UCF101, HMDB51, low-shot and ablation values are not recorded. The paper names ImageNet-21K for its image weights in a sentence that compares with VideoMAE (Section 4.1) and does not name the data of the DINO-v3 weights.

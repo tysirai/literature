@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: LookWhen? Fast Video Recognition by Learning When, Where, and What to Compute
+  authors:
+  - Ali Salamatian
+  - Anthony Fuller
+  - Pritam Sarkar
+  - James R. Green
+  - Leonid Sigal
+  - Evan Shelhamer
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.06809'
+method: LookWhen
+taxonomy:
+  task: action-recognition
+code: https://github.com/alisalamatian1/LookWhen
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: LookWhen (90% sparse)
+  protocol_stated: Validation set. RGB only. Pretrained on DINOv3, Kinetics-400 and Something-Something-v2. ViT-B size selector-extractor initialized from DINOv3, self-supervised pretraining by distillation on K400 and SSv2, extractor finetuned with the selector frozen, 16 frames, 224 x 224, 90% sparse, 4 temporal views, 3 spatial views.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: LookWhen (70% sparse)
+  protocol_stated: Validation set. RGB only. Pretrained on DINOv3, Kinetics-400 and Something-Something-v2. ViT-B size selector-extractor initialized from DINOv3, self-supervised pretraining by distillation on K400 and SSv2, extractor finetuned with the selector frozen, 16 frames, 224 x 224, 70% sparse, 4 temporal views, 3 spatial views.
+  protocol_id: null
+  metric: accuracy
+  value: 84.6
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: LookWhen (90% sparse)
+  protocol_stated: Validation set. RGB only. Pretrained on DINOv3, Kinetics-400 and Something-Something-v2. ViT-B size selector-extractor initialized from DINOv3, self-supervised pretraining by distillation on K400 and SSv2, extractor finetuned with the selector frozen, 16 frames, 224 x 224, 90% sparse, 2 temporal views, 3 spatial views.
+  protocol_id: null
+  metric: accuracy
+  value: 69.3
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: LookWhen (70% sparse)
+  protocol_stated: Validation set. RGB only. Pretrained on DINOv3, Kinetics-400 and Something-Something-v2. ViT-B size selector-extractor initialized from DINOv3, self-supervised pretraining by distillation on K400 and SSv2, extractor finetuned with the selector frozen, 16 frames, 224 x 224, 70% sparse, 2 temporal views, 3 spatial views.
+  protocol_id: null
+  metric: accuracy
+  value: 72.0
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Linear probing, the curves of Fig. 4, the ablations on 20K training subsets and the values on Epic-Kitchens-100, Diving48, Jester and Charades are not recorded. Section 3.1 gives 30 finetuning epochs on K400 and SSv2, while Table 6 lists 10.

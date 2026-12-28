@@ -1,0 +1,57 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MoTE: Reconciling Generalization with Specialization for Visual-Language to Video Knowledge Transfer'
+  authors:
+  - Minghao Zhu
+  - Zhengpu Wang
+  - Mengxian Hu
+  - Ronghao Dang
+  - Xiao Lin
+  - Xun Zhou
+  - Chengju Liu
+  - Qijun Chen
+  year: 2024
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  doi: null
+  arxiv: '2410.10589'
+method: MoTE
+taxonomy:
+  task: action-recognition
+code: https://github.com/ZMHH-H/MoTE
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: MoTE ViT-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP data. ViT-B/16, fine-tuned, 8 frames, 1 x 1 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 4
+  checked: false
+- dataset: Kinetics-400
+  method: MoTE ViT-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP data. ViT-B/16, fine-tuned, 8 frames, 4 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 4
+  checked: false
+- dataset: Kinetics-400
+  method: MoTE ViT-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP data. ViT-L/14, fine-tuned, 8 frames, 4 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 86.8
+  source: Table 4
+  checked: false
+- dataset: Kinetics-400
+  method: MoTE ViT-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP data. ViT-L/14, fine-tuned, 16 frames, 4 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 87.2
+  source: Table 4
+  checked: false
+notes: Read arXiv v1. Zero-shot results (UCF-101, HMDB-51, Kinetics-600), few-shot results (including SSv2), top-5 accuracy and ablation rows are not recorded.

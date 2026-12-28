@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: Enhancing Video Transformers for Action Understanding with VLM-aided Training
+  authors:
+  - Hui Lu
+  - Hu Jian
+  - Ronald Poppe
+  - Albert Ali Salah
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.16128'
+method: FTP
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: FTP-UniFormerV2-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M and Kinetics-710. ViT-B/16, 8 frames, 224 x 224, 4x3 crops (temporal x spatial).
+  protocol_id: null
+  metric: accuracy
+  value: 91.9
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: FTP-UniFormerV2-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M and Kinetics-710. ViT-L/14, 32 frames, 224 x 224, 2x3 crops (temporal x spatial).
+  protocol_id: null
+  metric: accuracy
+  value: 93.4
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: FTP-UniFormerV2-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M and Kinetics-710. ViT-L/14, 64 frames, 336 x 336, 2x3 crops (temporal x spatial).
+  protocol_id: null
+  metric: accuracy
+  value: 94.3
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: FTP-UniFormerV2-B/16
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. ViT-B/16, 16 frames, 224 x 224, 1x3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 77.3
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: FTP-UniFormerV2-L/14
+  protocol_stated: Validation set. RGB only. Pretrained on CLIP-400M. ViT-L/14, 32 frames, 224 x 224, 1x3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 79.8
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Kinetics-600, UCF-101, HMDB51, AVA V2.2, top-5 and the ablations over VLMs, ViTs and prompts are not recorded. The abstract gives 93.8% on Kinetics-400 and 83.4% on Something-Something V2, while Tables 1 and 2 give at most 94.3% and 79.8%. The implementation details give 16 frames for FTP-UniFormerV2-B/16, while Table 1 lists 8 frames on Kinetics-400.

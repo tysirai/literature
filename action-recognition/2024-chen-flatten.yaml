@@ -1,0 +1,63 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Flatten: Video Action Recognition is an Image Classification task'
+  authors:
+  - Junlin Chen
+  - Chengcheng Xu
+  - Yangfan Xu
+  - Jian Yang
+  - Jun Li
+  - Zhiping Shi
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2408.09220'
+method: Flatten
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: Uniformer(2D)-S + Flatten
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. Uniformer-S, 16 frames, 1 spatial crop, 4 temporal crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.1
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: Uniformer(2D)-S + Flatten
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. Uniformer-S, 9 frames, 1 spatial crop, 4 temporal crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: SwinV2-T + Flatten
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. SwinV2-T, 16 frames, 1 spatial crop, 4 temporal crops, 192 x 192.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: ResNet101 + Flatten
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. ResNet101, 16 frames, 3 spatial crops, 10 temporal crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 76.2
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: Uniformer(2D)-S + Flatten
+  protocol_stated: Split not stated. RGB only. Pretrained on Kinetics-400. Uniformer-S, initialised from the weights of the same model trained on Kinetics-400.
+  protocol_id: null
+  metric: accuracy
+  value: 67.9
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The Uniformer-XXS rows of Table 1, the Flatten variants of Table 2, HMDB51 and top-5 accuracy are not recorded. The text gives 70.9 for the random transformation, while Table 2 prints 71.1.

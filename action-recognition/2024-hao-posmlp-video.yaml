@@ -1,0 +1,79 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'PosMLP-Video: Spatial and Temporal Relative Position Encoding for Efficient Video Recognition'
+  authors:
+  - Yanbin Hao
+  - Diansong Zhou
+  - Zhicai Wang
+  - Chong-Wah Ngo
+  - Meng Wang
+  year: 2024
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-024-02154-z
+  arxiv: '2407.02934'
+  coverage: partial
+method: PosMLP-Video
+taxonomy:
+  task: action-recognition
+code: https://github.com/zhouds1918/PosMLP_Video
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: PosMLP-Video-S
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. 16 frames, 1 crop, 4 clips, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.5
+  source: Table 14
+  checked: false
+- dataset: Kinetics-400
+  method: PosMLP-Video-B
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. 16 frames, 1 crop, 4 clips, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.3
+  source: Table 14
+  checked: false
+- dataset: Kinetics-400
+  method: PosMLP-Video-L
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. 16 frames, 3 crops, 4 clips, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 14
+  checked: false
+- dataset: Kinetics-400
+  method: PosMLP-Video-L
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. 24 frames, 3 crops, 4 clips, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 82.1
+  source: Table 14
+  checked: false
+- dataset: Something-Something-V2
+  method: PosMLP-Video-S
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. 16 frames, 3 crops, 1 clip, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 68.1
+  source: Table 13
+  checked: false
+- dataset: Something-Something-V2
+  method: PosMLP-Video-B
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. 16 frames, 3 crops, 1 clip, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 70.1
+  source: Table 13
+  checked: false
+- dataset: Something-Something-V2
+  method: PosMLP-Video-L
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. 16 frames, 3 crops, 1 clip, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 70.3
+  source: Table 13
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: other frame and view settings of PosMLP-Video-L on Kinetics-400, ablations, top-5 accuracy, Something-Something V1, Diving48, EGTEA Gaze+, AVA action detection and micro-expression recognition.'

@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'StableMamba: Distillation-free Scaling of Large SSMs for Images and Videos'
+  authors:
+  - Hamid Suleman
+  - Syed Talal Wasim
+  - Muzammal Naseer
+  - Juergen Gall
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.11867'
+  coverage: partial
+method: StableMamba
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: StableMamba-T
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. StableMamba-T, image pretraining, 16 x 224 x 224, 3 x 4 views.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 3
+  checked: false
+- dataset: Kinetics-400
+  method: StableMamba-S
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. StableMamba-S, image pretraining, 16 x 224 x 224, 3 x 4 views.
+  protocol_id: null
+  metric: accuracy
+  value: 81.2
+  source: Table 3
+  checked: false
+- dataset: Kinetics-400
+  method: StableMamba-M
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. StableMamba-M, image pretraining, 16 x 224 x 224, 3 x 4 views.
+  protocol_id: null
+  metric: accuracy
+  value: 82.2
+  source: Table 3
+  checked: false
+- dataset: Kinetics-400
+  method: StableMamba-M†
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. StableMamba-M†, image pretraining with distillation, 16 x 224 x 224, 3 x 4 views.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 3
+  checked: false
+- dataset: Something-Something-V2
+  method: StableMamba-T
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. StableMamba-T, image pretraining, 16 x 224 x 224, 3 x 2 views.
+  protocol_id: null
+  metric: accuracy
+  value: 65.7
+  source: Table 4
+  checked: false
+- dataset: Something-Something-V2
+  method: StableMamba-S
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. StableMamba-S, image pretraining, 16 x 224 x 224, 3 x 2 views.
+  protocol_id: null
+  metric: accuracy
+  value: 67.3
+  source: Table 4
+  checked: false
+- dataset: Something-Something-V2
+  method: StableMamba-M
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. StableMamba-M, image pretraining, 16 x 224 x 224, 3 x 4 views.
+  protocol_id: null
+  metric: accuracy
+  value: 67.8
+  source: Table 4
+  checked: false
+- dataset: Something-Something-V2
+  method: StableMamba-M†
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. StableMamba-M†, image pretraining with distillation, 16 x 224 x 224, 3 x 4 views.
+  protocol_id: null
+  metric: accuracy
+  value: 68.1
+  source: Table 4
+  checked: false
+notes: Read arXiv v2. The action recognition part is recorded; ImageNet-1K, ImageNet-C, the 32-frame StableMamba-T of Table 6 (79.3 on Kinetics-400) and other ablations are not recorded.

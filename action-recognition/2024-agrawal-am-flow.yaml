@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'AM Flow: Adapters for Temporal Processing in Action Recognition'
+  authors:
+  - Tanay Agrawal
+  - Abid Ali
+  - Antitza Dantcheva
+  - Francois Bremond
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2411.02065'
+method: AM Flow
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: AM Flow LSTM 8 frames
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K. ViT-B(Dinov2) frozen with adapters, AM/12, LSTM, views 8 × 3 × 1.
+  protocol_id: null
+  metric: accuracy
+  value: 88.8
+  source: Table 2
+  checked: false
+- dataset: Kinetics-400
+  method: AM Flow Transformer 8 frames
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K. ViT-B(Dinov2) frozen with adapters, AM/12, Transformer, views 8 × 3 × 1.
+  protocol_id: null
+  metric: accuracy
+  value: 89.1
+  source: Table 2
+  checked: false
+- dataset: Kinetics-400
+  method: AM Flow Transformer 32 frames
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K. ViT-B(Dinov2) frozen with adapters, AM/12, Transformer, views 32 × 3 × 1.
+  protocol_id: null
+  metric: accuracy
+  value: 89.6
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: AM Flow TCN Dinov2-B
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K. Dinov2-B frozen with adapters, AM/12, TCN, 24 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 74.8
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: AM Flow TCN CLIP-B
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K. CLIP-B frozen with adapters, AM/12, TCN, 24 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 73.5
+  source: Table 1
+  checked: false
+  notes: Table 1 gives IN-21K as the pretraining of this CLIP-B row.
+- dataset: Something-Something-V2
+  method: AM Flow Transformer Dinov2-B
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K. Dinov2-B frozen with adapters, AM/12, Transformer, 24 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: AM Flow LSTM Dinov2-B
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K. Dinov2-B frozen with adapters, AM/12, LSTM, 8 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 58.3
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. Toyota Smarthome, top-5 and the ablations of Table 4 are not recorded. The tables give IN-21K as the pretraining also for the DINOv2 and CLIP backbones.

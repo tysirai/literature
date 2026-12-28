@@ -1,0 +1,82 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VideoMAP: Toward Scalable Mamba-based Video Autoregressive Pretraining'
+  authors:
+  - Yunze Liu
+  - Peiran Wu
+  - Cheng Liang
+  - Junxiao Shen
+  - Limin Wang
+  - Li Yi
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2503.12332'
+method: VideoMAP
+taxonomy:
+  task: action-recognition
+code: https://github.com/yunzeliu/MAP
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: VideoMAP-L
+  protocol_stated: Validation set. RGB only. Pretrained on Kinetics-400. Self-supervised VideoMAP pretraining with CLIP-B feature alignment for 400 epochs, supervised finetuning, VideoMAP-L, 8 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 88.3
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMAP-L 100 epochs
+  protocol_stated: Validation set. RGB only. Pretrained on Kinetics-400. Self-supervised VideoMAP pretraining with CLIP-B feature alignment for 100 epochs, supervised finetuning, VideoMAP-L, 8 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 87.3
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMAP-B
+  protocol_stated: Validation set. RGB only. Pretrained on Kinetics-400. Self-supervised VideoMAP pretraining with CLIP-B feature alignment for 800 epochs, supervised finetuning, VideoMAP-B, 8 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 86.9
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMAP-M
+  protocol_stated: Validation set. RGB only. Pretrained on Kinetics-400. Self-supervised VideoMAP pretraining with CLIP-B feature alignment for 800 epochs, supervised finetuning, VideoMAP-M, 32 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 86.1
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMAP-B
+  protocol_stated: Validation set. RGB only. Pretraining not stated. Self-supervised VideoMAP pretraining with CLIP-B feature alignment for 800 epochs, supervised finetuning, VideoMAP-B, 8 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 72.0
+  source: Table 2
+  checked: false
+  notes: The paper says that it pretrained and finetuned on Kinetics-400 and Something-Something V2, without naming the pretraining data for each.
+- dataset: Something-Something-V2
+  method: VideoMAP-M 16 frames
+  protocol_stated: Validation set. RGB only. Pretraining not stated. Self-supervised VideoMAP pretraining with CLIP-B feature alignment for 800 epochs, supervised finetuning, VideoMAP-M, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 71.2
+  source: Table 2
+  checked: false
+  notes: The paper says that it pretrained and finetuned on Kinetics-400 and Something-Something V2, without naming the pretraining data for each.
+- dataset: Something-Something-V2
+  method: VideoMAP-M 8 frames
+  protocol_stated: Validation set. RGB only. Pretraining not stated. Self-supervised VideoMAP pretraining with CLIP-B feature alignment for 800 epochs, supervised finetuning, VideoMAP-M, 8 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 70.6
+  source: Table 2
+  checked: false
+  notes: The paper says that it pretrained and finetuned on Kinetics-400 and Something-Something V2, without naming the pretraining data for each.
+notes: Read arXiv v1. Other rows of VideoMAP, VideoMAP pretraining on other architectures, Breakfast, COIN and the video question answering results are not recorded. Test crops and clips are not stated.
