@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ProFD: Prompt-Guided Feature Disentangling for Occluded Person Re-Identification'
+  authors:
+  - Can Cui
+  - Siteng Huang
+  - Wenxuan Song
+  - Pengxiang Ding
+  - Min Zhang
+  - Donglin Wang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.20081'
+method: ProFD
+taxonomy:
+  task: person-re-identification
+code: https://github.com/Cuixxx/ProFD
+weights: null
+tysirai_model: null
+results:
+- dataset: Market-1501
+  method: ProFD
+  protocol_stated: Single query. No re-ranking. Pretrained on CLIP data. CLIP ViT backbone, input 256 x 128.
+  protocol_id: null
+  metric: map
+  value: 90.0
+  source: Table 2
+  checked: false
+- dataset: Market-1501
+  method: ProFD
+  protocol_stated: Single query. No re-ranking. Pretrained on CLIP data. CLIP ViT backbone, input 256 x 128.
+  protocol_id: null
+  metric: accuracy
+  value: 95.1
+  source: Table 2
+  checked: false
+- dataset: Market-1501
+  method: ProFD*
+  protocol_stated: Single query. No re-ranking. Pretrained on CLIP data. CLIP ViT backbone, input 256 x 128, overlapping stride 12.
+  protocol_id: null
+  metric: map
+  value: 90.8
+  source: Table 2
+  checked: false
+- dataset: Market-1501
+  method: ProFD*
+  protocol_stated: Single query. No re-ranking. Pretrained on CLIP data. CLIP ViT backbone, input 256 x 128, overlapping stride 12.
+  protocol_id: null
+  metric: accuracy
+  value: 95.6
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Table 2 prints rank-1 before mAP. Occluded-Duke, Occluded-ReID, P-DukeMTMC and DukeMTMC-ReID values are not recorded.

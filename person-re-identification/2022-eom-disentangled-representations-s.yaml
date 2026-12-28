@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Disentangled Representations for Short-Term and Long-Term Person Re-Identification
+  authors:
+  - Chanho Eom
+  - Wonkyung Lee
+  - Geon Lee
+  - Bumsub Ham
+  year: 2022
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2021.3122444
+  arxiv: '2409.05277'
+method: IS-GAN
+taxonomy:
+  task: person-re-identification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Market-1501
+  method: IS-GANKL
+  protocol_stated: Single query. No re-ranking. Pretrained on ImageNet. ResNet-50, input 384 x 128.
+  protocol_id: null
+  metric: map
+  value: 88.1
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: IS-GANKL
+  protocol_stated: Single query. No re-ranking. Pretrained on ImageNet. ResNet-50, input 384 x 128.
+  protocol_id: null
+  metric: accuracy
+  value: 95.7
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: IS-GANDC
+  protocol_stated: Single query. No re-ranking. Pretrained on ImageNet. ResNet-50, input 384 x 128.
+  protocol_id: null
+  metric: map
+  value: 89.4
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: IS-GANDC
+  protocol_stated: Single query. No re-ranking. Pretrained on ImageNet. ResNet-50, input 384 x 128.
+  protocol_id: null
+  metric: accuracy
+  value: 96.1
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: IS-GANKL
+  protocol_stated: Single query. Re-ranking. Pretrained on ImageNet. ResNet-50, input 384 x 128.
+  protocol_id: null
+  metric: map
+  value: 94.8
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: IS-GANKL
+  protocol_stated: Single query. Re-ranking. Pretrained on ImageNet. ResNet-50, input 384 x 128.
+  protocol_id: null
+  metric: accuracy
+  value: 96.3
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: IS-GANDC
+  protocol_stated: Single query. Re-ranking. Pretrained on ImageNet. ResNet-50, input 384 x 128.
+  protocol_id: null
+  metric: map
+  value: 95.2
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: IS-GANDC
+  protocol_stated: Single query. Re-ranking. Pretrained on ImageNet. ResNet-50, input 384 x 128.
+  protocol_id: null
+  metric: accuracy
+  value: 96.4
+  source: Table 1
+  checked: false
+notes: Read the arXiv copy, which is the published IEEE version and carries no arXiv stamp. CUHK03, DukeMTMC-reID, Celeb-reID and the PCB backbone variants of Table 4 are not recorded. Tables 2, 3 and 5 give lower Market-1501 values for the full models than Table 1, for example 95.75 rank-1 and 88.30 mAP for IS-GANDC against 96.1 and 89.4.

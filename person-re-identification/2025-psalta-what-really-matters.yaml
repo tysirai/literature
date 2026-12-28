@@ -1,0 +1,34 @@
+schema: literature/1
+paper:
+  type: method
+  title: What really matters for person re-identification? A Mixture-of-Experts Framework for Semantic Attribute Importance
+  authors:
+  - Athena Psalta
+  - Vasileios Tsironis
+  - Konstantinos Karantzalos
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2512.08697'
+method: MoSAIC-ReID
+taxonomy:
+  task: person-re-identification
+code: https://github.com/psaltaath/MoSAIC-ReID
+weights: null
+tysirai_model: null
+results:
+- dataset: Market-1501
+  protocol_stated: Query setting not stated. No re-ranking. Pretrained on CLIP data. CLIP ViT-B-16 visual encoder with LoRA experts, ground-truth attribute annotations used at test time.
+  protocol_id: null
+  metric: map
+  value: 95.5
+  source: Table 2
+  checked: false
+- dataset: Market-1501
+  protocol_stated: Query setting not stated. No re-ranking. Pretrained on CLIP data. CLIP ViT-B-16 visual encoder with LoRA experts, ground-truth attribute annotations used at test time.
+  protocol_id: null
+  metric: accuracy
+  value: 97.9
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. DukeMTMC-reID, the attribute combinations of Table 3 and the ablation of Table 6 are reported and not recorded. The values need ground-truth attribute annotations of the test images, and the paper says that they are not directly comparable with methods without them.

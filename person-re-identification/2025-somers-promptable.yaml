@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: Keypoint Promptable Re-Identification
+  authors:
+  - Vladimir Somers
+  - Alexandre Alahi
+  - Christophe De Vleeschouwer
+  year: 2025
+  venue: Lecture Notes in Computer Science
+  doi: 10.1007/978-3-031-72986-7_13
+  arxiv: '2407.18112'
+method: KPR
+taxonomy:
+  task: person-re-identification
+code: https://github.com/VlSomers/keypoint_promptable_reidentification
+weights: null
+tysirai_model: null
+results:
+- dataset: Market-1501
+  method: KPR_IN w/o prompt
+  protocol_stated: Single query. No re-ranking. Pretrained on ImageNet. Swin backbone, input 256 x 128, without keypoint prompts.
+  protocol_id: null
+  metric: map
+  value: 88.7
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: KPR_IN w/o prompt
+  protocol_stated: Single query. No re-ranking. Pretrained on ImageNet. Swin backbone, input 256 x 128, without keypoint prompts.
+  protocol_id: null
+  metric: accuracy
+  value: 95.6
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: KPR_IN
+  protocol_stated: Single query. No re-ranking. Pretrained on ImageNet. Swin backbone, input 256 x 128, with keypoint prompts.
+  protocol_id: null
+  metric: map
+  value: 89.6
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: KPR_IN
+  protocol_stated: Single query. No re-ranking. Pretrained on ImageNet. Swin backbone, input 256 x 128, with keypoint prompts.
+  protocol_id: null
+  metric: accuracy
+  value: 95.9
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: KPR_SOL w/o prompt
+  protocol_stated: Single query. No re-ranking. Pretrained on LUPerson. Swin backbone with SOLIDER weights, input 384 x 128, without keypoint prompts.
+  protocol_id: null
+  metric: map
+  value: 93.0
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: KPR_SOL w/o prompt
+  protocol_stated: Single query. No re-ranking. Pretrained on LUPerson. Swin backbone with SOLIDER weights, input 384 x 128, without keypoint prompts.
+  protocol_id: null
+  metric: accuracy
+  value: 96.6
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: KPR_SOL
+  protocol_stated: Single query. No re-ranking. Pretrained on LUPerson. Swin backbone with SOLIDER weights, input 384 x 128, with keypoint prompts.
+  protocol_id: null
+  metric: map
+  value: 93.2
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: KPR_SOL
+  protocol_stated: Single query. No re-ranking. Pretrained on LUPerson. Swin backbone with SOLIDER weights, input 384 x 128, with keypoint prompts.
+  protocol_id: null
+  metric: accuracy
+  value: 96.6
+  source: Table 1
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: Occluded-ReID, Partial-ReID, Occluded-PoseTrack-ReID, Occluded-Duke, pose tracking and ablation rows. Table 6 in the appendix repeats the Market-1501 values of Table 1.'
