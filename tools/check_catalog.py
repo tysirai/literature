@@ -1,6 +1,6 @@
 """Check the names that a paper file takes from the catalog.
 
-1. Every `dataset` is a dataset card of the catalog or a name of datasets.yaml.
+1. Every `dataset` is a dataset card of the catalog, an old name of one (names.yaml) or a name of datasets.yaml.
 2. Every `protocol_id` that is not null is a protocol of the catalog, written `<name>@<version>`.
 3. Every `method_paper` is a method paper of this repository, written `<task>/<file name without .yaml>`.
    That it is the paper of the named method is checked by the reviewer, since papers name a method differently.
@@ -22,6 +22,8 @@ def load(path):
 
 
 cards = {p.parent.name for p in catalog.glob("datasets/*/card.yaml")}
+renamed = load(catalog / "names.yaml").get("renamed", {}) if (catalog / "names.yaml").is_file() else {}
+cards |= {old.split("/")[-1] for old in renamed}  # an old name still finds its card
 protocols = {f"{p['name']}@{p['version']}" for p in map(load, catalog.glob("protocols/*/*.yaml"))}
 assert cards and protocols, f"no dataset card or no protocol found in {catalog}"
 extra = {d["name"] for d in load(root / "datasets.yaml")["datasets"]}

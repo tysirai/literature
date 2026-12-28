@@ -89,6 +89,11 @@ with tempfile.TemporaryDirectory() as tmp:
     assert [(t["name"], t["papers"]) for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["tasks"]] == [("facial-age-estimation", 5), ("u", 0)]  # a task is listed before it has papers
     assert json.loads((tmp / "out" / "index.json").read_text("utf-8"))["tasks"][1]["excludes"] == ["facial-age-estimation"]  # the pair is on both tasks
     assert [m["name"] for m in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["modalities"]] == ["image", "audio"]
+    # a dataset renamed in the catalog: the papers and the board still have the old name, and are joined under the new one
+    (tmp / "catalog" / "names.yaml").write_text(yaml.safe_dump({"renamed": {"tysirai/U-Age": "tysirai/U"}}), "utf-8")
+    build.build(tmp / "repo", tmp / "renamed", {"facial-age-estimation": (tmp / "board").as_uri()}, tmp / "catalog")
+    before, after = (json.loads((tmp / out / "facial-age-estimation.json").read_text("utf-8"))["results"] for out in ("out", "renamed"))
+    assert after == [{**r, "dataset": {"U-Age": "U"}.get(r["dataset"], r["dataset"])} for r in before] and after != before
     (tmp / "repo" / "facial-age-estimation" / "2025-f-m.yaml").write_text(yaml.safe_dump({**paper(None, []), "taxonomy": {"task": "u"}}), "utf-8")
     try:
         build.build(tmp / "repo", tmp / "out3", {}, tmp / "catalog")
