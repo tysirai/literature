@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Separating Protocol Effects from Spatio-Temporal Evidence in Person Re-Identification Re-Ranking
+  authors:
+  - Mochamad Rizal Fauzan
+  - Doan Pham Thao Nhu
+  - Jeslin Konthoujam
+  - Purit Hongjirakul
+  - Lakshay Chawla
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2611.30142'
+method: LR prior
+taxonomy:
+  task: person-re-identification
+code: https://github.com/rizalfanex/spatiotemporal-bayesian-reid
+weights: null
+tysirai_model: null
+results:
+- dataset: Market-1501
+  method: LR prior, cross-camera only
+  protocol_stated: Query setting not stated. Re-ranking. Pretrained on ImageNet. ResNet-50, input 256 x 128, spatio-temporal re-ranking with camera and time information, likelihood-ratio prior on cross-camera pairs only.
+  protocol_id: null
+  metric: map
+  value: 90.23
+  source: Table III
+  checked: false
+  notes: Mean over three seeds, standard deviation 0.27.
+- dataset: Market-1501
+  method: LR prior, cross-camera only
+  protocol_stated: Query setting not stated. Re-ranking. Pretrained on ImageNet. ResNet-50, input 256 x 128, spatio-temporal re-ranking with camera and time information, likelihood-ratio prior on cross-camera pairs only.
+  protocol_id: null
+  metric: accuracy
+  value: 97.57
+  source: Table III
+  checked: false
+  notes: Mean over three seeds, standard deviation 0.19.
+- dataset: Market-1501
+  method: LR prior + same-camera penalty
+  protocol_stated: Query setting not stated. Re-ranking. Pretrained on ImageNet. ResNet-50, input 256 x 128, spatio-temporal re-ranking with camera and time information, likelihood-ratio prior with a same-camera penalty.
+  protocol_id: null
+  metric: map
+  value: 91.8
+  source: Table III
+  checked: false
+  notes: Mean over three seeds, standard deviation 0.49.
+- dataset: Market-1501
+  method: LR prior + same-camera penalty
+  protocol_stated: Query setting not stated. Re-ranking. Pretrained on ImageNet. ResNet-50, input 256 x 128, spatio-temporal re-ranking with camera and time information, likelihood-ratio prior with a same-camera penalty.
+  protocol_id: null
+  metric: accuracy
+  value: 98.38
+  source: Table III
+  checked: false
+  notes: Mean over three seeds, standard deviation 0.20.
+notes: Read arXiv v1. The visual-only baseline, the same-camera penalty only, the repository form, rank-5, rank-10, the time-shuffled controls and the training snapshots are not recorded. The authors state that the same-camera penalty exploits the evaluation protocol without learning from data.

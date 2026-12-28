@@ -1,0 +1,73 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Adept: Annotation-Denoising Auxiliary Tasks with Discrete Cosine Transform Map and Keypoint for Human-Centric Pretraining'
+  authors:
+  - Weizhen He
+  - Yunfeng Yan
+  - Shixiang Tang
+  - Yiheng Deng
+  - Yangyang Zhong
+  - Pengxin Luo
+  - Donglian Qi
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2504.20800'
+  coverage: partial
+method: Adept
+taxonomy:
+  task: person-re-identification
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Market-1501
+  method: Adept
+  protocol_stated: Query setting not stated. Re-ranking not stated. Pretrained on COCO and AIC. Adept, HRNet-W48 initialized with ImageNet weights, input 256x128.
+  protocol_id: null
+  metric: map
+  value: 91.5
+  source: Table 1
+  checked: false
+- dataset: MSMT17
+  method: Adept
+  protocol_stated: Query setting not stated. Re-ranking not stated. Pretrained on COCO and AIC. Adept, HRNet-W48 initialized with ImageNet weights, input 256x128.
+  protocol_id: null
+  metric: map
+  value: 56.1
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: Adept+cmc
+  protocol_stated: Query setting not stated. Re-ranking not stated. Pretrained on COCO and AIC. Adept with cross-modality loss, HRNet-W48 initialized with ImageNet weights, input 256x128.
+  protocol_id: null
+  metric: map
+  value: 91.5
+  source: Table 1
+  checked: false
+- dataset: MSMT17
+  method: Adept+cmc
+  protocol_stated: Query setting not stated. Re-ranking not stated. Pretrained on COCO and AIC. Adept with cross-modality loss, HRNet-W48 initialized with ImageNet weights, input 256x128.
+  protocol_id: null
+  metric: map
+  value: 56.2
+  source: Table 1
+  checked: false
+- dataset: Market-1501
+  method: Adept+cmc (HRNet-W18)
+  protocol_stated: Query setting not stated. Re-ranking not stated. Pretrained on MPII and NTURGBD. Adept with cross-modality loss, HRNet-W18, input 256x128.
+  protocol_id: null
+  metric: map
+  value: 85.5
+  source: Table 2
+  checked: false
+- dataset: MSMT17
+  method: Adept+cmc (HRNet-W18)
+  protocol_stated: Query setting not stated. Re-ranking not stated. Pretrained on MPII and NTURGBD. Adept with cross-modality loss, HRNet-W18, input 256x128.
+  protocol_id: null
+  metric: map
+  value: 44.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Only the person re-identification columns are about this task and only mAP is reported there. Also not recorded: pose estimation, human parsing, crowd counting and localization, the other pretraining methods, the ablations and the prompt tuning rows (Table 7).'
