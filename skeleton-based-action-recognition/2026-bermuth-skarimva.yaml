@@ -1,0 +1,84 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Skarimva: Skeleton-based Action Recognition is a Multi-view Application'
+  authors:
+  - Daniel Bermuth
+  - Alexander Poeppel
+  - Wolfgang Reif
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2602.23231'
+method: Skarimva
+taxonomy:
+  task: skeleton-based-action-recognition
+code: https://gitlab.com/Percipiote/
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  method: ProtoGCN+Skarimva
+  protocol_stated: 'Cross-subject. Streams: multi-stream ensemble. Estimated 3D poses. 3D whole-body skeletons (wb25) triangulated from the three camera views with RapidPoseTriangulation, 100 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.5
+  source: Table III
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: ProtoGCN+Skarimva
+  protocol_stated: 'Cross-subject. Streams: multi-stream ensemble. Estimated 3D poses. 3D whole-body skeletons (wb25) triangulated from the three camera views with RapidPoseTriangulation, 100 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 95.4
+  source: Table III
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: MSG3D+Skarimva
+  protocol_stated: 'Cross-subject. Streams: joint, bone, joint motion and bone motion. Estimated 3D poses. All inputs fused inside one network, one test sample. 3D whole-body skeletons (wb25) triangulated from the three camera views with RapidPoseTriangulation, 100 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.5
+  source: Table I
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: MSG3D+Skarimva
+  protocol_stated: 'Cross-subject. Streams: joint, bone, joint motion and bone motion. Estimated 3D poses. All inputs fused inside one network, one test sample. 3D whole-body skeletons (wb25) triangulated from the three camera views with RapidPoseTriangulation, 100 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.6
+  source: Table I
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: DG-STGCN+Skarimva
+  protocol_stated: 'Cross-subject. Streams: joint, bone, joint motion and bone motion. Estimated 3D poses. All inputs fused inside one network, one test sample. 3D whole-body skeletons (wb25) triangulated from the three camera views with RapidPoseTriangulation, 100 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.7
+  source: Table I
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: DG-STGCN+Skarimva
+  protocol_stated: 'Cross-subject. Streams: joint, bone, joint motion and bone motion. Estimated 3D poses. All inputs fused inside one network, one test sample. 3D whole-body skeletons (wb25) triangulated from the three camera views with RapidPoseTriangulation, 100 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 94.6
+  source: Table I
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: ProtoGCN+Skarimva
+  protocol_stated: 'Cross-subject. Streams: joint, bone, joint motion and bone motion. Estimated 3D poses. All inputs fused inside one network, one test sample. 3D whole-body skeletons (wb25) triangulated from the three camera views with RapidPoseTriangulation, 100 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.1
+  source: Table I
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: ProtoGCN+Skarimva
+  protocol_stated: 'Cross-subject. Streams: joint, bone, joint motion and bone motion. Estimated 3D poses. All inputs fused inside one network, one test sample. 3D whole-body skeletons (wb25) triangulated from the three camera views with RapidPoseTriangulation, 100 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 94.8
+  source: Table I
+  checked: false
+notes: 'Read arXiv v2. The skeletons are not the Kinect skeletons of the dataset but 3D poses estimated from the RGB frames of several views. The other keypoint sets, the one-shot, few-shot, window, single-modality and model-ensemble values (Table X: 97.9 and 96.0) are not recorded. Table I does not name the split, and the paper says that no evaluation was done on the xset split.'

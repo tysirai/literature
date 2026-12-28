@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: An enhanced spatial-temporal graph convolution network with high order features for skeleton-based action recognition
+  authors:
+  - Mohammed H. Al-Hakimi
+  - Ibrar Ahmed
+  - Muhammad Haseeb
+  - Taha H. Rassem
+  - Fahmi H. Quradaa
+  - Rashad S. Almoqbily
+  year: 2025
+  venue: PLOS One
+  doi: 10.1371/journal.pone.0332815
+  arxiv: null
+method: EMS-AGCN
+taxonomy:
+  task: skeleton-based-action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  method: EMS-AGCN
+  protocol_stated: 'Cross-view. Streams: joint, bone and motion. Kinect 3D skeletons. High order features, weighted score fusion of three streams.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.2
+  source: Table 6
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: MB-AGCN
+  protocol_stated: 'Cross-subject. Streams: joint and bone. Kinect 3D skeletons. High order features, fused inside one network (MB-AGCN, multi-branch).'
+  protocol_id: null
+  metric: accuracy
+  value: 90.4
+  source: Table 6
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: MB-AGCN
+  protocol_stated: 'Cross-view. Streams: joint and bone. Kinect 3D skeletons. High order features, fused inside one network (MB-AGCN, multi-branch).'
+  protocol_id: null
+  metric: accuracy
+  value: 95.5
+  source: Table 6
+  checked: false
+notes: Read the open access copy of the publisher. Table 6 has no cross-subject value for EMS-AGCN; top-5 accuracy, the single and two stream ablations of Tables 3 to 5 and the values of other methods are not recorded. Section 6.3 calls 96.2% the enhanced 2s-AGCN baseline of the ablation, the same value that Table 6 gives for EMS-AGCN.

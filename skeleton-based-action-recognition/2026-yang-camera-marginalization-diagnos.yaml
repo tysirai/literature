@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Camera Marginalization for Skeleton-Based Action Recognition: Diagnostic Audit and Conditional Effectiveness'
+  authors:
+  - Zhiwei Yang
+  - Qiuyan Wang
+  - Yang Yan
+  - Hanning Chen
+  - Lincheng Sun
+  - Xinjun Zhang
+  year: 2026
+  venue: Algorithms
+  doi: 10.3390/a19121144
+  arxiv: null
+method: CIM
+taxonomy:
+  task: skeleton-based-action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons. ProtoGCN with official pretrained weights and CIM at mid6, finetuned 3 epochs with all labels, one clip, mean of five seeds.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.9
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.16.
+- dataset: NTU-RGB-D-60
+  protocol_stated: 'Cross-view. Streams: joint. Kinect 3D skeletons. ProtoGCN with official pretrained weights and CIM at mid6, finetuned 3 epochs with all labels, one clip, mean of five seeds.'
+  protocol_id: null
+  metric: accuracy
+  value: 96.1
+  source: Table 2
+  checked: false
+  notes: Standard deviation 0.13.
+- dataset: NTU-RGB-D-60
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons. ProtoGCN with official pretrained weights and CIM at mid6, finetuned 3 epochs with all labels, ten clips, single seed.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.36
+  source: Table 2
+  checked: false
+  notes: Given in the notes below Table 2.
+notes: 'Read the open access copy of the publisher. Not recorded: the mid7 variant (sensitivity analysis), the matched baselines, the official ProtoGCN weights, the diagnostic and perturbation subsets and the archived CTR-GCN runs. NTU RGB+D 120 is not used.'

@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Joint Temporal Pooling for Improving Skeleton-based Action Recognition
+  authors:
+  - Shanaka Ramesh Gunasekara
+  - Wanqing Li
+  - Jack Yang
+  - Philip Ogunbona
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2408.09356'
+method: JMAP
+taxonomy:
+  task: skeleton-based-action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-120
+  method: JMAP joint wise
+  protocol_stated: 'Cross-subject. Streams: joint, bone, joint motion and bone motion. Kinect 3D skeletons.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.4
+  source: Table III
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: JMAP joint wise
+  protocol_stated: 'Cross-setup. Streams: joint, bone, joint motion and bone motion. Kinect 3D skeletons.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.9
+  source: Table III
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: JMAP frame wise
+  protocol_stated: 'Cross-subject. Streams: joint, bone, joint motion and bone motion. Kinect 3D skeletons.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.1
+  source: Table III
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: JMAP frame wise
+  protocol_stated: 'Cross-setup. Streams: joint, bone, joint motion and bone motion. Kinect 3D skeletons.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.7
+  source: Table III
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: CTR-GCN + JMAP joint wise
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.23
+  source: Table I
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: CTR-GCN + JMAP joint wise
+  protocol_stated: 'Cross-setup. Streams: joint. Kinect 3D skeletons.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.87
+  source: Table I
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: 2s-AGCN + JMAP joint wise
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.54
+  source: Table I
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: 2s-AGCN + JMAP joint wise
+  protocol_stated: 'Cross-setup. Streams: joint. Kinect 3D skeletons.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.14
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Not recorded: ST-GCN with the module and the other frame-wise rows of Table I, baselines, ablations and PKU-MMD. The paper does not name the backbone of the four-stream rows, writes JMPA in Tables II and III, and gives the CTR-GCN baseline on X-Sub as 84.46 in Table I and 84.48 in Table IV.'

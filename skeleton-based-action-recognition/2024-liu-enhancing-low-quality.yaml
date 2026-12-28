@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: Enhancing Action Recognition from Low-Quality Skeleton Data via Part-Level Knowledge Distillation
+  authors:
+  - Cuiwei Liu
+  - Youzhi Jiang
+  - Chong Du
+  - Zhaokui Li
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.18206'
+method: Part-level knowledge distillation
+taxonomy:
+  task: skeleton-based-action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  method: Part-level KD (EfficientGCN-B4)
+  protocol_stated: Cross-subject. Streams not stated. Estimated 2D poses. PifPaf poses with ShuffleNetv2x1 backbone, student EfficientGCN-B4, teacher trained on Kinect V.2 skeletons.
+  protocol_id: null
+  metric: accuracy
+  value: 88.36
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: Part-level KD (EfficientGCN-B4)
+  protocol_stated: Cross-view. Streams not stated. Estimated 2D poses. PifPaf poses with ShuffleNetv2x1 backbone, student EfficientGCN-B4, teacher trained on Kinect V.2 skeletons.
+  protocol_id: null
+  metric: accuracy
+  value: 92.12
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: Part-level KD (Js-AGCN)
+  protocol_stated: Cross-subject. Streams not stated. Estimated 2D poses. PifPaf poses with ShuffleNetv2x1 backbone, student Js-AGCN, teacher trained on Kinect V.2 skeletons.
+  protocol_id: null
+  metric: accuracy
+  value: 83.25
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: Part-level KD (Js-AGCN)
+  protocol_stated: Cross-view. Streams not stated. Estimated 2D poses. PifPaf poses with ShuffleNetv2x1 backbone, student Js-AGCN, teacher trained on Kinect V.2 skeletons.
+  protocol_id: null
+  metric: accuracy
+  value: 90.14
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: Part-level KD (ST-GCN)
+  protocol_stated: Cross-subject. Streams not stated. Estimated 2D poses. PifPaf poses with ShuffleNetv2x1 backbone, student ST-GCN, teacher trained on Kinect V.2 skeletons.
+  protocol_id: null
+  metric: accuracy
+  value: 83.31
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: Part-level KD (ST-GCN)
+  protocol_stated: Cross-view. Streams not stated. Estimated 2D poses. PifPaf poses with ShuffleNetv2x1 backbone, student ST-GCN, teacher trained on Kinect V.2 skeletons.
+  protocol_id: null
+  metric: accuracy
+  value: 88.13
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: Part-level KD (ST-GCN)
+  protocol_stated: Cross-subject. Streams not stated. Estimated 2D poses. PifPaf poses with ShuffleNetv2x1 backbone, student ST-GCN, teacher trained on PifPaf ResNet152 poses.
+  protocol_id: null
+  metric: accuracy
+  value: 82.5
+  source: Table 2
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: Part-level KD (ST-GCN)
+  protocol_stated: Cross-view. Streams not stated. Estimated 2D poses. PifPaf poses with ShuffleNetv2x1 backbone, student ST-GCN, teacher trained on PifPaf ResNet152 poses.
+  protocol_id: null
+  metric: accuracy
+  value: 88.36
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. The paper gives its framework no name. Not recorded: teacher and undistilled baselines, rows with added joint occlusion, the runs with only part of the high-quality skeletons (Table 5), ablations, Penn Action and SYSU 3D HOI.'

@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Spatial Hierarchy and Temporal Attention Guided Cross Masking for Self-supervised Skeleton-based Action Recognition
+  authors:
+  - Xinpeng Yin
+  - Wenming Cao
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2409.17951'
+method: HA-CM
+taxonomy:
+  task: skeleton-based-action-recognition
+code: https://github.com/YinxPeng/HA-CM-main
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons. 72 frames, Transformer backbone, self-supervised pretraining, finetuned with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 92.4
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-60
+  protocol_stated: 'Cross-view. Streams: joint. Kinect 3D skeletons. 72 frames, Transformer backbone, self-supervised pretraining, finetuned with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 97.7
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-120
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons. 72 frames, Transformer backbone, self-supervised pretraining, finetuned with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.1
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-120
+  protocol_stated: 'Cross-setup. Streams: joint. Kinect 3D skeletons. 72 frames, Transformer backbone, self-supervised pretraining, finetuned with all labels.'
+  protocol_id: null
+  metric: accuracy
+  value: 90.5
+  source: Table II
+  checked: false
+notes: Read arXiv v1. Linear evaluation (Table I), semi-supervised (Table III), transfer to PKU-MMD (Table IV) and ablation values are not recorded. The fine-tuning table has only the joint stream for HA-CM.

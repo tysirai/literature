@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CHASE: Learning Convex Hull Adaptive Shift for Skeleton-based Multi-Entity Action Recognition'
+  authors:
+  - Yuhang Wen
+  - Mengyuan Liu
+  - Songtao Wu
+  - Beichen Ding
+  year: 2024
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  doi: null
+  arxiv: '2410.07153'
+method: CHASE
+taxonomy:
+  task: skeleton-based-action-recognition
+code: https://github.com/Necolizer/CHASE
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-120
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons. CTR-GCN with CHASE, 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 85.36
+  source: Table 5
+  checked: false
+  notes: Mean over several seeds, standard deviation 0.05.
+- dataset: NTU-RGB-D-120
+  protocol_stated: 'Cross-setup. Streams: joint. Kinect 3D skeletons. CTR-GCN with CHASE, 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 86.95
+  source: Table 5
+  checked: false
+  notes: Mean over several seeds, standard deviation 0.10.
+notes: Read arXiv v2. The values on NTU Mutual 11 and NTU Mutual 26 (interaction classes only) and on H2O, Assembly101, Collective Activity and Volleyball are not recorded. Table 5 is the only result on a full NTU set.

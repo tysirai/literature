@@ -1,0 +1,87 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Human Action Recognition (HAR) Using Skeleton-based Spatial Temporal Relative Transformer Network: ST-RTR'
+  authors:
+  - Faisal Mehmood
+  - Enqing Chen
+  - Touqeer Abbas
+  - Samah M. Alzanin
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2410.23806'
+method: ST-RTR
+taxonomy:
+  task: skeleton-based-action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  method: ST-RTR
+  protocol_stated: Cross-subject. Streams not stated. Kinect 3D skeletons. Spatial (S-RTR) and temporal (T-RTR) relative transformer streams.
+  protocol_id: null
+  metric: accuracy
+  value: 89.1
+  source: Table 2
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: ST-RTR
+  protocol_stated: Cross-view. Streams not stated. Kinect 3D skeletons. Spatial (S-RTR) and temporal (T-RTR) relative transformer streams.
+  protocol_id: null
+  metric: accuracy
+  value: 94.9
+  source: Table 2
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: ST-RTR
+  protocol_stated: Cross-subject. Streams not stated. Kinect 3D skeletons. Spatial (S-RTR) and temporal (T-RTR) relative transformer streams.
+  protocol_id: null
+  metric: accuracy
+  value: 83.5
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: ST-RTR
+  protocol_stated: Cross-setup. Streams not stated. Kinect 3D skeletons. Spatial (S-RTR) and temporal (T-RTR) relative transformer streams.
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 3
+  checked: false
+  notes: Table 3 heads this column CV%; Section 5.1 says that NTU RGB+D 120 uses cross-setup instead of cross-view.
+- dataset: NTU-RGB-D-60
+  method: ST-RTR+Fusion
+  protocol_stated: Cross-subject. Streams not stated. Kinect 3D skeletons. S-RTR and T-RTR with the transformer-based fusion model.
+  protocol_id: null
+  metric: accuracy
+  value: 90.81
+  source: Table 2
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: ST-RTR+Fusion
+  protocol_stated: Cross-view. Streams not stated. Kinect 3D skeletons. S-RTR and T-RTR with the transformer-based fusion model.
+  protocol_id: null
+  metric: accuracy
+  value: 95.95
+  source: Table 2
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: ST-RTR+Fusion
+  protocol_stated: Cross-subject. Streams not stated. Kinect 3D skeletons. S-RTR and T-RTR with the transformer-based fusion model.
+  protocol_id: null
+  metric: accuracy
+  value: 84.45
+  source: Table 3
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: ST-RTR+Fusion
+  protocol_stated: Cross-setup. Streams not stated. Kinect 3D skeletons. S-RTR and T-RTR with the transformer-based fusion model.
+  protocol_id: null
+  metric: accuracy
+  value: 84.75
+  source: Table 3
+  checked: false
+  notes: Table 3 heads this column CV%; Section 5.1 says that NTU RGB+D 120 uses cross-setup instead of cross-view.
+notes: Read the arXiv copy, which has no version stamp on its first page. The UAV-Human results of Table 4 and the values of other methods are not recorded. Section 5.1 gives sample counts for NTU RGB+D that do not match the dataset and says that NTU RGB+D 120 has 60 actions, and Table 1 gives 11 and 14 stream layers while the text says nine.

@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Vision-Language Meets the Skeleton: Progressively Distillation with Cross-Modal Knowledge for 3D Action Representation Learning'
+  authors:
+  - Yang Chen
+  - Tian He
+  - Junfeng Fu
+  - Ling Wang
+  - Jingcai Guo
+  - Ting Hu
+  - Hong Cheng
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.20606'
+method: C2VL
+taxonomy:
+  task: skeleton-based-action-recognition
+code: https://github.com/cseeyangchen/C2VL
+weights: null
+tysirai_model: null
+results:
+- dataset: NTU-RGB-D-60
+  method: C2VL
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons. ST-GCN, self-supervised pretraining with vision and language prompts, finetuned with all labels. 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 88.9
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: C2VL
+  protocol_stated: 'Cross-view. Streams: joint. Kinect 3D skeletons. ST-GCN, self-supervised pretraining with vision and language prompts, finetuned with all labels. 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 93.2
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: C2VL
+  protocol_stated: 'Cross-subject. Streams: joint. Kinect 3D skeletons. ST-GCN, self-supervised pretraining with vision and language prompts, finetuned with all labels. 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: C2VL
+  protocol_stated: 'Cross-setup. Streams: joint. Kinect 3D skeletons. ST-GCN, self-supervised pretraining with vision and language prompts, finetuned with all labels. 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 84.9
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: 3s-C2VL
+  protocol_stated: 'Cross-subject. Streams: joint, motion and bone. Kinect 3D skeletons. ST-GCN, self-supervised pretraining with vision and language prompts, finetuned with all labels. 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.8
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-60
+  method: 3s-C2VL
+  protocol_stated: 'Cross-view. Streams: joint, motion and bone. Kinect 3D skeletons. ST-GCN, self-supervised pretraining with vision and language prompts, finetuned with all labels. 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 95.7
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: 3s-C2VL
+  protocol_stated: 'Cross-subject. Streams: joint, motion and bone. Kinect 3D skeletons. ST-GCN, self-supervised pretraining with vision and language prompts, finetuned with all labels. 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 87.8
+  source: Table II
+  checked: false
+- dataset: NTU-RGB-D-120
+  method: 3s-C2VL
+  protocol_stated: 'Cross-setup. Streams: joint, motion and bone. Kinect 3D skeletons. ST-GCN, self-supervised pretraining with vision and language prompts, finetuned with all labels. 64 frames.'
+  protocol_id: null
+  metric: accuracy
+  value: 89.2
+  source: Table II
+  checked: false
+notes: Read arXiv v2. The linear, semi-supervised, KNN retrieval, transfer and PKU-MMD results and the ablation studies are not recorded.
