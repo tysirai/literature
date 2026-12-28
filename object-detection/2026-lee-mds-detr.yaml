@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MDS-DETR: DETR with Masked Duplicate Suppressor'
+  authors:
+  - Chanho Lee
+  - Seunghee Koh
+  - Yunho Jeon
+  - Junmo Kim
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2605.23507'
+method: MDS-DETR
+taxonomy:
+  task: object-detection
+code: https://github.com/DChoLee/MDS-DETR
+weights: https://github.com/DChoLee/MDS-DETR
+tysirai_model: null
+results:
+- dataset: COCO
+  method: MDS-DETR Swin-L
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Swin-L backbone.
+  protocol_id: null
+  metric: ap
+  value: 58.1
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: MDS-DETR R50
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ImageNet pretrained ResNet-50, 900 queries, 24 epochs.
+  protocol_id: null
+  metric: ap
+  value: 52.3
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: Hybrid-MDS-DETR R50
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ImageNet pretrained ResNet-50, 900 queries, 12 epochs, hybrid matching with an auxiliary decoder.
+  protocol_id: null
+  metric: ap
+  value: 51.2
+  source: Table 1
+  checked: false
+- dataset: COCO
+  method: MDS-DETR R50
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. ImageNet pretrained ResNet-50, 900 queries, 12 epochs.
+  protocol_id: null
+  metric: ap
+  value: 51.1
+  source: Table 1
+  checked: false
+notes: Read arXiv v1. MDS-DETR with 300 queries (49.8), the ablations, the results with NMS and the instance segmentation results are not recorded.

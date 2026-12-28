@@ -1,6 +1,6 @@
 # Object detection
 
-Papers on object detection in images, where a model gives the boxes and the classes of the objects from a fixed list of classes, and the results they report on COCO: 80 works (77 method papers, 2 comparative studies, 1 dataset paper) and 428 values (276 on val2017, 152 on test-dev). 77 works have values; the other 3 are on the task and report only on other datasets, other measures or without the name of the split, as their notes say. No value is checked by a person yet.
+Papers on object detection in images, where a model gives the boxes and the classes of the objects from a fixed list of classes, and the results they report on COCO: 153 works (148 method papers, 2 comparative studies, 2 reviews, 1 dataset paper) and 561 values (405 on val2017, 156 on test-dev). 122 works have values; the other 31 are on the task and report only on other datasets, other measures or without the name of the split, as their notes say. No value is checked by a person yet.
 
 One dataset and one metric are recorded:
 
@@ -17,9 +17,14 @@ After these sentences come words of the paper on the backbone and its pretrainin
 
 Two values are comparable only when the split, the test scale and the extra data agree. The backbone, its pretraining and the length of the training change the value a lot, so they must be compared too. For real-time detectors the input size is a part of the setup. The numbers on val2017 and on test-dev are close, but they are not the same measure.
 
-Not recorded: AP50, AP75, AP by object size, average recall, speed and FLOPs; Pascal VOC, LVIS, Objects365, OpenImages, CrowdHuman and every other dataset; the mask AP, which belongs to `instance-segmentation`; open-vocabulary, few-shot, semi-supervised, weakly supervised, incremental and domain-adaptive detection; 3D, oriented, face and video object detection; values on COCO-C or on a part of the classes. A value is recorded only when the paper names the split, in the table, its caption or the text. A method paper has the values of its final models only, at most four for each split. When there are more, these are the best models; when single-scale and multi-scale values are both printed for these models, they are the two best models with both.
+Not recorded: AP50, AP75, AP by object size, average recall, speed and FLOPs; Pascal VOC, LVIS, Objects365, OpenImages, CrowdHuman and every other dataset; the mask AP, which belongs to `instance-segmentation`; open-vocabulary, few-shot, semi-supervised, weakly supervised, incremental and domain-adaptive detection; 3D, oriented, face and video object detection; values on COCO-C or on a part of the classes. A value is recorded only when the paper names the split, in the table, its caption or the text. A figure that plots or repeats the value names its split, a figure that only shows sample images does not. A method that is applied without training to a released detector has no value here. A method paper has the values of its final models only, at most four for each split. When there are more, these are the best models; when single-scale and multi-scale values are both printed for these models, they are the two best models with both.
 
-The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12-27): 4,279 titles after the removal of duplicates. The files are the best known methods of the task, then the most cited candidates, then recent ones of 2024 to 2026. For each paper the arXiv copy was read, which can differ from the published version; the notes name the version. What is missing: papers without an arXiv copy (they were not looked up elsewhere), most backbone papers with a part on detection, and most papers of the last two years. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched.
+The papers were found in two passes:
+
+1. The first pass (2026-12-27) searched arXiv, Semantic Scholar, OpenAlex and Crossref: 4,279 titles after the removal of duplicates. Its files are the best known methods of the task, then the most cited candidates, then recent ones.
+2. The second pass (2026-12-28) searched arXiv and OpenAlex for papers of 2024 to 2026 and for papers with an open copy outside arXiv. Of 212 titles that fit the topic, 88 were read: first the ones with a named venue, then the ones that name COCO and its measures most often. 73 of them have a file here, and the other 15 are not on the task.
+
+For each paper the arXiv copy was read, or the open copy of the publisher when there is no arXiv copy. It can differ from the published version; the notes name the version. What is missing: 81 titles of the second pass that were not read, papers whose download was refused or failed (33 titles), and older papers without an arXiv copy. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched.
 
 | File | Type | Authors | Year | Method | Values | COCO |
 |---|---|---|---|---|---|---|
@@ -88,18 +93,91 @@ The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12
 | [`2023-zhang-dino`](2023-zhang-dino.yaml) | method | Zhang et al. | 2023 | DINO | 6 | 6 |
 | [`2023-zong-co-detr`](2023-zong-co-detr.yaml) | method | Zong et al. | 2023 | Co-DETR | 5 | 5 |
 | [`2024-chen-lw-detr`](2024-chen-lw-detr.yaml) | method | Chen et al. | 2024 | LW-DETR | 4 | 4 |
+| [`2024-chen-pelk`](2024-chen-pelk.yaml) | method | Chen et al. | 2024 | PeLK | 0 |  |
+| [`2024-fu-frozen-detr`](2024-fu-frozen-detr.yaml) | method | Fu et al. | 2024 | Frozen-DETR | 4 | 4 |
+| [`2024-geetha-what-yolov6-deep`](2024-geetha-what-yolov6-deep.yaml) | review | Geetha | 2024 |  | 0 |  |
+| [`2024-heo-rotary-position-embedding`](2024-heo-rotary-position-embedding.yaml) | method | Heo et al. | 2024 | RoPE-ViT | 0 |  |
 | [`2024-hou-relation-detr`](2024-hou-relation-detr.yaml) | method | Hou et al. | 2024 | Relation-DETR | 3 | 3 |
+| [`2024-hou-salience-detr`](2024-hou-salience-detr.yaml) | method | Hou et al. | 2024 | Salience DETR | 1 | 1 |
+| [`2024-huang-hybrid-classification-regressi`](2024-huang-hybrid-classification-regressi.yaml) | method | Huang et al. | 2024 | HCRAL | 4 | 4 |
+| [`2024-ji-yolo-tla`](2024-ji-yolo-tla.yaml) | method | Ji et al. | 2024 | YOLO-TLA | 2 | 2 |
+| [`2024-jiang-consistencydet`](2024-jiang-consistencydet.yaml) | method | Jiang et al. | 2024 | ConsistencyDet | 3 | 3 |
+| [`2024-li-simple-background-augmentation`](2024-li-simple-background-augmentation.yaml) | method | Li et al. | 2024 | Background Augmentation | 0 |  |
+| [`2024-liu-improved-method-enhancing`](2024-liu-improved-method-enhancing.yaml) | method | Liu et al. | 2024 | Improved YOLOv8s | 1 | 1 |
+| [`2024-liu-knowledge-distillation-query`](2024-liu-knowledge-distillation-query.yaml) | method | Liu et al. | 2024 | QSKD | 4 | 4 |
+| [`2024-luo-integer-valued-training`](2024-luo-integer-valued-training.yaml) | method | Luo et al. | 2024 | SpikeYOLO | 4 | 4 |
 | [`2024-lv-rt-detrv2`](2024-lv-rt-detrv2.yaml) | method | Lv et al. | 2024 | RT-DETRv2 | 4 | 4 |
+| [`2024-nan-di-maskdino`](2024-nan-di-maskdino.yaml) | method | Nan et al. | 2024 | DI-MaskDINO | 4 | 4 |
+| [`2024-shi-plain-det`](2024-shi-plain-det.yaml) | method | Shi et al. | 2024 | Plain-Det | 2 | 2 |
+| [`2024-singh-sdlnet`](2024-singh-sdlnet.yaml) | method | Singh and Lobo | 2024 | SDLNet | 0 |  |
+| [`2024-su-proposal-free-fully`](2024-su-proposal-free-fully.yaml) | method | Su et al. | 2024 | PF-FCN | 0 |  |
+| [`2024-tang-online-pseudo-label`](2024-tang-online-pseudo-label.yaml) | method | Tang et al. | 2024 | OPL-UOD | 0 |  |
+| [`2024-wang-based-grouped-residuals`](2024-wang-based-grouped-residuals.yaml) | method | Wang et al. | 2024 | G-ResNet50 with MSA and CIoU | 0 |  |
+| [`2024-wang-value-guided-adaptive`](2024-wang-value-guided-adaptive.yaml) | method | Wang et al. | 2024 | ValCopy-Paste | 0 |  |
 | [`2024-wang-yolov10`](2024-wang-yolov10.yaml) | method | Wang et al. | 2024 | YOLOv10 | 4 | 4 |
 | [`2024-wang-yolov9`](2024-wang-yolov9.yaml) | method | Wang et al. | 2024 | YOLOv9 | 4 | 4 |
+| [`2024-yang-fisher-aware-quantization`](2024-yang-fisher-aware-quantization.yaml) | method | Yang et al. | 2024 | Fisher-aware quantization | 2 | 2 |
+| [`2024-yun-shvit`](2024-yun-shvit.yaml) | method | Yun and Ro | 2024 | SHViT | 0 |  |
+| [`2024-zeng-adapt-net`](2024-zeng-adapt-net.yaml) | method | Zeng et al. | 2024 | Adapt-Net | 0 |  |
 | [`2024-zhao-rt-detr`](2024-zhao-rt-detr.yaml) | method | Zhao et al. | 2024 | RT-DETR | 4 | 4 |
+| [`2024-zhu-vision-mamba`](2024-zhu-vision-mamba.yaml) | method | Zhu et al. | 2024 | Vim | 1 | 1 |
+| [`2024-zou-adaptive-noise-powered`](2024-zou-adaptive-noise-powered.yaml) | method | Zou et al. | 2024 | DifAda | 1 | 1 |
+| [`2025-cao-cross-dino`](2025-cao-cross-dino.yaml) | method | Cao et al. | 2025 | Cross-DINO | 4 | 4 |
+| [`2025-ennaama-enhanced-yolov7-mobilenetv3`](2025-ennaama-enhanced-yolov7-mobilenetv3.yaml) | method | Ennaama et al. | 2025 | MobileNetv3-YOLOv7 | 0 |  |
+| [`2025-fan-spikedet`](2025-fan-spikedet.yaml) | method | Fan et al. | 2025 | SpikeDet | 4 | 4 |
+| [`2025-guan-gaussian-combined-distance`](2025-guan-gaussian-combined-distance.yaml) | method | Guan et al. | 2025 | GCD | 0 |  |
+| [`2025-hatamizadeh-mambavision`](2025-hatamizadeh-mambavision.yaml) | method | Hatamizadeh and Kautz | 2025 | MambaVision | 0 |  |
 | [`2025-huang-deim`](2025-huang-deim.yaml) | method | Huang et al. | 2025 | DEIM | 4 | 4 |
 | [`2025-huang-deimv2`](2025-huang-deimv2.yaml) | method | Huang et al. | 2025 | DEIMv2 | 4 | 4 |
+| [`2025-huang-yolo-pro`](2025-huang-yolo-pro.yaml) | method | Huang et al. | 2025 | YOLO-PRO | 4 | 4 |
+| [`2025-jiang-msquant`](2025-jiang-msquant.yaml) | method | Jiang et al. | 2025 | MSQuant | 0 |  |
+| [`2025-kang-lp-detr`](2025-kang-lp-detr.yaml) | method | Kang et al. | 2025 | LP-DETR | 3 | 3 |
 | [`2025-lei-yolov13`](2025-lei-yolov13.yaml) | method | Lei et al. | 2025 | YOLOv13 | 4 | 4 |
+| [`2025-li-lr-net`](2025-li-lr-net.yaml) | method | Li et al. | 2025 | LR-Net | 0 |  |
+| [`2025-li-rethinking-features-fused`](2025-li-rethinking-features-fused.yaml) | method | Li | 2025 | SYolo | 3 | 3 |
+| [`2025-lin-yolo-master`](2025-lin-yolo-master.yaml) | method | Lin et al. | 2025 | YOLO-Master | 0 |  |
+| [`2025-makkar-vajrav1-most-accurate`](2025-makkar-vajrav1-most-accurate.yaml) | method | Makkar | 2025 | VajraV1 | 4 | 4 |
 | [`2025-nan-mi-detr`](2025-nan-mi-detr.yaml) | method | Nan et al. | 2025 | MI-DETR | 3 | 3 |
+| [`2025-nguyen-enhancing-rt-detr`](2025-nguyen-enhancing-rt-detr.yaml) | method | Nguyen et al. | 2025 | MoE RT-DETR | 4 | 4 |
 | [`2025-peng-d-fine`](2025-peng-d-fine.yaml) | method | Peng et al. | 2025 | D-FINE | 4 | 4 |
+| [`2025-qi-exploiting-deformable-dilated`](2025-qi-exploiting-deformable-dilated.yaml) | method | Qi et al. | 2025 | D2FM-HierarchyEncoder | 4 | 4 |
+| [`2025-sapkota-ultralytics-yolo-evolution`](2025-sapkota-ultralytics-yolo-evolution.yaml) | review | Sapkota and Karkee | 2025 |  | 0 |  |
+| [`2025-seo-mcaq-yolo`](2025-seo-mcaq-yolo.yaml) | method | Seo et al. | 2025 | MCAQ-YOLO | 1 | 1 |
+| [`2025-shaker-groupmamba`](2025-shaker-groupmamba.yaml) | method | Shaker et al. | 2025 | GroupMamba | 0 |  |
+| [`2025-sun-cq-dino`](2025-sun-cq-dino.yaml) | method | Sun et al. | 2025 | CQ-DINO | 1 | 1 |
+| [`2025-sun-online-data-curation`](2025-sun-online-data-curation.yaml) | method | Sun et al. | 2025 | DetGain | 4 | 4 |
 | [`2025-tian-yolov12`](2025-tian-yolov12.yaml) | method | Tian et al. | 2025 | YOLOv12 | 4 | 4 |
+| [`2025-wang-parameter-inverted-pyramid`](2025-wang-parameter-inverted-pyramid.yaml) | method | Wang et al. | 2025 | PIIP | 4 | 4 |
+| [`2025-wu-bidirectional-dynamic-threshol`](2025-wu-bidirectional-dynamic-threshol.yaml) | method | Wu et al. | 2025 | BD-SNN | 0 |  |
+| [`2025-yagi-extending-dataset-pruning`](2025-yagi-extending-dataset-pruning.yaml) | method | Yagi | 2025 | VPS | 0 |  |
+| [`2025-yasir-bn-snn`](2025-yasir-bn-snn.yaml) | method | Yasir and Kim | 2025 | BN-SNN | 0 |  |
+| [`2025-yu-brain-inspired-stepwise`](2025-yu-brain-inspired-stepwise.yaml) | method | Yu et al. | 2025 | SPM | 3 | 3 |
+| [`2025-zhang-depth-wise-convolutions`](2025-zhang-depth-wise-convolutions.yaml) | method | Zhang et al. | 2025 | Depth-Wise Convolution bypass | 0 |  |
+| [`2025-zhang-dual-r-detr`](2025-zhang-dual-r-detr.yaml) | method | Zhang et al. | 2025 | Dual-R-DETR | 4 | 4 |
+| [`2026-dara-enyolo-world`](2026-dara-enyolo-world.yaml) | method | Dara et al. | 2026 | EnYOLO-World | 3 | 3 |
+| [`2026-guan-rfassigner`](2026-guan-rfassigner.yaml) | method | Guan et al. | 2026 | RFAssigner | 1 | 1 |
+| [`2026-he-differentiable-virtual-slot`](2026-he-differentiable-virtual-slot.yaml) | method | He et al. | 2026 | DVSP | 3 | 3 |
+| [`2026-hsieh-tinyformer`](2026-hsieh-tinyformer.yaml) | method | Hsieh et al. | 2026 | TinyFormer | 4 | 4 |
+| [`2026-huang-le-detr`](2026-huang-le-detr.yaml) | method | Huang et al. | 2026 | Le-DETR | 3 | 3 |
 | [`2026-jocher-yolo26`](2026-jocher-yolo26.yaml) | method | Jocher et al. | 2026 | YOLO26 | 4 | 4 |
+| [`2026-jung-dependent-inquiry-head`](2026-jung-dependent-inquiry-head.yaml) | method | Jung and Lee | 2026 | Routed MI-DETR | 1 | 1 |
+| [`2026-kang-paq-detr`](2026-kang-paq-detr.yaml) | method | Kang et al. | 2026 | PaQ-DETR | 4 | 4 |
+| [`2026-kurinov-tape-ml-v3-5`](2026-kurinov-tape-ml-v3-5.yaml) | method | Kurinov and Upatov | 2026 | TAPe+ML v3.5 | 1 | 1 |
+| [`2026-lee-mds-detr`](2026-lee-mds-detr.yaml) | method | Lee et al. | 2026 | MDS-DETR | 4 | 4 |
+| [`2026-li-don-t-let`](2026-li-don-t-let.yaml) | method | Li et al. | 2026 | Association DETR | 4 | 4 |
 | [`2026-liao-rt-detrv4`](2026-liao-rt-detrv4.yaml) | method | Liao et al. | 2026 | RT-DETRv4 | 4 | 4 |
+| [`2026-liu-h2-detr`](2026-liu-h2-detr.yaml) | method | Liu et al. | 2026 | H2-DETR | 4 | 4 |
 | [`2026-robinson-rf-detr`](2026-robinson-rf-detr.yaml) | method | Robinson et al. | 2026 | RF-DETR | 4 | 4 |
+| [`2026-sbeyti-depth-as-prior`](2026-sbeyti-depth-as-prior.yaml) | method | Sbeyti and Klein | 2026 | DepthPrior | 2 | 2 |
+| [`2026-wang-reparameterizing-your-weight`](2026-wang-reparameterizing-your-weight.yaml) | method | Wang | 2026 | IR-ODWSP | 0 |  |
+| [`2026-xie-does-yolo-really`](2026-xie-does-yolo-really.yaml) | method | Xie et al. | 2026 | AFSS | 0 |  |
+| [`2026-xing-enhanced-knowledge-distillatio`](2026-xing-enhanced-knowledge-distillatio.yaml) | method | Xing et al. | 2026 | TPRD | 4 | 4 |
+| [`2026-yang-aligndet`](2026-yang-aligndet.yaml) | method | Yang and Li | 2026 | AlignDet | 1 | 1 |
+| [`2026-yi-distilling-monte-carlo`](2026-yi-distilling-monte-carlo.yaml) | method | Yi et al. | 2026 | UET | 4 | 4 |
+| [`2026-zhang-ca-yolo`](2026-zhang-ca-yolo.yaml) | method | Zhang et al. | 2026 | CA-YOLO | 0 |  |
+| [`2026-zhang-dynamic-query-as`](2026-zhang-dynamic-query-as.yaml) | method | Zhang et al. | 2026 | BUTR | 0 |  |
+| [`2027-baty-mamba2d`](2027-baty-mamba2d.yaml) | method | Baty et al. | 2027 | Mamba2D | 0 |  |
+| [`2027-cao-putting-registers-to-work`](2027-cao-putting-registers-to-work.yaml) | method | Cao et al. | 2027 | TAP | 2 | 2 |
+| [`2027-fan-match-one-learn-with-graph`](2027-fan-match-one-learn-with-graph.yaml) | method | Fan et al. | 2027 | BS-O2G | 4 | 4 |
 | [`2027-zhang-mr-detr-plusplus`](2027-zhang-mr-detr-plusplus.yaml) | method | Zhang et al. | 2027 | Mr. DETR++ | 4 | 4 |
+| [`2027-zhang-unleashing-snns-modulated`](2027-zhang-unleashing-snns-modulated.yaml) | method | Zhang et al. | 2027 | SpikeDet | 4 | 4 |

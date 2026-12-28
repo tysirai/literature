@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Plain-Det: A Plain Multi-Dataset Object Detector'
+  authors:
+  - Cheng Shi
+  - Yuchen Zhu
+  - Sibei Yang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.10083'
+method: Plain-Det
+taxonomy:
+  task: object-detection
+code: https://github.com/ChengShiest/Plain-Det
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: Plain-Det (Def-DETR)
+  protocol_stated: 'COCO val2017. Test scale not stated. Extra data: LVIS, Objects365, OpenImages. Deformable-DETR with 300 queries, multi-dataset training, COCO data appears for 36 epochs.'
+  protocol_id: null
+  metric: ap
+  value: 51.9
+  source: Table 3 (a)
+  checked: false
+- dataset: COCO
+  method: Plain-Det (Sparse R-CNN)
+  protocol_stated: 'COCO val2017. Test scale not stated. Extra data: other detection datasets, not named for this model. Sparse R-CNN, multi-dataset training, 12 epochs.'
+  protocol_id: null
+  metric: ap
+  value: 46.1
+  source: Table 3 (b)
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: LVIS, Objects365, OpenImages and ODinW results, and the COCO values of Tables 1, 2 and 5, whose captions and text do not name the split (for example 51.8 with LVIS, COCO and Objects365). The single-dataset Deformable-DETR baseline on COCO is 46.9 in Table 3 and 45.6 in Tables 1 and 2.'

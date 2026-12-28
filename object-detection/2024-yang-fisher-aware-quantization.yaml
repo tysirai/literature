@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Fisher-aware Quantization for DETR Detectors with Critical-category Objectives
+  authors:
+  - Huanrui Yang
+  - Yafeng Huang
+  - Zhen Dong
+  - Denis A Gudovskiy
+  - Tomoyuki Okuno
+  - Yohei Nakata
+  - Yuan Du
+  - Kurt Keutzer
+  - Shanghang Zhang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2407.03442'
+method: Fisher-aware quantization
+taxonomy:
+  task: object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: DETR-R50 4-bit
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. DETR with ResNet-50, 4-bit mixed-precision Fisher-critical quantization for the person category, quantization-aware training with Fisher-trace regularization for 50 epochs.
+  protocol_id: null
+  metric: ap
+  value: 36.97
+  source: Table 5
+  checked: false
+  notes: Overall mAP, printed with ± 0.06 (standard error over the final 5 epochs).
+- dataset: COCO
+  method: DETR-R50 6-bit
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. DETR with ResNet-50, 6-bit mixed-precision Fisher-critical quantization for the person category, quantization-aware training with Fisher-trace regularization for 50 epochs.
+  protocol_id: null
+  metric: ap
+  value: 39.7
+  source: Table 5
+  checked: false
+  notes: Overall mAP, printed with ± 0.08 (standard error over the final 5 epochs).
+notes: Read arXiv v1. Post-training quantization results (Tables 1, 3, 4, 7 and 8), critical-category mAP, the COCO panoptic and CityScapes results and the ablations are not recorded. The 4-bit uniform DETR-R50 has overall mAP 36.7 in Table 7, which Table 2 gives as the value after quantization-aware training, while Tables 1 and 2 give 20.9 after post-training quantization.

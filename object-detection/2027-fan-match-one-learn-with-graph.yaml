@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Match One, Learn with Graph: One-to-Graph Query Collaboration with Backward Sharing for Object Detection'
+  authors:
+  - Wenxiao Fan
+  - Jingling Fu
+  - Luohang Liu
+  - Lichen Ma
+  - Yu He
+  - Zhiyang Yu
+  - Weishan Bi
+  - Junshi Huang
+  - Yan Li
+  - Gu Simiu
+  - Kan Li
+  year: 2027
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: null
+  arxiv: '2609.26092'
+method: BS-O2G
+taxonomy:
+  task: object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: D-FINE-X + BS-O2G
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. BS-O2G added to DEIM D-FINE-X, HGNetV2-B5 backbone.
+  protocol_id: null
+  metric: ap
+  value: 56.6
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: RT-DETRv2-R101 + BS-O2G
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. BS-O2G added to DEIM RT-DETRv2, ResNet-101 backbone.
+  protocol_id: null
+  metric: ap
+  value: 55.8
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: BS-O2G-R50
+  protocol_stated: COCO val2017. Single scale. No extra data stated. DEIM-RT-DETRv2 with ResNet-50, 300 queries, 60 epochs, 640x640 input.
+  protocol_id: null
+  metric: ap
+  value: 54.5
+  source: Table 1
+  checked: false
+  notes: Mean of three seeds, standard deviation 0.05.
+- dataset: COCO
+  method: D-FINE-L + BS-O2G
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. BS-O2G added to DEIM D-FINE-L, HGNetV2-B4 backbone.
+  protocol_id: null
+  metric: ap
+  value: 54.5
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: the BS-O2G ResNet-50 runs of 24 and 36 epochs (53.5 and 54.1 AP, Table 1), BS-O2G added to DINO-R50 (48.8) and RT-DETRv2-R50 (53.6, Table 2), ablations, AP50, AP75, AP by size, average recall and CrowdHuman. Table 2 does not give the number of epochs.'

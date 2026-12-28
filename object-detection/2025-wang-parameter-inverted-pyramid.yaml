@@ -1,0 +1,61 @@
+schema: literature/1
+paper:
+  type: method
+  title: Parameter-Inverted Image Pyramid Networks for Visual Perception and Multimodal Understanding
+  authors:
+  - Zhaokai Wang
+  - Xizhou Zhu
+  - Xue Yang
+  - Gen Luo
+  - Hao Li
+  - Changyao Tian
+  - Wenhan Dou
+  - Junqi Ge
+  - Lewei Lu
+  - Yu Qiao
+  - Jifeng Dai
+  year: 2025
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2025.3593283
+  arxiv: '2501.07783'
+  coverage: partial
+method: PIIP
+taxonomy:
+  task: object-detection
+code: https://github.com/OpenGVLab/PIIP
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: PIIP-H6B-1x DINO
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. DINO detector, PIIP-H6B (ViT-H from MAE and InternViT-6B), 1x schedule with multi-scale training.
+  protocol_id: null
+  metric: ap
+  value: 60.0
+  source: Table III
+  checked: false
+- dataset: COCO
+  method: PIIP-SBL-3x DINO
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. DINO detector, PIIP-SBL (ViT weights from ImageNet-21K), 3x schedule with multi-scale training.
+  protocol_id: null
+  metric: ap
+  value: 57.9
+  source: Table III
+  checked: false
+- dataset: COCO
+  method: PIIP-LH6B Mask R-CNN
+  protocol_stated: COCO val2017. Single scale. No extra data stated. Mask R-CNN detector, InternViT-6B based PIIP-LH6B, 1x schedule, resolution 1280/1024/640.
+  protocol_id: null
+  metric: ap
+  value: 55.7
+  source: Table IV
+  checked: false
+- dataset: COCO
+  method: PIIP-SBL Cascade R-CNN
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. Cascade R-CNN detector, PIIP-SBL (ViT weights from ImageNet-21K), 3x schedule with multi-scale training.
+  protocol_id: null
+  metric: ap
+  value: 54.5
+  source: Table III
+  checked: false
+notes: 'Read arXiv v1. Only the object detection part is recorded, with the four best models; other PIIP variants on COCO are in Tables I to V, IX and XIV to XVII. Not recorded: mask AP, ADE20K, ImageNet and multimodal results.'

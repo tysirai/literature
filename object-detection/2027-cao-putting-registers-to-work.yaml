@@ -1,0 +1,40 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Putting Registers to Work: Task Registers for Token Pruning in Vision Transformers'
+  authors:
+  - Hongsen Cao
+  - Mona Jaber
+  - Shanxin Yuan
+  - Ahmed Sayed
+  year: 2027
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  doi: null
+  arxiv: '2608.10989'
+  coverage: partial
+method: TAP
+taxonomy:
+  task: object-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: TAP-J
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ViT-B with MAE pretraining, ViTDet with Cascade Mask R-CNN, input 1024x1024, token pruning in global attention blocks at keep rate 0.5, TAP-J, backbone fine-tuned for detection, called validation set in the paper.
+  protocol_id: null
+  metric: ap
+  value: 53.7
+  source: Table 3
+  checked: false
+  notes: Mean of three seeds, standard deviation 0.11 (appendix).
+- dataset: COCO
+  method: TAP-F
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ViT-B with MAE pretraining, ViTDet with Cascade Mask R-CNN, input 1024x1024, token pruning in global attention blocks at keep rate 0.5, TAP-F, frozen shared backbone with task register and LoRA updates, called validation set in the paper.
+  protocol_id: null
+  metric: ap
+  value: 52.5
+  source: Table 3
+  checked: false
+  notes: Mean of three seeds, standard deviation 0.14 (appendix).
+notes: 'Read arXiv v3. Also reported and not recorded: mask AP, the unpruned and baseline pruning rows, ablations, other keep rates (appendix), ImageNet-1K and ADE20K. The paper calls the COCO evaluation split the validation set and does not print val2017.'

@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: Enhancing RT-DETR Efficiency with Mixture of Experts Approach and Matrix Decomposition
+  authors:
+  - Quoc Cuong Nguyen
+  - Thanh Thien Nguyen
+  - Duc Lung Vu
+  year: 2025
+  venue: IEEE Latin America Transactions
+  doi: 10.1109/TLA.2025.11119756
+  arxiv: '2612.20065'
+method: MoE RT-DETR
+taxonomy:
+  task: object-detection
+code: https://github.com/quoccuonglqd/RT-DETR
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: Ours (4 experts)
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ImageNet pretrained ResNet-50, input size 640x640, trained on train2017, RT-DETR-S with 4 experts in the hybrid encoder, 120 epochs of pretraining.
+  protocol_id: null
+  metric: ap
+  value: 47.7
+  source: Table I
+  checked: false
+- dataset: COCO
+  method: Ours (8 experts)
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ImageNet pretrained ResNet-50, input size 640x640, trained on train2017, RT-DETR-S with 8 experts in the hybrid encoder, 120 epochs of pretraining.
+  protocol_id: null
+  metric: ap
+  value: 47.6
+  source: Table I
+  checked: false
+- dataset: COCO
+  method: Ours (4 experts + MD)
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ImageNet pretrained ResNet-50, input size 640x640, trained on train2017, RT-DETR-S with 4 experts and matrix decomposition, 120 epochs of pretraining and 50 epochs of fine-tuning.
+  protocol_id: null
+  metric: ap
+  value: 47.5
+  source: Table I
+  checked: false
+- dataset: COCO
+  method: Ours (8 experts + MD)
+  protocol_stated: COCO val2017. Single scale. No extra data stated. ImageNet pretrained ResNet-50, input size 640x640, trained on train2017, RT-DETR-S with 8 experts and matrix decomposition, 120 epochs of pretraining and 50 epochs of fine-tuning.
+  protocol_id: null
+  metric: ap
+  value: 47.4
+  source: Table I
+  checked: false
+notes: Read arXiv v1. The 16-expert variants (43.2 and 41.6), the pruning baselines, the cited methods and the speed values are not recorded.

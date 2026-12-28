@@ -1,0 +1,37 @@
+schema: literature/1
+paper:
+  type: method
+  title: Depth as Prior Knowledge for Object Detection
+  authors:
+  - Moussa Kassem Sbeyti
+  - Nadja Klein
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2602.05730'
+method: DepthPrior
+taxonomy:
+  task: object-detection
+code: https://github.com/mos-ks/DepthPrior
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: EfficientDet-D0 + DLW
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. EfficientDet-D0 trained from scratch for 200 epochs, 512x256 training input, depth-based loss weighting (DLW).
+  protocol_id: null
+  metric: ap
+  value: 25.7
+  source: Table IV
+  checked: false
+  notes: Mean of three runs, standard deviation 0.4.
+- dataset: COCO
+  method: EfficientDet-D0 + DLS
+  protocol_stated: COCO val2017. Test scale not stated. No extra data stated. EfficientDet-D0 trained from scratch for 200 epochs, 512x256 training input, depth-based loss stratification (DLS).
+  protocol_id: null
+  metric: ap
+  value: 25.4
+  source: Table IV
+  checked: false
+  notes: Mean of three runs, standard deviation 0.3.
+notes: 'Read arXiv v1. Also reported and not recorded: the baseline and AP50, AP by size and average recall in Table IV, the depth-aware thresholding (DCT) counts, the models trained on 10% of COCO in Table X, and KITTI, VisDrone and SUN RGB-D.'
