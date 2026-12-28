@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Efficiently Leveraging Linguistic Priors for Scene Text Spotting
+  authors:
+  - Nguyen Nguyen
+  - Yapeng Tian
+  - Chenliang Xu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2402.17134'
+  coverage: partial
+method: ABCNetv2+L
+taxonomy:
+  task: scene-text-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Total-Text
+  method: ABCNetv2+L
+  protocol_stated: Matching not stated. Extra data not stated. Test scale not stated. Finetuned from the published ABCNetv2 checkpoint with soft linguistic labels, text spotting model, trained with transcriptions.
+  protocol_id: null
+  metric: f1
+  value: 88.5
+  source: Table 5
+  checked: false
+- dataset: Total-Text
+  method: ABCNetv2+L (ED)
+  protocol_stated: 'Matching not stated. Extra data: Curved Synthetic, ICDAR 2015, ICDAR 2013, MLT-2017 and TextOCR. Test scale not stated. ABCNetv2 retrained with soft linguistic labels on external data, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 88.9
+  source: Table 5
+  checked: false
+- dataset: IC15
+  method: ABCNetv2+L
+  protocol_stated: Matching not stated. Extra data not stated. Test scale not stated. Finetuned from the published ABCNetv2 checkpoint with soft linguistic labels, text spotting model, trained with transcriptions.
+  protocol_id: null
+  metric: f1
+  value: 88.6
+  source: Table 5
+  checked: false
+- dataset: IC15
+  method: ABCNetv2+L (ED)
+  protocol_stated: 'Matching not stated. Extra data: Curved Synthetic, TotalText, ICDAR 2013, MLT-2017 and TextOCR. Test scale not stated. ABCNetv2 retrained with soft linguistic labels on external data, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 89.1
+  source: Table 5
+  checked: false
+- dataset: CTW1500
+  method: ABCNetv2+L
+  protocol_stated: Matching not stated. Extra data not stated. Test scale not stated. Finetuned from the published ABCNetv2 checkpoint with soft linguistic labels, text spotting model, trained with transcriptions.
+  protocol_id: null
+  metric: f1
+  value: 85.4
+  source: Table 5
+  checked: false
+- dataset: CTW1500
+  method: ABCNetv2+L (ED)
+  protocol_stated: 'Matching not stated. Extra data: Curved Synthetic, TotalText, ICDAR 2015, ICDAR 2013, MLT-2017 and TextOCR. Test scale not stated. ABCNetv2 retrained with soft linguistic labels on external data, text spotting model, trained with transcriptions.'
+  protocol_id: null
+  metric: f1
+  value: 85.8
+  source: Table 5
+  checked: false
+notes: Read arXiv v1. The end-to-end values (Tables 1, 2 and 4), the word recognition results (Table 3) and the ABCNetv2 baseline of Table 5 are not recorded. Mask TextSpotterv3+L has no detection values.

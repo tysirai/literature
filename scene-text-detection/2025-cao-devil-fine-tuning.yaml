@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: dataset
+  title: The Devil is in Fine-tuning and Long-tailed Problems:A New Benchmark for Scene Text Detection
+  authors:
+  - Tianjiao Cao
+  - Jiahao Lyu
+  - Weichao Zeng
+  - Weimin Mu
+  - Yu Zhou
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2505.15649'
+method: null
+taxonomy:
+  task: scene-text-detection
+code: https://github.com/pd162/LTB
+weights: null
+tysirai_model: null
+results:
+- dataset: IC15
+  method: DBNet++
+  protocol_stated: 'Matching not stated. Extra data: ICDAR 2013, COCO-Text, Total-Text, MLT 2017, MLT 2019, ArT, LSVT and TextOCR. Test scale not stated. Joint training on Joint98K from scratch without pretrained weights.'
+  protocol_id: null
+  metric: f1
+  value: 69.3
+  source: Table 3
+  checked: false
+- dataset: IC15
+  method: PANet
+  protocol_stated: 'Matching not stated. Extra data: ICDAR 2013, COCO-Text, Total-Text, MLT 2017, MLT 2019, ArT, LSVT and TextOCR. Test scale not stated. Joint training on Joint98K from scratch without pretrained weights.'
+  protocol_id: null
+  metric: f1
+  value: 75.6
+  source: Table 3
+  checked: false
+- dataset: IC15
+  method: DPText-DETR
+  protocol_stated: 'Matching not stated. Extra data: ICDAR 2013, COCO-Text, Total-Text, MLT 2017, MLT 2019, ArT, LSVT and TextOCR. Test scale not stated. Joint training on Joint98K from scratch without pretrained weights.'
+  protocol_id: null
+  metric: f1
+  value: 75.9
+  source: Table 3
+  checked: false
+- dataset: IC15
+  method: MAEDet
+  protocol_stated: 'Matching not stated. Extra data: ICDAR 2013, COCO-Text, Total-Text, MLT 2017, MLT 2019, ArT, LSVT, TextOCR and MARIO-LAION. Test scale not stated. MAEDet, self-supervised pretraining and joint training on Joint98K.'
+  protocol_id: null
+  metric: f1
+  value: 67.5
+  source: Table 3
+  checked: false
+- dataset: Total-Text
+  method: DBNet++
+  protocol_stated: 'Matching not stated. Extra data: ICDAR 2013, ICDAR 2015, COCO-Text, MLT 2017, MLT 2019, ArT, LSVT and TextOCR. Test scale not stated. Joint training on Joint98K from scratch without pretrained weights.'
+  protocol_id: null
+  metric: f1
+  value: 84.4
+  source: Table 3
+  checked: false
+- dataset: Total-Text
+  method: PANet
+  protocol_stated: 'Matching not stated. Extra data: ICDAR 2013, ICDAR 2015, COCO-Text, MLT 2017, MLT 2019, ArT, LSVT and TextOCR. Test scale not stated. Joint training on Joint98K from scratch without pretrained weights.'
+  protocol_id: null
+  metric: f1
+  value: 75.7
+  source: Table 3
+  checked: false
+- dataset: Total-Text
+  method: DPText-DETR
+  protocol_stated: 'Matching not stated. Extra data: ICDAR 2013, ICDAR 2015, COCO-Text, MLT 2017, MLT 2019, ArT, LSVT and TextOCR. Test scale not stated. Joint training on Joint98K from scratch without pretrained weights.'
+  protocol_id: null
+  metric: f1
+  value: 81.9
+  source: Table 3
+  checked: false
+- dataset: Total-Text
+  method: MAEDet
+  protocol_stated: 'Matching not stated. Extra data: ICDAR 2013, ICDAR 2015, COCO-Text, MLT 2017, MLT 2019, ArT, LSVT, TextOCR and MARIO-LAION. Test scale not stated. MAEDet, self-supervised pretraining and joint training on Joint98K.'
+  protocol_id: null
+  metric: f1
+  value: 82.8
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. The LTB values (Tables 4 and 5), the other test sets of Table 3, the rows with downloaded pretrained or finetuned models and the MAEDet row without self-supervised weights are not recorded. Table 1 also prints an F-measure of 77.4 on ICDAR 2015 for DPText-DETR finetuned on it, which is not recorded. The paper cites the ICDAR 2015 competition for its F-measure and does not name an IoU threshold.

@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'MEVL-STP: Multi-Encoder and Vision Language Model for Arbitrarily Shaped Scene Text Spotting'
+  authors:
+  - Aman Anand
+  - Partha Pratim Roy
+  - Shivakumara Palaiahnakote
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2609.28857'
+  coverage: partial
+method: MEVL-STP
+taxonomy:
+  task: scene-text-detection
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: CTW1500
+  protocol_stated: IoU 0.5. No extra data. Single scale. Six frozen pretrained encoders (CLIP, DINOv2, SigLIP, EVA-CLIP, SAM, ConvNeXt), input resized to 512 x 512, text spotting model, trained with transcriptions.
+  protocol_id: null
+  metric: f1
+  value: 92.0
+  source: Table 2
+  checked: false
+  notes: The abstract prints 91.99 and Table 1 prints 91.69 at the default seed threshold 0.4.
+- dataset: Total-Text
+  protocol_stated: IoU 0.5. No extra data. Single scale. Six frozen pretrained encoders (CLIP, DINOv2, SigLIP, EVA-CLIP, SAM, ConvNeXt), input resized to 512 x 512, text spotting model, trained with transcriptions.
+  protocol_id: null
+  metric: f1
+  value: 89.6
+  source: Table 2
+  checked: false
+  notes: Table 1 prints 89.72 at the default seed threshold 0.4.
+- dataset: IC15
+  protocol_stated: IoU 0.5. No extra data. Single scale. Six frozen pretrained encoders (CLIP, DINOv2, SigLIP, EVA-CLIP, SAM, ConvNeXt), input resized to 512 x 512, text spotting model, trained with transcriptions.
+  protocol_id: null
+  metric: f1
+  value: 90.8
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: precision, recall, end-to-end H-mean, ablations and a cross-dataset test. Table 1 does not agree with Table 2 at the default threshold, and the text gives both 512 x 512 as the inference input and 1024 x 1024 for the cost of the detector.'

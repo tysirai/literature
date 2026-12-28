@@ -1,6 +1,6 @@
 # Scene text detection
 
-Papers that give the location of every text instance in a natural scene image, as boxes, quadrilaterals or polygons, and the results they report on ICDAR 2015, Total-Text and CTW1500: 80 works (79 method papers, 1 dataset paper) and 342 values (104 on CTW1500, 123 on IC15, 115 on Total-Text). 77 works have values; the other 3 are on the task and report only on other datasets, other measures or other settings, as their notes say. No value is checked by a person yet.
+Papers that give the location of every text instance in a natural scene image, as boxes, quadrilaterals or polygons, and the results they report on ICDAR 2015, Total-Text and CTW1500: 122 works (119 method papers, 3 dataset papers) and 473 values (145 on CTW1500, 164 on IC15, 164 on Total-Text). 113 works have values. The other 9 are on the task and have none, because they report only on other datasets, other measures or other settings, or because their tables contradict each other, as their notes say. No value is checked by a person yet.
 
 Three datasets and one metric are recorded:
 
@@ -21,7 +21,12 @@ Two values are comparable only when the dataset, the matching rule, the extra da
 
 Not recorded: the precision and the recall; the speed; the F-measure at other IoU thresholds and TIoU; the end-to-end and the word spotting F-measure of text spotting papers; MSRA-TD500, ICDAR 2013, ICDAR 2017 MLT, ICDAR 2019 ArT, COCO-Text and every other dataset; tests on a dataset without training on it; training with a part of the labels or with weaker labels; document text. A method paper has the values of its final models only, at most four models or settings for each dataset.
 
-The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12-27): 1,473 titles after the removal of duplicates. The files are the best known methods of the task, then the most cited candidates, then recent ones of 2024 to 2026. For each paper the arXiv copy was read, which can differ from the published version; the notes name the version. What is missing: papers without an arXiv copy (they were not looked up elsewhere) and most papers of the last two years. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched.
+The papers were found in two passes:
+
+1. The first pass (2026-12-27) searched arXiv, Semantic Scholar, OpenAlex and Crossref: 1,473 titles after the removal of duplicates. Its files are the best known methods of the task, then the most cited candidates, then recent ones.
+2. The second pass (2026-12-28) searched arXiv and OpenAlex for papers of 2024 to 2026, also for open copies outside arXiv, and looked up well known methods without an arXiv copy. Of 79 titles that fit the topic, 52 were read. 42 of them have a file here. The other 10 are not on the topic: text spotting papers without an F-measure of the detection, methods without training on the position labels, and papers on recognition or on other data only.
+
+For each paper the arXiv copy was read, or the open copy of the publisher when there is no arXiv copy. It can differ from the published version; the notes name the version. What is missing: 22 titles of the second pass that were not read (the download of 9 was refused, and 13 have no link to an open file), 4 more in which a word search found no table on the three datasets, 1 without a usable record, and older papers without an arXiv copy. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched. Well known methods that are missing for these reasons are PCR, ITN, SAE, TextDragon and OPMP.
 
 | File | Type | Authors | Year | Method | Values | IC15 | Total-Text | CTW1500 |
 |---|---|---|---|---|---|---|---|---|
@@ -70,6 +75,7 @@ The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12
 | [`2020-wang-boundary`](2020-wang-boundary.yaml) | method | Wang et al. | 2020 | Boundary | 4 | 2 | 2 |  |
 | [`2020-wang-contournet`](2020-wang-contournet.yaml) | method | Wang et al. | 2020 | ContourNet | 3 | 1 | 1 | 1 |
 | [`2020-wang-textray`](2020-wang-textray.yaml) | method | Wang et al. | 2020 | TextRay | 2 |  | 1 | 1 |
+| [`2020-ye-textfusenet`](2020-ye-textfusenet.yaml) | method | Ye et al. | 2020 | TextFuseNet | 6 | 2 | 2 | 2 |
 | [`2020-zhang-drrg`](2020-zhang-drrg.yaml) | method | Zhang et al. | 2020 | DRRG | 3 | 1 | 1 | 1 |
 | [`2021-chen-fast`](2021-chen-fast.yaml) | method | Chen et al. | 2021 | FAST | 12 | 4 | 4 | 4 |
 | [`2021-he-most`](2021-he-most.yaml) | method | He et al. | 2021 | MOST | 1 | 1 |  |  |
@@ -96,12 +102,53 @@ The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12
 | [`2023-yu-tcm`](2023-yu-tcm.yaml) | method | Yu et al. | 2023 | TCM | 9 | 4 | 1 | 4 |
 | [`2023-zeng-mixnet`](2023-zeng-mixnet.yaml) | method | Zeng et al. | 2023 | MixNet | 6 |  | 2 | 4 |
 | [`2023-zhang-kpn`](2023-zhang-kpn.yaml) | method | Zhang et al. | 2023 | KPN | 9 | 3 | 3 | 3 |
+| [`2024-aluri-geometric-deep-enhancing`](2024-aluri-geometric-deep-enhancing.yaml) | method | Aluri and Tatavarthi | 2024 | Graph convolution network with U-Net character center point estimation | 1 |  |  | 1 |
+| [`2024-bi-text-grouping-adapter`](2024-bi-text-grouping-adapter.yaml) | method | Bi et al. | 2024 | Text Grouping Adapter (TGA) | 0 |  |  |  |
 | [`2024-bu-srformer`](2024-bu-srformer.yaml) | method | Bu et al. | 2024 | SRFormer | 6 |  | 3 | 3 |
+| [`2024-chen-same-net`](2024-chen-same-net.yaml) | method | Chen et al. | 2024 | SAME-Net | 1 |  | 1 |  |
+| [`2024-das-fasttextspotter`](2024-das-fasttextspotter.yaml) | method | Das et al. | 2024 | FastTextSpotter | 3 | 1 | 1 | 1 |
 | [`2024-duan-odm`](2024-duan-odm.yaml) | method | Duan et al. | 2024 | ODM | 11 | 4 | 3 | 4 |
+| [`2024-han-focus-entirety-perceive`](2024-han-focus-entirety-perceive.yaml) | method | Han et al. | 2024 | FEPE | 7 | 2 | 2 | 3 |
+| [`2024-han-similar-mask-traffic`](2024-han-similar-mask-traffic.yaml) | method | Han et al. | 2024 | SMNet | 2 | 2 |  |  |
+| [`2024-han-spotlight-text-detector`](2024-han-spotlight-text-detector.yaml) | method | Han et al. | 2024 | STD | 4 | 1 | 1 | 2 |
+| [`2024-huang-bridging-gap-between`](2024-huang-bridging-gap-between.yaml) | method | Huang et al. | 2024 | Bridging Text Spotting | 5 | 1 | 3 | 1 |
+| [`2024-huang-swintextspotter-v2`](2024-huang-swintextspotter-v2.yaml) | method | Huang et al. | 2024 | SwinTextSpotter v2 | 4 |  | 2 | 2 |
+| [`2024-li-scale-method-attention`](2024-li-scale-method-attention.yaml) | method | Li et al. | 2024 | DBNet with DSAF, PFFM and SAM modules | 5 | 3 | 2 |  |
+| [`2024-lin-region-prompt-tuning`](2024-lin-region-prompt-tuning.yaml) | method | Lin et al. | 2024 | RPT | 3 | 1 | 1 | 1 |
+| [`2024-lu-real-time-text-detector`](2024-lu-real-time-text-detector.yaml) | method | Lu et al. | 2024 | YOLOv6-based arbitrary-shape text detector | 6 | 2 | 2 | 2 |
+| [`2024-lyu-reading-order-spotter`](2024-lyu-reading-order-spotter.yaml) | method | Lyu et al. | 2024 | LSGSpotter | 0 |  |  |  |
+| [`2024-nguyen-efficiently-leveraging-linguis`](2024-nguyen-efficiently-leveraging-linguis.yaml) | method | Nguyen et al. | 2024 | ABCNetv2+L | 6 | 2 | 2 | 2 |
 | [`2024-shao-ct-net`](2024-shao-ct-net.yaml) | method | Shao et al. | 2024 | CT-Net | 6 | 2 | 2 | 2 |
 | [`2024-su-lranet`](2024-su-lranet.yaml) | method | Su et al. | 2024 | LRANet | 4 |  | 2 | 2 |
+| [`2024-wan-unified-granularity-interactiv`](2024-wan-unified-granularity-interactiv.yaml) | method | Wan et al. | 2024 | DAT | 6 | 2 | 2 | 2 |
+| [`2024-wu-cpn`](2024-wu-cpn.yaml) | method | Wu et al. | 2024 | CPN | 2 | 1 |  | 1 |
+| [`2024-xie-dntextspotter`](2024-xie-dntextspotter.yaml) | method | Xie et al. | 2024 | DNTextSpotter | 6 |  | 3 | 3 |
+| [`2024-xu-morphtext`](2024-xu-morphtext.yaml) | method | Xu et al. | 2024 | MorphText | 4 |  | 2 | 2 |
+| [`2024-ye-hi-sam`](2024-ye-hi-sam.yaml) | method | Ye et al. | 2024 | Hi-SAM | 0 |  |  |  |
+| [`2024-yin-method-emphasis-component`](2024-yin-method-emphasis-component.yaml) | method | Yin and Wu | 2024 | CITC | 0 |  |  |  |
+| [`2024-zhang-inverse-like-antagonistic`](2024-zhang-inverse-like-antagonistic.yaml) | method | Zhang et al. | 2024 | IAST | 2 |  | 1 | 1 |
 | [`2024-zhang-textbpn-plus-plus`](2024-zhang-textbpn-plus-plus.yaml) | method | Zhang et al. | 2024 | TextBPN++ | 8 |  | 4 | 4 |
+| [`2024-zhao-orientedformer`](2024-zhao-orientedformer.yaml) | method | Zhao et al. | 2024 | OrientedFormer | 1 | 1 |  |  |
+| [`2024-zheng-bpdo`](2024-zheng-bpdo.yaml) | method | Zheng et al. | 2024 | BPDO | 2 |  | 1 | 1 |
+| [`2024-zheng-region-multiple-information`](2024-zheng-region-multiple-information.yaml) | method | Zheng et al. | 2024 | RMIPN | 1 |  | 1 |  |
+| [`2024-zhu-ek-net`](2024-zhu-ek-net.yaml) | method | Zhu et al. | 2024 | EK-Net | 2 | 1 |  | 1 |
+| [`2025-cao-devil-fine-tuning`](2025-cao-devil-fine-tuning.yaml) | dataset | Cao et al. | 2025 |  | 8 | 4 | 4 |  |
+| [`2025-dong-large-scale-dataset`](2025-dong-large-scale-dataset.yaml) | dataset | Dong et al. | 2025 |  | 1 | 1 |  |  |
+| [`2025-mahesha-doubleyolo`](2025-mahesha-doubleyolo.yaml) | method | Mahesha et al. | 2025 | DoubleYolo | 0 |  |  |  |
 | [`2025-su-errnet`](2025-su-errnet.yaml) | method | Su et al. | 2025 | ERRNet | 4 |  | 2 | 2 |
 | [`2025-yang-edgetext`](2025-yang-edgetext.yaml) | method | Yang et al. | 2025 | EdgeText | 3 | 1 | 1 | 1 |
 | [`2025-zhao-textmamba`](2025-zhao-textmamba.yaml) | method | Zhao et al. | 2025 | TextMamba | 2 |  | 1 | 1 |
+| [`2025-zighem-savil-det`](2025-zighem-savil-det.yaml) | method | Zighem and Hadid | 2025 | SAViL-Det | 1 |  |  | 1 |
+| [`2026-anand-mevl-stp`](2026-anand-mevl-stp.yaml) | method | Anand et al. | 2026 | MEVL-STP | 3 | 1 | 1 | 1 |
+| [`2026-chen-textds`](2026-chen-textds.yaml) | method | Chen et al. | 2026 | TextDS | 2 |  | 1 | 1 |
+| [`2026-haadi-polygon-aware-scenes`](2026-haadi-polygon-aware-scenes.yaml) | method | Haadi et al. | 2026 | Polygon-aware segmentation-based text detector | 3 | 1 | 1 | 1 |
+| [`2026-patil-novel-blended-ensemble`](2026-patil-novel-blended-ensemble.yaml) | method | Patil and Dammergidda | 2026 | YOLOv8 detection with adaptive preprocessing and EasyOCR | 0 |  |  |  |
+| [`2026-qian-asm-dbnet`](2026-qian-asm-dbnet.yaml) | method | Qian et al. | 2026 | ASM-DBNet | 2 | 1 | 1 |  |
+| [`2026-qiao-mbg-psenet`](2026-qiao-mbg-psenet.yaml) | method | Qiao et al. | 2026 | MBG-PSENet | 1 | 1 |  |  |
 | [`2026-su-lranet-plus-plus`](2026-su-lranet-plus-plus.yaml) | method | Su et al. | 2026 | LRANet++ | 9 | 3 | 3 | 3 |
+| [`2026-su-prism`](2026-su-prism.yaml) | method | Su et al. | 2026 | Prism | 2 |  | 1 | 1 |
+| [`2026-subbukalai-dlfanet`](2026-subbukalai-dlfanet.yaml) | method | Subbukalai and Vijayan | 2026 | DLFANet | 3 | 1 | 1 | 1 |
+| [`2026-tang-one-patch-is-enough`](2026-tang-one-patch-is-enough.yaml) | method | Tang et al. | 2026 | SPaTS | 6 | 2 | 2 | 2 |
+| [`2026-xie-supgrpo`](2026-xie-supgrpo.yaml) | method | Xie et al. | 2026 | SupGRPO | 6 | 3 | 3 |  |
+| [`2026-yang-text-pass-filter`](2026-yang-text-pass-filter.yaml) | method | Yang et al. | 2026 | TPF | 8 | 2 | 3 | 3 |
+| [`2026-zhang-et-sam`](2026-zhang-et-sam.yaml) | method | Zhang et al. | 2026 | ET-SAM | 6 | 2 | 2 | 2 |
