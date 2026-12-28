@@ -1,12 +1,12 @@
 # Scene text detection
 
-Papers that give the location of every text instance in a natural scene image, as boxes, quadrilaterals or polygons, and the results they report on ICDAR 2015, Total-Text and CTW1500: 80 works (79 method papers, 1 dataset paper) and 342 values (104 on CTW1500-Detection, 123 on IC15-Detection, 115 on Total-Text-Detection). 77 works have values; the other 3 are on the task and report only on other datasets, other measures or other settings, as their notes say. No value is checked by a person yet.
+Papers that give the location of every text instance in a natural scene image, as boxes, quadrilaterals or polygons, and the results they report on ICDAR 2015, Total-Text and CTW1500: 80 works (79 method papers, 1 dataset paper) and 342 values (104 on CTW1500, 123 on IC15, 115 on Total-Text). 77 works have values; the other 3 are on the task and report only on other datasets, other measures or other settings, as their notes say. No value is checked by a person yet.
 
 Three datasets and one metric are recorded:
 
-1. `IC15-Detection`: ICDAR 2015 Incidental Scene Text, words as quadrilaterals, 500 test images.
-2. `Total-Text-Detection`: Total-Text, straight and curved words as polygons, 300 test images.
-3. `CTW1500-Detection`: SCUT-CTW1500, straight and curved text lines as polygons, 500 test images.
+1. `IC15`: ICDAR 2015 Incidental Scene Text, words as quadrilaterals, 500 test images.
+2. `Total-Text`: Total-Text, straight and curved words as polygons, 300 test images.
+3. `CTW1500`: SCUT-CTW1500, straight and curved text lines as polygons, 500 test images.
 4. `f1`: the F-measure of the detection, in percent. It is the harmonic mean of the precision and the recall. Papers also call it F-score, H-mean or Hmean.
 
 `protocol_stated` starts with three sentences:
@@ -23,7 +23,7 @@ Not recorded: the precision and the recall; the speed; the F-measure at other Io
 
 The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12-27): 1,473 titles after the removal of duplicates. The files are the best known methods of the task, then the most cited candidates, then recent ones of 2024 to 2026. For each paper the arXiv copy was read, which can differ from the published version; the notes name the version. What is missing: papers without an arXiv copy (they were not looked up elsewhere) and most papers of the last two years. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched.
 
-| File | Type | Authors | Year | Method | Values | IC15-Detection | Total-Text-Detection | CTW1500-Detection |
+| File | Type | Authors | Year | Method | Values | IC15 | Total-Text | CTW1500 |
 |---|---|---|---|---|---|---|---|---|
 | [`2016-tian-ctpn`](2016-tian-ctpn.yaml) | method | Tian et al. | 2016 | CTPN | 0 |  |  |  |
 | [`2016-zhang-text-block-fcn`](2016-zhang-text-block-fcn.yaml) | method | Zhang et al. | 2016 | Text-Block FCN and Character-Centroid FCN | 1 | 1 |  |  |

@@ -1,12 +1,12 @@
 # Eye blink detection
 
-Papers on the detection of eye blinks in a camera video of the face, and the results they report: 31 works (27 method papers, 1 comparative study, 2 dataset papers, 1 review) and 44 values (21 on HUST-LBEW-Blink, 10 on Eyeblink8, 0 on ZJU-Eyeblink, 13 on TalkingFace). 7 works have values; the others are on the task and report only on other datasets or on other measures, which their notes name. No value is checked by a person yet.
+Papers on the detection of eye blinks in a camera video of the face, and the results they report: 31 works (27 method papers, 1 comparative study, 2 dataset papers, 1 review) and 44 values (21 on HUST-LBEW, 10 on Eyeblink8, 0 on ZJU-Eyeblink, 13 on TalkingFace). 7 works have values; the others are on the task and report only on other datasets or on other measures, which their notes name. No value is checked by a person yet.
 
-Four test sets are recorded: `HUST-LBEW-Blink` (HUST-LEBW, eyeblink in the wild; the name is the one of its dataset card in the catalog), `Eyeblink8`, `ZJU-Eyeblink` and `TalkingFace`.
+Four test sets are recorded: `HUST-LBEW` (HUST-LEBW, eyeblink in the wild; the name is the one of its dataset card in the catalog), `Eyeblink8`, `ZJU-Eyeblink` and `TalkingFace`.
 
 1. `f1` is the F1 score of the blink class in percent. A value printed as a fraction is written in percent, and the notes of the result give the printed number. Only a printed F1 is recorded; none is computed from a precision and a recall.
 2. The first words of `protocol_stated` are `Blink level. ` (detected blinks are matched to the annotated blinks of a video), `Frame level. ` (each frame is scored), `Sample level. ` (each clip is classified as blink or no blink, as in the protocol of HUST-LEBW) or `Level not stated. `.
-3. On `HUST-LBEW-Blink` the next words give the eye (`Left eye. `, `Right eye. `, or both eyes when the paper gives only one value). The rest gives the training data: many models are tested on a set without training on it, and the protocol says so.
+3. On `HUST-LBEW` the next words give the eye (`Left eye. `, `Right eye. `, or both eyes when the paper gives only one value). The rest gives the training data: many models are tested on a set without training on it, and the protocol says so.
 
 Values with different first words are not comparable, and neither are values of a model trained on the dataset and of a model trained elsewhere.
 
@@ -15,14 +15,14 @@ Not recorded: precision, recall, accuracy, the area under the curve, average pre
 Open points.
 
 1. The topic is small and no value is on `ZJU-Eyeblink` yet: the older papers on ZJU and Eyeblink8 report precision and recall, or have no open copy. The title search ran on Crossref and arXiv (the usual index was not reachable on that day), the open copies were found through Semantic Scholar, and 20 copies of publishers could not be downloaded. A second search pass can add works.
-2. The values on `HUST-LBEW-Blink` have no `protocol_id` yet, although the catalog has a card and protocols for this dataset; the join with the board is left for a later step.
+2. The values on `HUST-LBEW` have no `protocol_id` yet, although the catalog has a card and protocols for this dataset; the join with the board is left for a later step.
 3. One paper gives the mean over its folds and the best fold chosen on the test set; both are recorded and the protocol of each says which it is.
 4. One paper reports many pairs of training and test sets; all its rows on the recorded sets are kept, each with its training data in the protocol.
 5. The papers of this topic were read by a smaller model than the ones of the first topics; the values were compared with the text of the papers by a script, and the doubtful tables were read again.
 
 The works are the candidates of a title search (Crossref and arXiv, 2026-12-26) with an open copy, which was read and can differ from the published version; the notes of each file name the version.
 
-| File | Type | Authors | Year | Method | Values | HUST-LBEW-Blink | Eyeblink8 | ZJU-Eyeblink | TalkingFace |
+| File | Type | Authors | Year | Method | Values | HUST-LBEW | Eyeblink8 | ZJU-Eyeblink | TalkingFace |
 |---|---|---|---|---|---|---|---|---|---|
 | [`2010-danisman-horizontal-symmetry`](2010-danisman-horizontal-symmetry.yaml) | method | Danisman et al. | 2010 | Horizontal symmetry feature of the eyes | 0 |  |  |  |  |
 | [`2018-al-gawwam-eyelid-landmark-sg`](2018-al-gawwam-eyelid-landmark-sg.yaml) | method | Al-gawwam and Benaissa | 2018 | Eyelid landmark distance with Savitzky-Golay filtering | 0 |  |  |  |  |

@@ -1,10 +1,10 @@
 # Valence and arousal estimation from the face
 
-Papers on the estimation of the continuous values of valence and arousal of a person from a face image or the frames of a face video, and the results they report: 81 works (56 method papers, 20 comparative studies, 5 dataset papers) and 219 values (62 on AffectNet-VA, 18 on Aff-Wild, 131 on Aff-Wild2, 8 on AFEW-VA). 30 works have values; the others are on the task and report only on other datasets, on other measures, or with audio or other inputs next to the face, which their notes name. No value is checked by a person yet.
+Papers on the estimation of the continuous values of valence and arousal of a person from a face image or the frames of a face video, and the results they report: 81 works (56 method papers, 20 comparative studies, 5 dataset papers) and 219 values (62 on AffectNet, 18 on Aff-Wild, 131 on Aff-Wild2, 8 on AFEW-VA). 30 works have values; the others are on the task and report only on other datasets, on other measures, or with audio or other inputs next to the face, which their notes name. No value is checked by a person yet.
 
 Four test sets are recorded, with `ccc` (the concordance correlation coefficient, a ratio from -1 to 1 as printed) and `rmse` (the root mean squared error, on the scale of the labels that `protocol_stated` names).
 
-1. `AffectNet-VA`: the valence and arousal labels of AffectNet, on its validation set (the test set is not released); `ccc` and `rmse`.
+1. `AffectNet`: the valence and arousal labels of AffectNet, on its validation set (the test set is not released); `ccc` and `rmse`.
 2. `Aff-Wild`: the first Aff-Wild database, on its test set; `ccc`.
 3. `Aff-Wild2`: the valence and arousal part of Aff-Wild2 used in the ABAW competitions; `protocol_stated` names the set (validation or test) and the edition; `ccc`.
 4. `AFEW-VA`: 600 clips with valence and arousal per frame; a cross-validation over subjects or a cross-dataset test, as `protocol_stated` says; `ccc` and `rmse`.
@@ -23,7 +23,7 @@ Open points.
 
 The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-25) that have an open full text. For a paper with an arXiv id, the arXiv copy was read, which can differ from the published version; the notes of each file name the version.
 
-| File | Type | Authors | Year | Method | Values | AffectNet-VA | Aff-Wild | Aff-Wild2 | AFEW-VA |
+| File | Type | Authors | Year | Method | Values | AffectNet | Aff-Wild | Aff-Wild2 | AFEW-VA |
 |---|---|---|---|---|---|---|---|---|---|
 | [`2015-chen-3d-model`](2015-chen-3d-model.yaml) | method | Chen et al. | 2015 | 3D model-based continuous emotion recognition | 0 |  |  |  |  |
 | [`2016-chen-multi-modal`](2016-chen-multi-modal.yaml) | method | Chen and Jin | 2016 | Multi-modal Conditional Attention Fusion | 0 |  |  |  |  |

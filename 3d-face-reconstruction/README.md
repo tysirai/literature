@@ -1,12 +1,12 @@
 # 3D face reconstruction
 
-Papers on the reconstruction of the 3D shape of a face from one image or a few images, and the results they report: 127 works (114 method papers, 4 comparative studies, 4 dataset papers, 5 reviews) and 111 values (57 on NoW, 43 on MICC-Florence, 11 on AFLW2000-3D-Recon). 39 works have values; the others are on the task and report only on other datasets or on other measures, which their notes name. No value is checked by a person yet.
+Papers on the reconstruction of the 3D shape of a face from one image or a few images, and the results they report: 127 works (114 method papers, 4 comparative studies, 4 dataset papers, 5 reviews) and 111 values (57 on NoW, 43 on MICC-Florence, 11 on AFLW2000). 39 works have values; the others are on the task and report only on other datasets or on other measures, which their notes name. No value is checked by a person yet.
 
 Three test sets are recorded.
 
 1. `NoW`: the NoW benchmark, 2,054 images of 100 subjects with a reference scan each (20 subjects for validation, 80 for the test). `median_error` is the median and `mae` the mean of the distances between the scan and the reconstructed face, in millimetres. The first words of `protocol_stated` are `Test set. `, `Validation set. ` or `Set not stated. `, and the rest says whether the evaluation is the non-metrical one (alignment with scale) or the metrical one.
 2. `MICC-Florence`: 53 subjects with a 3D scan and videos in three conditions. `rmse` is the root mean squared distance and `mae` the mean distance to the scan, in millimetres, with the first words `Cooperative. `, `Indoor. `, `Outdoor. `, `All conditions. ` or `Condition not stated. `. `nme` is the normalized mean error in percent, in most papers on images rendered from the scans (first words `Rendered scans. `), a protocol that several papers on dense face alignment use.
-3. `AFLW2000-3D-Recon`: the 2,000 images of AFLW2000-3D, here for the dense 3D reconstruction. `nme` is the normalized mean error over the points of the face in percent (first words `Dense 3D. `); `protocol_stated` gives the reference length and the number of points as far as the paper states them.
+3. `AFLW2000`: the 2,000 images of AFLW2000-3D, here for the dense 3D reconstruction. `nme` is the normalized mean error over the points of the face in percent (first words `Dense 3D. `); `protocol_stated` gives the reference length and the number of points as far as the paper states them.
 
 Values with different first words are not comparable, and on NoW the validation set and the test set are not comparable either. A mean distance is recorded as `mae` only when the paper names it a mean, and a value printed in the legend of a figure is recorded with the legend as source.
 
@@ -22,7 +22,7 @@ Open points.
 
 The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-26) that have an open full text. For a paper with an arXiv id, the arXiv copy was read, which can differ from the published version; the notes of each file name the version.
 
-| File | Type | Authors | Year | Method | Values | NoW | MICC-Florence | AFLW2000-3D-Recon |
+| File | Type | Authors | Year | Method | Values | NoW | MICC-Florence | AFLW2000 |
 |---|---|---|---|---|---|---|---|---|
 | [`2013-aldrian-inverse-rendering`](2013-aldrian-inverse-rendering.yaml) | method | Aldrian and Smith | 2013 | inverse rendering with a 3D Morphable Model | 0 |  |  |  |
 | [`2015-huber-3dmm-local-features`](2015-huber-3dmm-local-features.yaml) | method | Huber et al. | 2015 | 3DMM fitting with local features | 0 |  |  |  |

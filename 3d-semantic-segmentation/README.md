@@ -1,11 +1,11 @@
 # 3D semantic segmentation
 
-Papers on the semantic segmentation of lidar point clouds of driving scenes, where a model gives a class to each point of a scan, and the results they report: 69 works (67 method papers, 1 comparative study, 1 dataset paper) and 193 values (116 on SemanticKITTI, 77 on nuScenes-lidarseg). 62 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
+Papers on the semantic segmentation of lidar point clouds of driving scenes, where a model gives a class to each point of a scan, and the results they report: 69 works (67 method papers, 1 comparative study, 1 dataset paper) and 193 values (116 on SemanticKITTI, 77 on nuScenes). 62 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
 
 Two datasets and one metric are recorded: `miou`, the mean intersection over union over the classes, in percent. `protocol_stated` starts with the split (`Test set.` or `Validation set.`) and the sensors that the model reads at test time (`Lidar.`, `Lidar and camera.` or `Camera.`).
 
 1. `SemanticKITTI`, the single-scan task with 19 classes: the test set (sequences 11 to 21) and the validation set (sequence 08).
-2. `nuScenes-lidarseg`, the lidar segmentation task of nuScenes with 16 classes: the test set and the validation set.
+2. `nuScenes`, the lidar segmentation task of nuScenes with 16 classes: the test set and the validation set.
 
 After these sentences come the words of the paper on the representation, the number of scans read, extra training data, test-time augmentation and ensembles. Two values are comparable only when the split and the sensors agree; a test value with test-time augmentation, an ensemble or training on the validation set is not comparable with a value of one model without them.
 
@@ -13,7 +13,7 @@ Not recorded: the values per class, the frequency-weighted IoU, the multi-scan t
 
 The works are the most cited candidates of an abstract search on arXiv (2026-12-25, citation counts of Semantic Scholar), so papers without an arXiv copy are missing. Indoor datasets are not part of this round. For a paper with an arXiv id, the arXiv copy was read, which can differ from the published version; the notes of each file name the version.
 
-| File | Type | Authors | Year | Method | Values | SemanticKITTI | nuScenes-lidarseg |
+| File | Type | Authors | Year | Method | Values | SemanticKITTI | nuScenes |
 |---|---|---|---|---|---|---|---|
 | [`2019-hu-randla-net`](2019-hu-randla-net.yaml) | method | Hu et al. | 2019 | RandLA-Net | 1 | 1 |  |
 | [`2020-alonso-3d-mininet`](2020-alonso-3d-mininet.yaml) | method | Alonso et al. | 2020 | 3D-MiniNet | 4 | 4 |  |
