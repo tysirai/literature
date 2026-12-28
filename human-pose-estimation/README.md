@@ -1,10 +1,10 @@
 # Human pose estimation
 
-Papers on the 2D positions of the joints of each person in an image, and the results they report on COCO keypoints and CrowdPose: 80 works (79 method papers, 1 dataset paper) and 406 values (359 on COCO-Keypoints, 47 on CrowdPose). 76 works have values; the other 4 are on the task and report only on other datasets, other measures, with ground-truth person boxes or without the name of the split, as their notes say. No value is checked by a person yet.
+Papers on the 2D positions of the joints of each person in an image, and the results they report on COCO keypoints and CrowdPose: 80 works (79 method papers, 1 dataset paper) and 406 values (359 on COCO, 47 on CrowdPose). 76 works have values; the other 4 are on the task and report only on other datasets, other measures, with ground-truth person boxes or without the name of the split, as their notes say. No value is checked by a person yet.
 
 Two datasets and one metric are recorded:
 
-1. `COCO-Keypoints`: MS COCO with 17 keypoints for each person, on val2017 (5,000 images) or on test-dev.
+1. `COCO`: MS COCO with 17 keypoints for each person, on val2017 (5,000 images) or on test-dev.
 2. `CrowdPose`: images with crowds, 14 keypoints for each person, on its test set.
 3. `ap`: the average precision of the poses, averaged over the object keypoint similarity (OKS) thresholds from 0.50 to 0.95, in percent.
 
@@ -22,7 +22,7 @@ Not recorded: AP50, AP75, AP by person size, average recall and AP by crowding l
 
 The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12-27): 1,412 titles after the removal of duplicates. The files are the best known methods of the task, then the most cited candidates, then recent ones of 2024 to 2026. For each paper the arXiv copy was read, which can differ from the published version; the notes name the version. What is missing: papers without an arXiv copy (they were not looked up elsewhere), most backbone papers with a part on keypoints, and most papers of the last two years. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched.
 
-| File | Type | Authors | Year | Method | Values | COCO-Keypoints | CrowdPose |
+| File | Type | Authors | Year | Method | Values | COCO | CrowdPose |
 |---|---|---|---|---|---|---|---|
 | [`2017-cao-part-affinity-fields`](2017-cao-part-affinity-fields.yaml) | method | Cao et al. | 2017 | Part Affinity Fields | 1 | 1 |  |
 | [`2017-fang-rmpe`](2017-fang-rmpe.yaml) | method | Fang et al. | 2017 | RMPE | 2 | 2 |  |

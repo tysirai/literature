@@ -1,11 +1,11 @@
 # Face clustering
 
-Papers on face clustering, where a method groups face images by identity without identity labels at test time, and the results they report: 34 works (34 method papers) and 139 values (114 on MS1M-Clustering, 25 on IJB-B-Clustering). 14 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
+Papers on face clustering, where a method groups face images by identity without identity labels at test time, and the results they report: 34 works (34 method papers) and 139 values (114 on MS1M-Clustering, 25 on IJB-B). 14 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
 
 Two benchmarks and one metric are recorded: the F-score of the clusters (`f1`).
 
 1. `MS1M-Clustering`: the test parts of MS-Celeb-1M with 584K, 1.74M, 2.89M, 4.05M and 5.21M images. `protocol_stated` starts with the part (`584K images.`) and the kind of F-score (`Pairwise F-score.` or `BCubed F-score.`).
-2. `IJB-B-Clustering`: the subsets of IJB-B with 512, 1024 and 1845 identities. `protocol_stated` starts with the subset (`512 identities.`) and `BCubed F-score.`.
+2. `IJB-B`: the subsets of IJB-B with 512, 1024 and 1845 identities. `protocol_stated` starts with the subset (`512 identities.`) and `BCubed F-score.`.
 
 The next sentence is the scale of the value as the paper prints it: `Percent.` or `Ratio.`. The words of the paper follow: the features, supervised or unsupervised clustering, the training part. Two values are comparable only when the part, the kind of F-score and the features agree.
 
@@ -13,7 +13,7 @@ Not recorded: NMI, precision and recall, other datasets (DeepFashion, YouTube Fa
 
 The works are the most cited candidates of two searches on arXiv (2026-12-25, citation counts of Semantic Scholar), and a list of known papers matched by their title on arXiv, so papers without an arXiv copy are missing. For a paper with an arXiv id, the arXiv copy was read, which can differ from the published version; the notes of each file name the version.
 
-| File | Type | Authors | Year | Method | Values | MS1M-Clustering | IJB-B-Clustering |
+| File | Type | Authors | Year | Method | Values | MS1M-Clustering | IJB-B |
 |---|---|---|---|---|---|---|---|
 | [`2015-schroff-facenet`](2015-schroff-facenet.yaml) | method | Schroff et al. | 2015 | FaceNet | 0 |  |  |
 | [`2016-otto-approximate-rank-order`](2016-otto-approximate-rank-order.yaml) | method | Otto et al. | 2016 | Approximate Rank-Order clustering | 0 |  |  |

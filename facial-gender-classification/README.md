@@ -1,8 +1,8 @@
 # Facial gender classification
 
-Papers on gender classification from a face image, where a model predicts the gender label of the dataset (male or female), and the results they report: 52 works (43 method papers, 5 comparative studies, 3 dataset papers, 1 review) and 56 values (47 on Adience-Gender, 9 on FairFace-Gender). 18 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
+Papers on gender classification from a face image, where a model predicts the gender label of the dataset (male or female), and the results they report: 52 works (43 method papers, 5 comparative studies, 3 dataset papers, 1 review) and 56 values (47 on Adience, 9 on FairFace). 18 works have values; the others are on the task and report only on other datasets or measures, which their notes name. No value is checked by a person yet.
 
-Two benchmarks and one metric are recorded: the accuracy of the gender classification on Adience (`Adience-Gender`) and on FairFace (`FairFace-Gender`), with `accuracy` in percent. The age groups of Adience are in the topic `facial-age-estimation`.
+Two benchmarks and one metric are recorded: the accuracy of the gender classification on `Adience` and on `FairFace`, with `accuracy` in percent. The age groups of Adience are in the topic `facial-age-estimation`.
 
 `protocol_stated` starts with two fixed sentences, here for Adience:
 
@@ -17,7 +17,7 @@ Not recorded: other datasets (LFW, MORPH, UTKFace, IMDB-WIKI, CelebA), accuracie
 
 The works are the most cited candidates of two abstract searches on arXiv (2026-12-25, citation counts of Semantic Scholar), and a list of known papers matched by their title on arXiv, so papers without an arXiv copy are missing. For a paper with an arXiv id, the arXiv copy was read, which can differ from the published version; the notes of each file name the version.
 
-| File | Type | Authors | Year | Method | Values | Adience-Gender | FairFace-Gender |
+| File | Type | Authors | Year | Method | Values | Adience | FairFace |
 |---|---|---|---|---|---|---|---|
 | [`2012-ng-survey`](2012-ng-survey.yaml) | review | Ng et al. | 2012 |  | 0 |  |  |
 | [`2013-islam-gradient-direction-pattern`](2013-islam-gradient-direction-pattern.yaml) | method | Islam | 2013 | Gradient Direction Pattern (GDP) | 0 |  |  |

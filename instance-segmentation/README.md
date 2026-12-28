@@ -4,7 +4,7 @@ Papers on instance segmentation in images, where a model gives the mask and the 
 
 One dataset and one metric are recorded:
 
-1. `COCO-Instance`: MS COCO with its 80 classes, on val2017 (5,000 images) or on test-dev.
+1. `COCO`: MS COCO with its 80 classes, on val2017 (5,000 images) or on test-dev.
 2. `ap`: the average precision of the masks, averaged over the IoU thresholds from 0.50 to 0.95 and over the classes, in percent.
 
 `protocol_stated` starts with three sentences:
@@ -21,7 +21,7 @@ Not recorded: AP50, AP75, AP by object size, boundary AP, speed and FLOPs; the b
 
 The candidates come from arXiv, Semantic Scholar, OpenAlex and Crossref (2026-12-27): 1,412 titles after the removal of duplicates. The files are the best known methods of the task, then the most cited candidates, then recent ones of 2024 to 2026. For each paper the arXiv copy was read, which can differ from the published version; the notes name the version. What is missing: papers without an arXiv copy (they were not looked up elsewhere), most backbone papers with a part on instance segmentation, and most papers of the last two years. The open access site of CVPR, ICCV and WACV refuses automated requests, so it was not searched.
 
-| File | Type | Authors | Year | Method | Values | COCO-Instance |
+| File | Type | Authors | Year | Method | Values | COCO |
 |---|---|---|---|---|---|---|
 | [`2014-lin-coco`](2014-lin-coco.yaml) | dataset | Lin et al. | 2014 |  | 0 |  |
 | [`2017-he-mask-r-cnn`](2017-he-mask-r-cnn.yaml) | method | He et al. | 2017 | Mask R-CNN | 7 | 7 |

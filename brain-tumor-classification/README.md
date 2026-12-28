@@ -1,10 +1,10 @@
 # Brain tumor classification
 
-Papers on brain tumor classification, where a model gives an MRI slice the type of its tumor (meningioma, glioma or pituitary tumor), and the results they report: 14 works (14 method papers) and 15 values on Figshare-Brain-Tumor-Cls. No value is checked by a person yet.
+Papers on brain tumor classification, where a model gives an MRI slice the type of its tumor (meningioma, glioma or pituitary tumor), and the results they report: 14 works (14 method papers) and 15 values on Figshare-Brain-Tumor. No value is checked by a person yet.
 
 One dataset and two metrics are recorded.
 
-1. `Figshare-Brain-Tumor-Cls`: the brain tumor dataset of Cheng et al. on Figshare, 3,064 T1-weighted contrast-enhanced slices of 233 patients, with five folds that keep the patients apart.
+1. `Figshare-Brain-Tumor`: the brain tumor dataset of Cheng et al. on Figshare, 3,064 T1-weighted contrast-enhanced slices of 233 patients, with five folds that keep the patients apart.
 2. `accuracy` (14 values): the share of the test slices whose predicted class is the label, in percent.
 3. `f1` (1 value): the macro F1, the mean of the F1 scores of the three classes, in percent.
 
