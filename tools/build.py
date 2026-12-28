@@ -66,8 +66,16 @@ def read_url(url, tries=3):
             time.sleep(5 * (attempt + 1))
 
 
-def load_board(base, topic):
-    """Return {(model, dataset card name, metric): {protocol: mean value}} of one published board."""
+def load_names(catalog):
+    """Return {old name: name of the card} of the renamed datasets of the catalog (names.yaml), without the organization."""
+    path = catalog / "names.yaml"
+    renamed = yaml.safe_load(path.read_text("utf-8")).get("renamed", {}) if path.is_file() else {}
+    return {old.split("/")[-1]: new.split("/")[-1] for old, new in renamed.items()}
+
+
+def load_board(base, topic, names={}):
+    """Return {(model, dataset card name, metric): {protocol: mean value}} of one published board. A board made before a
+    dataset was renamed has its old name, which `names` gives the current one."""
     # shortcut: the two files are read one after the other, so a board published in between gives a mixed read; pin a revision in boards.json if this happens
     board = json.loads(read_url(f"{base}/board.json"))
     rows = [json.loads(line) for line in read_url(f"{base}/results.jsonl").splitlines() if line.strip()]
@@ -77,6 +85,7 @@ def load_board(base, topic):
         cells = {}
         for entry in board["datasets"]:
             card = entry["card"].split("/")[-1].split("@")[0]
+            card = names.get(card, card)
             # a board of several protocols names one per test set; a board of one protocol names it once
             protocol = entry.get("protocol") or board["protocol"]["ref"]
             for metric, value in row["datasets"].get(entry["name"], {}).items():
@@ -108,7 +117,7 @@ def join(result, model, ours):
     return {"ours": {"value": value, "protocol": result["protocol_id"]}, "protocol_match": "same", "status": "reproduced" if near else "differs"}
 
 
-def build_topic(folder, ours):
+def build_topic(folder, ours, names={}):
     papers, results = [], []
     for path in sorted(folder.glob("*.yaml")):
         paper = yaml.safe_load(path.read_text("utf-8"))
@@ -117,6 +126,7 @@ def build_topic(folder, ours):
         model = paper["tysirai_model"].split("@")[0] if own else None
         papers.append({"id": f"{folder.name}/{path.stem}", **paper["paper"], **{k: paper[k] for k in ("method", "taxonomy", "code", "weights", "tysirai_model", "notes")}})
         for result in paper["results"]:
+            result["dataset"] = names.get(result["dataset"], result["dataset"])
             # tysirai_model is the model of the paper as a whole: a result that names its own model (one size of a family) is not joined through it
             joined = join(result, None if "method" in result else model, ours)
             results.append({"paper": f"{folder.name}/{path.stem}", "method": result.get("method", paper["method"]), **{k: v for k, v in result.items() if k != "method"}, "percent": in_percent(result), **joined})
@@ -148,10 +158,11 @@ def load_lists(catalog):
 def build(root, out, boards, catalog):
     out.mkdir(parents=True, exist_ok=True)
     modalities, tasks = load_lists(catalog)
+    names = load_names(catalog)
     topics = []
     for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in NOT_TOPICS and p.name[0] not in "._"):
-        ours = load_board(boards[folder.name], folder.name) if folder.name in boards else None
-        table = build_topic(folder, ours)
+        ours = load_board(boards[folder.name], folder.name, names) if folder.name in boards else None
+        table = build_topic(folder, ours, names)
         for paper in table["papers"]:
             # a topic is a task: the folder has the name of the task, and its files name this task
             if folder.name not in tasks or paper["taxonomy"]["task"] != folder.name:
