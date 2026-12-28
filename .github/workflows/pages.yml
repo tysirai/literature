@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: "0 6 * * 1"  # every Monday: the join follows the new editions of the leaderboards
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Freeze the tables as this version on the Hub, e.g. v1 (empty: no version)"
+        default: ""
 
 permissions:
   contents: read
@@ -19,6 +23,8 @@ jobs:
     name: Build the tables
     runs-on: ubuntu-latest
     steps:
+      - if: inputs.version && github.ref != 'refs/heads/main'
+        run: echo "::error::a version is published from main only" && exit 1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           persist-credentials: false
@@ -78,10 +84,15 @@ jobs:
           set -euo pipefail
           head=$(git ls-remote origin refs/heads/main | cut -f1)
           if [ "$head" != "$GITHUB_SHA" ]; then
+            if [ -n "$VERSION" ]; then
+              echo "::error::main is at $head: start the run of $VERSION again"
+              exit 1
+            fi
             echo "::notice::main is at $head: the run of that commit updates the mirror"
             exit 0
           fi
-          uv run --no-project --with huggingface_hub==2.8.0 python tools/mirror.py build "$GITHUB_SHA"
+          uv run --no-project --with huggingface_hub==2.8.0 python tools/mirror.py build "$GITHUB_SHA" ${VERSION:+--version "$VERSION"}
         env:
+          VERSION: ${{ inputs.version }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DISABLE_XET: "1"  # with Xet the upload is split into several commits, and a failure leaves half a mirror
