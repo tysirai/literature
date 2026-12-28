@@ -1,0 +1,41 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'OmniCLIP: Adapting CLIP for Video Recognition with Spatial-Temporal Omni-Scale Feature Learning'
+  authors:
+  - Mushui Liu
+  - Bozheng Li
+  - Yunlong Yu
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2408.06158'
+method: OmniCLIP
+taxonomy:
+  task: action-recognition
+code: https://github.com/XiaoBuL/OmniCLIP
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP-400M. ViT-B/16, 8 frames, 4 temporal clips, 3 spatial crops (8x4x3).
+  protocol_id: null
+  metric: accuracy
+  value: 84.1
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP-400M. ViT-B/16, 8 frames, 4 temporal clips, 3 spatial crops (8x4x3).
+  protocol_id: null
+  metric: accuracy
+  value: 67.0
+  source: Table 3
+  checked: false
+- dataset: Something-Something-V2
+  protocol_stated: Split not stated. RGB only. Pretrained on CLIP-400M. ViT-B/16, 16 frames, 4 temporal clips, 3 spatial crops (16x4x3).
+  protocol_id: null
+  metric: accuracy
+  value: 67.3
+  source: Table 3
+  checked: false
+notes: Read arXiv v1. HMDB51, UCF101, top-5, the few-shot and zero-shot results and the ablations on K400-tiny are not recorded. The text says OmniCLIP is 0.3% above the second-best method on Kinetics-400, while Table 2 lists ILA at 84.0 and OmniCLIP at 84.1.

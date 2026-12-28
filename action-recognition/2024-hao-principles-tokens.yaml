@@ -1,0 +1,88 @@
+schema: literature/1
+paper:
+  type: method
+  title: Principles of Visual Tokens for Efficient Video Understanding
+  authors:
+  - Xinyue Hao
+  - Gen Li
+  - Shreyank N Gowda
+  - Robert B Fisher
+  - Jonathan Huang
+  - Anurag Arnab
+  - Laura Sevilla-Lara
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2411.13626'
+method: LITE
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Something-Something-V2
+  method: VideoMAE-LITE90
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMAE backbone with its weights kept, trained MLP token selector, 90% of tokens kept, 16 frames, 2 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 70.54
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMAE-LITE70
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMAE backbone with its weights kept, trained MLP token selector, 70% of tokens kept, 16 frames, 2 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 70.44
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMAE-LITE50
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMAE backbone with its weights kept, trained MLP token selector, 50% of tokens kept, 16 frames, 2 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 69.91
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: VideoMAE-LITE30
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMAE backbone with its weights kept, trained MLP token selector, 30% of tokens kept, 16 frames, 2 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 68.33
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMAE-LITE90
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMAE backbone with its weights kept, trained MLP token selector, 90% of tokens kept, 16 frames, 5 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.33
+  source: Table 2
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMAE-LITE70
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMAE backbone with its weights kept, trained MLP token selector, 70% of tokens kept, 16 frames, 5 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 81.14
+  source: Table 2
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMAE-LITE50
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMAE backbone with its weights kept, trained MLP token selector, 50% of tokens kept, 16 frames, 5 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.36
+  source: Table 2
+  checked: false
+- dataset: Kinetics-400
+  method: VideoMAE-LITE30
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. VideoMAE backbone with its weights kept, trained MLP token selector, 30% of tokens kept, 16 frames, 5 x 3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.39
+  source: Table 2
+  checked: false
+notes: 'Read arXiv v2. Also reported and not recorded: LITE++, the TimeSformer backbone, UCF101 and AVA generalization, top-5 accuracy and ablations. The implementation details say two temporal clips, while Table 2 prints 5x3 views for Kinetics-400.'

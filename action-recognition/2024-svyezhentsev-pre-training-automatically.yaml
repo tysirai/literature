@@ -1,0 +1,36 @@
+schema: literature/1
+paper:
+  type: method
+  title: Pre-training for Action Recognition with Automatically Generated Fractal Datasets
+  authors:
+  - Davyd Svyezhentsev
+  - George Retsinas
+  - Petros Maragos
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2411.17584'
+method: Fractal video pre-training
+taxonomy:
+  task: action-recognition
+code: https://github.com/davidsvy/fractal_video
+weights: null
+tysirai_model: null
+results:
+- dataset: Something-Something-V2
+  method: TSM with fractal pre-training
+  protocol_stated: Validation set. RGB only. Pretrained on synthetic fractal videos. TSM ResNet-50, 8 frames, 10 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 59.7
+  source: Table 7
+  checked: false
+- dataset: Something-Something-V2
+  method: I3D with fractal pre-training
+  protocol_stated: Validation set. RGB only. Pretrained on synthetic fractal videos. I3D, 8 frames, 10 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 52.6
+  source: Table 7
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: the from-scratch and ImageNet baselines on Something-Something V2, and results on HMDB51, UCF101, Diving48, EGTEA Gaze+, Volleyball and YUP++. Kinetics is used only as a source of pretraining.'

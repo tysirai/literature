@@ -1,0 +1,55 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CoDAT: Collaborative Dual-Attention Transformer With Low-Cost Temporal Modeling for Efficient Edge Action Recognition'
+  authors:
+  - Novendra Setyawan
+  - Chi-Chia Sun
+  - Mao-Hsiu Hsu
+  - Wen-Kai Kuo
+  - Jing-Ming Guo
+  - Jun-Wei Hsieh
+  year: 2026
+  venue: IEEE Internet of Things Journal
+  doi: 10.1109/JIOT.2026.3719793
+  arxiv: '2608.06691'
+method: CoDAT
+taxonomy:
+  task: action-recognition
+code: https://github.com/novendrastywn/CoDAT
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: CoDAT-S
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. CoDAT-S, 8 frames, 256 x 256, 3 crops × 4 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 73.6
+  source: Table 5
+  checked: false
+- dataset: Kinetics-400
+  method: CoDAT-M
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. CoDAT-M, 8 frames, 256 x 256, 3 crops × 10 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 75.3
+  source: Table 5
+  checked: false
+- dataset: Kinetics-400
+  method: CoDAT-M384
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. CoDAT-M, 8 frames, 384 x 384, 3 crops × 10 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 77.5
+  source: Table 5
+  checked: false
+- dataset: Kinetics-400
+  method: CoDAT-L384
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. CoDAT-L, 8 frames, 384 x 384, 3 crops × 10 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 78.6
+  source: Table 5
+  checked: false
+notes: Read arXiv v1. Rows of the same models with other test views in Table 5 and top-1 accuracy on ImageNet-1K, MA-52 and UCF-101 are not recorded. The paper does not state the pretraining or the split for Kinetics-400; only the caption of Fig. 6 mentions the Kinetics-400 validation set.

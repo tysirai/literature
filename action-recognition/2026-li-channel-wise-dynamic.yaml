@@ -1,0 +1,69 @@
+schema: literature/1
+paper:
+  type: method
+  title: Channel-wise Dynamic Knowledge Distillation via Adaptive Sample Generation for Action Recognition
+  authors:
+  - Ping Li
+  - Chenhao Ping
+  - Jie Song
+  - Mingli Song
+  year: 2026
+  venue: Proceedings of the 34th ACM International Conference on Multimedia
+  doi: 10.1145/3767308.3836050
+  arxiv: '2608.03100'
+method: ASCD
+taxonomy:
+  task: action-recognition
+code: https://github.com/mlvccn/ASCD_KD_Action
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: ASCD SlowFast
+  protocol_stated: Validation set. RGB only. Pretraining not stated. SlowFast, student ResNet-50, teacher ResNet-101, 16 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 60.23
+  source: Table I
+  checked: false
+- dataset: Kinetics-400
+  method: ASCD VideoST
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet. Video Swin Transformer, student SwinT, teacher SwinS, 16 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 75.83
+  source: Table I
+  checked: false
+- dataset: Kinetics-400
+  method: ASCD TPN
+  protocol_stated: Validation set. RGB only. Pretraining not stated. TPN, student ResNet-50, teacher ResNet-101, 16 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 59.28
+  source: Table I
+  checked: false
+- dataset: Something-Something-V2
+  method: ASCD SlowFast
+  protocol_stated: Test set. RGB only. Pretraining not stated. SlowFast, student ResNet-50, teacher ResNet-101, 16 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 47.28
+  source: Table I
+  checked: false
+- dataset: Something-Something-V2
+  method: ASCD VideoST
+  protocol_stated: Test set. RGB only. Pretrained on ImageNet. Video Swin Transformer, student SwinT, teacher SwinS, 16 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 57.31
+  source: Table I
+  checked: false
+- dataset: Something-Something-V2
+  method: ASCD TPN
+  protocol_stated: Test set. RGB only. Pretraining not stated. TPN, student ResNet-50, teacher ResNet-101, 16 frames.
+  protocol_id: null
+  metric: accuracy
+  value: 54.85
+  source: Table I
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: UCF101, CIFAR-100, ImageNet, top-5 accuracy, teacher, student, baseline and ablation rows. The paper says that Video Swin is pre-trained on ImageNet ''while models are randomly initialized'' without naming those models. It gives 16 frames for Kinetics-400 and Something-Something V2, and also describes 32 or 8 frames for TPN.'

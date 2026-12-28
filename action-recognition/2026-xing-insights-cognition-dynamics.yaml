@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Insights from Visual Cognition: Understanding Human Action Dynamics with Overall Glance and Refined Gaze Transformer'
+  authors:
+  - Bohao Xing
+  - Deng Li
+  - Rong Gao
+  - Xin Liu
+  - Heikki Kälviäinen
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2604.06783'
+method: OG-ReG
+taxonomy:
+  task: action-recognition
+code: https://github.com/linuxsino/OG-ReG
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: OG-ReG-T
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. OG-ReG-T, 32 frames, 4 x 3 views (4 views and three-crop).
+  protocol_id: null
+  metric: accuracy
+  value: 79.5
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: OG-ReG-S
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. OG-ReG-S, 32 frames, 4 x 3 views (4 views and three-crop).
+  protocol_id: null
+  metric: accuracy
+  value: 80.8
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: OG-ReG-B
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-1K. OG-ReG-B, 32 frames, 4 x 3 views (4 views and three-crop).
+  protocol_id: null
+  metric: accuracy
+  value: 81.0
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  method: OG-ReG-B
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet-21K. OG-ReG-B, 32 frames, 4 x 3 views (4 views and three-crop).
+  protocol_id: null
+  metric: accuracy
+  value: 83.0
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  method: OG-ReG-T
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K and Kinetics-400. OG-ReG-T, 32 frames, 3 x 1 views (three-crop).
+  protocol_id: null
+  metric: accuracy
+  value: 68.9
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: OG-ReG-S
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K and Kinetics-400. OG-ReG-S, 32 frames, 3 x 1 views (three-crop).
+  protocol_id: null
+  metric: accuracy
+  value: 70.4
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: OG-ReG-B
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-21K and Kinetics-400. OG-ReG-B, 32 frames, 3 x 1 views (three-crop).
+  protocol_id: null
+  metric: accuracy
+  value: 71.7
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. Diving-48 and ablation values are not recorded. The text of Section 4.3 writes 73.0% for OG-ReG-B on Kinetics-400 where Table 1 has 81.0 and 83.0, and gives a margin of 0.6% for OG-ReG-S over Video-Swin-B on SSv2 where Table 2 gives 0.8.

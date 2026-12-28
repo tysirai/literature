@@ -1,0 +1,52 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Iwin Transformer: Hierarchical Vision Transformer using Interleaved Windows'
+  authors:
+  - Simin Huo
+  - Ning Li
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2507.18405'
+  coverage: partial
+method: Iwin Transformer
+taxonomy:
+  task: action-recognition
+code: https://github.com/cominder/Iwin-Transformer
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: Iwin-S
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. Iwin-S, window 16x7x7, kernel 1x3x3, 4x3 views (temporal clips x spatial crops).
+  protocol_id: null
+  metric: accuracy
+  value: 80.0
+  source: Table III
+  checked: false
+- dataset: Kinetics-400
+  method: Iwin-T
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. Iwin-T, window 16x7x7, kernel 1x3x3, 4x3 views (temporal clips x spatial crops).
+  protocol_id: null
+  metric: accuracy
+  value: 79.1
+  source: Table III
+  checked: false
+- dataset: Kinetics-400
+  method: Iwin-T
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. Iwin-T, window 4x7x7, kernel 2x3x3, 4x3 views (temporal clips x spatial crops).
+  protocol_id: null
+  metric: accuracy
+  value: 78.8
+  source: Table III
+  checked: false
+- dataset: Kinetics-400
+  method: Iwin-T
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. Iwin-T, window 8x7x7, kernel 2x3x3, 4x3 views (temporal clips x spatial crops).
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Table III
+  checked: false
+notes: Read arXiv v3. Only the video part (Kinetics-400) is recorded; ImageNet classification, ADE20K segmentation, image generation and top-5 are not. A fifth setting, Iwin-T with window 2x7x7, is also reported (78.2) and not recorded. The abstract and text give 15.9% fewer FLOPs than Swin-T.

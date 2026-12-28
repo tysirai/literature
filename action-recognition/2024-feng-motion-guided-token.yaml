@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Motion Guided Token Compression for Efficient Masked Video Modeling
+  authors:
+  - Yukun Feng
+  - Yangming Shi
+  - Fengze Liu
+  - Tan Yan
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2402.18577'
+method: MGTC
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: MGTC ViT-L
+  protocol_stated: Validation set. RGB only. Pretrained on Kinetics-400. Self-supervised VideoMAE pretraining, 1600 epochs, ViT-L, 12 FPS, mask ratio 25% at inference, 5 clips, 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 85.5
+  source: Table 1 (a)
+  checked: false
+- dataset: Kinetics-400
+  method: MGTC ViT-B
+  protocol_stated: Validation set. RGB only. Pretrained on Kinetics-400. Self-supervised VideoMAE pretraining, 1600 epochs, ViT-B, 12 FPS, mask ratio 10% at inference, 5 clips, 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 82.0
+  source: Table 1 (a)
+  checked: false
+- dataset: Kinetics-400
+  method: MGTC ViT-B
+  protocol_stated: Validation set. RGB only. Pretrained on Kinetics-400. Self-supervised VideoMAE pretraining, 800 epochs, ViT-B, 12 FPS, mask ratio 10% at inference, 5 clips, 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 81.8
+  source: Table 1 (a)
+  checked: false
+- dataset: Kinetics-400
+  method: MGTC ViT-B
+  protocol_stated: Validation set. RGB only. Pretrained on Kinetics-400. Self-supervised VideoMAE pretraining, 800 epochs, ViT-B, 9 FPS, mask ratio 10% at inference, 5 clips, 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 1 (a)
+  checked: false
+notes: Read arXiv v1. The caption of Table 1 says that the mask ratio is applied at inference, and other MGTC settings of Table 1 (a), among them the 6 FPS rows (85.3 for ViT-L), are not recorded. The paper does not say for each row whether its weights were trained by the authors. UCF101 and HMDB51 are not recorded.

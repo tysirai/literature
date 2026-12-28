@@ -1,0 +1,53 @@
+schema: literature/1
+paper:
+  type: method
+  title: Attention Mechanism in Randomized Time Warping
+  authors:
+  - Yutaro Hiraoka
+  - Kazuya Okamura
+  - Kota Suto
+  - Kazuhiro Fukui
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2508.16366'
+method: RTW
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Something-Something-V2
+  method: RTW rc = 1
+  protocol_stated: Test set. RGB only. Pretrained on ImageNet-21K. RTW with rc = 1 on ViT spatial features, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 51.06
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: RTW rc = 2
+  protocol_stated: Test set. RGB only. Pretrained on ImageNet-21K. RTW with rc = 2 on ViT spatial features, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 51.18
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: RTW rc = 3
+  protocol_stated: Test set. RGB only. Pretrained on ImageNet-21K. RTW with rc = 3 on ViT spatial features, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 51.34
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  method: RTW rc = 5
+  protocol_stated: Test set. RGB only. Pretrained on ImageNet-21K. RTW with rc = 5 on ViT spatial features, 16 frames, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 51.11
+  source: Table 2
+  checked: false
+notes: Read arXiv v1. The values on one fifth and one tenth of the training data and the Transformer baseline are not recorded. Table 2 gives the Transformer a lower accuracy on the full data (46.84) than on one fifth of the data (47.53). The paper does not say clearly whether the ViT feature extractor was trained on Something-Something V2.

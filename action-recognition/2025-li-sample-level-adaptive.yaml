@@ -1,0 +1,54 @@
+schema: literature/1
+paper:
+  type: method
+  title: Sample-level Adaptive Knowledge Distillation for Action Recognition
+  authors:
+  - Ping Li
+  - Chenhao Ping
+  - Wenxiao Wang
+  - Mingli Song
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2504.00606'
+  coverage: partial
+method: SAKD
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: VideoST with CrossKD and SAKD
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet. student VideoST SwinT, teacher VideoST SwinS, 16 frames, 256 x 256. SAKD added to CrossKD, 10% of training samples selected every epoch.
+  protocol_id: null
+  metric: accuracy
+  value: 75.07
+  source: Table IV
+  checked: false
+- dataset: Kinetics-400
+  method: VideoST with CrossKD and SAKD
+  protocol_stated: Validation set. RGB only. Pretrained on ImageNet. student VideoST SwinT, teacher VideoST SwinS, 16 frames, 256 x 256. SAKD added to CrossKD, 10% of training samples selected every five epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 74.85
+  source: Table IV
+  checked: false
+- dataset: Kinetics-400
+  method: SlowFast with CrossKD and SAKD
+  protocol_stated: Validation set. RGB only. Pretraining not stated. SlowFast, student ResNet50, teacher ResNet101, 16 frames, 256 x 256. SAKD added to CrossKD, 10% of training samples selected every epoch.
+  protocol_id: null
+  metric: accuracy
+  value: 62.18
+  source: Table IV
+  checked: false
+- dataset: Kinetics-400
+  method: SlowFast with CrossKD and SAKD
+  protocol_stated: Validation set. RGB only. Pretraining not stated. SlowFast, student ResNet50, teacher ResNet101, 16 frames, 256 x 256. SAKD added to CrossKD, 10% of training samples selected every five epochs.
+  protocol_id: null
+  metric: accuracy
+  value: 60.28
+  source: Table IV
+  checked: false
+notes: 'Read arXiv v1. Also reported and not recorded: SAKD added to KD, DKD, CTKD and DualKD on Kinetics-400, top-5 accuracy, training times, ablations, UCF101 and CIFAR-100. The setup section says that the Video Swin models are pretrained on ImageNet, "while models are randomly initialized", without naming the other models.'

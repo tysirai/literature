@@ -1,0 +1,86 @@
+schema: literature/1
+paper:
+  type: method
+  title: Learning Correlation Structures for Vision Transformers
+  authors:
+  - Manjin Kim
+  - Paul Hongsuck Seo
+  - Cordelia Schmid
+  - Minsu Cho
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: null
+  arxiv: '2404.03924'
+  coverage: partial
+method: StructViT
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: StructViT-B-4-1
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. StructViT-B-4-1, 32 frames, 3 crops, 4 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 83.4
+  source: Table 4
+  checked: false
+- dataset: Kinetics-400
+  method: StructViT-B-4-2
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. StructViT-B-4-2, 32 frames, 1 crop, 4 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 83.1
+  source: Table 4
+  checked: false
+- dataset: Kinetics-400
+  method: StructViT-S-8-1
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. StructViT-S-8-1, 16 frames, 1 crop, 4 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 81.6
+  source: Table 4
+  checked: false
+- dataset: Kinetics-400
+  method: StructViT-S-4-1
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. StructViT-S-4-1, 16 frames, 1 crop, 4 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 81.4
+  source: Table 4
+  checked: false
+- dataset: Something-Something-V2
+  method: StructViT-B-4-1
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K and Kinetics-400. StructViT-B-4-1, 32 frames, 3 crops, 1 clip.
+  protocol_id: null
+  metric: accuracy
+  value: 71.5
+  source: Table 5 (a)
+  checked: false
+- dataset: Something-Something-V2
+  method: StructViT-B-4-2
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K and Kinetics-400. StructViT-B-4-2, 32 frames, 3 crops, 1 clip.
+  protocol_id: null
+  metric: accuracy
+  value: 71.1
+  source: Table 5 (a)
+  checked: false
+- dataset: Something-Something-V2
+  method: StructViT-S-8-1
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K and Kinetics-400. StructViT-S-8-1, 16 frames, 3 crops, 1 clip.
+  protocol_id: null
+  metric: accuracy
+  value: 69.0
+  source: Table 5 (a)
+  checked: false
+- dataset: Something-Something-V2
+  method: StructViT-S-4-1
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K and Kinetics-400. StructViT-S-4-1, 16 frames, 3 crops, 1 clip.
+  protocol_id: null
+  metric: accuracy
+  value: 68.8
+  source: Table 5 (a)
+  checked: false
+notes: Read arXiv v1. ImageNet-1K image classification, Something-Something V1, Diving-48, FineGym, further Kinetics-400 settings (StructViT-B-4-1 with 1 crop and 4 clips, StructViT-S-4-2) and ablations are not recorded. The text gives a gain of 1.6 points for StructViT-B-4-1 with a single crop over MTV-B, while Table 4 prints 83.3 and 81.8.

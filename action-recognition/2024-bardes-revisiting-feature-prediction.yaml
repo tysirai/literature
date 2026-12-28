@@ -1,0 +1,58 @@
+schema: literature/1
+paper:
+  type: method
+  title: Revisiting Feature Prediction for Learning Visual Representations from Video
+  authors:
+  - Adrien Bardes
+  - Quentin Garrido
+  - Jean Ponce
+  - Xinlei Chen
+  - Michael Rabbat
+  - Yann LeCun
+  - Mahmoud Assran
+  - Nicolas Ballas
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2404.08471'
+  coverage: partial
+method: V-JEPA
+taxonomy:
+  task: action-recognition
+code: https://github.com/facebookresearch/jepa
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: V-JEPA ViT-L/16
+  protocol_stated: Validation set. RGB only. Pretrained on VideoMix2M. Self-supervised V-JEPA pretraining, ViT-L/16, end-to-end finetuning, 16 frames, 5×3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 85.6
+  source: Table 15
+  checked: false
+- dataset: Kinetics-400
+  method: V-JEPA ViT-H/16
+  protocol_stated: Validation set. RGB only. Pretrained on VideoMix2M. Self-supervised V-JEPA pretraining, ViT-H/16, end-to-end finetuning, 16 frames, 5×3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 86.6
+  source: Table 15
+  checked: false
+- dataset: Something-Something-V2
+  method: V-JEPA ViT-L/16
+  protocol_stated: Validation set. RGB only. Pretrained on VideoMix2M. Self-supervised V-JEPA pretraining, ViT-L/16, end-to-end finetuning, 16 frames, 2×3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 75.1
+  source: Table 15
+  checked: false
+- dataset: Something-Something-V2
+  method: V-JEPA ViT-H/16
+  protocol_stated: Validation set. RGB only. Pretrained on VideoMix2M. Self-supervised V-JEPA pretraining, ViT-H/16, end-to-end finetuning, 16 frames, 2×3 views, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 77.0
+  source: Table 15
+  checked: false
+notes: Read arXiv v1. Only the finetuning results are recorded; the frozen evaluation with attentive or linear probes, the label-efficiency runs and the values on ImageNet, Places205, iNaturalist and AVA are not. Table 1 also reports a pixel-target ablation with finetuning on K400.

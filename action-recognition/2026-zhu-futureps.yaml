@@ -1,0 +1,85 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'FuturePS: Source-Level Causal Patch Sampler for Efficient Active Video Perception'
+  authors:
+  - Huixing Zhu
+  - Yuhan Bao
+  - Hao Shi
+  - Kaiwei Wang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2612.36953'
+  coverage: partial
+method: FuturePS
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: FuturePS 30% patch drop
+  protocol_stated: Split not stated. RGB only. Pretrained on Kinetics-400. ViT-B initialized from fine-tuned VideoMAE checkpoints, trained jointly with the sampler, 30% patch drop, 16 frames, 5 clips and 3 crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 80.1
+  source: Figure 3
+  checked: false
+  notes: Average over three seeds.
+- dataset: Kinetics-400
+  method: FuturePS 50% patch drop
+  protocol_stated: Split not stated. RGB only. Pretrained on Kinetics-400. ViT-B initialized from fine-tuned VideoMAE checkpoints, trained jointly with the sampler, 50% patch drop, 16 frames, 5 clips and 3 crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 79.7
+  source: Table II
+  checked: false
+  notes: Average over three seeds.
+- dataset: Kinetics-400
+  method: FuturePS 70% patch drop
+  protocol_stated: Split not stated. RGB only. Pretrained on Kinetics-400. ViT-B initialized from fine-tuned VideoMAE checkpoints, trained jointly with the sampler, 70% patch drop, 16 frames, 5 clips and 3 crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 78.7
+  source: Section IV-B
+  checked: false
+  notes: Average over three seeds.
+- dataset: Something-Something-V2
+  method: FuturePS 30% patch drop
+  protocol_stated: Split not stated. RGB only. Pretrained on Something-Something V2. ViT-B initialized from fine-tuned VideoMAE checkpoints, trained jointly with the sampler, 30% patch drop, 16 frames, 2 clips and 3 crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 70.4
+  source: Figure 3
+  checked: false
+  notes: Average over three seeds.
+- dataset: Something-Something-V2
+  method: FuturePS 50% patch drop
+  protocol_stated: Split not stated. RGB only. Pretrained on Something-Something V2. ViT-B initialized from fine-tuned VideoMAE checkpoints, trained jointly with the sampler, 50% patch drop, 16 frames, 2 clips and 3 crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 69.9
+  source: Figure 3
+  checked: false
+  notes: Average over three seeds. Table II gives 70.1 for the same drop ratio.
+- dataset: Something-Something-V2
+  method: FuturePS 50% patch drop
+  protocol_stated: Split not stated. RGB only. Pretrained on Something-Something V2. ViT-B initialized from fine-tuned VideoMAE checkpoints, trained jointly with the sampler, 50% patch drop, 16 frames, 2 clips and 3 crops, 224 x 224, default setting of the anchor study.
+  protocol_id: null
+  metric: accuracy
+  value: 70.1
+  source: Table II
+  checked: false
+  notes: Average over three seeds. Figure 3 gives 69.9 for the same drop ratio.
+- dataset: Something-Something-V2
+  method: FuturePS 70% patch drop
+  protocol_stated: Split not stated. RGB only. Pretrained on Something-Something V2. ViT-B initialized from fine-tuned VideoMAE checkpoints, trained jointly with the sampler, 70% patch drop, 16 frames, 2 clips and 3 crops, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 68.9
+  source: Table III
+  checked: false
+  notes: Average over three seeds.
+notes: 'Read arXiv v1. Also reported and not recorded: VideoMME and StreamingBench video question answering, top-5 accuracy, the full-token baseline, other samplers and ablations. On Something-Something V2 at 50% patch drop, Figure 3 and Table II differ (69.9 and 70.1).'

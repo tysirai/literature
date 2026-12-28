@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: Context-Aware Network Based on Multi-scale Spatio-temporal Attention for Action Recognition in Videos
+  authors:
+  - Xiaoyang Li
+  - Wenzhu Yang
+  - Kanglin Wang
+  - Tiebiao Wang
+  - Qingsong Fei
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2512.18750'
+method: CAN
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Something-Something-V2
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. ResNet-50, 8 frames, 1 clip x 1 crop, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 63.9
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. ResNet-50, 16 frames, 1 clip x 1 crop, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 64.4
+  source: Table 2
+  checked: false
+- dataset: Kinetics-400
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. ResNet-50, 16 frames, 10 clips, 224 x 224.
+  protocol_id: null
+  metric: accuracy
+  value: 74.9
+  source: Table 4
+  checked: false
+  notes: The implementation details state 1 clip x 1 crop for evaluation, the table states 10 clips.
+notes: 'Read arXiv v1. Not recorded: top-5, Something-Something V1, Diving48, UCF101 and the ablations. The table of Kinetics-400 gives 10 clips while the implementation details give 1 clip x 1 crop.'

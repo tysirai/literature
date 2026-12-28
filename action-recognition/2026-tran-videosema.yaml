@@ -1,0 +1,59 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'VideoSEMA: a scalable and efficient Mamba-like attention for video understanding'
+  authors:
+  - Nhat Thanh Tran
+  - Fanghui Xue
+  - Shuai Zhang
+  - Jiancheng Lyu
+  - Yunling Zheng
+  - Yingyong Qi
+  - Jack Xin
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2607.14711'
+method: VideoSEMA
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. SEMA backbone, 8 frames, 224 x 224, 3 testing segments, 4 testing crops.
+  protocol_id: null
+  metric: accuracy
+  value: 81.3
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. SEMA backbone, 16 frames, 224 x 224, 3 testing segments, 4 testing crops.
+  protocol_id: null
+  metric: accuracy
+  value: 82.4
+  source: Table 1
+  checked: false
+- dataset: Kinetics-400
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. SEMA backbone, 32 frames, 224 x 224, 3 testing segments, 4 testing crops.
+  protocol_id: null
+  metric: accuracy
+  value: 82.6
+  source: Table 1
+  checked: false
+- dataset: Something-Something-V2
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. SEMA backbone, 8 frames, 224 x 224, 3 testing segments, 2 testing crops.
+  protocol_id: null
+  metric: accuracy
+  value: 67.2
+  source: Table 2
+  checked: false
+- dataset: Something-Something-V2
+  protocol_stated: Split not stated. RGB only. Pretrained on ImageNet-1K. SEMA backbone, 16 frames, 224 x 224, 3 testing segments, 2 testing crops.
+  protocol_id: null
+  metric: accuracy
+  value: 67.3
+  source: Table 2
+  checked: false
+notes: Read arXiv v2. The ablation of the temporal unit (Table 3) and the test at higher resolutions without finetuning (Table 4) are not recorded. The table captions define the views as F x m x n with m testing segments and n testing crops.

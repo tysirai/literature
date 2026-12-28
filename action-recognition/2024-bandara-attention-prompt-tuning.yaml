@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'Attention Prompt Tuning: Parameter-efficient Adaptation of Pre-trained Models for Spatiotemporal Modeling'
+  authors:
+  - Wele Gedara Chaminda Bandara
+  - Vishal M. Patel
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2403.06978'
+method: Attention Prompt Tuning (APT)
+taxonomy:
+  task: action-recognition
+code: https://github.com/wgcban/apt
+weights: https://github.com/wgcban/apt
+tysirai_model: null
+results:
+- dataset: Something-Something-V2
+  method: APT-400
+  protocol_stated: Test set. RGB only. Pretraining not stated. ViT-Base with attention prompts on the frozen backbone, VideoMAE pre-trained weights, 3 temporal clips and 3 spatial views.
+  protocol_id: null
+  metric: accuracy
+  value: 60.79
+  source: Table 5
+  checked: false
+- dataset: Something-Something-V2
+  method: APT-400
+  protocol_stated: Test set. RGB only. Pretrained on CLIP data. ViT-Base with attention prompts on the frozen backbone, CLIP weights, 3 temporal clips and 3 spatial views.
+  protocol_id: null
+  metric: accuracy
+  value: 66.8
+  source: Table 6
+  checked: false
+- dataset: Something-Something-V2
+  method: APT-600
+  protocol_stated: Test set. RGB only. Pretrained on Kinetics-400. ViT-Base with attention prompts on the frozen backbone, supervised Kinetics-400 weights, 3 temporal clips and 3 spatial views.
+  protocol_id: null
+  metric: accuracy
+  value: 50.4
+  source: Table 6
+  checked: false
+notes: 'Read arXiv v1. Not recorded: top-5, UCF101, HMDB51, the ablations with ViT-Small, other prompt lengths, other methods, linear probing and full tuning. The test protocol is given as 3 temporal clips with three spatial views in one section and as a 2-view, 3-temporal-clip evaluation in another.'

@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: Reasoning action-centric temporal relations at rich feature hierarchies for action recognition
+  authors:
+  - Manshu Liang
+  - Wenbin Wu
+  - Zhuolei Chen
+  - Tengfei Han
+  - Yuan Zheng
+  year: 2025
+  venue: PLOS One
+  doi: 10.1371/journal.pone.0327302
+  arxiv: null
+method: ATR
+taxonomy:
+  task: action-recognition
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: Kinetics-400
+  method: TSN-Res50 + ATR
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. ResNet-50, 8 frames, 3 crops, 10 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 74.6
+  source: Table 5
+  checked: false
+- dataset: Kinetics-400
+  method: TSM-Res50 + ATR
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. ResNet-50, 8 frames, 30 views.
+  protocol_id: null
+  metric: accuracy
+  value: 75.7
+  source: Table 7
+  checked: false
+- dataset: Kinetics-400
+  method: SlowOnly-Res50 + ATR
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. ResNet-50, 8 frames, 3 crops, 10 clips.
+  protocol_id: null
+  metric: accuracy
+  value: 76.3
+  source: Table 5
+  checked: false
+- dataset: Something-Something-V2
+  method: TSN-Res50 + ATR
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. ResNet-50, 8 frames, 1 crop, 1 clip.
+  protocol_id: null
+  metric: accuracy
+  value: 59.6
+  source: Table 5
+  checked: false
+- dataset: Something-Something-V2
+  method: SlowOnly-Res50 + ATR
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. ResNet-50, 8 frames, 1 crop, 1 clip.
+  protocol_id: null
+  metric: accuracy
+  value: 60.9
+  source: Table 5
+  checked: false
+- dataset: Something-Something-V2
+  method: TSM-Res50 + ATR
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. ResNet-50, 8 frames, 2 clips, 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 64.0
+  source: Table 6
+  checked: false
+- dataset: Something-Something-V2
+  method: TSM-Res50 + ATR
+  protocol_stated: Split not stated. RGB only. Pretraining not stated. ResNet-50, 16 frames, 2 clips, 3 crops.
+  protocol_id: null
+  metric: accuracy
+  value: 65.4
+  source: Table 6
+  checked: false
+notes: Read the open access copy of the publisher. Something-Something V1, top-5 accuracy, ablation rows, the baselines without ATR and the efficient 1 crop, 1 clip value of TSM with ATR on version 2 (61.7, Table 5) are not recorded.
