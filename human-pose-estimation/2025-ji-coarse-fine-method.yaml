@@ -1,0 +1,43 @@
+schema: literature/1
+paper:
+  type: method
+  title: A Coarse-to-Fine Human Pose Estimation Method based on Two-stage Distillation and Progressive Graph Neural Network
+  authors:
+  - Zhangjian Ji
+  - Wenjin Zhang
+  - Shaotong Qiao
+  - Kai Feng
+  - Yuhua Qian
+  year: 2025
+  venue: null
+  doi: null
+  arxiv: '2508.11212'
+method: Two-stage distillation with IGP-GCN
+taxonomy:
+  task: human-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  protocol_stated: COCO val2017. Top-down. No extra data stated. Student HRNet-W32, teacher SimCC HRNet-W48, two-stage distillation with IGP-GCN, input 256 x 192, person detector of SimpleBaseline with 56.4 AP.
+  protocol_id: null
+  metric: ap
+  value: 76.2
+  source: Table I
+  checked: false
+- dataset: COCO
+  protocol_stated: COCO test-dev. Top-down. No extra data stated. Student HRNet-W32, teacher SimCC HRNet-W48, two-stage distillation with IGP-GCN, input 256 x 192, person detector of SimpleBaseline with 56.4 AP.
+  protocol_id: null
+  metric: ap
+  value: 75.1
+  source: Table II
+  checked: false
+- dataset: CrowdPose
+  protocol_stated: CrowdPose test set. Top-down. No extra data stated. Student HRNet-W32, teacher SimCC HRNet-W48, two-stage distillation with IGP-GCN, input 256 x 192, YOLOv3 person detector.
+  protocol_id: null
+  metric: ap
+  value: 68.7
+  source: Table III
+  checked: false
+notes: Read arXiv v1. AP50, AP75, AP by size, average recall and the ablation of Table IV are not recorded. The text says that APE and APH are reported for CrowdPose, but Table III does not print them.

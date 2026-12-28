@@ -1,0 +1,78 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'CIGPose: Causal Intervention Graph Neural Network for Whole-Body Pose Estimation'
+  authors:
+  - Bohao Li
+  - Zhicheng Cao
+  - Huixian Li
+  - Yangming Guo
+  year: 2026
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  doi: null
+  arxiv: '2603.09418'
+  coverage: partial
+method: CIGPose
+taxonomy:
+  task: human-pose-estimation
+code: https://github.com/53mins/CIGPose
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: CIGPose-m
+  protocol_stated: 'COCO val2017. Top-down. Extra data: AI Challenger. RTMPose keypoint encoder initialized with public RTMPose weights pre-trained on COCO and AIC, input 256 x 192, person detection boxes consistent with RTMPose, flip test.'
+  protocol_id: null
+  metric: ap
+  value: 76.6
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: CIGPose-l
+  protocol_stated: 'COCO val2017. Top-down. Extra data: AI Challenger. RTMPose keypoint encoder initialized with public RTMPose weights pre-trained on COCO and AIC, input 256 x 192, person detection boxes consistent with RTMPose, flip test.'
+  protocol_id: null
+  metric: ap
+  value: 77.6
+  source: Table 2
+  checked: false
+- dataset: COCO
+  method: CIGPose-l (384 x 288)
+  protocol_stated: 'COCO val2017. Top-down. Extra data: AI Challenger. RTMPose keypoint encoder initialized with public RTMPose weights pre-trained on COCO and AIC, input 384 x 288, person detection boxes consistent with RTMPose, flip test.'
+  protocol_id: null
+  metric: ap
+  value: 78.5
+  source: Table 2
+  checked: false
+- dataset: CrowdPose
+  method: CIGPose-m
+  protocol_stated: 'CrowdPose test set. Top-down. Extra data: COCO, AI Challenger. RTMPose keypoint encoder initialized with public RTMPose weights pre-trained on COCO and AIC, trained on trainval, input 256 x 192, person detection boxes consistent with RTMPose, flip test.'
+  protocol_id: null
+  metric: ap
+  value: 71.4
+  source: Table 3
+  checked: false
+- dataset: CrowdPose
+  method: CIGPose-l
+  protocol_stated: 'CrowdPose test set. Top-down. Extra data: COCO, AI Challenger. RTMPose keypoint encoder initialized with public RTMPose weights pre-trained on COCO and AIC, trained on trainval, input 256 x 192, person detection boxes consistent with RTMPose, flip test.'
+  protocol_id: null
+  metric: ap
+  value: 73.7
+  source: Table 3
+  checked: false
+- dataset: CrowdPose
+  method: CIGPose-l (384 x 288)
+  protocol_stated: 'CrowdPose test set. Top-down. Extra data: COCO, AI Challenger. RTMPose keypoint encoder initialized with public RTMPose weights pre-trained on COCO and AIC, trained on trainval, input 384 x 288, person detection boxes consistent with RTMPose, flip test.'
+  protocol_id: null
+  metric: ap
+  value: 74.2
+  source: Table 3
+  checked: false
+- dataset: CrowdPose
+  method: CIGPose-x (384 x 288)
+  protocol_stated: 'CrowdPose test set. Top-down. Extra data: COCO, AI Challenger. RTMPose keypoint encoder initialized with public RTMPose weights pre-trained on COCO and AIC, trained on trainval, input 384 x 288, person detection boxes consistent with RTMPose, flip test.'
+  protocol_id: null
+  metric: ap
+  value: 75.8
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. The COCO-WholeBody results, which are the main topic of the paper, are not recorded, nor are AR and the AP by crowding level.

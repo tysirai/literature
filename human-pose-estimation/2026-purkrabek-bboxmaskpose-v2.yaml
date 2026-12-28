@@ -1,0 +1,44 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'BBoxMaskPose v2: Expanding Mutual Conditioning to 3D'
+  authors:
+  - Miroslav Purkrabek
+  - Constantin Kolomiiets
+  - Jiri Matas
+  year: 2026
+  venue: International Journal of Computer Vision
+  doi: 10.1007/s11263-026-03113-6
+  arxiv: '2601.15200'
+method: BBoxMaskPose v2
+taxonomy:
+  task: human-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: PMPose-B
+  protocol_stated: 'COCO val2017. Top-down. Extra data: AI Challenger, MPII. ViT-B backbone, mask-conditioned, boxes from the RTMDet-L detector.'
+  protocol_id: null
+  metric: ap
+  value: 76.9
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: BMPv2 2x
+  protocol_stated: 'COCO val2017. Approach not stated. Extra data: AI Challenger, MPII. Iterative loop of detector, PMPose-B and SAM-pose2seg, boxes from the RTMDet-L detector.'
+  protocol_id: null
+  metric: ap
+  value: 78.8
+  source: Table 3
+  checked: false
+- dataset: COCO
+  method: BMPv2+ 2x
+  protocol_stated: 'COCO val2017. Approach not stated. Extra data: AI Challenger, MPII. Iterative loop with an additional PMPose iteration, boxes from the RTMDet-L detector.'
+  protocol_id: null
+  metric: ap
+  value: 78.1
+  source: Table 3
+  checked: false
+notes: Read arXiv v2. OCHuman, OCHuman-Pose, CIHP, detection, segmentation and ablation values are not recorded. Table 6 prints COCO val AP 79.4 for PMPose-B and 77.9 for PMPose-S with a caption naming RTMDet-L boxes, while Table 3 prints 76.9 for PMPose-B and Fig. 3 labels its COCO AP as using ground-truth boxes, so the Table 6 values are not recorded.

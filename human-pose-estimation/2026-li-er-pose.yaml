@@ -1,0 +1,102 @@
+schema: literature/1
+paper:
+  type: method
+  title: 'ER-Pose: Rethinking Keypoint-Driven Representation Learning for Real-Time Human Pose Estimation'
+  authors:
+  - Nanjun Li
+  - Pinqi Cheng
+  - Zean Liu
+  - Minghe Tian
+  - Xuanyin Wang
+  year: 2026
+  venue: null
+  doi: null
+  arxiv: '2603.08681'
+method: ER-Pose
+taxonomy:
+  task: human-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: ER-Pose-l
+  protocol_stated: COCO test-dev. Single-stage. No extra data stated. ER-Pose-l, CSPDarknet backbone, input 800 x 800, NMS-free.
+  protocol_id: null
+  metric: ap
+  value: 71.9
+  source: Table I
+  checked: false
+- dataset: COCO
+  method: ER-Pose-m
+  protocol_stated: COCO test-dev. Single-stage. No extra data stated. ER-Pose-m, CSPDarknet backbone, input 800 x 800, NMS-free.
+  protocol_id: null
+  metric: ap
+  value: 70.3
+  source: Table I
+  checked: false
+- dataset: COCO
+  method: ER-Pose-l
+  protocol_stated: COCO test-dev. Single-stage. No extra data stated. ER-Pose-l, CSPDarknet backbone, input 640 x 640, NMS-free.
+  protocol_id: null
+  metric: ap
+  value: 70.2
+  source: Table I
+  checked: false
+- dataset: COCO
+  method: ER-Pose-m
+  protocol_stated: COCO test-dev. Single-stage. No extra data stated. ER-Pose-m, CSPDarknet backbone, input 640 x 640, NMS-free.
+  protocol_id: null
+  metric: ap
+  value: 68.2
+  source: Table I
+  checked: false
+- dataset: COCO
+  method: ER-Pose-n
+  protocol_stated: COCO val2017. Single-stage. No extra data stated. ER-Pose-n, CSPDarknet backbone, input 640 x 640, NMS-free.
+  protocol_id: null
+  metric: ap
+  value: 57.1
+  source: Table II
+  checked: false
+- dataset: COCO
+  method: ER-Pose-n
+  protocol_stated: COCO val2017. Single-stage. No extra data stated. ER-Pose-n, CSPDarknet backbone, input 800 x 800, NMS-free.
+  protocol_id: null
+  metric: ap
+  value: 59.5
+  source: Table II
+  checked: false
+- dataset: COCO
+  method: ER-Pose-n
+  protocol_stated: COCO val2017. Single-stage. No extra data stated. ER-Pose-n, CSPDarknet backbone, input 960 x 960, NMS-free.
+  protocol_id: null
+  metric: ap
+  value: 60.9
+  source: Table II
+  checked: false
+- dataset: CrowdPose
+  method: ER-Pose-s
+  protocol_stated: CrowdPose test set. Single-stage. No extra data stated. ER-Pose-s, CSPDarknet backbone, input 640 x 640, trained on the 12K-image trainval split, evaluated on the split the paper calls testval (8K images).
+  protocol_id: null
+  metric: ap
+  value: 66.6
+  source: Table X
+  checked: false
+- dataset: CrowdPose
+  method: ER-Pose-m
+  protocol_stated: CrowdPose test set. Single-stage. No extra data stated. ER-Pose-m, CSPDarknet backbone, input 640 x 640, trained on the 12K-image trainval split, evaluated on the split the paper calls testval (8K images).
+  protocol_id: null
+  metric: ap
+  value: 69.4
+  source: Table X
+  checked: false
+- dataset: CrowdPose
+  method: ER-Pose-l
+  protocol_stated: CrowdPose test set. Single-stage. No extra data stated. ER-Pose-l, CSPDarknet backbone, input 640 x 640, trained on the 12K-image trainval split, evaluated on the split the paper calls testval (8K images).
+  protocol_id: null
+  metric: ap
+  value: 72.5
+  source: Table X
+  checked: false
+notes: Read arXiv v1. Other test-dev variants, the ablation tables, the from-scratch and pretrained comparison of Table XI, OCHuman, AP50, AP75, AR and AP by crowding level are not recorded. The gains in the abstract (3.2/6.7 without and 7.4/4.9 with pre-training) do not match Table XI, which gives 3.2 and 7.4 from scratch and 6.7 and 4.9 pretrained, and the text also gives 7.7 for the pretrained COCO gain.

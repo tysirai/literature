@@ -1,0 +1,47 @@
+schema: literature/1
+paper:
+  type: method
+  title: Cross-Domain Knowledge Distillation for Low-Resolution Human Pose Estimation
+  authors:
+  - Zejun Gu
+  - Zhong-Qiu Zhao
+  - Henghui Ding
+  - Hao Shen
+  - Zhao Zhang
+  - De-Shuang Huang
+  year: 2024
+  venue: null
+  doi: null
+  arxiv: '2405.11448'
+method: CDKD
+taxonomy:
+  task: human-pose-estimation
+code: null
+weights: null
+tysirai_model: null
+results:
+- dataset: COCO
+  method: CDKD (HRNet-W32)
+  protocol_stated: COCO val2017. Top-down. No extra data stated. Student SimCC with HRNet-W32, low-resolution input 32 x 32, person detector of SimpleBaselines with 56.4 AP.
+  protocol_id: null
+  metric: ap
+  value: 30.7
+  source: Table II
+  checked: false
+- dataset: COCO
+  method: CDKD (HRNet-W48)
+  protocol_stated: COCO val2017. Top-down. No extra data stated. Student SimCC with HRNet-W48, low-resolution input 64 x 64, person detector of SimpleBaselines with 56.4 AP.
+  protocol_id: null
+  metric: ap
+  value: 60.3
+  source: Table II
+  checked: false
+- dataset: COCO
+  method: CDKD (HRNet-W48)
+  protocol_stated: COCO val2017. Top-down. No extra data stated. Student SimCC with HRNet-W48, low-resolution input 64 x 64, increased SimCC splitting factor, person detector of SimpleBaselines with 56.4 AP.
+  protocol_id: null
+  metric: ap
+  value: 61.1
+  source: Table II
+  checked: false
+notes: Read arXiv v1. The models are trained and tested on low-resolution person crops. PCKh on MPII, ablation rows and the CCA module alone on ResNet-50 (Table IX, 42.0) are not recorded.
