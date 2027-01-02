@@ -233,6 +233,7 @@ def build(root, out, boards, catalog, last=(None, None, {})):
 
     def page(path, **values):
         text = template
+        values["root"] = "../" * (len(path.relative_to(out).parts) - 1)
         for key, value in values.items():
             text = text.replace(f"__{key.upper()}__", html.escape(value))
         path.parent.mkdir(parents=True, exist_ok=True)
