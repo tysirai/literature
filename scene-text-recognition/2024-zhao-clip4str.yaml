@@ -20,22 +20,25 @@ tysirai_model: null
 results:
 - dataset: IIIT5K-STR
   method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-Synth-STR
   protocol_stated: 3,000 images. Synthetic training data. MJ and ST, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.
-  protocol_id: null
+  protocol_id: str/benchmark@v1
   metric: accuracy
   value: 97.7
   source: Table III
   checked: false
 - dataset: SVT-STR
   method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-Synth-STR
   protocol_stated: 647 images. Synthetic training data. MJ and ST, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.
-  protocol_id: null
+  protocol_id: str/benchmark@v1
   metric: accuracy
   value: 95.2
   source: Table III
   checked: false
 - dataset: IC13-STR
   method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-Synth-STR
   protocol_stated: 1,015 images. Synthetic training data. MJ and ST, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.
   protocol_id: null
   metric: accuracy
@@ -44,6 +47,7 @@ results:
   checked: false
 - dataset: IC15-STR
   method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-Synth-STR
   protocol_stated: 1,811 images. Synthetic training data. MJ and ST, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.
   protocol_id: null
   metric: accuracy
@@ -52,24 +56,27 @@ results:
   checked: false
 - dataset: IC15-STR
   method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-Synth-STR
   protocol_stated: 2,077 images. Synthetic training data. MJ and ST, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.
-  protocol_id: null
+  protocol_id: str/benchmark@v1
   metric: accuracy
   value: 84.2
   source: Table III
   checked: false
 - dataset: SVTP-STR
   method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-Synth-STR
   protocol_stated: 645 images. Synthetic training data. MJ and ST, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.
-  protocol_id: null
+  protocol_id: str/benchmark@v1
   metric: accuracy
   value: 91.3
   source: Table III
   checked: false
 - dataset: CUTE80-STR
   method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-Synth-STR
   protocol_stated: 288 images. Synthetic training data. MJ and ST, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.
-  protocol_id: null
+  protocol_id: str/benchmark@v1
   metric: accuracy
   value: 95.5
   source: Table III
@@ -298,4 +305,67 @@ results:
   value: 99.0
   source: Table III
   checked: false
-notes: 'Read arXiv v4. Table III also has CLIP4STR-B and CLIP4STR-L trained on Real(3.3M) with WIT 400M pretraining and CLIP4STR-B trained on Real(3.3M) with DataComp-1B pretraining, not recorded (three real-data variants with the best mean are kept). Not recorded: HOST, WOST, OCTT, COCO-Text, ArT, Uber-Text, the cleaned-label versions of the benchmarks (Table X), the ablations and the inference time.'
+- dataset: IIIT5K-STR
+  method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-STR
+  protocol_stated: '3,000 images. Real training data. Real(3.3M): COCO-Text, RCTW17, Uber-Text, ArT, LSVT, MLT19, ReCTS, TextOCR and OpenVINO, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.'
+  protocol_id: str/benchmark@v1
+  metric: accuracy
+  value: 99.2
+  source: Table III
+  checked: false
+- dataset: SVT-STR
+  method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-STR
+  protocol_stated: '647 images. Real training data. Real(3.3M): COCO-Text, RCTW17, Uber-Text, ArT, LSVT, MLT19, ReCTS, TextOCR and OpenVINO, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.'
+  protocol_id: str/benchmark@v1
+  metric: accuracy
+  value: 98.3
+  source: Table III
+  checked: false
+- dataset: IC13-STR
+  method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-STR
+  protocol_stated: '1,015 images. Real training data. Real(3.3M): COCO-Text, RCTW17, Uber-Text, ArT, LSVT, MLT19, ReCTS, TextOCR and OpenVINO, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.'
+  protocol_id: null
+  metric: accuracy
+  value: 98.3
+  source: Table III
+  checked: false
+- dataset: IC15-STR
+  method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-STR
+  protocol_stated: '1,811 images. Real training data. Real(3.3M): COCO-Text, RCTW17, Uber-Text, ArT, LSVT, MLT19, ReCTS, TextOCR and OpenVINO, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.'
+  protocol_id: null
+  metric: accuracy
+  value: 91.4
+  source: Table III
+  checked: false
+- dataset: IC15-STR
+  method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-STR
+  protocol_stated: '2,077 images. Real training data. Real(3.3M): COCO-Text, RCTW17, Uber-Text, ArT, LSVT, MLT19, ReCTS, TextOCR and OpenVINO, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.'
+  protocol_id: str/benchmark@v1
+  metric: accuracy
+  value: 90.6
+  source: Table III
+  checked: false
+- dataset: SVTP-STR
+  method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-STR
+  protocol_stated: '645 images. Real training data. Real(3.3M): COCO-Text, RCTW17, Uber-Text, ArT, LSVT, MLT19, ReCTS, TextOCR and OpenVINO, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.'
+  protocol_id: str/benchmark@v1
+  metric: accuracy
+  value: 97.2
+  source: Table III
+  checked: false
+- dataset: CUTE80-STR
+  method: CLIP4STR-B
+  tysirai_model: tysirai/CLIP4STR-B-STR
+  protocol_stated: '288 images. Real training data. Real(3.3M): COCO-Text, RCTW17, Uber-Text, ArT, LSVT, MLT19, ReCTS, TextOCR and OpenVINO, CLIP ViT-B/16 pretrained on WIT 400M, 94 character classes in training, 36 at inference.'
+  protocol_id: str/benchmark@v1
+  metric: accuracy
+  value: 99.3
+  source: Table III
+  checked: false
+notes: 'Read arXiv v4. Of the real-data variants of Table III, the three with the best mean and CLIP4STR-B trained on Real(3.3M) with WIT 400M pretraining, whose weights the authors released, are recorded. CLIP4STR-L trained on Real(3.3M) with WIT 400M pretraining and CLIP4STR-B trained on Real(3.3M) with DataComp-1B pretraining are not recorded. Not recorded: HOST, WOST, OCTT, COCO-Text, ArT, Uber-Text, the cleaned-label versions of the benchmarks (Table X), the ablations and the inference time.'

@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as tmp:
     files = {
         "2020-a-m": paper("tysirai/Ours@v1", [result("U-Age", 4.1, "age/u@v1"), result("U-Age", 9.0, "age/u@v1"), result("C-Age", 2.0), result("C-Age", 2.0, "age/other@v1"), result("X-Age", 1.0)]),
         "2021-b-m": paper(None, [result("C-Age", 2.0)]),
-        "2024-e-family": paper("tysirai/Ours@v1", [result("C-Age", 2.0, "age/c@v1"), result("C-Age", 2.0, "age/c@v1", method="M-Large")]),
+        "2024-e-family": paper("tysirai/Ours@v1", [result("C-Age", 2.0, "age/c@v1"), result("C-Age", 2.0, "age/c@v1", method="M-Large"), result("C-Age", 2.0, "age/c@v1", method="M-Small", tysirai_model="tysirai/Ours@v1")]),
         "2022-c-study": paper("tysirai/Ours", [result("C-Age", 2.5, method="M", method_paper="facial-age-estimation/2020-a-m")], kind="comparative"),
         "2023-d-survey": paper(None, [], kind="review"),
     }
@@ -88,6 +88,7 @@ with tempfile.TemporaryDirectory() as tmp:
         ("2022-c-study", "C-Age", "not_covered", None, None),   # a second run of a method is not our model
         ("2024-e-family", "C-Age", "reproduced", "same", 2.0),
         ("2024-e-family", "C-Age", "not_covered", None, None),  # another model of the family is not the model of tysirai_model
+        ("2024-e-family", "C-Age", "reproduced", "same", 2.0),  # a result with its own tysirai_model
     ], got
     assert {r["percent"] for r in table["results"]} == {False}  # mae
     for page in ["index.html", "tasks/index.html", "facial-age-estimation/index.html"]:  # each page finds the script and the tables from its own folder
@@ -109,12 +110,12 @@ with tempfile.TemporaryDirectory() as tmp:
     statuses = {r["status"] for r in json.loads((tmp / "out2" / "facial-age-estimation.json").read_text("utf-8"))["results"]}
     assert statuses == {"no_board", "not_covered"}, statuses  # no board configured is not the same as not on the board
     assert table["coverage"] == {"papers": 5, "by_type": {"comparative": 1, "method": 3, "review": 1}, "papers_with_our_model": 3,
-                                 "papers_with_our_value": 2, "values": 9, "datasets": 3, "values_checked": 0}, table["coverage"]
+                                 "papers_with_our_value": 2, "values": 10, "datasets": 3, "values_checked": 0}, table["coverage"]
     assert [(t["topic"], t["datasets"], len(t["dataset_names"])) for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"]] == [("facial-age-estimation", 3, 3)]
     assert "C-Age" in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"][0]["dataset_names"]
     pages = {name: (tmp / "out" / name / "index.html").read_text("utf-8") for name in ("", "tasks", "facial-age-estimation")}
     assert ['data-page="home"' in pages[""], 'data-page="tasks"' in pages["tasks"], 'data-page="task" data-topic="facial-age-estimation"' in pages["facial-age-estimation"]] == [True] * 3
-    assert "<h1>T</h1>" in pages["facial-age-estimation"] and "9 values reported by 5 papers on 3 datasets" in pages["facial-age-estimation"]  # the title of the task, from tasks.yaml
+    assert "<h1>T</h1>" in pages["facial-age-estimation"] and "10 values reported by 5 papers on 3 datasets" in pages["facial-age-estimation"]  # the title of the task, from tasks.yaml
     assert not any("__" in text.split("<script>")[0] for text in pages.values())  # every field of the template is filled
     assert not (tmp / "out" / "u").exists()  # a task without papers has no page
     assert (tmp / "out" / "age.json").read_bytes() == (tmp / "out" / "facial-age-estimation.json").read_bytes()  # the old address
