@@ -345,7 +345,7 @@ function rowOf(r, p, all) {  // `all`: the rows have several datasets
   const notes = el("td", r.source);
   if (r.notes) notes.append(el("div", r.notes, { className: "small" }));
   const marks = el("td");
-  if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r)}`, { className: "tag accent", title: `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
+  if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r)}`, { className: "tag accent", title: `${r.ours.protocol} on the TysirAI leaderboard (${r.tysirai_model || p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
   else if (r.status !== "not_covered") marks.append(el("span", STATUS[r.status] || r.status, { className: "tag" }));
   if (r.checked) {
     const checked = el("span", null, { className: "tag", title: "A person compared this value with the paper" });
@@ -509,10 +509,8 @@ function paperPage(data) {
     h2.append(el("a", title, { href: `${root}${topic}/` }));
     const about = el("p");
     about.append(...paperCell(paper).childNodes);
-    if (paper.tysirai_model) {
-      const name = paper.tysirai_model.split("@")[0];
-      about.append(el("div"), "Model in TysirAI: ", el("a", name, { href: `https://huggingface.co/${name}` }));
-    }
+    const models = new Set([paper, ...results].filter((x) => x.tysirai_model).map((x) => x.tysirai_model.split("@")[0]));
+    for (const name of models) about.append(el("div"), "Model in TysirAI: ", el("a", name, { href: `https://huggingface.co/${name}` }));
     if (!results.length) return [h2, about, el("p", `No value is recorded for this task. ${paper.notes || ""}`, { className: "small" })];
     const head = el("tr");
     head.append(...heads.map((h) => el("th", h, { scope: "col", className: h === "Reported" ? "num" : "" })));

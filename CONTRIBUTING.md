@@ -4,7 +4,7 @@ A contribution is a new paper, a new result of a listed paper, or a correction. 
 
 ## Choose the type
 
-1. `method`: the paper proposes a method. `method` is its name, and `results` holds the values of this method only. When the paper releases several models under this name (the sizes of a model family), each result names its model in its own `method` field, as the paper writes it (for example `InternVL3-8B`). Such a result is not compared with `tysirai_model`, which names one model for the paper as a whole.
+1. `method`: the paper proposes a method. `method` is its name, and `results` holds the values of this method only. When the paper releases several models under this name (the sizes of a model family), each result names its model in its own `method` field, as the paper writes it (for example `InternVL3-8B`). Such a result is not compared with the `tysirai_model` of the paper, which names one model for the paper as a whole. When one of these models is published under [huggingface.co/tysirai](https://huggingface.co/tysirai) with the weights of the authors, the results of this model name it in their own `tysirai_model` field.
 2. `comparative`: the paper runs several existing methods itself under one protocol. `method` is `null`. Each result names the evaluated method in its own `method` field; when the paper that proposed this method is listed, `method_paper` points to its file (for example `facial-age-estimation/2018-doe-somenet`).
 3. `review`: the paper surveys the literature. `method` is `null` and `results` is empty. The notes state its scope.
 4. `dataset`: the paper introduces a dataset. `method` is `null`, and `results` holds the baselines that it reports, with `method` in each result.

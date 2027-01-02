@@ -40,6 +40,7 @@ NO_CARD = {"mme_score", "anls", "judge_score", "cider", "miou", "acer", "apcer",
 CARD_OF = {
     "facial-age-estimation": {"accuracy": "class_accuracy", "accuracy_one_off": "one_off"},
     "brain-tumor-classification": {"f1": "f1_macro"},
+    "scene-text-recognition": {"accuracy": "word_accuracy"},
 }
 
 
@@ -134,19 +135,19 @@ def build_topic(folder, ours, names={}):
     for path in sorted(folder.glob("*.yaml")):
         paper = yaml.safe_load(path.read_text("utf-8"))
         # only the values of a method paper are values of its model: a comparative study or a thesis runs other models
-        own = paper["paper"]["type"] == "method" and paper["tysirai_model"]
-        model = paper["tysirai_model"].split("@")[0] if own else None
+        own = paper["paper"]["type"] == "method"
         papers.append({"id": f"{folder.name}/{path.stem}", **paper["paper"], **{k: paper[k] for k in ("method", "taxonomy", "code", "weights", "tysirai_model", "notes")}})
         for result in paper["results"]:
             result["dataset"] = names.get(result["dataset"], result["dataset"])
-            # tysirai_model is the model of the paper as a whole: a result that names its own model (one size of a family) is not joined through it
-            joined = join(result, None if "method" in result else model, ours)
+            # the field of the paper is its model as a whole: a result with its own method (one size of a family) is joined only through its own field
+            model = result.get("tysirai_model") or (None if "method" in result else paper["tysirai_model"])
+            joined = join(result, model.split("@")[0] if own and model else None, ours)
             results.append({"paper": f"{folder.name}/{path.stem}", "method": result.get("method", paper["method"]), **{k: v for k, v in result.items() if k != "method"}, "percent": in_percent(result), **joined})
     tested = {r["paper"] for r in results if r["ours"]}
     coverage = {
         "papers": len(papers),
         "by_type": {t: sum(p["type"] == t for p in papers) for t in sorted({p["type"] for p in papers})},
-        "papers_with_our_model": sum(p["tysirai_model"] is not None for p in papers),
+        "papers_with_our_model": len({p["id"] for p in papers if p["tysirai_model"]} | {r["paper"] for r in results if r.get("tysirai_model")}),
         "papers_with_our_value": len(tested),
         "values": len(results),
         "datasets": len({r["dataset"] for r in results}),

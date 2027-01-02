@@ -93,7 +93,7 @@ A method can therefore have several values on one dataset: the value of its own 
 
 ## How a paper is linked to what TysirAI tested
 
-1. `tysirai_model` names the model of the TysirAI catalog that corresponds to the paper, or is `null`.
+1. `tysirai_model` names the model of the TysirAI catalog that corresponds to the paper, or is `null`. In a paper with several models, each result can name its own in the same field.
 2. `dataset` is a dataset card of the catalog when one exists.
 3. `protocol_id` is a protocol of the catalog only when the paper uses the same protocol; `protocol_stated` always keeps the words of the paper.
 
