@@ -1,0 +1,41 @@
+name: Check the links to code and weights
+
+on:
+  schedule:
+    - cron: "0 4 2 * *"  # once a month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: links  # two checks at the same time would count one failure twice
+  cancel-in-progress: false
+
+jobs:
+  links:
+    name: Links to code and weights
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6
+      # one open issue holds the list, and its text is the memory of the last check
+      - name: Check, and update the issue
+        run: |
+          set -euo pipefail
+          number=$(gh issue list --label links --state open --author "app/github-actions" --limit 1 --json number --jq '.[0].number // empty')
+          touch before.md
+          if [ -n "$number" ]; then gh issue view "$number" --json body --jq .body > before.md; fi
+          uv run --no-project --with pyyaml==6.0.5 python tools/check_links.py --before before.md --out links.md
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file links.md
+          else
+            gh issue create --title "Links to code and weights that do not work" --body-file links.md --label links
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

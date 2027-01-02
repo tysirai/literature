@@ -64,9 +64,9 @@
 </nav></div></header>
 
 <main class="wrap">
-<p id="crumbs" class="crumbs small" data-on="task tasks"></p>
+<p id="crumbs" class="crumbs small" data-on="task tasks paper"></p>
 <h1>__H1__</h1>
-<p class="sub" data-on="home task">The results that papers report, per task. This is not a leaderboard: the values are copied from the papers, which use different protocols,
+<p class="sub" data-on="home task paper">The results that papers report, per task. This is not a leaderboard: the values are copied from the papers, which use different protocols,
 so two values are comparable only when their stated protocols agree. A value marked <span class="tag accent">ours</span> is the one of the
 <a href="https://huggingface.co/tysirai">TysirAI leaderboard</a> for the model of the paper.</p>
 
@@ -137,6 +137,11 @@ so two values are comparable only when their stated protocols agree. A value mar
 </details>
 </div>
 
+<div data-on="paper">
+<p>This paper is in several tasks. Its values are listed per task; no average over the tasks is made.</p>
+<div id="entries"></div>
+</div>
+
 <div data-on="tasks">
 <h2 id="tasks-title">Tasks</h2>
 <p class="sub">Every task that a paper file can name, from <a href="https://github.com/tysirai/catalog/blob/main/tasks.yaml"><code>tasks.yaml</code></a>
@@ -161,7 +166,7 @@ Apache-2.0. The papers belong to their authors: cite the paper of a value, and n
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
-const page = document.body.dataset.page;  // home, task or tasks: written by tools/build.py
+const page = document.body.dataset.page;  // home, task, tasks or paper: written by tools/build.py
 const root = "__ROOT__";  // the way to the folder of the JSON files and the first page, written by tools/build.py
 const el = (tag, text, attrs) => { const e = document.createElement(tag); if (text != null) e.textContent = text; Object.assign(e, attrs || {}); return e; };
 const icon = (name) => { const e = el("span", null, { className: `icon icon-${name}` }); e.setAttribute("aria-hidden", "true"); return e; };
@@ -232,6 +237,8 @@ function paperCell(p) {
     link.append(icon(image), ` ${what}`);
     td.append(link, " ");
   }
+  const topics = page === "task" && state.papers[LitExport.key(p)];
+  if (topics) td.append(el("div"), el("a", `in ${topics.length} tasks`, { href: `${root}papers/${LitExport.key(p)}/`, className: "small" }));
   return td;
 }
 
@@ -333,6 +340,26 @@ function header() {
   }));
 }
 
+function rowOf(r, p, all) {  // `all`: the rows have several datasets
+  const tr = el("tr");
+  const notes = el("td", r.source);
+  if (r.notes) notes.append(el("div", r.notes, { className: "small" }));
+  const marks = el("td");
+  if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r)}`, { className: "tag accent", title: `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
+  else if (r.status !== "not_covered") marks.append(el("span", STATUS[r.status] || r.status, { className: "tag" }));
+  if (r.checked) {
+    const checked = el("span", null, { className: "tag", title: "A person compared this value with the paper" });
+    checked.append(icon("circle-check"), " checked");
+    marks.append(" ", checked);
+  }
+  const verify = el("a", "Verify or correct", { href: LitExport.valueForm(r, p), className: "small" });
+  verify.setAttribute("aria-label", `Verify or correct: ${r.method}, ${r.metric.replace("_", " ")} ${number(r)} on ${r.dataset}`);
+  marks.append(el("div"), verify);
+  tr.append(el("td", r.method), ...(page === "task" ? [paperCell(p)] : []), ...(all ? [el("td", r.dataset)] : []), el("td", r.metric.replace("_", " ")),
+    el("td", number(r), { className: "num" }), el("td", r.protocol_stated, { className: "protocol" }), notes, marks);
+  return tr;
+}
+
 function draw() {
   const q = $("search").value.trim().toLowerCase();
   const all = !$("dataset").value;
@@ -348,26 +375,7 @@ function draw() {
   for (const id of ["csv", "bibtex", "latex"]) $(id).disabled = !rows.length;
   header();
   $("warning").hidden = sort.key !== "value";
-  $("rows").replaceChildren(...rows.map((r) => {
-    const p = papers[r.paper];
-    const tr = el("tr");
-    const notes = el("td", r.source);
-    if (r.notes) notes.append(el("div", r.notes, { className: "small" }));
-    const marks = el("td");
-    if (r.ours) marks.append(el("span", `ours ${r.ours.value.toFixed(2)}${unit(r)}`, { className: "tag accent", title: `${r.ours.protocol} on the TysirAI leaderboard (${p.tysirai_model}): ${STATUS[r.status] || r.status}` }));
-    else if (r.status !== "not_covered") marks.append(el("span", STATUS[r.status] || r.status, { className: "tag" }));
-    if (r.checked) {
-      const checked = el("span", null, { className: "tag", title: "A person compared this value with the paper" });
-      checked.append(icon("circle-check"), " checked");
-      marks.append(" ", checked);
-    }
-    const verify = el("a", "Verify or correct", { href: LitExport.valueForm(r, p), className: "small" });
-    verify.setAttribute("aria-label", `Verify or correct: ${r.method}, ${r.metric.replace("_", " ")} ${number(r)} on ${r.dataset}`);
-    marks.append(el("div"), verify);
-    tr.append(el("td", r.method), paperCell(p), ...(all ? [el("td", r.dataset)] : []), el("td", r.metric.replace("_", " ")),
-      el("td", number(r), { className: "num" }), el("td", r.protocol_stated, { className: "protocol" }), notes, marks);
-    return tr;
-  }));
+  $("rows").replaceChildren(...rows.map((r) => rowOf(r, papers[r.paper], all)));
   $("caption").textContent = `${rows.length} of ${table.results.length} reported values${all ? "" : ` on ${$("dataset").value}`}`;
   for (const tr of $("datasets").children) tr.setAttribute("aria-selected", String(tr.firstChild.textContent === $("dataset").value));
   chart(rows);
@@ -494,6 +502,29 @@ function home() {
   }));
 }
 
+function paperPage(data) {
+  const heads = ["Method", "Dataset", "Metric", "Reported", "Protocol as stated", "Source and notes", ""];
+  $("entries").replaceChildren(...data.entries.flatMap(({ topic, title, paper, results }) => {
+    const h2 = el("h2");
+    h2.append(el("a", title, { href: `${root}${topic}/` }));
+    const about = el("p");
+    about.append(...paperCell(paper).childNodes);
+    if (paper.tysirai_model) {
+      const name = paper.tysirai_model.split("@")[0];
+      about.append(el("div"), "Model in TysirAI: ", el("a", name, { href: `https://huggingface.co/${name}` }));
+    }
+    if (!results.length) return [h2, about, el("p", `No value is recorded for this task. ${paper.notes || ""}`, { className: "small" })];
+    const head = el("tr");
+    head.append(...heads.map((h) => el("th", h, { scope: "col", className: h === "Reported" ? "num" : "" })));
+    const thead = el("thead"), tbody = el("tbody"), grid = el("table"), box = el("div", null, { className: "scroll" });
+    thead.append(head);
+    tbody.append(...results.map((r) => rowOf(r, paper, true)));
+    grid.append(el("caption", `${results.length} reported values`), thead, tbody);
+    box.append(grid);
+    return [h2, about, box];
+  }));
+}
+
 function crumbs(here) {
   $("crumbs").replaceChildren(el("a", "Literature tables", { href: root || "./" }), " / ", here);
 }
@@ -503,6 +534,11 @@ function crumbs(here) {
   index = await (await fetch(root + "index.json")).json();
   index.tasks = index.tasks || [];
   if (page === "home") return home();
+  if (page === "paper") {
+    const data = await (await fetch("paper.json")).json();
+    crumbs(data.name);
+    return paperPage(data);
+  }
   if (page === "tasks") {
     crumbs("Tasks and modalities");
     tasks();
