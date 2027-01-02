@@ -40,8 +40,10 @@ const LitExport = (() => {
     }).join("");
   }
 
-  // A BibTeX style may write a title in lowercase: a word with a capital inside (RetinaFace, 3D, CNN) is kept in braces.
-  const title = (text) => text.split(/(\s+|(?<=\w)-(?=\w)|[–:/])/).map((w) => (/.\p{Lu}/u.test(w) ? `{${tex(w)}}` : tex(w))).join("");
+  // A BibTeX style may write a title in lowercase: a word with a capital inside (RetinaFace, 3D, CNN), or with one capital
+  // letter before or after a hyphen (U-Net, R-CNN), is kept in braces. Multi-Task is an ordinary word.
+  const isName = (word) => word.split("-").some((part) => /.\p{Lu}/u.test(part)) || /(^|-)\p{Lu}-|-\p{Lu}$/u.test(word);
+  const title = (text) => text.split(/(\s+|[–:/])/).map((w) => (isName(w) ? `{${tex(w)}}` : tex(w))).join("");
 
   const key = (paper) => paper.id.split("/")[1];  // one name per paper over all topics, which build.py checks
 
@@ -69,6 +71,13 @@ const LitExport = (() => {
     });
   }
 
+  // The recorded value with all its decimals: the page rounds to four.
+  function exact(r) {
+    const text = String(r.value);
+    const decimals = Math.max(r.percent ? 1 : 2, (text.split(".")[1] || "").length);
+    return (text.includes("e") ? text : r.value.toFixed(decimals)) + (r.percent ? " %" : "");
+  }
+
   const papersOf = (rows, papers) => [...new Set(rows.map((r) => r.paper))].map((id) => papers[id]);
   const needsUnicode = (text) => /[^\x00-\x7f]/.test(text);
   const UNICODE = "% Some letters have no plain LaTeX accent: use XeLaTeX or LuaLaTeX, or \\usepackage[T5,T1]{fontenc}.\n";
@@ -86,18 +95,18 @@ const LitExport = (() => {
 
   const bibtex = (rows, papers, table) => withNote([...papersOf(rows, papers).map(bibEntry), table].join("\n"));
 
-  const ONE_PAGE = 40;  // lines; the column of the protocol has about 30 characters in a line
+  const ONE_PAGE = 40;  // lines; the column of the protocol has about 25 characters in a line
 
-  /* `number` writes a value with its unit. The dataset and the metric are columns only when the rows have several. */
-  function latex(rows, papers, { topic, name, number }) {
+  /* The dataset and the metric are columns only when the rows have several. */
+  function latex(rows, papers, { topic, name }) {
     const one = (k) => new Set(rows.map((r) => r[k])).size === 1;
     const columns = [
-      ["Method", "l", (r) => `${tex(r.method)}~\\cite{${key(papers[r.paper])}}`],
+      ["Method", "p{0.22\\linewidth}", (r) => `${tex(r.method)}~\\cite{${key(papers[r.paper])}}`],
       ["Year", "l", (r) => papers[r.paper].year],
       ...(one("dataset") ? [] : [["Dataset", "l", (r) => tex(r.dataset)]]),
       ...(one("metric") ? [] : [["Metric", "l", (r) => tex(r.metric.replaceAll("_", " "))]]),
-      ["Reported", "r", (r) => tex(number(r))],
-      ["Protocol as stated", "p{0.4\\linewidth}", (r) => tex(r.protocol_stated)],
+      ["Reported", "r", (r) => tex(exact(r))],
+      ["Protocol as stated", "p{0.34\\linewidth}", (r) => tex(r.protocol_stated)],
     ];
     const what = [name, one("dataset") && rows[0].dataset, one("metric") && rows[0].metric.replaceAll("_", " ")].filter(Boolean).map(tex).join(", ");
     const head = [`${columns.map((c) => c[0]).join(" & ")} \\\\`, "\\midrule"];
@@ -106,7 +115,7 @@ const LitExport = (() => {
     const caption = `\\caption{${what}: reported results~\\cite{tysirai-literature-${topic}}. ${NOT_COMPARABLE}}`;
     const label = `\\label{tab:${topic}}`;
     // a table and its tabular stay on one page, a longtable goes over several
-    const long = rows.reduce((n, r) => n + Math.max(1, Math.ceil(r.protocol_stated.length / 30)), 0) > ONE_PAGE;
+    const long = rows.reduce((n, r) => n + Math.max(1, Math.ceil(r.protocol_stated.length / 25)), 0) > ONE_PAGE;
     const text = [
       `% Needs \\usepackage{booktabs}${long ? " and \\usepackage{longtable}, in a document of one column" : ""}. The keys are those of the BibTeX export of the same page.`,
       ...(long
@@ -118,9 +127,9 @@ const LitExport = (() => {
   }
 
   const form = (template, fields) => `${REPO}/issues/new?${new URLSearchParams({ template, ...fields })}`;
-  const valueForm = (r, paper, number) => form("value.yml", {
+  const valueForm = (r, paper) => form("value.yml", {
     title: `Value: ${r.method}, ${r.dataset}, ${r.metric}`, file: `${r.paper}.yaml`, paper: paper.title, dataset: r.dataset, metric: r.metric,
-    value: number(r), source: r.source, protocol: r.protocol_stated,
+    value: exact(r), source: r.source, protocol: r.protocol_stated,
   });
   const paperForm = (topic) => form("paper.yml", { title: "Paper: ", topic });
 

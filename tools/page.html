@@ -361,7 +361,7 @@ function draw() {
       checked.append(icon("circle-check"), " checked");
       marks.append(" ", checked);
     }
-    const verify = el("a", "Verify or correct", { href: LitExport.valueForm(r, p, number), className: "small" });
+    const verify = el("a", "Verify or correct", { href: LitExport.valueForm(r, p), className: "small" });
     verify.setAttribute("aria-label", `Verify or correct: ${r.method}, ${r.metric.replace("_", " ")} ${number(r)} on ${r.dataset}`);
     marks.append(el("div"), verify);
     tr.append(el("td", r.method), paperCell(p), ...(all ? [el("td", r.dataset)] : []), el("td", r.metric.replace("_", " ")),
@@ -531,7 +531,7 @@ function crumbs(here) {
   $("csv").addEventListener("click", csv);
   const citation = LitExport.tableEntry(topic, task.title, state);
   $("bibtex").addEventListener("click", () => download(LitExport.bibtex(shown, papers, citation), "application/x-bibtex", ".bib"));
-  $("latex").addEventListener("click", () => download(LitExport.latex(shown, papers, { topic, name: task.title, number }), "application/x-tex", ".tex"));
+  $("latex").addEventListener("click", () => download(LitExport.latex(shown, papers, { topic, name: task.title }), "application/x-tex", ".tex"));
   $("cite").textContent = citation;
   $("submit").href = LitExport.paperForm(topic);
   const copies = (button, text, value) => {
