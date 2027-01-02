@@ -12,6 +12,7 @@ import argparse
 import html
 import json
 import pathlib
+import re
 import shutil
 import statistics
 import time
@@ -143,6 +144,31 @@ def build_topic(folder, ours, names={}):
     return {"schema": "literature-table/1", "topic": folder.name, "tolerance": TOLERANCE, "tolerance_points": TOLERANCE_POINTS, "coverage": coverage, "papers": papers, "results": results}
 
 
+def check_names(papers):
+    """A paper has the same file name in every topic, and a file name belongs to one paper: the name is the citation key of
+    the paper, so it must not depend on the topic. The same paper: the same DOI, arXiv id, or title and first author."""
+    plain = lambda text: re.sub(r"\W", "", text.lower())  # noqa: E731
+    first, same = {}, {p["id"]: p["id"] for p in papers}  # the first file with an identifier; a file and another one of its paper
+
+    def group(i):
+        while same[i] != i:
+            i = same[i]
+        return i
+
+    for p in papers:
+        for i in [("doi", (p["doi"] or "").lower()), ("arxiv", re.sub(r"v\d+$", "", p["arxiv"] or "")), ("title", plain(p["title"]) + plain(p["authors"][0].split()[-1]))]:
+            if i[1]:
+                same[group(p["id"])] = group(first.setdefault(i, p["id"]))
+    by_paper, by_name = {}, {}
+    for p in papers:
+        by_paper.setdefault(group(p["id"]), []).append(p["id"])
+        by_name.setdefault(p["id"].split("/")[1], {})[group(p["id"])] = p["id"]
+    errors = [f"the same paper, give its files one name: {', '.join(files)}" for files in by_paper.values() if len({f.split("/")[1] for f in files}) > 1]
+    errors += [f"different papers, give them different names: {', '.join(files.values())}" for files in by_name.values() if len(files) > 1]
+    if errors:
+        raise SystemExit("\n".join(errors))
+
+
 def load_lists(catalog):
     """The modalities and the tasks of the catalog (modalities.yaml, tasks.yaml), which checks their form. Each task
     gets a count of papers that build() fills, and `excludes` on both tasks of a pair."""
@@ -159,7 +185,7 @@ def build(root, out, boards, catalog):
     out.mkdir(parents=True, exist_ok=True)
     modalities, tasks = load_lists(catalog)
     names = load_names(catalog)
-    topics = []
+    topics, every = [], []
     for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in NOT_TOPICS and p.name[0] not in "._"):
         ours = load_board(boards[folder.name], folder.name, names) if folder.name in boards else None
         table = build_topic(folder, ours, names)
@@ -169,11 +195,17 @@ def build(root, out, boards, catalog):
                 raise SystemExit(f"{paper['id']}: the folder and taxonomy.task must be the same name of tasks.yaml (tysirai/catalog)")
             tasks[folder.name]["papers"] += 1
         table["board"] = boards.get(folder.name)
+        every += table["papers"]
+        readme = folder / "README.md"
+        for link in re.findall(r"\]\(([^/()]+\.yaml)\)", readme.read_text("utf-8") if readme.is_file() else ""):
+            if not (folder / link).is_file():
+                raise SystemExit(f"{folder.name}/README.md links {link}, which does not exist")
         (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")
         if folder.name in OLD_NAMES:
             shutil.copy(out / f"{folder.name}.json", out / f"{OLD_NAMES[folder.name]}.json")
         # the names let a reader of the index find the topic of a dataset without reading every table
         topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"], "dataset_names": sorted({r["dataset"] for r in table["results"]})})
+    check_names(every)
     (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values()), "modalities": modalities}, indent=1, ensure_ascii=False) + "\n", "utf-8")
     # One file is the three kinds of page: the first page, the page of a task and the lists. The JSON files stay beside the
     # first page, where the other tools read them.
