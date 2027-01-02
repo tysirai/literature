@@ -110,7 +110,7 @@ The works are the most cited candidates of an abstract search on arXiv (2026-12-
 | [`2023-saxena-depthgen`](2023-saxena-depthgen.yaml) | method | Saxena et al. | 2023 | DepthGen | 12 | 6 | 6 |
 | [`2023-shao-iebins`](2023-shao-iebins.yaml) | method | Shao et al. | 2023 | IEBins | 8 | 4 | 4 |
 | [`2023-shao-monodiffusion`](2023-shao-monodiffusion.yaml) | method | Shao et al. | 2023 | MonoDiffusion | 4 | 4 |  |
-| [`2023-shao-nddepth-completion`](2023-shao-nddepth-completion.yaml) | method | Shao et al. | 2023 | NDDepth | 4 | 2 | 2 |
+| [`2024-shao-nddepth`](2024-shao-nddepth.yaml) | method | Shao et al. | 2023 | NDDepth | 4 | 2 | 2 |
 | [`2023-shao-nddepth`](2023-shao-nddepth.yaml) | method | Shao et al. | 2023 | NDDepth | 4 | 2 | 2 |
 | [`2023-shao-urcdc-depth`](2023-shao-urcdc-depth.yaml) | method | Shao et al. | 2023 | URCDC-Depth | 4 | 2 | 2 |
 | [`2023-shim-swindepth`](2023-shim-swindepth.yaml) | method | Shim and Kim | 2023 | SwinDepth | 2 | 2 |  |

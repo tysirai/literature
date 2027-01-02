@@ -69,7 +69,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-25) 
 | [`2022-savchenko-mt-emotieffnet`](2022-savchenko-mt-emotieffnet.yaml) | method | Savchenko | 2022 | MT-EmotiEffNet | 4 | 4 |  |  |  |
 | [`2023-kollias-abaw5`](2023-kollias-abaw5.yaml) | comparative | Kollias et al. | 2023 |  | 2 |  |  | 2 |  |
 | [`2023-nguyen-abaw5`](2023-nguyen-abaw5.yaml) | comparative | Nguyen et al. | 2023 |  | 0 |  |  |  |  |
-| [`2023-nguyen-au-relation-graph`](2023-nguyen-au-relation-graph.yaml) | method | Nguyen et al. | 2023 | AU relation graph and multi-task cross attention | 0 |  |  |  |  |
+| [`2023-nguyen-au-relation-cross-attention`](2023-nguyen-au-relation-cross-attention.yaml) | method | Nguyen et al. | 2023 | AU relation graph and multi-task cross attention | 0 |  |  |  |  |
 | [`2023-savchenko-abaw5`](2023-savchenko-abaw5.yaml) | comparative | Savchenko | 2023 |  | 12 |  |  | 12 |  |
 | [`2023-wang-resnet50-regnet-efficientnet`](2023-wang-resnet50-regnet-efficientnet.yaml) | method | Wang et al. | 2023 | ResNet50, RegNet and EfficientNet fusion | 2 |  |  | 2 |  |
 | [`2023-zhang-lfan-can`](2023-zhang-lfan-can.yaml) | method | Zhang et al. | 2023 | LFAN and CAN | 0 |  |  |  |  |
@@ -104,5 +104,5 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-25) 
 | [`2026-rasajski-causal-supervision`](2026-rasajski-causal-supervision.yaml) | method | Rašajski et al. | 2026 | Causal supervision of attention with covariance regularization | 0 |  |  |  |  |
 | [`2026-ryumina-abaw10-ras`](2026-ryumina-abaw10-ras.yaml) | comparative | Ryumina et al. | 2026 |  | 4 |  |  | 4 |  |
 | [`2026-saha-affectfuse`](2026-saha-affectfuse.yaml) | method | Saha et al. | 2026 | AffectFuse | 0 |  |  |  |  |
-| [`2026-savchenko-abaw10-hsemotion`](2026-savchenko-abaw10-hsemotion.yaml) | comparative | Savchenko and Tsypliakova | 2026 |  | 6 |  |  | 6 |  |
+| [`2026-savchenko-hsemotion-abaw10`](2026-savchenko-hsemotion-abaw10.yaml) | comparative | Savchenko and Tsypliakova | 2026 |  | 6 |  |  | 6 |  |
 | [`2026-sun-task-specific-fusion`](2026-sun-task-specific-fusion.yaml) | method | Sun and Gao | 2026 | Task-Specific Feature Fusion | 0 |  |  |  |  |

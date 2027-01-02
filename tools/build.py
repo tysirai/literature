@@ -148,20 +148,23 @@ def check_names(papers):
     """A paper has the same file name in every topic, and a file name belongs to one paper: the name is the citation key of
     the paper, so it must not depend on the topic. The same paper: the same DOI, arXiv id, or title and first author."""
     plain = lambda text: re.sub(r"\W", "", text.lower())  # noqa: E731
-    name_of, paper_of, errors = {}, {}, []
-    for paper in papers:
-        name = paper["id"].split("/")[1]
-        ids = {("doi", (paper["doi"] or "").lower()), ("arxiv", re.sub(r"v\d+$", "", paper["arxiv"] or "")),
-               ("title", plain(paper["title"]) + plain(paper["authors"][0].split()[-1]))} - {("doi", ""), ("arxiv", "")}
-        for i in sorted(ids):
-            other = name_of.setdefault(i, paper["id"])
-            if other.split("/")[1] != name:
-                errors.append(f"{other} and {paper['id']} are the same paper ({i[0]}): give both files one name")
-                break
-        seen, first = paper_of.setdefault(name, (set(), paper["id"]))
-        if seen and not seen & ids:
-            errors.append(f"{first} and {paper['id']} are different papers: give one of them another name")
-        seen |= ids
+    first, same = {}, {p["id"]: p["id"] for p in papers}  # the first file with an identifier; a file and another one of its paper
+
+    def group(i):
+        while same[i] != i:
+            i = same[i]
+        return i
+
+    for p in papers:
+        for i in [("doi", (p["doi"] or "").lower()), ("arxiv", re.sub(r"v\d+$", "", p["arxiv"] or "")), ("title", plain(p["title"]) + plain(p["authors"][0].split()[-1]))]:
+            if i[1]:
+                same[group(p["id"])] = group(first.setdefault(i, p["id"]))
+    by_paper, by_name = {}, {}
+    for p in papers:
+        by_paper.setdefault(group(p["id"]), []).append(p["id"])
+        by_name.setdefault(p["id"].split("/")[1], {})[group(p["id"])] = p["id"]
+    errors = [f"the same paper, give its files one name: {', '.join(files)}" for files in by_paper.values() if len({f.split("/")[1] for f in files}) > 1]
+    errors += [f"different papers, give them different names: {', '.join(files.values())}" for files in by_name.values() if len(files) > 1]
     if errors:
         raise SystemExit("\n".join(errors))
 
@@ -193,6 +196,10 @@ def build(root, out, boards, catalog):
             tasks[folder.name]["papers"] += 1
         table["board"] = boards.get(folder.name)
         every += table["papers"]
+        readme = folder / "README.md"
+        for link in re.findall(r"\]\(([^/()]+\.yaml)\)", readme.read_text("utf-8") if readme.is_file() else ""):
+            if not (folder / link).is_file():
+                raise SystemExit(f"{folder.name}/README.md links {link}, which does not exist")
         (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")
         if folder.name in OLD_NAMES:
             shutil.copy(out / f"{folder.name}.json", out / f"{OLD_NAMES[folder.name]}.json")

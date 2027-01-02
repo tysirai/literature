@@ -45,13 +45,13 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-24) 
 | [`2017-bulat-ls3d-w`](2017-bulat-ls3d-w.yaml) | dataset | Bulat and Tzimiropoulos | 2017 |  | 4 | 4 |  |  |  |
 | [`2017-chang-faceposenet`](2017-chang-faceposenet.yaml) | method | Chang et al. | 2017 | FacePoseNet | 0 |  |  |  |  |
 | [`2017-deng-sdn`](2017-deng-sdn.yaml) | method | Deng et al. | 2017 | SDN | 4 | 3 |  | 1 |  |
-| [`2017-feng-bounding-box-aggregation`](2017-feng-bounding-box-aggregation.yaml) | method | Feng et al. | 2017 | Coarse-to-fine framework with bounding box aggregation and pose estimation | 0 |  |  |  |  |
+| [`2017-feng-face-detector-aggregation`](2017-feng-face-detector-aggregation.yaml) | method | Feng et al. | 2017 | Coarse-to-fine framework with bounding box aggregation and pose estimation | 0 |  |  |  |  |
 | [`2017-jin-wild-survey`](2017-jin-wild-survey.yaml) | review | Jin and Tan | 2017 |  | 0 |  |  |  |  |
 | [`2017-jourabloo-visualization-layer`](2017-jourabloo-visualization-layer.yaml) | method | Jourabloo et al. | 2017 | CNN with visualization layers | 3 | 3 |  |  |  |
 | [`2017-kowalski-dan`](2017-kowalski-dan.yaml) | method | Kowalski et al. | 2017 | DAN | 24 | 24 |  |  |  |
 | [`2017-liu-defa`](2017-liu-defa.yaml) | method | Liu et al. | 2017 | DeFA | 3 | 3 |  |  |  |
 | [`2017-lv-two-stage-reinitialization`](2017-lv-two-stage-reinitialization.yaml) | method | Lv et al. | 2017 | two-stage re-initialization deep regression | 4 | 3 |  |  | 1 |
-| [`2017-steger-failure-detection`](2017-steger-failure-detection.yaml) | method | Steger and Timofte | 2017 | Failure detection for facial landmark detectors | 0 |  |  |  |  |
+| [`2017-steger-landmark-failure-detection`](2017-steger-landmark-failure-detection.yaml) | method | Steger and Timofte | 2017 | Failure detection for facial landmark detectors | 0 |  |  |  |  |
 | [`2017-zadeh-ce-clm`](2017-zadeh-ce-clm.yaml) | method | Zadeh et al. | 2017 | CE-CLM | 0 |  |  |  |  |
 | [`2018-bulat-super-fan`](2018-bulat-super-fan.yaml) | method | Bulat and Tzimiropoulos | 2018 | Super-FAN | 0 |  |  |  |  |
 | [`2018-dong-san`](2018-dong-san.yaml) | method | Dong et al. | 2018 | SAN | 9 | 6 |  |  | 3 |
@@ -81,7 +81,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-24) 
 | [`2019-tai-fhr`](2019-tai-fhr.yaml) | method | Tai et al. | 2019 | Fractional Heatmap Regression | 3 | 3 |  |  |  |
 | [`2019-valle-3dde`](2019-valle-3dde.yaml) | method | Valle et al. | 2019 | 3DDE | 18 | 9 | 6 | 3 |  |
 | [`2019-wang-awing`](2019-wang-awing.yaml) | method | Wang et al. | 2019 | AWing | 24 | 11 | 6 | 5 | 2 |
-| [`2019-wei-graph-convolution`](2019-wei-graph-convolution.yaml) | method | Wei et al. | 2019 | Graph convolution network for 3D dense face alignment | 0 |  |  |  |  |
+| [`2019-wei-graph-convolution-network`](2019-wei-graph-convolution-network.yaml) | method | Wei et al. | 2019 | Graph convolution network for 3D dense face alignment | 0 |  |  |  |  |
 | [`2019-wu-survey`](2019-wu-survey.yaml) | review | Wu and Ji | 2019 |  | 0 |  |  |  |  |
 | [`2019-zhu-odn`](2019-zhu-odn.yaml) | method | Zhu et al. | 2019 | ODN | 5 | 3 |  |  | 2 |
 | [`2020-browatzki-3fabrec`](2020-browatzki-3fabrec.yaml) | method | Browatzki and Wallraven | 2020 | 3FabRec | 11 | 5 | 3 |  | 3 |
@@ -90,7 +90,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-24) 
 | [`2020-huang-ace-net`](2020-huang-ace-net.yaml) | method | Huang and Tamrakar | 2020 | ACE-Net | 0 |  |  |  |  |
 | [`2020-iranmanesh-gean`](2020-iranmanesh-gean.yaml) | method | Iranmanesh et al. | 2020 | GEAN | 5 | 3 |  |  | 2 |
 | [`2020-kim-augmented-emtcnn`](2020-kim-augmented-emtcnn.yaml) | method | Kim et al. | 2020 | Augmented EMTCNN | 0 |  |  |  |  |
-| [`2020-koizumi-unsupervised-dense-alignment`](2020-koizumi-unsupervised-dense-alignment.yaml) | method | Koizumi and Smith | 2020 | Unsupervised model-based dense face alignment | 0 |  |  |  |  |
+| [`2020-koizumi-dense-face-alignment`](2020-koizumi-dense-face-alignment.yaml) | method | Koizumi and Smith | 2020 | Unsupervised model-based dense face alignment | 0 |  |  |  |  |
 | [`2020-kumar-luvli`](2020-kumar-luvli.yaml) | method | Kumar et al. | 2020 | LUVLi | 15 | 8 | 3 |  | 4 |
 | [`2020-liu-joint-alignment-reconstruction`](2020-liu-joint-alignment-reconstruction.yaml) | method | Liu et al. | 2020 | Joint face alignment and 3D face reconstruction | 0 |  |  |  |  |
 | [`2020-yin-attentive-1d-heatmap`](2020-yin-attentive-1d-heatmap.yaml) | method | Yin et al. | 2020 | Attentive 1D heatmap regression | 8 | 6 |  |  | 2 |

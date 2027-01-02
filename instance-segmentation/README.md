@@ -103,11 +103,11 @@ For each paper the arXiv copy was read, or the open copy of the publisher when t
 | [`2023-wang-dformer`](2023-wang-dformer.yaml) | method | Wang et al. | 2023 | DFormer | 3 | 3 |
 | [`2023-wang-internimage`](2023-wang-internimage.yaml) | method | Wang et al. | 2023 | InternImage | 4 | 4 |
 | [`2023-wen-patchdct`](2023-wen-patchdct.yaml) | method | Wen et al. | 2023 | PatchDCT | 6 | 6 |
-| [`2024-avery-scaling-graph-convolutions`](2024-avery-scaling-graph-convolutions.yaml) | method | Avery et al. | 2024 | MobileViGv2 | 2 | 2 |
+| [`2024-avery-mobilevigv2`](2024-avery-mobilevigv2.yaml) | method | Avery et al. | 2024 | MobileViGv2 | 2 | 2 |
 | [`2024-ding-progressive-fine-coarse`](2024-ding-progressive-fine-coarse.yaml) | method | Ding et al. | 2024 | PFCR | 0 |  |
 | [`2024-fang-eva-02`](2024-fang-eva-02.yaml) | method | Fang et al. | 2024 | EVA-02 | 5 | 5 |
 | [`2024-feng-hyper-yolo`](2024-feng-hyper-yolo.yaml) | method | Feng et al. | 2024 | Hyper-YOLO | 4 | 4 |
-| [`2024-gao-experimental-study-exploring`](2024-gao-experimental-study-exploring.yaml) | method | Gao et al. | 2024 | D2-MAE | 0 |  |
+| [`2025-gao-d2-mae`](2025-gao-d2-mae.yaml) | method | Gao et al. | 2024 | D2-MAE | 0 |  |
 | [`2024-gu-diffusioninst`](2024-gu-diffusioninst.yaml) | method | Gu et al. | 2024 | DiffusionInst | 8 | 8 |
 | [`2024-haidar-maskuno`](2024-haidar-maskuno.yaml) | method | Haidar et al. | 2024 | MaskUno | 0 |  |
 | [`2024-kim-densenets-reloaded`](2024-kim-densenets-reloaded.yaml) | method | Kim et al. | 2024 | RDNet | 0 |  |
@@ -119,18 +119,18 @@ For each paper the arXiv copy was read, or the open copy of the publisher when t
 | [`2024-wang-mp-polarmask`](2024-wang-mp-polarmask.yaml) | method | Wang et al. | 2024 | MP-PolarMask | 4 | 4 |
 | [`2024-xia-vit-comer`](2024-xia-vit-comer.yaml) | method | Xia et al. | 2024 | ViT-CoMer | 4 | 4 |
 | [`2024-xiang-effiperception`](2024-xiang-effiperception.yaml) | method | Xiang et al. | 2024 | EffiPerception | 1 | 1 |
-| [`2024-yao-hiri-vit`](2024-yao-hiri-vit.yaml) | method | Yao et al. | 2024 | HIRI-ViT | 2 | 2 |
+| [`2024-yao-hiri`](2024-yao-hiri.yaml) | method | Yao et al. | 2024 | HIRI-ViT | 2 | 2 |
 | [`2024-yin-5-100`](2024-yin-5-100.yaml) | method | Yin et al. | 2024 | Mona | 1 | 1 |
 | [`2024-yun-shvit`](2024-yun-shvit.yaml) | method | Yun and Ro | 2024 | SHViT | 0 |  |
-| [`2024-zhu-ckd`](2024-zhu-ckd.yaml) | method | Zhu et al. | 2024 | CKD | 3 | 3 |
-| [`2024-zhu-vision-mamba`](2024-zhu-vision-mamba.yaml) | method | Zhu et al. | 2024 | Vim | 1 | 1 |
+| [`2025-zhu-ckd`](2025-zhu-ckd.yaml) | method | Zhu et al. | 2024 | CKD | 3 | 3 |
+| [`2024-zhu-vim`](2024-zhu-vim.yaml) | method | Zhu et al. | 2024 | Vim | 1 | 1 |
 | [`2025-ahmad-visualcent`](2025-ahmad-visualcent.yaml) | method | Ahmad et al. | 2025 | VISUALCENT | 0 |  |
-| [`2025-dey-hyb-kan-vit`](2025-dey-hyb-kan-vit.yaml) | method | Dey et al. | 2025 | Hyb-KAN ViT | 0 |  |
+| [`2025-dey-hyb-kan`](2025-dey-hyb-kan.yaml) | method | Dey et al. | 2025 | Hyb-KAN ViT | 0 |  |
 | [`2025-fang-scprotonet`](2025-fang-scprotonet.yaml) | method | Fang et al. | 2025 | SCProtoNet | 1 | 1 |
 | [`2025-feng-method-based-dpa`](2025-feng-method-based-dpa.yaml) | method | Feng et al. | 2025 | DPA-SOLOV2 | 0 |  |
 | [`2025-gedik-attentionvig`](2025-gedik-attentionvig.yaml) | method | Gedik et al. | 2025 | AttentionViG | 0 |  |
 | [`2025-hatamizadeh-mambavision`](2025-hatamizadeh-mambavision.yaml) | method | Hatamizadeh and Kautz | 2025 | MambaVision | 0 |  |
-| [`2025-huang-partial-convolution-meets`](2025-huang-partial-convolution-meets.yaml) | method | Huang et al. | 2025 | PATNet | 3 | 3 |
+| [`2025-huang-patnet`](2025-huang-patnet.yaml) | method | Huang et al. | 2025 | PATNet | 3 | 3 |
 | [`2025-kwon-lightweight-structure-aware`](2025-kwon-lightweight-structure-aware.yaml) | method | Kwon et al. | 2025 | LiSA | 2 | 2 |
 | [`2025-li-fractalmamba`](2025-li-fractalmamba.yaml) | method | Li et al. | 2025 | FractalMamba++ | 0 |  |
 | [`2025-park-latency-integration-channel`](2025-park-latency-integration-channel.yaml) | method | Park et al. | 2025 | SELNeXt | 4 | 4 |

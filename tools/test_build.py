@@ -1,5 +1,6 @@
 """Self-check of tools/build.py on a small topic and a small board. Usage: python tools/test_build.py"""
 
+import itertools
 import json
 import pathlib
 import tempfile
@@ -34,10 +35,12 @@ def refused(*papers):
 
 
 assert not refused(("x/2020-b-m", "One", "10.1/A", None), ("y/2020-b-m", "One.", None, "2001.00001"), ("y/2020-b-n", "Two", None, None))  # one paper, one name
-assert "same paper (doi)" in refused(("x/2020-b-m", "One", "10.1/A", None), ("y/2020-b-net", "Uno", "10.1/a", None))
-assert "same paper (arxiv)" in refused(("x/2020-b-m", "One", None, "2001.00001"), ("y/2020-b-net", "Uno", None, "2001.00001v2"))
-assert "same paper (title)" in refused(("x/2020-b-m", "One", None, None), ("y/2020-b-net", "ONE", None, None))
+assert "same paper" in refused(("x/2020-b-m", "One", "10.1/A", None), ("y/2020-b-net", "Uno", "10.1/a", None))
+assert "same paper" in refused(("x/2020-b-m", "One", None, "2001.00001"), ("y/2020-b-net", "Uno", None, "2001.00001v2"))
+assert "same paper" in refused(("x/2020-b-m", "One", None, None), ("y/2020-b-net", "ONE", None, None))
 assert "different papers" in refused(("x/2020-b-m", "One", None, "2001.00001"), ("y/2020-b-m", "Two", None, "2001.00002"))
+linked = [("x/2020-b-m", "One", "10.1/A", None), ("y/2020-b-m", "Two", None, "2001.00001"), ("z/2020-b-m", "Three", "10.1/A", "2001.00001")]
+assert not any(refused(*order) for order in itertools.permutations(linked))  # the third file joins the other two, in any order
 
 with tempfile.TemporaryDirectory() as tmp:
     tmp = pathlib.Path(tmp)
@@ -64,6 +67,14 @@ with tempfile.TemporaryDirectory() as tmp:
         content["paper"]["title"] = name  # five papers, not one under five names
         (tmp / "repo" / "facial-age-estimation" / f"{name}.yaml").write_text(yaml.safe_dump(content), "utf-8")
     build.build(tmp / "repo", tmp / "out", {"facial-age-estimation": (tmp / "board").as_uri()}, tmp / "catalog")
+    readme = tmp / "repo" / "facial-age-estimation" / "README.md"
+    readme.write_text("[a](2020-a-m.yaml) [b](2020-gone.yaml)", "utf-8")
+    try:
+        build.build(tmp / "repo", tmp / "out2", {}, tmp / "catalog")
+        raise AssertionError("a link to a missing file was accepted")
+    except SystemExit as error:
+        assert "2020-gone.yaml" in str(error)
+    readme.unlink()
     table = json.loads((tmp / "out" / "facial-age-estimation.json").read_text("utf-8"))
     got = [(r["paper"].split("/")[1], r["dataset"], r["status"], r["protocol_match"], r["ours"] and r["ours"]["value"]) for r in table["results"]]
     assert got == [

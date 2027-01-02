@@ -1,6 +1,6 @@
 # Pain estimation from faces
 
-Papers on the estimation of pain from the face (an image or a video), and the results they report: 61 works (49 method papers, 4 comparative studies, 1 dataset paper, 6 reviews, 1 thesis) and 13 values (9 on UNBC-McMaster, 4 on BioVid-A). 9 works have values; the others are on the task and report only on other datasets, on other measures or on a reduced pain scale, which their notes name. No value is checked by a person yet.
+Papers on the estimation of pain from the face (an image or a video), and the results they report: 60 works (48 method papers, 4 comparative studies, 1 dataset paper, 6 reviews, 1 thesis) and 13 values (9 on UNBC-McMaster, 4 on BioVid-A). 9 works have values; the others are on the task and report only on other datasets, on other measures or on a reduced pain scale, which their notes name. No value is checked by a person yet.
 
 Two test sets are recorded: `UNBC-McMaster` (the UNBC-McMaster Shoulder Pain Expression Archive, with a pain score per frame, PSPI, from 0 to 15) and `BioVid-A` (Part A of the BioVid Heat Pain Database, with a baseline and four levels of heat pain).
 
@@ -69,7 +69,6 @@ The works are the candidates of a title search (Crossref and arXiv, 2026-12-26) 
 | [`2024-gkikas-vision-mlp`](2024-gkikas-vision-mlp.yaml) | method | Gkikas and Tsiknakis | 2024 | Vision-MLP | 1 |  | 1 |
 | [`2024-nasimzada-synthetic-head-videos`](2024-nasimzada-synthetic-head-videos.yaml) | dataset | Nasimzada et al. | 2024 |  | 0 |  |  |
 | [`2024-nguyen-transformer-leveraged-mae`](2024-nguyen-transformer-leveraged-mae.yaml) | method | Nguyen et al. | 2024 | Transformer with Leveraged Masked Autoencoder | 0 |  |  |
-| [`2024-prajod-heat-features-transfer`](2024-prajod-heat-features-transfer.yaml) | method | Prajod et al. | 2024 | BioVid heat pain CNN feature extractor with LSTM | 0 |  |  |
 | [`2024-prajod-heat-pain-features`](2024-prajod-heat-pain-features.yaml) | method | Prajod et al. | 2024 | heat pain CNN features with ANN and LSTM | 0 |  |  |
 | [`2024-sabater-garriz-cerebral-palsy-networks`](2024-sabater-garriz-cerebral-palsy-networks.yaml) | comparative | Sabater-Gárriz et al. | 2024 |  | 0 |  |  |
 | [`2025-bishay-painnet`](2025-bishay-painnet.yaml) | method | Bishay et al. | 2025 | PainNet | 0 |  |  |

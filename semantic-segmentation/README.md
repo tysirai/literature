@@ -68,7 +68,7 @@ For each paper the arXiv copy was read, or the open copy of the publisher when t
 | [`2021-ranftl-dpt`](2021-ranftl-dpt.yaml) | method | Ranftl et al. | 2021 | DPT | 2 | 2 |  |
 | [`2021-strudel-segmenter`](2021-strudel-segmenter.yaml) | method | Strudel et al. | 2021 | Segmenter | 8 | 4 | 4 |
 | [`2021-wang-contrastiveseg`](2021-wang-contrastiveseg.yaml) | method | Wang et al. | 2021 | ContrastiveSeg | 8 |  | 8 |
-| [`2021-wang-hrnet`](2021-wang-hrnet.yaml) | method | Wang et al. | 2021 | HRNet | 6 |  | 6 |
+| [`2019-wang-hrnet`](2019-wang-hrnet.yaml) | method | Wang et al. | 2021 | HRNet | 6 |  | 6 |
 | [`2021-wang-pvt`](2021-wang-pvt.yaml) | method | Wang et al. | 2021 | PVT | 4 | 4 |  |
 | [`2021-wu-cgnet`](2021-wu-cgnet.yaml) | method | Wu et al. | 2021 | CGNet | 2 |  | 2 |
 | [`2021-xie-segformer`](2021-xie-segformer.yaml) | method | Xie et al. | 2021 | SegFormer | 6 |  | 6 |
@@ -78,12 +78,12 @@ For each paper the arXiv copy was read, or the open copy of the publisher when t
 | [`2021-yuan-ocnet`](2021-yuan-ocnet.yaml) | method | Yuan et al. | 2021 | OCNet | 8 | 4 | 4 |
 | [`2021-zhang-k-net`](2021-zhang-k-net.yaml) | method | Zhang et al. | 2021 | K-Net | 4 | 4 |  |
 | [`2021-zheng-setr`](2021-zheng-setr.yaml) | method | Zheng et al. | 2021 | SETR | 10 | 4 | 6 |
-| [`2022-bao-beit`](2022-bao-beit.yaml) | method | Bao et al. | 2022 | BEiT | 0 |  |  |
+| [`2021-bao-beit`](2021-bao-beit.yaml) | method | Bao et al. | 2022 | BEiT | 0 |  |  |
 | [`2022-cheng-mask2former`](2022-cheng-mask2former.yaml) | method | Cheng et al. | 2022 | Mask2Former | 9 | 5 | 4 |
 | [`2022-ding-replknet`](2022-ding-replknet.yaml) | method | Ding et al. | 2022 | RepLKNet | 4 | 4 |  |
 | [`2022-dong-cswin-transformer`](2022-dong-cswin-transformer.yaml) | method | Dong et al. | 2022 | CSWin Transformer | 0 |  |  |
 | [`2022-guo-segnext`](2022-guo-segnext.yaml) | method | Guo et al. | 2022 | SegNeXt | 9 | 4 | 5 |
-| [`2022-he-mae`](2022-he-mae.yaml) | method | He et al. | 2022 | MAE | 0 |  |  |
+| [`2021-he-mae`](2021-he-mae.yaml) | method | He et al. | 2022 | MAE | 0 |  |  |
 | [`2022-liu-convnext`](2022-liu-convnext.yaml) | method | Liu et al. | 2022 | ConvNeXt | 4 | 4 |  |
 | [`2022-liu-swin-transformer-v2`](2022-liu-swin-transformer-v2.yaml) | method | Liu et al. | 2022 | Swin Transformer V2 | 4 | 4 |  |
 | [`2022-wang-beit-3`](2022-wang-beit-3.yaml) | method | Wang et al. | 2022 | BEiT-3 | 2 | 2 |  |
@@ -138,7 +138,7 @@ For each paper the arXiv copy was read, or the open copy of the publisher when t
 | [`2025-hatamizadeh-mambavision`](2025-hatamizadeh-mambavision.yaml) | method | Hatamizadeh and Kautz | 2025 | MambaVision | 0 |  |  |
 | [`2025-hosseini-fpga-autonomous-vehicles`](2025-hosseini-fpga-autonomous-vehicles.yaml) | method | Hosseini and Mirzakuchaki | 2025 | Quantized LMIINet | 1 |  | 1 |
 | [`2025-huang-bevanet`](2025-huang-bevanet.yaml) | method | Huang et al. | 2025 | BEVANet | 1 |  | 1 |
-| [`2025-jajal-token-turing-machines`](2025-jajal-token-turing-machines.yaml) | method | Jajal et al. | 2025 | ViTTM | 0 |  |  |
+| [`2025-jajal-vittm`](2025-jajal-vittm.yaml) | method | Jajal et al. | 2025 | ViTTM | 0 |  |  |
 | [`2025-karine-i2ckd`](2025-karine-i2ckd.yaml) | method | Karine et al. | 2025 | I2CKD | 6 |  | 6 |
 | [`2025-kerssies-eomt`](2025-kerssies-eomt.yaml) | method | Kerssies et al. | 2025 | EoMT | 2 | 1 | 1 |
 | [`2025-lei-benet`](2025-lei-benet.yaml) | method | Lei et al. | 2025 | BENet | 2 |  | 2 |
@@ -175,7 +175,7 @@ For each paper the arXiv copy was read, or the open copy of the publisher when t
 | [`2026-chan-reload-mamba`](2026-chan-reload-mamba.yaml) | method | Chan et al. | 2026 | Reload-Mamba | 3 | 2 | 1 |
 | [`2026-cheng-cross-layer-attentive`](2026-cheng-cross-layer-attentive.yaml) | method | Cheng et al. | 2026 | GAIN | 5 | 1 | 4 |
 | [`2026-du-ecmnet`](2026-du-ecmnet.yaml) | method | Du et al. | 2026 | ECMNet | 1 |  | 1 |
-| [`2026-fuller-thicker-and-quicker`](2026-fuller-thicker-and-quicker.yaml) | method | Fuller et al. | 2026 | Jumbo | 0 |  |  |
+| [`2025-fuller-vit-jumbo`](2025-fuller-vit-jumbo.yaml) | method | Fuller et al. | 2026 | Jumbo | 0 |  |  |
 | [`2026-gupta-hierarchical-patch-splitting`](2026-gupta-hierarchical-patch-splitting.yaml) | method | Gupta et al. | 2026 | SPLIT | 0 |  |  |
 | [`2026-hagerman-arta`](2026-hagerman-arta.yaml) | method | Hagerman et al. | 2026 | ARTA | 8 | 4 | 4 |
 | [`2026-hajimiri-locality-attending-transformer`](2026-hajimiri-locality-attending-transformer.yaml) | method | Hajimiri et al. | 2026 | LocAtViT | 0 |  |  |
@@ -197,6 +197,6 @@ For each paper the arXiv copy was read, or the open copy of the publisher when t
 | [`2026-yu-hyctas`](2026-yu-hyctas.yaml) | method | Yu et al. | 2026 | HyCTAS | 7 | 1 | 6 |
 | [`2027-cao-putting-registers-to-work`](2027-cao-putting-registers-to-work.yaml) | method | Cao et al. | 2027 | TAP | 2 | 2 |  |
 | [`2027-lee-soft-mixture-of-recursions`](2027-lee-soft-mixture-of-recursions.yaml) | method | Lee and Park | 2027 | SR-ViT | 4 | 4 |  |
-| [`2027-safdar-case-axis-decoupled`](2027-safdar-case-axis-decoupled.yaml) | method | Safdar and Saadeldin | 2027 | ADViT | 0 |  |  |
+| [`2026-safdar-advit`](2026-safdar-advit.yaml) | method | Safdar and Saadeldin | 2027 | ADViT | 0 |  |  |
 | [`2027-song-ragc`](2027-song-ragc.yaml) | method | Song et al. | 2027 | RAGC | 0 |  |  |
 | [`2027-yu-lol`](2027-yu-lol.yaml) | method | Yu et al. | 2027 | LOL | 0 |  |  |

@@ -50,7 +50,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-24) 
 | [`2017-hao-safd`](2017-hao-safd.yaml) | method | Hao et al. | 2017 | SAFD | 1 |  |  | 1 |  |
 | [`2017-hu-hr`](2017-hu-hr.yaml) | method | Hu and Ramanan | 2017 | HR | 13 | 12 | 1 |  |  |
 | [`2017-jiang-faster-r-cnn`](2017-jiang-faster-r-cnn.yaml) | method | Jiang and Learned-Miller | 2017 | Faster R-CNN | 0 |  |  |  |  |
-| [`2017-jin-detection-tracking`](2017-jin-detection-tracking.yaml) | method | Jin et al. | 2017 | Faster R-CNN face detector combined with distribution field tracking | 0 |  |  |  |  |
+| [`2017-jin-erdos-renyi`](2017-jin-erdos-renyi.yaml) | method | Jin et al. | 2017 | Faster R-CNN face detector combined with distribution field tracking | 0 |  |  |  |  |
 | [`2017-ma-thermal-cascade`](2017-ma-thermal-cascade.yaml) | method | Ma et al. | 2017 | AdaBoost cascade classifiers with multiple types of local features | 0 |  |  |  |  |
 | [`2017-najibi-ssh`](2017-najibi-ssh.yaml) | method | Najibi et al. | 2017 | SSH | 10 | 6 | 3 |  | 1 |
 | [`2017-wang-face-r-fcn`](2017-wang-face-r-fcn.yaml) | method | Wang et al. | 2017 | Face R-FCN | 6 | 3 | 3 |  |  |

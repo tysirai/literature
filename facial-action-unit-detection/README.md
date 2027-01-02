@@ -39,7 +39,7 @@ The works are the most cited candidates of an abstract search on arXiv (2026-12-
 | [`2020-ji-static-dynamic-au-query`](2020-ji-static-dynamic-au-query.yaml) | method | Ji et al. | 2020 | static and dynamic feature fusion with a query-based AU classification network | 0 |  |  |
 | [`2020-liu-au-gcn`](2020-liu-au-gcn.yaml) | method | Liu et al. | 2020 | AU-GCN | 2 | 1 | 1 |
 | [`2020-pahl-multi-label-class-balancing`](2020-pahl-multi-label-class-balancing.yaml) | method | Pahl et al. | 2020 | multi-label class balancing algorithm | 0 |  |  |
-| [`2021-kollias-facebehaviornet`](2021-kollias-facebehaviornet.yaml) | method | Kollias and Zafeiriou | 2021 | FaceBehaviorNet | 0 |  |  |
+| [`2021-kollias-affect-analysis-unified`](2021-kollias-affect-analysis-unified.yaml) | method | Kollias and Zafeiriou | 2021 | FaceBehaviorNet | 0 |  |  |
 | [`2021-li-sma-net`](2021-li-sma-net.yaml) | method | Li et al. | 2021 | SMA-Net | 2 | 1 | 1 |
 | [`2021-saito-improved-pairwise-architecture`](2021-saito-improved-pairwise-architecture.yaml) | method | Saito et al. | 2021 | Improved pairwise deep architecture | 0 |  |  |
 | [`2021-shao-jaa-net`](2021-shao-jaa-net.yaml) | method | Shao et al. | 2021 | JÂA-Net | 2 | 1 | 1 |
