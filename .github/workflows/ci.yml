@@ -60,6 +60,16 @@ jobs:
       - run: uv run --no-project python tools/test_mirror.py
       - run: uv run --no-project --with pyyaml python tools/test_find_new.py
       - run: uv run --no-project --with pyyaml python tools/build.py --out build
+      - run: node tools/test_export.js build exports
+      - name: A BibTeX parser reads the export of every topic
+        run: |
+          uv run --no-project --with pybtex==0.26.1 python - <<'PY'
+          import pathlib
+          from pybtex.database import parse_file
+          files = sorted(pathlib.Path("exports").glob("*.bib"))
+          assert files
+          print(sum(len(parse_file(f, bib_format="bibtex").entries) for f in files), "entries in", len(files), "files")
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: tables

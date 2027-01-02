@@ -90,6 +90,8 @@ uv run --no-project --with pyyaml python tools/check_metrics.py _tysirai
 2. Copied text, figures or tables of a paper. Notes are written in your own words.
 3. Judgements on a paper. Notes state facts that a reader needs to compare the value, for example the pretraining data or a different test subset.
 
-## Correct a value
+## Verify or correct a value
 
-Open a pull request that changes the value and names the table or the page in its description. Set `checked: true` if you compared it with the paper.
+Without a pull request: the link "Verify or correct" on a row of the [tables](https://tysirai.com/literature/) opens an issue form with the file, the paper, the dataset, the metric, the value and its source filled in, and "Submit a paper" opens one for a missing paper. Such a report is a hint. `checked` becomes `true` only in a pull request, after a person compared the value with the paper.
+
+With a pull request: open one that changes the value and names the table or the page in its description. Set `checked: true` if you compared it with the paper.
