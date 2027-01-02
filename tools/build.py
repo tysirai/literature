@@ -12,6 +12,7 @@ import argparse
 import html
 import json
 import pathlib
+import re
 import shutil
 import statistics
 import time
@@ -143,6 +144,28 @@ def build_topic(folder, ours, names={}):
     return {"schema": "literature-table/1", "topic": folder.name, "tolerance": TOLERANCE, "tolerance_points": TOLERANCE_POINTS, "coverage": coverage, "papers": papers, "results": results}
 
 
+def check_names(papers):
+    """A paper has the same file name in every topic, and a file name belongs to one paper: the name is the citation key of
+    the paper, so it must not depend on the topic. The same paper: the same DOI, arXiv id, or title and first author."""
+    plain = lambda text: re.sub(r"\W", "", text.lower())  # noqa: E731
+    name_of, paper_of, errors = {}, {}, []
+    for paper in papers:
+        name = paper["id"].split("/")[1]
+        ids = {("doi", (paper["doi"] or "").lower()), ("arxiv", re.sub(r"v\d+$", "", paper["arxiv"] or "")),
+               ("title", plain(paper["title"]) + plain(paper["authors"][0].split()[-1]))} - {("doi", ""), ("arxiv", "")}
+        for i in sorted(ids):
+            other = name_of.setdefault(i, paper["id"])
+            if other.split("/")[1] != name:
+                errors.append(f"{other} and {paper['id']} are the same paper ({i[0]}): give both files one name")
+                break
+        seen, first = paper_of.setdefault(name, (set(), paper["id"]))
+        if seen and not seen & ids:
+            errors.append(f"{first} and {paper['id']} are different papers: give one of them another name")
+        seen |= ids
+    if errors:
+        raise SystemExit("\n".join(errors))
+
+
 def load_lists(catalog):
     """The modalities and the tasks of the catalog (modalities.yaml, tasks.yaml), which checks their form. Each task
     gets a count of papers that build() fills, and `excludes` on both tasks of a pair."""
@@ -159,7 +182,7 @@ def build(root, out, boards, catalog):
     out.mkdir(parents=True, exist_ok=True)
     modalities, tasks = load_lists(catalog)
     names = load_names(catalog)
-    topics = []
+    topics, every = [], []
     for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in NOT_TOPICS and p.name[0] not in "._"):
         ours = load_board(boards[folder.name], folder.name, names) if folder.name in boards else None
         table = build_topic(folder, ours, names)
@@ -169,11 +192,13 @@ def build(root, out, boards, catalog):
                 raise SystemExit(f"{paper['id']}: the folder and taxonomy.task must be the same name of tasks.yaml (tysirai/catalog)")
             tasks[folder.name]["papers"] += 1
         table["board"] = boards.get(folder.name)
+        every += table["papers"]
         (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")
         if folder.name in OLD_NAMES:
             shutil.copy(out / f"{folder.name}.json", out / f"{OLD_NAMES[folder.name]}.json")
         # the names let a reader of the index find the topic of a dataset without reading every table
         topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"], "dataset_names": sorted({r["dataset"] for r in table["results"]})})
+    check_names(every)
     (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values()), "modalities": modalities}, indent=1, ensure_ascii=False) + "\n", "utf-8")
     # One file is the three kinds of page: the first page, the page of a task and the lists. The JSON files stay beside the
     # first page, where the other tools read them.

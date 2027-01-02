@@ -24,6 +24,21 @@ assert build.close("f1", 85.5, 86.0) and not build.close("f1", 83.0, 86.0) and b
 percent = [build.in_percent({"metric": m, "protocol_stated": p}) for m, p in [("miou", "Test set."), ("ap", "Test set. Ratio. ResNet-50."), ("accuracy", "Sampling ratio 0.3."), ("mae", "Test set.")]]
 assert percent == [True, False, True, False], percent
 
+def refused(*papers):
+    """The message of check_names for papers given as (id, title, doi, arxiv), or an empty string."""
+    try:
+        build.check_names([{"id": i, "title": t, "authors": ["A B"], "doi": d, "arxiv": a} for i, t, d, a in papers])
+    except SystemExit as error:
+        return str(error)
+    return ""
+
+
+assert not refused(("x/2020-b-m", "One", "10.1/A", None), ("y/2020-b-m", "One.", None, "2001.00001"), ("y/2020-b-n", "Two", None, None))  # one paper, one name
+assert "same paper (doi)" in refused(("x/2020-b-m", "One", "10.1/A", None), ("y/2020-b-net", "Uno", "10.1/a", None))
+assert "same paper (arxiv)" in refused(("x/2020-b-m", "One", None, "2001.00001"), ("y/2020-b-net", "Uno", None, "2001.00001v2"))
+assert "same paper (title)" in refused(("x/2020-b-m", "One", None, None), ("y/2020-b-net", "ONE", None, None))
+assert "different papers" in refused(("x/2020-b-m", "One", None, "2001.00001"), ("y/2020-b-m", "Two", None, "2001.00002"))
+
 with tempfile.TemporaryDirectory() as tmp:
     tmp = pathlib.Path(tmp)
     (tmp / "board").mkdir()
@@ -46,6 +61,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (tmp / "catalog" / "tasks.yaml").write_text(yaml.safe_dump({"tasks": [{"name": "facial-age-estimation", "title": "T", "domain": "d", "definition": "D", "input_modality": ["image"], "excludes": ["u"]}, {"name": "u", "title": "U", "domain": "d", "definition": "D", "input_modality": ["audio"]}]}), "utf-8")
     (tmp / "catalog" / "modalities.yaml").write_text(yaml.safe_dump({"modalities": [{"name": "image", "title": "I", "axes": ["C", "H", "W"], "definition": "D"}, {"name": "audio", "title": "A", "axes": ["T", "C"], "definition": "D"}]}), "utf-8")
     for name, content in files.items():
+        content["paper"]["title"] = name  # five papers, not one under five names
         (tmp / "repo" / "facial-age-estimation" / f"{name}.yaml").write_text(yaml.safe_dump(content), "utf-8")
     build.build(tmp / "repo", tmp / "out", {"facial-age-estimation": (tmp / "board").as_uri()}, tmp / "catalog")
     table = json.loads((tmp / "out" / "facial-age-estimation.json").read_text("utf-8"))
