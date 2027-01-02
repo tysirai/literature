@@ -51,13 +51,13 @@ with tempfile.TemporaryDirectory() as tmp:
         {"name": "split1", "card": "tysirai/U-Age@v1", "protocol": "age/u@v1"},
         {"name": "C", "card": "tysirai/C-Age@v1", "protocol": "age/c@v1"}]}), "utf-8")
     (tmp / "board" / "results.jsonl").write_text(json.dumps({"model": "tysirai/Ours", "datasets": {
-        "split0": {"mae": 3.0, "n": 10}, "split1": {"mae": 5.0}, "C": {"mae": 2.0, "cs@5": 0.75, "class_accuracy": 0.5, "one_off": 0.9, "mae_by_group": {}}}}) + "\n", "utf-8")
+        "split0": {"mae": 3.0, "n": 10}, "split1": {"mae": 5.0}, "C": {"mae": 2.0, "cs@5": 0.75, "class_accuracy": 0.5, "one_off": 0.9, "mae_by_group": {}}}}) + "\n" + json.dumps({"model": "tysirai/Small", "datasets": {"C": {"mae": 6.0}}}) + "\n", "utf-8")
     (tmp / "repo" / "facial-age-estimation").mkdir(parents=True)
     (tmp / "repo" / "_hidden").mkdir()
     files = {
         "2020-a-m": paper("tysirai/Ours@v1", [result("U-Age", 4.1, "age/u@v1"), result("U-Age", 9.0, "age/u@v1"), result("C-Age", 2.0), result("C-Age", 2.0, "age/other@v1"), result("X-Age", 1.0)]),
-        "2021-b-m": paper(None, [result("C-Age", 2.0)]),
-        "2024-e-family": paper("tysirai/Ours@v1", [result("C-Age", 2.0, "age/c@v1"), result("C-Age", 2.0, "age/c@v1", method="M-Large"), result("C-Age", 2.0, "age/c@v1", method="M-Small", tysirai_model="tysirai/Ours@v1")]),
+        "2021-b-m": paper(None, [result("C-Age", 2.0), result("C-Age", 6.0, "age/c@v1", method="M-Small", tysirai_model="tysirai/Small")]),
+        "2024-e-family": paper("tysirai/Ours@v1", [result("C-Age", 2.0, "age/c@v1"), result("C-Age", 2.0, "age/c@v1", method="M-Large"), result("C-Age", 6.0, "age/c@v1", method="M-Small", tysirai_model="tysirai/Small@v1")]),
         "2022-c-study": paper("tysirai/Ours", [result("C-Age", 2.5, method="M", method_paper="facial-age-estimation/2020-a-m")], kind="comparative"),
         "2023-d-survey": paper(None, [], kind="review"),
     }
@@ -85,17 +85,18 @@ with tempfile.TemporaryDirectory() as tmp:
         ("2020-a-m", "C-Age", "not_comparable", "different", 2.0),
         ("2020-a-m", "X-Age", "not_on_board", None, None),
         ("2021-b-m", "C-Age", "not_covered", None, None),
+        ("2021-b-m", "C-Age", "reproduced", "same", 6.0),      # only the result names a model
         ("2022-c-study", "C-Age", "not_covered", None, None),   # a second run of a method is not our model
         ("2024-e-family", "C-Age", "reproduced", "same", 2.0),
         ("2024-e-family", "C-Age", "not_covered", None, None),  # another model of the family is not the model of tysirai_model
-        ("2024-e-family", "C-Age", "reproduced", "same", 2.0),  # a result with its own tysirai_model
+        ("2024-e-family", "C-Age", "reproduced", "same", 6.0),  # the model of the result, not the one of the paper
     ], got
     assert {r["percent"] for r in table["results"]} == {False}  # mae
     for page in ["index.html", "tasks/index.html", "facial-age-estimation/index.html"]:  # each page finds the script and the tables from its own folder
         text = (tmp / "out" / page).read_text("utf-8")
         script, root = re.search(r'<script src="([^"]+)"', text)[1], re.search(r'const root = "([^"]*)"', text)[1]
         assert ((tmp / "out" / page).parent / script).is_file() and ((tmp / "out" / page).parent / root / "index.json").is_file() and "__" not in script + root, page
-    assert table["results"][6]["method"] == "M" and table["results"][0]["method"] == "M"
+    assert table["results"][7]["method"] == "M" and table["results"][0]["method"] == "M"
     assert build.load_board((tmp / "board").as_uri(), "facial-age-estimation")[("tysirai/Ours", "C-Age", "cs@5")] == {"age/c@v1": 75.0}  # share to percent
     board = build.load_board((tmp / "board").as_uri(), "facial-age-estimation")  # the group accuracies of the board, under the names of the paper files
     assert board[("tysirai/Ours", "C-Age", "accuracy")] == {"age/c@v1": 50.0} and board[("tysirai/Ours", "C-Age", "accuracy_one_off")] == {"age/c@v1": 90.0}
@@ -109,13 +110,13 @@ with tempfile.TemporaryDirectory() as tmp:
     build.build(tmp / "repo", tmp / "out2", {}, tmp / "catalog")
     statuses = {r["status"] for r in json.loads((tmp / "out2" / "facial-age-estimation.json").read_text("utf-8"))["results"]}
     assert statuses == {"no_board", "not_covered"}, statuses  # no board configured is not the same as not on the board
-    assert table["coverage"] == {"papers": 5, "by_type": {"comparative": 1, "method": 3, "review": 1}, "papers_with_our_model": 3,
-                                 "papers_with_our_value": 2, "values": 10, "datasets": 3, "values_checked": 0}, table["coverage"]
+    assert table["coverage"] == {"papers": 5, "by_type": {"comparative": 1, "method": 3, "review": 1}, "papers_with_our_model": 4,
+                                 "papers_with_our_value": 3, "values": 11, "datasets": 3, "values_checked": 0}, table["coverage"]
     assert [(t["topic"], t["datasets"], len(t["dataset_names"])) for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"]] == [("facial-age-estimation", 3, 3)]
     assert "C-Age" in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["topics"][0]["dataset_names"]
     pages = {name: (tmp / "out" / name / "index.html").read_text("utf-8") for name in ("", "tasks", "facial-age-estimation")}
     assert ['data-page="home"' in pages[""], 'data-page="tasks"' in pages["tasks"], 'data-page="task" data-topic="facial-age-estimation"' in pages["facial-age-estimation"]] == [True] * 3
-    assert "<h1>T</h1>" in pages["facial-age-estimation"] and "10 values reported by 5 papers on 3 datasets" in pages["facial-age-estimation"]  # the title of the task, from tasks.yaml
+    assert "<h1>T</h1>" in pages["facial-age-estimation"] and "11 values reported by 5 papers on 3 datasets" in pages["facial-age-estimation"]  # the title of the task, from tasks.yaml
     assert not any("__" in text.split("<script>")[0] for text in pages.values())  # every field of the template is filled
     assert not (tmp / "out" / "u").exists()  # a task without papers has no page
     assert (tmp / "out" / "age.json").read_bytes() == (tmp / "out" / "facial-age-estimation.json").read_bytes()  # the old address
