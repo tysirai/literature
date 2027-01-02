@@ -78,7 +78,7 @@ For each paper the arXiv copy was read, or the open copy of the publisher or a p
 | [`2020-sun-circle-loss`](2020-sun-circle-loss.yaml) | method | Sun et al. | 2020 | Circle Loss | 8 | 4 | 4 |
 | [`2020-wang-horeid`](2020-wang-horeid.yaml) | method | Wang et al. | 2020 | HOReID | 2 | 2 |  |
 | [`2020-zhang-rga-sc`](2020-zhang-rga-sc.yaml) | method | Zhang et al. | 2020 | RGA-SC | 4 | 2 | 2 |
-| [`2020-zhong-random-erasing`](2020-zhong-random-erasing.yaml) | method | Zhong et al. | 2020 | Random Erasing | 8 | 8 |  |
+| [`2017-zhong-random-erasing`](2017-zhong-random-erasing.yaml) | method | Zhong et al. | 2020 | Random Erasing | 8 | 8 |  |
 | [`2020-zhu-isp`](2020-zhu-isp.yaml) | method | Zhu et al. | 2020 | ISP | 2 | 2 |  |
 | [`2021-fu-luperson`](2021-fu-luperson.yaml) | method | Fu et al. | 2021 | LUPerson | 12 | 6 | 6 |
 | [`2021-he-transreid`](2021-he-transreid.yaml) | method | He et al. | 2021 | TransReID | 16 | 8 | 8 |

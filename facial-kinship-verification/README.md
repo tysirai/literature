@@ -26,7 +26,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-25) 
 | [`2017-dibeklioglu-visual-transformation`](2017-dibeklioglu-visual-transformation.yaml) | method | Dibeklioglu | 2017 | Visual transformation aided contrastive learning | 2 | 1 | 1 |  |  |  |  |
 | [`2017-kohli-kvrl-fcdbn`](2017-kohli-kvrl-fcdbn.yaml) | method | Kohli et al. | 2017 | KVRL-fcDBN | 11 | 4 | 4 |  | 1 | 2 |  |
 | [`2018-dahan-selfkin`](2018-dahan-selfkin.yaml) | method | Dahan and Keller | 2018 | SelfKin | 2 |  |  |  |  |  | 2 |
-| [`2018-georgopoulos-survey`](2018-georgopoulos-survey.yaml) | review | Georgopoulos et al. | 2018 |  | 0 |  |  |  |  |  |  |
+| [`2018-georgopoulos-aging-kinship-survey`](2018-georgopoulos-aging-kinship-survey.yaml) | review | Georgopoulos et al. | 2018 |  | 0 |  |  |  |  |  |  |
 | [`2019-chergui-resnet-fusion`](2019-chergui-resnet-fusion.yaml) | method | Chergui et al. | 2019 | ResNet-(18+50+101) pair features with Ttest selection and SVM | 12 | 5 | 5 |  | 1 | 1 |  |
 | [`2019-dawson-from-same-photo`](2019-dawson-from-same-photo.yaml) | comparative | Dawson et al. | 2019 |  | 11 | 4 | 4 | 2 | 1 |  |  |
 | [`2019-kohli-smnae`](2019-kohli-smnae.yaml) | method | Kohli et al. | 2019 | SMNAE | 1 |  |  |  | 1 |  |  |

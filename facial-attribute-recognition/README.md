@@ -49,7 +49,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-25) 
 | [`2020-arya-iiitm-face`](2020-arya-iiitm-face.yaml) | dataset | Arya et al. | 2020 |  | 0 |  |  |
 | [`2020-bhattarai-auglabel`](2020-bhattarai-auglabel.yaml) | method | Bhattarai et al. | 2020 | AugLabel | 2 | 1 | 1 |
 | [`2020-huang-clmle`](2020-huang-clmle.yaml) | method | Huang et al. | 2020 | CLMLE | 1 | 1 |  |
-| [`2020-khan-rag-mcfp-dcnns`](2020-khan-rag-mcfp-dcnns.yaml) | method | Khan et al. | 2020 | RAG-MCFP-DCNNs | 0 |  |  |
+| [`2020-khan-mcfp-dcnns`](2020-khan-mcfp-dcnns.yaml) | method | Khan et al. | 2020 | RAG-MCFP-DCNNs | 0 |  |  |
 | [`2020-mahbub-splitface`](2020-mahbub-splitface.yaml) | method | Mahbub et al. | 2020 | SPLITFACE | 10 | 5 | 5 |
 | [`2020-sharma-slim-cnn`](2020-sharma-slim-cnn.yaml) | method | Sharma and Foroosh | 2020 | Slim-CNN | 1 | 1 |  |
 | [`2020-zheng-survey`](2020-zheng-survey.yaml) | review | Zheng et al. | 2020 |  | 0 |  |  |
@@ -85,7 +85,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-25) 
 | [`2025-patel-dual-attention-kl`](2025-patel-dual-attention-kl.yaml) | method | Patel and Kisku | 2025 | Dual attention Inception-ResNet V1 with KL-divergence regularization | 0 |  |  |
 | [`2025-wang-facebench`](2025-wang-facebench.yaml) | dataset | Wang et al. | 2025 |  | 0 |  |  |
 | [`2025-wu-logicnet`](2025-wu-logicnet.yaml) | method | Wu et al. | 2025 | LogicNet | 0 |  |  |
-| [`2026-aldahoul-facescanpaligemma`](2026-aldahoul-facescanpaligemma.yaml) | method | AlDahoul et al. | 2026 | FaceScanPaliGemma | 0 |  |  |
+| [`2024-aldahoul-vlm-facial-attributes`](2024-aldahoul-vlm-facial-attributes.yaml) | method | AlDahoul et al. | 2026 | FaceScanPaliGemma | 0 |  |  |
 | [`2026-gao-mgmtn`](2026-gao-mgmtn.yaml) | method | Gao et al. | 2026 | MGMTN | 4 | 2 | 2 |
 | [`2026-liu-transfa`](2026-liu-transfa.yaml) | method | Liu et al. | 2026 | TransFA | 2 | 1 | 1 |
 | [`2026-majee-shasam`](2026-majee-shasam.yaml) | method | Majee and Iyer | 2026 | SHaSaM | 0 |  |  |

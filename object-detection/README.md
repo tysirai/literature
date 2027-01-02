@@ -34,7 +34,7 @@ For each paper the arXiv copy was read, or the open copy of the publisher when t
 | [`2017-huang-speed-accuracy-trade-offs`](2017-huang-speed-accuracy-trade-offs.yaml) | comparative | Huang et al. | 2017 |  | 8 | 8 |
 | [`2017-lin-fpn`](2017-lin-fpn.yaml) | method | Lin et al. | 2017 | FPN | 2 | 2 |
 | [`2017-lin-retinanet`](2017-lin-retinanet.yaml) | method | Lin et al. | 2017 | RetinaNet | 2 | 2 |
-| [`2017-redmon-yolov2`](2017-redmon-yolov2.yaml) | method | Redmon and Farhadi | 2017 | YOLOv2 | 1 | 1 |
+| [`2017-redmon-yolo9000`](2017-redmon-yolo9000.yaml) | method | Redmon and Farhadi | 2017 | YOLOv2 | 1 | 1 |
 | [`2017-ren-faster-r-cnn`](2017-ren-faster-r-cnn.yaml) | method | Ren et al. | 2017 | Faster R-CNN | 2 | 2 |
 | [`2018-cai-cascade-rcnn`](2018-cai-cascade-rcnn.yaml) | method | Cai and Vasconcelos | 2018 | Cascade R-CNN | 8 | 8 |
 | [`2018-redmon-yolov3`](2018-redmon-yolov3.yaml) | method | Redmon and Farhadi | 2018 | YOLOv3 | 0 |  |
@@ -120,7 +120,7 @@ For each paper the arXiv copy was read, or the open copy of the publisher when t
 | [`2024-yun-shvit`](2024-yun-shvit.yaml) | method | Yun and Ro | 2024 | SHViT | 0 |  |
 | [`2024-zeng-adapt-net`](2024-zeng-adapt-net.yaml) | method | Zeng et al. | 2024 | Adapt-Net | 0 |  |
 | [`2024-zhao-rt-detr`](2024-zhao-rt-detr.yaml) | method | Zhao et al. | 2024 | RT-DETR | 4 | 4 |
-| [`2024-zhu-vision-mamba`](2024-zhu-vision-mamba.yaml) | method | Zhu et al. | 2024 | Vim | 1 | 1 |
+| [`2024-zhu-vim`](2024-zhu-vim.yaml) | method | Zhu et al. | 2024 | Vim | 1 | 1 |
 | [`2024-zou-adaptive-noise-powered`](2024-zou-adaptive-noise-powered.yaml) | method | Zou et al. | 2024 | DifAda | 1 | 1 |
 | [`2025-cao-cross-dino`](2025-cao-cross-dino.yaml) | method | Cao et al. | 2025 | Cross-DINO | 4 | 4 |
 | [`2025-ennaama-enhanced-yolov7-mobilenetv3`](2025-ennaama-enhanced-yolov7-mobilenetv3.yaml) | method | Ennaama et al. | 2025 | MobileNetv3-YOLOv7 | 0 |  |

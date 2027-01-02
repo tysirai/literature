@@ -37,7 +37,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-25) 
 | [`2019-derkach-tensor-decomposition`](2019-derkach-tensor-decomposition.yaml) | method | Derkach et al. | 2019 | Tensor decomposition with trigonometric constraints | 0 |  |  |
 | [`2019-gupta-keypoint-heatmaps`](2019-gupta-keypoint-heatmaps.yaml) | method | Gupta et al. | 2019 | Head pose estimation from facial keypoints | 1 |  | 1 |
 | [`2019-hong-m2dl`](2019-hong-m2dl.yaml) | method | Hong et al. | 2019 | M2DL | 0 |  |  |
-| [`2019-khan-hag-msf-crfs`](2019-khan-hag-msf-crfs.yaml) | method | Khan et al. | 2019 | HAG-MSF-CRFs | 0 |  |  |
+| [`2019-khan-msf-crfs`](2019-khan-msf-crfs.yaml) | method | Khan et al. | 2019 | HAG-MSF-CRFs | 0 |  |  |
 | [`2019-liu-gaussian-label-distribution`](2019-liu-gaussian-label-distribution.yaml) | method | Liu et al. | 2019 | Gaussian label distribution learning | 3 | 1 | 2 |
 | [`2019-rieger-resnet18-64`](2019-rieger-resnet18-64.yaml) | method | Rieger et al. | 2019 | ResNet18-64 | 0 |  |  |
 | [`2019-roth-dd-pose`](2019-roth-dd-pose.yaml) | dataset | Roth and Gavrila | 2019 |  | 0 |  |  |
@@ -80,7 +80,7 @@ The works are the candidates of a title search (OpenAlex and arXiv, 2026-12-25) 
 | [`2022-liu-pcl`](2022-liu-pcl.yaml) | method | Liu et al. | 2022 | PCL | 1 | 1 |  |
 | [`2022-martyniuk-dad-3dheads`](2022-martyniuk-dad-3dheads.yaml) | dataset | Martyniuk et al. | 2022 |  | 2 | 1 | 1 |
 | [`2022-thai-ehpnet`](2022-thai-ehpnet.yaml) | method | Thai et al. | 2022 | EHPNet | 2 | 1 | 1 |
-| [`2022-vankayalapati-zernike-moments`](2022-vankayalapati-zernike-moments.yaml) | method | Vankayalapati et al. | 2022 | Hybrid Zernike moment-based framework | 0 |  |  |
+| [`2022-vankayalapati-zernike-hpge`](2022-vankayalapati-zernike-hpge.yaml) | method | Vankayalapati et al. | 2022 | Hybrid Zernike moment-based framework | 0 |  |  |
 | [`2022-wang-fsen`](2022-wang-fsen.yaml) | method | Wang et al. | 2022 | FSEN | 3 | 1 | 2 |
 | [`2022-wang-multi-zone-templates`](2022-wang-multi-zone-templates.yaml) | method | Wang et al. | 2022 | Multi-zone templates registration and multi-frame point cloud fusion | 0 |  |  |
 | [`2022-xia-atpn`](2022-xia-atpn.yaml) | method | Xia et al. | 2022 | ATPN | 0 |  |  |

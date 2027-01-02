@@ -47,7 +47,7 @@ The works are the candidates of a title search (Crossref and arXiv, 2026-12-26) 
 | [`2025-boukhari-sit`](2025-boukhari-sit.yaml) | method | Boukhari | 2025 | Scale-Interaction Transformer (SIT) | 3 | 3 |  |
 | [`2025-boukhari-vm-beautynet`](2025-boukhari-vm-beautynet.yaml) | method | Boukhari | 2025 | VM-BeautyNet | 3 | 3 |  |
 | [`2025-hamel-analysis-bias`](2025-hamel-analysis-bias.yaml) | comparative | Hamel and Busch | 2025 |  | 0 |  |  |
-| [`2025-ibrahem-comprehensive-review`](2025-ibrahem-comprehensive-review.yaml) | review | Ibrahem and Abdulazeez | 2025 |  | 0 |  |  |
+| [`2025-ibrahem-review`](2025-ibrahem-review.yaml) | review | Ibrahem and Abdulazeez | 2025 |  | 0 |  |  |
 | [`2025-liu-dual-label-distribution`](2025-liu-dual-label-distribution.yaml) | method | Liu et al. | 2025 | Dual label distribution (MobileNetV2) | 6 | 3 | 3 |
 | [`2025-nguyen-regression-guided`](2025-nguyen-regression-guided.yaml) | method | Nguyen and Htin | 2025 | Regression Guided Strategy | 3 | 3 |  |
 | [`2026-rao-disface3dnet`](2026-rao-disface3dnet.yaml) | method | Rao et al. | 2026 | DisFace3DNet | 3 | 3 |  |
