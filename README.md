@@ -120,6 +120,12 @@ It writes `build/<topic>.json` (the papers, the values and the join, schema `lit
 
 The page of a task exports the filtered rows as CSV, as BibTeX (the papers of the rows, with the file name of a paper as its key) and as a LaTeX table with the same keys. A field that a paper file does not have is left out of the BibTeX entry. The code is in [`tools/export.js`](tools/export.js), and `node tools/test_export.js build exports` writes both files for every topic. "Cite this table" gives the reference of the table: with the version when the table is the one of the last version, otherwise with the date of the build (`build/site.json`).
 
+A paper that is in several topics has a page of its own, `papers/<file name>/`, with its values per task. The tables link it. The build prints the fields (title, year, DOI, arXiv id, code, weights) on which the files of such a paper do not agree.
+
+## Check of the links
+
+Once a month, [`tools/check_links.py`](tools/check_links.py) requests the addresses of code and weights slowly and updates one issue with the label `links`. An address is dead after two checks with "not found". Another failure is listed as unknown, since many sites block programs. No link is removed by the program.
+
 ## Search for new papers
 
 Every Monday, [`tools/find_new.py`](tools/find_new.py) searches arXiv for the papers of the last 15 days on each topic, with the query of [`tools/searches.json`](tools/searches.json), and drops those that already have a paper file (same arXiv identifier or same title) or that an earlier issue of the search already lists. When papers remain, the workflow opens an issue with the label `new papers` that lists them. The search is by words, so the list is a proposal: a person reads it, adds the papers that belong to the topic and dismisses the rest. Papers that are not on arXiv are not found by this search.

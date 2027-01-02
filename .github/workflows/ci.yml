@@ -59,6 +59,7 @@ jobs:
       - run: uv run --no-project --with pyyaml python tools/test_build.py
       - run: uv run --no-project python tools/test_mirror.py
       - run: uv run --no-project --with pyyaml python tools/test_find_new.py
+      - run: uv run --no-project --with pyyaml python tools/test_check_links.py
       - run: uv run --no-project --with pyyaml python tools/build.py --out build
       - run: node tools/test_export.js build exports
       - name: A BibTeX parser reads the export of every topic

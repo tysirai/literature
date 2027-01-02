@@ -121,6 +121,25 @@ with tempfile.TemporaryDirectory() as tmp:
     assert [(t["name"], t["papers"]) for t in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["tasks"]] == [("facial-age-estimation", 5), ("u", 0)]  # a task is listed before it has papers
     assert json.loads((tmp / "out" / "index.json").read_text("utf-8"))["tasks"][1]["excludes"] == ["facial-age-estimation"]  # the pair is on both tasks
     assert [m["name"] for m in json.loads((tmp / "out" / "index.json").read_text("utf-8"))["modalities"]] == ["image", "audio"]
+    # a paper in two topics, with the arXiv id in one file and the DOI too in the other, has one page; a paper in one topic has none
+    (tmp / "repo" / "u").mkdir()
+    both = tmp / "repo" / "facial-age-estimation" / "2026-g-m.yaml"
+    one, two = paper(None, [result("C-Age", 2.0)]), {**paper(None, []), "taxonomy": {"task": "u"}, "code": "https://x.org/a"}
+    one["paper"].update(title="G", arxiv="2001.00001")
+    two["paper"].update(title="G.", arxiv="2001.00001v2", doi="10.1/g", year=2021)
+    both.write_text(yaml.safe_dump(one), "utf-8")
+    (tmp / "repo" / "u" / "2026-g-m.yaml").write_text(yaml.safe_dump(two), "utf-8")
+    build.build(tmp / "repo", tmp / "pages", {}, tmp / "catalog")
+    assert [p.name for p in (tmp / "pages" / "papers").iterdir()] == ["2026-g-m"]
+    assert json.loads((tmp / "pages" / "site.json").read_text("utf-8"))["papers"] == {"2026-g-m": ["facial-age-estimation", "u"]}
+    page = json.loads((tmp / "pages" / "papers" / "2026-g-m" / "paper.json").read_text("utf-8"))
+    assert [(e["topic"], len(e["results"])) for e in page["entries"]] == [("facial-age-estimation", 1), ("u", 0)]
+    assert 'src="../../export.js"' in (tmp / "pages" / "papers" / "2026-g-m" / "index.html").read_text("utf-8")
+    lines = build.differences("2026-g-m", [(e["topic"], e["paper"], e["results"]) for e in page["entries"]])
+    assert [line.split(": ")[1] for line in lines] == ["year", "doi", "code"], lines  # the title and the arXiv id are the same in another form
+    both.unlink()
+    (tmp / "repo" / "u" / "2026-g-m.yaml").unlink()
+    (tmp / "repo" / "u").rmdir()
     # a dataset renamed in the catalog: the papers and the board still have the old name, and are joined under the new one
     (tmp / "catalog" / "names.yaml").write_text(yaml.safe_dump({"renamed": {"tysirai/U-Age": "tysirai/U"}}), "utf-8")
     build.build(tmp / "repo", tmp / "renamed", {"facial-age-estimation": (tmp / "board").as_uri()}, tmp / "catalog")

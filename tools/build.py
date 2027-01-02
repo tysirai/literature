@@ -180,6 +180,26 @@ def check_names(papers):
         raise SystemExit("\n".join(errors))
 
 
+def in_several_topics(tables):
+    """{file name: [(topic, paper, its results), ...]} of the papers that are in more than one topic."""
+    entries = {}
+    for table in tables:
+        results = {}
+        for result in table["results"]:
+            results.setdefault(result["paper"], []).append(result)
+        for paper in table["papers"]:
+            entries.setdefault(paper["id"].split("/")[1], []).append((table["topic"], paper, results.get(paper["id"], [])))
+    return {name: found for name, found in entries.items() if len(found) > 1}
+
+
+def differences(name, entries):
+    """One line per field that the files of a paper do not agree on, for a person to look at."""
+    same = {"title": lambda v: re.sub(r"\W", "", v.lower()), "year": str, "doi": str.lower, "arxiv": lambda v: re.sub(r"v\d+$", "", v),
+            "code": lambda v: v.rstrip("/").lower(), "weights": lambda v: v.rstrip("/").lower()}
+    return [f"{name}: {field}: " + ", ".join(f"{paper[field] or 'none'} ({topic})" for topic, paper, _ in entries)
+            for field, form in same.items() if len({paper[field] and form(paper[field]) for _, paper, _ in entries}) > 1]
+
+
 def load_lists(catalog):
     """The modalities and the tasks of the catalog (modalities.yaml, tasks.yaml), which checks their form. Each task
     gets a count of papers that build() fills, and `excludes` on both tasks of a pair."""
@@ -197,7 +217,7 @@ def build(root, out, boards, catalog, last=(None, None, {})):
     modalities, tasks = load_lists(catalog)
     names = load_names(catalog)
     version, version_date, frozen = last
-    topics, every, unchanged = [], [], []
+    topics, tables, unchanged = [], [], []
     for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in NOT_TOPICS and p.name[0] not in "._"):
         ours = load_board(boards[folder.name], folder.name, names) if folder.name in boards else None
         table = build_topic(folder, ours, names)
@@ -207,7 +227,7 @@ def build(root, out, boards, catalog, last=(None, None, {})):
                 raise SystemExit(f"{paper['id']}: the folder and taxonomy.task must be the same name of tasks.yaml (tysirai/catalog)")
             tasks[folder.name]["papers"] += 1
         table["board"] = boards.get(folder.name)
-        every += table["papers"]
+        tables.append(table)
         readme = folder / "README.md"
         for link in re.findall(r"\]\(([^/()]+\.yaml)\)", readme.read_text("utf-8") if readme.is_file() else ""):
             if not (folder / link).is_file():
@@ -220,11 +240,13 @@ def build(root, out, boards, catalog, last=(None, None, {})):
             shutil.copy(out / f"{folder.name}.json", out / f"{OLD_NAMES[folder.name]}.json")
         # the names let a reader of the index find the topic of a dataset without reading every table
         topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"], "dataset_names": sorted({r["dataset"] for r in table["results"]})})
-    check_names(every)
+    check_names([p for table in tables for p in table["papers"]])
+    several = in_several_topics(tables)
     (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values()), "modalities": modalities}, indent=1, ensure_ascii=False) + "\n", "utf-8")
     # For the reference of a table: a table that is not the one of the last version is cited with the date. Not in index.json,
     # which the mirror copies and a reader compares: it would change with every build.
-    site = {"date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(), "version": version, "version_date": version_date, "unchanged": unchanged}
+    site = {"date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(), "version": version, "version_date": version_date, "unchanged": unchanged,
+            "papers": {name: [topic for topic, _, _ in entries] for name, entries in several.items()}}  # the papers that have a page
     (out / "site.json").write_text(json.dumps(site, indent=1) + "\n", "utf-8")
     shutil.copy(ROOT / "tools" / "export.js", out / "export.js")
     # One file is the three kinds of page: the first page, the page of a task and the lists. The JSON files stay beside the
@@ -247,6 +269,14 @@ def build(root, out, boards, catalog, last=(None, None, {})):
         title = tasks[topic["topic"]]["title"]
         page(out / topic["topic"] / "index.html", page="task", topic=topic["topic"], title=f"{title}: reported results | TysirAI literature tables", h1=title,
              description=f"{title}: {topic['values']} values reported by {topic['papers']} papers on {topic['datasets']} datasets, {about}")
+    for name, entries in several.items():
+        first = next((p for _, p, _ in entries if p["doi"]), entries[0][1])
+        page(out / "papers" / name / "index.html", page="paper", topic="", title=f"{first['title']} | TysirAI literature tables", h1=first["title"],
+             description=f"{first['title']}: the reported values in {len(entries)} tasks, {about}")
+        data = {"name": name, "entries": [{"topic": topic, "title": tasks[topic]["title"], "paper": paper, "results": results} for topic, paper, results in entries]}
+        (out / "papers" / name / "paper.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8")
+    unequal = [line for name, entries in several.items() for line in differences(name, entries)]
+    print(f"{len(several)} papers are in several topics. Their files do not agree in {len(unequal)} fields:", *unequal, sep="\n  ")
     return topics
 
 
