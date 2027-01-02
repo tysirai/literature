@@ -3,6 +3,7 @@
 import itertools
 import json
 import pathlib
+import re
 import tempfile
 
 import yaml
@@ -89,6 +90,10 @@ with tempfile.TemporaryDirectory() as tmp:
         ("2024-e-family", "C-Age", "not_covered", None, None),  # another model of the family is not the model of tysirai_model
     ], got
     assert {r["percent"] for r in table["results"]} == {False}  # mae
+    for page in ["index.html", "tasks/index.html", "facial-age-estimation/index.html"]:  # each page finds the script and the tables from its own folder
+        text = (tmp / "out" / page).read_text("utf-8")
+        script, root = re.search(r'<script src="([^"]+)"', text)[1], re.search(r'const root = "([^"]*)"', text)[1]
+        assert ((tmp / "out" / page).parent / script).is_file() and ((tmp / "out" / page).parent / root / "index.json").is_file() and "__" not in script + root, page
     assert table["results"][6]["method"] == "M" and table["results"][0]["method"] == "M"
     assert build.load_board((tmp / "board").as_uri(), "facial-age-estimation")[("tysirai/Ours", "C-Age", "cs@5")] == {"age/c@v1": 75.0}  # share to percent
     board = build.load_board((tmp / "board").as_uri(), "facial-age-estimation")  # the group accuracies of the board, under the names of the paper files

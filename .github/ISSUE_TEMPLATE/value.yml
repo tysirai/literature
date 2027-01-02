@@ -1,0 +1,72 @@
+name: Verify or correct a value
+description: You compared a reported value with its paper, and it is right or wrong.
+title: "Value: "
+labels: ["value report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The link "Verify or correct" on a row of the [tables](https://tysirai.com/literature/) fills in the first fields.
+        A report is a hint: a value is marked as checked only in a pull request, after a person compared it with the paper.
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: The paper file in this repository.
+      placeholder: facial-age-estimation/2020-doe-somenet.yaml
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Title of the paper
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset
+    validations:
+      required: true
+  - type: input
+    id: metric
+    attributes:
+      label: Metric
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: Recorded value
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Recorded source
+      description: The table or the page that the tables name.
+  - type: textarea
+    id: protocol
+    attributes:
+      label: Recorded protocol
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: What did you find in the paper?
+      options:
+        - The value, its dataset, its metric and its protocol are right
+        - The value is wrong
+        - The dataset, the metric, the protocol or the source is wrong
+        - The paper does not report this value
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: Correct value or text
+      description: As the paper prints it, with its unit. Empty when the record is right.
+  - type: input
+    id: where
+    attributes:
+      label: Where in the paper
+      description: The table, figure or page, and the version of the paper that you read (for example "Table 3, arXiv v2").
+    validations:
+      required: true

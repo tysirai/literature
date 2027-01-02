@@ -28,6 +28,9 @@
   form .btn { padding: 5px 12px; font-weight: 400; background: var(--card); }
   th button { font-weight: 600; background: none; border: 0; cursor: pointer; padding: 0; }
   th button .icon { margin-left: 4px; }
+  label.check { display: inline-flex; gap: 6px; align-items: center; padding: 6px 0; }
+  #cite-box pre { margin: 0 14px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+  #cite-box p { margin: 0 14px 12px; }
   td.protocol { max-width: 30rem; color: var(--muted); font-size: 13px; }
   td button.link { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; text-align: left; }
   tr[aria-selected=true] td { background: var(--card); }
@@ -83,7 +86,10 @@ so two values are comparable only when their stated protocols agree. A value mar
   <label>Metric <select id="metric"></select></label>
   <label>Type of paper <select id="type"></select></label>
   <label>Search <input id="search" type="search" placeholder="method, author, title, protocol"></label>
-  <button id="csv" class="btn" type="button"><span class="icon icon-download" aria-hidden="true"></span> Download CSV</button>
+  <label class="check"><input id="code" type="checkbox"> Has code or weights</label>
+  <button id="csv" class="btn" type="button"><span class="icon icon-download" aria-hidden="true"></span> CSV</button>
+  <button id="bibtex" class="btn" type="button" title="The papers of the rows below"><span class="icon icon-download" aria-hidden="true"></span> BibTeX</button>
+  <button id="latex" class="btn" type="button" title="The rows below, with the keys of the BibTeX file"><span class="icon icon-download" aria-hidden="true"></span> LaTeX table</button>
   <button id="copy" class="btn" type="button"><span class="icon icon-copy" aria-hidden="true"></span> <span id="copy-text">Copy link</span></button>
 </form>
 
@@ -116,6 +122,15 @@ so two values are comparable only when their stated protocols agree. A value mar
 </table>
 </div>
 
+<p><a id="submit">Submit a paper on this task</a>, or use the link of a row to verify or correct its value.</p>
+
+<details id="cite-box">
+  <summary>Cite this table</summary>
+  <p class="small">Cite the paper of each value first. The reference of the table names its version, or the date when the table changed after the last version.</p>
+  <pre id="cite" tabindex="0" aria-label="BibTeX entry of this table"></pre>
+  <p><button id="copy-cite" class="btn" type="button"><span class="icon icon-copy" aria-hidden="true"></span> <span id="copy-cite-text">Copy</span></button></p>
+</details>
+
 <details id="others-box" hidden>
   <summary>Papers without recorded values <span id="others-count" class="count"></span></summary>
   <ul id="others"></ul>
@@ -140,13 +155,14 @@ of the catalog. A task without papers is listed and not covered yet.</p>
 </main>
 
 <footer><div class="wrap">Source and contributions: <a href="https://github.com/tysirai/literature">github.com/tysirai/literature</a>.
-Apache-2.0. The papers belong to their authors; cite the paper of a value, not this table.</div></footer>
+Apache-2.0. The papers belong to their authors: cite the paper of a value, and not only this table.</div></footer>
 
+<script src="__ROOT__export.js"></script>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
 const page = document.body.dataset.page;  // home, task or tasks: written by tools/build.py
-const root = page === "home" ? "" : "../";  // the JSON files and the first page are one folder up from the other pages
+const root = "__ROOT__";  // the way to the folder of the JSON files and the first page, written by tools/build.py
 const el = (tag, text, attrs) => { const e = document.createElement(tag); if (text != null) e.textContent = text; Object.assign(e, attrs || {}); return e; };
 const icon = (name) => { const e = el("span", null, { className: `icon icon-${name}` }); e.setAttribute("aria-hidden", "true"); return e; };
 const MODALITY_ICON = { image: "image", text: "type", audio: "audio-lines", video: "video" };  // a modality without an icon shows its name only
@@ -165,6 +181,7 @@ const COLUMNS = [  // key, title, value to sort by
   ["source", "Source and notes", null], ["marks", "", null],
 ];
 let index = null;
+let state = null;  // site.json: the last version and the date of the build
 let table = null;
 let papers = {};
 let shown = [];
@@ -208,10 +225,12 @@ function paperCell(p) {
   if (p.venue) td.append(el("div", p.venue, { className: "small" }));
   if (p.type !== "method") td.append(el("span", p.type, { className: "tag" }), " ");
   if (p.coverage === "partial") td.append(el("span", "partly on this task", { className: "tag" }));
-  if (p.code) {
-    const code = el("a", null, { href: p.code, className: "small" });
-    code.append(icon("code"), " code");
-    td.append(el("div"), code);
+  if (p.code || p.weights) td.append(el("div"));
+  for (const [what, image] of [["code", "code"], ["weights", "download"]]) {
+    if (!p[what]) continue;
+    const link = el("a", null, { href: p[what], className: "small" });
+    link.append(icon(image), ` ${what}`);
+    td.append(link, " ");
   }
   return td;
 }
@@ -320,12 +339,13 @@ function draw() {
   const rows = table.results.filter((r) => {
     const p = papers[r.paper];
     return (all || r.dataset === $("dataset").value) && (!$("type").value || p.type === $("type").value)
-      && (!$("metric").value || r.metric === $("metric").value)
+      && (!$("metric").value || r.metric === $("metric").value) && (!$("code").checked || p.code || p.weights)
       && (!q || [r.method, p.title, p.authors.join(" "), r.notes, r.protocol_stated].join(" ").toLowerCase().includes(q));
   });
   const by = COLUMNS.find(([key]) => key === sort.key)[2];
   rows.sort((a, b) => { const u = by(a), v = by(b); return (u < v ? -1 : u > v ? 1 : a.value - b.value) * (sort.down ? -1 : 1); });
   shown = rows;
+  for (const id of ["csv", "bibtex", "latex"]) $(id).disabled = !rows.length;
   header();
   $("warning").hidden = sort.key !== "value";
   $("rows").replaceChildren(...rows.map((r) => {
@@ -341,6 +361,9 @@ function draw() {
       checked.append(icon("circle-check"), " checked");
       marks.append(" ", checked);
     }
+    const verify = el("a", "Verify or correct", { href: LitExport.valueForm(r, p), className: "small" });
+    verify.setAttribute("aria-label", `Verify or correct: ${r.method}, ${r.metric.replace("_", " ")} ${number(r)} on ${r.dataset}`);
+    marks.append(el("div"), verify);
     tr.append(el("td", r.method), paperCell(p), ...(all ? [el("td", r.dataset)] : []), el("td", r.metric.replace("_", " ")),
       el("td", number(r), { className: "num" }), el("td", r.protocol_stated, { className: "protocol" }), notes, marks);
     return tr;
@@ -349,7 +372,7 @@ function draw() {
   for (const tr of $("datasets").children) tr.setAttribute("aria-selected", String(tr.firstChild.textContent === $("dataset").value));
   chart(rows);
   const without = table.papers.filter((p) => !table.results.some((r) => r.paper === p.id) && (!$("type").value || p.type === $("type").value)
-    && (!q || [p.title, p.authors.join(" "), p.notes].join(" ").toLowerCase().includes(q)));
+    && (!$("code").checked || p.code || p.weights) && (!q || [p.title, p.authors.join(" "), p.notes].join(" ").toLowerCase().includes(q)));
   $("others-box").hidden = without.length === 0;
   $("others-count").textContent = `(${without.length})`;
   $("others").replaceChildren(...without.map((p) => {
@@ -358,9 +381,16 @@ function draw() {
     return li;
   }));
   // "all" is written, so that an address without a dataset means the default view and not every dataset
-  const view = { dataset: $("dataset").value || "all", metric: $("metric").value, type: $("type").value, q: $("search").value.trim(),
+  const view = { dataset: $("dataset").value || "all", metric: $("metric").value, type: $("type").value, q: $("search").value.trim(), code: $("code").checked ? "1" : "",
     sort: sort.key === "year" && sort.down ? "" : `${sort.key}${sort.down ? "-down" : ""}` };
   history.replaceState(null, "", "#" + new URLSearchParams(Object.entries(view).filter(([, v]) => v)).toString());
+}
+
+function download(text, type, extension) {
+  const a = el("a", null, { href: URL.createObjectURL(new Blob([text], { type })),
+    download: [table.topic, $("dataset").value, $("metric").value].filter(Boolean).join("_") + extension });
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 
 function csv() {
@@ -371,10 +401,7 @@ function csv() {
     return [table.topic, r.dataset, r.metric, r.value, r.method, p.authors.join("; "), p.year, p.title, p.venue, paperUrl(p), r.protocol_stated, r.source, r.notes,
       r.checked ? "yes" : "no", r.ours ? r.ours.value : ""].map(cell).join(",");
   });
-  const a = el("a", null, { href: URL.createObjectURL(new Blob(["﻿" + [head.join(","), ...lines].join("\r\n")], { type: "text/csv" })),
-    download: [table.topic, $("dataset").value, $("metric").value].filter(Boolean).join("_") + ".csv" });
-  a.click();
-  URL.revokeObjectURL(a.href);
+  download("﻿" + [head.join(","), ...lines].join("\r\n"), "text/csv", ".csv");
 }
 
 async function load(file) {
@@ -406,6 +433,7 @@ async function load(file) {
   metricsOfDataset(wanted.get("metric"));
   $("type").value = "";
   if (wanted.has("type")) pick($("type"), wanted.get("type"));
+  $("code").checked = wanted.get("code") === "1";
   if (wanted.has("q")) $("search").value = wanted.get("q");
   if (wanted.has("sort")) { const [key, down] = wanted.get("sort").split("-"); if (COLUMNS.some((col) => col[0] === key && col[2])) sort = { key, down: Boolean(down) }; }
   wanted = new URLSearchParams();
@@ -490,6 +518,7 @@ function crumbs(here) {
     return;
   }
   const topic = document.body.dataset.topic;
+  state = await (await fetch(root + "site.json")).json();
   const task = taskOf(topic);
   crumbs(task.title);
   $("definition").append(...modalityTags(task), " ", task.definition || "");
@@ -497,14 +526,24 @@ function crumbs(here) {
   $("topic").value = topic;
   $("topic").addEventListener("change", () => { location.href = `../${$("topic").value}/`; });  // each task has its page
   $("dataset").addEventListener("change", () => { metricsOfDataset(); draw(); });
-  for (const id of ["metric", "type"]) $(id).addEventListener("change", draw);
+  for (const id of ["metric", "type", "code"]) $(id).addEventListener("change", draw);
   $("search").addEventListener("input", draw);
   $("csv").addEventListener("click", csv);
-  $("copy").addEventListener("click", async () => {
-    await navigator.clipboard.writeText(location.href);
-    $("copy-text").textContent = "Copied";
-    setTimeout(() => { $("copy-text").textContent = "Copy link"; }, 2000);
-  });
+  const citation = LitExport.tableEntry(topic, task.title, state);
+  $("bibtex").addEventListener("click", () => download(LitExport.bibtex(shown, papers, citation), "application/x-bibtex", ".bib"));
+  $("latex").addEventListener("click", () => download(LitExport.latex(shown, papers, { topic, name: task.title }), "application/x-tex", ".tex"));
+  $("cite").textContent = citation;
+  $("submit").href = LitExport.paperForm(topic);
+  const copies = (button, text, value) => {
+    const label = $(text).textContent;
+    $(button).addEventListener("click", async () => {
+      await navigator.clipboard.writeText(value());
+      $(text).textContent = "Copied";
+      setTimeout(() => { $(text).textContent = label; }, 2000);
+    });
+  };
+  copies("copy", "copy-text", () => location.href);
+  copies("copy-cite", "copy-cite-text", () => citation);
   await load(index.topics.find((t) => t.topic === topic).file);
 })().catch((error) => { document.querySelector("h1").after(el("p", `The tables could not be loaded: ${error.message}`, { className: "callout warn" })); });
 </script>

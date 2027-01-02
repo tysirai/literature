@@ -1,0 +1,31 @@
+name: Submit a paper
+description: A paper that is missing in a topic.
+title: "Paper: "
+labels: ["new papers"]
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: arXiv id or DOI
+      placeholder: 2001.00001 or 10.1109/cvpr.2020.00001
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: The name of the task, as in the address of its page on https://tysirai.com/literature/.
+      placeholder: facial-age-estimation
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results on this topic
+      description: The tables with values on a dataset of the topic, if you know them. Optional.
+  - type: checkboxes
+    id: author
+    attributes:
+      label: Your relation to the paper
+      options:
+        - label: I am an author of this paper

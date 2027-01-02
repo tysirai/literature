@@ -9,6 +9,8 @@ The boards are read from the base URLs of tools/boards.json (board.json and resu
 """
 
 import argparse
+import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -22,6 +24,7 @@ import urllib.request
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+MIRROR = "https://huggingface.co/{}datasets/tysirai/literature/{}"  # its tags are the versions of the tables (tools/mirror.py)
 NOT_TOPICS = {"schema", "tools", "build"}
 # shortcut: the tables are also written under the folder names used until 2026-12-23, for the addresses that TysirAI v0.1.5 documents; remove when v0.1.5 is no longer supported
 OLD_NAMES = {"facial-age-estimation": "age", "visual-question-answering": "vlm"}
@@ -65,6 +68,14 @@ def read_url(url, tries=3):
             if attempt == tries - 1:
                 raise SystemExit(f"the board file {url} could not be read after {tries} tries: {error}")
             time.sleep(5 * (attempt + 1))
+
+
+def last_version():
+    """The last version of the tables on the Hub, its date and the SHA-256 of each file in it."""
+    tags = [t["name"] for t in json.loads(read_url(MIRROR.format("api/", "refs")))["tags"]]
+    version = max((t for t in tags if re.fullmatch(r"v[1-9][0-9]*", t)), key=lambda t: int(t[1:]))
+    date = json.loads(read_url(MIRROR.format("api/", f"revision/{version}")))["lastModified"][:10]
+    return version, date, json.loads(read_url(MIRROR.format("", f"resolve/{version}/manifest.json")))["files"]
 
 
 def load_names(catalog):
@@ -181,11 +192,12 @@ def load_lists(catalog):
     return modalities, {t["name"]: {**t, "excludes": sorted(e for a, e in pairs if a == t["name"]), "papers": 0} for t in tasks}
 
 
-def build(root, out, boards, catalog):
+def build(root, out, boards, catalog, last=(None, None, {})):
     out.mkdir(parents=True, exist_ok=True)
     modalities, tasks = load_lists(catalog)
     names = load_names(catalog)
-    topics, every = [], []
+    version, version_date, frozen = last
+    topics, every, unchanged = [], [], []
     for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in NOT_TOPICS and p.name[0] not in "._"):
         ours = load_board(boards[folder.name], folder.name, names) if folder.name in boards else None
         table = build_topic(folder, ours, names)
@@ -200,19 +212,28 @@ def build(root, out, boards, catalog):
         for link in re.findall(r"\]\(([^/()]+\.yaml)\)", readme.read_text("utf-8") if readme.is_file() else ""):
             if not (folder / link).is_file():
                 raise SystemExit(f"{folder.name}/README.md links {link}, which does not exist")
-        (out / f"{folder.name}.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", "utf-8")
+        text = json.dumps(table, indent=1, ensure_ascii=False) + "\n"
+        if frozen.get(f"tables/{folder.name}.json") == hashlib.sha256(text.encode("utf-8")).hexdigest():
+            unchanged.append(folder.name)
+        (out / f"{folder.name}.json").write_text(text, "utf-8")
         if folder.name in OLD_NAMES:
             shutil.copy(out / f"{folder.name}.json", out / f"{OLD_NAMES[folder.name]}.json")
         # the names let a reader of the index find the topic of a dataset without reading every table
         topics.append({"topic": folder.name, "file": f"{folder.name}.json", **table["coverage"], "dataset_names": sorted({r["dataset"] for r in table["results"]})})
     check_names(every)
     (out / "index.json").write_text(json.dumps({"schema": "literature-index/1", "topics": topics, "tasks": list(tasks.values()), "modalities": modalities}, indent=1, ensure_ascii=False) + "\n", "utf-8")
+    # For the reference of a table: a table that is not the one of the last version is cited with the date. Not in index.json,
+    # which the mirror copies and a reader compares: it would change with every build.
+    site = {"date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(), "version": version, "version_date": version_date, "unchanged": unchanged}
+    (out / "site.json").write_text(json.dumps(site, indent=1) + "\n", "utf-8")
+    shutil.copy(ROOT / "tools" / "export.js", out / "export.js")
     # One file is the three kinds of page: the first page, the page of a task and the lists. The JSON files stay beside the
     # first page, where the other tools read them.
     template = (ROOT / "tools" / "page.html").read_text("utf-8")
 
     def page(path, **values):
         text = template
+        values["root"] = "../" * (len(path.relative_to(out).parts) - 1)
         for key, value in values.items():
             text = text.replace(f"__{key.upper()}__", html.escape(value))
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -234,5 +255,5 @@ if __name__ == "__main__":
     parser.add_argument("--out", default="build", type=pathlib.Path)
     parser.add_argument("--catalog", default=ROOT / "_catalog", type=pathlib.Path, help="a checkout of tysirai/catalog, for the tasks and the modalities")
     args = parser.parse_args()
-    for topic in build(ROOT, args.out, json.loads((ROOT / "tools" / "boards.json").read_text("utf-8")), args.catalog):
+    for topic in build(ROOT, args.out, json.loads((ROOT / "tools" / "boards.json").read_text("utf-8")), args.catalog, last_version()):
         print(topic)
